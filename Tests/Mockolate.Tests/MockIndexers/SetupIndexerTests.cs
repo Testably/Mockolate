@@ -414,58 +414,6 @@ public sealed partial class SetupIndexerTests
 	}
 
 
-	public sealed class NegativeArgumentValidationTests
-	{
-		[Test]
-		public async Task ApplyIndexerGetter_WithBaseValueAndNegativeSignatureIndex_ShouldThrow()
-		{
-			IIndexerService sut = IIndexerService.CreateMock();
-			MockRegistry registry = ((IMock)sut).MockRegistry;
-			IndexerGetterAccess<int> access = new(1);
-
-			void Act()
-			{
-				registry.ApplyIndexerGetter<string>(access, null, "base", -1);
-			}
-
-			await That(Act).Throws<ArgumentOutOfRangeException>()
-				.WithParamName("signatureIndex");
-		}
-
-		[Test]
-		public async Task ApplyIndexerSetter_WithNegativeSignatureIndex_ShouldThrow()
-		{
-			IIndexerService sut = IIndexerService.CreateMock();
-			MockRegistry registry = ((IMock)sut).MockRegistry;
-			IndexerSetterAccess<int, string> access = new(1, "foo");
-
-			void Act()
-			{
-				registry.ApplyIndexerSetter<string>(access, null, "foo", -1);
-			}
-
-			await That(Act).Throws<ArgumentOutOfRangeException>()
-				.WithParamName("signatureIndex");
-		}
-
-		[Test]
-		public async Task GetIndexerFallback_WithNegativeSignatureIndex_ShouldThrow()
-		{
-			IIndexerService sut = IIndexerService.CreateMock();
-			MockRegistry registry = ((IMock)sut).MockRegistry;
-			IndexerGetterAccess<int> access = new(1);
-
-			void Act()
-			{
-				registry.GetIndexerFallback<string>(access, static _ => "", -1);
-			}
-
-			await That(Act).Throws<ArgumentOutOfRangeException>()
-				.WithParamName("signatureIndex");
-		}
-	}
-
-
 	public interface IIndexerService
 	{
 		string this[int index] { get; set; }

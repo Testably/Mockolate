@@ -1,6 +1,6 @@
 ﻿using System.Reflection;
 
-namespace Mockolate.Tests.TestHelpers;
+namespace Mockolate.Internal.Tests.TestHelpers;
 
 internal static class Helper
 {

@@ -107,6 +107,32 @@ public sealed partial class PropertySetupTests
 	}
 
 	[Test]
+	public async Task InvokeGetter_WithDifferentType_ShouldFallBackToDefaultValueGenerator()
+	{
+		MyPropertySetup<int> setup = new();
+
+		string? result = setup.InvokeGetter<string?>(() => "fallback");
+
+		await That(result).IsEqualTo("fallback");
+	}
+
+	[Test]
+	public async Task InvokeSetter_WithDifferentType_ShouldThrowMockException()
+	{
+		MyPropertySetup<int> setup = new();
+
+		void Act()
+		{
+			setup.InvokeSetter<string>("foo");
+		}
+
+		await That(Act).Throws<MockException>()
+			.WithMessage("""
+			             The property value only supports 'int', but is 'string'.
+			             """);
+	}
+
+	[Test]
 	public async Task PropertySetupInvokeGetter_WhenRequestedTypeIsBoxedSuperType_ShouldReturnTheStoredValue()
 	{
 		PropertySetup<int> setup = new(
@@ -144,6 +170,16 @@ public sealed partial class PropertySetupTests
 	}
 
 	[Test]
+	public async Task ToString_ShouldReturnTypeAndName()
+	{
+		PropertySetup<int> setup = new(new MockRegistry(MockBehavior.Default, new MockInteractions(0)), "Foo");
+
+		string result = setup.ToString();
+
+		await That(result).IsEqualTo("int Foo");
+	}
+
+	[Test]
 	public async Task UserInitializeWith_WhenCalledTwice_ShouldNotOverwriteValue()
 	{
 		FakePropertySetup setup = new("p");
@@ -154,5 +190,21 @@ public sealed partial class PropertySetupTests
 
 		int value = ((IInteractivePropertySetup)setup).InvokeGetter(null, MockBehavior.Default, () => -1);
 		await That(value).IsEqualTo(5);
+	}
+
+	private sealed class MyPropertySetup<T>()
+		: PropertySetup<T>(new MockRegistry(MockBehavior.Default, new MockInteractions(0)), "My.Property")
+	{
+		public void InvokeSetter<TValue>(TValue value)
+			=> InvokeSetter(value, MockBehavior.Default);
+
+		public TResult InvokeGetter<TResult>()
+			=> InvokeGetter<TResult>(MockBehavior.Default, () => default!);
+
+		public TResult InvokeGetter<TResult>(Func<TResult> defaultValueGenerator)
+			=> InvokeGetter(MockBehavior.Default, defaultValueGenerator);
+
+		public void MyInitializeValue(object? value)
+			=> InitializeValue(value);
 	}
 }

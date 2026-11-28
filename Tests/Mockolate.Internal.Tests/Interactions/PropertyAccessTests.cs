@@ -1,6 +1,8 @@
-namespace Mockolate.Tests.MockProperties;
+using Mockolate.Interactions;
 
-public sealed partial class PropertyInteractionsTests
+namespace Mockolate.Internal.Tests.Interactions;
+
+public sealed partial class PropertyAccessTests
 {
 	[Test]
 	public async Task ToString_WithGetter_ShouldDescribeTheAccess()
