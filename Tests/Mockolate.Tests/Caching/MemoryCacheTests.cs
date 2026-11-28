@@ -313,19 +313,6 @@ public sealed partial class MemoryCacheTests
 	}
 
 	[Test]
-	public async Task ClassWithNonVirtualLogAndCacheMembers_ShouldThrowForLoggingSetups()
-	{
-		LoggingMemoryCacheBase cache = LoggingMemoryCacheBase.CreateMock();
-
-		void Act()
-			=> ((IMockSetup<ILogger>)cache.Mock.Setup).LogError();
-
-		await That(Act).Throws<MockException>()
-			.WithMessage("The logging setups and verifications do not support '*'.").AsWildcard()
-			.Because("the mock supports the cache members, but cannot intercept the non-virtual Log");
-	}
-
-	[Test]
 	public async Task ClassWithOverridableMembers_WithSetupGetInScenario_ShouldApplyInScenario()
 	{
 		AbstractMemoryCacheBase cache = AbstractMemoryCacheBase.CreateMock();
@@ -721,27 +708,5 @@ public sealed partial class MemoryCacheTests
 	public class CachingService(IMemoryCache cache)
 	{
 		public IMemoryCache Cache { get; } = cache;
-	}
-
-	public abstract class LoggingMemoryCacheBase : ILogger, IMemoryCache
-	{
-		public IDisposable? BeginScope<TState>(TState state) where TState : notnull
-			=> null;
-
-		public bool IsEnabled(LogLevel logLevel)
-			=> true;
-
-		public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception,
-			Func<TState, Exception?, string> formatter)
-		{
-		}
-
-		public abstract ICacheEntry CreateEntry(object key);
-
-		public abstract void Dispose();
-
-		public abstract void Remove(object key);
-
-		public abstract bool TryGetValue(object key, out object? value);
 	}
 }

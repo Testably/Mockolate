@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Mockolate.Exceptions;
 using Mockolate.Parameters;
+using Mockolate.Tests.Parameters;
 using Mockolate.Verify;
 
 namespace Mockolate.Tests.MockMethods;
@@ -297,6 +298,19 @@ public sealed partial class VerifyInvokedTests
 			sut[1, 1] = 3;
 
 			await That(written).IsEqualTo([2,]);
+		}
+
+		[Test]
+		[Arguments(null, 1)]
+		[Arguments(1, 0)]
+		public async Task WithNullableValueTypeNextToMatcher_ShouldCountOnlyTheNullCalls(int? value, int expectedCount)
+		{
+			ItTests.IMyServiceWithNullable sut = ItTests.IMyServiceWithNullable.CreateMock();
+			sut.Mock.Setup.DoSomething(null, It.Is(true));
+
+			sut.DoSomething(value, true);
+
+			await That(sut.Mock.Verify.DoSomething(null, It.Is(true))).Exactly(expectedCount);
 		}
 
 		[Test]

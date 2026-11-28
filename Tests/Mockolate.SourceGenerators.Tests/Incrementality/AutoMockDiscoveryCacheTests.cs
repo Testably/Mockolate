@@ -7,7 +7,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using Mockolate.SourceGenerators.Entities;
 using Mockolate.SourceGenerators.Internals;
 
-namespace Mockolate.SourceGenerators.Tests.AutoMocking;
+namespace Mockolate.SourceGenerators.Tests.Incrementality;
 
 public sealed partial class AutoMockDiscoveryCacheTests
 {

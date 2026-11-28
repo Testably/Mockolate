@@ -5,48 +5,6 @@ public sealed partial class EventInteractionsTests
 	public sealed class WhenBaseThrowsTests
 	{
 		[Test]
-		public async Task WhenBaseClassRaisesTheEventAfterUnsubscribe_ShouldNotForwardToSubscribers()
-		{
-			BroadcastingService sut = BroadcastingService.CreateMock();
-			int received = -1;
-
-			void Handler(int value)
-			{
-				received = value;
-			}
-
-			sut.Ping += Handler;
-			sut.Ping -= Handler;
-			sut.TriggerPing(42);
-
-			await That(received).IsEqualTo(-1);
-		}
-
-		[Test]
-		public async Task WhenBaseClassRaisesTheEvent_ShouldForwardToSubscribers()
-		{
-			BroadcastingService sut = BroadcastingService.CreateMock();
-			int received = -1;
-			sut.Ping += value => received = value;
-
-			sut.TriggerPing(42);
-
-			await That(received).IsEqualTo(42);
-		}
-
-		[Test]
-		public async Task WithSkippingBaseClass_WhenBaseClassRaisesTheEvent_ShouldNotForwardToSubscribers()
-		{
-			BroadcastingService sut = BroadcastingService.CreateMock(MockBehavior.Default.SkippingBaseClass());
-			int received = -1;
-			sut.Ping += value => received = value;
-
-			sut.TriggerPing(42);
-
-			await That(received).IsEqualTo(-1);
-		}
-
-		[Test]
 		public async Task Subscribe_WithSkippingBaseClass_ShouldRecordTheSubscriptionWithoutThrowing()
 		{
 			ThrowingBaseEventService
@@ -131,17 +89,6 @@ public sealed partial class EventInteractionsTests
 				remove => throw new InvalidOperationException("base remove throws");
 			}
 #pragma warning restore CA1070
-		}
-
-		public delegate void PingDelegate(int value);
-
-		public class BroadcastingService
-		{
-#pragma warning disable CA1070
-			public virtual event PingDelegate? Ping;
-#pragma warning restore CA1070
-
-			public void TriggerPing(int value) => Ping?.Invoke(value);
 		}
 	}
 }

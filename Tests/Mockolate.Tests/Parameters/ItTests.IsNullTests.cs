@@ -18,19 +18,6 @@ public sealed partial class ItTests
 		}
 
 		[Test]
-		[Arguments(null, 1)]
-		[Arguments(1, 0)]
-		public async Task WithNullLiteral_ShouldMatchWhenNull(int? value, int expectedCount)
-		{
-			IMyServiceWithNullable sut = IMyServiceWithNullable.CreateMock();
-			sut.Mock.Setup.DoSomething(null, It.Is(true));
-
-			sut.DoSomething(value, true);
-
-			await That(sut.Mock.Verify.DoSomething(null, It.Is(true))).Exactly(expectedCount);
-		}
-
-		[Test]
 		public async Task ShouldReturnTheSameInstanceOnEveryCall()
 		{
 			IParameter<string> first = It.IsNull<string>();

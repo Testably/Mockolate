@@ -39,6 +39,50 @@ public sealed partial class ItTests
 			await That(() => ((IParameterMatch<int?>)sut).InvokeCallbacks(0)).DoesNotThrow();
 		}
 
+		[Test]
+		public async Task ToString_ShouldDescribeTheMatcher()
+		{
+			IVerifyRefParameter<int> sut = It.IsRef<int>();
+			string expectedResult = "It.IsRef<int>()";
+
+			string? result = sut.ToString();
+
+			await That(result).IsEqualTo(expectedResult);
+		}
+
+		[Test]
+		public async Task ToString_WithCallback_ShouldDescribeTheMatcher()
+		{
+			IRefParameter<int> sut = It.IsRef<int>(_ => 4);
+			string expectedResult = "It.IsRef<int>(_ => 4)";
+
+			string? result = sut.ToString();
+
+			await That(result).IsEqualTo(expectedResult);
+		}
+
+		[Test]
+		public async Task ToString_WithPredicate_ShouldDescribeTheMatcher()
+		{
+			IRefParameter<int> sut = It.IsRef<int>(v => v > 4);
+			string expectedResult = "It.IsRef<int>(v => v > 4)";
+
+			string? result = sut.ToString();
+
+			await That(result).IsEqualTo(expectedResult);
+		}
+
+		[Test]
+		public async Task ToString_WithPredicateAndCallback_ShouldDescribeTheMatcher()
+		{
+			IRefParameter<int> sut = It.IsRef<int>(v => v > 4, v => v * 5);
+			string expectedResult = "It.IsRef<int>(v => v > 4, v => v * 5)";
+
+			string? result = sut.ToString();
+
+			await That(result).IsEqualTo(expectedResult);
+		}
+
 #if NET9_0_OR_GREATER
 		[Test]
 		public async Task ToString_WithRefStructTransform_ShouldDescribeTheMatcher()

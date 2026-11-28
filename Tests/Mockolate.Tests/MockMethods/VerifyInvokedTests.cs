@@ -142,28 +142,6 @@ public sealed partial class VerifyInvokedTests
 	}
 
 	[Test]
-	[Arguments(true)]
-	[Arguments(false)]
-	public async Task VoidMethod_WhenNotSetup_ShouldThrowMockNotSetupExceptionOnlyIfConfigured(
-		bool throwWhenNotSetup)
-	{
-		MockTests.IMyService sut = MockTests.IMyService.CreateMock(MockBehavior.Default with
-		{
-			ThrowWhenNotSetup = throwWhenNotSetup,
-		});
-
-		void Act()
-		{
-			sut.SetIsValid(true, null);
-		}
-
-		await That(Act).Throws<MockNotSetupException>().OnlyIf(throwWhenNotSetup)
-			.WithMessage("""
-			             The method 'global::Mockolate.Tests.Mocks.MockTests.IMyService.SetIsValid(bool, Func<bool>?)' was invoked without prior setup.
-			             """);
-	}
-
-	[Test]
 	public async Task WithThrowWhenNotSetup_WhenNotSetup_ShouldThrowMockNotSetupException()
 	{
 		MockTests.IMyService sut = MockTests.IMyService.CreateMock(MockBehavior.Default with

@@ -396,6 +396,27 @@ public sealed partial class SetupIndexerTests
 				await That(ActFor).DoesNotThrow();
 				await That(ActOnly).DoesNotThrow();
 			}
+
+			[Test]
+			public async Task Returns_WhenPredicateIsFalse_ShouldReturnTheCurrentValue()
+			{
+				List<string> results = [];
+				IIndexerService sut = IIndexerService.CreateMock();
+
+				sut.Mock.Setup[It.IsAny<int>()]
+					.Returns(() => "foo").When(i => i is > 3 and < 6);
+
+				results.Add(sut[1]);
+				results.Add(sut[1]);
+				sut[1] = "bar";
+				results.Add(sut[1]);
+				results.Add(sut[1]);
+				results.Add(sut[1]);
+				results.Add(sut[1]);
+				results.Add(sut[1]);
+
+				await That(results).IsEqualTo(["", "", "bar", "bar", "foo", "foo", "foo",]);
+			}
 		}
 
 		public sealed class With2LevelsTests
@@ -986,27 +1007,6 @@ public sealed partial class SetupIndexerTests
 				string result = sut[1, 2, 3];
 
 				await That(result).IsEmpty();
-			}
-
-			[Test]
-			public async Task Returns_WhenPredicateIsFalse_ShouldReturnTheCurrentValue()
-			{
-				List<string> results = [];
-				IIndexerService sut = IIndexerService.CreateMock();
-
-				sut.Mock.Setup[It.IsAny<int>()]
-					.Returns(() => "foo").When(i => i is > 3 and < 6);
-
-				results.Add(sut[1]);
-				results.Add(sut[1]);
-				sut[1] = "bar";
-				results.Add(sut[1]);
-				results.Add(sut[1]);
-				results.Add(sut[1]);
-				results.Add(sut[1]);
-				results.Add(sut[1]);
-
-				await That(results).IsEqualTo(["", "", "bar", "bar", "foo", "foo", "foo",]);
 			}
 
 			[Test]

@@ -535,6 +535,52 @@ public sealed partial class MockDataSourceTests
 	}
 
 	[Test]
+	public async Task DataSourceClass_ShouldBeAClassMockUnlessItCannotBeMocked()
+	{
+		GeneratorResult result = Generator.Run("""
+		                                       #nullable enable
+		                                       #pragma warning disable CS9113
+		                                       using MyCode;
+
+		                                       namespace MyCode
+		                                       {
+		                                           public interface IDep { int Get(); }
+		                                           public class Open(IDep dep, params int[] values);
+		                                           public sealed class Closed(IDep dep);
+		                                           public record Rec(IDep Dep);
+		                                           public class Overlapping
+		                                           {
+		                                               public Overlapping(IDep dep, int count) { }
+		                                               public Overlapping(IDep dep, string text = "") { }
+		                                               public Overlapping(IDep dep, int count, string text) { }
+		                                               protected Overlapping(IDep dep, int count, string text, int other = 0) { }
+		                                           }
+		                                           public class Parameterless { }
+
+		                                           public class Tests
+		                                           {
+		                                               [Data]
+		                                               public void Test(Open open, Closed closed, Rec rec, Overlapping overlapping,
+		                                                   Parameterless parameterless) { }
+
+		                                               public static void Main(string[] args) { }
+		                                           }
+
+		                                           [System.AttributeUsage(System.AttributeTargets.All)]
+		                                           public sealed class DataAttribute : System.Attribute, Mockolate.Internals.IMockDataSource;
+		                                       }
+		                                       """);
+
+		await That(result.Diagnostics).IsEmpty();
+		await That(result.Sources["MockDataSources.g.cs"])
+			.Contains("return global::MyCode.Open.CreateMock((behavior ?? global::Mockolate.MockBehavior.Default).SkippingBaseClass(false), new object?[] { a0, a1, });").And
+			.Contains("return new global::MyCode.Closed(").And
+			.Contains("return new global::MyCode.Rec(").And
+			.Contains("return new global::MyCode.Overlapping(").And
+			.Contains("return global::MyCode.Parameterless.CreateMock((behavior ?? global::Mockolate.MockBehavior.Default).SkippingBaseClass(false));");
+	}
+
+	[Test]
 	public async Task AbstractClass_ShouldOnlyBeMockedWhenCreateMockCanCallAConstructor()
 	{
 		GeneratorResult result = Generator.Run($$"""

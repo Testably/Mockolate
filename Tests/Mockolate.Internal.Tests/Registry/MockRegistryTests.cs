@@ -178,14 +178,17 @@ public sealed partial class MockRegistryTests
 		}
 
 		[Test]
-		public async Task SetProperty_WithMemberIdAndNoRecords_ShouldRecordTheAccess()
+		public async Task SetProperty_WithSetupSkippingTheBaseClass_ShouldReturnTrue()
 		{
 			MockRegistry registry = new(MockBehavior.Default, new MockInteractions(0));
+			PropertySetup<int> setup = new(registry, "P");
+			setup.InitializeWith(0);
+			((IPropertySetup<int>)setup).SkippingBaseClass();
+			registry.SetupProperty(setup);
 
-			bool result = registry.SetProperty(7, "Foo", 42);
+			bool skipBase = registry.SetProperty("P", 42);
 
-			await That(result).IsFalse();
-			await That(registry.Interactions.Count).IsEqualTo(1);
+			await That(skipBase).IsTrue();
 		}
 	}
 
@@ -1528,17 +1531,14 @@ public sealed partial class MockRegistryTests
 		}
 
 		[Test]
-		public async Task SetPropertyByName_WithSetupSkippingTheBaseClass_ShouldReturnTrue()
+		public async Task WithoutMatchingBuffer_ShouldReturnFalseAndRecordTheAccess()
 		{
 			MockRegistry registry = new(MockBehavior.Default, new MockInteractions(0));
-			PropertySetup<int> setup = new(registry, "P");
-			setup.InitializeWith(0);
-			((IPropertySetup<int>)setup).SkippingBaseClass();
-			registry.SetupProperty(setup);
 
-			bool skipBase = registry.SetProperty("P", 42);
+			bool result = registry.SetProperty(7, "Foo", 42);
 
-			await That(skipBase).IsTrue();
+			await That(result).IsFalse();
+			await That(registry.Interactions.Count).IsEqualTo(1);
 		}
 	}
 

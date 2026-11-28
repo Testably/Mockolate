@@ -4,6 +4,7 @@ using Mockolate.Exceptions;
 using Mockolate.Parameters;
 using Mockolate.Setup;
 using Mockolate.TestHelpers;
+using Mockolate.Tests.Mocks;
 
 namespace Mockolate.Tests.MockMethods;
 
@@ -366,50 +367,6 @@ public sealed partial class SetupMethodTests
 	}
 
 	[Test]
-	public async Task ToString_WithRefParameterMatcher_ShouldDescribeTheMatcher()
-	{
-		IVerifyRefParameter<int> sut = It.IsRef<int>();
-		string expectedResult = "It.IsRef<int>()";
-
-		string? result = sut.ToString();
-
-		await That(result).IsEqualTo(expectedResult);
-	}
-
-	[Test]
-	public async Task ToString_WithRefParameterMatcherAndCallback_ShouldDescribeTheMatcher()
-	{
-		IRefParameter<int> sut = It.IsRef<int>(_ => 4);
-		string expectedResult = "It.IsRef<int>(_ => 4)";
-
-		string? result = sut.ToString();
-
-		await That(result).IsEqualTo(expectedResult);
-	}
-
-	[Test]
-	public async Task ToString_WithRefParameterMatcherAndPredicate_ShouldDescribeTheMatcher()
-	{
-		IRefParameter<int> sut = It.IsRef<int>(v => v > 4);
-		string expectedResult = "It.IsRef<int>(v => v > 4)";
-
-		string? result = sut.ToString();
-
-		await That(result).IsEqualTo(expectedResult);
-	}
-
-	[Test]
-	public async Task ToString_WithRefParameterMatcherPredicateAndCallback_ShouldDescribeTheMatcher()
-	{
-		IRefParameter<int> sut = It.IsRef<int>(v => v > 4, v => v * 5);
-		string expectedResult = "It.IsRef<int>(v => v > 4, v => v * 5)";
-
-		string? result = sut.ToString();
-
-		await That(result).IsEqualTo(expectedResult);
-	}
-
-	[Test]
 	public async Task ToString_ShouldReturnTheSetupValue()
 	{
 		string expectedResult = Guid.NewGuid().ToString();
@@ -478,6 +435,28 @@ public sealed partial class SetupMethodTests
 		await That(Act).Throws<MockNotSetupException>()
 			.WithMessage(
 				"The method 'global::Mockolate.Tests.MockMethods.SetupMethodTests.IMethodService.MyIntMethodWithoutParameters()' was invoked without prior setup.");
+	}
+
+	[Test]
+	[Arguments(true)]
+	[Arguments(false)]
+	public async Task VoidMethod_WhenNotSetup_ShouldThrowMockNotSetupExceptionOnlyIfConfigured(
+		bool throwWhenNotSetup)
+	{
+		MockTests.IMyService sut = MockTests.IMyService.CreateMock(MockBehavior.Default with
+		{
+			ThrowWhenNotSetup = throwWhenNotSetup,
+		});
+
+		void Act()
+		{
+			sut.SetIsValid(true, null);
+		}
+
+		await That(Act).Throws<MockNotSetupException>().OnlyIf(throwWhenNotSetup)
+			.WithMessage("""
+			             The method 'global::Mockolate.Tests.Mocks.MockTests.IMyService.SetIsValid(bool, Func<bool>?)' was invoked without prior setup.
+			             """);
 	}
 
 	[Test]
