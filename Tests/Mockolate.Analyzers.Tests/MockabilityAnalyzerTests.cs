@@ -3,7 +3,7 @@ using Verifier = Mockolate.Analyzers.Tests.Verifiers.CSharpAnalyzerVerifier<Mock
 
 namespace Mockolate.Analyzers.Tests;
 
-public class MockabilityAnalyzerTests
+public sealed partial class MockabilityAnalyzerTests
 {
 	[Test]
 	public async Task WhenCreateMockIsNotInMockolateNamespace_ShouldNotBeFlagged() => await Verifier

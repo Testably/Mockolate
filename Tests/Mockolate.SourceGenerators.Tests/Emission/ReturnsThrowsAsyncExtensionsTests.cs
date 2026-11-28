@@ -2,7 +2,7 @@ using System.Threading;
 
 namespace Mockolate.SourceGenerators.Tests.Emission;
 
-public sealed class ReturnsThrowsAsyncExtensionsTests
+public sealed partial class ReturnsThrowsAsyncExtensionsTests
 {
 	[Test]
 	public async Task WithVoidMethod_ShouldNotGenerateReturnsAsyncExtensions()

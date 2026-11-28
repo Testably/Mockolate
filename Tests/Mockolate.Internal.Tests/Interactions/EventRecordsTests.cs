@@ -5,7 +5,7 @@ using Mockolate.Interactions;
 
 namespace Mockolate.Internal.Tests.Interactions;
 
-public class EventRecordsTests
+public sealed partial class EventRecordsTests
 {
 	[Test]
 	public async Task Subscribe_ShouldRecordInTheTypedBuffer()

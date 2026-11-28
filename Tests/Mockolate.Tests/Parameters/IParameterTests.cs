@@ -3,7 +3,7 @@ using Mockolate.Parameters;
 
 namespace Mockolate.Tests.Parameters;
 
-public sealed class IParameterTests
+public sealed partial class IParameterTests
 {
 	[Test]
 	public async Task WithRefStructTypeArgument_ShouldMatchTheTypedValue()

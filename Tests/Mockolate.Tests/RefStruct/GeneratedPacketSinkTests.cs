@@ -6,7 +6,7 @@ using Mockolate.Tests.TestHelpers.RefStruct;
 
 namespace Mockolate.Tests.RefStruct;
 
-public sealed class GeneratedPacketSinkTests
+public sealed partial class GeneratedPacketSinkTests
 {
 	public sealed class VoidArity1Tests
 	{
@@ -19,7 +19,7 @@ public sealed class GeneratedPacketSinkTests
 			sut.Consume(new Packet(2, []));
 			sut.Consume(new Packet(3, []));
 
-			// Ref-struct methods do not generate Verify.XXX entries — the interaction type
+			// Ref-struct methods do not generate Verify.XXX entries: the interaction type
 			// cannot carry the parameter value. Count via the IMock.MockRegistry instead.
 			int count = ((IMock)sut).MockRegistry.Interactions
 				.OfType<RefStructMethodInvocation>()
@@ -84,7 +84,7 @@ public sealed class GeneratedPacketSinkTests
 		public async Task WithPredicateOnTheSpanPayload_ShouldOnlyThrowWhenItHolds()
 		{
 			IGeneratedPacketSink sut = IGeneratedPacketSink.CreateMock();
-			// The predicate reads into the inline Span — the whole point of ref-struct mocking.
+			// The predicate reads into the inline Span, the whole point of ref-struct mocking.
 			sut.Mock.Setup.Consume(It.IsRefStruct<Packet>(p =>
 					p.Payload.Length > 0 && p.Payload[0] == 0xFF))
 				.Throws<InvalidOperationException>();
@@ -808,7 +808,7 @@ public sealed class GeneratedPacketSinkTests
 		[Test]
 		public async Task WithPredicateOnTheSpanPayload_ShouldOnlyReturnTheValueWhenItHolds()
 		{
-			// Predicate reads the inline Span on the ref-struct key — the whole point of the
+			// Predicate reads the inline Span on the ref-struct key, the whole point of the
 			// ref-struct pipeline: the payload flows through to the matcher without ever being
 			// captured in a field.
 			IGeneratedPacketLookup sut = IGeneratedPacketLookup.CreateMock();

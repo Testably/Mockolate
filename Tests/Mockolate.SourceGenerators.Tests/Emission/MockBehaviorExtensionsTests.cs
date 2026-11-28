@@ -4,7 +4,7 @@ using Mockolate.SourceGenerators.Sources;
 
 namespace Mockolate.SourceGenerators.Tests.Emission;
 
-public sealed class MockBehaviorExtensionsTests
+public sealed partial class MockBehaviorExtensionsTests
 {
 	[Test]
 	public async Task DefaultValueGenerator_WithValueTuples_ShouldEmitInlineExpressions()

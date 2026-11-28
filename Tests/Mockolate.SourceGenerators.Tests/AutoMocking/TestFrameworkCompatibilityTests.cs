@@ -13,7 +13,7 @@ namespace Mockolate.SourceGenerators.Tests.AutoMocking;
 ///     Compiles the generated <c>AutoMockArguments</c> attributes against the oldest version of each test framework that
 ///     <c>Mockolate.targets</c> generates them for, which the test projects do not use.
 /// </summary>
-public sealed class TestFrameworkCompatibilityTests
+public sealed partial class TestFrameworkCompatibilityTests
 {
 	[Test]
 	public async Task TUnit_WithOldestSupportedVersion_ShouldCompile()

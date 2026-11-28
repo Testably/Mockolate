@@ -2,7 +2,7 @@ using Mockolate.Tests.GeneratorCoverage;
 
 namespace Mockolate.Tests.GeneratorShapes;
 
-public sealed class GenericMethodOverrideTests
+public sealed partial class GenericMethodOverrideTests
 {
 	[Test]
 	public async Task Method_WithConstrainedNullableTypeParameter_ShouldBeSetUpAndVerifiable()

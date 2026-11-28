@@ -7,7 +7,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Tests.Verify;
 
-public sealed class TrackCallOrderTests
+public sealed partial class TrackCallOrderTests
 {
 	[Test]
 	public async Task Then_WithTrackedMocks_WhenInOrder_ShouldSucceed()

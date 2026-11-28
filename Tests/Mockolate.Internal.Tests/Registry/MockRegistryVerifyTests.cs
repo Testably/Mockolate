@@ -5,7 +5,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Internal.Tests.Registry;
 
-public class MockRegistryVerifyTests
+public sealed partial class MockRegistryVerifyTests
 {
 	public sealed class FailureMessageTests
 	{
@@ -352,7 +352,7 @@ public class MockRegistryVerifyTests
 		[Test]
 		public async Task VerifyMethod_With4Parameters_WhenAllMatchersMatch_ShouldCountTheInvocation()
 		{
-			// Positive case for the same slow-path lambda — the matched record must be counted.
+			// Positive case for the same slow-path lambda: the matched record must be counted.
 			MockInteractions store = new(0);
 			MockRegistry registry = new(MockBehavior.Default, store);
 
@@ -506,7 +506,7 @@ public class MockRegistryVerifyTests
 		[Test]
 		public async Task Set_WithBufferAndMatchingRecord_ShouldCountTheRecord()
 		{
-			// Pins the local Predicate body in the memberId-keyed IndexerSet overload — the
+			// Pins the local Predicate body in the memberId-keyed IndexerSet overload; the
 			// block-removal mutant would turn it into `return default;` and skip every record.
 			MockInteractions store = new(1);
 			IndexerSetterRecords<int, string> buffer = new(store, 0);

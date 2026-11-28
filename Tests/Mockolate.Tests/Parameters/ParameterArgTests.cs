@@ -4,7 +4,7 @@ using Mockolate.Parameters;
 namespace Mockolate.Tests.Parameters;
 
 // The generated ParameterArg<T> union is only emitted for this target (C# 15), so these tests exercise the real union conversions.
-public sealed class ParameterArgTests
+public sealed partial class ParameterArgTests
 {
 	[Test]
 	public async Task WithLiteralValue_ShouldConvertImplicitly()

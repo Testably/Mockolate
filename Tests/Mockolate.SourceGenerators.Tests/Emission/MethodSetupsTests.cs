@@ -2,7 +2,7 @@ using System.Threading;
 
 namespace Mockolate.SourceGenerators.Tests.Emission;
 
-public sealed class MethodSetupsTests
+public sealed partial class MethodSetupsTests
 {
 	[Test]
 	public async Task WhenMethodsHaveMoreThan4Parameters_ShouldGenerateMethodSetups()

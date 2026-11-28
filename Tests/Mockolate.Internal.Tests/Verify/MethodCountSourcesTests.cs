@@ -6,7 +6,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Internal.Tests.Verify;
 
-public class MethodCountSourcesTests
+public sealed partial class MethodCountSourcesTests
 {
 	private static readonly Func<object?, object?, string> Expectation = static (_, _) => "expectation";
 

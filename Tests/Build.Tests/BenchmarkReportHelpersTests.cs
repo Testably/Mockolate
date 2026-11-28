@@ -1,6 +1,6 @@
 namespace Build.Tests;
 
-public sealed class BenchmarkReportHelpersTests
+public sealed partial class BenchmarkReportHelpersTests
 {
 	[Test]
 	public async Task ApplyHeaderAndPrefixStripping_ShouldRemoveCommonPrefixFromDataRow()

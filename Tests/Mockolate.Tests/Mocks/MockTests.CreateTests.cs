@@ -182,7 +182,7 @@ public sealed partial class MockTests
 	///     Compile-and-create coverage for every special case in
 	///     <c>Source/Mockolate.SourceGenerators</c>. The example types in this folder
 	///     are designed so that this project compiling is itself the primary regression
-	///     gate — the source generator must successfully process every shape — and each
+	///     gate (the source generator must successfully process every shape) and each
 	///     fact below additionally proves that <c>CreateMock</c> doesn't throw at runtime.
 	/// </summary>
 	public sealed class CreateSnapshotTests

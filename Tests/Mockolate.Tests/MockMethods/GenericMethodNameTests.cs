@@ -3,7 +3,7 @@ using System.Linq;
 
 namespace Mockolate.Tests.MockMethods;
 
-public sealed class GenericMethodNameTests
+public sealed partial class GenericMethodNameTests
 {
 	[Test]
 	public async Task Interaction_WithTypeArgument_ShouldNameTheMethodWithTheTypeArgument()

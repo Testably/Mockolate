@@ -3,7 +3,7 @@ using Microsoft.CodeAnalysis.CSharp;
 
 namespace Mockolate.SourceGenerators.Tests.SpecialCases;
 
-public sealed class MethodConstrainedToTypeArgumentTests
+public sealed partial class MethodConstrainedToTypeArgumentTests
 {
 	private const string Types = """
 	                             #nullable enable

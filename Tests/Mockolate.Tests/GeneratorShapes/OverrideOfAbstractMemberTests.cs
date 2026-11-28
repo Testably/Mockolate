@@ -3,7 +3,7 @@ using Mockolate.Tests.GeneratorCoverage;
 
 namespace Mockolate.Tests.GeneratorShapes;
 
-public sealed class OverrideOfAbstractMemberTests
+public sealed partial class OverrideOfAbstractMemberTests
 {
 	[Test]
 	public async Task Event_WhenSubscribed_ShouldForwardToOverride()

@@ -2,7 +2,7 @@ using Mockolate.Internals;
 
 namespace Mockolate.Internal.Tests.Internals;
 
-public class WildcardTests
+public sealed partial class WildcardTests
 {
 	[Test]
 	[Arguments("\r\n")]

@@ -14,7 +14,7 @@ namespace Mockolate.Api.Tests;
 ///     <c>AWEXPECT_ACCEPT_SNAPSHOTS</c> set to <c>all</c> to take over the current public API surface. The changes
 ///     will become part of the pull request and will be reviewed accordingly.
 /// </summary>
-public sealed class ApiApprovalTests
+public sealed partial class ApiApprovalTests
 {
 	private static readonly string[] AssemblyNames =
 	[

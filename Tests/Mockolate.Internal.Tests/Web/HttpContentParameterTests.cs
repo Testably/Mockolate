@@ -6,7 +6,7 @@ using Mockolate.Web;
 
 namespace Mockolate.Internal.Tests.Web;
 
-public class HttpContentParameterTests
+public sealed partial class HttpContentParameterTests
 {
 	[Test]
 	public async Task WhenParameterImplementsIHttpRequestMessagePropertyParameter_ShouldUseThisMatch()

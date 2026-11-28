@@ -4,7 +4,7 @@ using Mockolate.Tests.GeneratorCoverage;
 
 namespace Mockolate.Tests.GeneratorShapes;
 
-public sealed class EqualsMembersTests
+public sealed partial class EqualsMembersTests
 {
 	[Test]
 	public async Task Equals_ShouldBeSetupAndVerifiable()

@@ -8,7 +8,7 @@ using static aweXpect.Expect;
 
 namespace Mockolate.Analyzers.Tests;
 
-public class AnalyzerHelpersTests
+public sealed partial class AnalyzerHelpersTests
 {
 	[Test]
 	public async Task WhenInvocationHasGenericNameSyntax_ShouldReturnTypeArgumentLocation()

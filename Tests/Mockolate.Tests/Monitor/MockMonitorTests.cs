@@ -4,7 +4,7 @@ using Mockolate.TestHelpers;
 
 namespace Mockolate.Tests.Monitor;
 
-public sealed class MockMonitorTests
+public sealed partial class MockMonitorTests
 {
 	[Test]
 	public async Task ClearAllInteractions_WhenMonitorIsRunning_ShouldClearTheMonitorInteractions()

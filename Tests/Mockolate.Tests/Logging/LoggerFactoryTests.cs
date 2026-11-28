@@ -7,7 +7,7 @@ using Mockolate.TestHelpers;
 
 namespace Mockolate.Tests.Logging;
 
-public sealed class LoggerFactoryTests
+public sealed partial class LoggerFactoryTests
 {
 	[Test]
 	public async Task CreateLogger_WithoutSetup_ShouldReturnOneLoggerMockPerCategory()

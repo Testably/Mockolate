@@ -218,7 +218,7 @@ public sealed partial class VerifyInvokedTests
 		await That(sut.Mock.Verify.MyMethodWithOptionalParameters(5)).Once();
 	}
 
-	public class ReturnMethodWith1ParametersTests
+	public sealed class ReturnMethodWith1ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()
@@ -255,7 +255,7 @@ public sealed partial class VerifyInvokedTests
 		}
 	}
 
-	public class ReturnMethodWith2ParametersTests
+	public sealed class ReturnMethodWith2ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()
@@ -303,7 +303,7 @@ public sealed partial class VerifyInvokedTests
 		}
 	}
 
-	public class ReturnMethodWith3ParametersTests
+	public sealed class ReturnMethodWith3ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()
@@ -363,7 +363,7 @@ public sealed partial class VerifyInvokedTests
 		}
 	}
 
-	public class ReturnMethodWith5ParametersTests
+	public sealed class ReturnMethodWith5ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()
@@ -392,7 +392,7 @@ public sealed partial class VerifyInvokedTests
 		}
 	}
 
-	public class ReturnMethodWith4ParametersTests
+	public sealed class ReturnMethodWith4ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()
@@ -464,7 +464,7 @@ public sealed partial class VerifyInvokedTests
 		}
 	}
 
-	public class VoidMethodWith1ParametersTests
+	public sealed class VoidMethodWith1ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()
@@ -478,7 +478,7 @@ public sealed partial class VerifyInvokedTests
 		}
 	}
 
-	public class VoidMethodWith2ParametersTests
+	public sealed class VoidMethodWith2ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()
@@ -492,7 +492,7 @@ public sealed partial class VerifyInvokedTests
 		}
 	}
 
-	public class VoidMethodWith3ParametersTests
+	public sealed class VoidMethodWith3ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()
@@ -506,7 +506,7 @@ public sealed partial class VerifyInvokedTests
 		}
 	}
 
-	public class VoidMethodWith4ParametersTests
+	public sealed class VoidMethodWith4ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()
@@ -520,7 +520,7 @@ public sealed partial class VerifyInvokedTests
 		}
 	}
 
-	public class VoidMethodWith5ParametersTests
+	public sealed class VoidMethodWith5ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()

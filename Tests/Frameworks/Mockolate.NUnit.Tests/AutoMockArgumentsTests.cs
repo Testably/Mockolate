@@ -8,11 +8,10 @@ using NUnit.Framework;
 using NUnit.Framework.Interfaces;
 using NUnit.Framework.Internal;
 using NUnit.Framework.Internal.Commands;
-using NUnit.Framework.Internal.ExecutionHooks;
 
 namespace Mockolate.NUnit.Tests;
 
-public sealed class AutoMockArgumentsTests
+public sealed partial class AutoMockArgumentsTests
 {
 	private static int _retries;
 
@@ -334,96 +333,5 @@ public sealed class AutoMockArgumentsTests
 	public readonly struct ConfiguredValue(int id)
 	{
 		public int Id { get; } = id;
-	}
-}
-
-/// <summary>
-///     Methods without an attribute, so that NUnit does not discover them, for which the tests build test cases.
-/// </summary>
-public static class BuildTargets
-{
-	public static void OneParameter(int id)
-	{
-	}
-
-	public static void WithClassUnderTest(int id, OrderService sut)
-	{
-	}
-
-	public static void WithFailingService(FailingService sut)
-	{
-	}
-}
-
-[TestFixture("Dark")]
-public sealed class ParameterizedFixtureTests(string type)
-{
-	[AutoMockArguments]
-	public async Task AutoMockArguments_ShouldGetTheArguments(IOrderRepository repository)
-	{
-		repository.Find(1);
-
-		await That(type).IsEqualTo("Dark");
-		await That(repository.Mock.Verify.Find(1)).Once();
-		await That(TestContext.CurrentContext.Test.FullName).IsEqualTo(
-			"Mockolate.NUnit.Tests.ParameterizedFixtureTests(\"Dark\").AutoMockArguments_ShouldGetTheArguments");
-	}
-}
-
-public enum Flavor
-{
-	Dark,
-	Milk,
-}
-
-public sealed class FailingService
-{
-	[ThreadStatic] internal static bool FailOnThisThread;
-
-	public FailingService(IOrderRepository repository)
-	{
-		Repository = repository;
-		if (FailOnThisThread)
-		{
-			FailOnThisThread = false;
-			throw new InvalidOperationException("The first creation fails.");
-		}
-	}
-
-	public IOrderRepository Repository { get; }
-}
-
-/// <summary>
-///     The innermost command of a test, which only returns a result.
-/// </summary>
-internal sealed class ResultCommand(Test test) : TestCommand(test)
-{
-	public override TestResult Execute(TestExecutionContext context)
-		=> Test.MakeTestResult();
-}
-
-/// <summary>
-///     An execution hook of NUnit 4.5 or later, which only accepts the command of the test method.
-/// </summary>
-[AttributeUsage(AttributeTargets.Method)]
-public sealed class RecordingHookAttribute : ExecutionHookAttribute
-{
-	[ThreadStatic] internal static string? LastTest;
-
-	public override void BeforeTestHook(HookData hookData)
-		=> LastTest = TestContext.CurrentContext.Test.Name;
-}
-
-/// <summary>
-///     The command of the test method as another attribute could replace it, which counts its executions.
-/// </summary>
-internal sealed class CountingTestMethodCommand(TestMethod testMethod) : TestMethodCommand(testMethod)
-{
-	public int Executions { get; private set; }
-
-	public override TestResult Execute(TestExecutionContext context)
-	{
-		Executions++;
-		return base.Execute(context);
 	}
 }

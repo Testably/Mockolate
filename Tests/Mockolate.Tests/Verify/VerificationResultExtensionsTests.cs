@@ -5,7 +5,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Tests.Verify;
 
-public class VerificationResultExtensionsTests
+public sealed partial class VerificationResultExtensionsTests
 {
 	[Test]
 	[Arguments(0, 0, true)]

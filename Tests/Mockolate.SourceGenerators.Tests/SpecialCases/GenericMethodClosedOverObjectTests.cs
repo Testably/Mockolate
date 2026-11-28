@@ -3,7 +3,7 @@ using Microsoft.CodeAnalysis.CSharp;
 
 namespace Mockolate.SourceGenerators.Tests.SpecialCases;
 
-public sealed class GenericMethodClosedOverObjectTests
+public sealed partial class GenericMethodClosedOverObjectTests
 {
 	private const string Declarations = """
 	                                    public interface IGen

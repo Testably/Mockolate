@@ -5,7 +5,7 @@ using Mockolate.Integrations.TUnit;
 
 namespace Mockolate.TUnit.Tests;
 
-public sealed class AutoMockArgumentsDefaultBehaviorTests
+public sealed partial class AutoMockArgumentsDefaultBehaviorTests
 {
 	private static readonly ConcurrentDictionary<int, byte> SeenBehaviors = new();
 	private static int _behaviorCount;

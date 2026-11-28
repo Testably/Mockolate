@@ -3,7 +3,7 @@ using Mockolate.Parameters;
 
 namespace Mockolate.Internal.Tests.Internals;
 
-public sealed class ParamsArrayParameterMatchTests
+public sealed partial class ParamsArrayParameterMatchTests
 {
 	[Test]
 	public async Task Matches_WhenLengthMatchesAndAllElementsSatisfy_ShouldReturnTrue()

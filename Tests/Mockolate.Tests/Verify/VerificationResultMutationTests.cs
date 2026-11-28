@@ -5,7 +5,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Tests.Verify;
 
-public sealed class VerificationResultMutationTests
+public sealed partial class VerificationResultMutationTests
 {
 	[Test]
 	public async Task WithTimeout_WhenMatching_ShouldMarkMatchingInteractionsAsVerified()
@@ -25,7 +25,7 @@ public sealed class VerificationResultMutationTests
 	{
 		// Pins the `_interactions.Verified(matchingInteractions);` call inside Awaitable's
 		// IVerificationResult.Verify (the records-array path). Statement-removal would skip the
-		// bookkeeping and leave the matching record in the unverified set — but the predicate
+		// bookkeeping and leave the matching record in the unverified set, but the predicate
 		// still returns true, so the failure surfaces only via GetUnverifiedInteractions().
 		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
 		sut.Dispense("Dark", 1);

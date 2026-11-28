@@ -5,7 +5,7 @@ using Mockolate.Setup;
 
 namespace Mockolate.Internal.Tests.Setup;
 
-public partial class MockSetupsTests
+public sealed partial class MockSetupsTests
 {
 	[Test]
 	public async Task EventSetup_ToString_ShouldReturnEventName()

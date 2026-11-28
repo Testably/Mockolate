@@ -1,6 +1,6 @@
 ﻿namespace Mockolate.Tests.Mocks;
 
-public sealed class ProtectedMockTests
+public sealed partial class ProtectedMockTests
 {
 	[Test]
 	public async Task Event_ShouldSupportRaisingAndVerification()

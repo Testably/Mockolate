@@ -5,7 +5,7 @@ using Mockolate.Setup;
 
 namespace Mockolate.Internal.Tests.Registry;
 
-public sealed class MockRegistrySetupSnapshotTests
+public sealed partial class MockRegistrySetupSnapshotTests
 {
 	private static PropertySetup?[]? GetPropertySnapshotTable(MockRegistry registry)
 	{

@@ -3,7 +3,7 @@ using Mockolate.Tests.GeneratorCoverage;
 
 namespace Mockolate.Tests.GeneratorShapes;
 
-public sealed class MethodConstrainedToClassTypeArgumentTests
+public sealed partial class MethodConstrainedToClassTypeArgumentTests
 {
 	[Test]
 	public async Task WhenClosedOverAClass_ShouldInvokeSetupsAndBeVerifiable()

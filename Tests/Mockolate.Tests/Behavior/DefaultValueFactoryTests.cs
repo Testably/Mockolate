@@ -1,6 +1,6 @@
 namespace Mockolate.Tests.Behavior;
 
-public sealed class DefaultValueFactoryTests
+public sealed partial class DefaultValueFactoryTests
 {
 	[Test]
 	public async Task CanGenerateValue_ShouldFallbackToFalse()

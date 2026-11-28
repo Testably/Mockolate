@@ -4,7 +4,7 @@ using Mockolate.Setup;
 
 namespace Mockolate.Internal.Tests.Interactions;
 
-public sealed class IndexerAccessTests
+public sealed partial class IndexerAccessTests
 {
 	[Test]
 	public async Task StoreValue_OnIndexerGetterAccess1_ShouldGetOrAddTheChildForTheKey()
@@ -300,7 +300,7 @@ public sealed class IndexerAccessTests
 	public async Task TryFindStoredValue_OnIndexerSetterAccess2_WhenFirstDispatchReturnsNull_ShouldReturnFalse()
 	{
 		// Pins the second `if (s is null) { return null; }` guard inside
-		// IndexerSetterAccess<T1, T2, TValue>.TraverseStorage — the one after Parameter1's
+		// IndexerSetterAccess<T1, T2, TValue>.TraverseStorage: the one after Parameter1's
 		// GetChildDispatch returns null. With the body removed, the next line dereferences
 		// null `s` for Parameter2's dispatch and throws NRE.
 		NullAfterStorage storage = new(1);

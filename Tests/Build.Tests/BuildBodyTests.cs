@@ -2,7 +2,7 @@ using System.Linq;
 
 namespace Build.Tests;
 
-public sealed class BuildBodyTests
+public sealed partial class BuildBodyTests
 {
 	[Test]
 	public async Task ShouldDropConfiguredColumnsFromHeaderAndDataRows()

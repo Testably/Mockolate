@@ -5,7 +5,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Tests.Verify;
 
-public sealed class UnionVerifyMessageTests
+public sealed partial class UnionVerifyMessageTests
 {
 	[Test]
 	[Arguments(true)]

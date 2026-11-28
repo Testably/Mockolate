@@ -8,9 +8,9 @@ namespace Mockolate.SourceGenerators.Tests.Incrementality;
 ///     Direct coverage for the <c>Equals</c>/<c>GetHashCode</c> implementations on
 ///     <see cref="RefStructAggregate" /> and <see cref="NamedMock" />. Roslyn's incremental
 ///     generator pipeline does invoke these (during cache lookup), but coverage instrumentation
-///     of those internal Roslyn calls is unreliable — these unit tests pin the contract.
+///     of those internal Roslyn calls is unreliable; these unit tests pin the contract.
 /// </summary>
-public sealed class MockGeneratorEqualityTests
+public sealed partial class MockGeneratorEqualityTests
 {
 	public sealed class LoggerMockNamesTests
 	{

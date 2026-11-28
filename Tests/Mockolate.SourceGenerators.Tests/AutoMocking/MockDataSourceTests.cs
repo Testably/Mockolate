@@ -10,7 +10,7 @@ using Mockolate.SourceGenerators.Tests.TestHelpers;
 
 namespace Mockolate.SourceGenerators.Tests.AutoMocking;
 
-public sealed class MockDataSourceTests
+public sealed partial class MockDataSourceTests
 {
 	private const string DataAttribute = """
 	                                     namespace MyCode

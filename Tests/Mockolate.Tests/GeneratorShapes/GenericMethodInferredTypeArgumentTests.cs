@@ -4,7 +4,7 @@ using Mockolate.Tests.GeneratorCoverage;
 
 namespace Mockolate.Tests.GeneratorShapes;
 
-public sealed class GenericMethodInferredTypeArgumentTests
+public sealed partial class GenericMethodInferredTypeArgumentTests
 {
 	[Test]
 	public async Task WithMatcher_ShouldSetUpTheMethodForTheTypeArgumentOfTheMatcher()

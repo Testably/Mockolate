@@ -7,7 +7,7 @@ using Mockolate.Setup;
 
 namespace Mockolate.Internal.Tests.Registry;
 
-public sealed class MockRegistrySnapshotRetrievalTests
+public sealed partial class MockRegistrySnapshotRetrievalTests
 {
 	private static MethodInfo GetMethodInfo()
 		=> typeof(MockRegistrySnapshotRetrievalTests).GetMethod(nameof(GetMethodInfo),

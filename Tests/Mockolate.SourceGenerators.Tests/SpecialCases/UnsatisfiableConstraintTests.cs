@@ -4,7 +4,7 @@ using Microsoft.CodeAnalysis.CSharp;
 
 namespace Mockolate.SourceGenerators.Tests.SpecialCases;
 
-public sealed class UnsatisfiableConstraintTests
+public sealed partial class UnsatisfiableConstraintTests
 {
 	[Test]
 	[Arguments("class, T", "int", "object", LanguageVersion.CSharp14)]

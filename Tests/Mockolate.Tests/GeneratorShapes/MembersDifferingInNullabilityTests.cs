@@ -4,7 +4,7 @@ using Mockolate.Tests.GeneratorCoverage;
 
 namespace Mockolate.Tests.GeneratorShapes;
 
-public sealed class MembersDifferingInNullabilityTests
+public sealed partial class MembersDifferingInNullabilityTests
 {
 	[Test]
 	public async Task Method_ShouldSetUpAndVerifyEachInterfaceSeparately()

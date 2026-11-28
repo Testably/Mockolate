@@ -9,7 +9,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Internal.Tests.Verify;
 
-public class VerificationResultTests
+public sealed partial class VerificationResultTests
 {
 	private static MethodRecords InstallMethod(MockInteractions store, int memberId)
 		=> new MethodRecords(store, memberId);
@@ -205,7 +205,7 @@ public class VerificationResultTests
 		{
 			// Pins the `_useCountAll ? CountAll() : Count()` conditional in Awaitable.VerifyCount.
 			// Buffer holds 3 records, the matcher accepts only 1 of them, AnyParameters() flips
-			// _useCountAll = true. With the original code, CountAll()=3 satisfies Exactly(3) — but
+			// _useCountAll = true. With the original code, CountAll()=3 satisfies Exactly(3), but
 			// here we assert against Exactly(1), which is the *filtered* count: only the false-branch
 			// (Count()) of the mutated conditional satisfies it synchronously, then short-circuits
 			// before the async loop can re-evaluate via the unmutated CountAll().
@@ -329,7 +329,7 @@ public class VerificationResultTests
 		public async Task WithRecordsWithoutCountSource_ShouldKeepTheRecords()
 		{
 			// The buffer-only IgnoreParameters constructor is wired with no fast source. Map must
-			// take the buffer-preserving branch — if it slips into the simple constructor, the next
+			// take the buffer-preserving branch; if it slips into the simple constructor, the next
 			// CollectMatching falls back to a global Where over _interactions, which would pick up
 			// records from OTHER buffers that satisfy the (un-name-filtered) predicate.
 			MockInteractions store = new(2);

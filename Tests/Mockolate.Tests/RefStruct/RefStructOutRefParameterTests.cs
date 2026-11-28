@@ -17,7 +17,7 @@ namespace Mockolate.Tests.RefStruct;
 ///     Ref struct values cannot survive an <c>await</c> boundary, so each test captures
 ///     <see cref="GeneratorCoverage.Packet.Id" /> into an int before awaiting the assertion.
 /// </remarks>
-public sealed class RefStructOutRefParameterTests
+public sealed partial class RefStructOutRefParameterTests
 {
 	[Test]
 	public async Task OutRefStruct_WithIsOut_ShouldAssignTheFactoryValue()

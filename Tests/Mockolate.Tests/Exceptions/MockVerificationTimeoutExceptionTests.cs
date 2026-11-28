@@ -3,7 +3,7 @@ using Mockolate.Exceptions;
 
 namespace Mockolate.Tests.Exceptions;
 
-public class MockVerificationTimeoutExceptionTests
+public sealed partial class MockVerificationTimeoutExceptionTests
 {
 	[Test]
 	public async Task WithoutTimeout_ShouldHaveTimedOutMessage()

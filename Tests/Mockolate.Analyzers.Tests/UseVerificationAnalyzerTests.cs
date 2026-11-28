@@ -3,7 +3,7 @@ using Verifier = Mockolate.Analyzers.Tests.Verifiers.CSharpAnalyzerVerifier<Mock
 
 namespace Mockolate.Analyzers.Tests;
 
-public class UseVerificationAnalyzerTests
+public sealed partial class UseVerificationAnalyzerTests
 {
 	[Test]
 	public async Task WhenIgnoreParametersResultIsNotUsed_ShouldBeFlagged() => await Verifier

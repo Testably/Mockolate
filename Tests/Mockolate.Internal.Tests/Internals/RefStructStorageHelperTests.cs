@@ -3,7 +3,7 @@ using Mockolate.Setup;
 
 namespace Mockolate.Internal.Tests.Internals;
 
-public sealed class RefStructStorageHelperTests
+public sealed partial class RefStructStorageHelperTests
 {
 	[Test]
 	public async Task TryResolveKey_WithNullProjectionAndNullRawKey_ShouldReturnFalse()

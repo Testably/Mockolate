@@ -2,7 +2,7 @@ using Microsoft.CodeAnalysis.CSharp;
 
 namespace Mockolate.SourceGenerators.Tests.SpecialCases;
 
-public sealed class MembersHidingOtherKindTests
+public sealed partial class MembersHidingOtherKindTests
 {
 	private static readonly LanguageVersion[] LanguageVersions =
 	[

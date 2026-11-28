@@ -7,7 +7,7 @@ using Mockolate.Parameters;
 
 namespace Mockolate.Internal.Tests.Internals;
 
-public class MemberRecordsTests
+public sealed partial class MemberRecordsTests
 {
 	[Test]
 	public async Task Clear_WithManyRecords_ShouldResetTheCountAndAllowRefill()

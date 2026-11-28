@@ -3,7 +3,7 @@ using Mockolate.Tests.GeneratorCoverage;
 
 namespace Mockolate.Tests.GeneratorShapes;
 
-public sealed class NullableMethodTypeParameterTests
+public sealed partial class NullableMethodTypeParameterTests
 {
 	[Test]
 	public async Task Method_WithConstrainedTypeParameter_ShouldInvokeSetups()

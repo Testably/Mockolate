@@ -2,7 +2,7 @@
 
 namespace Mockolate.Internal.Tests.Internals;
 
-public sealed class StringExtensionsTests
+public sealed partial class StringExtensionsTests
 {
 	[Test]
 	public async Task SubstringAfterLast_WhenNameContainsMultipleDots_ShouldUseLastOccurrence()

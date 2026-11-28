@@ -9,7 +9,7 @@ using Mockolate.SourceGenerators.Internals;
 
 namespace Mockolate.SourceGenerators.Tests.AutoMocking;
 
-public sealed class AutoMockDiscoveryCacheTests
+public sealed partial class AutoMockDiscoveryCacheTests
 {
 	private static readonly CSharpParseOptions ParseOptions = new(LanguageVersion.CSharp14);
 

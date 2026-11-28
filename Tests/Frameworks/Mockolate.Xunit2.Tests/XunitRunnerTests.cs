@@ -5,7 +5,7 @@ using Xunit.Runners;
 
 namespace Mockolate.Xunit2.Tests;
 
-public sealed class XunitRunnerTests
+public sealed partial class XunitRunnerTests
 {
 	private static readonly TimeSpan Timeout = TimeSpan.FromMinutes(1);
 

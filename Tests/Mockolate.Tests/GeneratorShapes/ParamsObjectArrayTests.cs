@@ -5,7 +5,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Tests.GeneratorShapes;
 
-public sealed class ParamsObjectArrayTests
+public sealed partial class ParamsObjectArrayTests
 {
 	[Test]
 	public async Task WithArrayMatcher_ShouldMatchTheWholeArray()

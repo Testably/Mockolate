@@ -3,7 +3,7 @@ using Mockolate.SourceGenerators.Tests.TestHelpers;
 
 namespace Mockolate.SourceGenerators.Tests.SpecialCases;
 
-public sealed class ConstructorDependencyTests
+public sealed partial class ConstructorDependencyTests
 {
 	[Test]
 	public async Task ClassWithDependencies_ShouldGenerateTheMocksOfTheDependencies()

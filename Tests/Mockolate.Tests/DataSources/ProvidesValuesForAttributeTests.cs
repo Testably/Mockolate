@@ -2,7 +2,7 @@ using System.Reflection;
 
 namespace Mockolate.Tests.DataSources;
 
-public sealed class ProvidesValuesForAttributeTests
+public sealed partial class ProvidesValuesForAttributeTests
 {
 	[Test]
 	public async Task Types_ShouldBeTheGivenTypes()

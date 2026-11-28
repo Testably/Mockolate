@@ -6,7 +6,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Internal.Tests.Registry;
 
-public class TypedVerifyFastPathTests
+public sealed partial class TypedVerifyFastPathTests
 {
 	[Test]
 	public async Task IndexerGot_WithMemberIdAndBuffer_ShouldCountTheRecordsAndDescribeTheExpectation()

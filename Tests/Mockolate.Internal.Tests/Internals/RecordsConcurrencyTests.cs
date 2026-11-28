@@ -4,7 +4,7 @@ using Mockolate.Parameters;
 
 namespace Mockolate.Internal.Tests.Internals;
 
-public class RecordsConcurrencyTests
+public sealed partial class RecordsConcurrencyTests
 {
 	[Test]
 	public async Task MethodRecords1_ConcurrentAppend_ShouldRecordAllInteractions(CancellationToken cancellationToken)

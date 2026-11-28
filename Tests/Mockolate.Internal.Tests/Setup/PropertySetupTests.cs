@@ -5,7 +5,7 @@ using Mockolate.Setup;
 
 namespace Mockolate.Internal.Tests.Setup;
 
-public sealed class PropertySetupTests
+public sealed partial class PropertySetupTests
 {
 	[Test]
 	public async Task AutoInitializeWith_WhenAlreadyInitialized_ShouldNotOverwriteValue()

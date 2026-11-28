@@ -5,7 +5,7 @@ using Xunit;
 
 namespace Mockolate.Xunit.Tests;
 
-public sealed class AutoMockArgumentsTests
+public sealed partial class AutoMockArgumentsTests
 {
 	[ModuleInitializer]
 	internal static void Configure()

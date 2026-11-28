@@ -13,7 +13,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Internal.Tests.Registry;
 
-public sealed class MockRegistryTests
+public sealed partial class MockRegistryTests
 {
 	private static MethodInfo GetMethodInfo()
 		=> typeof(MockRegistryTests).GetMethod(nameof(GetMethodInfo),
@@ -1284,7 +1284,7 @@ public sealed class MockRegistryTests
 			// Pins the `string.IsNullOrEmpty(Scenario)` scenario guard around the int-keyed
 			// snapshot lookup in SetProperty. Negation, `Scenario != null`, and
 			// `Scenario != ""` mutations all flip whether the hot path runs when a scenario
-			// is active — and would write to the wrong (default-scope) PropertySetup. Verified
+			// is active, and would write to the wrong (default-scope) PropertySetup. Verified
 			// by reading the value back through GetProperty (which routes to the scenario
 			// setup via its cold path) and asserting the new value made it.
 			MockRegistry registry = new(MockBehavior.Default, new MockInteractions(0));

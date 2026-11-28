@@ -3,7 +3,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Tests.Verify;
 
-public sealed class ParamsValuesFailureMessageTests
+public sealed partial class ParamsValuesFailureMessageTests
 {
 	[Test]
 	public async Task WithOneParameter_ShouldListTheValues()

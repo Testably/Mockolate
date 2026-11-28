@@ -8,7 +8,7 @@ public sealed partial class SetupMethodTests
 {
 	public sealed class CallbackTests
 	{
-		public class ReturnMethodWith0ParametersTests
+		public sealed class ReturnMethodWith0ParametersTests
 		{
 			[Test]
 			public async Task WhenInvoked_ShouldExecuteTheCallback()
@@ -263,7 +263,7 @@ public sealed partial class SetupMethodTests
 			}
 		}
 
-		public class ReturnMethodWith1ParametersTests
+		public sealed class ReturnMethodWith1ParametersTests
 		{
 			[Test]
 			public async Task WhenInvoked_ShouldExecuteTheCallback()
@@ -594,7 +594,7 @@ public sealed partial class SetupMethodTests
 			}
 		}
 
-		public class ReturnMethodWith2ParametersTests
+		public sealed class ReturnMethodWith2ParametersTests
 		{
 			[Test]
 			public async Task WhenInvoked_ShouldExecuteTheCallback()
@@ -903,7 +903,7 @@ public sealed partial class SetupMethodTests
 			}
 		}
 
-		public class ReturnMethodWith3ParametersTests
+		public sealed class ReturnMethodWith3ParametersTests
 		{
 			[Test]
 			public async Task WhenInvoked_ShouldExecuteTheCallback()
@@ -1224,7 +1224,7 @@ public sealed partial class SetupMethodTests
 			}
 		}
 
-		public class ReturnMethodWith4ParametersTests
+		public sealed class ReturnMethodWith4ParametersTests
 		{
 			[Test]
 			public async Task WhenInvoked_ShouldExecuteTheCallback()
@@ -1554,7 +1554,7 @@ public sealed partial class SetupMethodTests
 			}
 		}
 
-		public class ReturnMethodWith5ParametersTests
+		public sealed class ReturnMethodWith5ParametersTests
 		{
 			[Test]
 			public async Task WithAnyParameters_WhenInvoked_ShouldExecuteTheCallback()
@@ -1951,7 +1951,7 @@ public sealed partial class SetupMethodTests
 			}
 		}
 
-		public class VoidMethodWith0ParametersTests
+		public sealed class VoidMethodWith0ParametersTests
 		{
 			[Test]
 			public async Task WhenInvoked_ShouldExecuteTheCallback()
@@ -2202,7 +2202,7 @@ public sealed partial class SetupMethodTests
 			}
 		}
 
-		public class VoidMethodWith1ParametersTests
+		public sealed class VoidMethodWith1ParametersTests
 		{
 			[Test]
 			public async Task WhenInvoked_ShouldExecuteTheCallback()
@@ -2498,7 +2498,7 @@ public sealed partial class SetupMethodTests
 			}
 		}
 
-		public class VoidMethodWith2ParametersTests
+		public sealed class VoidMethodWith2ParametersTests
 		{
 			[Test]
 			public async Task WhenInvoked_ShouldExecuteTheCallback()
@@ -2806,7 +2806,7 @@ public sealed partial class SetupMethodTests
 			}
 		}
 
-		public class VoidMethodWith3ParametersTests
+		public sealed class VoidMethodWith3ParametersTests
 		{
 			[Test]
 			public async Task WhenInvoked_ShouldExecuteTheCallback()
@@ -3126,7 +3126,7 @@ public sealed partial class SetupMethodTests
 			}
 		}
 
-		public class VoidMethodWith4ParametersTests
+		public sealed class VoidMethodWith4ParametersTests
 		{
 			[Test]
 			public async Task WhenInvoked_ShouldExecuteTheCallback()
@@ -3455,7 +3455,7 @@ public sealed partial class SetupMethodTests
 			}
 		}
 
-		public class VoidMethodWith5ParametersTests
+		public sealed class VoidMethodWith5ParametersTests
 		{
 			[Test]
 			public async Task WithAnyParameters_WhenInvoked_ShouldExecuteTheCallback()

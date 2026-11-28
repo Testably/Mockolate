@@ -6,7 +6,7 @@ using Mockolate.Tests.GeneratorCoverage;
 
 namespace Mockolate.Tests.Logging;
 
-public sealed class LoggerClassTests
+public sealed partial class LoggerClassTests
 {
 	[Test]
 	public async Task AbstractLogger_WithoutSetup_ShouldBeEnabled()

@@ -11,11 +11,11 @@ namespace Mockolate.Internal.Tests.Setup;
 ///     exercise the internal <c>StoreValue</c> / <c>TryGetStoredValue</c> surface that the
 ///     end-to-end tests in <c>Mockolate.Tests</c> cannot reach.
 /// </summary>
-public sealed class RefStructProjectionStorageTests
+public sealed partial class RefStructProjectionStorageTests
 {
 	/// <summary>
 	///     Local ref struct used instead of the test-project <c>Packet</c> (which lives in
-	///     <c>Mockolate.Tests</c> — not referenced from this project).
+	///     <c>Mockolate.Tests</c>, not referenced from this project).
 	/// </summary>
 	private readonly ref struct Key(int id)
 	{

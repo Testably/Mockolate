@@ -5,7 +5,7 @@ using Microsoft.CodeAnalysis.CSharp;
 
 namespace Mockolate.SourceGenerators.Tests.SpecialCases;
 
-public sealed class DynamicTypeArgumentTests
+public sealed partial class DynamicTypeArgumentTests
 {
 	private const string Types = """
 	                             #nullable enable

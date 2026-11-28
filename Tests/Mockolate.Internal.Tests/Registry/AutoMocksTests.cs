@@ -1,6 +1,6 @@
 namespace Mockolate.Internal.Tests.Registry;
 
-public sealed class AutoMocksTests
+public sealed partial class AutoMocksTests
 {
 	[Test]
 	public async Task AutoMockFactoryOfAnotherAssembly_WhenSkippingAutoMocking_ShouldNotCreateAutoMocks()

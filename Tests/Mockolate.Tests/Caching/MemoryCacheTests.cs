@@ -8,7 +8,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Tests.Caching;
 
-public sealed class MemoryCacheTests
+public sealed partial class MemoryCacheTests
 {
 	[Test]
 	public async Task Get_WhenCalledAfterSet_ShouldReturnStoredValue()

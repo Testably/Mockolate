@@ -2,7 +2,7 @@ using Mockolate.Tests.GeneratorCoverage;
 
 namespace Mockolate.Tests.GeneratorShapes;
 
-public sealed class EnumDefaultValuesTests
+public sealed partial class EnumDefaultValuesTests
 {
 	[Test]
 	public async Task Method_WithOmittedNegativeEnumArgument_ShouldUseTheDeclaredDefault()

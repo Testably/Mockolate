@@ -18,7 +18,7 @@ namespace Mockolate.Analyzers.Tests;
 ///     verifier overload. All other failure modes (out/ref ref-struct params, non-span ref-struct
 ///     returns, ref-struct-keyed indexers, delegates, inheritance) are covered below.
 /// </remarks>
-public class MockabilityAnalyzerRefStructTests
+public sealed partial class MockabilityAnalyzerRefStructTests
 {
 	[Test]
 	public async Task WithRefReadonlySpanParameter_WhenLanguageVersionIsBelowCSharp13_ShouldBeFlagged() => await Verifier

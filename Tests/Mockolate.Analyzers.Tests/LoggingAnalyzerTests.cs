@@ -5,7 +5,7 @@ using Verifier = Mockolate.Analyzers.Tests.Verifiers.CSharpAnalyzerVerifier<Mock
 
 namespace Mockolate.Analyzers.Tests;
 
-public class LoggingAnalyzerTests
+public sealed partial class LoggingAnalyzerTests
 {
 	private const string Prefix = """
 	                              #nullable enable

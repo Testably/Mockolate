@@ -6,7 +6,7 @@ using Mockolate.Setup;
 
 namespace Mockolate.Internal.Tests.Registry;
 
-public sealed class MockRegistryScenarioTests
+public sealed partial class MockRegistryScenarioTests
 {
 	[Test]
 	public async Task ApplyIndexerGetter_WithLazyDefaultAndSetup_ShouldReturnTheResultOfTheSetup()

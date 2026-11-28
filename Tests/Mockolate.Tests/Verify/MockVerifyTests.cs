@@ -3,7 +3,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Tests.Verify;
 
-public class MockVerifyTests
+public sealed partial class MockVerifyTests
 {
 	[Test]
 	public async Task ThatAllInteractionsAreVerified_WhenCalledRepeatedly_ShouldReflectTheLatestInteractions()

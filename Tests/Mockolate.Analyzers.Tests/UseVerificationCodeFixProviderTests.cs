@@ -4,7 +4,7 @@ using Verifier = Mockolate.Analyzers.Tests.Verifiers.CSharpCodeFixVerifier<Mocko
 
 namespace Mockolate.Analyzers.Tests;
 
-public class UseVerificationCodeFixProviderTests
+public sealed partial class UseVerificationCodeFixProviderTests
 {
 	[Test]
 	public async Task ShouldAppendAtLeastOnce() => await Verifier.VerifyCodeFixAsync(

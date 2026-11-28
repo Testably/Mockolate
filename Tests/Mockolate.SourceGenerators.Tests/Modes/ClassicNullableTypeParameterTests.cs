@@ -3,7 +3,7 @@ using Microsoft.CodeAnalysis.CSharp;
 
 namespace Mockolate.SourceGenerators.Tests.Modes;
 
-public sealed class ClassicNullableTypeParameterTests
+public sealed partial class ClassicNullableTypeParameterTests
 {
 	[Test]
 	public async Task MethodTypeParameter_WithConstraint_ShouldSetUpAndVerify()

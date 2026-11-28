@@ -3,7 +3,7 @@ using Mockolate.Tests.Mocks;
 
 namespace Mockolate.Tests.MockProperties;
 
-public sealed class VerifyGotTests
+public sealed partial class VerifyGotTests
 {
 	[Test]
 	public async Task ShouldIncreaseInvocationCountOfGetter()

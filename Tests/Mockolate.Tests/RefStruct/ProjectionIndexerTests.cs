@@ -12,7 +12,7 @@ namespace Mockolate.Tests.RefStruct;
 ///     write-then-read correlation: values set via the setter are stored keyed by the projected
 ///     scalar and returned by subsequent reads of any key that projects to the same scalar.
 /// </summary>
-public sealed class ProjectionIndexerTests
+public sealed partial class ProjectionIndexerTests
 {
 	public sealed class EndToEndTests
 	{
@@ -52,7 +52,7 @@ public sealed class ProjectionIndexerTests
 
 			sut[new Packet(1, [])] = "first";
 			byte[] bytes = [0x01, 0x02];
-			// Different ref-struct (payload differs) but same projected id — overwrites.
+			// Different ref-struct (payload differs) but same projected id: overwrites.
 			sut[new Packet(1, bytes)] = "second";
 
 			string v = sut[new Packet(1, [])];
@@ -135,7 +135,7 @@ public sealed class ProjectionIndexerTests
 		public async Task SetterOnlyIndexer_WithProjection_ShouldPassTheValueToTheOnSetCallback()
 		{
 			// IGeneratedPacketSetter exposes only a setter. Writing via a projection matcher
-			// must not fail, but there is no getter to read the value back from — the matcher
+			// must not fail, but there is no getter to read the value back from; the matcher
 			// was asked for correlation but there's no companion getter.
 			IGeneratedPacketSetter sut = IGeneratedPacketSetter.CreateMock();
 			string? captured = null;
@@ -204,7 +204,7 @@ public sealed class ProjectionIndexerTests
 		[Test]
 		public async Task With5KeysAndProjections_WhenWritten_ShouldReturnTheValueForMatchingKeys()
 		{
-			// Exercises the generator-emitted arity 5+ RefStructIndexerSetup class — three
+			// Exercises the generator-emitted arity 5+ RefStructIndexerSetup class: three
 			// ref-struct slots with projections interleaved with two non-ref-struct slots.
 			IBigPacketStore5 sut = IBigPacketStore5.CreateMock();
 			sut.Mock.Setup[

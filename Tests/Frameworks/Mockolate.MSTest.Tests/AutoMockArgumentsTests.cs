@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Mockolate.Exceptions;
@@ -13,7 +12,7 @@ using Mockolate.Integrations.MSTest;
 namespace Mockolate.MSTest.Tests;
 
 [TestClass]
-public sealed class AutoMockArgumentsTests
+public sealed partial class AutoMockArgumentsTests
 {
 	private static int _retries;
 	private static IOrderRepository? _firstRepository;
@@ -221,25 +220,4 @@ public sealed class AutoMockArgumentsTests
 	{
 		public int Id { get; } = id;
 	}
-}
-
-/// <summary>
-///     Methods without a data source, so that MSTest does not run them, for which the tests create the arguments.
-/// </summary>
-public static class DataTargets
-{
-	public static void OneParameter(int id)
-	{
-	}
-}
-
-/// <summary>
-///     Configures the arguments like the documentation recommends, in a module initializer of its own.
-/// </summary>
-internal static class MockolateConfiguration
-{
-	[ModuleInitializer]
-	internal static void Configure()
-		=> AutoMockArgumentsAttribute.DefaultBehavior =
-			() => MockBehavior.Default.WithDefaultValueFor(() => new AutoMockArgumentsTests.ConfiguredValue(42));
 }

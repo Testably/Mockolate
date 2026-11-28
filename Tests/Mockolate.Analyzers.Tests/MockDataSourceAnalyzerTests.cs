@@ -4,7 +4,7 @@ using Verifier = Mockolate.Analyzers.Tests.Verifiers.CSharpAnalyzerVerifier<Mock
 
 namespace Mockolate.Analyzers.Tests;
 
-public class MockDataSourceAnalyzerTests
+public sealed partial class MockDataSourceAnalyzerTests
 {
 	private const string TypeArgumentReason =
 		"a type argument or array element is obsolete, experimental, a ref struct, a pointer, nested in a generic type or an interface with static abstract members";

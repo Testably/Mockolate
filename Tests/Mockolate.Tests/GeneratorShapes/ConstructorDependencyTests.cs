@@ -5,7 +5,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Tests.GeneratorShapes;
 
-public sealed class ConstructorDependencyTests
+public sealed partial class ConstructorDependencyTests
 {
 	[Test]
 	public async Task CreateMock_WithConstructorDependencies_ShouldMockThemAndUseTheDefaults()

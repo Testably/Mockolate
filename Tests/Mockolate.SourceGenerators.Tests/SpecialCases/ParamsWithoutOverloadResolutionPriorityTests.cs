@@ -4,7 +4,7 @@ using Microsoft.CodeAnalysis.CSharp;
 
 namespace Mockolate.SourceGenerators.Tests.SpecialCases;
 
-public sealed class ParamsWithoutOverloadResolutionPriorityTests
+public sealed partial class ParamsWithoutOverloadResolutionPriorityTests
 {
 	private const string Declarations = """
 	                                    public interface IParams

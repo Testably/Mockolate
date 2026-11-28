@@ -4,7 +4,7 @@ using Mockolate.Tests.GeneratorCoverage;
 
 namespace Mockolate.Tests.GeneratorShapes;
 
-public sealed class MembersHidingOtherKindTests
+public sealed partial class MembersHidingOtherKindTests
 {
 	[Test]
 	public async Task Property_WithHiddenToStringMethod_ShouldSetUpAndVerifyBothMembers()

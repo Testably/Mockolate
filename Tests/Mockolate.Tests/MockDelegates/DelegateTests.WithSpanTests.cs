@@ -2,7 +2,7 @@
 
 namespace Mockolate.Tests.MockDelegates;
 
-public partial class DelegateTests
+public sealed partial class DelegateTests
 {
 	public sealed class WithSpanTests
 	{

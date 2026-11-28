@@ -7,7 +7,7 @@ using Mockolate.SourceGenerators.Entities;
 
 namespace Mockolate.SourceGenerators.Tests.Incrementality;
 
-public class PropertyEqualityComparerTests
+public sealed partial class PropertyEqualityComparerTests
 {
 	[Test]
 	public async Task WhenBothPropertiesAreNull_ShouldReturnTrue()
