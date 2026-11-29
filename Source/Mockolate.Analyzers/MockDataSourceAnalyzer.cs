@@ -272,10 +272,28 @@ isEnabledByDefault: true,
 	}
 
 	/// <summary>
-	///     The types of the <c>[ProvidesValuesFor]</c> attribute of the <paramref name="provider" /> or its nearest base
-	///     class, or <see langword="null" /> when it has none, names no type or does not bind, so that any type is allowed.
+	///     The <c>T</c> of each <c>IParameterValueProvider&lt;T&gt;</c> that the <paramref name="provider" /> implements and
+	///     the types of its <c>[ProvidesValuesFor]</c> attribute, or <see langword="null" /> when it has neither, so that any
+	///     type is allowed.
 	/// </summary>
 	private static ITypeSymbol[]? GetProvidedTypes(INamedTypeSymbol provider)
+	{
+		ITypeSymbol[] typedValues = provider.AllInterfaces
+			.Where(@interface => @interface is { Name: "IParameterValueProvider", Arity: 1, } &&
+			                     AnalyzerHelpers.IsMockolateNamespace(@interface.ContainingNamespace))
+			.Select(@interface => @interface.TypeArguments[0])
+			.ToArray();
+		ITypeSymbol[]? declared = GetDeclaredProvidedTypes(provider);
+		return typedValues.Length == 0 && declared is null
+			? null
+			: [..typedValues, ..declared ?? [],];
+	}
+
+	/// <summary>
+	///     The types of the <c>[ProvidesValuesFor]</c> attribute of the <paramref name="provider" /> or its nearest base
+	///     class, or <see langword="null" /> when it has none, names no type or does not bind.
+	/// </summary>
+	private static ITypeSymbol[]? GetDeclaredProvidedTypes(INamedTypeSymbol provider)
 	{
 		for (INamedTypeSymbol? type = provider; type is not null; type = type.BaseType)
 		{

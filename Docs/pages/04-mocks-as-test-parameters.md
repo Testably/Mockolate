@@ -222,6 +222,17 @@ public async Task GetPrice_ShouldApplyTheDiscount(ChocolateCashier sut, IChocola
 - `[ProvidesValuesFor]` declares the types of the values. It is optional, but without it the analyzer cannot check the parameter type. An attribute that serves several types lists them all, e.g. `[ProvidesValuesFor(typeof(int), typeof(long))]`, and an open generic type such as `typeof(List<>)` stands for all of its constructed types.
 - A parameter has at most one value provider or `[ValueFrom]`, and the values of `[AutoMockArguments]` still fill the first parameters.
 
+On .NET 8 or later, implement `IParameterValueProvider<T>` instead, so that `ProvideValue` returns the type of the value. The analyzer then knows the type without `[ProvidesValuesFor]`:
+
+```csharp
+public sealed class DiscountedAttribute(string type, int percentage) : Attribute, IParameterValueProvider<Discount>
+{
+    public Discount ProvideValue(ParameterInfo parameter) => new() { Type = type, Percentage = percentage };
+}
+```
+
+The interface implements the untyped `ProvideValue` itself, so the attribute can still derive from any attribute class. It does not exist for .NET Framework and .NET Standard, where an attribute implements `IParameterValueProvider`.
+
 ### Provide several values
 
 When the attribute returns a collection that the parameter cannot take, each element is one test case, like for [`[ValueFrom]`](#run-a-test-case-for-each-element). So an attribute for inline values takes a few lines:

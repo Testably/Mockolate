@@ -98,6 +98,10 @@ namespace Mockolate
     {
         object? ProvideValue(System.Reflection.ParameterInfo parameter);
     }
+    public interface IParameterValueProvider<out T> : Mockolate.IParameterValueProvider
+    {
+        T ProvideValue(System.Reflection.ParameterInfo parameter);
+    }
     public class It
     {
         public static Mockolate.It.IContainsParameter<T> Contains<T>(T item, [System.Runtime.CompilerServices.CallerArgumentExpression("item")] string doNotPopulateThisValue = "") { }

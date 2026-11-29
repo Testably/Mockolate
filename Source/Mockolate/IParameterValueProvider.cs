@@ -24,3 +24,30 @@ public interface IParameterValueProvider
 	/// <returns>The value of the test parameter, or a collection of its values, one test case for each.</returns>
 	object? ProvideValue(ParameterInfo parameter);
 }
+#if NET8_0_OR_GREATER
+
+/// <summary>
+///     Provides the value of type <typeparamref name="T" /> of a test parameter of an <c>[AutoMockArguments]</c> test,
+///     when an attribute that implements it is applied to the parameter.
+/// </summary>
+/// <remarks>
+///     It implements <see cref="IParameterValueProvider.ProvideValue(ParameterInfo)" />, so an attribute only implements
+///     <see cref="ProvideValue(ParameterInfo)" />, and the analyzer reports parameters that cannot take a
+///     <typeparamref name="T" /> without a <see cref="ProvidesValuesForAttribute" />. A <typeparamref name="T" /> that is a
+///     collection which the parameter cannot take runs one test case for each element, as for
+///     <see cref="IParameterValueProvider" />.
+/// </remarks>
+/// <typeparam name="T">The type of the provided values.</typeparam>
+public interface IParameterValueProvider<out T> : IParameterValueProvider
+{
+	/// <summary>
+	///     Provides the value of the <paramref name="parameter" />.
+	/// </summary>
+	/// <param name="parameter">The test parameter, whose <see cref="ParameterInfo.ParameterType" /> the value must be assignable to.</param>
+	/// <returns>The value of the test parameter, or a collection of its values, one test case for each.</returns>
+	new T ProvideValue(ParameterInfo parameter);
+
+	/// <inheritdoc />
+	object? IParameterValueProvider.ProvideValue(ParameterInfo parameter) => ProvideValue(parameter);
+}
+#endif
