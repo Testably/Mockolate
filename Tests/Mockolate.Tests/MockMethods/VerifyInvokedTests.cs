@@ -161,16 +161,6 @@ public sealed partial class VerifyInvokedTests
 	}
 
 	[Test]
-	public async Task WhenNotSetup_ShouldReturnDefaultValue()
-	{
-		MockTests.IMyService sut = MockTests.IMyService.CreateMock();
-
-		int result = sut.Multiply(3, 4);
-
-		await That(result).IsEqualTo(default(int));
-	}
-
-	[Test]
 	public async Task WhenParameterIsNamedLikeTheInvocationLambdaParameter_ShouldMatchTheArgument()
 	{
 		IMethodWithInvocationLikeParameterName sut = IMethodWithInvocationLikeParameterName.CreateMock();

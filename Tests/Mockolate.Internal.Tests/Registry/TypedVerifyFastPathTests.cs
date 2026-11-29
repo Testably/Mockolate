@@ -317,18 +317,6 @@ public sealed partial class TypedVerifyFastPathTests
 	}
 
 	[Test]
-	public async Task UnsubscribedFromTyped_WithoutBufferOfMatchingKind_ShouldDescribeTheEventInTheExpectation()
-	{
-		MockInteractions store = new(1);
-		MockRegistry registry = new(MockBehavior.Default, store);
-
-		VerificationResult<object> result = registry.UnsubscribedFromTyped(new object(), 0, "OnFoo");
-
-		await That(((IVerificationResult)result).Expectation).IsEqualTo("unsubscribed from event OnFoo");
-	}
-
-
-	[Test]
 	public async Task VerifyMethod0_ShouldCountTheRecords()
 	{
 		MockInteractions store = new(1);

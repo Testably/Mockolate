@@ -403,11 +403,15 @@ public sealed partial class MockGeneratorEqualityTests
 				new EquatableArray<NamedClass>([new NamedClass("X", mc),]));
 			NamedMock withNull = new("F", "P", mc, null);
 
-			_ = withAdditional.GetHashCode();
-			_ = withNull.GetHashCode();
-			await That(true).IsTrue()
+			void Act()
+			{
+				_ = withAdditional.GetHashCode();
+				_ = withNull.GetHashCode();
+			}
+
+			await That(Act).DoesNotThrow()
 				.Because(
-					"strict inequality of the two hash codes cannot be guaranteed, so this only pins that additionalClasses takes part in the hash at all");
+					"strict inequality of the two hash codes cannot be guaranteed, so this only pins that hashing works with and without additionalClasses");
 		}
 
 		private static MockClass CreateMockClass(string source = "public interface IFoo { void M(); }",

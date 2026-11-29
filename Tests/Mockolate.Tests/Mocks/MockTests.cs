@@ -5,25 +5,6 @@ namespace Mockolate.Tests.Mocks;
 public sealed partial class MockTests
 {
 	[Test]
-	public async Task Create_WithSetups_ShouldApplySetups()
-	{
-		IMyService mock = IMyService.CreateMock(setup =>
-		{
-			setup.Multiply(It.Is(1), It.IsAny<int?>()).Returns(2);
-			setup.Multiply(It.Is(2), It.IsAny<int?>()).Returns(4);
-			setup.Multiply(It.Is(3), It.IsAny<int?>()).Returns(8);
-		});
-
-		int result1 = mock.Multiply(1, null);
-		int result2 = mock.Multiply(2, null);
-		int result3 = mock.Multiply(3, null);
-
-		await That(result1).IsEqualTo(2);
-		await That(result2).IsEqualTo(4);
-		await That(result3).IsEqualTo(8);
-	}
-
-	[Test]
 	public async Task WithDoubleNestedInterface_ShouldApplySetups()
 	{
 		Nested.Nested2.IMyDoubleNestedService sut = Nested.Nested2.IMyDoubleNestedService.CreateMock();

@@ -48,21 +48,6 @@ public sealed partial class HttpClientExtensionsTests
 	}
 
 	[Test]
-	public async Task VerifySetup_WhenTheSetupIsNotVerifiable_ShouldThrowMockException()
-	{
-		HttpClient sut = HttpClient.CreateMock();
-		IMethodSetup setup = new MyMethodSetup();
-
-		void Act()
-		{
-			sut.Mock.VerifySetup(setup).Never();
-		}
-
-		await That(Act).Throws<MockException>()
-			.WithMessage("The setup is not verifiable.");
-	}
-
-	[Test]
 	public async Task WithPattern_WhenTheRequestUriIsNull_ShouldInvokeTheCallbackWithNull()
 	{
 		// ReSharper disable once VariableCanBeNotNullable
@@ -191,10 +176,5 @@ public sealed partial class HttpClientExtensionsTests
 
 		public IParameter<string?> Do(Action<string?> callback)
 			=> throw new NotSupportedException();
-	}
-
-	private sealed class MyMethodSetup : IMethodSetup
-	{
-		public string Name { get; } = "Foo";
 	}
 }

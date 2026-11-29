@@ -124,42 +124,6 @@ public sealed partial class IndexerAccessTests
 	}
 
 	[Test]
-	public async Task ToString_OnIndexerGetterAccess3_ShouldFormatNullParametersAsNull()
-	{
-		IndexerGetterAccess<string?, string?, string?> access = new(null, null, null);
-
-		await That(access.ToString()).IsEqualTo("get indexer [null, null, null]")
-			.Because(
-				"each `?? \"null\"` literal in IndexerGetterAccess<T1, T2, T3>.ToString must render a null parameter as `null` rather than as an empty slot like \"[, ...]\"");
-	}
-
-	[Test]
-	public async Task ToString_OnIndexerGetterAccess4_ShouldFormatNullParametersAsNull()
-	{
-		IndexerGetterAccess<string?, string?, string?, string?> access =
-			new(null, null, null, null);
-
-		await That(access.ToString()).IsEqualTo("get indexer [null, null, null, null]");
-	}
-
-	[Test]
-	public async Task ToString_OnIndexerSetterAccess3_ShouldFormatNullParametersAsNull()
-	{
-		IndexerSetterAccess<string?, string?, string?, string?> access = new(null, null, null, null);
-
-		await That(access.ToString()).IsEqualTo("set indexer [null, null, null] to null");
-	}
-
-	[Test]
-	public async Task ToString_OnIndexerSetterAccess4_ShouldFormatNullParametersAsNull()
-	{
-		IndexerSetterAccess<string?, string?, string?, string?, string?> access =
-			new(null, null, null, null, null);
-
-		await That(access.ToString()).IsEqualTo("set indexer [null, null, null, null] to null");
-	}
-
-	[Test]
 	public async Task ToString_WithGetterAnd1Key_ShouldDescribeTheAccess()
 	{
 		MockInteractions interactions = new(0);
@@ -244,6 +208,16 @@ public sealed partial class IndexerAccessTests
 	}
 
 	[Test]
+	public async Task ToString_WithGetterAnd3Keys_WhenAllKeysAreNull_ShouldShowNull()
+	{
+		IndexerGetterAccess<string?, string?, string?> access = new(null, null, null);
+
+		await That(access.ToString()).IsEqualTo("get indexer [null, null, null]")
+			.Because(
+				"each `?? \"null\"` literal in IndexerGetterAccess<T1, T2, T3>.ToString must render a null parameter as `null` rather than as an empty slot like \"[, ...]\"");
+	}
+
+	[Test]
 	public async Task ToString_WithGetterAnd4Keys_ShouldDescribeTheAccess()
 	{
 		MockInteractions interactions = new(0);
@@ -273,6 +247,15 @@ public sealed partial class IndexerAccessTests
 		string expectedValue = "get indexer [\"SomeProperty\", 4, null, 00:02:30]";
 
 		await That(interaction.ToString()).IsEqualTo(expectedValue);
+	}
+
+	[Test]
+	public async Task ToString_WithGetterAnd4Keys_WhenAllKeysAreNull_ShouldShowNull()
+	{
+		IndexerGetterAccess<string?, string?, string?, string?> access =
+			new(null, null, null, null);
+
+		await That(access.ToString()).IsEqualTo("get indexer [null, null, null, null]");
 	}
 
 	[Test]
@@ -366,6 +349,14 @@ public sealed partial class IndexerAccessTests
 	}
 
 	[Test]
+	public async Task ToString_WithSetterAnd3Keys_WhenAllKeysAndTheValueAreNull_ShouldShowNull()
+	{
+		IndexerSetterAccess<string?, string?, string?, string?> access = new(null, null, null, null);
+
+		await That(access.ToString()).IsEqualTo("set indexer [null, null, null] to null");
+	}
+
+	[Test]
 	public async Task ToString_WithSetterAnd4Keys_ShouldDescribeTheAccess()
 	{
 		MockInteractions interactions = new(0);
@@ -397,6 +388,15 @@ public sealed partial class IndexerAccessTests
 		string expectedValue = "set indexer [\"SomeProperty\", 4, null, 00:02:30] to null";
 
 		await That(interaction.ToString()).IsEqualTo(expectedValue);
+	}
+
+	[Test]
+	public async Task ToString_WithSetterAnd4Keys_WhenAllKeysAndTheValueAreNull_ShouldShowNull()
+	{
+		IndexerSetterAccess<string?, string?, string?, string?, string?> access =
+			new(null, null, null, null, null);
+
+		await That(access.ToString()).IsEqualTo("set indexer [null, null, null, null] to null");
 	}
 
 	[Test]

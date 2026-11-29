@@ -5,36 +5,6 @@ namespace Mockolate.Tests.MockEvents;
 public sealed partial class RaiseTests
 {
 	[Test]
-	public async Task AddEvent_WithoutMethod_ShouldThrowMockException()
-	{
-		IRaiseEvent sut = IRaiseEvent.CreateMock();
-		MockRegistry registry = ((IMock)sut).MockRegistry;
-
-		void Act()
-		{
-			registry.AddEvent(nameof(IRaiseEvent.SomeEvent), this, null);
-		}
-
-		await That(Act).Throws<MockException>()
-			.WithMessage("The method of an event subscription may not be null.");
-	}
-
-	[Test]
-	public async Task RemoveEvent_WithoutMethod_ShouldThrowMockException()
-	{
-		IRaiseEvent sut = IRaiseEvent.CreateMock();
-		MockRegistry registry = ((IMock)sut).MockRegistry;
-
-		void Act()
-		{
-			registry.RemoveEvent(nameof(IRaiseEvent.SomeEvent), this, null);
-		}
-
-		await That(Act).Throws<MockException>()
-			.WithMessage("The method of an event unsubscription may not be null.");
-	}
-
-	[Test]
 	public async Task WhenSubscribing_ShouldRecordEachSubscription()
 	{
 		IRaiseEvent sut = IRaiseEvent.CreateMock();

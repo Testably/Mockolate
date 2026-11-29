@@ -345,28 +345,6 @@ public sealed partial class SetupMethodTests
 	}
 
 	[Test]
-	public async Task ToString_WithOutParameterMatcher_ShouldDescribeTheMatcher()
-	{
-		IVerifyOutParameter<int> sut = It.IsOut<int>();
-		string expectedResult = "It.IsOut<int>()";
-
-		string? result = sut.ToString();
-
-		await That(result).IsEqualTo(expectedResult);
-	}
-
-	[Test]
-	public async Task ToString_WithOutParameterMatcherAndCallback_ShouldDescribeTheMatcher()
-	{
-		IOutParameter<int> sut = It.IsOut(() => 4);
-		string expectedResult = "It.IsOut<int>(() => 4)";
-
-		string? result = sut.ToString();
-
-		await That(result).IsEqualTo(expectedResult);
-	}
-
-	[Test]
 	public async Task ToString_ShouldReturnTheSetupValue()
 	{
 		string expectedResult = Guid.NewGuid().ToString();

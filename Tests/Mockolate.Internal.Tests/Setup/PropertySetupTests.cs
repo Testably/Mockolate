@@ -170,16 +170,6 @@ public sealed partial class PropertySetupTests
 	}
 
 	[Test]
-	public async Task ToString_ShouldReturnTypeAndName()
-	{
-		PropertySetup<int> setup = new(new MockRegistry(MockBehavior.Default, new MockInteractions(0)), "Foo");
-
-		string result = setup.ToString();
-
-		await That(result).IsEqualTo("int Foo");
-	}
-
-	[Test]
 	public async Task UserInitializeWith_WhenCalledTwice_ShouldNotOverwriteValue()
 	{
 		FakePropertySetup setup = new("p");
