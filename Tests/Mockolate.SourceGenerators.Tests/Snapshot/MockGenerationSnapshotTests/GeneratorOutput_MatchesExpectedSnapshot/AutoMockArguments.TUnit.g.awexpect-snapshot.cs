@@ -24,7 +24,8 @@ namespace Mockolate.Integrations.TUnit
 	///     shared with a constructor parameter of its name. The given arguments and a <see cref="NotSharedAttribute">NotSharedAttribute</see>
 	///     parameter are not shared. An <see cref="AsDefaultAttribute">AsDefaultAttribute</see> parameter is the default value of its type and
 	///     of the types it names for all mocks, and is also shared with constructor dependencies of the types it names.
-	///     Each attribute on a method is one test case.
+	///     Each attribute on a method is one test case, or one for each combination of the elements of the collections
+	///     that the value providers and <see cref="ValueFromAttribute">ValueFromAttribute</see> members of the parameters return.
 	/// </remarks>
 	[global::System.AttributeUsage(global::System.AttributeTargets.Method, AllowMultiple = true)]
 	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
@@ -68,21 +69,28 @@ namespace Mockolate.Integrations.TUnit
 			string[] names = global::System.Array.ConvertAll(parameters, parameter => parameter.Name);
 			// The attribute is generated into every test assembly, next to the code that creates the parameters.
 			global::System.Reflection.Assembly assembly = typeof(AutoMockArgumentsAttribute).Assembly;
-			// Only a parameter that could be shared needs its reflection info, which older versions of TUnit can lack.
-			yield return () => new global::Mockolate.Integrations.AutoMockRow(assembly, types, names,
-				index => parameters[index].ReflectionInfo is { } reflectionInfo &&
-				         global::System.Reflection.CustomAttributeExtensions.IsDefined(reflectionInfo,
-					         typeof(global::Mockolate.Integrations.NotSharedParameterAttribute), false),
-				index => parameters[index].ReflectionInfo is { } reflectionInfo &&
-				         global::System.Reflection.CustomAttributeExtensions.IsDefined(reflectionInfo,
-					         typeof(global::Mockolate.Integrations.DeferredParameterAttribute), false),
-				index => parameters[index].ReflectionInfo is { } reflectionInfo
-					? global::Mockolate.Integrations.AutoMockRow.GetAsDefaultTypes(reflectionInfo)
-					: null,
-				index => parameters[index].ReflectionInfo is { } reflectionInfo
-					? global::Mockolate.Integrations.AutoMockRow.GetValueFrom(reflectionInfo)
-					: null,
-				Arguments, DefaultBehavior?.Invoke()).Create();
+			// Only a parameter that could be shared or has a value source needs its reflection info, which older versions
+			// of TUnit can lack.
+			int[][] cases = global::Mockolate.Integrations.AutoMockRow.GetCases(
+				global::System.Array.ConvertAll(parameters, parameter => (global::System.Reflection.ParameterInfo?)parameter.ReflectionInfo),
+				Arguments.Length, out int[] counts);
+			foreach (int[] positions in cases)
+			{
+				yield return () => new global::Mockolate.Integrations.AutoMockRow(assembly, types, names,
+					index => parameters[index].ReflectionInfo is { } reflectionInfo &&
+					         global::System.Reflection.CustomAttributeExtensions.IsDefined(reflectionInfo,
+						         typeof(global::Mockolate.Integrations.NotSharedParameterAttribute), false),
+					index => parameters[index].ReflectionInfo is { } reflectionInfo &&
+					         global::System.Reflection.CustomAttributeExtensions.IsDefined(reflectionInfo,
+						         typeof(global::Mockolate.Integrations.DeferredParameterAttribute), false),
+					index => parameters[index].ReflectionInfo is { } reflectionInfo
+						? global::Mockolate.Integrations.AutoMockRow.GetAsDefaultTypes(reflectionInfo)
+						: null,
+					index => parameters[index].ReflectionInfo is { } reflectionInfo
+						? global::Mockolate.Integrations.AutoMockRow.GetValueFrom(reflectionInfo, positions[index], counts[index])
+						: null,
+					Arguments, DefaultBehavior?.Invoke()).Create();
+			}
 		}
 	}
 
@@ -112,8 +120,10 @@ namespace Mockolate.Integrations.TUnit
 
 	/// <summary>
 	///     Takes the value of the test parameter from a constant, static property or parameterless static method of
-	///     the test class, once per test case, instead of letting <see cref="AutoMockArgumentsAttribute">AutoMockArgumentsAttribute</see> create it. The
-	///     value is shared with the classes under test like a created parameter.
+	///     the test class, once per test case, instead of letting <see cref="AutoMockArgumentsAttribute">AutoMockArgumentsAttribute</see> create it.
+	///     When the member returns a collection that the parameter cannot take, each element is one test case, and the
+	///     member is also read when the test cases are created, to count them. The value is shared with the classes
+	///     under test like a created parameter.
 	/// </summary>
 	[global::System.AttributeUsage(global::System.AttributeTargets.Parameter)]
 	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]

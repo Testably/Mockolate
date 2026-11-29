@@ -1,3 +1,5 @@
+using System.Collections.Concurrent;
+using System.Linq;
 using System.Reflection;
 using System.Threading;
 using Mockolate.Integrations.TUnit;
@@ -401,6 +403,57 @@ public sealed partial class AutoMockArgumentsTests
 
 	[Test]
 	[AutoMockArguments]
+	public async Task ValueFrom_WithCollections_ShouldRunOneTestCaseForEachCombination(
+		[ValueFrom(nameof(Percentages))] int percentage, [ValueFrom(nameof(Rules))] DiscountRule rule,
+		PriceCalculator sut, IChocolateStock stock)
+	{
+		ValueFromCases.Add((percentage, rule.ProductCode, stock));
+
+		await That(sut.Rule).IsSameAs(rule);
+	}
+
+	[Test]
+	[DependsOn(nameof(ValueFrom_WithCollections_ShouldRunOneTestCaseForEachCombination))]
+	public async Task ValueFrom_WithCollections_ShouldCreateNewMocksForEachTestCase()
+	{
+		await That(ValueFromCases.Select(testCase => (testCase.Percentage, testCase.ProductCode))).IsEqualTo([
+			(1, "Dark"), (1, "Milk"), (3, "Dark"), (3, "Milk"), (5, "Dark"), (5, "Milk"),
+		]).InAnyOrder();
+		await That(ValueFromCases.Select(testCase => testCase.Stock).Distinct().Count()).IsEqualTo(6);
+	}
+
+	[Test]
+	[AutoMockArguments]
+	public async Task ValueProvider_WithCollection_ShouldRunOneTestCaseForEachElement([OneOf(2, 4)] int retries,
+		OptionalArgumentsService sut, IOrderRepository repository)
+	{
+		ProviderCases.Add((retries, repository));
+
+		await That(sut.Retries).IsEqualTo(retries).Because("the element is shared by name");
+	}
+
+	[Test]
+	[DependsOn(nameof(ValueProvider_WithCollection_ShouldRunOneTestCaseForEachElement))]
+	public async Task ValueProvider_WithCollection_ShouldCreateNewMocksForEachTestCase()
+	{
+		await That(ProviderCases.Select(testCase => testCase.Retries)).IsEqualTo([2, 4,]).InAnyOrder();
+		await That(ProviderCases.Select(testCase => testCase.Repository).Distinct().Count()).IsEqualTo(2);
+	}
+
+	[Test]
+	[AutoMockArguments]
+	public async Task ValueFrom_WithCollection_ShouldShareTheElementByName([ValueFrom(nameof(Retries))] int retries,
+		OptionalArgumentsService sut)
+		=> await That(sut.Retries).IsEqualTo(retries);
+
+	[Test]
+	[AutoMockArguments]
+	public async Task ValueFrom_WithCollectionThatTheParameterTakes_ShouldPassTheCollection(
+		[ValueFrom(nameof(Codes))] string[] codes)
+		=> await That(codes).IsEqualTo(["Dark", "Milk",]);
+
+	[Test]
+	[AutoMockArguments]
 	public async Task ValueProvider_ShouldPassItsValueToTheClassUnderTest(PriceCalculator sut,
 		[Discount(25)] DiscountRule rule)
 	{
@@ -440,6 +493,22 @@ public sealed partial class AutoMockArgumentsTests
 	{
 		public object? ProvideValue(ParameterInfo parameter) => IOrderRepository.CreateMock();
 	}
+
+	private static readonly ConcurrentBag<(int Percentage, string ProductCode, IChocolateStock Stock)> ValueFromCases = new();
+
+	private static readonly ConcurrentBag<(int Retries, IOrderRepository Repository)> ProviderCases = new();
+
+	private static DiscountRule[] Rules =>
+	[
+		new() { ProductCode = "Dark", Percentage = 10m, },
+		new() { ProductCode = "Milk", Percentage = 20m, },
+	];
+
+	private static string[] Codes => ["Dark", "Milk",];
+
+	private static int[] Percentages => [1, 3, 5,];
+
+	private static int[] Retries => [2, 4,];
 
 	private const string DefaultProductCode = "Dark";
 

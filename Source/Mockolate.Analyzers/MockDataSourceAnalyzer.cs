@@ -306,7 +306,8 @@ isEnabledByDefault: true,
 	{
 		if (provided is not INamedTypeSymbol { IsUnboundGenericType: true, } unbound)
 		{
-			return IsAssignable(provided, parameterType, compilation);
+			return IsAssignable(provided, parameterType, compilation) ||
+			       HasAssignableElements(provided, parameterType, compilation);
 		}
 
 		if (parameterType is INamedTypeSymbol
@@ -368,10 +369,41 @@ isEnabledByDefault: true,
 			IPropertySymbol property => property.Type,
 			_ => ((IMethodSymbol)valueMember).ReturnType,
 		};
-		return IsAssignable(memberType, parameter.Type, compilation)
+		return IsAssignable(memberType, parameter.Type, compilation) ||
+		       HasAssignableElements(memberType, parameter.Type, compilation)
 			? null
 			: string.Format(CultureInfo.InvariantCulture, Resources.Mockolate0013NotAssignableReason, memberName,
 				memberType.ToDisplayString(), parameter.Type.ToDisplayString());
+	}
+
+	/// <summary>
+	///     Mirrors <c>AutoMockRow.GetValueFrom</c>, which runs a test case for each element of a collection of the
+	///     <paramref name="memberType" />: whether an element type of an array or an
+	///     <see cref="System.Collections.Generic.IEnumerable{T}" /> of it is assignable to the
+	///     <paramref name="parameterType" />. A collection without an element type, such as an <c>ArrayList</c>, is only
+	///     checked at runtime.
+	/// </summary>
+	private static bool HasAssignableElements(ITypeSymbol memberType, ITypeSymbol parameterType,
+		Compilation compilation)
+	{
+		if (memberType is IArrayTypeSymbol array)
+		{
+			return IsAssignable(array.ElementType, parameterType, compilation);
+		}
+
+		ITypeSymbol[] elementTypes = new[] { memberType, }.Concat(memberType.AllInterfaces)
+			.OfType<INamedTypeSymbol>()
+			.Where(candidate =>
+				candidate.OriginalDefinition.SpecialType == SpecialType.System_Collections_Generic_IEnumerable_T)
+			.Select(candidate => candidate.TypeArguments[0])
+			.ToArray();
+		if (elementTypes.Length > 0)
+		{
+			return elementTypes.Any(elementType => IsAssignable(elementType, parameterType, compilation));
+		}
+
+		return new[] { memberType, }.Concat(memberType.AllInterfaces)
+			.Any(candidate => candidate.SpecialType == SpecialType.System_Collections_IEnumerable);
 	}
 
 	/// <summary>

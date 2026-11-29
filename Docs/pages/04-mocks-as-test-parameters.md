@@ -161,7 +161,38 @@ private static Discount TenPercentOffDark => new() { Type = "Dark", Percentage =
 - The class under test receives the value like a parameter that Mockolate creates. Combine it with [`[NotShared]`](#keep-a-mock-out-of-the-class-under-test) to keep it from the class under test, or with [`[AsDefault]`](#return-the-same-instance-from-every-mock) to let the mocks return it.
 - The values of the attribute still fill the first parameters, so a `[ValueFrom]` parameter comes after them.
 
-The [Mockolate0013](10-analyzers.md#mockolate0013) analyzer reports a member that does not exist, is not static, is a field that is not constant or has a type that is not assignable to the parameter.
+The [Mockolate0013](10-analyzers.md#mockolate0013) analyzer reports a member that does not exist, is not static, is a field that is not constant or has a type that is not assignable to the parameter, unless it is a collection of elements that are, as described below.
+
+### Run a test case for each element
+
+When the member returns a collection that the parameter cannot take, such as an array of `Discount` for a `Discount` parameter, each element is one test case. Several such parameters run every combination, and each test case gets its own mocks:
+
+```csharp
+[Test]
+[AutoMockArguments]
+public async Task GetPrice_ShouldApplyEachDiscount(ChocolateCashier sut, IChocolatePrices prices,
+    [ValueFrom(nameof(Discounts))] Discount discount, [ValueFrom(nameof(Prices))] decimal price)
+{
+    prices.Mock.Setup.GetPrice(discount.Type).Returns(price);
+
+    await That(sut.GetPrice(discount.Type)).IsEqualTo(price * (100 - discount.Percentage) / 100);
+}
+
+private static Discount[] Discounts =>
+[
+    new() { Type = "Dark", Percentage = 10m },
+    new() { Type = "Milk", Percentage = 25m },
+];
+
+private static decimal[] Prices => [20m, 4.5m];
+```
+
+- The four test cases are named after the index of each element, e.g. `GetPrice_ShouldApplyEachDiscount(discount: Discounts[1], price: Prices[0])` with NUnit and MSTest; TUnit and xUnit describe the values themselves.
+- Mockolate reads the member when the test cases are created to count its elements, and again in each test case, so that a property that creates the elements gives each test case new instances. The member must return a finite collection with the same number of elements each time, or the test cases fail. A member that throws or returns `null` or no elements when the test cases are created, e.g. because a one-time setup fills it, runs one test case, which fails unless the member then returns a single value or a single element.
+- MSTest and xUnit create the values of all test cases together, so an element that the parameter cannot take fails all of them; NUnit and TUnit only fail its test case.
+- A parameter that can take the collection itself, such as an `int[]` or `IEnumerable<int>` parameter for an `int[]` member, gets the whole collection in one test case. So does a parameter of a type parameter of a generic test method.
+- A `string` is a collection of `char`, so a `char` parameter runs a test case for each character of a `string` member.
+- A member of an element type that is not assignable to the parameter is reported by [Mockolate0013](10-analyzers.md#mockolate0013).
 
 ## Provide a value with an attribute
 
@@ -187,11 +218,38 @@ public async Task GetPrice_ShouldApplyTheDiscount(ChocolateCashier sut, IChocola
 }
 ```
 
-- Mockolate calls the attribute once per test case. The class under test receives the value like a `[ValueFrom]` value, so [`[NotShared]`](#keep-a-mock-out-of-the-class-under-test) and [`[AsDefault]`](#return-the-same-instance-from-every-mock) work the same way.
+- Mockolate calls the attribute once per test case, and also when it creates the test cases (see [below](#provide-several-values)). The class under test receives the value like a `[ValueFrom]` value, so [`[NotShared]`](#keep-a-mock-out-of-the-class-under-test) and [`[AsDefault]`](#return-the-same-instance-from-every-mock) work the same way.
 - `[ProvidesValuesFor]` declares the types of the values. It is optional, but without it the analyzer cannot check the parameter type. An attribute that serves several types lists them all, e.g. `[ProvidesValuesFor(typeof(int), typeof(long))]`, and an open generic type such as `typeof(List<>)` stands for all of its constructed types.
 - A parameter has at most one value provider or `[ValueFrom]`, and the values of `[AutoMockArguments]` still fill the first parameters.
 
-The [Mockolate0014](10-analyzers.md#mockolate0014) analyzer reports a parameter whose type cannot hold any of the declared types, a parameter with more than one value provider, and a value provider on a `[Deferred]` parameter or on a parameter that gets a value of `[AutoMockArguments]`.
+### Provide several values
+
+When the attribute returns a collection that the parameter cannot take, each element is one test case, like for [`[ValueFrom]`](#run-a-test-case-for-each-element). So an attribute for inline values takes a few lines:
+
+```csharp
+[AttributeUsage(AttributeTargets.Parameter)]
+public sealed class OneOfAttribute(params object?[] values) : Attribute, IParameterValueProvider
+{
+    public object? ProvideValue(ParameterInfo parameter) => values;
+}
+
+[Test]
+[AutoMockArguments]
+public async Task Buy_ShouldDispenseEachType(VendingMachine sut, IChocolateDispenser dispenser,
+    [OneOf("Dark", "Milk", "White")] string type)
+{
+    sut.Buy(type, 1);
+
+    await That(dispenser.Mock.Verify.Dispense(type, 1)).Once();
+}
+```
+
+- Mockolate also calls the attribute when it creates the test cases, to count the elements, and discards that value. It skips this call when `[ProvidesValuesFor]` declares no collection type that the parameter cannot take; an open generic type such as `typeof(List<>)` only counts as taken by `object` and by a parameter of a constructed type of it or of one of its base classes. So declare the types of an attribute that never returns a collection, e.g. one that creates a resource.
+- The attribute must return the same number of elements each time. If it throws or returns `null` or no elements when the test cases are created, it runs one test case, which fails unless the attribute then returns a single value or a single element.
+- Pick a name that does not clash with an attribute of your test framework, e.g. NUnit's `[Values]`.
+- The rules for [`[ValueFrom]` collections](#run-a-test-case-for-each-element) apply, e.g. for test names and for parameters that can take the collection itself.
+
+The [Mockolate0014](10-analyzers.md#mockolate0014) analyzer reports a parameter whose type cannot hold any of the declared types or of the elements of a declared collection type, a parameter with more than one value provider, and a value provider on a `[Deferred]` parameter or on a parameter that gets a value of `[AutoMockArguments]`.
 
 ## Keep a mock out of the class under test
 
@@ -335,22 +393,22 @@ TUnit needs nothing beyond the [setup](#set-up-your-test-framework). The other f
 ### xUnit
 
 - With v3, the attribute takes the settings of xUnit's data attributes, such as `Skip`, `Explicit`, `Timeout` and `Traits`. A project that references both v2 and v3 gets the attribute for v3.
-- A theory with mocks shows up as one test in the test explorer, with a result for each attribute. xUnit v2 may already create the arguments of the first attribute when it discovers the tests.
+- A theory with mocks shows up as one test in the test explorer, with a result for each test case. xUnit v2 may already create the arguments when it discovers the tests, and then does not read a [`[ValueFrom]`](#take-a-value-from-a-member) member again for each test case.
 - xUnit describes the arguments in the name of a test case and disposes them after the test. To describe a mock of a collection interface, such as `ISet<T>`, it may enumerate the mock, and a mock of a disposable interface gets a call to `Dispose`. Both calls count as interactions of the mock. On a strict mock, set up `Dispose`, or xUnit reports a cleanup error.
 
 ### NUnit
 
 - Mockolate creates the arguments after the `[SetUp]` methods, and `[Repeat]` and `[Retry]` give each run new mocks. With NUnit 4, a last `CancellationToken` parameter gets the token of `[CancelAfter]`.
-- The name of a test case only shows the given values, e.g. `Buy_ShouldDispenseTheRequestedChocolate("Dark", 4)`.
+- The name of a test case only shows the given values and the index of each [element of a collection](#run-a-test-case-for-each-element), e.g. `Buy_ShouldDispenseTheRequestedChocolate("Dark", 4)`.
 - The attribute has none of the settings of `[TestCase]`, such as `ExpectedResult` or `Ignore`. Use NUnit's attributes like `[Category]` or `[Ignore]` on the test method instead.
 - A generic test method works when the given values determine its type arguments.
-- [`[ValueFrom]`](#take-a-value-from-a-member) is not NUnit's `[ValueSource]`: it takes one value for the parameter in each test case instead of a test case for each element of a collection.
+- [`[ValueFrom]`](#take-a-value-from-a-member) is not NUnit's `[ValueSource]`, but it also [runs a test case for each element](#run-a-test-case-for-each-element) of a collection that the parameter cannot take.
 - With NUnit 4.5 or later, the `BeforeTestHook` and `AfterTestHook` of an execution hook on the test fixture or the assembly do not run for these tests. Put the hook attribute on the test method instead, but not between two hook attributes: place `[AutoMockArguments]` before or after all of them.
 
 ### MSTest
 
 - With MSTest 4, set the unfolding strategy described in [Set up your test framework](#set-up-your-test-framework).
-- The name of a test case only shows the given values, e.g. `Buy_ShouldDispenseTheRequestedChocolate("Dark", 4)`.
+- The name of a test case only shows the given values and the index of each [element of a collection](#run-a-test-case-for-each-element), e.g. `Buy_ShouldDispenseTheRequestedChocolate("Dark", 4)`.
 - Mockolate recognizes MSTest 3 only through its NuGet package, because earlier versions use the same assembly name.
 
 <details>

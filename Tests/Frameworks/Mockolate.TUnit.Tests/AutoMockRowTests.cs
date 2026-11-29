@@ -182,7 +182,7 @@ public sealed partial class AutoMockRowTests
 	[Test]
 	public async Task GetValueFrom_WithoutAttribute_ShouldReturnNull()
 	{
-		Func<object?>? valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(Uncreatable))[0]);
+		Func<object?>? valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(Uncreatable))[0], 0, 0);
 
 		await That(valueFrom is null).IsTrue();
 	}
@@ -190,7 +190,7 @@ public sealed partial class AutoMockRowTests
 	[Test]
 	public async Task GetValueFrom_WithProperty_ShouldReadItOnEachCall()
 	{
-		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromProperty))[0])!;
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromProperty))[0], 0, 0)!;
 
 		object? first = valueFrom();
 		object? second = valueFrom();
@@ -202,7 +202,7 @@ public sealed partial class AutoMockRowTests
 	[Test]
 	public async Task GetValueFrom_WithMethod_ShouldCallIt()
 	{
-		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromMethod))[0])!;
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromMethod))[0], 0, 0)!;
 
 		await That(valueFrom()).IsEqualTo(42);
 	}
@@ -212,7 +212,7 @@ public sealed partial class AutoMockRowTests
 	{
 		ParameterInfo parameter = typeof(DerivedTestClass).GetMethod(nameof(DerivedTestClass.FromBase))!.GetParameters()[0];
 
-		Func<object?> valueFrom = AutoMockRow.GetValueFrom(parameter)!;
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(parameter, 0, 0)!;
 
 		await That(valueFrom()).IsEqualTo("base");
 	}
@@ -222,7 +222,7 @@ public sealed partial class AutoMockRowTests
 	{
 		ParameterInfo parameter = typeof(DerivedTestClass).GetMethod(nameof(DerivedTestClass.FromHiding))!.GetParameters()[0];
 
-		Func<object?> valueFrom = AutoMockRow.GetValueFrom(parameter)!;
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(parameter, 0, 0)!;
 
 		await That(valueFrom()).IsEqualTo("derived");
 	}
@@ -232,7 +232,7 @@ public sealed partial class AutoMockRowTests
 	{
 		ParameterInfo parameter = typeof(DerivedTestClass).GetMethod(nameof(DerivedTestClass.FromGeneric))!.GetParameters()[0];
 
-		Func<object?> valueFrom = AutoMockRow.GetValueFrom(parameter)!;
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(parameter, 0, 0)!;
 
 		await That(valueFrom()).IsEqualTo("base");
 	}
@@ -243,7 +243,7 @@ public sealed partial class AutoMockRowTests
 		ParameterInfo parameter = typeof(DerivedTestClass).GetMethod(nameof(DerivedTestClass.FromShadowed))!.GetParameters()[0];
 
 		void Act()
-			=> AutoMockRow.GetValueFrom(parameter);
+			=> AutoMockRow.GetValueFrom(parameter, 0, 0);
 
 		await That(Act).Throws<MockException>()
 			.WithMessage("The [ValueFrom] parameter 'value' needs a constant, static property or parameterless static method 'Shadowed' in 'Mockolate.TUnit.Tests.AutoMockRowTests+DerivedTestClass'.")
@@ -255,7 +255,7 @@ public sealed partial class AutoMockRowTests
 	{
 		ParameterInfo parameter = typeof(GenericTestClass<int>).GetMethod(nameof(GenericTestClass<int>.FromMember))!.GetParameters()[0];
 
-		Func<object?> valueFrom = AutoMockRow.GetValueFrom(parameter)!;
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(parameter, 0, 0)!;
 
 		await That(valueFrom()).IsEqualTo("Int32");
 	}
@@ -266,7 +266,7 @@ public sealed partial class AutoMockRowTests
 		ParameterInfo parameter = typeof(GenericTestClass<>).GetMethod(nameof(GenericTestClass<int>.FromMember))!.GetParameters()[0];
 
 		void Act()
-			=> AutoMockRow.GetValueFrom(parameter);
+			=> AutoMockRow.GetValueFrom(parameter, 0, 0);
 
 		await That(Act).Throws<MockException>()
 			.WithMessage("The [ValueFrom] parameter 'value' cannot read 'Value', because the test framework does not provide the type arguments of the generic test class 'Mockolate.TUnit.Tests.AutoMockRowTests+GenericTestClass`1[T]'.");
@@ -278,7 +278,7 @@ public sealed partial class AutoMockRowTests
 		ParameterInfo parameter = typeof(DerivedTestClass).GetMethod(nameof(DerivedTestClass.FromPrivateBase))!.GetParameters()[0];
 
 		void Act()
-			=> AutoMockRow.GetValueFrom(parameter);
+			=> AutoMockRow.GetValueFrom(parameter, 0, 0);
 
 		await That(Act).Throws<MockException>()
 			.WithMessage("The [ValueFrom] parameter 'value' needs a constant, static property or parameterless static method 'PrivateBaseValue' in 'Mockolate.TUnit.Tests.AutoMockRowTests+DerivedTestClass'.");
@@ -288,7 +288,7 @@ public sealed partial class AutoMockRowTests
 	public async Task GetValueFrom_WithMissingMember_ShouldThrow()
 	{
 		void Act()
-			=> AutoMockRow.GetValueFrom(GetParameters(nameof(FromMissingMember))[0]);
+			=> AutoMockRow.GetValueFrom(GetParameters(nameof(FromMissingMember))[0], 0, 0);
 
 		await That(Act).Throws<MockException>()
 			.WithMessage("The [ValueFrom] parameter 'value' needs a constant, static property or parameterless static method 'Missing' in 'Mockolate.TUnit.Tests.AutoMockRowTests'.");
@@ -298,7 +298,7 @@ public sealed partial class AutoMockRowTests
 	public async Task GetValueFrom_WithInstanceProperty_ShouldThrow()
 	{
 		void Act()
-			=> AutoMockRow.GetValueFrom(GetParameters(nameof(FromInstanceProperty))[0]);
+			=> AutoMockRow.GetValueFrom(GetParameters(nameof(FromInstanceProperty))[0], 0, 0);
 
 		await That(Act).Throws<MockException>()
 			.WithMessage("The [ValueFrom] parameter 'value' needs a constant, static property or parameterless static method 'InstanceValue' in 'Mockolate.TUnit.Tests.AutoMockRowTests'.");
@@ -311,7 +311,7 @@ public sealed partial class AutoMockRowTests
 	public async Task GetValueFrom_WithFieldThatIsNotConstant_ShouldThrow(string methodName, string memberName)
 	{
 		void Act()
-			=> AutoMockRow.GetValueFrom(GetParameters(methodName)[0]);
+			=> AutoMockRow.GetValueFrom(GetParameters(methodName)[0], 0, 0);
 
 		await That(Act).Throws<MockException>()
 			.WithMessage($"The [ValueFrom] parameter 'value' needs a constant, static property or parameterless static method '{memberName}' in 'Mockolate.TUnit.Tests.AutoMockRowTests'.")
@@ -327,7 +327,7 @@ public sealed partial class AutoMockRowTests
 		ParameterInfo parameter = typeof(DerivedTestClass).GetMethod(methodName)!.GetParameters()[0];
 
 		void Act()
-			=> AutoMockRow.GetValueFrom(parameter);
+			=> AutoMockRow.GetValueFrom(parameter, 0, 0);
 
 		await That(Act).Throws<MockException>()
 			.WithMessage($"The [ValueFrom] parameter 'value' needs a constant, static property or parameterless static method '{memberName}' in 'Mockolate.TUnit.Tests.AutoMockRowTests+DerivedTestClass'.")
@@ -339,7 +339,7 @@ public sealed partial class AutoMockRowTests
 	{
 		ParameterInfo parameter = typeof(DerivedTestClass).GetMethod(nameof(DerivedTestClass.FromEventHiddenValue))!.GetParameters()[0];
 
-		Func<object?> valueFrom = AutoMockRow.GetValueFrom(parameter)!;
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(parameter, 0, 0)!;
 
 		await That(valueFrom()).IsEqualTo("base")
 			.Because("the compiler-generated backing field of the event is no member that C# name lookup finds, like the analyzer");
@@ -348,7 +348,7 @@ public sealed partial class AutoMockRowTests
 	[Test]
 	public async Task GetValueFrom_WithConstant_ShouldReadIt()
 	{
-		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromConstant))[0])!;
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromConstant))[0], 0, 0)!;
 
 		await That(valueFrom()).IsEqualTo(7);
 	}
@@ -356,7 +356,7 @@ public sealed partial class AutoMockRowTests
 	[Test]
 	public async Task GetValueFrom_WithDecimalConstant_ShouldReadIt()
 	{
-		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromDecimalConstant))[0])!;
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromDecimalConstant))[0], 0, 0)!;
 
 		await That(valueFrom()).IsEqualTo(1.5m)
 			.Because("the compiler emits a decimal constant as a static readonly field with a DecimalConstantAttribute");
@@ -365,7 +365,7 @@ public sealed partial class AutoMockRowTests
 	[Test]
 	public async Task GetValueFrom_WithEnumConstant_ShouldReadTheEnumValue()
 	{
-		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromEnumConstant))[0])!;
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromEnumConstant))[0], 0, 0)!;
 
 		await That(valueFrom()).IsEqualTo(StringComparison.Ordinal)
 			.Because("the parameter only accepts the enum type, not its underlying value");
@@ -374,7 +374,7 @@ public sealed partial class AutoMockRowTests
 	[Test]
 	public async Task GetValueFrom_WithNullConstant_ShouldReturnNull()
 	{
-		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromNullConstant))[0])!;
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromNullConstant))[0], 0, 0)!;
 
 		await That(valueFrom()).IsNull();
 	}
@@ -384,7 +384,7 @@ public sealed partial class AutoMockRowTests
 	{
 		ParameterInfo parameter = typeof(DerivedTestClass).GetMethod(nameof(DerivedTestClass.FromBaseConstant))!.GetParameters()[0];
 
-		Func<object?> valueFrom = AutoMockRow.GetValueFrom(parameter)!;
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(parameter, 0, 0)!;
 
 		await That(valueFrom()).IsEqualTo("base constant");
 	}
@@ -395,7 +395,7 @@ public sealed partial class AutoMockRowTests
 		ParameterInfo parameter = typeof(DerivedTestClass).GetMethod(nameof(DerivedTestClass.FromPrivateBaseConstant))!.GetParameters()[0];
 
 		void Act()
-			=> AutoMockRow.GetValueFrom(parameter);
+			=> AutoMockRow.GetValueFrom(parameter, 0, 0);
 
 		await That(Act).Throws<MockException>()
 			.WithMessage("The [ValueFrom] parameter 'value' needs a constant, static property or parameterless static method 'PrivateBaseConstant' in 'Mockolate.TUnit.Tests.AutoMockRowTests+DerivedTestClass'.");
@@ -404,7 +404,7 @@ public sealed partial class AutoMockRowTests
 	[Test]
 	public async Task GetValueFrom_WhenTheMemberThrows_ShouldThrowItsException()
 	{
-		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromThrowingMember))[0])!;
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromThrowingMember))[0], 0, 0)!;
 
 		void Act()
 			=> valueFrom();
@@ -416,7 +416,7 @@ public sealed partial class AutoMockRowTests
 	[Test]
 	public async Task GetValueFrom_WithValueOfAnotherType_ShouldThrow()
 	{
-		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromOtherType))[0])!;
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromOtherType))[0], 0, 0)!;
 
 		void Act()
 			=> valueFrom();
@@ -428,7 +428,7 @@ public sealed partial class AutoMockRowTests
 	[Test]
 	public async Task GetValueFrom_WithNull_ShouldReturnNull()
 	{
-		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromNull))[0])!;
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromNull))[0], 0, 0)!;
 
 		await That(valueFrom()).IsNull();
 	}
@@ -436,7 +436,7 @@ public sealed partial class AutoMockRowTests
 	[Test]
 	public async Task GetValueFrom_WithValueProvider_ShouldCallItWithTheParameter()
 	{
-		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromProvider))[0])!;
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromProvider))[0], 0, 0)!;
 
 		await That(valueFrom()).IsEqualTo("fileName");
 	}
@@ -444,7 +444,7 @@ public sealed partial class AutoMockRowTests
 	[Test]
 	public async Task GetValueFrom_WithValueProviderOfAnotherType_ShouldThrow()
 	{
-		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromProviderOfOtherType))[0])!;
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromProviderOfOtherType))[0], 0, 0)!;
 
 		void Act()
 			=> valueFrom();
@@ -459,7 +459,7 @@ public sealed partial class AutoMockRowTests
 	public async Task GetValueFrom_WithMoreThanOneValueProvider_ShouldThrow(string methodName)
 	{
 		void Act()
-			=> AutoMockRow.GetValueFrom(GetParameters(methodName)[0]);
+			=> AutoMockRow.GetValueFrom(GetParameters(methodName)[0], 0, 0);
 
 		await That(Act).Throws<MockException>()
 			.WithMessage("The parameter 'value' has more than one value provider or [ValueFrom].");
@@ -468,13 +468,13 @@ public sealed partial class AutoMockRowTests
 	[Test]
 	public async Task GetValueFrom_WithValueProviderReturningNullForAValueType_ShouldThrow()
 	{
-		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromNullProvider))[0])!;
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromNullProvider))[0], 0, 0)!;
 
 		void Act()
 			=> valueFrom();
 
 		await That(Act).Throws<MockException>()
-			.WithMessage("The value provider 'Mockolate.TUnit.Tests.AutoMockRowTests+NullAttribute' returned null for the parameter 'count' of the value type 'System.Int32'.");
+			.WithMessage("The value provider 'Mockolate.TUnit.Tests.AutoMockRowTests+NullAttribute' returned null, which is not assignable to the parameter 'count' of type 'System.Int32'.");
 	}
 
 	[Test]
@@ -483,10 +483,252 @@ public sealed partial class AutoMockRowTests
 	public async Task GetValueFrom_WithValueProviderReturningNullForANullableParameter_ShouldReturnNull(
 		string methodName)
 	{
-		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(methodName)[0])!;
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(methodName)[0], 0, 0)!;
 
 		await That(valueFrom()).IsNull();
 	}
+
+	[Test]
+	public async Task GetCases_WithoutValueFrom_ShouldReturnOneCase()
+	{
+		int[][] cases = AutoMockRow.GetCases(GetParameters(nameof(StockIndicatorAndStock)), 0, out _);
+
+		await That(Format(cases)).IsEqualTo(["0,0",]);
+	}
+
+	[Test]
+	public async Task GetCases_WithValuesAndCollection_ShouldReturnEveryCombination()
+	{
+		int[][] cases = AutoMockRow.GetCases(GetParameters(nameof(FromValuesAndCollection)), 0, out _);
+
+		await That(Format(cases)).IsEqualTo(["0,0,0", "0,1,0", "0,2,0", "1,0,0", "1,1,0", "1,2,0",]);
+	}
+
+	[Test]
+	public async Task GetCases_WithGivenArgument_ShouldNotCombineTheValuesOfItsParameter()
+	{
+		int[][] cases = AutoMockRow.GetCases(GetParameters(nameof(FromValuesAndCollection)), 1, out _);
+
+		await That(Format(cases)).IsEqualTo(["0,0,0", "0,1,0", "0,2,0",]);
+	}
+
+	[Test]
+	[Arguments(nameof(FromMissingMember))]
+	[Arguments(nameof(FromThrowingCollection))]
+	[Arguments(nameof(FromEmptyCollection))]
+	public async Task GetCases_WithValueFromThatCannotBeUsed_ShouldReturnOneCaseThatReportsIt(string methodName)
+	{
+		int[][] cases = AutoMockRow.GetCases(GetParameters(methodName), 0, out _);
+
+		await That(Format(cases)).IsEqualTo(["0",]);
+	}
+
+	[Test]
+	public async Task GetCases_WithCollectionThatTheParameterTakes_ShouldReturnOneCase()
+	{
+		int[][] cases = AutoMockRow.GetCases(GetParameters(nameof(FromWholeCollection)), 0, out _);
+
+		await That(Format(cases)).IsEqualTo(["0",]);
+	}
+
+	[Test]
+	[Arguments(0, 7)]
+	[Arguments(2, 9)]
+	public async Task GetValueFrom_WithCollection_ShouldReturnTheElementAtThePosition(int position, int expected)
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromValuesAndCollection))[1], position, 3)!;
+
+		await That(valueFrom()).IsEqualTo(expected);
+	}
+
+	[Test]
+	public async Task GetValueFrom_WithCollection_ShouldReadItOnEachCall()
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromNewServices))[0], 1, 2)!;
+
+		object? first = valueFrom();
+		object? second = valueFrom();
+
+		await That(first).IsNotSameAs(second);
+	}
+
+	[Test]
+	public async Task GetValueFrom_WithCollectionThatTheParameterTakes_ShouldReturnTheCollection()
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromWholeCollection))[0], 0, 0)!;
+
+		await That((int[])valueFrom()!).IsEqualTo([7, 8, 9,]);
+	}
+
+	[Test]
+	public async Task GetCases_ShouldCountTheElementsOfEachCollection()
+	{
+		AutoMockRow.GetCases(GetParameters(nameof(FromValuesAndCollection)), 0, out int[] counts);
+
+		await That(counts).IsEqualTo([2, 3, 0,]);
+	}
+
+	[Test]
+	[Arguments(nameof(FromMissingMember), 0)]
+	[Arguments(nameof(FromThrowingCollection), -1)]
+	[Arguments(nameof(FromEmptyCollection), -1)]
+	[Arguments(nameof(FromNullCollection), -1)]
+	[Arguments(nameof(FromDeclaredWiderCollection), 0)]
+	[Arguments(nameof(FromGenericParameter), 0)]
+	public async Task GetCases_WithValueFromThatCannotBeCounted_ShouldNotCountTheElements(string methodName,
+		int expected)
+	{
+		AutoMockRow.GetCases(GetParameters(methodName), 0, out int[] counts);
+
+		await That(counts).IsEqualTo([expected,]);
+	}
+
+	[Test]
+	[Arguments(nameof(FromProviderCollection), 3)]
+	[Arguments(nameof(FromProviderCollectionThatTheParameterTakes), 0)]
+	[Arguments(nameof(FromThrowingProvider), -1)]
+	[Arguments(nameof(FromDeclaredSingleProvider), 0)]
+	[Arguments(nameof(FromDeclaredCollectionProvider), 2)]
+	[Arguments(nameof(FromDeclaredOpenGenericProvider), 0)]
+	[Arguments(nameof(FromDeclaredOpenGenericProviderForObject), 0)]
+	[Arguments(nameof(FromGenericProviderParameter), 0)]
+	public async Task GetCases_WithValueProvider_ShouldCountTheElementsOfTheCollectionItReturns(string methodName,
+		int expected)
+	{
+		AutoMockRow.GetCases(GetParameters(methodName), 0, out int[] counts);
+
+		await That(counts).IsEqualTo([expected,]);
+	}
+
+	[Test]
+	public async Task GetValueFrom_WithValueProviderCollection_ShouldReturnTheElementAtThePosition()
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromProviderCollection))[0], 2, 3)!;
+
+		await That(valueFrom()).IsEqualTo(5);
+	}
+
+	[Test]
+	public async Task GetValueFrom_WithValueProviderCollectionThatTheParameterTakes_ShouldReturnTheCollection()
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromProviderCollectionThatTheParameterTakes))[0], 0, 0)!;
+
+		await That((object?[])valueFrom()!).IsEqualTo([1, 3,]);
+	}
+
+	[Test]
+	public async Task GetValueFrom_WithValueProviderElementOfAnotherType_ShouldThrow()
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromProviderCollectionOfOtherType))[0], 1, 2)!;
+
+		void Act()
+			=> valueFrom();
+
+		await That(Act).Throws<MockException>()
+			.WithMessage("The element at index 1 of the value provider 'Mockolate.Frameworks.TestHelpers.Domain.OneOfAttribute' is a 'System.String', which is not assignable to the parameter 'value' of type 'System.Int32'.");
+	}
+
+	[Test]
+	public async Task GetValueFrom_WhenTheCollectionHasMoreElementsThanWhenTheCasesWereCreated_ShouldThrow()
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromValuesAndCollection))[1], 0, 2)!;
+
+		void Act()
+			=> valueFrom();
+
+		await That(Act).Throws<MockException>()
+			.WithMessage("The member 'Numbers' of 'Mockolate.TUnit.Tests.AutoMockRowTests' returned 3 values for the [ValueFrom] parameter 'value', but 2 when the test cases were created.");
+	}
+
+	[Test]
+	[Arguments(0)]
+	[Arguments(-1)]
+	public async Task GetValueFrom_WithCollectionOfAWiderDeclaredTypeThatTheParameterTakes_ShouldReturnTheCollection(
+		int count)
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromDeclaredWiderCollection))[0], 0, count)!;
+
+		await That((int[])valueFrom()!).IsEqualTo([1, 2,]);
+	}
+
+	[Test]
+	public async Task GetValueFrom_WhenTheCollectionCouldNotBeCountedAndHasOneElement_ShouldReturnIt()
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromSingleElementCollection))[0], 0, -1)!;
+
+		await That(valueFrom()).IsEqualTo(42);
+	}
+
+	[Test]
+	public async Task GetValueFrom_WhenTheCollectionWasCountedButASingleValueIsReturned_ShouldThrow()
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromProviderCollectionThatTheParameterTakes))[0], 0, 2)!;
+
+		void Act()
+			=> valueFrom();
+
+		await That(Act).Throws<MockException>()
+			.WithMessage("The value provider 'Mockolate.Frameworks.TestHelpers.Domain.OneOfAttribute' returned a 'System.Object[]' for the parameter 'value', but a collection of 2 values when the test cases were created.");
+	}
+
+	[Test]
+	public async Task GetValueFrom_WithNullableParameterOfTheElementType_ShouldReturnTheElement()
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromNullableElements))[0], 1, 3)!;
+
+		await That(valueFrom()).IsEqualTo(8);
+	}
+
+	[Test]
+	public async Task GetValueFrom_WithNullElementForAValueType_ShouldThrow()
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromCollectionWithNull))[0], 1, 2)!;
+
+		void Act()
+			=> valueFrom();
+
+		await That(Act).Throws<MockException>()
+			.WithMessage("The element at index 1 of the member 'WithNull' of 'Mockolate.TUnit.Tests.AutoMockRowTests' is null, which is not assignable to the [ValueFrom] parameter 'value' of type 'System.Int32'.");
+	}
+
+	[Test]
+	public async Task GetValueFrom_WithElementOfAnotherType_ShouldThrow()
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromMixedCollection))[0], 1, 2)!;
+
+		void Act()
+			=> valueFrom();
+
+		await That(Act).Throws<MockException>()
+			.WithMessage("The element at index 1 of the member 'Mixed' of 'Mockolate.TUnit.Tests.AutoMockRowTests' is a 'System.String', which is not assignable to the [ValueFrom] parameter 'value' of type 'System.Int32'.");
+	}
+
+	[Test]
+	public async Task GetValueFrom_WithEmptyCollection_ShouldThrow()
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromEmptyCollection))[0], 0, -1)!;
+
+		void Act()
+			=> valueFrom();
+
+		await That(Act).Throws<MockException>()
+			.WithMessage("The member 'NoNumbers' of 'Mockolate.TUnit.Tests.AutoMockRowTests' returned no values for the [ValueFrom] parameter 'value'.");
+	}
+
+	[Test]
+	public async Task GetValueFrom_WhenTheCollectionCouldNotBeCountedAndHasSeveralElements_ShouldThrow()
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromValuesAndCollection))[1], 0, -1)!;
+
+		void Act()
+			=> valueFrom();
+
+		await That(Act).Throws<MockException>()
+			.WithMessage("The member 'Numbers' of 'Mockolate.TUnit.Tests.AutoMockRowTests' returned 3 values for the [ValueFrom] parameter 'value', but none when the test cases were created.");
+	}
+
+	private static string[] Format(int[][] cases)
+		=> Array.ConvertAll(cases, positions => string.Join(",", positions));
 
 	private static AutoMockRow CreateRow(string methodName, params object?[] arguments)
 		=> new(typeof(AutoMockRowTests).Assembly, GetTypes(methodName), GetNames(methodName), _ => false, _ => false, _ => null,
@@ -604,6 +846,145 @@ public sealed partial class AutoMockRowTests
 	private static void FromNullConstant([ValueFrom(nameof(NoText))] string? value)
 	{
 	}
+
+	private static void FromValuesAndCollection([ValueFrom(nameof(Percentages))] int percentage,
+		[ValueFrom(nameof(Numbers))] int value, IChocolateStock stock)
+	{
+	}
+
+	private static void FromCollectionWithNull([ValueFrom(nameof(WithNull))] int value)
+	{
+	}
+
+	private static void FromDeclaredWiderCollection([ValueFrom(nameof(DeclaredWider))] int[] value)
+	{
+	}
+
+	private static void FromGenericParameter<T>([ValueFrom(nameof(Numbers))] T value)
+	{
+	}
+
+	private static void FromNullableElements([ValueFrom(nameof(Numbers))] int? value)
+	{
+	}
+
+	private static void FromProviderCollection([OneOf(1, 3, 5)] int value)
+	{
+	}
+
+	private static void FromProviderCollectionThatTheParameterTakes([OneOf(1, 3)] object value)
+	{
+	}
+
+	private static void FromProviderCollectionOfOtherType([OneOf(1, "text")] int value)
+	{
+	}
+
+	private static void FromThrowingProvider([Throwing] int value)
+	{
+	}
+
+	private static void FromDeclaredSingleProvider([DeclaredSingle] int value)
+	{
+	}
+
+	private static void FromSingleElementCollection([ValueFrom(nameof(SingleNumber))] int value)
+	{
+	}
+
+	private static void FromDeclaredCollectionProvider([DeclaredNumbers] int value)
+	{
+	}
+
+	private static void FromDeclaredOpenGenericProvider([DeclaredLists] List<int> value)
+	{
+	}
+
+	private static void FromDeclaredOpenGenericProviderForObject([DeclaredLists] object value)
+	{
+	}
+
+	private static void FromGenericProviderParameter<T>([Throwing] T value)
+	{
+	}
+
+	private static void FromNullCollection([ValueFrom(nameof(NullNumbers))] int? value)
+	{
+	}
+
+	private static int[]? NullNumbers => null;
+
+	private static int[] SingleNumber => [42,];
+
+	private static IEnumerable<int> DeclaredWider => new[] { 1, 2, };
+
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class ThrowingAttribute : Attribute, IParameterValueProvider
+	{
+		public object? ProvideValue(ParameterInfo parameter) => throw new InvalidOperationException("provider failed");
+	}
+
+	/// <summary>
+	///     Declares that it provides one <see langword="int" />, so Mockolate does not call it to count the test cases.
+	/// </summary>
+	[ProvidesValuesFor(typeof(int))]
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class DeclaredSingleAttribute : Attribute, IParameterValueProvider
+	{
+		public object? ProvideValue(ParameterInfo parameter) => throw new InvalidOperationException("must not be called");
+	}
+
+	[ProvidesValuesFor(typeof(int[]))]
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class DeclaredNumbersAttribute : Attribute, IParameterValueProvider
+	{
+		public object? ProvideValue(ParameterInfo parameter) => new[] { 1, 2, };
+	}
+
+	/// <summary>
+	///     Declares that it provides lists, which a <c>List&lt;int&gt;</c> parameter takes, so Mockolate does not call it to
+	///     count the test cases.
+	/// </summary>
+	[ProvidesValuesFor(typeof(List<>))]
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class DeclaredListsAttribute : Attribute, IParameterValueProvider
+	{
+		public object? ProvideValue(ParameterInfo parameter) => throw new InvalidOperationException("must not be called");
+	}
+
+	private static void FromWholeCollection([ValueFrom(nameof(Numbers))] int[] value)
+	{
+	}
+
+	private static void FromNewServices([ValueFrom(nameof(NewServices))] IUncreatableService service)
+	{
+	}
+
+	private static void FromMixedCollection([ValueFrom(nameof(Mixed))] int value)
+	{
+	}
+
+	private static void FromEmptyCollection([ValueFrom(nameof(NoNumbers))] int value)
+	{
+	}
+
+	private static void FromThrowingCollection([ValueFrom(nameof(ThrowingNumbers))] int value)
+	{
+	}
+
+	private static int[] Percentages => [1, 3,];
+
+	private static int[] Numbers => [7, 8, 9,];
+
+	private static object?[] WithNull => [1, null,];
+
+	private static int[] NoNumbers => [];
+
+	private static int[] ThrowingNumbers => throw new InvalidOperationException("member failed");
+
+	private static object[] Mixed => [1, "text",];
+
+	private static IUncreatableService[] NewServices => [new UncreatableService(), new UncreatableService(),];
 
 #pragma warning disable CS0414 // The field is assigned but its value is never used
 	private static readonly int ReadonlyNumber = 1;

@@ -24,7 +24,8 @@ namespace Mockolate.Integrations.NUnit
 	///     shared with a constructor parameter of its name. The given arguments and a <see cref="NotSharedAttribute">NotSharedAttribute</see>
 	///     parameter are not shared. An <see cref="AsDefaultAttribute">AsDefaultAttribute</see> parameter is the default value of its type and
 	///     of the types it names for all mocks, and is also shared with constructor dependencies of the types it names.
-	///     Each attribute on a method is one test case.
+	///     Each attribute on a method is one test case, or one for each combination of the elements of the collections
+	///     that the value providers and <see cref="ValueFromAttribute">ValueFromAttribute</see> members of the parameters return.
 	/// </remarks>
 	[global::System.AttributeUsage(global::System.AttributeTargets.Method, AllowMultiple = true)]
 	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
@@ -58,7 +59,8 @@ namespace Mockolate.Integrations.NUnit
 		public static global::System.Func<global::Mockolate.MockBehavior?> DefaultBehavior { get; set; } = static () => null;
 
 		// The attribute is generated into every test assembly, next to the code that creates the parameters.
-		private static object?[] CreateArguments(global::System.Reflection.ParameterInfo[] parameters, object?[] arguments)
+		private static object?[] CreateArguments(global::System.Reflection.ParameterInfo[] parameters, object?[] arguments,
+			int[] positions, int[] counts)
 			=> new global::Mockolate.Integrations.AutoMockRow(typeof(AutoMockArgumentsAttribute).Assembly,
 				global::System.Array.ConvertAll(parameters, parameter => parameter.ParameterType),
 				global::System.Array.ConvertAll(parameters, parameter => parameter.Name ?? ""),
@@ -67,10 +69,10 @@ namespace Mockolate.Integrations.NUnit
 				index => global::System.Reflection.CustomAttributeExtensions.IsDefined(parameters[index],
 					typeof(global::Mockolate.Integrations.DeferredParameterAttribute), false),
 				index => global::Mockolate.Integrations.AutoMockRow.GetAsDefaultTypes(parameters[index]),
-				index => global::Mockolate.Integrations.AutoMockRow.GetValueFrom(parameters[index]),
+				index => global::Mockolate.Integrations.AutoMockRow.GetValueFrom(parameters[index], positions[index], counts[index]),
 				arguments, DefaultBehavior?.Invoke()).Create();
 
-		private static readonly global::System.Runtime.CompilerServices.ConditionalWeakTable<object?[], object?[]> GivenArguments = new();
+		private static readonly global::System.Runtime.CompilerServices.ConditionalWeakTable<object?[], TestCase> TestCases = new();
 
 		/// <inheritdoc />
 		public global::System.Collections.Generic.IEnumerable<global::NUnit.Framework.Internal.TestMethod> BuildFrom(
@@ -85,32 +87,49 @@ namespace Mockolate.Integrations.NUnit
 			{
 				parameterCount--;
 			}
-			global::NUnit.Framework.Internal.TestCaseParameters testCase;
+
+			global::System.Array.Resize(ref parameters, parameterCount);
+			int[] counts;
+			int[][] cases;
 			if (Arguments.Length > parameterCount)
 			{
-				testCase = new global::NUnit.Framework.Internal.TestCaseParameters(new global::Mockolate.Exceptions.MockException(
-					$"AutoMockArguments has {Arguments.Length} arguments, but the test method has only {parameterCount} parameters."));
+				counts = new int[parameterCount];
+				cases = new[] { new int[parameterCount], };
 			}
 			else
 			{
-				object?[] reserved = new object?[parameterCount];
-				global::System.Array.Copy(Arguments, reserved, Arguments.Length);
-				testCase = new global::NUnit.Framework.Internal.TestCaseParameters(reserved);
+				cases = global::Mockolate.Integrations.AutoMockRow.GetCases(parameters, Arguments.Length, out counts);
 			}
-
-			// NUnit would read braces in the given arguments as a pattern, so the name is set on the built test.
-			testCase.TestName = method.Name;
-			global::NUnit.Framework.Internal.TestMethod test =
-				new global::NUnit.Framework.Internal.Builders.NUnitTestCaseBuilder().BuildTestMethod(method, suite, testCase);
-			test.Name = global::Mockolate.Integrations.AutoMockRow.GetDisplayName(method.Name, Arguments);
-			test.FullName = $"{suite?.FullName ?? method.TypeInfo.FullName}.{test.Name}";
-			// A test case that is not runnable has no arguments with NUnit before 3.13, and shares an empty array otherwise.
-			if (test.Arguments is { Length: > 0, } reservedArguments)
+			foreach (int[] positions in cases)
 			{
-				GivenArguments.Add(reservedArguments, Arguments);
-			}
+				global::NUnit.Framework.Internal.TestCaseParameters testCase;
+				if (Arguments.Length > parameterCount)
+				{
+					testCase = new global::NUnit.Framework.Internal.TestCaseParameters(new global::Mockolate.Exceptions.MockException(
+						$"AutoMockArguments has {Arguments.Length} arguments, but the test method has only {parameterCount} parameters."));
+				}
+				else
+				{
+					object?[] reserved = new object?[parameterCount];
+					global::System.Array.Copy(Arguments, reserved, Arguments.Length);
+					testCase = new global::NUnit.Framework.Internal.TestCaseParameters(reserved);
+				}
 
-			yield return test;
+				// NUnit would read braces in the given arguments as a pattern, so the name is set on the built test.
+				testCase.TestName = method.Name;
+				global::NUnit.Framework.Internal.TestMethod test =
+					new global::NUnit.Framework.Internal.Builders.NUnitTestCaseBuilder().BuildTestMethod(method, suite, testCase);
+				test.Name = global::Mockolate.Integrations.AutoMockRow.GetDisplayName(method.Name, Arguments, parameters,
+					positions, counts);
+				test.FullName = $"{suite?.FullName ?? method.TypeInfo.FullName}.{test.Name}";
+				// A test case that is not runnable has no arguments with NUnit before 3.13, and shares an empty array otherwise.
+				if (test.Arguments is { Length: > 0, } reservedArguments)
+				{
+					TestCases.Add(reservedArguments, new TestCase(Arguments, positions, counts));
+				}
+
+				yield return test;
+			}
 		}
 
 		/// <summary>
@@ -139,16 +158,28 @@ namespace Mockolate.Integrations.NUnit
 		private static void CreateArguments(global::NUnit.Framework.Internal.Test test)
 		{
 			if (test is global::NUnit.Framework.Internal.TestMethod testMethod &&
-			    GivenArguments.TryGetValue(testMethod.Arguments, out object?[]? given))
+			    TestCases.TryGetValue(testMethod.Arguments, out TestCase? testCase))
 			{
 				// The method of the test is the constructed one of a generic test method. A last parameter without an
 				// argument gets the token of NUnit 4.
 				global::System.Reflection.ParameterInfo[] parameters = testMethod.Method.MethodInfo.GetParameters();
 				global::System.Array.Resize(ref parameters, testMethod.Arguments.Length);
-				object?[] values = CreateArguments(parameters, given);
+				object?[] given = testCase.Given;
+				object?[] values = CreateArguments(parameters, given, testCase.Positions, testCase.Counts);
 				// The given arguments keep the conversions of NUnit.
 				global::System.Array.Copy(values, given.Length, testMethod.Arguments, given.Length, values.Length - given.Length);
 			}
+		}
+
+		/// <summary>
+		///     The given arguments, the positions of the values of the parameters of a test case, and the numbers of elements
+		///     of their collections.
+		/// </summary>
+		private sealed class TestCase(object?[] given, int[] positions, int[] counts)
+		{
+			public object?[] Given { get; } = given;
+			public int[] Positions { get; } = positions;
+			public int[] Counts { get; } = counts;
 		}
 
 		private sealed class CreateArgumentsTestMethodCommand(global::NUnit.Framework.Internal.TestMethod testMethod)
@@ -202,8 +233,10 @@ namespace Mockolate.Integrations.NUnit
 
 	/// <summary>
 	///     Takes the value of the test parameter from a constant, static property or parameterless static method of
-	///     the test class, once per test case, instead of letting <see cref="AutoMockArgumentsAttribute">AutoMockArgumentsAttribute</see> create it. The
-	///     value is shared with the classes under test like a created parameter.
+	///     the test class, once per test case, instead of letting <see cref="AutoMockArgumentsAttribute">AutoMockArgumentsAttribute</see> create it.
+	///     When the member returns a collection that the parameter cannot take, each element is one test case, and the
+	///     member is also read when the test cases are created, to count them. The value is shared with the classes
+	///     under test like a created parameter.
 	/// </summary>
 	[global::System.AttributeUsage(global::System.AttributeTargets.Parameter)]
 	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]

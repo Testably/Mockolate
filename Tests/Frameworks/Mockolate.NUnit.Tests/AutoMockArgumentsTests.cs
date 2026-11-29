@@ -106,6 +106,43 @@ public sealed partial class AutoMockArgumentsTests
 	}
 
 	[AutoMockArguments]
+	public async Task ValueFrom_WithCollections_ShouldRunANamedTestCaseForEachCombination(
+		[ValueFrom(nameof(Percentages))] int percentage, [ValueFrom(nameof(Rules))] DiscountRule rule, PriceCalculator sut)
+	{
+		int index = rule.ProductCode == "Dark" ? 0 : 1;
+
+		await That(sut.Rule).IsSameAs(rule);
+		await That(TestContext.CurrentContext.Test.Name).IsEqualTo(
+			$"{nameof(ValueFrom_WithCollections_ShouldRunANamedTestCaseForEachCombination)}(percentage: Percentages[{(percentage == 1 ? 0 : 1)}], rule: Rules[{index}])");
+		await That(TestExecutionContext.CurrentContext.CurrentTest.Parent!.Tests.Count(test =>
+				test.Name.StartsWith($"{nameof(ValueFrom_WithCollections_ShouldRunANamedTestCaseForEachCombination)}(", StringComparison.Ordinal)))
+			.IsEqualTo(4);
+	}
+
+	[AutoMockArguments]
+	public async Task ValueProvider_WithCollection_ShouldRunANamedTestCaseForEachElement([OneOf(2, 4)] int retries,
+		OptionalArgumentsService sut)
+	{
+		await That(sut.Retries).IsEqualTo(retries);
+		await That(TestContext.CurrentContext.Test.Name).IsEqualTo(
+			$"{nameof(ValueProvider_WithCollection_ShouldRunANamedTestCaseForEachElement)}(retries: OneOf[{(retries == 2 ? 0 : 1)}])");
+	}
+
+	[AutoMockArguments(5)]
+	public async Task ValueFrom_WithGivenArgument_ShouldNameTheGivenArgumentFirst(int amount,
+		[ValueFrom(nameof(Percentages))] int percentage)
+		=> await That(TestContext.CurrentContext.Test.Name).IsEqualTo(
+			$"{nameof(ValueFrom_WithGivenArgument_ShouldNameTheGivenArgumentFirst)}(5, percentage: Percentages[{(percentage == 1 ? 0 : 1)}])");
+
+	private static int[] Percentages => [1, 3,];
+
+	private static DiscountRule[] Rules =>
+	[
+		new() { ProductCode = "Dark", Percentage = 10m, },
+		new() { ProductCode = "Milk", Percentage = 20m, },
+	];
+
+	[AutoMockArguments]
 	public async Task ValueProvider_ShouldPassTheValueToTheClassUnderTest(PriceCalculator sut,
 		[Discount(25)] DiscountRule rule)
 	{
@@ -186,6 +223,26 @@ public sealed partial class AutoMockArgumentsTests
 	[CancelAfter(60_000)]
 	public async Task WithCancellationTokenParameter_ShouldPassTheTokenOfNUnit(IOrderRepository repository, CancellationToken token)
 		=> await That(token.CanBeCanceled).IsTrue();
+
+	[AutoMockArguments]
+	[Repeat(2)]
+	public async Task ValueFrom_WithCollectionAndRepeat_ShouldGetTheSameElementAndNewMocksForEveryRun(
+		[ValueFrom(nameof(Percentages))] int percentage, IOrderRepository repository)
+	{
+		repository.Find(percentage);
+
+		await That(repository.Mock.Verify.Find(percentage)).Once();
+		await That(TestContext.CurrentContext.Test.Name).EndsWith($"(percentage: Percentages[{(percentage == 1 ? 0 : 1)}])");
+	}
+
+	[AutoMockArguments]
+	[CancelAfter(60_000)]
+	public async Task ValueFrom_WithCollectionAndCancellationTokenParameter_ShouldPassTheElementAndTheTokenOfNUnit(
+		[ValueFrom(nameof(Percentages))] int percentage, CancellationToken token)
+	{
+		await That(percentage).IsEqualTo(1).Or.IsEqualTo(3);
+		await That(token.CanBeCanceled).IsTrue();
+	}
 
 	[AutoMockArguments]
 	public static async Task WhenTheTestMethodIsStatic_ShouldGetTheArguments(OrderService sut, IOrderRepository repository)

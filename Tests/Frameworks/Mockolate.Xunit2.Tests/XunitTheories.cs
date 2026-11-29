@@ -50,6 +50,14 @@ public sealed class XunitTheories
 
 	[Theory]
 	[AutoMockArguments]
+	public void ValueFrom_WithCollection_ShouldRunOneTestCaseForEachElement([ValueFrom(nameof(Retries))] int retries,
+		OptionalArgumentsService sut)
+		=> Check(sut.Retries == retries, "The class under test did not get the element.");
+
+	private static int[] Retries => [2, 4,];
+
+	[Theory]
+	[AutoMockArguments]
 	public void DisplayName_ShouldNotReadTheProperties(IChocolateStock stock)
 		=> Check(stock.Mock.VerifyThatAllInteractionsAreVerified(), "Formatting the display name used the mock.");
 

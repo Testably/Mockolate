@@ -24,7 +24,8 @@ namespace Mockolate.Integrations.MSTest
 	///     shared with a constructor parameter of its name. The given arguments and a <see cref="NotSharedAttribute">NotSharedAttribute</see>
 	///     parameter are not shared. An <see cref="AsDefaultAttribute">AsDefaultAttribute</see> parameter is the default value of its type and
 	///     of the types it names for all mocks, and is also shared with constructor dependencies of the types it names.
-	///     Each attribute on a method is one test case.
+	///     Each attribute on a method is one test case, or one for each combination of the elements of the collections
+	///     that the value providers and <see cref="ValueFromAttribute">ValueFromAttribute</see> members of the parameters return.
 	/// </remarks>
 	[global::System.AttributeUsage(global::System.AttributeTargets.Method, AllowMultiple = true)]
 	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
@@ -62,7 +63,8 @@ namespace Mockolate.Integrations.MSTest
 		public static global::System.Func<global::Mockolate.MockBehavior?> DefaultBehavior { get; set; } = static () => null;
 
 		// The attribute is generated into every test assembly, next to the code that creates the parameters.
-		private static object?[] CreateArguments(global::System.Reflection.ParameterInfo[] parameters, object?[] arguments)
+		private static object?[] CreateArguments(global::System.Reflection.ParameterInfo[] parameters, object?[] arguments,
+			int[] positions, int[] counts)
 			=> new global::Mockolate.Integrations.AutoMockRow(typeof(AutoMockArgumentsAttribute).Assembly,
 				global::System.Array.ConvertAll(parameters, parameter => parameter.ParameterType),
 				global::System.Array.ConvertAll(parameters, parameter => parameter.Name ?? ""),
@@ -71,23 +73,50 @@ namespace Mockolate.Integrations.MSTest
 				index => global::System.Reflection.CustomAttributeExtensions.IsDefined(parameters[index],
 					typeof(global::Mockolate.Integrations.DeferredParameterAttribute), false),
 				index => global::Mockolate.Integrations.AutoMockRow.GetAsDefaultTypes(parameters[index]),
-				index => global::Mockolate.Integrations.AutoMockRow.GetValueFrom(parameters[index]),
+				index => global::Mockolate.Integrations.AutoMockRow.GetValueFrom(parameters[index], positions[index], counts[index]),
 				arguments, DefaultBehavior?.Invoke()).Create();
+
+		private static readonly global::System.Runtime.CompilerServices.ConditionalWeakTable<object?[], TestCase> TestCases = new();
 
 		/// <inheritdoc />
 		public global::System.Collections.Generic.IEnumerable<object?[]> GetData(
 			global::System.Reflection.MethodInfo methodInfo)
 		{
-			yield return CreateArguments(methodInfo.GetParameters(), Arguments);
+			global::System.Reflection.ParameterInfo[] parameters = methodInfo.GetParameters();
+			int[][] cases = global::Mockolate.Integrations.AutoMockRow.GetCases(parameters, Arguments.Length, out int[] counts);
+			foreach (int[] positions in cases)
+			{
+				object?[] data = CreateArguments(parameters, Arguments, positions, counts);
+				TestCases.Add(data, new TestCase(positions, counts));
+				yield return data;
+			}
 		}
 
 		/// <inheritdoc />
 		public string? GetDisplayName(global::System.Reflection.MethodInfo methodInfo, object?[]? data)
-			=> global::Mockolate.Integrations.AutoMockRow.GetDisplayName(
+		{
+			// MSTest passes the data of the row, unless it serialized it.
+			TestCase? testCase = null;
+			if (data is not null)
+			{
+				TestCases.TryGetValue(data, out testCase);
+			}
+
+			return global::Mockolate.Integrations.AutoMockRow.GetDisplayName(
 				global::System.Reflection.CustomAttributeExtensions
 					.GetCustomAttribute<global::Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute>(methodInfo, true)
 					?.DisplayName ?? methodInfo.Name,
-				Arguments);
+				Arguments, methodInfo.GetParameters(), testCase?.Positions, testCase?.Counts);
+		}
+
+		/// <summary>
+		///     The positions of the values of the parameters of a test case, and the numbers of elements of their collections.
+		/// </summary>
+		private sealed class TestCase(int[] positions, int[] counts)
+		{
+			public int[] Positions { get; } = positions;
+			public int[] Counts { get; } = counts;
+		}
 #if MOCKOLATE_MSTEST3
 
 		/// <summary>
@@ -124,8 +153,10 @@ namespace Mockolate.Integrations.MSTest
 
 	/// <summary>
 	///     Takes the value of the test parameter from a constant, static property or parameterless static method of
-	///     the test class, once per test case, instead of letting <see cref="AutoMockArgumentsAttribute">AutoMockArgumentsAttribute</see> create it. The
-	///     value is shared with the classes under test like a created parameter.
+	///     the test class, once per test case, instead of letting <see cref="AutoMockArgumentsAttribute">AutoMockArgumentsAttribute</see> create it.
+	///     When the member returns a collection that the parameter cannot take, each element is one test case, and the
+	///     member is also read when the test cases are created, to count them. The value is shared with the classes
+	///     under test like a created parameter.
 	/// </summary>
 	[global::System.AttributeUsage(global::System.AttributeTargets.Parameter)]
 	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]

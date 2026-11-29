@@ -39,6 +39,12 @@ public sealed partial class MockDataSourceAnalyzerTests
 	                                          public object? ProvideValue(System.Reflection.ParameterInfo parameter) => null;
 	                                      }
 
+	                                      [Mockolate.ProvidesValuesFor(typeof(int[]))]
+	                                      public sealed class NumbersAttribute : System.Attribute, Mockolate.IParameterValueProvider
+	                                      {
+	                                          public object? ProvideValue(System.Reflection.ParameterInfo parameter) => null;
+	                                      }
+
 	                                      [Mockolate.ProvidesValuesFor(typeof(System.Collections.Generic.List<>))]
 	                                      public sealed class ListsAttribute : System.Attribute, Mockolate.IParameterValueProvider
 	                                      {
@@ -807,6 +813,75 @@ public sealed partial class MockDataSourceAnalyzerTests
 		);
 
 	[Test]
+	public async Task WhenValueFromNamesACollectionOfTheParameterType_ShouldNotBeFlagged() => await Verifier
+		.VerifyAnalyzerAsync(
+			$$"""
+			  #nullable enable
+			  namespace MyCode
+			  {
+			      using Mockolate.Integrations;
+
+			      public interface IDep { int Get(); }
+
+			      public class Tests
+			      {
+			          [Data]
+			          public void Test([ValueFrom(nameof(Numbers))] int a, [ValueFrom(nameof(Deps))] IDep b,
+			              [ValueFrom(nameof(Numbers))] int[] c, [ValueFrom(nameof(Numbers))] object d,
+			              [ValueFrom(nameof(Numbers))] int? e, [ValueFrom(nameof(Untyped))] int f, [ValueFrom(nameof(Grid))] int g,
+			              [ValueFrom(nameof(Both))] string h) { }
+
+			          private static int[] Numbers => [1,];
+			          private static System.Collections.ArrayList Untyped => new() { 1, };
+			          private static int[,] Grid => new int[1, 1];
+			          private static TwoEnumerables Both => new();
+			          private static System.Collections.Generic.List<IDep> Deps => [];
+			      }
+
+			      public sealed class TwoEnumerables : System.Collections.Generic.IEnumerable<int>, System.Collections.Generic.IEnumerable<string>
+			      {
+			          System.Collections.Generic.IEnumerator<int> System.Collections.Generic.IEnumerable<int>.GetEnumerator() => null!;
+			          System.Collections.Generic.IEnumerator<string> System.Collections.Generic.IEnumerable<string>.GetEnumerator() => null!;
+			          System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => null!;
+			      }
+
+			      {{DataAttribute}}
+			  }
+
+			  {{Markers}}
+			  """
+		);
+
+	[Test]
+	public async Task WhenValueFromNamesACollectionOfAnotherType_ShouldBeFlagged() => await Verifier
+		.VerifyAnalyzerAsync(
+			$$"""
+			  #nullable enable
+			  namespace MyCode
+			  {
+			      using Mockolate.Integrations;
+
+			      public class Tests
+			      {
+			          [Data]
+			          public void Test([ValueFrom(nameof(Texts))] int {|#0:a|}, [ValueFrom(nameof(Numbers))] long {|#1:b|}) { }
+
+			          private static string[] Texts => ["x",];
+			          private static int[] Numbers => [1,];
+			      }
+
+			      {{DataAttribute}}
+			  }
+
+			  {{Markers}}
+			  """,
+			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueFromParameterRule).WithLocation(0)
+				.WithArguments("a", "names 'Texts' of type 'string[]', which is not assignable to 'int'"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueFromParameterRule).WithLocation(1)
+				.WithArguments("b", "names 'Numbers' of type 'int[]', which is not assignable to 'long'")
+		);
+
+	[Test]
 	public async Task WhenValueProviderProvidesTheParameterType_ShouldNotBeFlagged() => await Verifier
 		.VerifyAnalyzerAsync(
 			$$"""
@@ -826,7 +901,8 @@ public sealed partial class MockDataSourceAnalyzerTests
 			              [Lists] System.Collections.Generic.List<int> i,
 			              [Lists] System.Collections.Generic.IEnumerable<string> j, [Lists] object k,
 			              [NoTypes] IDep l, [NullTypes] IDep m,
-			              [Pairs] System.Collections.Generic.KeyValuePair<string, int>? n, [Pairs] dynamic o) { }
+			              [Pairs] System.Collections.Generic.KeyValuePair<string, int>? n, [Pairs] dynamic o,
+			              [Numbers] int p, [Numbers] int[] q) { }
 
 			          [Data]
 			          public void Generic<T>([Max] T value, [Max] System.Collections.Generic.List<T> values) { }
