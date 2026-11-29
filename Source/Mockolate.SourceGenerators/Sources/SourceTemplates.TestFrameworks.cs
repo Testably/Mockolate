@@ -363,7 +363,8 @@ internal static partial class SourceTemplates
 		                              				object? value = read();
 		                              				if (!IsCollectionValue(parameter, value))
 		                              				{
-		                              					if (count > 0)
+		                              					// A count of one also stands for a single value, e.g. from a CountValues that returns 1 for it.
+		                              					if (count > 1)
 		                              					{
 		                              						throw new global::Mockolate.Exceptions.MockException(
 		                              							$"The {source} returned {(value is null ? "null" : $"a '{value.GetType()}'")} for the {label} '{parameter.Name}', but a collection of {count} values when the test cases were created.");

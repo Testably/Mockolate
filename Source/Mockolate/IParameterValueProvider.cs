@@ -12,8 +12,9 @@ namespace Mockolate;
 ///     <c>int[]</c> for an <see langword="int" /> parameter, runs one test case for each element. To count them, Mockolate
 ///     also calls the provider when it creates the test cases and discards the value, unless the
 ///     <see cref="ProvidesValuesForAttribute" /> of the attribute declares no collection type that the parameter cannot
-///     take. Mark the attribute with <see cref="ProvidesValuesForAttribute" />, so that the analyzer reports parameters of
-///     other types.
+///     take; on .NET 8 or later, it asks <c>CountValues</c> instead, which a provider can implement and which an
+///     <c>IParameterValueProvider&lt;T&gt;</c> answers from its type where it can. Mark the attribute with
+///     <see cref="ProvidesValuesForAttribute" />, so that the analyzer reports parameters of other types.
 /// </remarks>
 public interface IParameterValueProvider
 {
@@ -40,9 +41,9 @@ public interface IParameterValueProvider
 	/// <param name="parameter">The test parameter.</param>
 	/// <returns>
 	///     The number of values, one test case for each; <see langword="null" /> when
-	///     <see cref="ProvideValue(ParameterInfo)" /> returns one value; or <c>0</c> or less when the values cannot be
-	///     counted yet, so that one test case runs, which takes a single value or a single element and fails otherwise. An
-	///     exception counts as <c>0</c>.
+	///     <see cref="ProvideValue(ParameterInfo)" /> returns one value, for which <c>1</c> works as well; or <c>0</c> or
+	///     less when the values cannot be counted yet, so that one test case runs, which takes a single value or a single
+	///     element and fails otherwise. An exception counts as <c>0</c>.
 	/// </returns>
 	int? CountValues(ParameterInfo parameter)
 		=> Internals.ParameterValueCounter.CountValues(this, parameter);
@@ -57,10 +58,12 @@ public interface IParameterValueProvider
 /// <remarks>
 ///     It implements <see cref="IParameterValueProvider.ProvideValue(ParameterInfo)" />, so an attribute only implements
 ///     <see cref="ProvideValue(ParameterInfo)" />, and the analyzer reports parameters that cannot take a
-///     <typeparamref name="T" />; a <see cref="ProvidesValuesForAttribute" /> can narrow the types further. A
-///     <typeparamref name="T" /> that is a collection which the parameter cannot take runs one test case for each element,
-///     as for <see cref="IParameterValueProvider" />. A provider implements it for one <typeparamref name="T" /> only:
-///     with two, C# cannot choose between their implementations of the untyped members.
+///     <typeparamref name="T" />; the types of a <see cref="ProvidesValuesForAttribute" /> only count where they narrow
+///     it. A <typeparamref name="T" /> that is a collection which the parameter cannot take runs one test case for each
+///     element, as for <see cref="IParameterValueProvider" />. With two <typeparamref name="T" />, C# cannot choose between
+///     their implementations of the untyped members, so the provider must implement them itself. An untyped
+///     <see cref="IParameterValueProvider.ProvideValue(ParameterInfo)" /> that the provider inherits from a base class
+///     replaces this implementation.
 /// </remarks>
 /// <typeparam name="T">The type of the provided values.</typeparam>
 public interface IParameterValueProvider<out T> : IParameterValueProvider
@@ -83,7 +86,7 @@ public interface IParameterValueProvider<out T> : IParameterValueProvider
 	/// </remarks>
 	int? IParameterValueProvider.CountValues(ParameterInfo parameter)
 		=> Internals.ParameterValueCounter.MayBeCollection(typeof(T), parameter)
-			? Internals.ParameterValueCounter.CountValues(this, parameter)
+			? Internals.ParameterValueCounter.CountValues(this, parameter, typeof(T))
 			: null;
 }
 #endif

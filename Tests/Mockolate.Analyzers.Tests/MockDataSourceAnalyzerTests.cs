@@ -65,6 +65,19 @@ public sealed partial class MockDataSourceAnalyzerTests
 	                                          public object?[] ProvideValue(System.Reflection.ParameterInfo parameter) => [1,];
 	                                      }
 
+	                                      public sealed class TypedComparableAttribute : System.Attribute, Mockolate.IParameterValueProvider<System.IComparable>
+	                                      {
+	                                          public System.IComparable ProvideValue(System.Reflection.ParameterInfo parameter) => 1;
+	                                      }
+
+	                                      [Mockolate.ProvidesValuesFor(typeof(System.Collections.Generic.List<>))]
+	                                      public sealed class TypedEnumerableAsListsAttribute : System.Attribute, Mockolate.IParameterValueProvider<System.Collections.IEnumerable>
+	                                      {
+	                                          public System.Collections.IEnumerable ProvideValue(System.Reflection.ParameterInfo parameter) => new System.Collections.Generic.List<int>();
+	                                      }
+
+	                                      public sealed class NotComparable;
+
 	                                      [Mockolate.ProvidesValuesFor(typeof(int))]
 	                                      public sealed class TypedObjectNarrowedAttribute : System.Attribute, Mockolate.IParameterValueProvider<object>
 	                                      {
@@ -980,7 +993,8 @@ public sealed partial class MockDataSourceAnalyzerTests
 			          public void Test([Max] string {|#0:a|}, [DerivedName] int {|#1:b|}, [Max, Any] int {|#2:c|},
 			              [Any, ValueFrom(nameof(Number))] int {|#3:d|}, [Any, Deferred] Func<IDep> {|#4:e|},
 			              [Lists] System.Collections.Generic.Dictionary<int, int> {|#6:f|}, [Typed] string {|#7:g|},
-			              [TypedLists] int {|#8:h|}, [TypedAndDeclared] long {|#9:i|}, [TypedObjectNarrowed] string {|#10:j|}) { }
+			              [TypedLists] int {|#8:h|}, [TypedAndDeclared] long {|#9:i|}, [TypedObjectNarrowed] string {|#10:j|},
+			              [TypedComparable] NotComparable {|#11:k|}, [TypedEnumerableAsLists] int {|#12:l|}) { }
 
 			          private static int Number => 1;
 			      }
@@ -1027,7 +1041,11 @@ public sealed partial class MockDataSourceAnalyzerTests
 			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueProviderParameterRule).WithLocation(9)
 				.WithArguments("i", "has the value provider 'MyCode.TypedAndDeclaredAttribute', which provides only values of type 'int'"),
 			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueProviderParameterRule).WithLocation(10)
-				.WithArguments("j", "has the value provider 'MyCode.TypedObjectNarrowedAttribute', which provides only values of type 'int'")
+				.WithArguments("j", "has the value provider 'MyCode.TypedObjectNarrowedAttribute', which provides only values of type 'int'"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueProviderParameterRule).WithLocation(11)
+				.WithArguments("k", "has the value provider 'MyCode.TypedComparableAttribute', which provides only values of type 'System.IComparable'"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueProviderParameterRule).WithLocation(12)
+				.WithArguments("l", "has the value provider 'MyCode.TypedEnumerableAsListsAttribute', which provides only values of type 'System.Collections.Generic.List<>'")
 		);
 
 	[Test]

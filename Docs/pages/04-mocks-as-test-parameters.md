@@ -231,7 +231,7 @@ public sealed class DiscountedAttribute(string type, int percentage) : Attribute
 }
 ```
 
-The interface implements the untyped `ProvideValue` itself, so the attribute can still derive from any attribute class. Implement it for one `T` only: with two, C# cannot choose between their implementations of the untyped members. It does not exist for .NET Framework and .NET Standard, where an attribute implements `IParameterValueProvider`.
+The interface implements the untyped `ProvideValue` itself, so the attribute can still derive from any attribute class. With two `T`, C# cannot choose between their implementations of the untyped members, so the attribute must implement them itself, and an untyped `ProvideValue` that it inherits from a base class replaces the typed one. It does not exist for .NET Framework and .NET Standard, where an attribute implements `IParameterValueProvider`.
 
 ### Provide several values
 

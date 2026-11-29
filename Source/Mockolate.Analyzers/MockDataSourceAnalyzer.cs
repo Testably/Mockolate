@@ -262,9 +262,9 @@ isEnabledByDefault: true,
 			return Resources.Mockolate0014DeferredReason;
 		}
 
-		ITypeSymbol[]? providedTypes = GetProvidedTypes(providers[0], compilation, out bool isValueType);
+		ITypeSymbol[]? providedTypes = GetProvidedTypes(providers[0], compilation, out bool isTypedValue);
 		return providedTypes is null || ConstructorRules.ContainsTypeParameter(parameter.Type) ||
-		       providedTypes.Any(type => isValueType
+		       providedTypes.Any(type => isTypedValue
 			       ? MayProvideTypedValue(type, parameter.Type, compilation)
 			       : IsProvided(type, parameter.Type, compilation))
 			? null
@@ -276,15 +276,16 @@ isEnabledByDefault: true,
 	/// <summary>
 	///     The types of the <c>[ProvidesValuesFor]</c> attribute of the <paramref name="provider" /> that are assignable to
 	///     the <c>T</c> of an <c>IParameterValueProvider&lt;T&gt;</c> it implements, or else these <c>T</c>, with
-	///     <paramref name="isValueType" />, or <see langword="null" /> when it has neither, so that any type is allowed.
+	///     <paramref name="isTypedValue" />, or <see langword="null" /> when it has neither, so that any type is allowed.
 	/// </summary>
 	/// <remarks>
-	///     Every value of a typed provider is a <c>T</c>, so the declared types can only narrow it.
+	///     Every value of a typed provider is a <c>T</c>, so the declared types can only narrow it; the runtime ignores
+	///     the others the same way.
 	/// </remarks>
 	private static ITypeSymbol[]? GetProvidedTypes(INamedTypeSymbol provider, Compilation compilation,
-		out bool isValueType)
+		out bool isTypedValue)
 	{
-		isValueType = false;
+		isTypedValue = false;
 		ITypeSymbol[] valueTypes = provider.AllInterfaces
 			.Where(@interface => @interface is { Name: "IParameterValueProvider", Arity: 1, } &&
 			                     AnalyzerHelpers.IsMockolateNamespace(@interface.ContainingNamespace))
@@ -297,15 +298,33 @@ isEnabledByDefault: true,
 		}
 
 		ITypeSymbol[] narrowed = declared?
-			.Where(type => valueTypes.Any(valueType => IsAssignable(type, valueType, compilation)))
+			.Where(type => valueTypes.Any(valueType => Narrows(type, valueType, compilation)))
 			.ToArray() ?? [];
 		if (narrowed.Length > 0)
 		{
 			return narrowed;
 		}
 
-		isValueType = true;
+		isTypedValue = true;
 		return valueTypes;
+	}
+
+	/// <summary>
+	///     Whether every value of the declared <paramref name="type" /> is a <paramref name="valueType" />. An open generic
+	///     type such as <c>List&lt;&gt;</c> narrows <see langword="object" />, a base class and an interface of it.
+	/// </summary>
+	private static bool Narrows(ITypeSymbol type, ITypeSymbol valueType, Compilation compilation)
+	{
+		if (type is not INamedTypeSymbol { IsUnboundGenericType: true, } unbound)
+		{
+			return IsAssignable(type, valueType, compilation);
+		}
+
+		INamedTypeSymbol definition = unbound.OriginalDefinition;
+		return valueType.SpecialType == SpecialType.System_Object ||
+		       new ITypeSymbol[] { definition, }.Concat(GetBaseTypes(definition)).Concat(definition.AllInterfaces)
+			       .Any(candidate => SymbolEqualityComparer.Default.Equals(candidate.OriginalDefinition,
+				       valueType.OriginalDefinition));
 	}
 
 	/// <summary>

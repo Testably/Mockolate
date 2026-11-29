@@ -30,8 +30,15 @@ public static class ParameterValueCounter
 	///     setup.
 	/// </remarks>
 	public static int? CountValues(IParameterValueProvider provider, ParameterInfo parameter)
+		=> CountValues(provider, parameter, null);
+
+	/// <summary>
+	///     Like <see cref="CountValues(IParameterValueProvider, ParameterInfo)" />, for a provider whose values are all of the
+	///     <paramref name="valueType" />, so that only the declared types that narrow it count.
+	/// </summary>
+	internal static int? CountValues(IParameterValueProvider provider, ParameterInfo parameter, Type? valueType)
 	{
-		if (!MayProvideCollection(provider, parameter))
+		if (!MayProvideCollection(provider, parameter, valueType))
 		{
 			return null;
 		}
@@ -64,7 +71,7 @@ public static class ParameterValueCounter
 	///     cannot take: the parameter cannot take every value of the type, and the type is a collection or a type that a
 	///     collection can derive from.
 	/// </summary>
-	public static bool MayBeCollection(Type valueType, ParameterInfo parameter)
+	internal static bool MayBeCollection(Type valueType, ParameterInfo parameter)
 	{
 		if (CanTake(parameter.ParameterType, valueType))
 		{
@@ -79,11 +86,20 @@ public static class ParameterValueCounter
 	/// <summary>
 	///     Whether the <paramref name="provider" /> may return a collection that the <paramref name="parameter" /> cannot
 	///     take: it declares no types with <see cref="ProvidesValuesForAttribute" />, or one of them is such a collection.
+	///     With a <paramref name="valueType" />, a declared type only counts when it narrows it, like in the analyzer.
 	/// </summary>
-	private static bool MayProvideCollection(IParameterValueProvider provider, ParameterInfo parameter)
+	private static bool MayProvideCollection(IParameterValueProvider provider, ParameterInfo parameter, Type? valueType)
 	{
 		object[] attributes = provider.GetType().GetCustomAttributes(typeof(ProvidesValuesForAttribute), true);
-		if (attributes.Length == 0 || ((ProvidesValuesForAttribute)attributes[0]).Types is not { Length: > 0, } types)
+		if (attributes.Length == 0 || ((ProvidesValuesForAttribute)attributes[0]).Types is not { Length: > 0, } declared)
+		{
+			return true;
+		}
+
+		Type[] types = valueType is null
+			? declared
+			: Array.FindAll(declared, type => type is not null && CanTake(valueType, type));
+		if (types.Length == 0)
 		{
 			return true;
 		}

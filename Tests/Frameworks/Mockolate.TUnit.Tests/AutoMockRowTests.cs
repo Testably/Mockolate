@@ -614,6 +614,8 @@ public sealed partial class AutoMockRowTests
 	[Arguments(nameof(FromTypedNullProvider), -1)]
 	[Arguments(nameof(FromNullProviderForNullable), -1)]
 	[Arguments(nameof(FromTypedNullableStructCollectionProvider), 2)]
+	[Arguments(nameof(FromTypedProviderWithDeclaredElementType), 2)]
+	[Arguments(nameof(FromTypedObjectProviderNarrowedToInt), 0)]
 	public async Task GetCases_WithCountValues_ShouldUseItsCount(string methodName, int expected)
 	{
 		AutoMockRow.GetCases(GetParameters(methodName), 0, out int[] counts);
@@ -631,6 +633,26 @@ public sealed partial class AutoMockRowTests
 
 		await That(Act).Throws<MockException>()
 			.WithMessage("The value provider 'Mockolate.TUnit.Tests.AutoMockRowTests+CountingAttribute' returned 2 values for the parameter 'value', but 3 when the test cases were created.");
+	}
+
+	[Test]
+	public async Task GetValueFrom_WhenCountValuesReturnedOneForASingleValue_ShouldReturnTheValue()
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromSingleValueCountedAsOne))[0], 0, 1)!;
+
+		await That(valueFrom()).IsEqualTo(7);
+	}
+
+	[Test]
+	public async Task GetValueFrom_WhenCountValuesReturnedNullButTheProviderReturnsACollection_ShouldThrow()
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromCountingProvider))[0], 0, 0)!;
+
+		void Act()
+			=> valueFrom();
+
+		await That(Act).Throws<MockException>()
+			.WithMessage("The value provider 'Mockolate.TUnit.Tests.AutoMockRowTests+CountingAttribute' returned a 'System.Int32[]', which is not assignable to the parameter 'value' of type 'System.Int32'.");
 	}
 #endif
 
@@ -995,6 +1017,46 @@ public sealed partial class AutoMockRowTests
 
 	private static void FromTypedNullableStructCollectionProvider([TypedNullableStructCollection] int value)
 	{
+	}
+
+	private static void FromTypedProviderWithDeclaredElementType([DeclaredElementType] int value)
+	{
+	}
+
+	private static void FromTypedObjectProviderNarrowedToInt([NarrowedToInt] int value)
+	{
+	}
+
+	private static void FromSingleValueCountedAsOne([SingleValueCountedAsOne] int value)
+	{
+	}
+
+	/// <summary>
+	///     Declares the element type, which does not narrow <c>int[]</c>, so Mockolate ignores it and counts the elements.
+	/// </summary>
+	[ProvidesValuesFor(typeof(int))]
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class DeclaredElementTypeAttribute : Attribute, IParameterValueProvider<int[]>
+	{
+		public int[] ProvideValue(ParameterInfo parameter) => [10, 20,];
+	}
+
+	/// <summary>
+	///     Narrows <see langword="object" /> to <see langword="int" />, so Mockolate does not call it to count.
+	/// </summary>
+	[ProvidesValuesFor(typeof(int))]
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class NarrowedToIntAttribute : Attribute, IParameterValueProvider<object>
+	{
+		public object ProvideValue(ParameterInfo parameter) => throw new InvalidOperationException("must not be called");
+	}
+
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class SingleValueCountedAsOneAttribute : Attribute, IParameterValueProvider
+	{
+		public object? ProvideValue(ParameterInfo parameter) => 7;
+
+		public int? CountValues(ParameterInfo parameter) => 1;
 	}
 
 	[AttributeUsage(AttributeTargets.Parameter)]
