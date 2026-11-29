@@ -311,7 +311,8 @@ isEnabledByDefault: true,
 
 	/// <summary>
 	///     Whether every value of the declared <paramref name="type" /> is a <paramref name="valueType" />. An open generic
-	///     type such as <c>List&lt;&gt;</c> narrows <see langword="object" />, a base class and an interface of it.
+	///     type such as <c>List&lt;&gt;</c> only narrows <see langword="object" /> and a non-generic base class or interface
+	///     of it, because it would lose the type arguments of a constructed <paramref name="valueType" />.
 	/// </summary>
 	private static bool Narrows(ITypeSymbol type, ITypeSymbol valueType, Compilation compilation)
 	{
@@ -320,11 +321,15 @@ isEnabledByDefault: true,
 			return IsAssignable(type, valueType, compilation);
 		}
 
+		if (valueType.SpecialType == SpecialType.System_Object)
+		{
+			return true;
+		}
+
 		INamedTypeSymbol definition = unbound.OriginalDefinition;
-		return valueType.SpecialType == SpecialType.System_Object ||
-		       new ITypeSymbol[] { definition, }.Concat(GetBaseTypes(definition)).Concat(definition.AllInterfaces)
-			       .Any(candidate => SymbolEqualityComparer.Default.Equals(candidate.OriginalDefinition,
-				       valueType.OriginalDefinition));
+		return valueType is INamedTypeSymbol { IsGenericType: false, } &&
+		       GetBaseTypes(definition).Concat(definition.AllInterfaces)
+			       .Any(candidate => SymbolEqualityComparer.Default.Equals(candidate, valueType));
 	}
 
 	/// <summary>

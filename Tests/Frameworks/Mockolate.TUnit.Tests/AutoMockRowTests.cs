@@ -616,6 +616,7 @@ public sealed partial class AutoMockRowTests
 	[Arguments(nameof(FromTypedNullableStructCollectionProvider), 2)]
 	[Arguments(nameof(FromTypedProviderWithDeclaredElementType), 2)]
 	[Arguments(nameof(FromTypedObjectProviderNarrowedToInt), 0)]
+	[Arguments(nameof(FromTypedEnumerableProviderWithOpenGenericDeclaration), 2)]
 	public async Task GetCases_WithCountValues_ShouldUseItsCount(string methodName, int expected)
 	{
 		AutoMockRow.GetCases(GetParameters(methodName), 0, out int[] counts);
@@ -1029,6 +1030,21 @@ public sealed partial class AutoMockRowTests
 
 	private static void FromSingleValueCountedAsOne([SingleValueCountedAsOne] int value)
 	{
+	}
+
+	private static void FromTypedEnumerableProviderWithOpenGenericDeclaration([NumbersAsLists] int value)
+	{
+	}
+
+	/// <summary>
+	///     Declares <c>List&lt;&gt;</c>, which would lose the <see langword="int" /> of <c>IEnumerable&lt;int&gt;</c>, so
+	///     Mockolate ignores it and counts the elements.
+	/// </summary>
+	[ProvidesValuesFor(typeof(List<>))]
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class NumbersAsListsAttribute : Attribute, IParameterValueProvider<IEnumerable<int>>
+	{
+		public IEnumerable<int> ProvideValue(ParameterInfo parameter) => new List<int> { 1, 2, };
 	}
 
 	/// <summary>

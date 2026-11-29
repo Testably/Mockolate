@@ -76,6 +76,12 @@ public sealed partial class MockDataSourceAnalyzerTests
 	                                          public System.Collections.IEnumerable ProvideValue(System.Reflection.ParameterInfo parameter) => new System.Collections.Generic.List<int>();
 	                                      }
 
+	                                      [Mockolate.ProvidesValuesFor(typeof(System.Collections.Generic.List<>))]
+	                                      public sealed class TypedNumbersAsListsAttribute : System.Attribute, Mockolate.IParameterValueProvider<System.Collections.Generic.IEnumerable<int>>
+	                                      {
+	                                          public System.Collections.Generic.IEnumerable<int> ProvideValue(System.Reflection.ParameterInfo parameter) => new System.Collections.Generic.List<int>();
+	                                      }
+
 	                                      public sealed class NotComparable;
 
 	                                      [Mockolate.ProvidesValuesFor(typeof(int))]
@@ -955,7 +961,7 @@ public sealed partial class MockDataSourceAnalyzerTests
 			              [Pairs] System.Collections.Generic.KeyValuePair<string, int>? n, [Pairs] dynamic o,
 			              [Numbers] int p, [Numbers] int[] q, [Typed] int r, [Typed] object s, [TypedLists] string t,
 			              [TypedLists] System.Collections.Generic.IEnumerable<string> u, [TypedObject] int v,
-			              [TypedObjects] int w, [TypedObjectNarrowed] int x, [Typed] IComparable y) { }
+			              [TypedObjects] int w, [TypedObjectNarrowed] int x, [Typed] IComparable y, [TypedNumbersAsLists] int z) { }
 
 			          [Data]
 			          public void Generic<T>([Max] T value, [Max] System.Collections.Generic.List<T> values) { }
@@ -994,7 +1000,8 @@ public sealed partial class MockDataSourceAnalyzerTests
 			              [Any, ValueFrom(nameof(Number))] int {|#3:d|}, [Any, Deferred] Func<IDep> {|#4:e|},
 			              [Lists] System.Collections.Generic.Dictionary<int, int> {|#6:f|}, [Typed] string {|#7:g|},
 			              [TypedLists] int {|#8:h|}, [TypedAndDeclared] long {|#9:i|}, [TypedObjectNarrowed] string {|#10:j|},
-			              [TypedComparable] NotComparable {|#11:k|}, [TypedEnumerableAsLists] int {|#12:l|}) { }
+			              [TypedComparable] NotComparable {|#11:k|}, [TypedEnumerableAsLists] int {|#12:l|},
+			              [TypedNumbersAsLists] System.Collections.Generic.List<string> {|#13:m|}) { }
 
 			          private static int Number => 1;
 			      }
@@ -1045,7 +1052,9 @@ public sealed partial class MockDataSourceAnalyzerTests
 			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueProviderParameterRule).WithLocation(11)
 				.WithArguments("k", "has the value provider 'MyCode.TypedComparableAttribute', which provides only values of type 'System.IComparable'"),
 			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueProviderParameterRule).WithLocation(12)
-				.WithArguments("l", "has the value provider 'MyCode.TypedEnumerableAsListsAttribute', which provides only values of type 'System.Collections.Generic.List<>'")
+				.WithArguments("l", "has the value provider 'MyCode.TypedEnumerableAsListsAttribute', which provides only values of type 'System.Collections.Generic.List<>'"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueProviderParameterRule).WithLocation(13)
+				.WithArguments("m", "has the value provider 'MyCode.TypedNumbersAsListsAttribute', which provides only values of type 'System.Collections.Generic.IEnumerable<int>'")
 		);
 
 	[Test]

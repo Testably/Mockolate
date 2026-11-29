@@ -98,7 +98,7 @@ public static class ParameterValueCounter
 
 		Type[] types = valueType is null
 			? declared
-			: Array.FindAll(declared, type => type is not null && CanTake(valueType, type));
+			: Array.FindAll(declared, type => type is not null && Narrows(type, valueType));
 		if (types.Length == 0)
 		{
 			return true;
@@ -107,6 +107,22 @@ public static class ParameterValueCounter
 		return Array.Exists(types, type => type is not null &&
 		                                   typeof(IEnumerable).IsAssignableFrom(type) &&
 		                                   !CanTake(parameter.ParameterType, type));
+	}
+
+	/// <summary>
+	///     Whether every value of the declared <paramref name="type" /> is a <paramref name="valueType" />, like in the
+	///     analyzer. An open generic type such as <c>List&lt;&gt;</c> only narrows <see langword="object" /> and a non-generic
+	///     base class or interface of it, because it would lose the type arguments of a constructed
+	///     <paramref name="valueType" />.
+	/// </summary>
+	private static bool Narrows(Type type, Type valueType)
+	{
+		if (!type.IsGenericTypeDefinition)
+		{
+			return valueType.IsAssignableFrom(type);
+		}
+
+		return valueType == typeof(object) || (!valueType.IsGenericType && valueType.IsAssignableFrom(type));
 	}
 
 	/// <summary>
