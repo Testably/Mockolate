@@ -13,14 +13,14 @@ public sealed partial class SetupPropertyTests
 		{
 			IPropertyService sut = IPropertyService.CreateMock();
 
-			sut.Mock.Setup.MyProperty
+			sut.Mock.Setup.Stock
 				.Returns(4)
 				.Throws(new Exception("foo"))
 				.Returns(() => 2);
 
-			int result1 = sut.MyProperty;
-			Exception? result2 = Catch.Exception(() => _ = sut.MyProperty);
-			int result3 = sut.MyProperty;
+			int result1 = sut.Stock;
+			Exception? result2 = Catch.Exception(() => _ = sut.Stock);
+			int result3 = sut.Stock;
 
 			await That(result1).IsEqualTo(4);
 			await That(result2).HasMessage("foo");
@@ -32,7 +32,7 @@ public sealed partial class SetupPropertyTests
 		{
 			IPropertyService sut = IPropertyService.CreateMock();
 
-			sut.Mock.Setup.MyProperty
+			sut.Mock.Setup.Stock
 				.Returns(4)
 				.Returns(() => 3)
 				.Returns(v => 10 * v);
@@ -40,7 +40,7 @@ public sealed partial class SetupPropertyTests
 			int[] result = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				result[i] = sut.MyProperty;
+				result[i] = sut.Stock;
 			}
 
 			await That(result).IsEqualTo([4, 3, 30, 4, 3, 30, 4, 3, 30, 4,]);
@@ -51,10 +51,10 @@ public sealed partial class SetupPropertyTests
 		{
 			IPropertyService sut = IPropertyService.CreateMock();
 
-			sut.Mock.Setup.MyProperty
+			sut.Mock.Setup.Stock
 				.Returns(() => 4);
 
-			int result = sut.MyProperty;
+			int result = sut.Stock;
 
 			await That(result).IsEqualTo(4);
 		}
@@ -64,11 +64,11 @@ public sealed partial class SetupPropertyTests
 		{
 			IPropertyService sut = IPropertyService.CreateMock();
 
-			sut.Mock.Setup.MyProperty
+			sut.Mock.Setup.Stock
 				.InitializeWith(3)
 				.Returns(x => 4 * x);
 
-			int result = sut.MyProperty;
+			int result = sut.Stock;
 
 			await That(result).IsEqualTo(12);
 		}
@@ -78,11 +78,11 @@ public sealed partial class SetupPropertyTests
 		{
 			IPropertyService sut = IPropertyService.CreateMock();
 
-			sut.Mock.Setup.MyProperty
+			sut.Mock.Setup.Stock
 				.Returns(() => 4).When(i => i > 0);
 
-			int result1 = sut.MyProperty;
-			int result2 = sut.MyProperty;
+			int result1 = sut.Stock;
+			int result2 = sut.Stock;
 
 			await That(result1).IsEqualTo(0);
 			await That(result2).IsEqualTo(4);
@@ -93,15 +93,15 @@ public sealed partial class SetupPropertyTests
 		{
 			IPropertyService sut = IPropertyService.CreateMock();
 
-			sut.Mock.Setup.MyStringProperty
+			sut.Mock.Setup.Label
 				.Returns("foo").For(2).OnlyOnce()
 				.Returns("bar").For(3).OnlyOnce();
 
 			List<string?> values = [];
 			for (int i = 0; i < 11; i++)
 			{
-				sut.MyStringProperty = "-";
-				values.Add(sut.MyStringProperty);
+				sut.Label = "-";
+				values.Add(sut.Label);
 			}
 
 			await That(values).IsEqualTo(["foo", "foo", "bar", "bar", "bar", "-", "-", "-", "-", "-", "-",]);
@@ -112,15 +112,15 @@ public sealed partial class SetupPropertyTests
 		{
 			IPropertyService sut = IPropertyService.CreateMock();
 
-			sut.Mock.Setup.MyStringProperty
+			sut.Mock.Setup.Label
 				.Returns("foo").For(2)
 				.Returns("bar").For(3);
 
 			List<string?> values = [];
 			for (int i = 0; i < 11; i++)
 			{
-				sut.MyStringProperty = "-";
-				values.Add(sut.MyStringProperty);
+				sut.Label = "-";
+				values.Add(sut.Label);
 			}
 
 			await That(values)
@@ -132,7 +132,7 @@ public sealed partial class SetupPropertyTests
 		{
 			IPropertyService sut = IPropertyService.CreateMock();
 
-			sut.Mock.Setup.MyProperty
+			sut.Mock.Setup.Stock
 				.Returns(2)
 				.Returns(3)
 				.Returns(4).Forever();
@@ -140,7 +140,7 @@ public sealed partial class SetupPropertyTests
 			int[] result = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				result[i] = sut.MyProperty;
+				result[i] = sut.Stock;
 			}
 
 			await That(result).IsEqualTo([2, 3, 4, 4, 4, 4, 4, 4, 4, 4,]);
@@ -150,15 +150,15 @@ public sealed partial class SetupPropertyTests
 		public async Task OnlyOnce_ShouldKeepLastUsedValue()
 		{
 			IPropertyService sut = IPropertyService.CreateMock();
-			sut.Mock.Setup.MyProperty.Returns(1).OnlyOnce();
+			sut.Mock.Setup.Stock.Returns(1).OnlyOnce();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				values[i] = sut.MyProperty;
+				values[i] = sut.Stock;
 				if (i == 4)
 				{
-					sut.MyProperty = 10;
+					sut.Stock = 10;
 				}
 			}
 
@@ -169,13 +169,13 @@ public sealed partial class SetupPropertyTests
 		public async Task OnlyOnce_ShouldUseReturnValueOnlyOnce()
 		{
 			IPropertyService sut = IPropertyService.CreateMock();
-			sut.Mock.Setup.MyProperty.Returns(1).OnlyOnce();
+			sut.Mock.Setup.Stock.Returns(1).OnlyOnce();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				sut.MyProperty = 0;
-				values[i] = sut.MyProperty;
+				sut.Stock = 0;
+				values[i] = sut.Stock;
 			}
 
 			await That(values).IsEqualTo([1, 0, 0, 0, 0, 0, 0, 0, 0, 0,]);
@@ -187,17 +187,17 @@ public sealed partial class SetupPropertyTests
 			List<int> results = [];
 			IPropertyService sut = IPropertyService.CreateMock();
 
-			sut.Mock.Setup.MyProperty
+			sut.Mock.Setup.Stock
 				.Returns(() => 4).When(i => i is > 3 and < 6);
 
-			results.Add(sut.MyProperty);
-			results.Add(sut.MyProperty);
-			sut.MyProperty = -3;
-			results.Add(sut.MyProperty);
-			results.Add(sut.MyProperty);
-			results.Add(sut.MyProperty);
-			results.Add(sut.MyProperty);
-			results.Add(sut.MyProperty);
+			results.Add(sut.Stock);
+			results.Add(sut.Stock);
+			sut.Stock = -3;
+			results.Add(sut.Stock);
+			results.Add(sut.Stock);
+			results.Add(sut.Stock);
+			results.Add(sut.Stock);
+			results.Add(sut.Stock);
 
 			await That(results).IsEqualTo([0, 0, -3, -3, 4, 4, 4,]);
 		}
@@ -207,10 +207,10 @@ public sealed partial class SetupPropertyTests
 		{
 			IPropertyService sut = IPropertyService.CreateMock();
 
-			sut.Mock.Setup.MyProperty
+			sut.Mock.Setup.Stock
 				.Returns(4);
 
-			int result = sut.MyProperty;
+			int result = sut.Stock;
 
 			await That(result).IsEqualTo(4);
 		}
@@ -220,12 +220,12 @@ public sealed partial class SetupPropertyTests
 		{
 			IPropertyService sut = IPropertyService.CreateMock();
 
-			sut.Mock.Setup.MyStringProperty
+			sut.Mock.Setup.Label
 				.Returns("foo").When(i => i > 0);
 
-			string? result1 = sut.MyStringProperty;
-			string? result2 = sut.MyStringProperty;
-			string? result3 = sut.MyStringProperty;
+			string? result1 = sut.Label;
+			string? result2 = sut.Label;
+			string? result3 = sut.Label;
 
 			await That(result1).IsEqualTo("");
 			await That(result2).IsEqualTo("foo");
@@ -237,7 +237,7 @@ public sealed partial class SetupPropertyTests
 		{
 			IPropertyService sut = IPropertyService.CreateMock();
 
-			sut.Mock.Setup.MyStringProperty
+			sut.Mock.Setup.Label
 				.Returns("foo").When(i => i > 0).For(2)
 				.Returns("baz")
 				.Returns("bar").For(3).OnlyOnce();
@@ -245,7 +245,7 @@ public sealed partial class SetupPropertyTests
 			List<string?> values = [];
 			for (int i = 0; i < 14; i++)
 			{
-				values.Add(sut.MyStringProperty);
+				values.Add(sut.Label);
 			}
 
 			await That(values).IsEqualTo([
@@ -258,7 +258,7 @@ public sealed partial class SetupPropertyTests
 		{
 			IPropertyService sut = IPropertyService.CreateMock();
 
-			int result = sut.MyProperty;
+			int result = sut.Stock;
 
 			await That(result).IsEqualTo(0);
 		}
@@ -268,12 +268,12 @@ public sealed partial class SetupPropertyTests
 		{
 			IPropertyService sut = IPropertyService.CreateMock();
 
-			sut.Mock.Setup.MyProperty
+			sut.Mock.Setup.Stock
 				.Throws(() => new Exception("foo"));
 
 			void Act()
 			{
-				_ = sut.MyProperty;
+				_ = sut.Stock;
 			}
 
 			await That(Act).Throws().WithMessage("foo");
@@ -284,13 +284,13 @@ public sealed partial class SetupPropertyTests
 		{
 			IPropertyService sut = IPropertyService.CreateMock();
 
-			sut.Mock.Setup.MyProperty
+			sut.Mock.Setup.Stock
 				.InitializeWith(42)
 				.Throws(v => new Exception($"foo-{v}"));
 
 			void Act()
 			{
-				_ = sut.MyProperty;
+				_ = sut.Stock;
 			}
 
 			await That(Act).Throws().WithMessage("foo-42");
@@ -301,12 +301,12 @@ public sealed partial class SetupPropertyTests
 		{
 			IPropertyService sut = IPropertyService.CreateMock();
 
-			sut.Mock.Setup.MyProperty
+			sut.Mock.Setup.Stock
 				.Throws<ArgumentNullException>();
 
 			void Act()
 			{
-				_ = sut.MyProperty;
+				_ = sut.Stock;
 			}
 
 			await That(Act).ThrowsExactly<ArgumentNullException>();
@@ -317,12 +317,12 @@ public sealed partial class SetupPropertyTests
 		{
 			IPropertyService sut = IPropertyService.CreateMock();
 
-			sut.Mock.Setup.MyProperty
+			sut.Mock.Setup.Stock
 				.Throws(new Exception("foo"));
 
 			void Act()
 			{
-				_ = sut.MyProperty;
+				_ = sut.Stock;
 			}
 
 			await That(Act).Throws().WithMessage("foo");
@@ -333,7 +333,7 @@ public sealed partial class SetupPropertyTests
 		{
 			IPropertyService sut = IPropertyService.CreateMock();
 			IPropertySetupReturnBuilder<int> setup =
-				sut.Mock.Setup.MyProperty;
+				sut.Mock.Setup.Stock;
 
 			void ActWhen()
 			{
@@ -354,7 +354,7 @@ public sealed partial class SetupPropertyTests
 		{
 			IPropertyService sut = IPropertyService.CreateMock();
 			IPropertySetupReturnWhenBuilder<int> setup =
-				sut.Mock.Setup.MyProperty;
+				sut.Mock.Setup.Stock;
 
 			void ActFor()
 			{

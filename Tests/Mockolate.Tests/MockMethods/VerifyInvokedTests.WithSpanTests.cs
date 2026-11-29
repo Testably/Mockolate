@@ -11,11 +11,11 @@ public sealed partial class VerifyInvokedTests
 		{
 			SpanMock sut = SpanMock.CreateMock();
 
-			sut.MyMethod(new Memory<int>([1, 2, 3,]));
+			sut.Method(new Memory<int>([1, 2, 3,]));
 
-			await That(sut.Mock.Verify.MyMethod(It.Satisfies<Memory<int>>(v => v.Length == 2))).Never();
-			await That(sut.Mock.Verify.MyMethod(It.Satisfies<Memory<int>>(v => v.Length == 3))).Once();
-			await That(sut.Mock.Verify.MyMethod(It.Satisfies<Memory<int>>(v => v.Length == 4))).Never();
+			await That(sut.Mock.Verify.Method(It.Satisfies<Memory<int>>(v => v.Length == 2))).Never();
+			await That(sut.Mock.Verify.Method(It.Satisfies<Memory<int>>(v => v.Length == 3))).Once();
+			await That(sut.Mock.Verify.Method(It.Satisfies<Memory<int>>(v => v.Length == 4))).Never();
 		}
 
 		[Test]
@@ -23,11 +23,11 @@ public sealed partial class VerifyInvokedTests
 		{
 			SpanMock sut = SpanMock.CreateMock();
 
-			sut.MyMethod(new Memory<int>());
-			sut.MyMethod(new Span<int>([1, 2, 3,]));
-			sut.MyMethod(new Memory<int>([1, 2,]));
+			sut.Method(new Memory<int>());
+			sut.Method(new Span<int>([1, 2, 3,]));
+			sut.Method(new Memory<int>([1, 2,]));
 
-			await That(sut.Mock.Verify.MyMethod(It.IsAny<Memory<int>>())).Twice();
+			await That(sut.Mock.Verify.Method(It.IsAny<Memory<int>>())).Twice();
 		}
 
 		[Test]
@@ -35,11 +35,11 @@ public sealed partial class VerifyInvokedTests
 		{
 			SpanMock sut = SpanMock.CreateMock();
 
-			sut.MyMethod(new ReadOnlySpan<int>([1, 2, 3,]));
+			sut.Method(new ReadOnlySpan<int>([1, 2, 3,]));
 
-			await That(sut.Mock.Verify.MyMethod(It.IsReadOnlySpan<int>(v => v.Length == 2))).Never();
-			await That(sut.Mock.Verify.MyMethod(It.IsReadOnlySpan<int>(v => v.Length == 3))).Once();
-			await That(sut.Mock.Verify.MyMethod(It.IsReadOnlySpan<int>(v => v.Length == 4))).Never();
+			await That(sut.Mock.Verify.Method(It.IsReadOnlySpan<int>(v => v.Length == 2))).Never();
+			await That(sut.Mock.Verify.Method(It.IsReadOnlySpan<int>(v => v.Length == 3))).Once();
+			await That(sut.Mock.Verify.Method(It.IsReadOnlySpan<int>(v => v.Length == 4))).Never();
 		}
 
 		[Test]
@@ -47,11 +47,11 @@ public sealed partial class VerifyInvokedTests
 		{
 			SpanMock sut = SpanMock.CreateMock();
 
-			sut.MyMethod(new ReadOnlySpan<int>());
-			sut.MyMethod(new Span<int>([1, 2, 3,]));
-			sut.MyMethod(new ReadOnlySpan<int>([1, 2,]));
+			sut.Method(new ReadOnlySpan<int>());
+			sut.Method(new Span<int>([1, 2, 3,]));
+			sut.Method(new ReadOnlySpan<int>([1, 2,]));
 
-			await That(sut.Mock.Verify.MyMethod(It.IsAnyReadOnlySpan<int>())).Twice();
+			await That(sut.Mock.Verify.Method(It.IsAnyReadOnlySpan<int>())).Twice();
 		}
 
 		[Test]
@@ -59,11 +59,11 @@ public sealed partial class VerifyInvokedTests
 		{
 			SpanMock sut = SpanMock.CreateMock();
 
-			sut.MyMethod(new Span<int>([1, 2, 3,]));
+			sut.Method(new Span<int>([1, 2, 3,]));
 
-			await That(sut.Mock.Verify.MyMethod(It.IsSpan<int>(v => v.Length == 2))).Never();
-			await That(sut.Mock.Verify.MyMethod(It.IsSpan<int>(v => v.Length == 3))).Once();
-			await That(sut.Mock.Verify.MyMethod(It.IsSpan<int>(v => v.Length == 4))).Never();
+			await That(sut.Mock.Verify.Method(It.IsSpan<int>(v => v.Length == 2))).Never();
+			await That(sut.Mock.Verify.Method(It.IsSpan<int>(v => v.Length == 3))).Once();
+			await That(sut.Mock.Verify.Method(It.IsSpan<int>(v => v.Length == 4))).Never();
 		}
 
 		[Test]
@@ -71,22 +71,22 @@ public sealed partial class VerifyInvokedTests
 		{
 			SpanMock sut = SpanMock.CreateMock();
 
-			sut.MyMethod(new Span<int>());
-			sut.MyMethod(new ReadOnlySpan<int>([1, 2, 3,]));
-			sut.MyMethod(new Span<int>([1, 2,]));
+			sut.Method(new Span<int>());
+			sut.Method(new ReadOnlySpan<int>([1, 2, 3,]));
+			sut.Method(new Span<int>([1, 2,]));
 
-			await That(sut.Mock.Verify.MyMethod(It.IsAnySpan<int>())).Twice();
+			await That(sut.Mock.Verify.Method(It.IsAnySpan<int>())).Twice();
 		}
 
 		internal class SpanMock
 		{
-			public virtual int MyMethod(Memory<int> value)
+			public virtual int Method(Memory<int> value)
 				=> value.Length;
 
-			public virtual int MyMethod(ReadOnlySpan<int> value)
+			public virtual int Method(ReadOnlySpan<int> value)
 				=> value.Length;
 
-			public virtual int MyMethod(Span<int> value)
+			public virtual int Method(Span<int> value)
 				=> value.Length;
 		}
 	}

@@ -16,7 +16,7 @@ public sealed partial class SetupPropertyTests
 
 			void Act()
 			{
-				sut.Mock.Setup.MyProperty
+				sut.Mock.Setup.Stock
 					.OnGet.Do(() => { }).For(times);
 			}
 
@@ -32,19 +32,19 @@ public sealed partial class SetupPropertyTests
 			int callCount3 = 0;
 			IPropertyService sut = IPropertyService.CreateMock();
 
-			sut.Mock.Setup.MyProperty
+			sut.Mock.Setup.Stock
 				.OnGet.Do(() => { callCount1++; })
 				.OnGet.Do(v => { callCount2 += v; }).InParallel()
 				.OnGet.Do(v => { callCount3 += v; });
 
-			sut.MyProperty = 1;
-			_ = sut.MyProperty;
-			sut.MyProperty = 2;
-			_ = sut.MyProperty;
-			sut.MyProperty = 3;
-			_ = sut.MyProperty;
-			sut.MyProperty = 4;
-			_ = sut.MyProperty;
+			sut.Stock = 1;
+			_ = sut.Stock;
+			sut.Stock = 2;
+			_ = sut.Stock;
+			sut.Stock = 3;
+			_ = sut.Stock;
+			sut.Stock = 4;
+			_ = sut.Stock;
 
 			await That(callCount1).IsEqualTo(2);
 			await That(callCount2).IsEqualTo(10);
@@ -61,19 +61,19 @@ public sealed partial class SetupPropertyTests
 			int sum = 0;
 			IPropertyService sut = IPropertyService.CreateMock();
 
-			sut.Mock.Setup.MyProperty
+			sut.Mock.Setup.Stock
 				.OnGet.Do(v => { sum += v; }).Only(times);
 
-			sut.MyProperty = 1;
-			_ = sut.MyProperty;
-			sut.MyProperty = 2;
-			_ = sut.MyProperty;
-			sut.MyProperty = 3;
-			_ = sut.MyProperty;
-			sut.MyProperty = 4;
-			_ = sut.MyProperty;
-			sut.MyProperty = 5;
-			_ = sut.MyProperty;
+			sut.Stock = 1;
+			_ = sut.Stock;
+			sut.Stock = 2;
+			_ = sut.Stock;
+			sut.Stock = 3;
+			_ = sut.Stock;
+			sut.Stock = 4;
+			_ = sut.Stock;
+			sut.Stock = 5;
+			_ = sut.Stock;
 
 			await That(sum).IsEqualTo(expectedValue);
 		}
@@ -85,18 +85,18 @@ public sealed partial class SetupPropertyTests
 			int callCount2 = 0;
 			IPropertyService sut = IPropertyService.CreateMock();
 
-			sut.Mock.Setup.MyProperty
+			sut.Mock.Setup.Stock
 				.OnGet.Do(() => { callCount1++; })
 				.OnGet.Do(v => { callCount2 += v; }).OnlyOnce();
 
-			sut.MyProperty = 1;
-			_ = sut.MyProperty;
-			sut.MyProperty = 2;
-			_ = sut.MyProperty;
-			sut.MyProperty = 3;
-			_ = sut.MyProperty;
-			sut.MyProperty = 4;
-			_ = sut.MyProperty;
+			sut.Stock = 1;
+			_ = sut.Stock;
+			sut.Stock = 2;
+			_ = sut.Stock;
+			sut.Stock = 3;
+			_ = sut.Stock;
+			sut.Stock = 4;
+			_ = sut.Stock;
 
 			await That(callCount1).IsEqualTo(3);
 			await That(callCount2).IsEqualTo(2);
@@ -109,18 +109,18 @@ public sealed partial class SetupPropertyTests
 			int callCount2 = 0;
 			IPropertyService sut = IPropertyService.CreateMock();
 
-			sut.Mock.Setup.MyProperty
+			sut.Mock.Setup.Stock
 				.OnGet.Do(() => { callCount1++; })
 				.OnGet.Do(v => { callCount2 += v; });
 
-			sut.MyProperty = 1;
-			_ = sut.MyProperty;
-			sut.MyProperty = 2;
-			_ = sut.MyProperty;
-			sut.MyProperty = 3;
-			_ = sut.MyProperty;
-			sut.MyProperty = 4;
-			_ = sut.MyProperty;
+			sut.Stock = 1;
+			_ = sut.Stock;
+			sut.Stock = 2;
+			_ = sut.Stock;
+			sut.Stock = 3;
+			_ = sut.Stock;
+			sut.Stock = 4;
+			_ = sut.Stock;
 
 			await That(callCount1).IsEqualTo(2);
 			await That(callCount2).IsEqualTo(6);
@@ -135,7 +135,7 @@ public sealed partial class SetupPropertyTests
 
 			void Act()
 			{
-				sut.Mock.Setup.MyProperty
+				sut.Mock.Setup.Stock
 					.OnGet.Do(() => { }).Only(times);
 			}
 
@@ -148,12 +148,12 @@ public sealed partial class SetupPropertyTests
 		{
 			List<int> invocations = [];
 			IPropertyService sut = IPropertyService.CreateMock();
-			sut.Mock.Setup.MyProperty
+			sut.Mock.Setup.Stock
 				.OnGet.Do((i, _) => { invocations.Add(i); }).Only(4);
 
 			for (int i = 0; i < 20; i++)
 			{
-				_ = sut.MyProperty;
+				_ = sut.Stock;
 			}
 
 			await That(invocations).IsEqualTo([0, 1, 2, 3,]);
@@ -164,14 +164,14 @@ public sealed partial class SetupPropertyTests
 		{
 			List<int> invocations = [];
 			IPropertyService sut = IPropertyService.CreateMock();
-			sut.Mock.Setup.MyProperty
+			sut.Mock.Setup.Stock
 				.OnGet.Do((i, _) => { invocations.Add(i); })
 				.When(x => x > 2)
 				.Only(4);
 
 			for (int i = 0; i < 20; i++)
 			{
-				_ = sut.MyProperty;
+				_ = sut.Stock;
 			}
 
 			await That(invocations).IsEqualTo([3, 4, 5, 6,]);
@@ -183,10 +183,10 @@ public sealed partial class SetupPropertyTests
 			int callCount = 0;
 			IPropertyService sut = IPropertyService.CreateMock();
 
-			sut.Mock.Setup.MyProperty
+			sut.Mock.Setup.Stock
 				.OnGet.Do(() => { callCount++; });
 
-			_ = sut.MyProperty;
+			_ = sut.Stock;
 
 			await That(callCount).IsEqualTo(1);
 		}
@@ -196,12 +196,12 @@ public sealed partial class SetupPropertyTests
 		{
 			List<int> invocations = [];
 			IPropertyService sut = IPropertyService.CreateMock();
-			sut.Mock.Setup.MyProperty
+			sut.Mock.Setup.Stock
 				.OnGet.Do((i, _) => { invocations.Add(i); });
 
 			for (int i = 0; i < 10; i++)
 			{
-				_ = sut.MyProperty;
+				_ = sut.Stock;
 			}
 
 			await That(invocations).IsEqualTo([0, 1, 2, 3, 4, 5, 6, 7, 8, 9,]);
@@ -213,11 +213,11 @@ public sealed partial class SetupPropertyTests
 			int callCount = 0;
 			IPropertyService sut = IPropertyService.CreateMock();
 
-			sut.Mock.Setup.MyProperty
+			sut.Mock.Setup.Stock
 				.OnGet.Do(() => { callCount++; });
 
-			_ = sut.MyOtherProperty;
-			sut.MyProperty = 1;
+			_ = sut.Reserved;
+			sut.Stock = 1;
 
 			await That(callCount).IsEqualTo(0);
 		}
@@ -227,14 +227,14 @@ public sealed partial class SetupPropertyTests
 		{
 			List<int> invocations = [];
 			IPropertyService sut = IPropertyService.CreateMock();
-			sut.Mock.Setup.MyProperty
+			sut.Mock.Setup.Stock
 				.OnGet.Do(p => { invocations.Add(p); })
 				.When(x => x is > 3 and < 9);
 
 			for (int i = 0; i < 20; i++)
 			{
-				sut.MyProperty = 10 * i;
-				_ = sut.MyProperty;
+				sut.Stock = 10 * i;
+				_ = sut.Stock;
 			}
 
 			await That(invocations).IsEqualTo([40, 50, 60, 70, 80,]);
@@ -245,7 +245,7 @@ public sealed partial class SetupPropertyTests
 		{
 			IPropertyService sut = IPropertyService.CreateMock();
 			IPropertyGetterSetupCallbackBuilder<int> setup =
-				sut.Mock.Setup.MyProperty;
+				sut.Mock.Setup.Stock;
 
 			void ActWhen()
 			{
@@ -272,7 +272,7 @@ public sealed partial class SetupPropertyTests
 		{
 			IPropertyService sut = IPropertyService.CreateMock();
 			IPropertyGetterSetupCallbackWhenBuilder<int> setup =
-				sut.Mock.Setup.MyProperty;
+				sut.Mock.Setup.Stock;
 
 			void ActFor()
 			{
@@ -295,7 +295,7 @@ public sealed partial class SetupPropertyTests
 			int receivedValue = 0;
 			IPropertyService sut = IPropertyService.CreateMock();
 
-			sut.Mock.Setup.MyProperty
+			sut.Mock.Setup.Stock
 				.InitializeWith(4)
 				.OnGet.Do(v =>
 				{
@@ -303,7 +303,7 @@ public sealed partial class SetupPropertyTests
 					receivedValue = v;
 				});
 
-			_ = sut.MyProperty;
+			_ = sut.Stock;
 
 			await That(callCount).IsEqualTo(1);
 			await That(receivedValue).IsEqualTo(4);
@@ -315,11 +315,11 @@ public sealed partial class SetupPropertyTests
 			int callCount = 0;
 			IPropertyService sut = IPropertyService.CreateMock();
 
-			sut.Mock.Setup.MyProperty
+			sut.Mock.Setup.Stock
 				.OnGet.Do(_ => { callCount++; });
 
-			_ = sut.MyOtherProperty;
-			sut.MyProperty = 1;
+			_ = sut.Reserved;
+			sut.Stock = 1;
 
 			await That(callCount).IsEqualTo(0);
 		}

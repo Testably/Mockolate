@@ -7,17 +7,17 @@ public sealed partial class SetupIndexerTests
 		[Test]
 		public async Task WithDistinctReturnTypesAndSameKeyTypes_ShouldNotCollide()
 		{
-			IFooIndexer sut = IFooIndexer.CreateMock().Implementing<IBarIndexer>().Implementing<IBazIndexer>();
-			IBarIndexer barView = (IBarIndexer)sut;
-			IBazIndexer bazView = (IBazIndexer)sut;
+			IDarkChocolateIndexer sut = IDarkChocolateIndexer.CreateMock().Implementing<IMilkChocolateIndexer>().Implementing<IWhiteChocolateIndexer>();
+			IMilkChocolateIndexer milkView = (IMilkChocolateIndexer)sut;
+			IWhiteChocolateIndexer whiteView = (IWhiteChocolateIndexer)sut;
 
 			sut[1] = "foo";
-			barView[1] = 42;
-			bazView[1] = 43;
+			milkView[1] = 42;
+			whiteView[1] = 43;
 
 			await That(sut[1]).IsEqualTo("foo");
-			await That(barView[1]).IsEqualTo(42);
-			await That(bazView[1]).IsEqualTo(43);
+			await That(milkView[1]).IsEqualTo(42);
+			await That(whiteView[1]).IsEqualTo(43);
 		}
 
 		[Test]
@@ -47,17 +47,17 @@ public sealed partial class SetupIndexerTests
 			int this[int x] { get; set; }
 		}
 
-		public interface IFooIndexer
+		public interface IDarkChocolateIndexer
 		{
 			string this[int x] { get; set; }
 		}
 
-		public interface IBarIndexer
+		public interface IMilkChocolateIndexer
 		{
 			int this[int x] { get; set; }
 		}
 
-		public interface IBazIndexer
+		public interface IWhiteChocolateIndexer
 		{
 			int this[int x] { get; set; }
 		}

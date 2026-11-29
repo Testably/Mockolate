@@ -13,12 +13,12 @@ public sealed partial class SetupPropertyTests
 
 			void Act()
 			{
-				mock.MyStringProperty = "1";
+				mock.Label = "1";
 			}
 
 			await That(Act).Throws<MockNotSetupException>()
 				.WithMessage(
-					"The property 'global::Mockolate.Tests.MockProperties.SetupPropertyTests.IPropertyService.MyStringProperty' was accessed without prior setup.");
+					"The property 'global::Mockolate.Tests.MockProperties.SetupPropertyTests.IPropertyService.Label' was accessed without prior setup.");
 		}
 
 		[Test]
@@ -26,11 +26,11 @@ public sealed partial class SetupPropertyTests
 		{
 			IPropertyService sut = IPropertyService.CreateMock(MockBehavior.Default.ThrowingWhenNotSetup());
 
-			sut.Mock.Setup.MyStringProperty.Register();
+			sut.Mock.Setup.Label.Register();
 
-			string? initialResult = sut.MyStringProperty;
-			sut.MyStringProperty = "foo";
-			string? otherResult = sut.MyStringProperty;
+			string? initialResult = sut.Label;
+			sut.Label = "foo";
+			string? otherResult = sut.Label;
 
 			await That(initialResult).IsEmpty();
 			await That(otherResult).IsEqualTo("foo");

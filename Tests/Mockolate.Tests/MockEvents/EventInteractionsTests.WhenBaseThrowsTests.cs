@@ -12,11 +12,11 @@ public sealed partial class EventInteractionsTests
 
 			void Act()
 			{
-				sut.SomeEvent += Handler;
+				sut.Event += Handler;
 			}
 
 			await That(Act).DoesNotThrow();
-			await That(sut.Mock.Verify.SomeEvent.Subscribed()).Once();
+			await That(sut.Mock.Verify.Event.Subscribed()).Once();
 
 			static void Handler(int value)
 			{
@@ -30,11 +30,11 @@ public sealed partial class EventInteractionsTests
 
 			void Act()
 			{
-				sut.SomeEvent += Handler;
+				sut.Event += Handler;
 			}
 
 			await That(Act).Throws<InvalidOperationException>().WithMessage("base add throws");
-			await That(sut.Mock.Verify.SomeEvent.Subscribed()).Once();
+			await That(sut.Mock.Verify.Event.Subscribed()).Once();
 
 			static void Handler(int value)
 			{
@@ -49,11 +49,11 @@ public sealed partial class EventInteractionsTests
 
 			void Act()
 			{
-				sut.SomeEvent -= Handler;
+				sut.Event -= Handler;
 			}
 
 			await That(Act).DoesNotThrow();
-			await That(sut.Mock.Verify.SomeEvent.Unsubscribed()).Once();
+			await That(sut.Mock.Verify.Event.Unsubscribed()).Once();
 
 			static void Handler(int value)
 			{
@@ -67,11 +67,11 @@ public sealed partial class EventInteractionsTests
 
 			void Act()
 			{
-				sut.SomeEvent -= Handler;
+				sut.Event -= Handler;
 			}
 
 			await That(Act).Throws<InvalidOperationException>().WithMessage("base remove throws");
-			await That(sut.Mock.Verify.SomeEvent.Unsubscribed()).Once();
+			await That(sut.Mock.Verify.Event.Unsubscribed()).Once();
 
 			static void Handler(int value)
 			{
@@ -83,7 +83,7 @@ public sealed partial class EventInteractionsTests
 		public class ThrowingBaseEventService
 		{
 #pragma warning disable CA1070
-			public virtual event ThrowingBaseEventHandler? SomeEvent
+			public virtual event ThrowingBaseEventHandler? Event
 			{
 				add => throw new InvalidOperationException("base add throws");
 				remove => throw new InvalidOperationException("base remove throws");

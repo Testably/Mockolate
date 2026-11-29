@@ -7,43 +7,43 @@ public sealed partial class RaiseTests
 	[Test]
 	public async Task WhenSubscribing_ShouldRecordEachSubscription()
 	{
-		IRaiseEvent sut = IRaiseEvent.CreateMock();
+		IChocolateAlarm sut = IChocolateAlarm.CreateMock();
 		EventHandler handler = (_, _) => { };
 
-		sut.SomeEvent += handler;
-		sut.SomeEvent += handler;
+		sut.Triggered += handler;
+		sut.Triggered += handler;
 
-		await That(sut.Mock.Verify.SomeEvent.Subscribed()).Exactly(2);
-		await That(sut.Mock.Verify.SomeEvent.Unsubscribed()).Never();
+		await That(sut.Mock.Verify.Triggered.Subscribed()).Exactly(2);
+		await That(sut.Mock.Verify.Triggered.Unsubscribed()).Never();
 	}
 
 	[Test]
 	public async Task WhenUnsubscribing_ShouldRecordTheUnsubscription()
 	{
-		IRaiseEvent sut = IRaiseEvent.CreateMock();
+		IChocolateAlarm sut = IChocolateAlarm.CreateMock();
 		EventHandler handler = (_, _) => { };
 
-		sut.SomeEvent -= handler;
+		sut.Triggered -= handler;
 
-		await That(sut.Mock.Verify.SomeEvent.Subscribed()).Never();
-		await That(sut.Mock.Verify.SomeEvent.Unsubscribed()).Once();
+		await That(sut.Mock.Verify.Triggered.Subscribed()).Never();
+		await That(sut.Mock.Verify.Triggered.Unsubscribed()).Once();
 	}
 
 	[Test]
 	public async Task WhenMockInheritsEventMultipleTimes_ShouldRaiseAndVerifyTheMostDerivedEvent()
 	{
-		IMyEventService sut = IMyEventService.CreateMock().Implementing<IMyEventServiceBase1>();
+		IChocolateOven sut = IChocolateOven.CreateMock().Implementing<IChocolateOvenBase>();
 		int callCount = 0;
 
-		sut.SomeEvent += Subject_SomeEvent;
-		sut.Mock.Raise.SomeEvent(this, "event data");
-		sut.SomeEvent -= Subject_SomeEvent;
+		sut.Preheated += Subject_Preheated;
+		sut.Mock.Raise.Preheated(this, "event data");
+		sut.Preheated -= Subject_Preheated;
 
-		await That(sut.Mock.Verify.SomeEvent.Subscribed()).Once();
-		await That(sut.Mock.Verify.SomeEvent.Unsubscribed()).Once();
+		await That(sut.Mock.Verify.Preheated.Subscribed()).Once();
+		await That(sut.Mock.Verify.Preheated.Unsubscribed()).Once();
 		await That(callCount).IsEqualTo(1);
 
-		void Subject_SomeEvent(object? sender, string e)
+		void Subject_Preheated(object? sender, string e)
 		{
 			callCount++;
 		}
@@ -53,15 +53,15 @@ public sealed partial class RaiseTests
 	public async Task WhenSubscribedToOtherEvent_ShouldNotTrigger()
 	{
 		int callCount = 0;
-		IRaiseEvent sut = IRaiseEvent.CreateMock();
+		IChocolateAlarm sut = IChocolateAlarm.CreateMock();
 		EventHandler handler = (_, _) => { callCount++; };
 
-		sut.SomeOtherEvent += handler;
-		sut.Mock.Raise.SomeEvent(Match.WithDefaultParameters());
-		sut.Mock.Raise.SomeEvent(Match.WithDefaultParameters());
-		sut.SomeOtherEvent -= handler;
-		sut.Mock.Raise.SomeEvent(Match.WithDefaultParameters());
-		sut.Mock.Raise.SomeEvent(Match.WithDefaultParameters());
+		sut.Silenced += handler;
+		sut.Mock.Raise.Triggered(Match.WithDefaultParameters());
+		sut.Mock.Raise.Triggered(Match.WithDefaultParameters());
+		sut.Silenced -= handler;
+		sut.Mock.Raise.Triggered(Match.WithDefaultParameters());
+		sut.Mock.Raise.Triggered(Match.WithDefaultParameters());
 
 		await That(callCount).IsEqualTo(0);
 	}
@@ -69,13 +69,13 @@ public sealed partial class RaiseTests
 	[Test]
 	public async Task WhenSubscriptionThrows_ShouldNotWrapException()
 	{
-		IMyEventService sut = IMyEventService.CreateMock().Implementing<IMyEventServiceBase1>();
+		IChocolateOven sut = IChocolateOven.CreateMock().Implementing<IChocolateOvenBase>();
 
-		sut.SomeEvent += SubscriptionThrowingException;
+		sut.Preheated += SubscriptionThrowingException;
 
 		void Act()
 		{
-			sut.Mock.Raise.SomeEvent(this, "event data");
+			sut.Mock.Raise.Preheated(this, "event data");
 		}
 
 		await That(Act).Throws<MockException>().WithMessage("Subscription exception");
@@ -91,20 +91,20 @@ public sealed partial class RaiseTests
 	{
 		int callCount = 0;
 		int otherCallCount = 0;
-		IRaiseEvent sut = IRaiseEvent.CreateMock();
+		IChocolateAlarm sut = IChocolateAlarm.CreateMock();
 		EventHandler handler = (_, _) => { callCount++; };
 		EventHandler otherHandler = (_, _) => { otherCallCount++; };
 
-		sut.SomeEvent += handler;
-		sut.SomeOtherEvent += otherHandler;
-		sut.Mock.Raise.SomeEvent(Match.WithDefaultParameters());
-		sut.Mock.Raise.SomeOtherEvent(Match.WithDefaultParameters());
-		sut.SomeOtherEvent -= otherHandler;
-		sut.Mock.Raise.SomeEvent(Match.WithDefaultParameters());
-		sut.Mock.Raise.SomeOtherEvent(Match.WithDefaultParameters());
-		sut.SomeEvent -= handler;
-		sut.Mock.Raise.SomeEvent(Match.WithDefaultParameters());
-		sut.Mock.Raise.SomeOtherEvent(Match.WithDefaultParameters());
+		sut.Triggered += handler;
+		sut.Silenced += otherHandler;
+		sut.Mock.Raise.Triggered(Match.WithDefaultParameters());
+		sut.Mock.Raise.Silenced(Match.WithDefaultParameters());
+		sut.Silenced -= otherHandler;
+		sut.Mock.Raise.Triggered(Match.WithDefaultParameters());
+		sut.Mock.Raise.Silenced(Match.WithDefaultParameters());
+		sut.Triggered -= handler;
+		sut.Mock.Raise.Triggered(Match.WithDefaultParameters());
+		sut.Mock.Raise.Silenced(Match.WithDefaultParameters());
 
 		await That(callCount).IsEqualTo(2);
 		await That(otherCallCount).IsEqualTo(1);
@@ -114,15 +114,15 @@ public sealed partial class RaiseTests
 	public async Task WithDefaultParameters_ShouldOnlyInvokeSubscribedHandlers()
 	{
 		int callCount = 0;
-		IRaiseEvent sut = IRaiseEvent.CreateMock();
+		IChocolateAlarm sut = IChocolateAlarm.CreateMock();
 		EventHandler handler = (_, _) => { callCount++; };
 
-		sut.SomeEvent += handler;
-		sut.Mock.Raise.SomeEvent(Match.WithDefaultParameters());
-		sut.Mock.Raise.SomeEvent(Match.WithDefaultParameters());
-		sut.SomeEvent -= handler;
-		sut.Mock.Raise.SomeEvent(Match.WithDefaultParameters());
-		sut.Mock.Raise.SomeEvent(Match.WithDefaultParameters());
+		sut.Triggered += handler;
+		sut.Mock.Raise.Triggered(Match.WithDefaultParameters());
+		sut.Mock.Raise.Triggered(Match.WithDefaultParameters());
+		sut.Triggered -= handler;
+		sut.Mock.Raise.Triggered(Match.WithDefaultParameters());
+		sut.Mock.Raise.Triggered(Match.WithDefaultParameters());
 
 		await That(callCount).IsEqualTo(2);
 	}
@@ -131,15 +131,15 @@ public sealed partial class RaiseTests
 	public async Task ShouldOnlyInvokeSubscribedHandlers()
 	{
 		int callCount = 0;
-		IRaiseEvent sut = IRaiseEvent.CreateMock();
+		IChocolateAlarm sut = IChocolateAlarm.CreateMock();
 		EventHandler handler = (_, _) => { callCount++; };
 
-		sut.SomeEvent += handler;
-		sut.Mock.Raise.SomeEvent(this, EventArgs.Empty);
-		sut.Mock.Raise.SomeEvent(this, EventArgs.Empty);
-		sut.SomeEvent -= handler;
-		sut.Mock.Raise.SomeEvent(this, EventArgs.Empty);
-		sut.Mock.Raise.SomeEvent(this, EventArgs.Empty);
+		sut.Triggered += handler;
+		sut.Mock.Raise.Triggered(this, EventArgs.Empty);
+		sut.Mock.Raise.Triggered(this, EventArgs.Empty);
+		sut.Triggered -= handler;
+		sut.Mock.Raise.Triggered(this, EventArgs.Empty);
+		sut.Mock.Raise.Triggered(this, EventArgs.Empty);
 
 		await That(callCount).IsEqualTo(2);
 	}
@@ -147,11 +147,11 @@ public sealed partial class RaiseTests
 	[Test]
 	public async Task WithoutSubscription_ShouldNotThrow()
 	{
-		IRaiseEvent sut = IRaiseEvent.CreateMock();
+		IChocolateAlarm sut = IChocolateAlarm.CreateMock();
 
 		void Act()
 		{
-			sut.Mock.Raise.SomeEvent(this, EventArgs.Empty);
+			sut.Mock.Raise.Triggered(this, EventArgs.Empty);
 		}
 
 		await That(Act).DoesNotThrow();
@@ -210,19 +210,19 @@ public sealed partial class RaiseTests
 		public void TriggerPing(int value) => Ping?.Invoke(value);
 	}
 
-	public interface IMyEventService : IMyEventServiceBase1
+	public interface IChocolateOven : IChocolateOvenBase
 	{
-		new event EventHandler<string> SomeEvent;
+		new event EventHandler<string> Preheated;
 	}
 
-	public interface IMyEventServiceBase1
+	public interface IChocolateOvenBase
 	{
-		event EventHandler<long> SomeEvent;
+		event EventHandler<long> Preheated;
 	}
 
-	public interface IRaiseEvent
+	public interface IChocolateAlarm
 	{
-		event EventHandler? SomeEvent;
-		event EventHandler? SomeOtherEvent;
+		event EventHandler? Triggered;
+		event EventHandler? Silenced;
 	}
 }

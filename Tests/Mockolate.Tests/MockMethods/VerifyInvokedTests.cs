@@ -175,15 +175,15 @@ public sealed partial class VerifyInvokedTests
 	[Test]
 	public async Task WithOptionalParameters_ShouldUseOptionalValueWhenNotSet()
 	{
-		Mockolate.TestHelpers.IMyService sut = Mockolate.TestHelpers.IMyService.CreateMock();
+		Mockolate.TestHelpers.IChocolateShop sut = Mockolate.TestHelpers.IChocolateShop.CreateMock();
 
-		sut.MyMethodWithOptionalParameters(5);
-		sut.MyMethodWithOptionalParameters(5, 1);
-		sut.MyMethodWithOptionalParameters(5, c: "bar");
+		sut.Sell(5);
+		sut.Sell(5, 1);
+		sut.Sell(5, customer: "Alice");
 
-		await That(sut.Mock.Verify.MyMethodWithOptionalParameters(It.IsAny<int>())).Once()
+		await That(sut.Mock.Verify.Sell(It.IsAny<int>())).Once()
 			.Because("an omitted optional parameter stands for its declared default value, like in the setup");
-		await That(sut.Mock.Verify.MyMethodWithOptionalParameters(5)).Once();
+		await That(sut.Mock.Verify.Sell(5)).Once();
 	}
 
 	public sealed class ReturnMethodWith1ParametersTests

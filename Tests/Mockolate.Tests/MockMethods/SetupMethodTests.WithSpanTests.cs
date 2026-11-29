@@ -10,9 +10,9 @@ public sealed partial class SetupMethodTests
 		public async Task Memory_WhenPredicateDoesNotMatch_ShouldReturnTheBaseValue()
 		{
 			SpanMock sut = SpanMock.CreateMock();
-			sut.Mock.Setup.MyMethod(It.Satisfies<Memory<int>>(v => v.Length == 2)).Returns(4);
+			sut.Mock.Setup.Method(It.Satisfies<Memory<int>>(v => v.Length == 2)).Returns(4);
 
-			int result = sut.MyMethod(new Memory<int>([1, 2, 3,]));
+			int result = sut.Method(new Memory<int>([1, 2, 3,]));
 
 			await That(result).IsEqualTo(3);
 		}
@@ -21,9 +21,9 @@ public sealed partial class SetupMethodTests
 		public async Task Memory_WhenPredicateMatches_ShouldApplySetup()
 		{
 			SpanMock sut = SpanMock.CreateMock();
-			sut.Mock.Setup.MyMethod(It.Satisfies<Memory<int>>(v => v.Length == 3)).Returns(42);
+			sut.Mock.Setup.Method(It.Satisfies<Memory<int>>(v => v.Length == 3)).Returns(42);
 
-			int result = sut.MyMethod(new Memory<int>([1, 2, 3,]));
+			int result = sut.Method(new Memory<int>([1, 2, 3,]));
 
 			await That(result).IsEqualTo(42);
 		}
@@ -32,9 +32,9 @@ public sealed partial class SetupMethodTests
 		public async Task Memory_WithoutPredicate_ShouldMatchAnyMemory()
 		{
 			SpanMock sut = SpanMock.CreateMock();
-			sut.Mock.Setup.MyMethod(It.IsAny<Memory<int>>()).Returns(42);
+			sut.Mock.Setup.Method(It.IsAny<Memory<int>>()).Returns(42);
 
-			int result = sut.MyMethod(new Memory<int>([1, 2, 3,]));
+			int result = sut.Method(new Memory<int>([1, 2, 3,]));
 
 			await That(result).IsEqualTo(42);
 		}
@@ -55,9 +55,9 @@ public sealed partial class SetupMethodTests
 		public async Task ReadOnlySpan_WhenPredicateDoesNotMatch_ShouldReturnTheBaseValue()
 		{
 			SpanMock sut = SpanMock.CreateMock();
-			sut.Mock.Setup.MyMethod(It.IsReadOnlySpan<int>(v => v.Length == 2)).Returns(4);
+			sut.Mock.Setup.Method(It.IsReadOnlySpan<int>(v => v.Length == 2)).Returns(4);
 
-			int result = sut.MyMethod(new ReadOnlySpan<int>([1, 2, 3,]));
+			int result = sut.Method(new ReadOnlySpan<int>([1, 2, 3,]));
 
 			await That(result).IsEqualTo(3);
 		}
@@ -66,9 +66,9 @@ public sealed partial class SetupMethodTests
 		public async Task ReadOnlySpan_WhenPredicateMatches_ShouldApplySetup()
 		{
 			SpanMock sut = SpanMock.CreateMock();
-			sut.Mock.Setup.MyMethod(It.IsReadOnlySpan<int>(v => v is [1, _, _,])).Returns(42);
+			sut.Mock.Setup.Method(It.IsReadOnlySpan<int>(v => v is [1, _, _,])).Returns(42);
 
-			int result = sut.MyMethod(new ReadOnlySpan<int>([1, 2, 3,]));
+			int result = sut.Method(new ReadOnlySpan<int>([1, 2, 3,]));
 
 			await That(result).IsEqualTo(42);
 		}
@@ -77,9 +77,9 @@ public sealed partial class SetupMethodTests
 		public async Task ReadOnlySpan_WithoutPredicate_ShouldMatchAnySpan()
 		{
 			SpanMock sut = SpanMock.CreateMock();
-			sut.Mock.Setup.MyMethod(It.IsAnyReadOnlySpan<int>()).Returns(42);
+			sut.Mock.Setup.Method(It.IsAnyReadOnlySpan<int>()).Returns(42);
 
-			int result = sut.MyMethod(new ReadOnlySpan<int>([1, 2, 3,]));
+			int result = sut.Method(new ReadOnlySpan<int>([1, 2, 3,]));
 
 			await That(result).IsEqualTo(42);
 		}
@@ -134,9 +134,9 @@ public sealed partial class SetupMethodTests
 		public async Task Span_WhenPredicateDoesNotMatch_ShouldReturnTheBaseValue()
 		{
 			SpanMock sut = SpanMock.CreateMock();
-			sut.Mock.Setup.MyMethod(It.IsSpan<int>(v => v.Length == 2)).Returns(4);
+			sut.Mock.Setup.Method(It.IsSpan<int>(v => v.Length == 2)).Returns(4);
 
-			int result = sut.MyMethod(new Span<int>([1, 2, 3,]));
+			int result = sut.Method(new Span<int>([1, 2, 3,]));
 
 			await That(result).IsEqualTo(3);
 		}
@@ -145,9 +145,9 @@ public sealed partial class SetupMethodTests
 		public async Task Span_WhenPredicateMatches_ShouldApplySetup()
 		{
 			SpanMock sut = SpanMock.CreateMock();
-			sut.Mock.Setup.MyMethod(It.IsSpan<int>(v => v is [1, _, _,])).Returns(42);
+			sut.Mock.Setup.Method(It.IsSpan<int>(v => v is [1, _, _,])).Returns(42);
 
-			int result = sut.MyMethod(new Span<int>([1, 2, 3,]));
+			int result = sut.Method(new Span<int>([1, 2, 3,]));
 
 			await That(result).IsEqualTo(42);
 		}
@@ -173,22 +173,22 @@ public sealed partial class SetupMethodTests
 		public async Task Span_WithoutPredicate_ShouldMatchAnySpan()
 		{
 			SpanMock sut = SpanMock.CreateMock();
-			sut.Mock.Setup.MyMethod(It.IsAnySpan<int>()).Returns(42);
+			sut.Mock.Setup.Method(It.IsAnySpan<int>()).Returns(42);
 
-			int result = sut.MyMethod(new Span<int>([1, 2, 3,]));
+			int result = sut.Method(new Span<int>([1, 2, 3,]));
 
 			await That(result).IsEqualTo(42);
 		}
 
 		internal abstract class SpanMock
 		{
-			public virtual int MyMethod(Memory<int> value)
+			public virtual int Method(Memory<int> value)
 				=> value.Length;
 
-			public virtual int MyMethod(ReadOnlySpan<int> value)
+			public virtual int Method(ReadOnlySpan<int> value)
 				=> value.Length;
 
-			public virtual int MyMethod(Span<int> value)
+			public virtual int Method(Span<int> value)
 				=> value.Length;
 
 			public abstract Span<int> GetSpan();
