@@ -20,15 +20,24 @@ namespace Mockolate.Internals;
 public static class ParameterValueCounter
 {
 	/// <summary>
-	///     The number of values that the <paramref name="provider" /> provides for the <paramref name="parameter" />, or
-	///     <see langword="null" /> when it provides one value.
+	///     The number of values that the <paramref name="provider" /> provides for the <paramref name="parameter" />,
+	///     <see langword="null" /> when it provides one value, or <c>0</c> when they cannot be counted yet.
 	/// </summary>
 	/// <remarks>
 	///     A provider whose <see cref="ProvidesValuesForAttribute" /> declares no collection that the parameter cannot take
-	///     provides one value without being called. Otherwise, the provider is called and the value is discarded.
+	///     provides one value without being called. Otherwise, the provider is called and the value is discarded; a
+	///     <see langword="null" /> value cannot be counted, because the collection may not exist yet, e.g. before a one-time
+	///     setup.
 	/// </remarks>
 	public static int? CountValues(IParameterValueProvider provider, ParameterInfo parameter)
-		=> MayProvideCollection(provider, parameter) ? Count(provider.ProvideValue(parameter), parameter) : null;
+	{
+		if (!MayProvideCollection(provider, parameter))
+		{
+			return null;
+		}
+
+		return provider.ProvideValue(parameter) is { } value ? Count(value, parameter) : 0;
+	}
 
 	/// <summary>
 	///     The number of elements of the <paramref name="value" />, or <see langword="null" /> when it is no collection
@@ -56,8 +65,16 @@ public static class ParameterValueCounter
 	///     collection can derive from.
 	/// </summary>
 	public static bool MayBeCollection(Type valueType, ParameterInfo parameter)
-		=> !CanTake(parameter.ParameterType, valueType) &&
-		   (typeof(IEnumerable).IsAssignableFrom(valueType) || !(valueType.IsValueType || valueType.IsSealed));
+	{
+		if (CanTake(parameter.ParameterType, valueType))
+		{
+			return false;
+		}
+
+		// A nullable collection struct, such as an ImmutableArray<int>?, is boxed as the collection.
+		Type type = Nullable.GetUnderlyingType(valueType) ?? valueType;
+		return typeof(IEnumerable).IsAssignableFrom(type) || !(type.IsValueType || type.IsSealed);
+	}
 
 	/// <summary>
 	///     Whether the <paramref name="provider" /> may return a collection that the <paramref name="parameter" /> cannot

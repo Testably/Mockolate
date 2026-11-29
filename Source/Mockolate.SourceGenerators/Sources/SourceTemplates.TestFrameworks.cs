@@ -245,9 +245,10 @@ internal static partial class SourceTemplates
 		                              		/// </summary>
 		                              		/// <remarks>
 		                              		///     A test case reads the value again: with <c>-1</c>, it takes a single value or a collection of one element, and
-		                              		///     reports why the collection cannot be read otherwise. A value provider counts its values with
-		                              		///     <c>CountValues</c>. A parameter of a type parameter of the test method takes one value, because it may take the
-		                              		///     collection once the test framework constructs the method.
+		                              		///     reports why the collection cannot be read otherwise. A value provider counts its values with its
+		                              		///     <c>CountValues</c> on .NET 8 or later, and like its default implementation otherwise. A parameter of a type
+		                              		///     parameter of the test method takes one value, because it may take the collection once the test framework
+		                              		///     constructs the method.
 		                              		/// </remarks>
 		                              		private static int GetValueCount(global::System.Reflection.ParameterInfo parameter)
 		                              		{

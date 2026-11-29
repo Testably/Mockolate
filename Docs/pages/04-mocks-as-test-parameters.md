@@ -222,7 +222,7 @@ public async Task GetPrice_ShouldApplyTheDiscount(ChocolateCashier sut, IChocola
 - `[ProvidesValuesFor]` declares the types of the values. It is optional, but without it the analyzer cannot check the parameter type. An attribute that serves several types lists them all, e.g. `[ProvidesValuesFor(typeof(int), typeof(long))]`, and an open generic type such as `typeof(List<>)` stands for all of its constructed types.
 - A parameter has at most one value provider or `[ValueFrom]`, and the values of `[AutoMockArguments]` still fill the first parameters.
 
-On .NET 8 or later, implement `IParameterValueProvider<T>` instead, so that `ProvideValue` returns the type of the value. The analyzer then knows the type without `[ProvidesValuesFor]`:
+On .NET 8 or later, implement `IParameterValueProvider<T>` instead, so that `ProvideValue` returns the type of the value. The analyzer then knows the type without `[ProvidesValuesFor]`, which can still narrow it:
 
 ```csharp
 public sealed class DiscountedAttribute(string type, int percentage) : Attribute, IParameterValueProvider<Discount>
@@ -231,7 +231,7 @@ public sealed class DiscountedAttribute(string type, int percentage) : Attribute
 }
 ```
 
-The interface implements the untyped `ProvideValue` itself, so the attribute can still derive from any attribute class. It does not exist for .NET Framework and .NET Standard, where an attribute implements `IParameterValueProvider`.
+The interface implements the untyped `ProvideValue` itself, so the attribute can still derive from any attribute class. Implement it for one `T` only: with two, C# cannot choose between their implementations of the untyped members. It does not exist for .NET Framework and .NET Standard, where an attribute implements `IParameterValueProvider`.
 
 ### Provide several values
 
@@ -256,7 +256,7 @@ public async Task Buy_ShouldDispenseEachType(VendingMachine sut, IChocolateDispe
 ```
 
 - Mockolate also calls the attribute when it creates the test cases, to count the elements, and discards that value. It skips this call when `[ProvidesValuesFor]` declares no collection type that the parameter cannot take; an open generic type such as `typeof(List<>)` only counts as taken by `object` and by a parameter of a constructed type of it or of one of its base classes. So declare the types of an attribute that never returns a collection, e.g. one that creates a resource.
-- On .NET 8 or later, Mockolate asks `CountValues` instead, which calls the attribute by default. Implement it to count without creating the values, e.g. `public int? CountValues(ParameterInfo parameter) => values.Length;`, and return `null` for a single value. An `IParameterValueProvider<T>` whose `T` cannot be such a collection, e.g. an `int` or a sealed class, is not called to count.
+- On .NET 8 or later, Mockolate asks `CountValues` instead, which calls the attribute by default. Implement it to count without creating the values, e.g. `public int? CountValues(ParameterInfo parameter) => values.Length;`. Return `null` for a single value, and `0` when the values cannot be counted yet, like a collection that is `null` before a one-time setup. An `IParameterValueProvider<T>` whose `T` cannot be such a collection, e.g. an `int` or a sealed class that is no collection, is not called to count. A provider library must target .NET 8 or later for its `CountValues` to be used.
 - The attribute must return the same number of elements each time. If it throws or returns `null` or no elements when the test cases are created, it runs one test case, which fails unless the attribute then returns a single value or a single element.
 - Pick a name that does not clash with an attribute of your test framework, e.g. NUnit's `[Values]`.
 - The rules for [`[ValueFrom]` collections](#run-a-test-case-for-each-element) apply, e.g. for test names and for parameters that can take the collection itself.

@@ -31,14 +31,18 @@ public interface IParameterValueProvider
 	/// </summary>
 	/// <remarks>
 	///     By default, it calls <see cref="ProvideValue(ParameterInfo)" /> and counts the elements of a returned collection
-	///     that the parameter cannot take, unless the <see cref="ProvidesValuesForAttribute" /> of the attribute declares no
-	///     such collection type. Implement it to count without creating the values. Each test case checks that
-	///     <see cref="ProvideValue(ParameterInfo)" /> then returns this number of values.
+	///     that the parameter cannot take, unless the <see cref="ProvidesValuesForAttribute" /> of the provider's type
+	///     declares no such collection type; a returned <see langword="null" /> cannot be counted yet. Implement it to
+	///     count without creating the values. Each test case checks that <see cref="ProvideValue(ParameterInfo)" /> then
+	///     returns this number of values. A provider library must target .NET 8 or later for its implementation to be
+	///     used; one built for .NET Standard only gets the default.
 	/// </remarks>
 	/// <param name="parameter">The test parameter.</param>
 	/// <returns>
-	///     The number of values, or <see langword="null" /> when <see cref="ProvideValue(ParameterInfo)" /> returns one
-	///     value. <c>0</c> fails the test case, unless the provider then returns one value.
+	///     The number of values, one test case for each; <see langword="null" /> when
+	///     <see cref="ProvideValue(ParameterInfo)" /> returns one value; or <c>0</c> or less when the values cannot be
+	///     counted yet, so that one test case runs, which takes a single value or a single element and fails otherwise. An
+	///     exception counts as <c>0</c>.
 	/// </returns>
 	int? CountValues(ParameterInfo parameter)
 		=> Internals.ParameterValueCounter.CountValues(this, parameter);
@@ -53,9 +57,10 @@ public interface IParameterValueProvider
 /// <remarks>
 ///     It implements <see cref="IParameterValueProvider.ProvideValue(ParameterInfo)" />, so an attribute only implements
 ///     <see cref="ProvideValue(ParameterInfo)" />, and the analyzer reports parameters that cannot take a
-///     <typeparamref name="T" /> without a <see cref="ProvidesValuesForAttribute" />. A <typeparamref name="T" /> that is a
-///     collection which the parameter cannot take runs one test case for each element, as for
-///     <see cref="IParameterValueProvider" />.
+///     <typeparamref name="T" />; a <see cref="ProvidesValuesForAttribute" /> can narrow the types further. A
+///     <typeparamref name="T" /> that is a collection which the parameter cannot take runs one test case for each element,
+///     as for <see cref="IParameterValueProvider" />. A provider implements it for one <typeparamref name="T" /> only:
+///     with two, C# cannot choose between their implementations of the untyped members.
 /// </remarks>
 /// <typeparam name="T">The type of the provided values.</typeparam>
 public interface IParameterValueProvider<out T> : IParameterValueProvider

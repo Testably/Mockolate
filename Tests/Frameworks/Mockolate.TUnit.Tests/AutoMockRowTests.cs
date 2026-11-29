@@ -608,6 +608,12 @@ public sealed partial class AutoMockRowTests
 	[Arguments(nameof(FromTypedSingleProvider), 0)]
 	[Arguments(nameof(FromTypedObjectProvider), -1)]
 	[Arguments(nameof(FromTypedCollectionProvider), 2)]
+	[Arguments(nameof(FromProviderCountingNegative), -1)]
+	[Arguments(nameof(FromProviderWithThrowingCount), -1)]
+	[Arguments(nameof(FromTypedProviderWithOwnCount), 5)]
+	[Arguments(nameof(FromTypedNullProvider), -1)]
+	[Arguments(nameof(FromNullProviderForNullable), -1)]
+	[Arguments(nameof(FromTypedNullableStructCollectionProvider), 2)]
 	public async Task GetCases_WithCountValues_ShouldUseItsCount(string methodName, int expected)
 	{
 		AutoMockRow.GetCases(GetParameters(methodName), 0, out int[] counts);
@@ -969,6 +975,58 @@ public sealed partial class AutoMockRowTests
 
 	private static void FromTypedCollectionProvider([TypedCollection] int value)
 	{
+	}
+
+	private static void FromProviderCountingNegative([Counting(-2)] int value)
+	{
+	}
+
+	private static void FromProviderWithThrowingCount([ThrowingCount] int value)
+	{
+	}
+
+	private static void FromTypedProviderWithOwnCount([TypedCounting] int value)
+	{
+	}
+
+	private static void FromTypedNullProvider([TypedNull] int value)
+	{
+	}
+
+	private static void FromTypedNullableStructCollectionProvider([TypedNullableStructCollection] int value)
+	{
+	}
+
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class ThrowingCountAttribute : Attribute, IParameterValueProvider
+	{
+		public object? ProvideValue(ParameterInfo parameter) => 1;
+
+		public int? CountValues(ParameterInfo parameter) => throw new InvalidOperationException("count failed");
+	}
+
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class TypedCountingAttribute : Attribute, IParameterValueProvider<int[]>
+	{
+		public int[] ProvideValue(ParameterInfo parameter) => throw new InvalidOperationException("must not be called");
+
+		public int? CountValues(ParameterInfo parameter) => 5;
+	}
+
+	/// <summary>
+	///     Returns <see langword="null" />, e.g. before a one-time setup, so the values cannot be counted yet.
+	/// </summary>
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class TypedNullAttribute : Attribute, IParameterValueProvider<int[]?>
+	{
+		public int[]? ProvideValue(ParameterInfo parameter) => null;
+	}
+
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class TypedNullableStructCollectionAttribute : Attribute, IParameterValueProvider<System.Collections.Immutable.ImmutableArray<int>?>
+	{
+		public System.Collections.Immutable.ImmutableArray<int>? ProvideValue(ParameterInfo parameter)
+			=> System.Collections.Immutable.ImmutableArray.Create(1, 2);
 	}
 
 	/// <summary>
