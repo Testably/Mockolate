@@ -32,7 +32,7 @@ public sealed partial class MockBehaviorTests
 			MockBehavior behavior = MockBehavior.Default
 				.Initialize<IChocolateDispenser>((Mock.IMockSetupForIChocolateDispenser setup) => setup[It.Is("Dark")].InitializeWith(1))
 				.Initialize<IChocolateDispenser>((Mock.IMockSetupForIChocolateDispenser setup) => setup[It.Is("Dark")].InitializeWith(2))
-				.Initialize<IMyService>((Mock.IMockSetupForIMyService _) => { });
+				.Initialize<IChocolateShop>((Mock.IMockSetupForIChocolateShop _) => { });
 
 			IChocolateDispenser sut = IChocolateDispenser.CreateMock(behavior);
 
@@ -49,7 +49,7 @@ public sealed partial class MockBehaviorTests
 
 			void Act()
 			{
-				_ = IMyService.CreateMock(behavior);
+				_ = IChocolateShop.CreateMock(behavior);
 			}
 
 			await That(Act).DoesNotThrow();

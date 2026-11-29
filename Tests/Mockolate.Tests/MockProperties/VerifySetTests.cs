@@ -1,5 +1,5 @@
 using Mockolate.Exceptions;
-using Mockolate.Tests.Mocks;
+using Mockolate.TestHelpers;
 using Mockolate.Verify;
 
 namespace Mockolate.Tests.MockProperties;
@@ -9,13 +9,13 @@ public sealed partial class VerifySetTests
 	[Test]
 	public async Task Set_WithExplicitParameter_ShouldCheckForEquality()
 	{
-		MockTests.IMyService sut = MockTests.IMyService.CreateMock();
+		IChocolateRegister sut = IChocolateRegister.CreateMock();
 
-		sut.Counter = 42;
+		sut.Balance = 42;
 
-		await That(sut.Mock.Verify.Counter.Set(41)).Never();
-		await That(sut.Mock.Verify.Counter.Set(42)).Once();
-		await That(sut.Mock.Verify.Counter.Set(43)).Never();
+		await That(sut.Mock.Verify.Balance.Set(41)).Never();
+		await That(sut.Mock.Verify.Balance.Set(42)).Once();
+		await That(sut.Mock.Verify.Balance.Set(43)).Never();
 	}
 
 	[Test]
@@ -103,12 +103,12 @@ public sealed partial class VerifySetTests
 	[Test]
 	public async Task ShouldIncreaseInvocationCountOfSetter()
 	{
-		MockTests.IMyService sut = MockTests.IMyService.CreateMock();
+		IChocolateRegister sut = IChocolateRegister.CreateMock();
 
-		sut.Counter = 42;
+		sut.Balance = 42;
 
-		await That(sut.Mock.Verify.Counter.Got()).Never();
-		await That(sut.Mock.Verify.Counter.Set(It.IsAny<int>())).Once();
+		await That(sut.Mock.Verify.Balance.Got()).Never();
+		await That(sut.Mock.Verify.Balance.Set(It.IsAny<int>())).Once();
 	}
 
 	[Test]
@@ -116,30 +116,30 @@ public sealed partial class VerifySetTests
 	[Arguments(false)]
 	public async Task WhenNotSetup_ShouldThrowMockNotSetupExceptionOnlyIfConfigured(bool throwWhenNotSetup)
 	{
-		MockTests.IMyService sut = MockTests.IMyService.CreateMock(MockBehavior.Default with
+		IChocolateRegister sut = IChocolateRegister.CreateMock(MockBehavior.Default with
 		{
 			ThrowWhenNotSetup = throwWhenNotSetup,
 		});
 
 		void Act()
 		{
-			sut.IsValid = true;
+			sut.IsOpen = true;
 		}
 
 		await That(Act).Throws<MockNotSetupException>().OnlyIf(throwWhenNotSetup)
 			.WithMessage("""
-			             The property 'global::Mockolate.Tests.Mocks.MockTests.IMyService.IsValid' was accessed without prior setup.
+			             The property 'global::Mockolate.TestHelpers.IChocolateRegister.IsOpen' was accessed without prior setup.
 			             """);
 	}
 
 	[Test]
 	public async Task ShouldUpdateValueForNextGet()
 	{
-		MockTests.IMyService sut = MockTests.IMyService.CreateMock();
+		IChocolateRegister sut = IChocolateRegister.CreateMock();
 
-		int result1 = sut.Counter;
-		sut.Counter = 5;
-		int result2 = sut.Counter;
+		int result1 = sut.Balance;
+		sut.Balance = 5;
+		int result2 = sut.Balance;
 
 		await That(result1).IsEqualTo(0);
 		await That(result2).IsEqualTo(5);
@@ -148,12 +148,12 @@ public sealed partial class VerifySetTests
 	[Test]
 	public async Task WithNull_ShouldUpdateValueForNextGet()
 	{
-		MockTests.IMyService sut = MockTests.IMyService.CreateMock();
-		sut.Mock.Setup.IsValid.InitializeWith(true);
+		IChocolateRegister sut = IChocolateRegister.CreateMock();
+		sut.Mock.Setup.IsOpen.InitializeWith(true);
 
-		bool? result1 = sut.IsValid;
-		sut.IsValid = null;
-		bool? result2 = sut.IsValid;
+		bool? result1 = sut.IsOpen;
+		sut.IsOpen = null;
+		bool? result2 = sut.IsOpen;
 
 		await That(result1).IsEqualTo(true);
 		await That(result2).IsEqualTo(null);

@@ -12,10 +12,10 @@ public sealed partial class MockTests
 		public async Task AbstractStaticEvent_ShouldSupportRaisingAndVerification()
 		{
 			List<int> receivedCalls = [];
-			IMyServiceWithAbstractStaticMembers sut = IMyServiceWithAbstractStaticMembers.CreateMock();
+			IChocolateFactory sut = IChocolateFactory.CreateMock();
 
 			SubscribeAbstractStaticEvent<
-				Mock.MockTests_WithStaticInterfaceMembersTests_IMyServiceWithAbstractStaticMembers>(Callback);
+				Mock.MockTests_WithStaticInterfaceMembersTests_IChocolateFactory>(Callback);
 
 			sut.Mock.RaiseStatic.AbstractStaticEvent(1);
 			sut.Mock.RaiseStatic.AbstractStaticEvent(3);
@@ -24,7 +24,7 @@ public sealed partial class MockTests
 			await That(sut.Mock.VerifyStatic.AbstractStaticEvent.Subscribed()).Once();
 			await That(sut.Mock.VerifyStatic.AbstractStaticEvent.Unsubscribed()).Never();
 			UnsubscribeAbstractStaticEvent<
-				Mock.MockTests_WithStaticInterfaceMembersTests_IMyServiceWithAbstractStaticMembers>(Callback);
+				Mock.MockTests_WithStaticInterfaceMembersTests_IChocolateFactory>(Callback);
 			await That(sut.Mock.VerifyStatic.AbstractStaticEvent.Unsubscribed()).Once();
 
 			void Callback(int value)
@@ -33,13 +33,13 @@ public sealed partial class MockTests
 			}
 
 			static void SubscribeAbstractStaticEvent<T>(Action<int> callback)
-				where T : IMyServiceWithAbstractStaticMembers
+				where T : IChocolateFactory
 			{
 				T.AbstractStaticEvent += callback;
 			}
 
 			static void UnsubscribeAbstractStaticEvent<T>(Action<int> callback)
-				where T : IMyServiceWithAbstractStaticMembers
+				where T : IChocolateFactory
 			{
 				T.AbstractStaticEvent -= callback;
 			}
@@ -55,10 +55,10 @@ public sealed partial class MockTests
 				int taskId = i;
 				tasks[i] = Task.Run(async () =>
 				{
-					IMyServiceWithAbstractStaticMembers sut = IMyServiceWithAbstractStaticMembers.CreateMock();
+					IChocolateFactory sut = IChocolateFactory.CreateMock();
 
 					SubscribeAbstractStaticEvent<
-						Mock.MockTests_WithStaticInterfaceMembersTests_IMyServiceWithAbstractStaticMembers>(v
+						Mock.MockTests_WithStaticInterfaceMembersTests_IChocolateFactory>(v
 						=> Callback(taskId, v));
 
 					sut.Mock.RaiseStatic.AbstractStaticEvent(taskId + 100);
@@ -86,7 +86,7 @@ public sealed partial class MockTests
 			}
 
 			static void SubscribeAbstractStaticEvent<T>(Action<int> callback)
-				where T : IMyServiceWithAbstractStaticMembers
+				where T : IChocolateFactory
 			{
 				T.AbstractStaticEvent += callback;
 			}
@@ -96,10 +96,10 @@ public sealed partial class MockTests
 		public async Task AbstractStaticEvent_WhenItIsTheOnlyMember_ShouldSupportRaisingAndVerification()
 		{
 			List<int> receivedCalls = [];
-			IMyServiceWithOnlyAbstractStaticEvent sut = IMyServiceWithOnlyAbstractStaticEvent.CreateMock();
+			IChocolateFactoryWithOnlyStaticEvent sut = IChocolateFactoryWithOnlyStaticEvent.CreateMock();
 
 			SubscribeAbstractStaticEvent<
-				Mock.MockTests_WithStaticInterfaceMembersTests_IMyServiceWithOnlyAbstractStaticEvent>(Callback);
+				Mock.MockTests_WithStaticInterfaceMembersTests_IChocolateFactoryWithOnlyStaticEvent>(Callback);
 
 			sut.Mock.RaiseStatic.AbstractStaticEvent(1);
 			sut.Mock.RaiseStatic.AbstractStaticEvent(3);
@@ -113,7 +113,7 @@ public sealed partial class MockTests
 			}
 
 			static void SubscribeAbstractStaticEvent<T>(Action<int> callback)
-				where T : IMyServiceWithOnlyAbstractStaticEvent
+				where T : IChocolateFactoryWithOnlyStaticEvent
 			{
 				T.AbstractStaticEvent += callback;
 			}
@@ -122,19 +122,19 @@ public sealed partial class MockTests
 		[Test]
 		public async Task AbstractStaticMethod_ShouldSupportSetupAndVerification()
 		{
-			IMyServiceWithAbstractStaticMembers sut = IMyServiceWithAbstractStaticMembers.CreateMock();
+			IChocolateFactory sut = IChocolateFactory.CreateMock();
 
 			sut.Mock.SetupStatic.AbstractStaticMethod().Returns(4);
 
 			int? result =
 				CallAbstractStaticMethod<
-					Mock.MockTests_WithStaticInterfaceMembersTests_IMyServiceWithAbstractStaticMembers>();
+					Mock.MockTests_WithStaticInterfaceMembersTests_IChocolateFactory>();
 
 			await That(result).IsEqualTo(4);
 			await That(sut.Mock.VerifyStatic.AbstractStaticMethod()).Once();
 
 			static int? CallAbstractStaticMethod<T>()
-				where T : IMyServiceWithAbstractStaticMembers
+				where T : IChocolateFactory
 			{
 				return T.AbstractStaticMethod();
 			}
@@ -149,13 +149,13 @@ public sealed partial class MockTests
 				int j = i;
 				tasks[i] = Task.Run(async () =>
 				{
-					IMyServiceWithAbstractStaticMembers sut1 = IMyServiceWithAbstractStaticMembers.CreateMock();
+					IChocolateFactory sut1 = IChocolateFactory.CreateMock();
 
 					sut1.Mock.SetupStatic.AbstractStaticMethod().Returns(j);
 
 					int? result =
 						CallAbstractStaticMethod<
-							Mock.MockTests_WithStaticInterfaceMembersTests_IMyServiceWithAbstractStaticMembers>();
+							Mock.MockTests_WithStaticInterfaceMembersTests_IChocolateFactory>();
 
 					await That(result).IsEqualTo(j);
 					await That(sut1.Mock.VerifyStatic.AbstractStaticMethod()).Once();
@@ -165,7 +165,7 @@ public sealed partial class MockTests
 			await Task.WhenAll(tasks);
 
 			static int? CallAbstractStaticMethod<T>()
-				where T : IMyServiceWithAbstractStaticMembers
+				where T : IChocolateFactory
 			{
 				return T.AbstractStaticMethod();
 			}
@@ -174,19 +174,19 @@ public sealed partial class MockTests
 		[Test]
 		public async Task AbstractStaticProperty_ShouldSupportSetupAndVerification()
 		{
-			IMyServiceWithAbstractStaticMembers sut = IMyServiceWithAbstractStaticMembers.CreateMock();
+			IChocolateFactory sut = IChocolateFactory.CreateMock();
 
 			sut.Mock.SetupStatic.AbstractStaticProperty.Returns(4);
 
 			int? result =
 				CallAbstractStaticProperty<
-					Mock.MockTests_WithStaticInterfaceMembersTests_IMyServiceWithAbstractStaticMembers>();
+					Mock.MockTests_WithStaticInterfaceMembersTests_IChocolateFactory>();
 
 			await That(result).IsEqualTo(4);
 			await That(sut.Mock.VerifyStatic.AbstractStaticProperty.Got()).Once();
 
 			static int? CallAbstractStaticProperty<T>()
-				where T : IMyServiceWithAbstractStaticMembers
+				where T : IChocolateFactory
 			{
 				return T.AbstractStaticProperty;
 			}
@@ -201,13 +201,13 @@ public sealed partial class MockTests
 				int j = i;
 				tasks[i] = Task.Run(async () =>
 				{
-					IMyServiceWithAbstractStaticMembers sut1 = IMyServiceWithAbstractStaticMembers.CreateMock();
+					IChocolateFactory sut1 = IChocolateFactory.CreateMock();
 
 					sut1.Mock.SetupStatic.AbstractStaticProperty.Returns(j);
 
 					int? result =
 						CallAbstractStaticProperty<
-							Mock.MockTests_WithStaticInterfaceMembersTests_IMyServiceWithAbstractStaticMembers>();
+							Mock.MockTests_WithStaticInterfaceMembersTests_IChocolateFactory>();
 
 					await That(result).IsEqualTo(j);
 					await That(sut1.Mock.VerifyStatic.AbstractStaticProperty.Got()).Once();
@@ -217,7 +217,7 @@ public sealed partial class MockTests
 			await Task.WhenAll(tasks);
 
 			static int? CallAbstractStaticProperty<T>()
-				where T : IMyServiceWithAbstractStaticMembers
+				where T : IChocolateFactory
 			{
 				return T.AbstractStaticProperty;
 			}
@@ -226,19 +226,19 @@ public sealed partial class MockTests
 		[Test]
 		public async Task VirtualStaticMethod_ShouldSupportSetupAndVerification()
 		{
-			IMyServiceWithAbstractStaticMembers sut = IMyServiceWithAbstractStaticMembers.CreateMock();
+			IChocolateFactory sut = IChocolateFactory.CreateMock();
 
 			sut.Mock.SetupStatic.VirtualStaticMethod().Returns(4);
 
 			int? result =
 				CallVirtualStaticMethod<
-					Mock.MockTests_WithStaticInterfaceMembersTests_IMyServiceWithAbstractStaticMembers>();
+					Mock.MockTests_WithStaticInterfaceMembersTests_IChocolateFactory>();
 
 			await That(result).IsEqualTo(4);
 			await That(sut.Mock.VerifyStatic.VirtualStaticMethod()).Once();
 
 			static int? CallVirtualStaticMethod<T>()
-				where T : IMyServiceWithAbstractStaticMembers
+				where T : IChocolateFactory
 			{
 				return T.VirtualStaticMethod();
 			}
@@ -253,13 +253,13 @@ public sealed partial class MockTests
 				int j = i;
 				tasks[i] = Task.Run(async () =>
 				{
-					IMyServiceWithAbstractStaticMembers sut1 = IMyServiceWithAbstractStaticMembers.CreateMock();
+					IChocolateFactory sut1 = IChocolateFactory.CreateMock();
 
 					sut1.Mock.SetupStatic.VirtualStaticMethod().Returns(j);
 
 					int? result =
 						CallVirtualStaticMethod<
-							Mock.MockTests_WithStaticInterfaceMembersTests_IMyServiceWithAbstractStaticMembers>();
+							Mock.MockTests_WithStaticInterfaceMembersTests_IChocolateFactory>();
 
 					await That(result).IsEqualTo(j);
 					await That(sut1.Mock.VerifyStatic.VirtualStaticMethod()).Once();
@@ -269,7 +269,7 @@ public sealed partial class MockTests
 			await Task.WhenAll(tasks);
 
 			static int? CallVirtualStaticMethod<T>()
-				where T : IMyServiceWithAbstractStaticMembers
+				where T : IChocolateFactory
 			{
 				return T.VirtualStaticMethod();
 			}
@@ -278,19 +278,19 @@ public sealed partial class MockTests
 		[Test]
 		public async Task VirtualStaticProperty_ShouldSupportSetupAndVerification()
 		{
-			IMyServiceWithAbstractStaticMembers sut = IMyServiceWithAbstractStaticMembers.CreateMock();
+			IChocolateFactory sut = IChocolateFactory.CreateMock();
 
 			sut.Mock.SetupStatic.VirtualStaticProperty.Returns(4);
 
 			int? result =
 				CallVirtualStaticProperty<
-					Mock.MockTests_WithStaticInterfaceMembersTests_IMyServiceWithAbstractStaticMembers>();
+					Mock.MockTests_WithStaticInterfaceMembersTests_IChocolateFactory>();
 
 			await That(result).IsEqualTo(4);
 			await That(sut.Mock.VerifyStatic.VirtualStaticProperty.Got()).Once();
 
 			static int? CallVirtualStaticProperty<T>()
-				where T : IMyServiceWithAbstractStaticMembers
+				where T : IChocolateFactory
 			{
 				return T.VirtualStaticProperty;
 			}
@@ -305,13 +305,13 @@ public sealed partial class MockTests
 				int j = i;
 				tasks[i] = Task.Run(async () =>
 				{
-					IMyServiceWithAbstractStaticMembers sut1 = IMyServiceWithAbstractStaticMembers.CreateMock();
+					IChocolateFactory sut1 = IChocolateFactory.CreateMock();
 
 					sut1.Mock.SetupStatic.VirtualStaticProperty.Returns(j);
 
 					int? result =
 						CallVirtualStaticProperty<
-							Mock.MockTests_WithStaticInterfaceMembersTests_IMyServiceWithAbstractStaticMembers>();
+							Mock.MockTests_WithStaticInterfaceMembersTests_IChocolateFactory>();
 
 					await That(result).IsEqualTo(j);
 					await That(sut1.Mock.VerifyStatic.VirtualStaticProperty.Got()).Once();
@@ -321,7 +321,7 @@ public sealed partial class MockTests
 			await Task.WhenAll(tasks);
 
 			static int? CallVirtualStaticProperty<T>()
-				where T : IMyServiceWithAbstractStaticMembers
+				where T : IChocolateFactory
 			{
 				return T.VirtualStaticProperty;
 			}
@@ -418,9 +418,9 @@ public sealed partial class MockTests
 			}
 		}
 
-		public interface IMyServiceWithAbstractStaticMembers
+		public interface IChocolateFactory
 		{
-			bool SomeNormalProperty { get; set; }
+			bool IsRunning { get; set; }
 			static virtual int VirtualStaticProperty { get; } = 0;
 			static abstract int AbstractStaticProperty { get; set; }
 			static abstract int AbstractStaticMethod();
@@ -428,7 +428,7 @@ public sealed partial class MockTests
 			static abstract event Action<int> AbstractStaticEvent;
 		}
 
-		public interface IMyServiceWithOnlyAbstractStaticEvent
+		public interface IChocolateFactoryWithOnlyStaticEvent
 		{
 			static abstract event Action<int> AbstractStaticEvent;
 		}

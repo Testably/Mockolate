@@ -239,7 +239,7 @@ public sealed partial class SetupIndexerTests
 	{
 		ReadOnlySpan<int> readOnlySpan123 = ((int[])[1, 2, 3,]).AsSpan();
 		ReadOnlySpan<int> readOnlySpan456 = ((int[])[4, 5, 6,]).AsSpan();
-		IMyServiceWithSpanIndexerParameters sut = IMyServiceWithSpanIndexerParameters.CreateMock();
+		IChocolateScannerWithSpanKeys sut = IChocolateScannerWithSpanKeys.CreateMock();
 		sut.Mock.Setup[It.IsReadOnlySpan<int>(x => x[0] == 1)].InitializeWith(42);
 
 		int result1 = sut[readOnlySpan123];
@@ -259,7 +259,7 @@ public sealed partial class SetupIndexerTests
 	{
 		Span<char> fooSpan = "foo".ToCharArray().AsSpan();
 		Span<char> barSpan = "bar".ToCharArray().AsSpan();
-		IMyServiceWithSpanIndexerParameters sut = IMyServiceWithSpanIndexerParameters.CreateMock();
+		IChocolateScannerWithSpanKeys sut = IChocolateScannerWithSpanKeys.CreateMock();
 		sut.Mock.Setup[It.IsSpan<char>(x => x[0] == 'f')].InitializeWith(42);
 
 		int result1 = sut[fooSpan];
@@ -273,7 +273,7 @@ public sealed partial class SetupIndexerTests
 	}
 #endif
 
-	public interface IMyServiceWithSpanIndexerParameters
+	public interface IChocolateScannerWithSpanKeys
 	{
 		int this[Span<char> buffer] { get; set; }
 		int this[ReadOnlySpan<int> values] { get; set; }

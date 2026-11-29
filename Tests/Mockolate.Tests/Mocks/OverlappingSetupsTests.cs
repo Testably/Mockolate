@@ -26,10 +26,10 @@ public sealed partial class OverlappingSetupsTests
 	{
 		SetupMethodTests.IMethodService sut = SetupMethodTests.IMethodService.CreateMock();
 
-		sut.Mock.Setup.MyIntMethodWithParameters(It.Is(0), It.Is("foo")).Returns(2);
-		sut.Mock.Setup.MyIntMethodWithParameters(It.IsAny<int>(), It.IsAny<string>()).Returns(1);
+		sut.Mock.Setup.IntMethodWithParameters(It.Is(0), It.Is("foo")).Returns(2);
+		sut.Mock.Setup.IntMethodWithParameters(It.IsAny<int>(), It.IsAny<string>()).Returns(1);
 
-		int previouslyNarrowMatch = sut.MyIntMethodWithParameters(0, "foo");
+		int previouslyNarrowMatch = sut.IntMethodWithParameters(0, "foo");
 
 		await That(previouslyNarrowMatch).IsEqualTo(1);
 	}
@@ -39,11 +39,11 @@ public sealed partial class OverlappingSetupsTests
 	{
 		SetupMethodTests.IMethodService sut = SetupMethodTests.IMethodService.CreateMock();
 
-		sut.Mock.Setup.MyIntMethodWithParameters(It.Is(0), It.Is("foo")).Returns(1);
-		sut.Mock.Setup.MyIntMethodWithParameters(It.Is(0), It.Is("foo")).Returns(2);
-		sut.Mock.Setup.MyIntMethodWithParameters(It.Is(0), It.Is("foo")).Returns(3);
+		sut.Mock.Setup.IntMethodWithParameters(It.Is(0), It.Is("foo")).Returns(1);
+		sut.Mock.Setup.IntMethodWithParameters(It.Is(0), It.Is("foo")).Returns(2);
+		sut.Mock.Setup.IntMethodWithParameters(It.Is(0), It.Is("foo")).Returns(3);
 
-		int result = sut.MyIntMethodWithParameters(0, "foo");
+		int result = sut.IntMethodWithParameters(0, "foo");
 
 		await That(result).IsEqualTo(3);
 	}
@@ -53,11 +53,11 @@ public sealed partial class OverlappingSetupsTests
 	{
 		SetupMethodTests.IMethodService sut = SetupMethodTests.IMethodService.CreateMock();
 
-		sut.Mock.Setup.MyIntMethodWithParameters(It.IsAny<int>(), It.IsAny<string>()).Returns(1);
-		sut.Mock.Setup.MyIntMethodWithParameters(It.Is(0), It.Is("foo")).Returns(2);
+		sut.Mock.Setup.IntMethodWithParameters(It.IsAny<int>(), It.IsAny<string>()).Returns(1);
+		sut.Mock.Setup.IntMethodWithParameters(It.Is(0), It.Is("foo")).Returns(2);
 
-		int matching = sut.MyIntMethodWithParameters(0, "foo");
-		int nonMatching = sut.MyIntMethodWithParameters(1, "bar");
+		int matching = sut.IntMethodWithParameters(0, "foo");
+		int nonMatching = sut.IntMethodWithParameters(1, "bar");
 
 		await That(matching).IsEqualTo(2);
 		await That(nonMatching).IsEqualTo(1);
@@ -68,11 +68,11 @@ public sealed partial class OverlappingSetupsTests
 	{
 		SetupPropertyTests.IPropertyService sut = SetupPropertyTests.IPropertyService.CreateMock();
 
-		sut.Mock.Setup.MyProperty.Returns(1);
-		sut.Mock.Setup.MyProperty.Returns(2);
-		sut.Mock.Setup.MyProperty.Returns(3);
+		sut.Mock.Setup.Stock.Returns(1);
+		sut.Mock.Setup.Stock.Returns(2);
+		sut.Mock.Setup.Stock.Returns(3);
 
-		int result = sut.MyProperty;
+		int result = sut.Stock;
 
 		await That(result).IsEqualTo(3);
 	}

@@ -305,12 +305,12 @@ public sealed partial class VerifyInvokedTests
 		[Arguments(1, 0)]
 		public async Task WithNullableValueTypeNextToMatcher_ShouldCountOnlyTheNullCalls(int? value, int expectedCount)
 		{
-			ItTests.IMyServiceWithNullable sut = ItTests.IMyServiceWithNullable.CreateMock();
-			sut.Mock.Setup.DoSomething(null, It.Is(true));
+			ItTests.IChocolateScale sut = ItTests.IChocolateScale.CreateMock();
+			sut.Mock.Setup.Weigh(null, It.Is(true));
 
-			sut.DoSomething(value, true);
+			sut.Weigh(value, true);
 
-			await That(sut.Mock.Verify.DoSomething(null, It.Is(true))).Exactly(expectedCount);
+			await That(sut.Mock.Verify.Weigh(null, It.Is(true))).Exactly(expectedCount);
 		}
 
 		[Test]

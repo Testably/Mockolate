@@ -7,39 +7,39 @@ public sealed partial class SetupPropertyTests
 	{
 		IPropertyService sut = IPropertyService.CreateMock();
 
-		sut.MyProperty = 1;
-		sut.MyOtherProperty = 2;
+		sut.Stock = 1;
+		sut.Reserved = 2;
 
-		int myResult1 = sut.MyProperty;
-		int myOtherResult1 = sut.MyOtherProperty;
+		int stockResult1 = sut.Stock;
+		int reservedResult1 = sut.Reserved;
 
-		sut.MyProperty = 10;
-		sut.MyOtherProperty = 20;
+		sut.Stock = 10;
+		sut.Reserved = 20;
 
-		int myResult2 = sut.MyProperty;
-		int myOtherResult2 = sut.MyOtherProperty;
+		int stockResult2 = sut.Stock;
+		int reservedResult2 = sut.Reserved;
 
-		await That(myResult1).IsEqualTo(1);
-		await That(myOtherResult1).IsEqualTo(2);
-		await That(myResult2).IsEqualTo(10);
-		await That(myOtherResult2).IsEqualTo(20);
+		await That(stockResult1).IsEqualTo(1);
+		await That(reservedResult1).IsEqualTo(2);
+		await That(stockResult2).IsEqualTo(10);
+		await That(reservedResult2).IsEqualTo(20);
 	}
 
 	[Test]
 	public async Task WithRepeatedSetup_ShouldUseLatestSetup()
 	{
 		IPropertyService sut = IPropertyService.CreateMock();
-		sut.Mock.Setup.MyProperty.InitializeWith(4);
+		sut.Mock.Setup.Stock.InitializeWith(4);
 
-		int result1 = sut.MyProperty;
-		sut.MyProperty = 5;
-		int result2 = sut.MyProperty;
+		int result1 = sut.Stock;
+		sut.Stock = 5;
+		int result2 = sut.Stock;
 
-		sut.Mock.Setup.MyProperty.Returns(6);
+		sut.Mock.Setup.Stock.Returns(6);
 
-		int result3 = sut.MyProperty;
-		sut.MyProperty = 7;
-		int result4 = sut.MyProperty;
+		int result3 = sut.Stock;
+		sut.Stock = 7;
+		int result4 = sut.Stock;
 
 		await That(result1).IsEqualTo(4);
 		await That(result2).IsEqualTo(5);
@@ -50,7 +50,7 @@ public sealed partial class SetupPropertyTests
 	[Test]
 	public async Task WhenMockInheritsPropertyMultipleTimes_ShouldSetUpAndVerifyTheMostDerivedProperty()
 	{
-		IMyPropertyService sut = IMyPropertyService.CreateMock().Implementing<IMyPropertyServiceBase1>();
+		IChocolateLabel sut = IChocolateLabel.CreateMock().Implementing<IChocolateLabelBase>();
 		sut.Mock.Setup.Value.InitializeWith("Hello");
 
 		string result = sut.Value;
@@ -59,20 +59,20 @@ public sealed partial class SetupPropertyTests
 		await That(result).IsEqualTo("Hello");
 	}
 
-	public interface IMyPropertyService : IMyPropertyServiceBase1
+	public interface IChocolateLabel : IChocolateLabelBase
 	{
 		new string Value { get; set; }
 	}
 
-	public interface IMyPropertyServiceBase1
+	public interface IChocolateLabelBase
 	{
 		int Value { get; set; }
 	}
 
 	public interface IPropertyService
 	{
-		int MyProperty { get; set; }
-		int MyOtherProperty { get; set; }
-		string? MyStringProperty { get; set; }
+		int Stock { get; set; }
+		int Reserved { get; set; }
+		string? Label { get; set; }
 	}
 }

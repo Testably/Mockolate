@@ -1,6 +1,6 @@
 namespace Mockolate.TestHelpers;
 
-public enum MyFlavor
+public enum ChocolateFlavor
 {
 	Dark = 1 << 1,
 	White = 1 << 2,

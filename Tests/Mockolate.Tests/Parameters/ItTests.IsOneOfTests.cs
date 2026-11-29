@@ -28,15 +28,15 @@ public sealed partial class ItTests
 		[Test]
 		public async Task ShouldSupportCovarianceInSetup()
 		{
-			IMyService sut = IMyService.CreateMock();
-			MyImplementation value1 = new();
-			MyImplementation value2 = new();
-			MyOtherImplementation other1 = new();
-			sut.Mock.Setup.DoSomething(It.IsOneOf(value1, value2))
+			IChocolateTaster sut = IChocolateTaster.CreateMock();
+			DarkChocolate value1 = new();
+			DarkChocolate value2 = new();
+			MilkChocolate other1 = new();
+			sut.Mock.Setup.Taste(It.IsOneOf(value1, value2))
 				.Returns(3);
 
-			int result1 = sut.DoSomething(value1);
-			int result2 = sut.DoSomething(other1);
+			int result1 = sut.Taste(value1);
+			int result2 = sut.Taste(other1);
 
 			await That(result1).IsEqualTo(3);
 			await That(result2).IsEqualTo(0);
@@ -45,21 +45,21 @@ public sealed partial class ItTests
 		[Test]
 		public async Task ShouldSupportCovarianceInVerify()
 		{
-			IMyService sut = IMyService.CreateMock();
-			sut.Mock.Setup.DoSomething(It.Satisfies<MyImplementation>(_ => true))
-				.Do(d => d.DoWork())
+			IChocolateTaster sut = IChocolateTaster.CreateMock();
+			sut.Mock.Setup.Taste(It.Satisfies<DarkChocolate>(_ => true))
+				.Do(d => d.Bite())
 				.Returns(3);
-			MyImplementation value1 = new();
-			MyImplementation value2 = new();
-			MyOtherImplementation other1 = new();
-			MyOtherImplementation other2 = new();
+			DarkChocolate value1 = new();
+			DarkChocolate value2 = new();
+			MilkChocolate other1 = new();
+			MilkChocolate other2 = new();
 
-			int result1 = sut.DoSomething(value1);
+			int result1 = sut.Taste(value1);
 
-			await That(sut.Mock.Verify.DoSomething(It.IsOneOf(value1, value2))).Once();
-			await That(value1.Progress).IsEqualTo(1);
+			await That(sut.Mock.Verify.Taste(It.IsOneOf(value1, value2))).Once();
+			await That(value1.BitesTaken).IsEqualTo(1);
 			await That(result1).IsEqualTo(3);
-			await That(sut.Mock.Verify.DoSomething(It.IsOneOf(other1, other2))).Never();
+			await That(sut.Mock.Verify.Taste(It.IsOneOf(other1, other2))).Never();
 		}
 
 		[Test]
@@ -98,7 +98,7 @@ public sealed partial class ItTests
 		[Test]
 		public async Task WhenTypeDoesNotMatch_ShouldReturnFalse()
 		{
-			MyFlavor flavor = MyFlavor.Dark;
+			ChocolateFlavor flavor = ChocolateFlavor.Dark;
 			IParameter<int> sut = It.IsOneOf(4, 5, 6);
 
 			bool result = sut.Matches(flavor);
@@ -163,38 +163,6 @@ public sealed partial class ItTests
 			bool result = sut.Matches(null);
 
 			await That(result).IsFalse();
-		}
-
-		public interface IMyBase
-		{
-			int DoWork();
-		}
-
-		public class MyImplementation : IMyBase
-		{
-			public int Progress { get; private set; }
-
-			public int DoWork()
-			{
-				Progress++;
-				return Progress;
-			}
-		}
-
-		public class MyOtherImplementation : IMyBase
-		{
-			public string Output { get; private set; } = "";
-
-			public int DoWork()
-			{
-				Output += "did something\n";
-				return 1;
-			}
-		}
-
-		public interface IMyService
-		{
-			int DoSomething(IMyBase value);
 		}
 	}
 }

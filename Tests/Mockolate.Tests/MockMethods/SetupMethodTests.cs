@@ -4,7 +4,6 @@ using Mockolate.Exceptions;
 using Mockolate.Parameters;
 using Mockolate.Setup;
 using Mockolate.TestHelpers;
-using Mockolate.Tests.Mocks;
 
 namespace Mockolate.Tests.MockMethods;
 
@@ -26,12 +25,12 @@ public sealed partial class SetupMethodTests
 	public async Task GenericMethod_WithInferredTypeArgument_ShouldOnlyMatchThatType()
 	{
 		IMethodService sut = IMethodService.CreateMock();
-		sut.Mock.Setup.MyGenericMethod(It.Is(0), "foo").Returns(42);
+		sut.Mock.Setup.GenericMethod(It.Is(0), "foo").Returns(42);
 
-		int result1 = sut.MyGenericMethod(0, "foo");
-		int result2 = sut.MyGenericMethod(0L, "foo");
+		int result1 = sut.GenericMethod(0, "foo");
+		int result2 = sut.GenericMethod(0L, "foo");
 
-		await That(sut.Mock.Verify.MyGenericMethod(It.IsAny<long>(), It.IsAny<string>())).Once();
+		await That(sut.Mock.Verify.GenericMethod(It.IsAny<long>(), It.IsAny<string>())).Once();
 		await That(result1).IsEqualTo(42);
 		await That(result2).IsEqualTo(0);
 	}
@@ -40,10 +39,10 @@ public sealed partial class SetupMethodTests
 	public async Task GenericMethod_WithExplicitTypeArgument_ShouldOnlyMatchThatType()
 	{
 		IMethodService sut = IMethodService.CreateMock();
-		sut.Mock.Setup.MyGenericMethod<int>().Returns(42);
+		sut.Mock.Setup.GenericMethod<int>().Returns(42);
 
-		int matchingResult = sut.MyGenericMethod<int>();
-		int notMatchingResult = sut.MyGenericMethod<long>();
+		int matchingResult = sut.GenericMethod<int>();
+		int notMatchingResult = sut.GenericMethod<long>();
 
 		await That(matchingResult).IsEqualTo(42);
 		await That(notMatchingResult).IsEqualTo(0);
@@ -67,18 +66,18 @@ public sealed partial class SetupMethodTests
 		List<int> receivedCalls = [];
 		IMethodService sut = IMethodService.CreateMock();
 
-		sut.Mock.Setup.MyVoidMethodWithoutParameters()
+		sut.Mock.Setup.VoidMethodWithoutParameters()
 			.Do(() => receivedCalls.Add(1)).OnlyOnce()
 			.Do(() => receivedCalls.Add(2)).OnlyOnce()
 			.Do(() => receivedCalls.Add(3)).OnlyOnce()
 			.Do(() => receivedCalls.Add(4)).OnlyOnce()
 			.Do(() => receivedCalls.Add(5)).OnlyOnce();
 
-		sut.MyVoidMethodWithoutParameters();
-		sut.MyVoidMethodWithoutParameters();
-		sut.MyVoidMethodWithoutParameters();
-		sut.MyVoidMethodWithoutParameters();
-		sut.MyVoidMethodWithoutParameters();
+		sut.VoidMethodWithoutParameters();
+		sut.VoidMethodWithoutParameters();
+		sut.VoidMethodWithoutParameters();
+		sut.VoidMethodWithoutParameters();
+		sut.VoidMethodWithoutParameters();
 
 		await That(receivedCalls).IsEqualTo([1, 2, 3, 4, 5,]);
 	}
@@ -87,12 +86,12 @@ public sealed partial class SetupMethodTests
 	public async Task WithOverlappingSetups_ShouldUseLatestMatchingSetup()
 	{
 		IMethodService sut = IMethodService.CreateMock();
-		sut.Mock.Setup.MyIntMethodWithParameters(It.IsAny<int>(), It.IsAny<string>()).Returns(1);
-		sut.Mock.Setup.MyIntMethodWithParameters(It.Is(0), It.Is("foo")).Returns(2);
+		sut.Mock.Setup.IntMethodWithParameters(It.IsAny<int>(), It.IsAny<string>()).Returns(1);
+		sut.Mock.Setup.IntMethodWithParameters(It.Is(0), It.Is("foo")).Returns(2);
 
-		int result1 = sut.MyIntMethodWithParameters(1, "foo");
-		int result2 = sut.MyIntMethodWithParameters(0, "foo");
-		int result3 = sut.MyIntMethodWithParameters(0, "bar");
+		int result1 = sut.IntMethodWithParameters(1, "foo");
+		int result2 = sut.IntMethodWithParameters(0, "foo");
+		int result3 = sut.IntMethodWithParameters(0, "bar");
 
 		await That(result1).IsEqualTo(1);
 		await That(result2).IsEqualTo(2);
@@ -103,12 +102,12 @@ public sealed partial class SetupMethodTests
 	public async Task WithOverlappingSetups_WhenGeneralSetupIsLater_ShouldOnlyUseGeneralSetup()
 	{
 		IMethodService sut = IMethodService.CreateMock();
-		sut.Mock.Setup.MyIntMethodWithParameters(It.Is(0), It.Is("foo")).Returns(2);
-		sut.Mock.Setup.MyIntMethodWithParameters(It.IsAny<int>(), It.IsAny<string>()).Returns(1);
+		sut.Mock.Setup.IntMethodWithParameters(It.Is(0), It.Is("foo")).Returns(2);
+		sut.Mock.Setup.IntMethodWithParameters(It.IsAny<int>(), It.IsAny<string>()).Returns(1);
 
-		int result1 = sut.MyIntMethodWithParameters(1, "foo");
-		int result2 = sut.MyIntMethodWithParameters(0, "foo");
-		int result3 = sut.MyIntMethodWithParameters(0, "bar");
+		int result1 = sut.IntMethodWithParameters(1, "foo");
+		int result2 = sut.IntMethodWithParameters(0, "foo");
+		int result3 = sut.IntMethodWithParameters(0, "bar");
 
 		await That(result1).IsEqualTo(1);
 		await That(result2).IsEqualTo(1);
@@ -145,12 +144,12 @@ public sealed partial class SetupMethodTests
 	{
 		List<int> capturedValues = [];
 		IMethodService sut = IMethodService.CreateMock();
-		sut.Mock.Setup.MyIntMethodWithParameters(It.IsAny<int>().Do(v => capturedValues.Add(v)),
+		sut.Mock.Setup.IntMethodWithParameters(It.IsAny<int>().Do(v => capturedValues.Add(v)),
 			It.IsAny<string>());
 
-		sut.MyIntMethodWithParameters(1, "foo");
-		sut.MyIntMethodWithParameters(2, "foobar");
-		sut.MyIntMethodWithParameters(3, "bar");
+		sut.IntMethodWithParameters(1, "foo");
+		sut.IntMethodWithParameters(2, "foobar");
+		sut.IntMethodWithParameters(3, "bar");
 
 		await That(capturedValues).IsEqualTo([1, 2, 3,]);
 	}
@@ -160,12 +159,12 @@ public sealed partial class SetupMethodTests
 	{
 		List<int> capturedValues = [];
 		IMethodService sut = IMethodService.CreateMock();
-		sut.Mock.Setup.MyIntMethodWithParameters(It.IsAny<int>().Do(v => capturedValues.Add(v)),
+		sut.Mock.Setup.IntMethodWithParameters(It.IsAny<int>().Do(v => capturedValues.Add(v)),
 			It.Satisfies<string>(s => s.Length == 3));
 
-		sut.MyIntMethodWithParameters(1, "foo");
-		sut.MyIntMethodWithParameters(2, "foobar");
-		sut.MyIntMethodWithParameters(3, "bar");
+		sut.IntMethodWithParameters(1, "foo");
+		sut.IntMethodWithParameters(2, "foobar");
+		sut.IntMethodWithParameters(3, "bar");
 
 		await That(capturedValues).IsEqualTo([1, 3,]);
 	}
@@ -174,7 +173,7 @@ public sealed partial class SetupMethodTests
 	public async Task WithExplicitValueAndNull_ShouldMatchTheInvocation()
 	{
 		IMethodService sut = IMethodService.CreateMock();
-		MyMethodServiceType value = new(5);
+		ChocolateBatch value = new(5);
 		sut.Mock.Setup.Combine(value, null!).Returns(4);
 
 		int result = sut.Combine(value, null!);
@@ -187,13 +186,13 @@ public sealed partial class SetupMethodTests
 	public async Task WithMatcherAndNull_ShouldMatchTheInvocation()
 	{
 		IMethodService sut = IMethodService.CreateMock();
-		MyMethodServiceType value = new(5);
-		sut.Mock.Setup.Combine(It.IsAny<MyMethodServiceType>(), null).Returns(4);
+		ChocolateBatch value = new(5);
+		sut.Mock.Setup.Combine(It.IsAny<ChocolateBatch>(), null).Returns(4);
 
 		int result = sut.Combine(value, null!);
 
 		await That(result).IsEqualTo(4);
-		await That(sut.Mock.Verify.Combine(It.IsAny<MyMethodServiceType>(), null)).Once();
+		await That(sut.Mock.Verify.Combine(It.IsAny<ChocolateBatch>(), null)).Once();
 	}
 
 	[Test]
@@ -201,9 +200,9 @@ public sealed partial class SetupMethodTests
 	{
 		IMethodService sut = IMethodService.CreateMock();
 
-		int result0 = sut.MyIntMethodWithoutParameters();
-		sut.Mock.Setup.MyIntMethodWithoutParameters().Returns(42);
-		int result1 = sut.MyIntMethodWithoutParameters();
+		int result0 = sut.IntMethodWithoutParameters();
+		sut.Mock.Setup.IntMethodWithoutParameters().Returns(42);
+		int result1 = sut.IntMethodWithoutParameters();
 
 		await That(result0).IsEqualTo(0);
 		await That(result1).IsEqualTo(42);
@@ -262,22 +261,22 @@ public sealed partial class SetupMethodTests
 	public async Task WithRepeatedSetup_ShouldUseLatestSetup()
 	{
 		IMethodService sut = IMethodService.CreateMock();
-		sut.Mock.Setup.MyIntMethodWithParameters(It.IsAny<int>(), It.IsAny<string>()).Returns(10);
+		sut.Mock.Setup.IntMethodWithParameters(It.IsAny<int>(), It.IsAny<string>()).Returns(10);
 
-		await That(sut.MyIntMethodWithParameters(1, "")).IsEqualTo(10);
+		await That(sut.IntMethodWithParameters(1, "")).IsEqualTo(10);
 
-		sut.Mock.Setup.MyIntMethodWithParameters(It.IsAny<int>(), It.IsAny<string>()).Returns(20);
+		sut.Mock.Setup.IntMethodWithParameters(It.IsAny<int>(), It.IsAny<string>()).Returns(20);
 
-		await That(sut.MyIntMethodWithParameters(1, "")).IsEqualTo(20);
+		await That(sut.IntMethodWithParameters(1, "")).IsEqualTo(20);
 	}
 
 	[Test]
 	public async Task WithOutParameter_ShouldUseCallbackToSetValue()
 	{
 		IMethodService sut = IMethodService.CreateMock();
-		sut.Mock.Setup.MyMethodWithOutParameter(It.IsOut(() => 4));
+		sut.Mock.Setup.MethodWithOutParameter(It.IsOut(() => 4));
 
-		sut.MyMethodWithOutParameter(out int value);
+		sut.MethodWithOutParameter(out int value);
 
 		await That(value).IsEqualTo(4);
 	}
@@ -286,9 +285,9 @@ public sealed partial class SetupMethodTests
 	public async Task WithOutParameterWithoutCallback_ShouldSetTheDefaultValue()
 	{
 		IMethodService sut = IMethodService.CreateMock();
-		sut.Mock.Setup.MyMethodWithOutParameter(It.IsAnyOut<int>());
+		sut.Mock.Setup.MethodWithOutParameter(It.IsAnyOut<int>());
 
-		sut.MyMethodWithOutParameter(out int value);
+		sut.MethodWithOutParameter(out int value);
 
 		await That(value).IsEqualTo(0);
 	}
@@ -297,10 +296,10 @@ public sealed partial class SetupMethodTests
 	public async Task WithRefParameterAndCallback_ShouldUseCallbackToSetValue()
 	{
 		IMethodService sut = IMethodService.CreateMock();
-		sut.Mock.Setup.MyMethodWithRefParameter(It.IsRef<int>(_ => 4));
+		sut.Mock.Setup.MethodWithRefParameter(It.IsRef<int>(_ => 4));
 		int value = 2;
 
-		sut.MyMethodWithRefParameter(ref value);
+		sut.MethodWithRefParameter(ref value);
 
 		await That(value).IsEqualTo(4);
 	}
@@ -309,10 +308,10 @@ public sealed partial class SetupMethodTests
 	public async Task WithRefParameterWithoutPredicateOrCallback_ShouldNotChangeValue()
 	{
 		IMethodService sut = IMethodService.CreateMock();
-		sut.Mock.Setup.MyMethodWithRefParameter(It.IsAnyRef<int>());
+		sut.Mock.Setup.MethodWithRefParameter(It.IsAnyRef<int>());
 		int value = 2;
 
-		sut.MyMethodWithRefParameter(ref value);
+		sut.MethodWithRefParameter(ref value);
 
 		await That(value).IsEqualTo(2);
 	}
@@ -321,10 +320,10 @@ public sealed partial class SetupMethodTests
 	public async Task WithRefParameterAndPredicate_WhenPredicateDoesNotMatch_ShouldNotChangeValue()
 	{
 		IMethodService sut = IMethodService.CreateMock();
-		sut.Mock.Setup.MyMethodWithRefParameter(It.IsRef<int>(v => v > 2));
+		sut.Mock.Setup.MethodWithRefParameter(It.IsRef<int>(v => v > 2));
 		int value = 2;
 
-		sut.MyMethodWithRefParameter(ref value);
+		sut.MethodWithRefParameter(ref value);
 
 		await That(value).IsEqualTo(2);
 	}
@@ -333,12 +332,12 @@ public sealed partial class SetupMethodTests
 	public async Task WithRefParameterPredicateAndCallback_ShouldOnlySetValueWhenPredicateMatches()
 	{
 		IMethodService sut = IMethodService.CreateMock();
-		sut.Mock.Setup.MyMethodWithRefParameter(It.IsRef<int>(v => v > 2, _ => 4));
+		sut.Mock.Setup.MethodWithRefParameter(It.IsRef<int>(v => v > 2, _ => 4));
 		int value1 = 2;
 		int value2 = 3;
 
-		sut.MyMethodWithRefParameter(ref value1);
-		sut.MyMethodWithRefParameter(ref value2);
+		sut.MethodWithRefParameter(ref value1);
+		sut.MethodWithRefParameter(ref value2);
 
 		await That(value1).IsEqualTo(2);
 		await That(value2).IsEqualTo(4);
@@ -390,8 +389,8 @@ public sealed partial class SetupMethodTests
 	{
 		IMethodService sut = IMethodService.CreateMock();
 
-		int result1 = sut.MyIntMethodWithoutParameters();
-		int result2 = sut.MyIntMethodWithParameters(0, "foo");
+		int result1 = sut.IntMethodWithoutParameters();
+		int result2 = sut.IntMethodWithParameters(0, "foo");
 
 		await That(result1).IsEqualTo(0);
 		await That(result2).IsEqualTo(0);
@@ -407,12 +406,12 @@ public sealed partial class SetupMethodTests
 
 		void Act()
 		{
-			mock.MyIntMethodWithoutParameters();
+			mock.IntMethodWithoutParameters();
 		}
 
 		await That(Act).Throws<MockNotSetupException>()
 			.WithMessage(
-				"The method 'global::Mockolate.Tests.MockMethods.SetupMethodTests.IMethodService.MyIntMethodWithoutParameters()' was invoked without prior setup.");
+				"The method 'global::Mockolate.Tests.MockMethods.SetupMethodTests.IMethodService.IntMethodWithoutParameters()' was invoked without prior setup.");
 	}
 
 	[Test]
@@ -421,19 +420,19 @@ public sealed partial class SetupMethodTests
 	public async Task VoidMethod_WhenNotSetup_ShouldThrowMockNotSetupExceptionOnlyIfConfigured(
 		bool throwWhenNotSetup)
 	{
-		MockTests.IMyService sut = MockTests.IMyService.CreateMock(MockBehavior.Default with
+		IChocolateRegister sut = IChocolateRegister.CreateMock(MockBehavior.Default with
 		{
 			ThrowWhenNotSetup = throwWhenNotSetup,
 		});
 
 		void Act()
 		{
-			sut.SetIsValid(true, null);
+			sut.SetOpen(true, null);
 		}
 
 		await That(Act).Throws<MockNotSetupException>().OnlyIf(throwWhenNotSetup)
 			.WithMessage("""
-			             The method 'global::Mockolate.Tests.Mocks.MockTests.IMyService.SetIsValid(bool, Func<bool>?)' was invoked without prior setup.
+			             The method 'global::Mockolate.TestHelpers.IChocolateRegister.SetOpen(bool, Func<bool>?)' was invoked without prior setup.
 			             """);
 	}
 
@@ -441,9 +440,9 @@ public sealed partial class SetupMethodTests
 	public async Task WithInParameter_ShouldUseSetup()
 	{
 		IMethodSetupWithInAndRefReadonlyParameter sut = IMethodSetupWithInAndRefReadonlyParameter.CreateMock();
-		MyReadonlyStruct value = new(3);
-		sut.Mock.Setup.MethodWithInParameter(It.IsAny<MyReadonlyStruct>())
-			.Returns(p1 => p1.Value);
+		ChocolateWeight value = new(3);
+		sut.Mock.Setup.MethodWithInParameter(It.IsAny<ChocolateWeight>())
+			.Returns(p1 => p1.Grams);
 
 		int result = sut.MethodWithInParameter(in value);
 
@@ -453,12 +452,12 @@ public sealed partial class SetupMethodTests
 	[Test]
 	public async Task WithOptionalParameters_ShouldUseOptionalValueWhenNotSet()
 	{
-		IMyService sut = IMyService.CreateMock();
-		sut.Mock.Setup.MyMethodWithOptionalParameters(It.IsAny<int>()).Returns(true);
+		IChocolateShop sut = IChocolateShop.CreateMock();
+		sut.Mock.Setup.Sell(It.IsAny<int>()).Returns(true);
 
-		bool result1 = sut.MyMethodWithOptionalParameters(5);
-		bool result2 = sut.MyMethodWithOptionalParameters(5, 1);
-		bool result3 = sut.MyMethodWithOptionalParameters(5, c: "bar");
+		bool result1 = sut.Sell(5);
+		bool result2 = sut.Sell(5, 1);
+		bool result3 = sut.Sell(5, customer: "Alice");
 
 		await That(result1).IsTrue();
 		await That(result2).IsFalse();
@@ -468,13 +467,13 @@ public sealed partial class SetupMethodTests
 	[Test]
 	public async Task WithExplicitParamsArray_ShouldUseValueEquality()
 	{
-		IMyService sut = IMyService.CreateMock();
+		IChocolateShop sut = IChocolateShop.CreateMock();
 		bool[] flags = [true, false,];
-		sut.Mock.Setup.MyMethodWithParams(1, flags).Returns(true);
+		sut.Mock.Setup.Inspect(1, flags).Returns(true);
 
-		bool result1 = sut.MyMethodWithParams(1, flags);
-		bool result2 = sut.MyMethodWithParams(1, true, false);
-		bool result3 = sut.MyMethodWithParams(1, false, true);
+		bool result1 = sut.Inspect(1, flags);
+		bool result2 = sut.Inspect(1, true, false);
+		bool result3 = sut.Inspect(1, false, true);
 
 		await That(result1).IsTrue();
 		await That(result2).IsTrue();
@@ -484,13 +483,13 @@ public sealed partial class SetupMethodTests
 	[Test]
 	public async Task WithPerElementParamsValues_ShouldMatchElementByElement()
 	{
-		IMyService sut = IMyService.CreateMock();
-		sut.Mock.Setup.MyMethodWithParams(It.IsAny<int>(), true, false).Returns(true);
+		IChocolateShop sut = IChocolateShop.CreateMock();
+		sut.Mock.Setup.Inspect(It.IsAny<int>(), true, false).Returns(true);
 
-		bool result1 = sut.MyMethodWithParams(5, true, false);
-		bool result2 = sut.MyMethodWithParams(5, true, true);
-		bool result3 = sut.MyMethodWithParams(5, true);
-		bool result4 = sut.MyMethodWithParams(5, true, false, true);
+		bool result1 = sut.Inspect(5, true, false);
+		bool result2 = sut.Inspect(5, true, true);
+		bool result3 = sut.Inspect(5, true);
+		bool result4 = sut.Inspect(5, true, false, true);
 
 		await That(result1).IsTrue();
 		await That(result2).IsFalse();
@@ -501,24 +500,24 @@ public sealed partial class SetupMethodTests
 	[Test]
 	public async Task WithPerElementParamsValues_ShouldSupportVerify()
 	{
-		IMyService sut = IMyService.CreateMock();
+		IChocolateShop sut = IChocolateShop.CreateMock();
 
-		_ = sut.MyMethodWithParams(5, true, false);
+		_ = sut.Inspect(5, true, false);
 
-		await That(sut.Mock.Verify.MyMethodWithParams(It.IsAny<int>(), true, false)).Once();
-		await That(sut.Mock.Verify.MyMethodWithParams(It.IsAny<int>(), true, true)).Never();
+		await That(sut.Mock.Verify.Inspect(It.IsAny<int>(), true, false)).Once();
+		await That(sut.Mock.Verify.Inspect(It.IsAny<int>(), true, true)).Never();
 	}
 
 	[Test]
 	public async Task WithParamsArrayMatcher_ShouldMatchTheWholeArray()
 	{
-		IMyService sut = IMyService.CreateMock();
-		sut.Mock.Setup.MyMethodWithParams(It.IsAny<int>(), It.Satisfies<bool[]>(x => x.Length > 1)).Returns(true);
+		IChocolateShop sut = IChocolateShop.CreateMock();
+		sut.Mock.Setup.Inspect(It.IsAny<int>(), It.Satisfies<bool[]>(x => x.Length > 1)).Returns(true);
 
-		bool result1 = sut.MyMethodWithParams(5);
-		bool result2 = sut.MyMethodWithParams(5, true);
-		bool result3 = sut.MyMethodWithParams(5, true, false);
-		bool result4 = sut.MyMethodWithParams(5, true, false, true);
+		bool result1 = sut.Inspect(5);
+		bool result2 = sut.Inspect(5, true);
+		bool result3 = sut.Inspect(5, true, false);
+		bool result4 = sut.Inspect(5, true, false, true);
 
 		await That(result1).IsFalse();
 		await That(result2).IsFalse();
@@ -529,14 +528,14 @@ public sealed partial class SetupMethodTests
 	[Test]
 	public async Task WithPerElementParamsMatchers_ShouldMatchElementByElement()
 	{
-		IMyService sut = IMyService.CreateMock();
-		sut.Mock.Setup.MyMethodWithParams(It.IsAny<int>(), It.IsAny<bool>(), It.IsFalse()).Returns(true);
+		IChocolateShop sut = IChocolateShop.CreateMock();
+		sut.Mock.Setup.Inspect(It.IsAny<int>(), It.IsAny<bool>(), It.IsFalse()).Returns(true);
 
-		bool result1 = sut.MyMethodWithParams(5);
-		bool result2 = sut.MyMethodWithParams(5, true);
-		bool result3 = sut.MyMethodWithParams(5, true, false);
-		bool result4 = sut.MyMethodWithParams(5, true, true);
-		bool result5 = sut.MyMethodWithParams(5, true, false, true);
+		bool result1 = sut.Inspect(5);
+		bool result2 = sut.Inspect(5, true);
+		bool result3 = sut.Inspect(5, true, false);
+		bool result4 = sut.Inspect(5, true, true);
+		bool result5 = sut.Inspect(5, true, false, true);
 
 		await That(result1).IsFalse();
 		await That(result2).IsFalse();
@@ -548,15 +547,15 @@ public sealed partial class SetupMethodTests
 	[Test]
 	public async Task WithPerElementParamsMatchers_ShouldSupportVerify()
 	{
-		IMyService sut = IMyService.CreateMock();
+		IChocolateShop sut = IChocolateShop.CreateMock();
 
-		_ = sut.MyMethodWithParams(5);
-		_ = sut.MyMethodWithParams(5, true);
-		_ = sut.MyMethodWithParams(5, true, false);
-		_ = sut.MyMethodWithParams(5, true, true);
-		_ = sut.MyMethodWithParams(5, true, false, true);
+		_ = sut.Inspect(5);
+		_ = sut.Inspect(5, true);
+		_ = sut.Inspect(5, true, false);
+		_ = sut.Inspect(5, true, true);
+		_ = sut.Inspect(5, true, false, true);
 
-		await That(sut.Mock.Verify.MyMethodWithParams(
+		await That(sut.Mock.Verify.Inspect(
 			It.IsAny<int>(), It.IsAny<bool>(), It.IsFalse())).Once();
 	}
 
@@ -564,9 +563,9 @@ public sealed partial class SetupMethodTests
 	public async Task WithRefReadonlyParameter_ShouldUseSetup()
 	{
 		IMethodSetupWithInAndRefReadonlyParameter sut = IMethodSetupWithInAndRefReadonlyParameter.CreateMock();
-		MyReadonlyStruct value = new(3);
-		sut.Mock.Setup.MethodWithRefReadonlyParameter(It.IsAnyRef<MyReadonlyStruct>())
-			.Returns(p1 => p1.Value);
+		ChocolateWeight value = new(3);
+		sut.Mock.Setup.MethodWithRefReadonlyParameter(It.IsAnyRef<ChocolateWeight>())
+			.Returns(p1 => p1.Grams);
 
 		int result = sut.MethodWithRefReadonlyParameter(in value);
 
@@ -1713,8 +1712,8 @@ public sealed partial class SetupMethodTests
 
 	public interface IMethodSetupWithInAndRefReadonlyParameter
 	{
-		int MethodWithInParameter(in MyReadonlyStruct p1);
-		int MethodWithRefReadonlyParameter(ref readonly MyReadonlyStruct p1);
+		int MethodWithInParameter(in ChocolateWeight p1);
+		int MethodWithRefReadonlyParameter(ref readonly ChocolateWeight p1);
 	}
 
 	public interface IMethodSetupWithDefaultParameter
@@ -1722,9 +1721,9 @@ public sealed partial class SetupMethodTests
 		int MethodWithDefaultParameter(int value, CancellationToken cancellationToken = default);
 	}
 
-	public readonly struct MyReadonlyStruct(int value)
+	public readonly struct ChocolateWeight(int grams)
 	{
-		public int Value { get; } = value;
+		public int Grams { get; } = grams;
 	}
 
 	public interface IReturnMethodSetupWithParametersTest
@@ -1737,22 +1736,22 @@ public sealed partial class SetupMethodTests
 		string MethodWithSingleParameter(int p1);
 	}
 
-	public class MyMethodServiceType(int value)
+	public class ChocolateBatch(int size)
 	{
-		public int Value { get; } = value;
+		public int Size { get; } = size;
 	}
 
 	public interface IMethodService
 	{
-		int Combine(MyMethodServiceType service1, MyMethodServiceType service2);
-		void MyVoidMethodWithoutParameters();
-		void MyVoidMethodWithParameters(int x, string y);
-		int MyIntMethodWithoutParameters();
-		int MyIntMethodWithParameters(int x, string y);
-		int MyGenericMethod<T1, T2>(T1 x, T2 y) where T1 : struct where T2 : class;
-		int MyGenericMethod<T>();
-		void MyMethodWithRefParameter(ref int value);
-		void MyMethodWithOutParameter(out int value);
+		int Combine(ChocolateBatch batch1, ChocolateBatch batch2);
+		void VoidMethodWithoutParameters();
+		void VoidMethodWithParameters(int x, string y);
+		int IntMethodWithoutParameters();
+		int IntMethodWithParameters(int x, string y);
+		int GenericMethod<T1, T2>(T1 x, T2 y) where T1 : struct where T2 : class;
+		int GenericMethod<T>();
+		void MethodWithRefParameter(ref int value);
+		void MethodWithOutParameter(out int value);
 		string ToString();
 		bool Equals(object? obj);
 		bool Equals(int other);
@@ -1765,7 +1764,7 @@ public sealed partial class SetupMethodTests
 		int Get(ref int value);
 	}
 
-	public interface IMyServiceWithMethodsWithMoreThan16Parameters
+	public interface IChocolateRecipeWithMoreThan16Ingredients
 	{
 		int ReturnMethod17(
 			int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8,
@@ -1869,8 +1868,8 @@ public sealed partial class SetupMethodTests
 	public async Task ReturnMethod_With17Parameters_ShouldStillSupportCallbackAndReturns()
 	{
 		int isCalled = 0;
-		IMyServiceWithMethodsWithMoreThan16Parameters sut =
-			IMyServiceWithMethodsWithMoreThan16Parameters.CreateMock();
+		IChocolateRecipeWithMoreThan16Ingredients sut =
+			IChocolateRecipeWithMoreThan16Ingredients.CreateMock();
 
 		sut.Mock.Setup.ReturnMethod17(
 				It.Is(1), It.Is(2), It.Is(3), It.Is(4), It.Is(5), It.Is(6), It.Is(7), It.Is(8),
@@ -1891,8 +1890,8 @@ public sealed partial class SetupMethodTests
 	public async Task ReturnMethod_With18Parameters_ShouldStillSupportCallbackAndReturns()
 	{
 		int isCalled = 0;
-		IMyServiceWithMethodsWithMoreThan16Parameters sut =
-			IMyServiceWithMethodsWithMoreThan16Parameters.CreateMock();
+		IChocolateRecipeWithMoreThan16Ingredients sut =
+			IChocolateRecipeWithMoreThan16Ingredients.CreateMock();
 
 		sut.Mock.Setup.ReturnMethod18(
 				It.Is(1), It.Is(2), It.Is(3), It.Is(4), It.Is(5), It.Is(6), It.Is(7), It.Is(8),
@@ -1913,8 +1912,8 @@ public sealed partial class SetupMethodTests
 	public async Task VoidMethod_With17Parameters_ShouldStillSupportCallback()
 	{
 		int isCalled = 0;
-		IMyServiceWithMethodsWithMoreThan16Parameters sut =
-			IMyServiceWithMethodsWithMoreThan16Parameters.CreateMock();
+		IChocolateRecipeWithMoreThan16Ingredients sut =
+			IChocolateRecipeWithMoreThan16Ingredients.CreateMock();
 
 		sut.Mock.Setup.VoidMethod17(
 				It.Is(1), It.Is(2), It.Is(3), It.Is(4), It.Is(5), It.Is(6), It.Is(7), It.Is(8),
@@ -1932,8 +1931,8 @@ public sealed partial class SetupMethodTests
 	public async Task VoidMethod_With18Parameters_ShouldStillSupportCallback()
 	{
 		int isCalled = 0;
-		IMyServiceWithMethodsWithMoreThan16Parameters sut =
-			IMyServiceWithMethodsWithMoreThan16Parameters.CreateMock();
+		IChocolateRecipeWithMoreThan16Ingredients sut =
+			IChocolateRecipeWithMoreThan16Ingredients.CreateMock();
 
 		sut.Mock.Setup.VoidMethod18(
 				It.Is(1), It.Is(2), It.Is(3), It.Is(4), It.Is(5), It.Is(6), It.Is(7), It.Is(8),

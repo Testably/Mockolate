@@ -12,8 +12,8 @@ public sealed partial class MockExtensionsTests
 		[Test]
 		public async Task WhenMethodSetupIsNotVerifiable_ShouldThrowMockException()
 		{
-			MyServiceBase sut = MyServiceBase.CreateMock();
-			IMethodSetup setup = new MyMethodSetup();
+			ChocolateShopBase sut = ChocolateShopBase.CreateMock();
+			IMethodSetup setup = new UnverifiableMethodSetup();
 
 			void Act()
 			{
@@ -27,9 +27,9 @@ public sealed partial class MockExtensionsTests
 		[Test]
 		public async Task WhenSubjectIsNoMock_ShouldThrowMockException()
 		{
-			MyServiceBase mock = MyServiceBase.CreateMock();
-			IMethodSetup setup = mock.Mock.Setup.DoSomething(Match.AnyParameters());
-			MyServiceBase sut = new();
+			ChocolateShopBase mock = ChocolateShopBase.CreateMock();
+			IMethodSetup setup = mock.Mock.Setup.Order(Match.AnyParameters());
+			ChocolateShopBase sut = new();
 
 			void Act()
 			{
@@ -40,7 +40,7 @@ public sealed partial class MockExtensionsTests
 				.WithMessage("The subject is no mock.");
 		}
 
-		private sealed class MyMethodSetup : IMethodSetup
+		private sealed class UnverifiableMethodSetup : IMethodSetup
 		{
 			public string Name { get; } = "Foo";
 		}

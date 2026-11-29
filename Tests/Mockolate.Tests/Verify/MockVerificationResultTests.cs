@@ -10,12 +10,12 @@ public sealed partial class MockVerificationResultTests
 	{
 		IOverloadedMethodService sut = IOverloadedMethodService.CreateMock();
 
-		sut.GetInstance<int>();
-		sut.GetInstance<int>();
-		sut.GetInstance<int>("key");
+		sut.Fetch<int>();
+		sut.Fetch<int>();
+		sut.Fetch<int>("key");
 
-		await That(sut.Mock.Verify.GetInstance<int>().AnyParameters()).Exactly(2);
-		await That(sut.Mock.Verify.GetInstance<int>("ignored").AnyParameters()).Once();
+		await That(sut.Mock.Verify.Fetch<int>().AnyParameters()).Exactly(2);
+		await That(sut.Mock.Verify.Fetch<int>("ignored").AnyParameters()).Once();
 	}
 
 	[Test]
@@ -23,12 +23,12 @@ public sealed partial class MockVerificationResultTests
 	{
 		IOverloadedMethodService sut = IOverloadedMethodService.CreateMock();
 
-		sut.DoSomething(1);
-		sut.DoSomething(2);
-		sut.DoSomething(3, true);
+		sut.Restock(1);
+		sut.Restock(2);
+		sut.Restock(3, true);
 
-		await That(sut.Mock.Verify.DoSomething(0).AnyParameters()).Exactly(2);
-		await That(sut.Mock.Verify.DoSomething(0, false).AnyParameters()).Once();
+		await That(sut.Mock.Verify.Restock(0).AnyParameters()).Exactly(2);
+		await That(sut.Mock.Verify.Restock(0, false).AnyParameters()).Once();
 	}
 
 	[Test]
@@ -36,13 +36,13 @@ public sealed partial class MockVerificationResultTests
 	{
 		IOverloadedMethodService sut = IOverloadedMethodService.CreateMock();
 
-		sut.DoSomething(1);
-		sut.DoSomething(2);
-		sut.DoSomething(3, true);
+		sut.Restock(1);
+		sut.Restock(2);
+		sut.Restock(3, true);
 
-		await That(sut.Mock.Verify.DoSomething(default).AnyParameters()).Exactly(2);
-		await That(sut.Mock.Verify.DoSomething(default, default).AnyParameters()).Once();
-		await That(sut.Mock.Verify.DoSomething(default!, default!).AnyParameters()).Once();
+		await That(sut.Mock.Verify.Restock(default).AnyParameters()).Exactly(2);
+		await That(sut.Mock.Verify.Restock(default, default).AnyParameters()).Once();
+		await That(sut.Mock.Verify.Restock(default!, default!).AnyParameters()).Once();
 	}
 
 	[Test]
@@ -214,10 +214,10 @@ public sealed partial class MockVerificationResultTests
 
 	internal interface IOverloadedMethodService
 	{
-		void DoSomething(int value);
-		void DoSomething(int value, bool flag);
+		void Restock(int amount);
+		void Restock(int amount, bool express);
 
-		TService GetInstance<TService>();
-		TService GetInstance<TService>(string key);
+		TItem Fetch<TItem>();
+		TItem Fetch<TItem>(string shelf);
 	}
 }

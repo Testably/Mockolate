@@ -7,7 +7,7 @@ public sealed partial class VerifyGotIndexerTests
 	[Test]
 	public async Task WhenKeysAreNull_ShouldCountTheAccess()
 	{
-		IMyService sut = IMyService.CreateMock();
+		IChocolateShop sut = IChocolateShop.CreateMock();
 		_ = sut[null, null, null, null];
 
 		await That(sut.Mock.Verify[It.IsAny<int?>(), null, It.IsNull<int?>(), It.IsAny<int?>()].Got()).Once();
@@ -16,7 +16,7 @@ public sealed partial class VerifyGotIndexerTests
 	[Test]
 	public async Task WhenKeyCountDoesNotMatch_ShouldReturnNever()
 	{
-		IMyService sut = IMyService.CreateMock();
+		IChocolateShop sut = IChocolateShop.CreateMock();
 		_ = sut[1, 2];
 
 		await That(sut.Mock.Verify[It.IsAny<int>()].Got()).Never();
@@ -27,7 +27,7 @@ public sealed partial class VerifyGotIndexerTests
 	[Test]
 	public async Task WhenKeysDoNotMatch_ShouldReturnNever()
 	{
-		IMyService sut = IMyService.CreateMock();
+		IChocolateShop sut = IChocolateShop.CreateMock();
 		_ = sut[1, 2];
 
 		await That(sut.Mock.Verify[It.Is(1), It.Is(2)].Got()).Once();
@@ -40,7 +40,7 @@ public sealed partial class VerifyGotIndexerTests
 		[Test]
 		public async Task WithExplicitParameter_ShouldOnlyCountTheExplicitValue()
 		{
-			IMyService sut = IMyService.CreateMock();
+			IChocolateShop sut = IChocolateShop.CreateMock();
 			_ = sut[1];
 
 			await That(sut.Mock.Verify[1].Got()).Once();
@@ -53,7 +53,7 @@ public sealed partial class VerifyGotIndexerTests
 		[Test]
 		public async Task WithExplicitParameter1_ShouldOnlyCountTheExplicitValue()
 		{
-			IMyService sut = IMyService.CreateMock();
+			IChocolateShop sut = IChocolateShop.CreateMock();
 			_ = sut[1, 10];
 
 			await That(sut.Mock.Verify[1, It.IsAny<int>()].Got()).Once();
@@ -63,7 +63,7 @@ public sealed partial class VerifyGotIndexerTests
 		[Test]
 		public async Task WithExplicitParameter2_ShouldOnlyCountTheExplicitValue()
 		{
-			IMyService sut = IMyService.CreateMock();
+			IChocolateShop sut = IChocolateShop.CreateMock();
 			_ = sut[10, 1];
 
 			await That(sut.Mock.Verify[It.IsAny<int>(), 1].Got()).Once();
@@ -73,7 +73,7 @@ public sealed partial class VerifyGotIndexerTests
 		[Test]
 		public async Task WithExplicitParameters_ShouldOnlyCountTheExplicitValues()
 		{
-			IMyService sut = IMyService.CreateMock();
+			IChocolateShop sut = IChocolateShop.CreateMock();
 			_ = sut[1, 2];
 
 			await That(sut.Mock.Verify[1, 2].Got()).Once();

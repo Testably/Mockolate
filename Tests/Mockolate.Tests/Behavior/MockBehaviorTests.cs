@@ -7,7 +7,7 @@ public sealed partial class MockBehaviorTests
 	[Test]
 	public async Task Default_ShouldNotSkipTheBaseClassOrThrowWhenNotSetup()
 	{
-		IMyService sut = IMyService.CreateMock();
+		IChocolateShop sut = IChocolateShop.CreateMock();
 		MockBehavior behavior = ((IMock)sut).MockRegistry.Behavior;
 
 		await That(behavior.SkipBaseClass).IsFalse();
@@ -132,7 +132,7 @@ public sealed partial class MockBehaviorTests
 	public async Task ToString_WithInitializeAndConstructorParameters_ShouldCountTheRegistrations()
 	{
 		MockBehavior sut = MockBehavior.Default.SkippingBaseClass()
-			.UseConstructorParametersFor<MyServiceBase>(1)
+			.UseConstructorParametersFor<ChocolateShopBase>(1)
 			.UseConstructorParametersFor<IChocolateDispenser>("foo", "bar")
 			.Initialize<IChocolateDispenser>(_ => { });
 
@@ -145,7 +145,7 @@ public sealed partial class MockBehaviorTests
 	public async Task ToString_WithUseConstructorParametersFor_ShouldCountTheRegistrations()
 	{
 		MockBehavior sut = MockBehavior.Default
-			.UseConstructorParametersFor<MyServiceBase>(1)
+			.UseConstructorParametersFor<ChocolateShopBase>(1)
 			.UseConstructorParametersFor<IChocolateDispenser>("foo", "bar");
 
 		string result = sut.ToString();

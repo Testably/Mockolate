@@ -12,11 +12,11 @@ public sealed partial class EventRecordsTests
 	{
 		IEventService sut = IEventService.CreateMock();
 
-		sut.SomeEvent += static (_, _) => { };
-		sut.SomeEvent += static (_, _) => { };
+		sut.Event += static (_, _) => { };
+		sut.Event += static (_, _) => { };
 
 		MockInteractions mockInteractions = (MockInteractions)((IMock)sut).MockRegistry.Interactions;
-		int subscribeId = Mock.EventRecordsTests_IEventService.MemberId_SomeEvent_Subscribe;
+		int subscribeId = Mock.EventRecordsTests_IEventService.MemberId_Event_Subscribe;
 		EventRecords buffer = new(mockInteractions, subscribeId);
 		await That(buffer.Count).IsEqualTo(2);
 	}
@@ -28,12 +28,12 @@ public sealed partial class EventRecordsTests
 
 		EventHandler handler1 = (_, _) => { };
 		EventHandler handler2 = (_, _) => { };
-		sut.SomeEvent += handler1;
-		sut.SomeEvent += handler2;
-		sut.SomeEvent -= handler1;
+		sut.Event += handler1;
+		sut.Event += handler2;
+		sut.Event -= handler1;
 
 		MockInteractions mockInteractions = (MockInteractions)((IMock)sut).MockRegistry.Interactions;
-		int unsubscribeId = Mock.EventRecordsTests_IEventService.MemberId_SomeEvent_Unsubscribe;
+		int unsubscribeId = Mock.EventRecordsTests_IEventService.MemberId_Event_Unsubscribe;
 		EventRecords buffer = new(mockInteractions, unsubscribeId);
 		await That(buffer.Count).IsEqualTo(1);
 	}
@@ -191,6 +191,6 @@ public sealed partial class EventRecordsTests
 
 	public interface IEventService
 	{
-		event EventHandler SomeEvent;
+		event EventHandler Event;
 	}
 }

@@ -10,11 +10,11 @@ public sealed partial class VerificationTimeoutTests
 	[Test]
 	public async Task Within_WhenVerifiedWithACount_ShouldMarkMatchingInteractionsAsVerified()
 	{
-		IMyService sut = IMyService.CreateMock();
-		sut.Mock.Setup.SomeFlag.InitializeWith(true);
-		_ = sut.SomeFlag;
+		IChocolateShop sut = IChocolateShop.CreateMock();
+		sut.Mock.Setup.IsOpen.InitializeWith(true);
+		_ = sut.IsOpen;
 
-		sut.Mock.Verify.SomeFlag.Got().Within(10.Milliseconds()).Exactly(1);
+		sut.Mock.Verify.IsOpen.Got().Within(10.Milliseconds()).Exactly(1);
 
 		IMockInteractions interactions = ((IMock)sut).MockRegistry.Interactions;
 		await That(interactions.GetUnverifiedInteractions()).IsEmpty();
@@ -43,13 +43,13 @@ public sealed partial class VerificationTimeoutTests
 	[Test]
 	public async Task Within_WithRecordingDisabled_ShouldThrowMockException()
 	{
-		IMyService sut = IMyService.CreateMock(MockBehavior.Default.SkippingInteractionRecording());
-		sut.Mock.Setup.SomeFlag.InitializeWith(true);
-		_ = sut.SomeFlag;
+		IChocolateShop sut = IChocolateShop.CreateMock(MockBehavior.Default.SkippingInteractionRecording());
+		sut.Mock.Setup.IsOpen.InitializeWith(true);
+		_ = sut.IsOpen;
 
 		void Act()
 		{
-			sut.Mock.Verify.SomeFlag.Got().Within(10.Milliseconds()).Exactly(1);
+			sut.Mock.Verify.IsOpen.Got().Within(10.Milliseconds()).Exactly(1);
 		}
 
 		await That(Act).Throws<MockException>()

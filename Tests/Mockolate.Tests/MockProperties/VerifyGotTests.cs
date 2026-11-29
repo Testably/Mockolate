@@ -1,5 +1,5 @@
 using Mockolate.Exceptions;
-using Mockolate.Tests.Mocks;
+using Mockolate.TestHelpers;
 
 namespace Mockolate.Tests.MockProperties;
 
@@ -8,12 +8,12 @@ public sealed partial class VerifyGotTests
 	[Test]
 	public async Task ShouldIncreaseInvocationCountOfGetter()
 	{
-		MockTests.IMyService sut = MockTests.IMyService.CreateMock();
+		IChocolateRegister sut = IChocolateRegister.CreateMock();
 
-		_ = sut.Counter;
+		_ = sut.Balance;
 
-		await That(sut.Mock.Verify.Counter.Got()).Once();
-		await That(sut.Mock.Verify.Counter.Set(It.IsAny<int>())).Never();
+		await That(sut.Mock.Verify.Balance.Got()).Once();
+		await That(sut.Mock.Verify.Balance.Set(It.IsAny<int>())).Never();
 	}
 
 	[Test]
@@ -21,19 +21,19 @@ public sealed partial class VerifyGotTests
 	[Arguments(false)]
 	public async Task WhenNotSetup_ShouldThrowMockNotSetupExceptionOnlyIfConfigured(bool throwWhenNotSetup)
 	{
-		MockTests.IMyService sut = MockTests.IMyService.CreateMock(MockBehavior.Default with
+		IChocolateRegister sut = IChocolateRegister.CreateMock(MockBehavior.Default with
 		{
 			ThrowWhenNotSetup = throwWhenNotSetup,
 		});
 
 		void Act()
 		{
-			_ = sut.IsValid;
+			_ = sut.IsOpen;
 		}
 
 		await That(Act).Throws<MockNotSetupException>().OnlyIf(throwWhenNotSetup)
 			.WithMessage("""
-			             The property 'global::Mockolate.Tests.Mocks.MockTests.IMyService.IsValid' was accessed without prior setup.
+			             The property 'global::Mockolate.TestHelpers.IChocolateRegister.IsOpen' was accessed without prior setup.
 			             """);
 	}
 }

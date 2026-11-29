@@ -659,44 +659,44 @@ public sealed partial class ReturnsThrowsAsyncExtensionsTests
 		public async Task ThrowsAsync_With1ParameterAndCallback_ShouldThrowTheCallbackException()
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
-			sut.Mock.Setup.Method1(It.IsAny<int>()).ThrowsAsync(() => new MyException("foo"));
+			sut.Mock.Setup.Method1(It.IsAny<int>()).ThrowsAsync(() => new ChocolateMeltedException("foo"));
 
 			Task<int> task = sut.Method1(1);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo");
 		}
 
 		[Test]
 		public async Task ThrowsAsync_With1ParameterAndCallback_ShouldPassTheArgumentToTheCallback()
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
-			sut.Mock.Setup.Method1(It.IsAny<int>()).ThrowsAsync(v1 => new MyException($"foo-{v1}"));
+			sut.Mock.Setup.Method1(It.IsAny<int>()).ThrowsAsync(v1 => new ChocolateMeltedException($"foo-{v1}"));
 
 			Task<int> task = sut.Method1(1);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo-1");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo-1");
 		}
 
 		[Test]
 		public async Task ThrowsAsync_With1Parameter_ShouldThrowTheConfiguredException()
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
-			sut.Mock.Setup.Method1(It.IsAny<int>()).ThrowsAsync(new MyException("foo"));
+			sut.Mock.Setup.Method1(It.IsAny<int>()).ThrowsAsync(new ChocolateMeltedException("foo"));
 
 			Task<int> task = sut.Method1(1);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo");
 		}
 
 		[Test]
 		public async Task ThrowsAsync_With2ParametersAndCallback_ShouldThrowTheCallbackException()
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
-			sut.Mock.Setup.Method2(It.IsAny<int>(), It.IsAny<int>()).ThrowsAsync(() => new MyException("foo"));
+			sut.Mock.Setup.Method2(It.IsAny<int>(), It.IsAny<int>()).ThrowsAsync(() => new ChocolateMeltedException("foo"));
 
 			Task<int> task = sut.Method2(1, 2);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo");
 		}
 
 		[Test]
@@ -704,22 +704,22 @@ public sealed partial class ReturnsThrowsAsyncExtensionsTests
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
 			sut.Mock.Setup.Method2(It.IsAny<int>(), It.IsAny<int>())
-				.ThrowsAsync((v1, v2) => new MyException($"foo-{v1}-{v2}"));
+				.ThrowsAsync((v1, v2) => new ChocolateMeltedException($"foo-{v1}-{v2}"));
 
 			Task<int> task = sut.Method2(1, 2);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo-1-2");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo-1-2");
 		}
 
 		[Test]
 		public async Task ThrowsAsync_With2Parameters_ShouldThrowTheConfiguredException()
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
-			sut.Mock.Setup.Method2(It.IsAny<int>(), It.IsAny<int>()).ThrowsAsync(new MyException("foo"));
+			sut.Mock.Setup.Method2(It.IsAny<int>(), It.IsAny<int>()).ThrowsAsync(new ChocolateMeltedException("foo"));
 
 			Task<int> task = sut.Method2(1, 2);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo");
 		}
 
 		[Test]
@@ -727,11 +727,11 @@ public sealed partial class ReturnsThrowsAsyncExtensionsTests
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
 			sut.Mock.Setup.Method3(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
-				.ThrowsAsync(() => new MyException("foo"));
+				.ThrowsAsync(() => new ChocolateMeltedException("foo"));
 
 			Task<int> task = sut.Method3(1, 2, 3);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo");
 		}
 
 		[Test]
@@ -739,11 +739,11 @@ public sealed partial class ReturnsThrowsAsyncExtensionsTests
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
 			sut.Mock.Setup.Method3(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
-				.ThrowsAsync((v1, v2, v3) => new MyException($"foo-{v1}-{v2}-{v3}"));
+				.ThrowsAsync((v1, v2, v3) => new ChocolateMeltedException($"foo-{v1}-{v2}-{v3}"));
 
 			Task<int> task = sut.Method3(1, 2, 3);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo-1-2-3");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo-1-2-3");
 		}
 
 		[Test]
@@ -751,11 +751,11 @@ public sealed partial class ReturnsThrowsAsyncExtensionsTests
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
 			sut.Mock.Setup.Method3(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
-				.ThrowsAsync(new MyException("foo"));
+				.ThrowsAsync(new ChocolateMeltedException("foo"));
 
 			Task<int> task = sut.Method3(1, 2, 3);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo");
 		}
 
 		[Test]
@@ -763,11 +763,11 @@ public sealed partial class ReturnsThrowsAsyncExtensionsTests
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
 			sut.Mock.Setup.Method4(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
-				.ThrowsAsync(() => new MyException("foo"));
+				.ThrowsAsync(() => new ChocolateMeltedException("foo"));
 
 			Task<int> task = sut.Method4(1, 2, 3, 4);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo");
 		}
 
 		[Test]
@@ -775,11 +775,11 @@ public sealed partial class ReturnsThrowsAsyncExtensionsTests
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
 			sut.Mock.Setup.Method4(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
-				.ThrowsAsync((v1, v2, v3, v4) => new MyException($"foo-{v1}-{v2}-{v3}-{v4}"));
+				.ThrowsAsync((v1, v2, v3, v4) => new ChocolateMeltedException($"foo-{v1}-{v2}-{v3}-{v4}"));
 
 			Task<int> task = sut.Method4(1, 2, 3, 4);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo-1-2-3-4");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo-1-2-3-4");
 		}
 
 		[Test]
@@ -787,11 +787,11 @@ public sealed partial class ReturnsThrowsAsyncExtensionsTests
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
 			sut.Mock.Setup.Method4(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
-				.ThrowsAsync(new MyException("foo"));
+				.ThrowsAsync(new ChocolateMeltedException("foo"));
 
 			Task<int> task = sut.Method4(1, 2, 3, 4);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo");
 		}
 
 		[Test]
@@ -800,11 +800,11 @@ public sealed partial class ReturnsThrowsAsyncExtensionsTests
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
 			sut.Mock.Setup.Method5(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(),
 					It.IsAny<int>())
-				.ThrowsAsync(() => new MyException("foo"));
+				.ThrowsAsync(() => new ChocolateMeltedException("foo"));
 
 			Task<int> task = sut.Method5(1, 2, 3, 4, 5);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo");
 		}
 
 		[Test]
@@ -813,11 +813,11 @@ public sealed partial class ReturnsThrowsAsyncExtensionsTests
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
 			sut.Mock.Setup.Method5(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(),
 					It.IsAny<int>())
-				.ThrowsAsync((v1, v2, v3, v4, v5) => new MyException($"foo-{v1}-{v2}-{v3}-{v4}-{v5}"));
+				.ThrowsAsync((v1, v2, v3, v4, v5) => new ChocolateMeltedException($"foo-{v1}-{v2}-{v3}-{v4}-{v5}"));
 
 			Task<int> task = sut.Method5(1, 2, 3, 4, 5);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo-1-2-3-4-5");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo-1-2-3-4-5");
 		}
 
 		[Test]
@@ -826,33 +826,33 @@ public sealed partial class ReturnsThrowsAsyncExtensionsTests
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
 			sut.Mock.Setup.Method5(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(),
 					It.IsAny<int>())
-				.ThrowsAsync(new MyException("foo"));
+				.ThrowsAsync(new ChocolateMeltedException("foo"));
 
 			Task<int> task = sut.Method5(1, 2, 3, 4, 5);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo");
 		}
 
 		[Test]
 		public async Task ThrowsAsync_With0ParametersAndCallback_ShouldThrowTheCallbackException()
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
-			sut.Mock.Setup.Method0().ThrowsAsync(() => new MyException("foo"));
+			sut.Mock.Setup.Method0().ThrowsAsync(() => new ChocolateMeltedException("foo"));
 
 			Task<int> task = sut.Method0();
 
-			await That(() => task).Throws<MyException>().WithMessage("foo");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo");
 		}
 
 		[Test]
 		public async Task ThrowsAsync_With0Parameters_ShouldThrowTheConfiguredException()
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
-			sut.Mock.Setup.Method0().ThrowsAsync(new MyException("foo"));
+			sut.Mock.Setup.Method0().ThrowsAsync(new ChocolateMeltedException("foo"));
 
 			Task<int> task = sut.Method0();
 
-			await That(() => task).Throws<MyException>().WithMessage("foo");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo");
 		}
 	}
 
@@ -863,44 +863,44 @@ public sealed partial class ReturnsThrowsAsyncExtensionsTests
 		public async Task ThrowsAsync_With1ParameterAndCallback_ShouldThrowTheCallbackException()
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
-			sut.Mock.Setup.MethodVT1(It.IsAny<int>()).ThrowsAsync(() => new MyException("foo"));
+			sut.Mock.Setup.MethodVT1(It.IsAny<int>()).ThrowsAsync(() => new ChocolateMeltedException("foo"));
 
 			ValueTask<int> task = sut.MethodVT1(1);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo");
 		}
 
 		[Test]
 		public async Task ThrowsAsync_With1ParameterAndCallback_ShouldPassTheArgumentToTheCallback()
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
-			sut.Mock.Setup.MethodVT1(It.IsAny<int>()).ThrowsAsync(v1 => new MyException($"foo-{v1}"));
+			sut.Mock.Setup.MethodVT1(It.IsAny<int>()).ThrowsAsync(v1 => new ChocolateMeltedException($"foo-{v1}"));
 
 			ValueTask<int> task = sut.MethodVT1(1);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo-1");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo-1");
 		}
 
 		[Test]
 		public async Task ThrowsAsync_With1Parameter_ShouldThrowTheConfiguredException()
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
-			sut.Mock.Setup.MethodVT1(It.IsAny<int>()).ThrowsAsync(new MyException("foo"));
+			sut.Mock.Setup.MethodVT1(It.IsAny<int>()).ThrowsAsync(new ChocolateMeltedException("foo"));
 
 			ValueTask<int> task = sut.MethodVT1(1);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo");
 		}
 
 		[Test]
 		public async Task ThrowsAsync_With2ParametersAndCallback_ShouldThrowTheCallbackException()
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
-			sut.Mock.Setup.MethodVT2(It.IsAny<int>(), It.IsAny<int>()).ThrowsAsync(() => new MyException("foo"));
+			sut.Mock.Setup.MethodVT2(It.IsAny<int>(), It.IsAny<int>()).ThrowsAsync(() => new ChocolateMeltedException("foo"));
 
 			ValueTask<int> task = sut.MethodVT2(1, 2);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo");
 		}
 
 		[Test]
@@ -908,22 +908,22 @@ public sealed partial class ReturnsThrowsAsyncExtensionsTests
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
 			sut.Mock.Setup.MethodVT2(It.IsAny<int>(), It.IsAny<int>())
-				.ThrowsAsync((v1, v2) => new MyException($"foo-{v1}-{v2}"));
+				.ThrowsAsync((v1, v2) => new ChocolateMeltedException($"foo-{v1}-{v2}"));
 
 			ValueTask<int> task = sut.MethodVT2(1, 2);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo-1-2");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo-1-2");
 		}
 
 		[Test]
 		public async Task ThrowsAsync_With2Parameters_ShouldThrowTheConfiguredException()
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
-			sut.Mock.Setup.MethodVT2(It.IsAny<int>(), It.IsAny<int>()).ThrowsAsync(new MyException("foo"));
+			sut.Mock.Setup.MethodVT2(It.IsAny<int>(), It.IsAny<int>()).ThrowsAsync(new ChocolateMeltedException("foo"));
 
 			ValueTask<int> task = sut.MethodVT2(1, 2);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo");
 		}
 
 		[Test]
@@ -931,11 +931,11 @@ public sealed partial class ReturnsThrowsAsyncExtensionsTests
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
 			sut.Mock.Setup.MethodVT3(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
-				.ThrowsAsync(() => new MyException("foo"));
+				.ThrowsAsync(() => new ChocolateMeltedException("foo"));
 
 			ValueTask<int> task = sut.MethodVT3(1, 2, 3);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo");
 		}
 
 		[Test]
@@ -943,11 +943,11 @@ public sealed partial class ReturnsThrowsAsyncExtensionsTests
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
 			sut.Mock.Setup.MethodVT3(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
-				.ThrowsAsync((v1, v2, v3) => new MyException($"foo-{v1}-{v2}-{v3}"));
+				.ThrowsAsync((v1, v2, v3) => new ChocolateMeltedException($"foo-{v1}-{v2}-{v3}"));
 
 			ValueTask<int> task = sut.MethodVT3(1, 2, 3);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo-1-2-3");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo-1-2-3");
 		}
 
 		[Test]
@@ -955,11 +955,11 @@ public sealed partial class ReturnsThrowsAsyncExtensionsTests
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
 			sut.Mock.Setup.MethodVT3(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
-				.ThrowsAsync(new MyException("foo"));
+				.ThrowsAsync(new ChocolateMeltedException("foo"));
 
 			ValueTask<int> task = sut.MethodVT3(1, 2, 3);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo");
 		}
 
 		[Test]
@@ -967,11 +967,11 @@ public sealed partial class ReturnsThrowsAsyncExtensionsTests
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
 			sut.Mock.Setup.MethodVT4(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
-				.ThrowsAsync(() => new MyException("foo"));
+				.ThrowsAsync(() => new ChocolateMeltedException("foo"));
 
 			ValueTask<int> task = sut.MethodVT4(1, 2, 3, 4);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo");
 		}
 
 		[Test]
@@ -979,11 +979,11 @@ public sealed partial class ReturnsThrowsAsyncExtensionsTests
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
 			sut.Mock.Setup.MethodVT4(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
-				.ThrowsAsync((v1, v2, v3, v4) => new MyException($"foo-{v1}-{v2}-{v3}-{v4}"));
+				.ThrowsAsync((v1, v2, v3, v4) => new ChocolateMeltedException($"foo-{v1}-{v2}-{v3}-{v4}"));
 
 			ValueTask<int> task = sut.MethodVT4(1, 2, 3, 4);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo-1-2-3-4");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo-1-2-3-4");
 		}
 
 		[Test]
@@ -991,11 +991,11 @@ public sealed partial class ReturnsThrowsAsyncExtensionsTests
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
 			sut.Mock.Setup.MethodVT4(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
-				.ThrowsAsync(new MyException("foo"));
+				.ThrowsAsync(new ChocolateMeltedException("foo"));
 
 			ValueTask<int> task = sut.MethodVT4(1, 2, 3, 4);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo");
 		}
 
 		[Test]
@@ -1004,11 +1004,11 @@ public sealed partial class ReturnsThrowsAsyncExtensionsTests
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
 			sut.Mock.Setup.MethodVT5(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(),
 					It.IsAny<int>())
-				.ThrowsAsync(() => new MyException("foo"));
+				.ThrowsAsync(() => new ChocolateMeltedException("foo"));
 
 			ValueTask<int> task = sut.MethodVT5(1, 2, 3, 4, 5);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo");
 		}
 
 		[Test]
@@ -1017,11 +1017,11 @@ public sealed partial class ReturnsThrowsAsyncExtensionsTests
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
 			sut.Mock.Setup.MethodVT5(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(),
 					It.IsAny<int>())
-				.ThrowsAsync((v1, v2, v3, v4, v5) => new MyException($"foo-{v1}-{v2}-{v3}-{v4}-{v5}"));
+				.ThrowsAsync((v1, v2, v3, v4, v5) => new ChocolateMeltedException($"foo-{v1}-{v2}-{v3}-{v4}-{v5}"));
 
 			ValueTask<int> task = sut.MethodVT5(1, 2, 3, 4, 5);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo-1-2-3-4-5");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo-1-2-3-4-5");
 		}
 
 		[Test]
@@ -1030,33 +1030,33 @@ public sealed partial class ReturnsThrowsAsyncExtensionsTests
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
 			sut.Mock.Setup.MethodVT5(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(),
 					It.IsAny<int>())
-				.ThrowsAsync(new MyException("foo"));
+				.ThrowsAsync(new ChocolateMeltedException("foo"));
 
 			ValueTask<int> task = sut.MethodVT5(1, 2, 3, 4, 5);
 
-			await That(() => task).Throws<MyException>().WithMessage("foo");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo");
 		}
 
 		[Test]
 		public async Task ThrowsAsync_With0ParametersAndCallback_ShouldThrowTheCallbackException()
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
-			sut.Mock.Setup.MethodVT0().ThrowsAsync(() => new MyException("foo"));
+			sut.Mock.Setup.MethodVT0().ThrowsAsync(() => new ChocolateMeltedException("foo"));
 
 			ValueTask<int> task = sut.MethodVT0();
 
-			await That(() => task).Throws<MyException>().WithMessage("foo");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo");
 		}
 
 		[Test]
 		public async Task ThrowsAsync_With0Parameters_ShouldThrowTheConfiguredException()
 		{
 			IReturnsAsyncExtensionsSetupTest sut = IReturnsAsyncExtensionsSetupTest.CreateMock();
-			sut.Mock.Setup.MethodVT0().ThrowsAsync(new MyException("foo"));
+			sut.Mock.Setup.MethodVT0().ThrowsAsync(new ChocolateMeltedException("foo"));
 
 			ValueTask<int> task = sut.MethodVT0();
 
-			await That(() => task).Throws<MyException>().WithMessage("foo");
+			await That(() => task).Throws<ChocolateMeltedException>().WithMessage("foo");
 		}
 	}
 #endif
@@ -1079,5 +1079,5 @@ public sealed partial class ReturnsThrowsAsyncExtensionsTests
 #endif
 	}
 
-	private sealed class MyException(string message) : Exception(message);
+	private sealed class ChocolateMeltedException(string message) : Exception(message);
 }

@@ -17,7 +17,7 @@ public sealed partial class MockTests
 			// This test exercises the generator's default-value emission end-to-end: if the
 			// generator dropped the 'm' suffix ("decimal price = 19.95"), the generated source
 			// would fail to compile, taking the whole test project down with it.
-			MyBaseClassWithDecimalDefault sut = MyBaseClassWithDecimalDefault.CreateMock(42.50m);
+			ChocolateMachineWithDecimalDefault sut = ChocolateMachineWithDecimalDefault.CreateMock(42.50m);
 
 			await That(sut.Price).IsEqualTo(42.50m);
 		}
@@ -25,7 +25,7 @@ public sealed partial class MockTests
 		[Test]
 		public async Task WithDefaultValueParameter_WhenPassingTypedArguments_ShouldApplyTheDefault()
 		{
-			MyBaseClassWithMultipleConstructors sut = MyBaseClassWithMultipleConstructors.CreateMock(42);
+			ChocolateMachineWithMultipleConstructors sut = ChocolateMachineWithMultipleConstructors.CreateMock(42);
 
 			await That(sut.Text).IsEqualTo("default");
 			await That(sut.Number).IsEqualTo(42);
@@ -34,10 +34,10 @@ public sealed partial class MockTests
 		[Test]
 		public async Task WithSeveralConstructors_WhenPassingTypedArguments_ShouldCallTheMatchingConstructor()
 		{
-			MyBaseClassWithMultipleConstructors sutFromString =
-				MyBaseClassWithMultipleConstructors.CreateMock("foo");
-			MyBaseClassWithMultipleConstructors sutFromIntAndString =
-				MyBaseClassWithMultipleConstructors.CreateMock(42, "bar");
+			ChocolateMachineWithMultipleConstructors sutFromString =
+				ChocolateMachineWithMultipleConstructors.CreateMock("foo");
+			ChocolateMachineWithMultipleConstructors sutFromIntAndString =
+				ChocolateMachineWithMultipleConstructors.CreateMock(42, "bar");
 
 			await That(sutFromString.Text).IsEqualTo("foo");
 			await That(sutFromString.Number).IsEqualTo(0);
@@ -48,7 +48,7 @@ public sealed partial class MockTests
 		[Test]
 		public async Task WithTypedArguments_ShouldForwardThemToTheBaseClass()
 		{
-			MyBaseClassWithConstructor sut = MyBaseClassWithConstructor.CreateMock("foo");
+			ChocolateMachineWithConstructor sut = ChocolateMachineWithConstructor.CreateMock("foo");
 
 			await That(sut.Text).IsEqualTo("foo");
 		}
@@ -58,7 +58,7 @@ public sealed partial class MockTests
 		{
 			MockBehavior behavior = MockBehavior.Default.ThrowingWhenNotSetup();
 
-			MyBaseClassWithConstructor sut = MyBaseClassWithConstructor.CreateMock(behavior, "foo");
+			ChocolateMachineWithConstructor sut = ChocolateMachineWithConstructor.CreateMock(behavior, "foo");
 
 			await That(((IMock)sut).MockRegistry.Behavior).IsSameAs(behavior);
 			await That(sut.Text).IsEqualTo("foo");
@@ -69,7 +69,7 @@ public sealed partial class MockTests
 		{
 			MockBehavior behavior = MockBehavior.Default;
 
-			MyBaseClassWithConstructor sut = MyBaseClassWithConstructor.CreateMock(
+			ChocolateMachineWithConstructor sut = ChocolateMachineWithConstructor.CreateMock(
 				behavior,
 				setup => setup.VirtualMethod().Returns("bar"),
 				"foo");
@@ -81,7 +81,7 @@ public sealed partial class MockTests
 		[Test]
 		public async Task WithTypedArgumentsAndSetup_ShouldApplyTheSetup()
 		{
-			MyBaseClassWithConstructor sut = MyBaseClassWithConstructor.CreateMock(
+			ChocolateMachineWithConstructor sut = ChocolateMachineWithConstructor.CreateMock(
 				setup => setup.VirtualMethod().Returns("bar"),
 				"foo");
 
@@ -93,7 +93,7 @@ public sealed partial class MockTests
 		{
 			MockBehavior behavior = MockBehavior.Default.ThrowingWhenNotSetup();
 
-			MyServiceBase sut = MyServiceBase.CreateMock(behavior).Implementing<IMyService>();
+			ChocolateShopBase sut = ChocolateShopBase.CreateMock(behavior).Implementing<IChocolateRegister>();
 
 			await That(((IMock)sut).MockRegistry.Behavior).IsSameAs(behavior);
 		}
@@ -101,9 +101,9 @@ public sealed partial class MockTests
 		[Test]
 		public async Task WithConstructorParametersAndSetups_WhenImplementingAdditionalInterface_ShouldApplySetups()
 		{
-			MyBaseClassWithConstructor mock = MyBaseClassWithConstructor.CreateMock(
+			ChocolateMachineWithConstructor mock = ChocolateMachineWithConstructor.CreateMock(
 				setup => setup.VirtualMethod().Returns("bar"),
-				["foo",]).Implementing<IMyService>();
+				["foo",]).Implementing<IChocolateRegister>();
 
 			string result = mock.VirtualMethod();
 
@@ -113,11 +113,11 @@ public sealed partial class MockTests
 		[Test]
 		public async Task WithConstructorParametersMockBehaviorAndSetups_WhenImplementingAdditionalInterface_ShouldApplySetups()
 		{
-			MyBaseClassWithConstructor sut = MyBaseClassWithConstructor.CreateMock(
+			ChocolateMachineWithConstructor sut = ChocolateMachineWithConstructor.CreateMock(
 					MockBehavior.Default,
 					setup => setup.VirtualMethod().Returns("bar"),
 					["foo",])
-				.Implementing<IMyService>();
+				.Implementing<IChocolateRegister>();
 
 			string result = sut.VirtualMethod();
 
@@ -127,16 +127,16 @@ public sealed partial class MockTests
 		[Test]
 		public async Task WithSetups_ShouldApplySetups()
 		{
-			IMyService sut = IMyService.CreateMock(setup =>
+			IChocolateRegister sut = IChocolateRegister.CreateMock(setup =>
 			{
-				setup.Multiply(It.Is(1), It.IsAny<int?>()).Returns(2);
-				setup.Multiply(It.Is(2), It.IsAny<int?>()).Returns(4);
-				setup.Multiply(It.Is(3), It.IsAny<int?>()).Returns(8);
+				setup.Charge(It.Is(1), It.IsAny<int?>()).Returns(2);
+				setup.Charge(It.Is(2), It.IsAny<int?>()).Returns(4);
+				setup.Charge(It.Is(3), It.IsAny<int?>()).Returns(8);
 			});
 
-			int result1 = sut.Multiply(1, null);
-			int result2 = sut.Multiply(2, null);
-			int result3 = sut.Multiply(3, null);
+			int result1 = sut.Charge(1, null);
+			int result2 = sut.Charge(2, null);
+			int result3 = sut.Charge(3, null);
 
 			await That(result1).IsEqualTo(2);
 			await That(result2).IsEqualTo(4);
@@ -148,32 +148,32 @@ public sealed partial class MockTests
 		{
 			int invocationCount1 = 0;
 			int invocationCount2 = 0;
-			IChocolateDispenser sut1 = IChocolateDispenser.CreateMock().Implementing<Mockolate.TestHelpers.IMyService>();
-			IChocolateDispenser sut2 = IChocolateDispenser.CreateMock().Implementing<Mockolate.TestHelpers.Other.IMyService>();
+			IChocolateDispenser sut1 = IChocolateDispenser.CreateMock().Implementing<Mockolate.TestHelpers.IChocolateShop>();
+			IChocolateDispenser sut2 = IChocolateDispenser.CreateMock().Implementing<Mockolate.TestHelpers.Other.IChocolateShop>();
 
-			sut1.Mock.As<Mockolate.TestHelpers.IMyService>().Setup
-				.DoSomething(It.IsAny<int>())
+			sut1.Mock.As<Mockolate.TestHelpers.IChocolateShop>().Setup
+				.Order(It.IsAny<int>())
 				.Do(() => invocationCount1++);
-			sut2.Mock.As<Mockolate.TestHelpers.Other.IMyService>().Setup
-				.DoSomething(It.IsAny<int>())
+			sut2.Mock.As<Mockolate.TestHelpers.Other.IChocolateShop>().Setup
+				.Order(It.IsAny<int>())
 				.Do(() => invocationCount2++);
 
-			((Mockolate.TestHelpers.IMyService)sut1).DoSomething(1);
-			((Mockolate.TestHelpers.IMyService)sut1).DoSomething(2);
-			((Mockolate.TestHelpers.Other.IMyService)sut2).DoSomething(1);
-			((Mockolate.TestHelpers.Other.IMyService)sut2).DoSomething(2);
-			((Mockolate.TestHelpers.Other.IMyService)sut2).DoSomething(3);
+			((Mockolate.TestHelpers.IChocolateShop)sut1).Order(1);
+			((Mockolate.TestHelpers.IChocolateShop)sut1).Order(2);
+			((Mockolate.TestHelpers.Other.IChocolateShop)sut2).Order(1);
+			((Mockolate.TestHelpers.Other.IChocolateShop)sut2).Order(2);
+			((Mockolate.TestHelpers.Other.IChocolateShop)sut2).Order(3);
 
 			await That(invocationCount1).IsEqualTo(2);
 			await That(invocationCount2).IsEqualTo(3);
-			await That(sut1.Mock.As<Mockolate.TestHelpers.IMyService>().Verify
-				.DoSomething(It.IsAny<int>())).Exactly(2);
-			await That(() => sut1.Mock.As<Mockolate.TestHelpers.Other.IMyService>())
-				.Throws<MockException>().WithMessage("The subject does not support type Mockolate.TestHelpers.Other.IMyService.");
-			await That(() => sut2.Mock.As<Mockolate.TestHelpers.IMyService>())
-				.Throws<MockException>().WithMessage("The subject does not support type Mockolate.TestHelpers.IMyService.");
-			await That(sut2.Mock.As<Mockolate.TestHelpers.Other.IMyService>().Verify
-				.DoSomething(It.IsAny<int>())).Exactly(3);
+			await That(sut1.Mock.As<Mockolate.TestHelpers.IChocolateShop>().Verify
+				.Order(It.IsAny<int>())).Exactly(2);
+			await That(() => sut1.Mock.As<Mockolate.TestHelpers.Other.IChocolateShop>())
+				.Throws<MockException>().WithMessage("The subject does not support type Mockolate.TestHelpers.Other.IChocolateShop.");
+			await That(() => sut2.Mock.As<Mockolate.TestHelpers.IChocolateShop>())
+				.Throws<MockException>().WithMessage("The subject does not support type Mockolate.TestHelpers.IChocolateShop.");
+			await That(sut2.Mock.As<Mockolate.TestHelpers.Other.IChocolateShop>().Verify
+				.Order(It.IsAny<int>())).Exactly(3);
 		}
 
 		[Test]
@@ -181,7 +181,7 @@ public sealed partial class MockTests
 		{
 			void Act()
 			{
-				_ = MyServiceBaseWithMultipleConstructors.CreateMock([5,]);
+				_ = ChocolateMixerWithMultipleConstructors.CreateMock([5,]);
 			}
 
 			await That(Act).DoesNotThrow();
@@ -192,18 +192,18 @@ public sealed partial class MockTests
 		{
 			void Act()
 			{
-				_ = MyBaseClassWithoutConstructor.CreateMock();
+				_ = ChocolateMachineWithoutConstructor.CreateMock();
 			}
 
 			await That(Act).Throws<MockException>()
-				.WithMessage("This method should not be called directly. Either 'Mockolate.Tests.Mocks.MockTests+MyBaseClassWithoutConstructor' is not mockable or the source generator did not run correctly.");
+				.WithMessage("This method should not be called directly. Either 'Mockolate.Tests.Mocks.MockTests+ChocolateMachineWithoutConstructor' is not mockable or the source generator did not run correctly.");
 		}
 
 		[Test]
 		public async Task WithVirtualCallsInConstructor_WhenPassingSetups_ShouldApplyThemInTheConstructor()
 		{
-			MyServiceBaseWithVirtualCallsInConstructor sut =
-				MyServiceBaseWithVirtualCallsInConstructor.CreateMock(setup => setup.VirtualMethod().Returns([5, 6,]));
+			ChocolateMixerWithVirtualCallsInConstructor sut =
+				ChocolateMixerWithVirtualCallsInConstructor.CreateMock(setup => setup.VirtualMethod().Returns([5, 6,]));
 
 			int value = sut.VirtualProperty;
 
@@ -215,7 +215,7 @@ public sealed partial class MockTests
 		public async Task
 			WithVirtualCallsInConstructor_ShouldUseBaseClassValuesInConstructor()
 		{
-			MyServiceBaseWithVirtualCallsInConstructor sut = MyServiceBaseWithVirtualCallsInConstructor.CreateMock();
+			ChocolateMixerWithVirtualCallsInConstructor sut = ChocolateMixerWithVirtualCallsInConstructor.CreateMock();
 
 			int value = sut.VirtualProperty;
 
@@ -229,13 +229,13 @@ public sealed partial class MockTests
 			void Act()
 			{
 #pragma warning disable Mockolate0002
-				_ = MySealedClass.CreateMock().Implementing<IMyService>();
+				_ = SealedChocolateBar.CreateMock().Implementing<IChocolateRegister>();
 #pragma warning restore Mockolate0002
 			}
 
 			await That(Act).Throws<MockException>()
 				.WithMessage(
-					"This method should not be called directly. Either 'Mockolate.Tests.Mocks.MockTests+MySealedClass' is not mockable or the source generator did not run correctly.");
+					"This method should not be called directly. Either 'Mockolate.Tests.Mocks.MockTests+SealedChocolateBar' is not mockable or the source generator did not run correctly.");
 		}
 
 		[Test]
@@ -244,13 +244,13 @@ public sealed partial class MockTests
 			void Act()
 			{
 #pragma warning disable Mockolate0002
-				_ = MySealedClass.CreateMock();
+				_ = SealedChocolateBar.CreateMock();
 #pragma warning restore Mockolate0002
 			}
 
 			await That(Act).Throws<MockException>()
 				.WithMessage(
-					"This method should not be called directly. Either 'Mockolate.Tests.Mocks.MockTests+MySealedClass' is not mockable or the source generator did not run correctly.");
+					"This method should not be called directly. Either 'Mockolate.Tests.Mocks.MockTests+SealedChocolateBar' is not mockable or the source generator did not run correctly.");
 		}
 
 		[Test]
@@ -259,19 +259,19 @@ public sealed partial class MockTests
 			void Act()
 			{
 #pragma warning disable Mockolate0002
-				_ = MySealedClass.CreateMock([]);
+				_ = SealedChocolateBar.CreateMock([]);
 #pragma warning restore Mockolate0002
 			}
 
 			await That(Act).Throws<MockException>()
 				.WithMessage(
-					"This method should not be called directly. Either 'Mockolate.Tests.Mocks.MockTests+MySealedClass' is not mockable or the source generator did not run correctly.");
+					"This method should not be called directly. Either 'Mockolate.Tests.Mocks.MockTests+SealedChocolateBar' is not mockable or the source generator did not run correctly.");
 		}
 
 		[Test]
 		public async Task WithConstructorParametersAndSetups_ShouldApplySetups()
 		{
-			MyBaseClassWithConstructor mock = MyBaseClassWithConstructor.CreateMock(
+			ChocolateMachineWithConstructor mock = ChocolateMachineWithConstructor.CreateMock(
 				setup => setup.VirtualMethod().Returns("bar"),
 				["foo",]);
 
@@ -283,7 +283,7 @@ public sealed partial class MockTests
 		[Test]
 		public async Task WithConstructorParametersMockBehaviorAndSetups_ShouldApplySetups()
 		{
-			MyBaseClassWithConstructor mock = MyBaseClassWithConstructor.CreateMock(
+			ChocolateMachineWithConstructor mock = ChocolateMachineWithConstructor.CreateMock(
 				MockBehavior.Default,
 				setup => setup.VirtualMethod().Returns("bar"),
 				["foo",]);
@@ -296,9 +296,9 @@ public sealed partial class MockTests
 		[Test]
 		public async Task WithMatchingParameters_ShouldCreateMock()
 		{
-			MyBaseClassWithConstructor Act()
+			ChocolateMachineWithConstructor Act()
 			{
-				return _ = MyBaseClassWithConstructor.CreateMock(["foo",]);
+				return _ = ChocolateMachineWithConstructor.CreateMock(["foo",]);
 			}
 
 			await That(Act).DoesNotThrow().WhoseResult.IsNotNull();
@@ -310,13 +310,13 @@ public sealed partial class MockTests
 			void Act()
 			{
 #pragma warning disable Mockolate0002
-				_ = MySealedClass.CreateMock(MockBehavior.Default);
+				_ = SealedChocolateBar.CreateMock(MockBehavior.Default);
 #pragma warning restore Mockolate0002
 			}
 
 			await That(Act).Throws<MockException>()
 				.WithMessage(
-					"This method should not be called directly. Either 'Mockolate.Tests.Mocks.MockTests+MySealedClass' is not mockable or the source generator did not run correctly.");
+					"This method should not be called directly. Either 'Mockolate.Tests.Mocks.MockTests+SealedChocolateBar' is not mockable or the source generator did not run correctly.");
 		}
 
 		[Test]
@@ -362,9 +362,9 @@ public sealed partial class MockTests
 		[Test]
 		public async Task WithOnlyOptionalConstructorParameters_WhenImplementingAdditionalInterface_ShouldUseDeclaredDefaults()
 		{
-			OptionalConstructorBase sut = OptionalConstructorBase.CreateMock().Implementing<IMyService>();
+			OptionalConstructorBase sut = OptionalConstructorBase.CreateMock().Implementing<IChocolateRegister>();
 
-			await That(sut).Is<IMyService>();
+			await That(sut).Is<IChocolateRegister>();
 			await That(sut.Text).IsNull();
 			await That(sut.Number).IsEqualTo(1);
 		}
@@ -373,7 +373,7 @@ public sealed partial class MockTests
 		public async Task WithParameterlessOptionalAndParamsConstructor_ShouldUseParameterlessConstructor()
 		{
 			OptionalAndParameterlessConstructorBase sut = OptionalAndParameterlessConstructorBase.CreateMock();
-			OptionalAndParameterlessConstructorBase combined = OptionalAndParameterlessConstructorBase.CreateMock().Implementing<IMyService>();
+			OptionalAndParameterlessConstructorBase combined = OptionalAndParameterlessConstructorBase.CreateMock().Implementing<IChocolateRegister>();
 
 			await That(sut.CalledConstructor).IsEqualTo("parameterless")
 				.Because("C# prefers the parameterless constructor for new T() over all-optional and params constructors, even when it is declared later");
@@ -384,7 +384,7 @@ public sealed partial class MockTests
 		public async Task WithSeveralOptionalConstructors_ShouldUseFirstDeclaredConstructor()
 		{
 			SeveralOptionalConstructorsBase sut = SeveralOptionalConstructorsBase.CreateMock();
-			SeveralOptionalConstructorsBase combined = SeveralOptionalConstructorsBase.CreateMock().Implementing<IMyService>();
+			SeveralOptionalConstructorsBase combined = SeveralOptionalConstructorsBase.CreateMock().Implementing<IChocolateRegister>();
 
 			await That(sut.CalledConstructor).IsEqualTo("int(1)")
 				.Because("C# reports new T() as ambiguous, so Mockolate deterministically picks the first declared constructor");
@@ -395,7 +395,7 @@ public sealed partial class MockTests
 		public async Task WithParamsConstructor_ShouldPassAnEmptyArray()
 		{
 			ParamsConstructorBase sut = ParamsConstructorBase.CreateMock();
-			ParamsConstructorBase combined = ParamsConstructorBase.CreateMock().Implementing<IMyService>();
+			ParamsConstructorBase combined = ParamsConstructorBase.CreateMock().Implementing<IChocolateRegister>();
 
 			await That(sut.Numbers).IsEmpty();
 			await That(combined.Numbers).IsEmpty();
@@ -405,7 +405,7 @@ public sealed partial class MockTests
 		public async Task WithParamsConstructor_WhenPassingConstructorParameters_ShouldForwardTheArray()
 		{
 			ParamsConstructorBase sut = ParamsConstructorBase.CreateMock([new[] { 1, 2, },]);
-			ParamsConstructorBase combined = ParamsConstructorBase.CreateMock([new[] { 1, 2, },]).Implementing<IMyService>();
+			ParamsConstructorBase combined = ParamsConstructorBase.CreateMock([new[] { 1, 2, },]).Implementing<IChocolateRegister>();
 
 			await That(sut.Numbers).IsEqualTo([1, 2,]);
 			await That(combined.Numbers).IsEqualTo([1, 2,]);
@@ -415,7 +415,7 @@ public sealed partial class MockTests
 		public async Task WithOptionalAndParamsConstructor_ShouldUseDeclaredDefaultsAndAnEmptyArray()
 		{
 			OptionalAndParamsConstructorBase sut = OptionalAndParamsConstructorBase.CreateMock();
-			OptionalAndParamsConstructorBase combined = OptionalAndParamsConstructorBase.CreateMock().Implementing<IMyService>();
+			OptionalAndParamsConstructorBase combined = OptionalAndParamsConstructorBase.CreateMock().Implementing<IChocolateRegister>();
 
 			await That(sut.Number).IsEqualTo(1);
 			await That(sut.Texts).IsEmpty();
@@ -436,7 +436,7 @@ public sealed partial class MockTests
 		public async Task WithSeveralParamsConstructors_ShouldPreferTheMoreSpecificConstructorWithoutDefaults()
 		{
 			ParamsConstructorSelectionBase sut = ParamsConstructorSelectionBase.CreateMock();
-			ParamsConstructorSelectionBase combined = ParamsConstructorSelectionBase.CreateMock().Implementing<IMyService>();
+			ParamsConstructorSelectionBase combined = ParamsConstructorSelectionBase.CreateMock().Implementing<IChocolateRegister>();
 
 			await That(sut.CalledConstructor).IsEqualTo("params string[]")
 				.Because("C# prefers a params constructor without default values, and then the more specific params array type");
@@ -447,7 +447,7 @@ public sealed partial class MockTests
 		public async Task WithOptionalConstructorAndParamsConstructor_ShouldPreferTheOptionalConstructor()
 		{
 			OptionalOverParamsConstructorBase sut = OptionalOverParamsConstructorBase.CreateMock();
-			OptionalOverParamsConstructorBase combined = OptionalOverParamsConstructorBase.CreateMock().Implementing<IMyService>();
+			OptionalOverParamsConstructorBase combined = OptionalOverParamsConstructorBase.CreateMock().Implementing<IChocolateRegister>();
 
 			await That(sut.CalledConstructor).IsEqualTo("optional(1)")
 				.Because("C# prefers a constructor that is applicable without expanding a params array");
@@ -458,7 +458,7 @@ public sealed partial class MockTests
 		public async Task WithParamsCollectionConstructors_ShouldPreferTheCollectionThatConvertsToTheOther()
 		{
 			ParamsCollectionConstructorBase sut = ParamsCollectionConstructorBase.CreateMock();
-			ParamsCollectionConstructorBase combined = ParamsCollectionConstructorBase.CreateMock().Implementing<IMyService>();
+			ParamsCollectionConstructorBase combined = ParamsCollectionConstructorBase.CreateMock().Implementing<IChocolateRegister>();
 
 			await That(sut.CalledConstructor).IsEqualTo("List<int>(0)")
 				.Because("C# passes an empty List<int>, which converts to IEnumerable<int>, for new T()");
@@ -470,7 +470,7 @@ public sealed partial class MockTests
 		public async Task WithParamsSpanAndArrayConstructors_ShouldPreferTheSpan()
 		{
 			ParamsSpanConstructorBase sut = ParamsSpanConstructorBase.CreateMock();
-			ParamsSpanConstructorBase combined = ParamsSpanConstructorBase.CreateMock().Implementing<IMyService>();
+			ParamsSpanConstructorBase combined = ParamsSpanConstructorBase.CreateMock().Implementing<IChocolateRegister>();
 
 			await That(sut.CalledConstructor).IsEqualTo("ReadOnlySpan<int>(0)")
 				.Because("C# prefers a params span over a params array of the same element type for new T()");
@@ -481,7 +481,7 @@ public sealed partial class MockTests
 		public async Task WithOnlyParamsSpanConstructor_ShouldUseDeclaredDefaultsAndAnEmptySpan()
 		{
 			OnlyParamsSpanConstructorBase sut = OnlyParamsSpanConstructorBase.CreateMock();
-			OnlyParamsSpanConstructorBase combined = OnlyParamsSpanConstructorBase.CreateMock().Implementing<IMyService>();
+			OnlyParamsSpanConstructorBase combined = OnlyParamsSpanConstructorBase.CreateMock().Implementing<IChocolateRegister>();
 
 			await That(sut.Number).IsEqualTo(1);
 			await That(sut.TextCount).IsEqualTo(0);
@@ -493,7 +493,7 @@ public sealed partial class MockTests
 		[Test]
 		public async Task WithRequiredParameters_WhenPassingEmptyParameters_ShouldUseTheDefaultValues()
 		{
-			MyBaseClassWithConstructor sut = MyBaseClassWithConstructor.CreateMock([]);
+			ChocolateMachineWithConstructor sut = ChocolateMachineWithConstructor.CreateMock([]);
 
 			await That(sut.Text).IsEqualTo("");
 		}
@@ -501,7 +501,7 @@ public sealed partial class MockTests
 		[Test]
 		public async Task WithRequiredParameters_WhenPassingNoParameters_ShouldUseTheDefaultValues()
 		{
-			MyBaseClassWithConstructor sut = MyBaseClassWithConstructor.CreateMock();
+			ChocolateMachineWithConstructor sut = ChocolateMachineWithConstructor.CreateMock();
 
 			await That(sut.Text).IsEqualTo("");
 		}
@@ -524,12 +524,12 @@ public sealed partial class MockTests
 		{
 			void Act()
 			{
-				_ = MyBaseClassWithConstructor.CreateMock(["foo", 1, 2,]);
+				_ = ChocolateMachineWithConstructor.CreateMock(["foo", 1, 2,]);
 			}
 
 			await That(Act).Throws<MockException>()
 				.WithMessage(
-					"Could not find any constructor for 'Mockolate.Tests.Mocks.MockTests.MyBaseClassWithConstructor' that matches the 3 given parameters (foo, 1, 2).");
+					"Could not find any constructor for 'Mockolate.Tests.Mocks.MockTests.ChocolateMachineWithConstructor' that matches the 3 given parameters (foo, 1, 2).");
 		}
 	}
 

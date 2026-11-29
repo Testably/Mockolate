@@ -9,12 +9,12 @@ public sealed partial class SetupPropertyTests
 		[Arguments(true, 0)]
 		public async Task Getter_ShouldCallTheBaseClassUnlessSkipped(bool skipBaseClass, int expectedCallCount)
 		{
-			MyPropertyService sut = MyPropertyService.CreateMock();
-			sut.Mock.Setup.MyProperty.SkippingBaseClass(skipBaseClass);
+			ChocolateStockBase sut = ChocolateStockBase.CreateMock();
+			sut.Mock.Setup.Stock.SkippingBaseClass(skipBaseClass);
 
-			_ = sut.MyProperty;
+			_ = sut.Stock;
 
-			await That(sut.MyPropertyGetterCallCount).IsEqualTo(expectedCallCount);
+			await That(sut.StockGetterCallCount).IsEqualTo(expectedCallCount);
 		}
 
 		[Test]
@@ -22,37 +22,37 @@ public sealed partial class SetupPropertyTests
 		[Arguments(true, 0)]
 		public async Task Setter_ShouldCallTheBaseClassUnlessSkipped(bool skipBaseClass, int expectedCallCount)
 		{
-			MyPropertyService sut = MyPropertyService.CreateMock();
-			sut.Mock.Setup.MyProperty.SkippingBaseClass(skipBaseClass);
+			ChocolateStockBase sut = ChocolateStockBase.CreateMock();
+			sut.Mock.Setup.Stock.SkippingBaseClass(skipBaseClass);
 
-			sut.MyProperty = 1;
+			sut.Stock = 1;
 
-			await That(sut.MyPropertySetterCallCount).IsEqualTo(expectedCallCount);
+			await That(sut.StockSetterCallCount).IsEqualTo(expectedCallCount);
 		}
 
 		[Test]
 		public async Task WithoutArgument_ShouldSkipTheBaseClassAndReturnTheDefaultValue()
 		{
-			MyPropertyService sut = MyPropertyService.CreateMock();
-			sut.Mock.Setup.MyPropertyReturning2.SkippingBaseClass();
+			ChocolateStockBase sut = ChocolateStockBase.CreateMock();
+			sut.Mock.Setup.StockReturning2.SkippingBaseClass();
 
-			int result = sut.MyPropertyReturning2;
+			int result = sut.StockReturning2;
 
 			await That(result).IsEqualTo(0);
 		}
 
-		public class MyPropertyService
+		public class ChocolateStockBase
 		{
-			public int MyPropertyGetterCallCount { get; private set; }
-			public int MyPropertySetterCallCount { get; private set; }
+			public int StockGetterCallCount { get; private set; }
+			public int StockSetterCallCount { get; private set; }
 
-			public virtual int MyProperty
+			public virtual int Stock
 			{
-				get => MyPropertyGetterCallCount++;
-				set => MyPropertySetterCallCount += value;
+				get => StockGetterCallCount++;
+				set => StockSetterCallCount += value;
 			}
 
-			public virtual int MyPropertyReturning2 => 2;
+			public virtual int StockReturning2 => 2;
 		}
 	}
 }

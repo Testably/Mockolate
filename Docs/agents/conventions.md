@@ -69,7 +69,7 @@ Async code is limited to waiting for verifications (`Within`, `WithCancellation`
   - `Mockolate.Internal.Tests`: by testing `internal` types and members or the `Mockolate.Internals` namespace directly (`MockRegistry`, `Callbacks<T>`, the `*Records` types, `TypeFormatter`), unless the test belongs to a user-facing feature (`MockDataSource`, the runtime of `[AutoMockArguments]`, is tested in `Mockolate.Tests` against the mocks generated there). A public type that already has a test class here (`Callback<TDelegate>`) keeps all its tests that do not use a generated mock here.
   - `Mockolate.SourceGenerators.Tests`: by running the generator on source text and asserting on the emitted code or the pipeline models.
   - The other projects have one purpose each, see [Project Structure](project-structure.md#test-projects).
-- **Shared types:** common domain types that several test projects use live in `Tests/Mockolate.TestHelpers`; shapes for generator special cases stay in `Mockolate.Tests/GeneratorCoverage`.
+- **Shared types:** common domain types that several test projects or test classes use live in `Tests/Mockolate.TestHelpers`; shapes for generator special cases stay in `Mockolate.Tests/GeneratorCoverage`.
 - **Folders in `Mockolate.Tests`:** by the user-facing concept a reader looks for. Nothing lives at the project root except the usings.
   - `MockMethods/`, `MockProperties/`, `MockIndexers/`, `MockEvents/`, `MockDelegates/`: setup, verification and interactions of one member kind.
   - `Mocks/`: the `sut.Mock` surface that is not tied to a member kind (creation, `As<T>()`, wrapping, `ClearAllInteractions`, protected members).

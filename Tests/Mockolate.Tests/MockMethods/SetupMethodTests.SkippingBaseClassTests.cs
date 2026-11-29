@@ -10,12 +10,12 @@ public sealed partial class SetupMethodTests
 		public async Task ReturnMethod_With1Parameter_ShouldCallTheBaseClassUnlessSkipped(bool skipBaseClass,
 			int expectedCallCount)
 		{
-			MyMethodService sut = MyMethodService.CreateMock();
-			sut.Mock.Setup.MyReturnMethodWith1Parameter(It.IsAny<int>()).SkippingBaseClass(skipBaseClass);
+			ChocolateKitchenBase sut = ChocolateKitchenBase.CreateMock();
+			sut.Mock.Setup.ReturnMethodWith1Parameter(It.IsAny<int>()).SkippingBaseClass(skipBaseClass);
 
-			sut.MyReturnMethodWith1Parameter(1);
+			sut.ReturnMethodWith1Parameter(1);
 
-			await That(sut.MyReturnMethodWith1ParameterCallCount).IsEqualTo(expectedCallCount);
+			await That(sut.ReturnMethodWith1ParameterCallCount).IsEqualTo(expectedCallCount);
 		}
 
 		[Test]
@@ -24,12 +24,12 @@ public sealed partial class SetupMethodTests
 		public async Task ReturnMethod_With2Parameters_ShouldCallTheBaseClassUnlessSkipped(bool skipBaseClass,
 			int expectedCallCount)
 		{
-			MyMethodService sut = MyMethodService.CreateMock();
-			sut.Mock.Setup.MyReturnMethodWith2Parameters(It.IsAny<int>(), It.IsAny<int>()).SkippingBaseClass(skipBaseClass);
+			ChocolateKitchenBase sut = ChocolateKitchenBase.CreateMock();
+			sut.Mock.Setup.ReturnMethodWith2Parameters(It.IsAny<int>(), It.IsAny<int>()).SkippingBaseClass(skipBaseClass);
 
-			sut.MyReturnMethodWith2Parameters(1, 2);
+			sut.ReturnMethodWith2Parameters(1, 2);
 
-			await That(sut.MyReturnMethodWith2ParametersCallCount).IsEqualTo(expectedCallCount);
+			await That(sut.ReturnMethodWith2ParametersCallCount).IsEqualTo(expectedCallCount);
 		}
 
 		[Test]
@@ -38,13 +38,13 @@ public sealed partial class SetupMethodTests
 		public async Task ReturnMethod_With3Parameters_ShouldCallTheBaseClassUnlessSkipped(bool skipBaseClass,
 			int expectedCallCount)
 		{
-			MyMethodService sut = MyMethodService.CreateMock();
-			sut.Mock.Setup.MyReturnMethodWith3Parameters(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			ChocolateKitchenBase sut = ChocolateKitchenBase.CreateMock();
+			sut.Mock.Setup.ReturnMethodWith3Parameters(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.SkippingBaseClass(skipBaseClass);
 
-			sut.MyReturnMethodWith3Parameters(1, 2, 3);
+			sut.ReturnMethodWith3Parameters(1, 2, 3);
 
-			await That(sut.MyReturnMethodWith3ParametersCallCount).IsEqualTo(expectedCallCount);
+			await That(sut.ReturnMethodWith3ParametersCallCount).IsEqualTo(expectedCallCount);
 		}
 
 		[Test]
@@ -53,13 +53,13 @@ public sealed partial class SetupMethodTests
 		public async Task ReturnMethod_With4Parameters_ShouldCallTheBaseClassUnlessSkipped(bool skipBaseClass,
 			int expectedCallCount)
 		{
-			MyMethodService sut = MyMethodService.CreateMock();
-			sut.Mock.Setup.MyReturnMethodWith4Parameters(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			ChocolateKitchenBase sut = ChocolateKitchenBase.CreateMock();
+			sut.Mock.Setup.ReturnMethodWith4Parameters(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.SkippingBaseClass(skipBaseClass);
 
-			sut.MyReturnMethodWith4Parameters(1, 2, 3, 4);
+			sut.ReturnMethodWith4Parameters(1, 2, 3, 4);
 
-			await That(sut.MyReturnMethodWith4ParametersCallCount).IsEqualTo(expectedCallCount);
+			await That(sut.ReturnMethodWith4ParametersCallCount).IsEqualTo(expectedCallCount);
 		}
 
 		[Test]
@@ -68,13 +68,13 @@ public sealed partial class SetupMethodTests
 		public async Task ReturnMethod_With5Parameters_ShouldCallTheBaseClassUnlessSkipped(bool skipBaseClass,
 			int expectedCallCount)
 		{
-			MyMethodService sut = MyMethodService.CreateMock();
-			sut.Mock.Setup.MyReturnMethodWith5Parameters(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			ChocolateKitchenBase sut = ChocolateKitchenBase.CreateMock();
+			sut.Mock.Setup.ReturnMethodWith5Parameters(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.SkippingBaseClass(skipBaseClass);
 
-			sut.MyReturnMethodWith5Parameters(1, 2, 3, 4, 5);
+			sut.ReturnMethodWith5Parameters(1, 2, 3, 4, 5);
 
-			await That(sut.MyReturnMethodWith5ParametersCallCount).IsEqualTo(expectedCallCount);
+			await That(sut.ReturnMethodWith5ParametersCallCount).IsEqualTo(expectedCallCount);
 		}
 
 		[Test]
@@ -83,12 +83,12 @@ public sealed partial class SetupMethodTests
 		public async Task ReturnMethod_WithoutParameters_ShouldCallTheBaseClassUnlessSkipped(bool skipBaseClass,
 			int expectedCallCount)
 		{
-			MyMethodService sut = MyMethodService.CreateMock();
-			sut.Mock.Setup.MyReturnMethodWithoutParameters().SkippingBaseClass(skipBaseClass);
+			ChocolateKitchenBase sut = ChocolateKitchenBase.CreateMock();
+			sut.Mock.Setup.ReturnMethodWithoutParameters().SkippingBaseClass(skipBaseClass);
 
-			sut.MyReturnMethodWithoutParameters();
+			sut.ReturnMethodWithoutParameters();
 
-			await That(sut.MyReturnMethodWithoutParametersCallCount).IsEqualTo(expectedCallCount);
+			await That(sut.ReturnMethodWithoutParametersCallCount).IsEqualTo(expectedCallCount);
 		}
 
 		[Test]
@@ -97,12 +97,12 @@ public sealed partial class SetupMethodTests
 		public async Task VoidMethod_With1Parameter_ShouldCallTheBaseClassUnlessSkipped(bool skipBaseClass,
 			int expectedCallCount)
 		{
-			MyMethodService sut = MyMethodService.CreateMock();
-			sut.Mock.Setup.MyVoidMethodWith1Parameter(It.IsAny<int>()).SkippingBaseClass(skipBaseClass);
+			ChocolateKitchenBase sut = ChocolateKitchenBase.CreateMock();
+			sut.Mock.Setup.VoidMethodWith1Parameter(It.IsAny<int>()).SkippingBaseClass(skipBaseClass);
 
-			sut.MyVoidMethodWith1Parameter(1);
+			sut.VoidMethodWith1Parameter(1);
 
-			await That(sut.MyVoidMethodWith1ParameterCallCount).IsEqualTo(expectedCallCount);
+			await That(sut.VoidMethodWith1ParameterCallCount).IsEqualTo(expectedCallCount);
 		}
 
 		[Test]
@@ -111,12 +111,12 @@ public sealed partial class SetupMethodTests
 		public async Task VoidMethod_With2Parameters_ShouldCallTheBaseClassUnlessSkipped(bool skipBaseClass,
 			int expectedCallCount)
 		{
-			MyMethodService sut = MyMethodService.CreateMock();
-			sut.Mock.Setup.MyVoidMethodWith2Parameters(It.IsAny<int>(), It.IsAny<int>()).SkippingBaseClass(skipBaseClass);
+			ChocolateKitchenBase sut = ChocolateKitchenBase.CreateMock();
+			sut.Mock.Setup.VoidMethodWith2Parameters(It.IsAny<int>(), It.IsAny<int>()).SkippingBaseClass(skipBaseClass);
 
-			sut.MyVoidMethodWith2Parameters(1, 2);
+			sut.VoidMethodWith2Parameters(1, 2);
 
-			await That(sut.MyVoidMethodWith2ParametersCallCount).IsEqualTo(expectedCallCount);
+			await That(sut.VoidMethodWith2ParametersCallCount).IsEqualTo(expectedCallCount);
 		}
 
 		[Test]
@@ -125,13 +125,13 @@ public sealed partial class SetupMethodTests
 		public async Task VoidMethod_With3Parameters_ShouldCallTheBaseClassUnlessSkipped(bool skipBaseClass,
 			int expectedCallCount)
 		{
-			MyMethodService sut = MyMethodService.CreateMock();
-			sut.Mock.Setup.MyVoidMethodWith3Parameters(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			ChocolateKitchenBase sut = ChocolateKitchenBase.CreateMock();
+			sut.Mock.Setup.VoidMethodWith3Parameters(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.SkippingBaseClass(skipBaseClass);
 
-			sut.MyVoidMethodWith3Parameters(1, 2, 3);
+			sut.VoidMethodWith3Parameters(1, 2, 3);
 
-			await That(sut.MyVoidMethodWith3ParametersCallCount).IsEqualTo(expectedCallCount);
+			await That(sut.VoidMethodWith3ParametersCallCount).IsEqualTo(expectedCallCount);
 		}
 
 		[Test]
@@ -140,13 +140,13 @@ public sealed partial class SetupMethodTests
 		public async Task VoidMethod_With4Parameters_ShouldCallTheBaseClassUnlessSkipped(bool skipBaseClass,
 			int expectedCallCount)
 		{
-			MyMethodService sut = MyMethodService.CreateMock();
-			sut.Mock.Setup.MyVoidMethodWith4Parameters(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			ChocolateKitchenBase sut = ChocolateKitchenBase.CreateMock();
+			sut.Mock.Setup.VoidMethodWith4Parameters(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.SkippingBaseClass(skipBaseClass);
 
-			sut.MyVoidMethodWith4Parameters(1, 2, 3, 4);
+			sut.VoidMethodWith4Parameters(1, 2, 3, 4);
 
-			await That(sut.MyVoidMethodWith4ParametersCallCount).IsEqualTo(expectedCallCount);
+			await That(sut.VoidMethodWith4ParametersCallCount).IsEqualTo(expectedCallCount);
 		}
 
 		[Test]
@@ -155,13 +155,13 @@ public sealed partial class SetupMethodTests
 		public async Task VoidMethod_With5Parameters_ShouldCallTheBaseClassUnlessSkipped(bool skipBaseClass,
 			int expectedCallCount)
 		{
-			MyMethodService sut = MyMethodService.CreateMock();
-			sut.Mock.Setup.MyVoidMethodWith5Parameters(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			ChocolateKitchenBase sut = ChocolateKitchenBase.CreateMock();
+			sut.Mock.Setup.VoidMethodWith5Parameters(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.SkippingBaseClass(skipBaseClass);
 
-			sut.MyVoidMethodWith5Parameters(1, 2, 3, 4, 5);
+			sut.VoidMethodWith5Parameters(1, 2, 3, 4, 5);
 
-			await That(sut.MyVoidMethodWith5ParametersCallCount).IsEqualTo(expectedCallCount);
+			await That(sut.VoidMethodWith5ParametersCallCount).IsEqualTo(expectedCallCount);
 		}
 
 		[Test]
@@ -170,77 +170,77 @@ public sealed partial class SetupMethodTests
 		public async Task VoidMethod_WithoutParameters_ShouldCallTheBaseClassUnlessSkipped(bool skipBaseClass,
 			int expectedCallCount)
 		{
-			MyMethodService sut = MyMethodService.CreateMock();
-			sut.Mock.Setup.MyVoidMethodWithoutParameters().SkippingBaseClass(skipBaseClass);
+			ChocolateKitchenBase sut = ChocolateKitchenBase.CreateMock();
+			sut.Mock.Setup.VoidMethodWithoutParameters().SkippingBaseClass(skipBaseClass);
 
-			sut.MyVoidMethodWithoutParameters();
+			sut.VoidMethodWithoutParameters();
 
-			await That(sut.MyVoidMethodWithoutParametersCallCount).IsEqualTo(expectedCallCount);
+			await That(sut.VoidMethodWithoutParametersCallCount).IsEqualTo(expectedCallCount);
 		}
 
 		[Test]
 		public async Task WithoutArgument_ShouldSkipTheBaseClassAndReturnTheDefaultValue()
 		{
-			MyMethodService sut = MyMethodService.CreateMock();
-			sut.Mock.Setup.MyMethodReturning2().SkippingBaseClass();
+			ChocolateKitchenBase sut = ChocolateKitchenBase.CreateMock();
+			sut.Mock.Setup.MethodReturning2().SkippingBaseClass();
 
-			int result = sut.MyMethodReturning2();
+			int result = sut.MethodReturning2();
 
 			await That(result).IsEqualTo(0);
 		}
 
-		public class MyMethodService
+		public class ChocolateKitchenBase
 		{
-			public int MyVoidMethodWithoutParametersCallCount { get; private set; }
-			public int MyVoidMethodWith1ParameterCallCount { get; private set; }
-			public int MyVoidMethodWith2ParametersCallCount { get; private set; }
-			public int MyVoidMethodWith3ParametersCallCount { get; private set; }
-			public int MyVoidMethodWith4ParametersCallCount { get; private set; }
-			public int MyVoidMethodWith5ParametersCallCount { get; private set; }
-			public int MyReturnMethodWithoutParametersCallCount { get; private set; }
-			public int MyReturnMethodWith1ParameterCallCount { get; private set; }
-			public int MyReturnMethodWith2ParametersCallCount { get; private set; }
-			public int MyReturnMethodWith3ParametersCallCount { get; private set; }
-			public int MyReturnMethodWith4ParametersCallCount { get; private set; }
-			public int MyReturnMethodWith5ParametersCallCount { get; private set; }
+			public int VoidMethodWithoutParametersCallCount { get; private set; }
+			public int VoidMethodWith1ParameterCallCount { get; private set; }
+			public int VoidMethodWith2ParametersCallCount { get; private set; }
+			public int VoidMethodWith3ParametersCallCount { get; private set; }
+			public int VoidMethodWith4ParametersCallCount { get; private set; }
+			public int VoidMethodWith5ParametersCallCount { get; private set; }
+			public int ReturnMethodWithoutParametersCallCount { get; private set; }
+			public int ReturnMethodWith1ParameterCallCount { get; private set; }
+			public int ReturnMethodWith2ParametersCallCount { get; private set; }
+			public int ReturnMethodWith3ParametersCallCount { get; private set; }
+			public int ReturnMethodWith4ParametersCallCount { get; private set; }
+			public int ReturnMethodWith5ParametersCallCount { get; private set; }
 
-			public virtual void MyVoidMethodWithoutParameters()
-				=> MyVoidMethodWithoutParametersCallCount++;
+			public virtual void VoidMethodWithoutParameters()
+				=> VoidMethodWithoutParametersCallCount++;
 
-			public virtual void MyVoidMethodWith1Parameter(int p1)
-				=> MyVoidMethodWith1ParameterCallCount++;
+			public virtual void VoidMethodWith1Parameter(int p1)
+				=> VoidMethodWith1ParameterCallCount++;
 
-			public virtual void MyVoidMethodWith2Parameters(int p1, int p2)
-				=> MyVoidMethodWith2ParametersCallCount++;
+			public virtual void VoidMethodWith2Parameters(int p1, int p2)
+				=> VoidMethodWith2ParametersCallCount++;
 
-			public virtual void MyVoidMethodWith3Parameters(int p1, int p2, int p3)
-				=> MyVoidMethodWith3ParametersCallCount++;
+			public virtual void VoidMethodWith3Parameters(int p1, int p2, int p3)
+				=> VoidMethodWith3ParametersCallCount++;
 
-			public virtual void MyVoidMethodWith4Parameters(int p1, int p2, int p3, int p4)
-				=> MyVoidMethodWith4ParametersCallCount++;
+			public virtual void VoidMethodWith4Parameters(int p1, int p2, int p3, int p4)
+				=> VoidMethodWith4ParametersCallCount++;
 
-			public virtual void MyVoidMethodWith5Parameters(int p1, int p2, int p3, int p4, int p5)
-				=> MyVoidMethodWith5ParametersCallCount++;
+			public virtual void VoidMethodWith5Parameters(int p1, int p2, int p3, int p4, int p5)
+				=> VoidMethodWith5ParametersCallCount++;
 
-			public virtual int MyReturnMethodWithoutParameters()
-				=> MyReturnMethodWithoutParametersCallCount++;
+			public virtual int ReturnMethodWithoutParameters()
+				=> ReturnMethodWithoutParametersCallCount++;
 
-			public virtual int MyReturnMethodWith1Parameter(int p1)
-				=> MyReturnMethodWith1ParameterCallCount++;
+			public virtual int ReturnMethodWith1Parameter(int p1)
+				=> ReturnMethodWith1ParameterCallCount++;
 
-			public virtual int MyReturnMethodWith2Parameters(int p1, int p2)
-				=> MyReturnMethodWith2ParametersCallCount++;
+			public virtual int ReturnMethodWith2Parameters(int p1, int p2)
+				=> ReturnMethodWith2ParametersCallCount++;
 
-			public virtual int MyReturnMethodWith3Parameters(int p1, int p2, int p3)
-				=> MyReturnMethodWith3ParametersCallCount++;
+			public virtual int ReturnMethodWith3Parameters(int p1, int p2, int p3)
+				=> ReturnMethodWith3ParametersCallCount++;
 
-			public virtual int MyReturnMethodWith4Parameters(int p1, int p2, int p3, int p4)
-				=> MyReturnMethodWith4ParametersCallCount++;
+			public virtual int ReturnMethodWith4Parameters(int p1, int p2, int p3, int p4)
+				=> ReturnMethodWith4ParametersCallCount++;
 
-			public virtual int MyReturnMethodWith5Parameters(int p1, int p2, int p3, int p4, int p5)
-				=> MyReturnMethodWith5ParametersCallCount++;
+			public virtual int ReturnMethodWith5Parameters(int p1, int p2, int p3, int p4, int p5)
+				=> ReturnMethodWith5ParametersCallCount++;
 
-			public virtual int MyMethodReturning2() => 2;
+			public virtual int MethodReturning2() => 2;
 		}
 	}
 }

@@ -6,43 +6,43 @@ public sealed partial class ProtectedMockTests
 	public async Task Event_ShouldSupportRaisingAndVerification()
 	{
 		int callCount = 0;
-		MyProtectedClass sut = MyProtectedClass.CreateMock();
-		MyProtectedClass.MyEventHandler handler = (_, _) => callCount++;
+		ChocolateRecipe sut = ChocolateRecipe.CreateMock();
+		ChocolateRecipe.RecipeChangedHandler handler = (_, _) => callCount++;
 
-		sut.RegisterEvent(handler);
-		sut.Mock.RaiseProtected.MyEvent(this, EventArgs.Empty);
+		sut.RegisterChanged(handler);
+		sut.Mock.RaiseProtected.Changed(this, EventArgs.Empty);
 
-		await That(sut.Mock.VerifyProtected.MyEvent.Subscribed()).Once();
-		await That(sut.Mock.VerifyProtected.MyEvent.Unsubscribed()).Never();
-		sut.UnregisterEvent(handler);
-		await That(sut.Mock.VerifyProtected.MyEvent.Unsubscribed()).Once();
+		await That(sut.Mock.VerifyProtected.Changed.Subscribed()).Once();
+		await That(sut.Mock.VerifyProtected.Changed.Unsubscribed()).Never();
+		sut.UnregisterChanged(handler);
+		await That(sut.Mock.VerifyProtected.Changed.Unsubscribed()).Once();
 		await That(callCount).IsEqualTo(1);
 	}
 
 	[Test]
 	public async Task Method_ShouldSupportSetupAndVerification()
 	{
-		MyProtectedClass sut = MyProtectedClass.CreateMock();
+		ChocolateRecipe sut = ChocolateRecipe.CreateMock();
 
-		sut.Mock.SetupProtected.MyProtectedMethod(It.IsAny<string>())
+		sut.Mock.SetupProtected.Prepare(It.IsAny<string>())
 			.Returns(v => $"Hello, {v}!");
 
-		string result = sut.InvokeMyProtectedMethod("foo");
+		string result = sut.InvokePrepare("foo");
 
-		await That(sut.Mock.VerifyProtected.MyProtectedMethod(It.Is("foo"))).Once();
+		await That(sut.Mock.VerifyProtected.Prepare(It.Is("foo"))).Once();
 		await That(result).IsEqualTo("Hello, foo!");
 	}
 
 	[Test]
 	public async Task Property_ShouldSupportSetupAndVerification()
 	{
-		MyProtectedClass sut = MyProtectedClass.CreateMock();
+		ChocolateRecipe sut = ChocolateRecipe.CreateMock();
 
-		sut.Mock.SetupProtected.MyProtectedProperty.InitializeWith(42);
+		sut.Mock.SetupProtected.SecretIngredients.InitializeWith(42);
 
-		int result = sut.GetMyProtectedProperty();
+		int result = sut.GetSecretIngredients();
 
-		await That(sut.Mock.VerifyProtected.MyProtectedProperty.Got()).Once();
+		await That(sut.Mock.VerifyProtected.SecretIngredients.Got()).Once();
 		await That(result).IsEqualTo(42);
 	}
 
@@ -50,11 +50,11 @@ public sealed partial class ProtectedMockTests
 	public async Task IndexerGetter_ShouldSupportSetupAndVerification()
 	{
 		int callCount = 0;
-		MyProtectedClass sut = MyProtectedClass.CreateMock();
+		ChocolateRecipe sut = ChocolateRecipe.CreateMock();
 
 		sut.Mock.SetupProtected[It.IsAny<int>()].InitializeWith(42).OnGet.Do(() => callCount++);
 
-		int result = sut.GetMyProtectedIndexer(3);
+		int result = sut.GetStep(3);
 
 		await That(sut.Mock.VerifyProtected[It.Is(3)].Got()).Once();
 		await That(result).IsEqualTo(42);
@@ -65,14 +65,14 @@ public sealed partial class ProtectedMockTests
 	public async Task IndexerSetter_ShouldSupportSetupAndVerification()
 	{
 		int callCount = 0;
-		MyProtectedClass sut = MyProtectedClass.CreateMock();
+		ChocolateRecipe sut = ChocolateRecipe.CreateMock();
 
 		sut.Mock.SetupProtected[It.IsAny<int>()].OnSet.Do(() => callCount++);
 
-		sut.SetMyProtectedIndexer(3, 4);
+		sut.SetStep(3, 4);
 
 		await That(sut.Mock.VerifyProtected[It.Is(3)].Set(It.Is(4))).Once();
-		await That(sut.GetMyProtectedIndexer(3)).IsEqualTo(4);
+		await That(sut.GetStep(3)).IsEqualTo(4);
 		await That(callCount).IsEqualTo(1);
 	}
 
@@ -94,11 +94,11 @@ public sealed partial class ProtectedMockTests
 	[Test]
 	public async Task Create_WithSetups_ShouldSupportProtectedMembers()
 	{
-		MyProtectedClass sut = MyProtectedClass.CreateMock(setup => setup.Protected.MyProtectedProperty.InitializeWith(42));
+		ChocolateRecipe sut = ChocolateRecipe.CreateMock(setup => setup.Protected.SecretIngredients.InitializeWith(42));
 
-		int result = sut.GetMyProtectedProperty();
+		int result = sut.GetSecretIngredients();
 
-		await That(sut.Mock.VerifyProtected.MyProtectedProperty.Got()).Once();
+		await That(sut.Mock.VerifyProtected.SecretIngredients.Got()).Once();
 		await That(result).IsEqualTo(42);
 	}
 
@@ -113,34 +113,34 @@ public sealed partial class ProtectedMockTests
 
 #pragma warning disable CS0067 // Event is never used
 #pragma warning disable CA1070 // Do not declare event fields as virtual
-	public abstract class MyProtectedClass
+	public abstract class ChocolateRecipe
 	{
-		public delegate void MyEventHandler(object? sender, EventArgs e);
+		public delegate void RecipeChangedHandler(object? sender, EventArgs e);
 
-		protected virtual int MyProtectedProperty { get; set; }
+		protected virtual int SecretIngredients { get; set; }
 
-		protected abstract int this[int key] { get; set; }
+		protected abstract int this[int step] { get; set; }
 
-		protected virtual event MyEventHandler? MyEvent;
-		protected abstract string MyProtectedMethod(string input);
+		protected virtual event RecipeChangedHandler? Changed;
+		protected abstract string Prepare(string ingredient);
 
-		public int GetMyProtectedProperty()
-			=> MyProtectedProperty;
+		public int GetSecretIngredients()
+			=> SecretIngredients;
 
-		public int GetMyProtectedIndexer(int key)
-			=> this[key];
+		public int GetStep(int step)
+			=> this[step];
 
-		public void SetMyProtectedIndexer(int key, int value)
-			=> this[key] = value;
+		public void SetStep(int step, int value)
+			=> this[step] = value;
 
-		public string InvokeMyProtectedMethod(string input)
-			=> MyProtectedMethod(input);
+		public string InvokePrepare(string ingredient)
+			=> Prepare(ingredient);
 
-		public void RegisterEvent(MyEventHandler callback)
-			=> MyEvent += callback;
+		public void RegisterChanged(RecipeChangedHandler callback)
+			=> Changed += callback;
 
-		public void UnregisterEvent(MyEventHandler callback)
-			=> MyEvent -= callback;
+		public void UnregisterChanged(RecipeChangedHandler callback)
+			=> Changed -= callback;
 	}
 #pragma warning restore CA1070 // Do not declare event fields as virtual
 #pragma warning restore CS0067 // Event is never used

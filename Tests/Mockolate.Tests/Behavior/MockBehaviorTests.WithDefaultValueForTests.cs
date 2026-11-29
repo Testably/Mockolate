@@ -8,95 +8,95 @@ public sealed partial class MockBehaviorTests
 		public async Task WithMultipleTypedFactories_ShouldSupportAll()
 		{
 			MockBehavior behavior = MockBehavior.Default
-				.WithDefaultValueFor(() => new MySpecialValue(5))
-				.WithDefaultValueFor(() => new MyInheritedSpecialValue(6, 7));
+				.WithDefaultValueFor(() => new ChocolatePrice(5))
+				.WithDefaultValueFor(() => new DiscountedChocolatePrice(6, 7));
 
-			IMyServiceForMySpecialValue mockWithBehavior
-				= IMyServiceForMySpecialValue.CreateMock(behavior);
+			IChocolatePriceList mockWithBehavior
+				= IChocolatePriceList.CreateMock(behavior);
 
-			await That(mockWithBehavior.Value.Value).IsEqualTo(5);
-			await That(mockWithBehavior.InheritedValue)
-				.Whose(x => x.Value, it => it.IsEqualTo(6)).And
-				.Whose(x => x.OtherValue, it => it.IsEqualTo(7));
+			await That(mockWithBehavior.Price.Cents).IsEqualTo(5);
+			await That(mockWithBehavior.DiscountedPrice)
+				.Whose(x => x.Cents, it => it.IsEqualTo(6)).And
+				.Whose(x => x.Discount, it => it.IsEqualTo(7));
 		}
 
 		[Test]
 		public async Task WithExplicitDefaultValueFactory_ShouldApplyThisFactory()
 		{
 			DefaultValueFactory defaultValueFactory = new(
-				t => typeof(MySpecialValue).IsAssignableFrom(t),
-				(_, _) => new MyInheritedSpecialValue(6, 7));
+				t => typeof(ChocolatePrice).IsAssignableFrom(t),
+				(_, _) => new DiscountedChocolatePrice(6, 7));
 			MockBehavior behavior = MockBehavior.Default
 				.WithDefaultValueFor(defaultValueFactory);
 
-			IMyServiceForMySpecialValue mockWithBehavior
-				= IMyServiceForMySpecialValue.CreateMock(behavior);
+			IChocolatePriceList mockWithBehavior
+				= IChocolatePriceList.CreateMock(behavior);
 
-			await That(mockWithBehavior.Value.Value).IsEqualTo(6);
-			await That(mockWithBehavior.InheritedValue)
-				.Whose(x => x.Value, it => it.IsEqualTo(6)).And
-				.Whose(x => x.OtherValue, it => it.IsEqualTo(7));
+			await That(mockWithBehavior.Price.Cents).IsEqualTo(6);
+			await That(mockWithBehavior.DiscountedPrice)
+				.Whose(x => x.Cents, it => it.IsEqualTo(6)).And
+				.Whose(x => x.Discount, it => it.IsEqualTo(7));
 		}
 
 		[Test]
 		public async Task WithTypedFactory_ShouldRequireExactTypeMatch()
 		{
 			MockBehavior behavior1 = MockBehavior.Default
-				.WithDefaultValueFor(() => new MySpecialValue(5));
+				.WithDefaultValueFor(() => new ChocolatePrice(5));
 			MockBehavior behavior2 = MockBehavior.Default
-				.WithDefaultValueFor(() => new MyInheritedSpecialValue(6, 7));
+				.WithDefaultValueFor(() => new DiscountedChocolatePrice(6, 7));
 
-			IMyServiceForMySpecialValue mockWithBehavior1
-				= IMyServiceForMySpecialValue.CreateMock(behavior1);
-			IMyServiceForMySpecialValue mockWithBehavior2
-				= IMyServiceForMySpecialValue.CreateMock(behavior2);
+			IChocolatePriceList mockWithBehavior1
+				= IChocolatePriceList.CreateMock(behavior1);
+			IChocolatePriceList mockWithBehavior2
+				= IChocolatePriceList.CreateMock(behavior2);
 
-			await That(mockWithBehavior1.InheritedValue).IsNull();
-			await That(mockWithBehavior1.Value.Value).IsEqualTo(5);
-			await That(mockWithBehavior2.InheritedValue)
-				.Whose(x => x.Value, it => it.IsEqualTo(6)).And
-				.Whose(x => x.OtherValue, it => it.IsEqualTo(7));
-			await That(mockWithBehavior2.Value).IsNull();
+			await That(mockWithBehavior1.DiscountedPrice).IsNull();
+			await That(mockWithBehavior1.Price.Cents).IsEqualTo(5);
+			await That(mockWithBehavior2.DiscountedPrice)
+				.Whose(x => x.Cents, it => it.IsEqualTo(6)).And
+				.Whose(x => x.Discount, it => it.IsEqualTo(7));
+			await That(mockWithBehavior2.Price).IsNull();
 		}
 
 		[Test]
 		public async Task WithTypedFactory_ShouldUseDefaultValueFactoryFromBehavior()
 		{
 			MockBehavior behavior = MockBehavior.Default
-				.WithDefaultValueFor(() => new MySpecialValue(5));
+				.WithDefaultValueFor(() => new ChocolatePrice(5));
 
-			IMyServiceForMySpecialValue mockWithDefaultBehavior
-				= IMyServiceForMySpecialValue.CreateMock();
-			IMyServiceForMySpecialValue mockWithCustomBehavior
-				= IMyServiceForMySpecialValue.CreateMock(behavior);
+			IChocolatePriceList mockWithDefaultBehavior
+				= IChocolatePriceList.CreateMock();
+			IChocolatePriceList mockWithCustomBehavior
+				= IChocolatePriceList.CreateMock(behavior);
 
-			await That(mockWithDefaultBehavior.Value).IsNull();
-			await That(mockWithCustomBehavior.Value.Value).IsEqualTo(5);
+			await That(mockWithDefaultBehavior.Price).IsNull();
+			await That(mockWithCustomBehavior.Price.Cents).IsEqualTo(5);
 		}
 
 		[Test]
 		public async Task MethodWithParameters_WithoutFactory_ShouldReturnDefaultValues()
 		{
-			IMyServiceWithParameters mock = IMyServiceWithParameters.CreateMock();
+			IChocolateRecipeBook mock = IChocolateRecipeBook.CreateMock();
 
-			await That(mock.GetNumber("foo", 1)).IsEqualTo(0);
-			await That(mock.GetText("foo", 1)).IsEqualTo("");
-			await That(mock.GetValue("foo", 1)).IsNull();
+			await That(mock.GetAmount("foo", 1)).IsEqualTo(0);
+			await That(mock.GetName("foo", 1)).IsEqualTo("");
+			await That(mock.GetPrice("foo", 1)).IsNull();
 		}
 
 		[Test]
 		public async Task MethodWithParameters_WithTypedFactory_ShouldOnlyApplyToTheExactType()
 		{
 			MockBehavior behavior = MockBehavior.Default
-				.WithDefaultValueFor(() => new MySpecialValue(5))
+				.WithDefaultValueFor(() => new ChocolatePrice(5))
 				.WithDefaultValueFor(() => 42);
 
-			IMyServiceWithParameters mock = IMyServiceWithParameters.CreateMock(behavior);
+			IChocolateRecipeBook mock = IChocolateRecipeBook.CreateMock(behavior);
 
-			await That(mock.GetValue("foo", 1).Value).IsEqualTo(5);
-			await That(mock.GetNumber("foo", 1)).IsEqualTo(42);
-			await That(mock.GetText("foo", 1)).IsEqualTo("");
-			await That(mock.GetFlag("foo", 1)).IsFalse();
+			await That(mock.GetPrice("foo", 1).Cents).IsEqualTo(5);
+			await That(mock.GetAmount("foo", 1)).IsEqualTo(42);
+			await That(mock.GetName("foo", 1)).IsEqualTo("");
+			await That(mock.IsVegan("foo", 1)).IsFalse();
 		}
 
 		[Test]
@@ -116,9 +116,9 @@ public sealed partial class MockBehaviorTests
 					return 42;
 				});
 			MockBehavior behavior = MockBehavior.Default.WithDefaultValueFor(defaultValueFactory);
-			IMyServiceWithParameters mock = IMyServiceWithParameters.CreateMock(behavior);
+			IChocolateRecipeBook mock = IChocolateRecipeBook.CreateMock(behavior);
 
-			int result = mock.GetNumber("foo", 1);
+			int result = mock.GetAmount("foo", 1);
 
 			await That(result).IsEqualTo(42);
 			await That(receivedParameters).IsEqualTo(["foo", 1,]);
@@ -131,9 +131,9 @@ public sealed partial class MockBehaviorTests
 		{
 			MyDefaultValueGenerator generator = new();
 			MockBehavior behavior = MockBehavior.Default.WithDefaultValueGenerator(generator);
-			IMyServiceWithParameters mock = IMyServiceWithParameters.CreateMock(behavior);
+			IChocolateRecipeBook mock = IChocolateRecipeBook.CreateMock(behavior);
 
-			bool result = mock.GetFlag("foo", 1);
+			bool result = mock.IsVegan("foo", 1);
 
 			await That(result).IsTrue();
 			await That(generator.ReceivedParameters).IsEqualTo(["foo", 1,]);
@@ -146,10 +146,10 @@ public sealed partial class MockBehaviorTests
 			MockBehavior behavior = MockBehavior.Default
 				.WithDefaultValueFor(() => 42)
 				.WithDefaultValueGenerator(generator);
-			IMyServiceWithParameters mock = IMyServiceWithParameters.CreateMock(behavior);
+			IChocolateRecipeBook mock = IChocolateRecipeBook.CreateMock(behavior);
 
-			await That(mock.GetNumber("foo", 1)).IsEqualTo(42);
-			await That(mock.GetFlag("foo", 1)).IsTrue();
+			await That(mock.GetAmount("foo", 1)).IsEqualTo(42);
+			await That(mock.IsVegan("foo", 1)).IsTrue();
 		}
 
 		private sealed class MyDefaultValueGenerator : IDefaultValueGenerator
@@ -163,28 +163,28 @@ public sealed partial class MockBehaviorTests
 			}
 		}
 
-		internal interface IMyServiceWithParameters
+		internal interface IChocolateRecipeBook
 		{
-			int GetNumber(string text, int number);
-			string GetText(string text, int number);
-			bool GetFlag(string text, int number);
-			MySpecialValue GetValue(string text, int number);
+			int GetAmount(string type, int batch);
+			string GetName(string type, int batch);
+			bool IsVegan(string type, int batch);
+			ChocolatePrice GetPrice(string type, int batch);
 		}
 
-		internal class MySpecialValue(int value)
+		internal class ChocolatePrice(int cents)
 		{
-			public int Value { get; } = value;
+			public int Cents { get; } = cents;
 		}
 
-		internal class MyInheritedSpecialValue(int value, int otherValue) : MySpecialValue(value)
+		internal class DiscountedChocolatePrice(int cents, int discount) : ChocolatePrice(cents)
 		{
-			public int OtherValue { get; } = otherValue;
+			public int Discount { get; } = discount;
 		}
 
-		internal interface IMyServiceForMySpecialValue
+		internal interface IChocolatePriceList
 		{
-			MySpecialValue Value { get; }
-			MyInheritedSpecialValue InheritedValue { get; }
+			ChocolatePrice Price { get; }
+			DiscountedChocolatePrice DiscountedPrice { get; }
 		}
 	}
 }

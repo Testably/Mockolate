@@ -17,11 +17,11 @@ public sealed partial class ItTests
 		public async Task Exclusive_ShouldMatchWhenTheValueIsStrictlyBetweenTheBounds(int minimum, int maximum,
 			bool expectFound)
 		{
-			IMyServiceWithNullable sut = IMyServiceWithNullable.CreateMock();
+			IChocolateScale sut = IChocolateScale.CreateMock();
 
-			sut.DoSomethingWithInt(5);
+			sut.WeighInt(5);
 
-			await That(sut.Mock.Verify.DoSomethingWithInt(It.IsInRange(minimum, maximum).Exclusive()))
+			await That(sut.Mock.Verify.WeighInt(It.IsInRange(minimum, maximum).Exclusive()))
 				.Exactly(expectFound ? 1 : 0);
 		}
 
@@ -36,13 +36,13 @@ public sealed partial class ItTests
 		public async Task Inclusive_WhenCalledAfterExclusive_ShouldMatchWhenTheValueIsWithinTheBounds(int minimum, int maximum,
 			bool expectFound)
 		{
-			IMyServiceWithNullable sut = IMyServiceWithNullable.CreateMock();
+			IChocolateScale sut = IChocolateScale.CreateMock();
 			It.IInRangeParameter<int> range = It.IsInRange(minimum, maximum);
 			range.Exclusive();
 
-			sut.DoSomethingWithInt(5);
+			sut.WeighInt(5);
 
-			await That(sut.Mock.Verify.DoSomethingWithInt(range.Inclusive()))
+			await That(sut.Mock.Verify.WeighInt(range.Inclusive()))
 				.Exactly(expectFound ? 1 : 0);
 		}
 
@@ -56,11 +56,11 @@ public sealed partial class ItTests
 		[Arguments(6, 7, false)]
 		public async Task ShouldMatchWhenTheValueIsWithinTheBounds(int minimum, int maximum, bool expectFound)
 		{
-			IMyServiceWithNullable sut = IMyServiceWithNullable.CreateMock();
+			IChocolateScale sut = IChocolateScale.CreateMock();
 
-			sut.DoSomethingWithInt(5);
+			sut.WeighInt(5);
 
-			await That(sut.Mock.Verify.DoSomethingWithInt(It.IsInRange(minimum, maximum)))
+			await That(sut.Mock.Verify.WeighInt(It.IsInRange(minimum, maximum)))
 				.Exactly(expectFound ? 1 : 0);
 		}
 

@@ -21,12 +21,12 @@ public sealed partial class ItTests
 		[Arguments(true, 0)]
 		public async Task ShouldMatchWhenFalse(bool value, int expectedCount)
 		{
-			IMyServiceWithNullable sut = IMyServiceWithNullable.CreateMock();
-			sut.Mock.Setup.DoSomething(null, It.IsFalse());
+			IChocolateScale sut = IChocolateScale.CreateMock();
+			sut.Mock.Setup.Weigh(null, It.IsFalse());
 
-			sut.DoSomething(null, value);
+			sut.Weigh(null, value);
 
-			await That(sut.Mock.Verify.DoSomething(null, It.IsFalse())).Exactly(expectedCount);
+			await That(sut.Mock.Verify.Weigh(null, It.IsFalse())).Exactly(expectedCount);
 		}
 
 		[Test]
