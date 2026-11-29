@@ -600,6 +600,34 @@ public sealed partial class AutoMockRowTests
 		await That(counts).IsEqualTo([expected,]);
 	}
 
+#if NET8_0_OR_GREATER
+	[Test]
+	[Arguments(nameof(FromCountingProvider), 3)]
+	[Arguments(nameof(FromProviderCountingNone), -1)]
+	[Arguments(nameof(FromProviderCountingSingle), 0)]
+	[Arguments(nameof(FromTypedSingleProvider), 0)]
+	[Arguments(nameof(FromTypedObjectProvider), -1)]
+	[Arguments(nameof(FromTypedCollectionProvider), 2)]
+	public async Task GetCases_WithCountValues_ShouldUseItsCount(string methodName, int expected)
+	{
+		AutoMockRow.GetCases(GetParameters(methodName), 0, out int[] counts);
+
+		await That(counts).IsEqualTo([expected,]);
+	}
+
+	[Test]
+	public async Task GetValueFrom_WithCountValues_ShouldCheckTheProvidedValuesAgainstItsCount()
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromCountingProvider))[0], 1, 3)!;
+
+		void Act()
+			=> valueFrom();
+
+		await That(Act).Throws<MockException>()
+			.WithMessage("The value provider 'Mockolate.TUnit.Tests.AutoMockRowTests+CountingAttribute' returned 2 values for the parameter 'value', but 3 when the test cases were created.");
+	}
+#endif
+
 	[Test]
 	public async Task GetValueFrom_WithValueProviderCollection_ShouldReturnTheElementAtThePosition()
 	{
@@ -917,6 +945,67 @@ public sealed partial class AutoMockRowTests
 	private static int[] SingleNumber => [42,];
 
 	private static IEnumerable<int> DeclaredWider => new[] { 1, 2, };
+#if NET8_0_OR_GREATER
+
+	private static void FromCountingProvider([Counting(3)] int value)
+	{
+	}
+
+	private static void FromProviderCountingNone([Counting(0)] int value)
+	{
+	}
+
+	private static void FromProviderCountingSingle([Counting(null)] int value)
+	{
+	}
+
+	private static void FromTypedSingleProvider([TypedSingle] int value)
+	{
+	}
+
+	private static void FromTypedObjectProvider([TypedObject] int value)
+	{
+	}
+
+	private static void FromTypedCollectionProvider([TypedCollection] int value)
+	{
+	}
+
+	/// <summary>
+	///     Counts without creating the values; <see cref="ProvideValue" /> returns two values.
+	/// </summary>
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class CountingAttribute(object? count) : Attribute, IParameterValueProvider
+	{
+		public object? ProvideValue(ParameterInfo parameter) => new[] { 1, 2, };
+
+		public int? CountValues(ParameterInfo parameter) => (int?)count;
+	}
+
+	/// <summary>
+	///     Provides an <see langword="int" />, which cannot be a collection, so Mockolate does not call it to count.
+	/// </summary>
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class TypedSingleAttribute : Attribute, IParameterValueProvider<int>
+	{
+		public int ProvideValue(ParameterInfo parameter) => throw new InvalidOperationException("must not be called");
+	}
+
+	/// <summary>
+	///     Provides an <see langword="object" />, which may be a collection, so Mockolate calls it to count.
+	/// </summary>
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class TypedObjectAttribute : Attribute, IParameterValueProvider<object>
+	{
+		public object ProvideValue(ParameterInfo parameter) => throw new InvalidOperationException("called to count");
+	}
+
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class TypedCollectionAttribute : Attribute, IParameterValueProvider<int[]>
+	{
+		public int[] ProvideValue(ParameterInfo parameter) => [1, 2,];
+	}
+#endif
 
 	[AttributeUsage(AttributeTargets.Parameter)]
 	internal sealed class ThrowingAttribute : Attribute, IParameterValueProvider

@@ -215,35 +215,16 @@ namespace Mockolate.Integrations
 		/// </summary>
 		/// <remarks>
 		///     A test case reads the value again: with <c>-1</c>, it takes a single value or a collection of one element, and
-		///     reports why the collection cannot be read otherwise. A value provider whose
-		///     <see cref="global::Mockolate.ProvidesValuesForAttribute">ProvidesValuesForAttribute</see> declares no collection that the parameter cannot take
-		///     is not called here. A parameter of a type parameter of the test method takes one value, because it may take the
+		///     reports why the collection cannot be read otherwise. A value provider counts its values with
+		///     <c>CountValues</c>. A parameter of a type parameter of the test method takes one value, because it may take the
 		///     collection once the test framework constructs the method.
 		/// </remarks>
 		private static int GetValueCount(global::System.Reflection.ParameterInfo parameter)
 		{
-			global::System.Func<object?> read;
+			object? source;
 			try
 			{
-				switch (GetValueSource(parameter))
-				{
-					case global::Mockolate.IParameterValueProvider provider when !MayProvideCollection(provider, parameter):
-						return 0;
-					case global::Mockolate.IParameterValueProvider provider:
-						read = () => provider.ProvideValue(parameter);
-						break;
-					case ValueFromParameterAttribute valueFrom:
-						global::System.Reflection.MemberInfo member = GetValueMember(parameter, valueFrom);
-						if (!IsCollection(parameter, member))
-						{
-							return 0;
-						}
-
-						read = () => ReadMember(member);
-						break;
-					default:
-						return 0;
-				}
+				source = GetValueSource(parameter);
 			}
 			catch (global::System.Exception)
 			{
@@ -258,84 +239,51 @@ namespace Mockolate.Integrations
 
 			try
 			{
-				object? value = read();
-				if (value is null)
+				int? count;
+				switch (source)
 				{
-					// The collection may not exist yet, e.g. before a one-time setup.
-					return -1;
+					case global::Mockolate.IParameterValueProvider provider:
+#if NET8_0_OR_GREATER
+						count = provider.CountValues(parameter);
+#else
+						count = global::Mockolate.Internals.ParameterValueCounter.CountValues(provider, parameter);
+#endif
+						break;
+					case ValueFromParameterAttribute valueFrom:
+						global::System.Reflection.MemberInfo member;
+						try
+						{
+							member = GetValueMember(parameter, valueFrom);
+						}
+						catch (global::Mockolate.Exceptions.MockException)
+						{
+							// The test case reports the invalid [ValueFrom].
+							return 0;
+						}
+
+						if (!IsCollection(parameter, member))
+						{
+							return 0;
+						}
+
+						// A null collection may not exist yet, e.g. before a one-time setup.
+						count = ReadMember(member) is { } value ? global::Mockolate.Internals.ParameterValueCounter.Count(value, parameter) : -1;
+						break;
+					default:
+						return 0;
 				}
 
-				if (!IsCollectionValue(parameter, value))
+				return count switch
 				{
-					return 0;
-				}
-
-				int count = 0;
-				foreach (object? _ in (global::System.Collections.IEnumerable)value!)
-				{
-					count++;
-				}
-
-				return count > 0 ? count : -1;
+					null => 0,
+					> 0 => count.Value,
+					_ => -1,
+				};
 			}
 			catch (global::System.Exception)
 			{
 				return -1;
 			}
-		}
-
-		/// <summary>
-		///     Whether the <paramref name="provider" /> may return a collection that the <paramref name="parameter" /> cannot
-		///     take: it declares no types with <see cref="global::Mockolate.ProvidesValuesForAttribute">ProvidesValuesForAttribute</see>, or one of them is
-		///     such a collection.
-		/// </summary>
-		private static bool MayProvideCollection(global::Mockolate.IParameterValueProvider provider,
-			global::System.Reflection.ParameterInfo parameter)
-		{
-			object[] attributes = provider.GetType().GetCustomAttributes(typeof(global::Mockolate.ProvidesValuesForAttribute), true);
-			if (attributes.Length == 0 || ((global::Mockolate.ProvidesValuesForAttribute)attributes[0]).Types is not { Length: > 0, } types)
-			{
-				return true;
-			}
-
-			return global::System.Array.Exists(types, type => type is not null &&
-			                                                  typeof(global::System.Collections.IEnumerable).IsAssignableFrom(type) &&
-			                                                  !CanTake(parameter.ParameterType, type));
-		}
-
-		/// <summary>
-		///     Whether the <paramref name="parameterType" /> can take a value of the <paramref name="type" />. A generic type
-		///     definition such as <c>List&lt;&gt;</c> stands for its constructed types, so it fits <see langword="object" /> and
-		///     a constructed type of itself or of one of its base classes, but not of an interface, whose lookup trimming
-		///     does not support.
-		/// </summary>
-		private static bool CanTake(global::System.Type parameterType, global::System.Type type)
-		{
-			if (!type.IsGenericTypeDefinition)
-			{
-				return parameterType.IsAssignableFrom(type);
-			}
-
-			if (parameterType == typeof(object))
-			{
-				return true;
-			}
-
-			if (!parameterType.IsGenericType)
-			{
-				return false;
-			}
-
-			global::System.Type definition = parameterType.GetGenericTypeDefinition();
-			for (global::System.Type? candidate = type; candidate is not null; candidate = candidate.BaseType)
-			{
-				if (candidate.IsGenericType && candidate.GetGenericTypeDefinition() == definition)
-				{
-					return true;
-				}
-			}
-
-			return false;
 		}
 
 		/// <summary>

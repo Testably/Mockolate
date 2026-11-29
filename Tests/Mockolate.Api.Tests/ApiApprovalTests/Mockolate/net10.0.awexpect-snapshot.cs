@@ -97,6 +97,7 @@ namespace Mockolate
     }
     public interface IParameterValueProvider
     {
+        int? CountValues(System.Reflection.ParameterInfo parameter) { }
         object? ProvideValue(System.Reflection.ParameterInfo parameter);
     }
     public interface IParameterValueProvider<out T> : Mockolate.IParameterValueProvider

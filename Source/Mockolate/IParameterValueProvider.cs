@@ -23,6 +23,26 @@ public interface IParameterValueProvider
 	/// <param name="parameter">The test parameter, whose <see cref="ParameterInfo.ParameterType" /> the value must be assignable to.</param>
 	/// <returns>The value of the test parameter, or a collection of its values, one test case for each.</returns>
 	object? ProvideValue(ParameterInfo parameter);
+#if NET8_0_OR_GREATER
+
+	/// <summary>
+	///     Counts the values that <see cref="ProvideValue(ParameterInfo)" /> returns for the <paramref name="parameter" />
+	///     when Mockolate creates the test cases, one test case for each.
+	/// </summary>
+	/// <remarks>
+	///     By default, it calls <see cref="ProvideValue(ParameterInfo)" /> and counts the elements of a returned collection
+	///     that the parameter cannot take, unless the <see cref="ProvidesValuesForAttribute" /> of the attribute declares no
+	///     such collection type. Implement it to count without creating the values. Each test case checks that
+	///     <see cref="ProvideValue(ParameterInfo)" /> then returns this number of values.
+	/// </remarks>
+	/// <param name="parameter">The test parameter.</param>
+	/// <returns>
+	///     The number of values, or <see langword="null" /> when <see cref="ProvideValue(ParameterInfo)" /> returns one
+	///     value. <c>0</c> fails the test case, unless the provider then returns one value.
+	/// </returns>
+	int? CountValues(ParameterInfo parameter)
+		=> Internals.ParameterValueCounter.CountValues(this, parameter);
+#endif
 }
 #if NET8_0_OR_GREATER
 
@@ -49,5 +69,16 @@ public interface IParameterValueProvider<out T> : IParameterValueProvider
 
 	/// <inheritdoc />
 	object? IParameterValueProvider.ProvideValue(ParameterInfo parameter) => ProvideValue(parameter);
+
+	/// <inheritdoc />
+	/// <remarks>
+	///     By default, a <typeparamref name="T" /> that cannot be a collection which the parameter cannot take provides one
+	///     value without a call to <see cref="ProvideValue(ParameterInfo)" />; otherwise, it counts like
+	///     <see cref="IParameterValueProvider.CountValues(ParameterInfo)" />.
+	/// </remarks>
+	int? IParameterValueProvider.CountValues(ParameterInfo parameter)
+		=> Internals.ParameterValueCounter.MayBeCollection(typeof(T), parameter)
+			? Internals.ParameterValueCounter.CountValues(this, parameter)
+			: null;
 }
 #endif
