@@ -30,9 +30,10 @@ internal static partial class SourceTemplates
 			                         			}
 
 			                         			global::System.Array.Resize(ref parameters, parameterCount);
+			                         			int[] counts = new int[parameterCount];
 			                         			int[][] cases = Arguments.Length > parameterCount
 			                         				? new[] { new int[parameterCount], }
-			                         				: global::Mockolate.Integrations.AutoMockRow.GetCases(parameters, Arguments.Length);
+			                         				: global::Mockolate.Integrations.AutoMockRow.GetCases(parameters, Arguments.Length, out counts);
 			                         			foreach (int[] positions in cases)
 			                         			{
 			                         				global::NUnit.Framework.Internal.TestCaseParameters testCase;
@@ -53,12 +54,12 @@ internal static partial class SourceTemplates
 			                         				global::NUnit.Framework.Internal.TestMethod test =
 			                         					new global::NUnit.Framework.Internal.Builders.NUnitTestCaseBuilder().BuildTestMethod(method, suite, testCase);
 			                         				test.Name = global::Mockolate.Integrations.AutoMockRow.GetDisplayName(method.Name, Arguments, parameters,
-			                         					positions);
+			                         					positions, counts);
 			                         				test.FullName = $"{suite?.FullName ?? method.TypeInfo.FullName}.{test.Name}";
 			                         				// A test case that is not runnable has no arguments with NUnit before 3.13, and shares an empty array otherwise.
 			                         				if (test.Arguments is { Length: > 0, } reservedArguments)
 			                         				{
-			                         					TestCases.Add(reservedArguments, new TestCase(Arguments, positions));
+			                         					TestCases.Add(reservedArguments, new TestCase(Arguments, positions, counts));
 			                         				}
 
 			                         				yield return test;
@@ -98,19 +99,21 @@ internal static partial class SourceTemplates
 			                         				global::System.Reflection.ParameterInfo[] parameters = testMethod.Method.MethodInfo.GetParameters();
 			                         				global::System.Array.Resize(ref parameters, testMethod.Arguments.Length);
 			                         				object?[] given = testCase.Given;
-			                         				object?[] values = CreateArguments(parameters, given, testCase.Positions);
+			                         				object?[] values = CreateArguments(parameters, given, testCase.Positions, testCase.Counts);
 			                         				// The given arguments keep the conversions of NUnit.
 			                         				global::System.Array.Copy(values, given.Length, testMethod.Arguments, given.Length, values.Length - given.Length);
 			                         			}
 			                         		}
 
 			                         		/// <summary>
-			                         		///     The given arguments and the positions of the values of the parameters of a test case.
+			                         		///     The given arguments, the positions of the values of the parameters of a test case, and the numbers of elements
+			                         		///     of their collections.
 			                         		/// </summary>
-			                         		private sealed class TestCase(object?[] given, int[] positions)
+			                         		private sealed class TestCase(object?[] given, int[] positions, int[] counts)
 			                         		{
 			                         			public object?[] Given { get; } = given;
 			                         			public int[] Positions { get; } = positions;
+			                         			public int[] Counts { get; } = counts;
 			                         		}
 
 			                         		private sealed class CreateArgumentsTestMethodCommand(global::NUnit.Framework.Internal.TestMethod testMethod)

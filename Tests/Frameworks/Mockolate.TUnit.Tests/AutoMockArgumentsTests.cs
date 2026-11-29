@@ -424,6 +424,24 @@ public sealed class AutoMockArgumentsTests
 
 	[Test]
 	[AutoMockArguments]
+	public async Task ValueProvider_WithCollection_ShouldRunOneTestCaseForEachElement([OneOf(2, 4)] int retries,
+		OptionalArgumentsService sut, IOrderRepository repository)
+	{
+		ProviderCases.Add((retries, repository));
+
+		await That(sut.Retries).IsEqualTo(retries).Because("the element is shared by name");
+	}
+
+	[Test]
+	[DependsOn(nameof(ValueProvider_WithCollection_ShouldRunOneTestCaseForEachElement))]
+	public async Task ValueProvider_WithCollection_ShouldCreateNewMocksForEachTestCase()
+	{
+		await That(ProviderCases.Select(testCase => testCase.Retries)).IsEqualTo([2, 4,]).InAnyOrder();
+		await That(ProviderCases.Select(testCase => testCase.Repository).Distinct().Count()).IsEqualTo(2);
+	}
+
+	[Test]
+	[AutoMockArguments]
 	public async Task ValueFrom_WithCollection_ShouldShareTheElementByName([ValueFrom(nameof(Retries))] int retries,
 		OptionalArgumentsService sut)
 		=> await That(sut.Retries).IsEqualTo(retries);
@@ -477,6 +495,8 @@ public sealed class AutoMockArgumentsTests
 	}
 
 	private static readonly ConcurrentBag<(int Percentage, string ProductCode, IChocolateStock Stock)> ValueFromCases = new();
+
+	private static readonly ConcurrentBag<(int Retries, IOrderRepository Repository)> ProviderCases = new();
 
 	private static DiscountRule[] Rules =>
 	[

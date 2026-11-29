@@ -161,7 +161,7 @@ private static Discount TenPercentOffDark => new() { Type = "Dark", Percentage =
 - The class under test receives the value like a parameter that Mockolate creates. Combine it with [`[NotShared]`](#keep-a-mock-out-of-the-class-under-test) to keep it from the class under test, or with [`[AsDefault]`](#return-the-same-instance-from-every-mock) to let the mocks return it.
 - The values of the attribute still fill the first parameters, so a `[ValueFrom]` parameter comes after them.
 
-The [Mockolate0013](10-analyzers.md#mockolate0013) analyzer reports a member that does not exist, is not static, is a field that is not constant or has a type that is not assignable to the parameter.
+The [Mockolate0013](10-analyzers.md#mockolate0013) analyzer reports a member that does not exist, is not static, is a field that is not constant or has a type that is not assignable to the parameter, unless it is a collection of elements that are, as described below.
 
 ### Run a test case for each element
 
@@ -188,8 +188,10 @@ private static decimal[] Prices => [20m, 4.5m];
 ```
 
 - The four test cases are named after the index of each element, e.g. `GetPrice_ShouldApplyEachDiscount(discount: Discounts[1], price: Prices[0])` with NUnit and MSTest; TUnit and xUnit describe the values themselves.
-- Mockolate reads the member when the test cases are created to count its elements, and again in each test case, so that a property that creates the elements gives each test case new instances. The member must return the same number of elements each time.
-- A parameter that can take the collection itself, such as an `int[]` or `IEnumerable<int>` parameter for an `int[]` member, gets the whole collection in one test case.
+- Mockolate reads the member when the test cases are created to count its elements, and again in each test case, so that a property that creates the elements gives each test case new instances. The member must return a finite collection with the same number of elements each time, or the test cases fail. A member that throws or returns no elements when the test cases are created runs one test case, which reports it.
+- MSTest and xUnit create the values of all test cases together, so an element that the parameter cannot take fails all of them; NUnit and TUnit only fail its test case.
+- A parameter that can take the collection itself, such as an `int[]` or `IEnumerable<int>` parameter for an `int[]` member, gets the whole collection in one test case. So does a parameter that can take the value the member returns, e.g. a `List<int>` parameter for an `IEnumerable<int>` member that returns a list, and a parameter of a type parameter of a generic test method.
+- A `string` is a collection of `char`, so a `char` parameter runs a test case for each character of a `string` member.
 - A member of an element type that is not assignable to the parameter is reported by [Mockolate0013](10-analyzers.md#mockolate0013).
 
 ## Provide a value with an attribute
@@ -216,11 +218,37 @@ public async Task GetPrice_ShouldApplyTheDiscount(ChocolateCashier sut, IChocola
 }
 ```
 
-- Mockolate calls the attribute once per test case. The class under test receives the value like a `[ValueFrom]` value, so [`[NotShared]`](#keep-a-mock-out-of-the-class-under-test) and [`[AsDefault]`](#return-the-same-instance-from-every-mock) work the same way.
+- Mockolate calls the attribute once per test case, and also when it creates the test cases. The class under test receives the value like a `[ValueFrom]` value, so [`[NotShared]`](#keep-a-mock-out-of-the-class-under-test) and [`[AsDefault]`](#return-the-same-instance-from-every-mock) work the same way.
 - `[ProvidesValuesFor]` declares the types of the values. It is optional, but without it the analyzer cannot check the parameter type. An attribute that serves several types lists them all, e.g. `[ProvidesValuesFor(typeof(int), typeof(long))]`, and an open generic type such as `typeof(List<>)` stands for all of its constructed types.
 - A parameter has at most one value provider or `[ValueFrom]`, and the values of `[AutoMockArguments]` still fill the first parameters.
 
-The [Mockolate0014](10-analyzers.md#mockolate0014) analyzer reports a parameter whose type cannot hold any of the declared types, a parameter with more than one value provider, and a value provider on a `[Deferred]` parameter or on a parameter that gets a value of `[AutoMockArguments]`.
+### Provide several values
+
+When the attribute returns a collection that the parameter cannot take, each element is one test case, like for [`[ValueFrom]`](#run-a-test-case-for-each-element). So an attribute for inline values takes a few lines:
+
+```csharp
+[AttributeUsage(AttributeTargets.Parameter)]
+public sealed class ValuesAttribute(params object?[] values) : Attribute, IParameterValueProvider
+{
+    public object? ProvideValue(ParameterInfo parameter) => values;
+}
+
+[Test]
+[AutoMockArguments]
+public async Task Buy_ShouldDispenseEachType(VendingMachine sut, IChocolateDispenser dispenser,
+    [Values("Dark", "Milk", "White")] string type)
+{
+    sut.Buy(type, 1);
+
+    await That(dispenser.Mock.Verify.Dispense(type, 1)).Once();
+}
+```
+
+- Mockolate also calls the attribute when it creates the test cases, to count the elements, and then once per test case. The attribute must return the same number of elements each time. If it throws when the test cases are created, its test case gets one value and reports the exception.
+- Pick a name that does not clash with an attribute of your test framework, e.g. NUnit's `[Values]`.
+- The rules for [`[ValueFrom]` collections](#run-a-test-case-for-each-element) apply, e.g. for test names and for parameters that can take the collection itself.
+
+The [Mockolate0014](10-analyzers.md#mockolate0014) analyzer reports a parameter whose type cannot hold any of the declared types or of the elements of a declared collection type, a parameter with more than one value provider, and a value provider on a `[Deferred]` parameter or on a parameter that gets a value of `[AutoMockArguments]`.
 
 ## Keep a mock out of the class under test
 

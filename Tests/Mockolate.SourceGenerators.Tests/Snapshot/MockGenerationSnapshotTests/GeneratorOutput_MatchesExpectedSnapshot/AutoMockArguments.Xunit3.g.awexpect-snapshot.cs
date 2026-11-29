@@ -59,7 +59,7 @@ namespace Mockolate.Integrations.Xunit
 
 		// The attribute is generated into every test assembly, next to the code that creates the parameters.
 		private static object?[] CreateArguments(global::System.Reflection.ParameterInfo[] parameters, object?[] arguments,
-			int[] positions)
+			int[] positions, int[] counts)
 			=> new global::Mockolate.Integrations.AutoMockRow(typeof(AutoMockArgumentsAttribute).Assembly,
 				global::System.Array.ConvertAll(parameters, parameter => parameter.ParameterType),
 				global::System.Array.ConvertAll(parameters, parameter => parameter.Name ?? ""),
@@ -68,7 +68,7 @@ namespace Mockolate.Integrations.Xunit
 				index => global::System.Reflection.CustomAttributeExtensions.IsDefined(parameters[index],
 					typeof(global::Mockolate.Integrations.DeferredParameterAttribute), false),
 				index => global::Mockolate.Integrations.AutoMockRow.GetAsDefaultTypes(parameters[index]),
-				index => global::Mockolate.Integrations.AutoMockRow.GetValueFrom(parameters[index], positions[index]),
+				index => global::Mockolate.Integrations.AutoMockRow.GetValueFrom(parameters[index], positions[index], counts[index]),
 				arguments, DefaultBehavior?.Invoke()).Create();
 
 		/// <inheritdoc />
@@ -76,10 +76,10 @@ namespace Mockolate.Integrations.Xunit
 			global::System.Reflection.MethodInfo testMethod, global::Xunit.Sdk.DisposalTracker disposalTracker)
 		{
 			global::System.Reflection.ParameterInfo[] parameters = testMethod.GetParameters();
-			int[][] cases = global::Mockolate.Integrations.AutoMockRow.GetCases(parameters, Arguments.Length);
+			int[][] cases = global::Mockolate.Integrations.AutoMockRow.GetCases(parameters, Arguments.Length, out int[] counts);
 			// Like xUnit's InlineData, each row takes every setting of the attribute that the version of xUnit knows.
 			return new global::System.Threading.Tasks.ValueTask<global::System.Collections.Generic.IReadOnlyCollection<global::Xunit.ITheoryDataRow>>(
-				global::System.Array.ConvertAll(cases, positions => ConvertDataRow(CreateArguments(parameters, Arguments, positions))));
+				global::System.Array.ConvertAll(cases, positions => ConvertDataRow(CreateArguments(parameters, Arguments, positions, counts))));
 		}
 
 		/// <summary>

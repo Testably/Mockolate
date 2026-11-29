@@ -39,6 +39,12 @@ public class MockDataSourceAnalyzerTests
 	                                          public object? ProvideValue(System.Reflection.ParameterInfo parameter) => null;
 	                                      }
 
+	                                      [Mockolate.ProvidesValuesFor(typeof(int[]))]
+	                                      public sealed class NumbersAttribute : System.Attribute, Mockolate.IParameterValueProvider
+	                                      {
+	                                          public object? ProvideValue(System.Reflection.ParameterInfo parameter) => null;
+	                                      }
+
 	                                      [Mockolate.ProvidesValuesFor(typeof(System.Collections.Generic.List<>))]
 	                                      public sealed class ListsAttribute : System.Attribute, Mockolate.IParameterValueProvider
 	                                      {
@@ -822,10 +828,21 @@ public class MockDataSourceAnalyzerTests
 			          [Data]
 			          public void Test([ValueFrom(nameof(Numbers))] int a, [ValueFrom(nameof(Deps))] IDep b,
 			              [ValueFrom(nameof(Numbers))] int[] c, [ValueFrom(nameof(Numbers))] object d,
-			              [ValueFrom(nameof(Numbers))] int? e) { }
+			              [ValueFrom(nameof(Numbers))] int? e, [ValueFrom(nameof(Untyped))] int f, [ValueFrom(nameof(Grid))] int g,
+			              [ValueFrom(nameof(Both))] string h) { }
 
 			          private static int[] Numbers => [1,];
+			          private static System.Collections.ArrayList Untyped => new() { 1, };
+			          private static int[,] Grid => new int[1, 1];
+			          private static TwoEnumerables Both => new();
 			          private static System.Collections.Generic.List<IDep> Deps => [];
+			      }
+
+			      public sealed class TwoEnumerables : System.Collections.Generic.IEnumerable<int>, System.Collections.Generic.IEnumerable<string>
+			      {
+			          System.Collections.Generic.IEnumerator<int> System.Collections.Generic.IEnumerable<int>.GetEnumerator() => null!;
+			          System.Collections.Generic.IEnumerator<string> System.Collections.Generic.IEnumerable<string>.GetEnumerator() => null!;
+			          System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => null!;
 			      }
 
 			      {{DataAttribute}}
@@ -884,7 +901,8 @@ public class MockDataSourceAnalyzerTests
 			              [Lists] System.Collections.Generic.List<int> i,
 			              [Lists] System.Collections.Generic.IEnumerable<string> j, [Lists] object k,
 			              [NoTypes] IDep l, [NullTypes] IDep m,
-			              [Pairs] System.Collections.Generic.KeyValuePair<string, int>? n, [Pairs] dynamic o) { }
+			              [Pairs] System.Collections.Generic.KeyValuePair<string, int>? n, [Pairs] dynamic o,
+			              [Numbers] int p, [Numbers] int[] q) { }
 
 			          [Data]
 			          public void Generic<T>([Max] T value, [Max] System.Collections.Generic.List<T> values) { }

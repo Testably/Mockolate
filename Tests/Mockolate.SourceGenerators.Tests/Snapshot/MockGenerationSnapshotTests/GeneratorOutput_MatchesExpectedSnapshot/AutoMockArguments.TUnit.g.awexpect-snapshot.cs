@@ -71,7 +71,7 @@ namespace Mockolate.Integrations.TUnit
 			// Only a parameter that could be shared needs its reflection info, which older versions of TUnit can lack.
 			int[][] cases = global::Mockolate.Integrations.AutoMockRow.GetCases(
 				global::System.Array.ConvertAll(parameters, parameter => (global::System.Reflection.ParameterInfo?)parameter.ReflectionInfo),
-				Arguments.Length);
+				Arguments.Length, out int[] counts);
 			foreach (int[] positions in cases)
 			{
 				yield return () => new global::Mockolate.Integrations.AutoMockRow(assembly, types, names,
@@ -85,7 +85,7 @@ namespace Mockolate.Integrations.TUnit
 						? global::Mockolate.Integrations.AutoMockRow.GetAsDefaultTypes(reflectionInfo)
 						: null,
 					index => parameters[index].ReflectionInfo is { } reflectionInfo
-						? global::Mockolate.Integrations.AutoMockRow.GetValueFrom(reflectionInfo, positions[index])
+						? global::Mockolate.Integrations.AutoMockRow.GetValueFrom(reflectionInfo, positions[index], counts[index])
 						: null,
 					Arguments, DefaultBehavior?.Invoke()).Create();
 			}

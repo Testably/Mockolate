@@ -202,7 +202,6 @@ public sealed class AutoMockArgumentsTests
 			.WithMessage("AutoMockArguments has 2 arguments, but the test method has only 1 parameters.");
 	}
 
-	// The test project folds its data sources, like the documentation recommends, so every attempt gets new mocks.
 	[TestMethod]
 	[AutoMockArguments]
 	public async Task ValueFrom_WithCollections_ShouldRunANamedTestCaseForEachCombination(
@@ -215,6 +214,19 @@ public sealed class AutoMockArgumentsTests
 			$"{nameof(ValueFrom_WithCollections_ShouldRunANamedTestCaseForEachCombination)}(percentage: Percentages[{(percentage == 1 ? 0 : 1)}], rule: Rules[{index}])");
 	}
 
+	[TestMethod]
+	public async Task ValueFrom_WithCollections_ShouldReturnARowForEachCombination()
+	{
+		MethodInfo method = typeof(AutoMockArgumentsTests).GetMethod(
+			nameof(ValueFrom_WithCollections_ShouldRunANamedTestCaseForEachCombination))!;
+
+		List<object?[]> rows = new AutoMockArgumentsAttribute().GetData(method).ToList();
+
+		await That(rows.Select(row => ((int)row[0]!, ((DiscountRule)row[1]!).ProductCode))).IsEqualTo([
+			(1, "Dark"), (1, "Milk"), (3, "Dark"), (3, "Milk"),
+		]);
+	}
+
 	private static int[] Percentages => [1, 3,];
 
 	private static DiscountRule[] Rules =>
@@ -223,6 +235,7 @@ public sealed class AutoMockArgumentsTests
 		new() { ProductCode = "Milk", Percentage = 20m, },
 	];
 
+	// The test project folds its data sources, like the documentation recommends, so every attempt gets new mocks.
 	[TestMethod]
 	[Retry(2)]
 	[AutoMockArguments]

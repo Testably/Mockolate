@@ -115,6 +115,18 @@ public sealed class AutoMockArgumentsTests
 		await That(sut.Rule).IsSameAs(rule);
 		await That(TestContext.CurrentContext.Test.Name).IsEqualTo(
 			$"{nameof(ValueFrom_WithCollections_ShouldRunANamedTestCaseForEachCombination)}(percentage: Percentages[{(percentage == 1 ? 0 : 1)}], rule: Rules[{index}])");
+		await That(TestExecutionContext.CurrentContext.CurrentTest.Parent!.Tests.Count(test =>
+				test.Name.StartsWith($"{nameof(ValueFrom_WithCollections_ShouldRunANamedTestCaseForEachCombination)}(", StringComparison.Ordinal)))
+			.IsEqualTo(4);
+	}
+
+	[AutoMockArguments]
+	public async Task ValueProvider_WithCollection_ShouldRunANamedTestCaseForEachElement([OneOf(2, 4)] int retries,
+		OptionalArgumentsService sut)
+	{
+		await That(sut.Retries).IsEqualTo(retries);
+		await That(TestContext.CurrentContext.Test.Name).IsEqualTo(
+			$"{nameof(ValueProvider_WithCollection_ShouldRunANamedTestCaseForEachElement)}(retries: OneOf[{(retries == 2 ? 0 : 1)}])");
 	}
 
 	[AutoMockArguments(5)]

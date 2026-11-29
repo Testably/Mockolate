@@ -9,7 +9,7 @@ internal static partial class SourceTemplates
 	private const string ParameterInfoArguments = """
 	                                              		// The attribute is generated into every test assembly, next to the code that creates the parameters.
 	                                              		private static object?[] CreateArguments(global::System.Reflection.ParameterInfo[] parameters, object?[] arguments,
-	                                              			int[] positions)
+	                                              			int[] positions, int[] counts)
 	                                              			=> new global::Mockolate.Integrations.AutoMockRow(typeof(AutoMockArgumentsAttribute).Assembly,
 	                                              				global::System.Array.ConvertAll(parameters, parameter => parameter.ParameterType),
 	                                              				global::System.Array.ConvertAll(parameters, parameter => parameter.Name ?? ""),
@@ -18,7 +18,7 @@ internal static partial class SourceTemplates
 	                                              				index => global::System.Reflection.CustomAttributeExtensions.IsDefined(parameters[index],
 	                                              					typeof(global::Mockolate.Integrations.DeferredParameterAttribute), false),
 	                                              				index => global::Mockolate.Integrations.AutoMockRow.GetAsDefaultTypes(parameters[index]),
-	                                              				index => global::Mockolate.Integrations.AutoMockRow.GetValueFrom(parameters[index], positions[index]),
+	                                              				index => global::Mockolate.Integrations.AutoMockRow.GetValueFrom(parameters[index], positions[index], counts[index]),
 	                                              				arguments, DefaultBehavior?.Invoke()).Create();
 
 
@@ -204,15 +204,18 @@ internal static partial class SourceTemplates
 
 		                              		/// <summary>
 		                              		///     The positions of the values of the <paramref name="parameters" /> in each test case: every combination of
-		                              		///     the values of the <see cref="ValueFromParameterAttribute" /> parameters after the given arguments. A
-		                              		///     parameter without reflection info has one value.
+		                              		///     the elements of the collections of the value provider and <see cref="ValueFromParameterAttribute" /> parameters
+		                              		///     after the given arguments, with the
+		                              		///     <paramref name="counts" /> of their elements, which are <c>0</c> for a parameter with one value. A parameter
+		                              		///     without reflection info has one value.
 		                              		/// </summary>
-		                              		public static int[][] GetCases(global::System.Reflection.ParameterInfo?[] parameters, int givenCount)
+		                              		public static int[][] GetCases(global::System.Reflection.ParameterInfo?[] parameters, int givenCount,
+		                              			out int[] counts)
 		                              		{
-		                              			int[] counts = new int[parameters.Length];
+		                              			counts = new int[parameters.Length];
 		                              			for (int index = 0; index < parameters.Length; index++)
 		                              			{
-		                              				counts[index] = index >= givenCount && parameters[index] is { } parameter ? GetValueCount(parameter) : 1;
+		                              				counts[index] = index >= givenCount && parameters[index] is { } parameter ? GetValueCount(parameter) : 0;
 		                              			}
 
 		                              			global::System.Collections.Generic.List<int[]> cases = new();
@@ -221,7 +224,7 @@ internal static partial class SourceTemplates
 		                              			{
 		                              				cases.Add((int[])positions.Clone());
 		                              				int position = positions.Length - 1;
-		                              				while (position >= 0 && ++positions[position] == counts[position])
+		                              				while (position >= 0 && ++positions[position] >= counts[position])
 		                              				{
 		                              					positions[position] = 0;
 		                              					position--;
@@ -235,103 +238,160 @@ internal static partial class SourceTemplates
 		                              		}
 
 		                              		/// <summary>
-		                              		///     The number of values of the <paramref name="parameter" />: the elements of the collection that the member
-		                              		///     of its <see cref="ValueFromParameterAttribute" /> returns, and otherwise one.
+		                              		///     The number of elements of the collection that the value provider or the member of the
+		                              		///     <see cref="ValueFromParameterAttribute" /> of the <paramref name="parameter" /> returns, or <c>0</c> when the
+		                              		///     parameter takes one value.
 		                              		/// </summary>
 		                              		/// <remarks>
-		                              		///     A member that cannot be used counts as one value, so that the test case reports why.
+		                              		///     A [ValueFrom] collection that cannot be read counts as one element, so that its test case reads it again and
+		                              		///     reports why it fails, or that it returns another number of elements; a value provider that throws provides one
+		                              		///     value. A parameter of a type parameter of the test method takes one value, because it may take the collection
+		                              		///     once the test framework constructs the method.
 		                              		/// </remarks>
 		                              		private static int GetValueCount(global::System.Reflection.ParameterInfo parameter)
 		                              		{
+		                              			object? source;
+		                              			global::System.Func<object?> read;
 		                              			try
 		                              			{
-		                              				if (GetValueSource(parameter) is not ValueFromParameterAttribute valueFrom)
+		                              				source = GetValueSource(parameter);
+		                              				switch (source)
 		                              				{
-		                              					return 1;
+		                              					case global::Mockolate.IParameterValueProvider provider:
+		                              						read = () => provider.ProvideValue(parameter);
+		                              						break;
+		                              					case ValueFromParameterAttribute valueFrom:
+		                              						global::System.Reflection.MemberInfo member = GetValueMember(parameter, valueFrom);
+		                              						if (!IsCollection(parameter, member))
+		                              						{
+		                              							return 0;
+		                              						}
+
+		                              						read = () => ReadMember(member);
+		                              						break;
+		                              					default:
+		                              						return 0;
+		                              				}
+		                              			}
+		                              			catch (global::Mockolate.Exceptions.MockException)
+		                              			{
+		                              				// The test case reports the invalid value source.
+		                              				return 0;
+		                              			}
+
+		                              			if (parameter.ParameterType.ContainsGenericParameters)
+		                              			{
+		                              				return 0;
+		                              			}
+
+		                              			try
+		                              			{
+		                              				object? value = read();
+		                              				if (!IsCollectionValue(parameter, value))
+		                              				{
+		                              					return 0;
 		                              				}
 
-		                              				global::System.Reflection.MemberInfo member = GetValueMember(parameter, valueFrom);
 		                              				int count = 0;
-		                              				if (IsCollection(parameter, member) && ReadMember(member) is global::System.Collections.IEnumerable elements)
+		                              				foreach (object? _ in (global::System.Collections.IEnumerable)value!)
 		                              				{
-		                              					foreach (object? _ in elements)
-		                              					{
-		                              						count++;
-		                              					}
+		                              					count++;
 		                              				}
 
 		                              				return global::System.Math.Max(count, 1);
 		                              			}
 		                              			catch (global::System.Exception)
 		                              			{
-		                              				return 1;
+		                              				return source is ValueFromParameterAttribute ? 1 : 0;
 		                              			}
 		                              		}
 
 		                              		/// <summary>
-		                              		///     Calls the <see cref="global::Mockolate.IParameterValueProvider" /> attribute of the <paramref name="parameter" />,
-		                              		///     or takes the value at the <paramref name="position" /> of its <see cref="ValueFromParameterAttribute" />: the
-		                              		///     constant, static property or parameterless static method of the test class that it names, or an element of the
-		                              		///     collection that it returns. <see langword="null" /> when the parameter has neither.
+		                              		///     The value of the <see cref="global::Mockolate.IParameterValueProvider" /> attribute of the
+		                              		///     <paramref name="parameter" />, or of the constant, static property or parameterless static method of the test
+		                              		///     class that its <see cref="ValueFromParameterAttribute" /> names, or the element at the <paramref name="position" />
+		                              		///     of the collection that either returns. <see langword="null" /> when the parameter has neither.
 		                              		/// </summary>
+		                              		/// <param name="parameter">The test parameter.</param>
+		                              		/// <param name="position">The position of the element of the collection in the test case.</param>
+		                              		/// <param name="count">
+		                              		///     The number of elements of the collection when the test cases were created, <c>0</c> when the parameter takes
+		                              		///     one value, or <c>-1</c> to decide by the value that is returned.
+		                              		/// </param>
 		                              		public static global::System.Func<object?>? GetValueFrom(global::System.Reflection.ParameterInfo parameter,
-		                              			int position = 0)
+		                              			int position = 0, int count = -1)
 		                              		{
-		                              			object? source = GetValueSource(parameter);
-		                              			if (source is global::Mockolate.IParameterValueProvider provider)
+		                              			global::System.Func<object?> read;
+		                              			string source;
+		                              			string label;
+		                              			switch (GetValueSource(parameter))
 		                              			{
-		                              				return () =>
-		                              				{
-		                              					object? value = provider.ProvideValue(parameter);
-		                              					if (value is null && parameter.ParameterType.IsValueType &&
-		                              					    global::System.Nullable.GetUnderlyingType(parameter.ParameterType) is null)
+		                              				case global::Mockolate.IParameterValueProvider provider:
+		                              					read = () => provider.ProvideValue(parameter);
+		                              					source = $"value provider '{provider.GetType()}'";
+		                              					label = "parameter";
+		                              					break;
+		                              				case ValueFromParameterAttribute valueFrom:
+		                              					global::System.Reflection.MemberInfo member = GetValueMember(parameter, valueFrom);
+		                              					read = () => ReadMember(member);
+		                              					source = $"member '{valueFrom.MemberName}' of '{parameter.Member.DeclaringType}'";
+		                              					label = "[ValueFrom] parameter";
+		                              					if (!IsCollection(parameter, member))
 		                              					{
-		                              						throw new global::Mockolate.Exceptions.MockException(
-		                              							$"The value provider '{provider.GetType()}' returned null for the parameter '{parameter.Name}' of the value type '{parameter.ParameterType}'.");
+		                              						count = 0;
 		                              					}
 
-		                              					if (value is not null && !parameter.ParameterType.IsInstanceOfType(value))
-		                              					{
-		                              						throw new global::Mockolate.Exceptions.MockException(
-		                              							$"The value provider '{provider.GetType()}' returned a '{value.GetType()}', which is not assignable to the parameter '{parameter.Name}' of type '{parameter.ParameterType}'.");
-		                              					}
-
-		                              					return value;
-		                              				};
+		                              					break;
+		                              				default:
+		                              					return null;
 		                              			}
 
-		                              			if (source is not ValueFromParameterAttribute valueFrom)
+		                              			if (count == 0)
 		                              			{
-		                              				return null;
-		                              			}
-
-		                              			global::System.Reflection.MemberInfo member = GetValueMember(parameter, valueFrom);
-		                              			string description = $"The member '{valueFrom.MemberName}' of '{parameter.Member.DeclaringType}'";
-		                              			if (!IsCollection(parameter, member))
-		                              			{
-		                              				return () => CheckValue(parameter, ReadMember(member), $"{description} returned");
+		                              				return () => CheckValue(parameter, read(), $"The {source} returned", label);
 		                              			}
 
 		                              			// The collection is read again in each test case, so that the test case gets new instances.
 		                              			return () =>
 		                              			{
-		                              				int index = 0;
-		                              				if (ReadMember(member) is global::System.Collections.IEnumerable elements)
+		                              				object? value = read();
+		                              				if (count < 0 && !IsCollectionValue(parameter, value))
 		                              				{
-		                              					foreach (object? element in elements)
+		                              					return CheckValue(parameter, value, $"The {source} returned", label);
+		                              				}
+
+		                              				global::System.Collections.Generic.List<object?> elements = new();
+		                              				if (value is global::System.Collections.IEnumerable enumerable)
+		                              				{
+		                              					foreach (object? element in enumerable)
 		                              					{
-		                              						if (index++ == position)
-		                              						{
-		                              							return CheckValue(parameter, element, $"The element at index {position} of the member '{valueFrom.MemberName}' of '{parameter.Member.DeclaringType}' is");
-		                              						}
+		                              						elements.Add(element);
 		                              					}
 		                              				}
 
-		                              				throw new global::Mockolate.Exceptions.MockException(index == 0
-		                              					? $"{description} returned no values for the [ValueFrom] parameter '{parameter.Name}'."
-		                              					: $"{description} returned fewer values for the [ValueFrom] parameter '{parameter.Name}' than when the test cases were created.");
+		                              				if (elements.Count == 0)
+		                              				{
+		                              					throw new global::Mockolate.Exceptions.MockException(
+		                              						$"The {source} returned no values for the {label} '{parameter.Name}'.");
+		                              				}
+
+		                              				// A test case would otherwise miss elements, or get the same one as another test case.
+		                              				if (count > 0 ? elements.Count != count : position >= elements.Count)
+		                              				{
+		                              					throw new global::Mockolate.Exceptions.MockException(
+		                              						$"The {source} returned {elements.Count} values for the {label} '{parameter.Name}', but {(count > 0 ? $"{count}" : $"at least {position + 1}")} when the test cases were created.");
+		                              				}
+
+		                              				return CheckValue(parameter, elements[position], $"The element at index {position} of the {source} is", label);
 		                              			};
 		                              		}
+
+		                              		/// <summary>
+		                              		///     Whether the <paramref name="value" /> is a collection of values of the <paramref name="parameter" />, which it
+		                              		///     cannot take itself.
+		                              		/// </summary>
+		                              		private static bool IsCollectionValue(global::System.Reflection.ParameterInfo parameter, object? value)
+		                              			=> value is global::System.Collections.IEnumerable && !parameter.ParameterType.IsInstanceOfType(value);
 
 		                              		/// <summary>
 		                              		///     The <see cref="global::Mockolate.IParameterValueProvider" /> or <see cref="ValueFromParameterAttribute" /> of the
@@ -406,14 +466,15 @@ internal static partial class SourceTemplates
 		                              			}
 		                              		}
 
-		                              		private static object? CheckValue(global::System.Reflection.ParameterInfo parameter, object? value, string description)
+		                              		private static object? CheckValue(global::System.Reflection.ParameterInfo parameter, object? value, string description,
+		                              			string label)
 		                              		{
 		                              			if (value is null
 		                              				    ? parameter.ParameterType.IsValueType && global::System.Nullable.GetUnderlyingType(parameter.ParameterType) is null
 		                              				    : !parameter.ParameterType.IsInstanceOfType(value))
 		                              			{
 		                              				throw new global::Mockolate.Exceptions.MockException(
-		                              					$"{description} {(value is null ? "null" : $"a '{value.GetType()}'")}, which is not assignable to the [ValueFrom] parameter '{parameter.Name}' of type '{parameter.ParameterType}'.");
+		                              					$"{description} {(value is null ? "null" : $"a '{value.GetType()}'")}, which is not assignable to the {label} '{parameter.Name}' of type '{parameter.ParameterType}'.");
 		                              			}
 
 		                              			return value;
@@ -475,37 +536,31 @@ internal static partial class SourceTemplates
 
 		                              #if MOCKOLATE_NUNIT || MOCKOLATE_MSTEST
 		                              		/// <summary>
-		                              		///     The name of a test case. It contains the given arguments and, for a <see cref="ValueFromParameterAttribute" />
-		                              		///     parameter whose member returns a collection, the index of its element, but no created value, because
-		                              		///     formatting a mock would call its members before the test starts.
+		                              		///     The name of a test case. It contains the given arguments and, for a parameter whose value provider or
+		                              		///     <see cref="ValueFromParameterAttribute" /> member returns a collection, the index of its element, but no created
+		                              		///     value, because formatting a mock would call its members before the test starts.
 		                              		/// </summary>
 		                              		public static string GetDisplayName(string name, object?[] arguments,
-		                              			global::System.Reflection.ParameterInfo[] parameters, int[]? positions)
+		                              			global::System.Reflection.ParameterInfo[] parameters, int[]? positions, int[]? counts)
 		                              		{
 		                              			global::System.Collections.Generic.List<string> items = new(global::System.Array.ConvertAll(arguments, FormatValue));
-		                              			for (int index = arguments.Length; positions is not null && index < parameters.Length; index++)
+		                              			for (int index = arguments.Length; positions is not null && counts is not null && index < parameters.Length; index++)
 		                              			{
-		                              				object? source;
-		                              				try
-		                              				{
-		                              					source = GetValueSource(parameters[index]);
-		                              				}
-		                              				catch (global::Mockolate.Exceptions.MockException)
-		                              				{
-		                              					// The test case reports the parameter with several value sources.
-		                              					continue;
-		                              				}
-
-		                              				if (source is not ValueFromParameterAttribute valueFrom)
+		                              				// Only a parameter with a collection has a count, so it has a single value source.
+		                              				if (counts[index] == 0)
 		                              				{
 		                              					continue;
 		                              				}
 
-		                              				if (FindValueMember(parameters[index].Member.DeclaringType, valueFrom.MemberName) is { } member &&
-		                              				    IsCollection(parameters[index], member))
+		                              				string source = GetValueSource(parameters[index]) switch
 		                              				{
-		                              					items.Add($"{parameters[index].Name}: {valueFrom.MemberName}[{positions[index]}]");
-		                              				}
+		                              					ValueFromParameterAttribute valueFrom => valueFrom.MemberName,
+		                              					{ } provider when provider.GetType().Name.EndsWith("Attribute", global::System.StringComparison.Ordinal)
+		                              						=> provider.GetType().Name.Substring(0, provider.GetType().Name.Length - "Attribute".Length),
+		                              					{ } provider => provider.GetType().Name,
+		                              					_ => "",
+		                              				};
+		                              				items.Add($"{parameters[index].Name}: {source}[{positions[index]}]");
 		                              			}
 
 		                              			return items.Count == 0 ? name : $"{name}({string.Join(", ", items)})";

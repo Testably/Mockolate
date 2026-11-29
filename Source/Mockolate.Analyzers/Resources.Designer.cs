@@ -717,7 +717,7 @@ namespace Mockolate.Analyzers {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to An attribute that implements IParameterValueProvider provides the value of a test parameter. When the attribute declares the types of its values with [ProvidesValuesFor], one of them must be assignable to the parameter. A parameter can have only one value provider or [ValueFrom]. A given argument of the attribute replaces the value, and a [Deferred] marker contradicts it..
+        ///   Looks up a localized string similar to An attribute that implements IParameterValueProvider provides the value of a test parameter. When the attribute declares the types of its values with [ProvidesValuesFor], one of them, or the element type of a collection type among them, must be assignable to the parameter. A parameter can have only one value provider or [ValueFrom]. A given argument of the attribute replaces the value, and a [Deferred] marker contradicts it..
         /// </summary>
         internal static string Mockolate0014Description {
             get {
