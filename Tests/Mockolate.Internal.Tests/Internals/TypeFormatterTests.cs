@@ -12,7 +12,7 @@ public sealed partial class TypeFormatterTests
 	[Test]
 	public async Task GenericArguments_ShouldFormatToName()
 	{
-		MethodInfo methodInfo = GetType().GetMethod(nameof(MyMethod), BindingFlags.NonPublic | BindingFlags.Static)!;
+		MethodInfo methodInfo = GetType().GetMethod(nameof(Method), BindingFlags.NonPublic | BindingFlags.Static)!;
 		Type type = methodInfo.GetGenericArguments().First();
 
 		string result = type.FormatType();
@@ -23,17 +23,17 @@ public sealed partial class TypeFormatterTests
 	[Test]
 	public async Task NestedType_ShouldIncludeDeclaringType()
 	{
-		Type type = typeof(MyType);
+		Type type = typeof(ChocolateBar);
 
 		string result = type.FormatType();
 
-		await That(result).IsEqualTo("TypeFormatterTests.MyType");
+		await That(result).IsEqualTo("TypeFormatterTests.ChocolateBar");
 	}
 
 	[Test]
 	public async Task ShouldFormatVoid()
 	{
-		MethodInfo methodInfo = GetType().GetMethod(nameof(MyMethod), BindingFlags.NonPublic | BindingFlags.Static)!;
+		MethodInfo methodInfo = GetType().GetMethod(nameof(Method), BindingFlags.NonPublic | BindingFlags.Static)!;
 		Type type = methodInfo.ReturnType;
 
 		string result = type.FormatType();
@@ -48,8 +48,8 @@ public sealed partial class TypeFormatterTests
 	[Arguments(typeof(List<string>[]))]
 	[Arguments(typeof(Dictionary<string, List<int?>>))]
 	[Arguments(typeof((int, string)))]
-	[Arguments(typeof(MyType))]
-	[Arguments(typeof(MyGeneric<MyType>))]
+	[Arguments(typeof(ChocolateBar))]
+	[Arguments(typeof(ChocolateBox<ChocolateBar>))]
 	public async Task FormatTypeNames_ShouldMatchFormatType(Type type)
 	{
 		string result = TypeFormatter.FormatTypeNames(type.ToString());
@@ -92,11 +92,11 @@ public sealed partial class TypeFormatterTests
 		yield return (new PropertySetup<Dictionary<int, string>>(registry, "Foo").ToString(), "Dictionary<int, string> Foo");
 	}
 
-	private class MyType;
+	private class ChocolateBar;
 
 	// ReSharper disable once UnusedTypeParameter
-	private class MyGeneric<T>;
+	private class ChocolateBox<T>;
 
 	// ReSharper disable once UnusedTypeParameter
-	private static void MyMethod<T>() { }
+	private static void Method<T>() { }
 }

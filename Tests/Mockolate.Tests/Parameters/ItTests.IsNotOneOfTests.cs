@@ -28,15 +28,15 @@ public sealed partial class ItTests
 		[Test]
 		public async Task ShouldSupportCovarianceInSetup()
 		{
-			IMyServiceIsNotOneOf sut = IMyServiceIsNotOneOf.CreateMock();
-			MyBaseIsNotOneOf value1 = new MyImplementationIsNotOneOf();
-			MyBaseIsNotOneOf value2 = new MyImplementationIsNotOneOf();
-			MyBaseIsNotOneOf other = new MyOtherImplementationIsNotOneOf();
-			sut.Mock.Setup.DoSomething(It.IsNotOneOf(value1, value2))
+			IBonbonTaster sut = IBonbonTaster.CreateMock();
+			ChocolateBonbon value1 = new PralineBonbon();
+			ChocolateBonbon value2 = new PralineBonbon();
+			ChocolateBonbon other = new TruffleBonbon();
+			sut.Mock.Setup.Taste(It.IsNotOneOf(value1, value2))
 				.Returns(3);
 
-			int result1 = sut.DoSomething(other);
-			int result2 = sut.DoSomething(value1);
+			int result1 = sut.Taste(other);
+			int result2 = sut.Taste(value1);
 
 			await That(result1).IsEqualTo(3);
 			await That(result2).IsEqualTo(0);
@@ -45,16 +45,16 @@ public sealed partial class ItTests
 		[Test]
 		public async Task ShouldSupportCovarianceInVerify()
 		{
-			IMyServiceIsNotOneOf sut = IMyServiceIsNotOneOf.CreateMock();
-			MyImplementationIsNotOneOf value1 = new();
-			MyImplementationIsNotOneOf value2 = new();
-			MyImplementationIsNotOneOf other = new();
+			IBonbonTaster sut = IBonbonTaster.CreateMock();
+			PralineBonbon value1 = new();
+			PralineBonbon value2 = new();
+			PralineBonbon other = new();
 
-			sut.DoSomething(other);
+			sut.Taste(other);
 
-			await That(sut.Mock.Verify.DoSomething(It.IsNotOneOf(value1, value2))).Once()
+			await That(sut.Mock.Verify.Taste(It.IsNotOneOf(value1, value2))).Once()
 				.Because("'other' is not in [value1, value2]");
-			await That(sut.Mock.Verify.DoSomething(It.IsNotOneOf(other))).Never()
+			await That(sut.Mock.Verify.Taste(It.IsNotOneOf(other))).Never()
 				.Because("'other' IS in [other]");
 		}
 
@@ -94,7 +94,7 @@ public sealed partial class ItTests
 		[Test]
 		public async Task WhenTypeDoesNotMatch_ShouldReturnTrue()
 		{
-			MyFlavor flavor = MyFlavor.Dark;
+			ChocolateFlavor flavor = ChocolateFlavor.Dark;
 			IParameter<int> sut = It.IsNotOneOf(4, 5, 6);
 
 			bool result = sut.Matches(flavor);
@@ -161,15 +161,15 @@ public sealed partial class ItTests
 			await That(result).IsTrue();
 		}
 
-		public abstract class MyBaseIsNotOneOf;
+		public abstract class ChocolateBonbon;
 
-		public class MyImplementationIsNotOneOf : MyBaseIsNotOneOf;
+		public class PralineBonbon : ChocolateBonbon;
 
-		public class MyOtherImplementationIsNotOneOf : MyBaseIsNotOneOf;
+		public class TruffleBonbon : ChocolateBonbon;
 
-		public interface IMyServiceIsNotOneOf
+		public interface IBonbonTaster
 		{
-			int DoSomething(MyBaseIsNotOneOf value);
+			int Taste(ChocolateBonbon bonbon);
 		}
 	}
 }

@@ -89,14 +89,14 @@ public sealed partial class ItTests
 		await That(isCalled).IsEqualTo(5);
 	}
 
-	internal interface IMyServiceWithNullable
+	internal interface IChocolateScale
 	{
-		void DoSomething(int? value, bool flag);
-		void DoSomethingWithDouble(double value);
-		void DoSomethingWithInt(int value);
-		void DoSomethingWithLong(int value);
-		void DoSomethingWithNullableDouble(double? value);
-		void DoSomethingWithString(string value);
+		void Weigh(int? grams, bool tare);
+		void WeighDouble(double grams);
+		void WeighInt(int grams);
+		void WeighLong(int grams);
+		void WeighNullableDouble(double? grams);
+		void WeighString(string label);
 	}
 
 	internal class AllEqualComparer : IEqualityComparer<int>

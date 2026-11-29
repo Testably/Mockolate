@@ -9,7 +9,7 @@ public sealed partial class MockBehaviorTests
 		{
 			int invocationCount = 0;
 			IMockBehaviorAccess sut = MockBehavior.Default
-				.UseConstructorParametersFor<MyServiceWithMultipleConstructors>(() =>
+				.UseConstructorParametersFor<ChocolateBoxWithConstructors>(() =>
 				{
 					invocationCount++;
 					return [invocationCount,];
@@ -17,8 +17,8 @@ public sealed partial class MockBehaviorTests
 			object?[] expectedFirst = [1,];
 			object?[] expectedSecond = [2,];
 
-			sut.TryGetConstructorParameters<MyServiceWithMultipleConstructors>(out object?[]? first);
-			sut.TryGetConstructorParameters<MyServiceWithMultipleConstructors>(out object?[]? second);
+			sut.TryGetConstructorParameters<ChocolateBoxWithConstructors>(out object?[]? first);
+			sut.TryGetConstructorParameters<ChocolateBoxWithConstructors>(out object?[]? second);
 
 			await That(first).IsEqualTo(expectedFirst);
 			await That(second).IsEqualTo(expectedSecond);
@@ -29,7 +29,7 @@ public sealed partial class MockBehaviorTests
 		{
 			IMockBehaviorAccess sut = MockBehavior.Default;
 
-			bool result = sut.TryGetConstructorParameters<MyServiceWithMultipleConstructors>(out object?[]? parameters);
+			bool result = sut.TryGetConstructorParameters<ChocolateBoxWithConstructors>(out object?[]? parameters);
 
 			await That(result).IsFalse();
 			await That(parameters).IsNull();
@@ -39,9 +39,9 @@ public sealed partial class MockBehaviorTests
 		public async Task TryGetConstructorParameters_WhenRegisteredForBaseType_ShouldNotMatchDerivedType()
 		{
 			IMockBehaviorAccess sut = MockBehavior.Default
-				.UseConstructorParametersFor<MyBaseService>(1);
+				.UseConstructorParametersFor<ChocolateStore>(1);
 
-			bool result = sut.TryGetConstructorParameters<MyDerivedService>(out object?[]? parameters);
+			bool result = sut.TryGetConstructorParameters<ChocolateBoutique>(out object?[]? parameters);
 
 			await That(result).IsFalse();
 			await That(parameters).IsNull();
@@ -51,9 +51,9 @@ public sealed partial class MockBehaviorTests
 		public async Task TryGetConstructorParameters_WhenRegisteredForDerivedType_ShouldNotMatchBaseType()
 		{
 			IMockBehaviorAccess sut = MockBehavior.Default
-				.UseConstructorParametersFor<MyDerivedService>(1);
+				.UseConstructorParametersFor<ChocolateBoutique>(1);
 
-			bool result = sut.TryGetConstructorParameters<MyBaseService>(out object?[]? parameters);
+			bool result = sut.TryGetConstructorParameters<ChocolateStore>(out object?[]? parameters);
 
 			await That(result).IsFalse();
 			await That(parameters).IsNull();
@@ -63,9 +63,9 @@ public sealed partial class MockBehaviorTests
 		public async Task TryGetConstructorParameters_WhenRegisteredForDifferentType_ShouldReturnFalse()
 		{
 			IMockBehaviorAccess sut = MockBehavior.Default
-				.UseConstructorParametersFor<MyServiceWithMultipleConstructors>(5);
+				.UseConstructorParametersFor<ChocolateBoxWithConstructors>(5);
 
-			bool result = sut.TryGetConstructorParameters<MyOtherService>(out object?[]? parameters);
+			bool result = sut.TryGetConstructorParameters<ChocolateTemperer>(out object?[]? parameters);
 
 			await That(result).IsFalse();
 			await That(parameters).IsNull();
@@ -75,11 +75,11 @@ public sealed partial class MockBehaviorTests
 		public async Task TryGetConstructorParameters_WithMultipleFactoriesForSameType_ShouldReturnLatest()
 		{
 			IMockBehaviorAccess sut = MockBehavior.Default
-				.UseConstructorParametersFor<MyServiceWithMultipleConstructors>(() => [1,])
-				.UseConstructorParametersFor<MyServiceWithMultipleConstructors>(() => [2,]);
+				.UseConstructorParametersFor<ChocolateBoxWithConstructors>(() => [1,])
+				.UseConstructorParametersFor<ChocolateBoxWithConstructors>(() => [2,]);
 			object?[] expected = [2,];
 
-			bool result = sut.TryGetConstructorParameters<MyServiceWithMultipleConstructors>(out object?[]? parameters);
+			bool result = sut.TryGetConstructorParameters<ChocolateBoxWithConstructors>(out object?[]? parameters);
 
 			await That(result).IsTrue();
 			await That(parameters).IsEqualTo(expected);
@@ -89,11 +89,11 @@ public sealed partial class MockBehaviorTests
 		public async Task TryGetConstructorParameters_WithMultipleRegistrationsForSameType_ShouldReturnLatest()
 		{
 			IMockBehaviorAccess sut = MockBehavior.Default
-				.UseConstructorParametersFor<MyServiceWithMultipleConstructors>(1)
-				.UseConstructorParametersFor<MyServiceWithMultipleConstructors>(2);
+				.UseConstructorParametersFor<ChocolateBoxWithConstructors>(1)
+				.UseConstructorParametersFor<ChocolateBoxWithConstructors>(2);
 			object?[] expected = [2,];
 
-			bool result = sut.TryGetConstructorParameters<MyServiceWithMultipleConstructors>(out object?[]? parameters);
+			bool result = sut.TryGetConstructorParameters<ChocolateBoxWithConstructors>(out object?[]? parameters);
 
 			await That(result).IsTrue();
 			await That(parameters).IsEqualTo(expected);
@@ -103,25 +103,25 @@ public sealed partial class MockBehaviorTests
 		public async Task WithMultipleRegistrationsForSameType_ShouldUseTheLatestWhenCreatingAMock()
 		{
 			MockBehavior behavior = MockBehavior.Default
-				.UseConstructorParametersFor<MyServiceWithMultipleConstructors>(1)
-				.UseConstructorParametersFor<MyServiceWithMultipleConstructors>(2);
+				.UseConstructorParametersFor<ChocolateBoxWithConstructors>(1)
+				.UseConstructorParametersFor<ChocolateBoxWithConstructors>(2);
 
-			MyServiceWithMultipleConstructors mock = MyServiceWithMultipleConstructors.CreateMock(behavior);
+			ChocolateBoxWithConstructors mock = ChocolateBoxWithConstructors.CreateMock(behavior);
 
-			await That(mock.Value).IsEqualTo(2);
+			await That(mock.Capacity).IsEqualTo(2);
 		}
 
 		[Test]
 		public async Task WithMultipleRegistrationsForSameTypeFollowedByOtherType_ShouldUseTheLatestWhenCreatingAMock()
 		{
 			MockBehavior behavior = MockBehavior.Default
-				.UseConstructorParametersFor<MyServiceWithMultipleConstructors>(1)
-				.UseConstructorParametersFor<MyServiceWithMultipleConstructors>(2)
-				.UseConstructorParametersFor<MyOtherService>();
+				.UseConstructorParametersFor<ChocolateBoxWithConstructors>(1)
+				.UseConstructorParametersFor<ChocolateBoxWithConstructors>(2)
+				.UseConstructorParametersFor<ChocolateTemperer>();
 
-			MyServiceWithMultipleConstructors mock = MyServiceWithMultipleConstructors.CreateMock(behavior);
+			ChocolateBoxWithConstructors mock = ChocolateBoxWithConstructors.CreateMock(behavior);
 
-			await That(mock.Value).IsEqualTo(2)
+			await That(mock.Capacity).IsEqualTo(2)
 				.Because("a later registration for another type must not change which registration for the same type wins");
 		}
 
@@ -129,31 +129,31 @@ public sealed partial class MockBehaviorTests
 		public async Task TryGetConstructorParameters_WithRegistrationsForDifferentTypes_ShouldReturnTheParametersOfEachType()
 		{
 			IMockBehaviorAccess sut = MockBehavior.Default
-				.UseConstructorParametersFor<MyServiceWithMultipleConstructors>(1)
-				.UseConstructorParametersFor<MyOtherService>("foo");
-			object?[] expectedForService = [1,];
-			object?[] expectedForOther = ["foo",];
+				.UseConstructorParametersFor<ChocolateBoxWithConstructors>(1)
+				.UseConstructorParametersFor<ChocolateTemperer>("foo");
+			object?[] expectedForBox = [1,];
+			object?[] expectedForTemperer = ["foo",];
 
-			bool resultForService = sut.TryGetConstructorParameters<MyServiceWithMultipleConstructors>(out object?[]? serviceParameters);
-			bool resultForOther = sut.TryGetConstructorParameters<MyOtherService>(out object?[]? otherParameters);
+			bool resultForBox = sut.TryGetConstructorParameters<ChocolateBoxWithConstructors>(out object?[]? boxParameters);
+			bool resultForTemperer = sut.TryGetConstructorParameters<ChocolateTemperer>(out object?[]? tempererParameters);
 
-			await That(resultForService).IsTrue();
-			await That(serviceParameters).IsEqualTo(expectedForService);
-			await That(resultForOther).IsTrue();
-			await That(otherParameters).IsEqualTo(expectedForOther);
+			await That(resultForBox).IsTrue();
+			await That(boxParameters).IsEqualTo(expectedForBox);
+			await That(resultForTemperer).IsTrue();
+			await That(tempererParameters).IsEqualTo(expectedForTemperer);
 		}
 
 		[Test]
 		public async Task WithExplicitConstructorParameters_ShouldIgnoreConstructorParametersFromBehavior()
 		{
 			MockBehavior behavior = MockBehavior.Default
-				.UseConstructorParametersFor<MyServiceWithMultipleConstructors>(() => [5,]);
+				.UseConstructorParametersFor<ChocolateBoxWithConstructors>(() => [5,]);
 
-			MyServiceWithMultipleConstructors mock = MyServiceWithMultipleConstructors.CreateMock(behavior, [7,]);
+			ChocolateBoxWithConstructors mock = ChocolateBoxWithConstructors.CreateMock(behavior, [7,]);
 
-			int value = mock.Value;
+			int capacity = mock.Capacity;
 
-			await That(value).IsEqualTo(7);
+			await That(capacity).IsEqualTo(7);
 		}
 
 		[Test]
@@ -161,57 +161,57 @@ public sealed partial class MockBehaviorTests
 			WithParameterValues_ShouldUseConstructorParametersFromBehavior()
 		{
 			MockBehavior behavior = MockBehavior.Default
-				.UseConstructorParametersFor<MyServiceWithMultipleConstructors>(5);
+				.UseConstructorParametersFor<ChocolateBoxWithConstructors>(5);
 
-			MyServiceWithMultipleConstructors mockWithDefaultBehavior
-				= MyServiceWithMultipleConstructors.CreateMock();
-			MyServiceWithMultipleConstructors mockWithCustomBehavior
-				= MyServiceWithMultipleConstructors.CreateMock(behavior);
+			ChocolateBoxWithConstructors mockWithDefaultBehavior
+				= ChocolateBoxWithConstructors.CreateMock();
+			ChocolateBoxWithConstructors mockWithCustomBehavior
+				= ChocolateBoxWithConstructors.CreateMock(behavior);
 
-			int valueWithDefaultBehavior = mockWithDefaultBehavior.Value;
-			int valueWithCustomBehavior = mockWithCustomBehavior.Value;
+			int capacityWithDefaultBehavior = mockWithDefaultBehavior.Capacity;
+			int capacityWithCustomBehavior = mockWithCustomBehavior.Capacity;
 
-			await That(valueWithDefaultBehavior).IsEqualTo(0);
-			await That(valueWithCustomBehavior).IsEqualTo(5);
+			await That(capacityWithDefaultBehavior).IsEqualTo(0);
+			await That(capacityWithCustomBehavior).IsEqualTo(5);
 		}
 
 		[Test]
 		public async Task WithFactory_ShouldUseConstructorParametersFromBehavior()
 		{
 			MockBehavior behavior = MockBehavior.Default
-				.UseConstructorParametersFor<MyServiceWithMultipleConstructors>(() => [5,]);
+				.UseConstructorParametersFor<ChocolateBoxWithConstructors>(() => [5,]);
 
-			MyServiceWithMultipleConstructors mockWithDefaultBehavior
-				= MyServiceWithMultipleConstructors.CreateMock();
-			MyServiceWithMultipleConstructors mockWithCustomBehavior
-				= MyServiceWithMultipleConstructors.CreateMock(behavior);
+			ChocolateBoxWithConstructors mockWithDefaultBehavior
+				= ChocolateBoxWithConstructors.CreateMock();
+			ChocolateBoxWithConstructors mockWithCustomBehavior
+				= ChocolateBoxWithConstructors.CreateMock(behavior);
 
-			int valueWithDefaultBehavior = mockWithDefaultBehavior.Value;
-			int valueWithCustomBehavior = mockWithCustomBehavior.Value;
+			int capacityWithDefaultBehavior = mockWithDefaultBehavior.Capacity;
+			int capacityWithCustomBehavior = mockWithCustomBehavior.Capacity;
 
-			await That(valueWithDefaultBehavior).IsEqualTo(0);
-			await That(valueWithCustomBehavior).IsEqualTo(5);
+			await That(capacityWithDefaultBehavior).IsEqualTo(0);
+			await That(capacityWithCustomBehavior).IsEqualTo(5);
 		}
 
-		internal class MyOtherService;
+		internal class ChocolateTemperer;
 
-		internal class MyBaseService;
+		internal class ChocolateStore;
 
-		internal class MyDerivedService : MyBaseService;
+		internal class ChocolateBoutique : ChocolateStore;
 
-		internal class MyServiceWithMultipleConstructors
+		internal class ChocolateBoxWithConstructors
 		{
-			public MyServiceWithMultipleConstructors()
+			public ChocolateBoxWithConstructors()
 			{
-				Value = 0;
+				Capacity = 0;
 			}
 
-			public MyServiceWithMultipleConstructors(int value)
+			public ChocolateBoxWithConstructors(int capacity)
 			{
-				Value = value;
+				Capacity = capacity;
 			}
 
-			public int Value { get; }
+			public int Capacity { get; }
 		}
 	}
 }

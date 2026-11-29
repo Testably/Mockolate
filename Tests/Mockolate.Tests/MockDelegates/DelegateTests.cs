@@ -60,7 +60,7 @@ public sealed partial class DelegateTests
 	[Test]
 	public async Task Setup_WithCustomDelegate_ShouldIterateThroughReturnsAndThrows()
 	{
-		DoSomething sut = DoSomething.CreateMock();
+		Dispense sut = Dispense.CreateMock();
 		sut.Mock.Setup(It.IsAny<int>(), It.IsAny<string>(), It.IsTrue())
 			.Returns(1)
 			.Throws(new Exception("foobar"))
@@ -77,7 +77,7 @@ public sealed partial class DelegateTests
 	[Test]
 	public async Task Verify_WithCustomDelegate_ShouldCountMatchingInvocations()
 	{
-		DoSomething sut = DoSomething.CreateMock();
+		Dispense sut = Dispense.CreateMock();
 
 		_ = sut(1, "foo", true);
 		_ = sut(2, "bar", true);
@@ -88,7 +88,7 @@ public sealed partial class DelegateTests
 	[Test]
 	public async Task Setup_WithCustomDelegateAndExplicitParameter_ShouldOnlyMatchTheExplicitValue()
 	{
-		DoSomethingWithInts sut = DoSomethingWithInts.CreateMock();
+		MixThreeIngredients sut = MixThreeIngredients.CreateMock();
 		sut.Mock.Setup(1, It.IsAny<int>(), It.IsAny<int>()).Returns(42);
 
 		int result1 = sut(1, 10, 20);
@@ -101,7 +101,7 @@ public sealed partial class DelegateTests
 	[Test]
 	public async Task Verify_WithCustomDelegateAndExplicitParameter_ShouldOnlyCountTheExplicitValue()
 	{
-		DoSomethingWithInts sut = DoSomethingWithInts.CreateMock();
+		MixThreeIngredients sut = MixThreeIngredients.CreateMock();
 
 		_ = sut(1, 10, 20);
 		_ = sut(2, 10, 20);
@@ -113,7 +113,7 @@ public sealed partial class DelegateTests
 	[Test]
 	public async Task WithCustomDelegateWithMoreThanFourParameters_ShouldSupportSetupAndVerify()
 	{
-		DoSomethingWithSevenInts sut = DoSomethingWithSevenInts.CreateMock();
+		MixSevenIngredients sut = MixSevenIngredients.CreateMock();
 		sut.Mock.Setup(It.Is(1), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(),
 			It.IsAny<int>()).Returns(42);
 
@@ -129,7 +129,7 @@ public sealed partial class DelegateTests
 	public async Task WithCustomDelegateWithMoreThanSixteenParameters_ShouldSupportSetupAndVerify()
 	{
 		int callbackCount = 0;
-		DoSomethingWithEighteenInts sut = DoSomethingWithEighteenInts.CreateMock();
+		MixEighteenIngredients sut = MixEighteenIngredients.CreateMock();
 		sut.Mock.Setup(Match.AnyParameters())
 			.Do((a, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, r) => callbackCount += a + r)
 			.Returns((a, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, r) => a * r);
@@ -144,7 +144,7 @@ public sealed partial class DelegateTests
 	[Test]
 	public async Task Setup_WithCustomDelegateWithRefAndOutParameters_ShouldSetTheRefAndOutValues()
 	{
-		DoSomethingWithRefAndOut sut = DoSomethingWithRefAndOut.CreateMock();
+		DispenseWithRefAndOut sut = DispenseWithRefAndOut.CreateMock();
 		int value = 5;
 		sut.Mock.Setup(It.IsAny<int>(), It.IsRef<int>(v => v + 1), It.IsOut(() => 10));
 
@@ -158,7 +158,7 @@ public sealed partial class DelegateTests
 	[Test]
 	public async Task Verify_WithCustomDelegateWithRefAndOutParameters_ShouldCountTheInvocation()
 	{
-		DoSomethingWithRefAndOut sut = DoSomethingWithRefAndOut.CreateMock();
+		DispenseWithRefAndOut sut = DispenseWithRefAndOut.CreateMock();
 		int value = 5;
 
 		sut(1, ref value, out int _);
@@ -170,7 +170,7 @@ public sealed partial class DelegateTests
 	[Test]
 	public async Task Setup_WithCustomGenericDelegate_ShouldIterateThroughReturnsAndThrows()
 	{
-		DoGeneric<long, string> sut = DoGeneric<long, string>.CreateMock();
+		Blend<long, string> sut = Blend<long, string>.CreateMock();
 		sut.Mock.Setup(It.IsAny<long>(), It.IsAny<string>())
 			.Returns(1)
 			.Throws(new Exception("foobar"))
@@ -187,7 +187,7 @@ public sealed partial class DelegateTests
 	[Test]
 	public async Task Verify_WithCustomGenericDelegate_ShouldCountMatchingInvocations()
 	{
-		DoGeneric<short, string> sut = DoGeneric<short, string>.CreateMock();
+		Blend<short, string> sut = Blend<short, string>.CreateMock();
 
 		_ = sut(1, "foo");
 		_ = sut(2, "bar");
@@ -195,18 +195,18 @@ public sealed partial class DelegateTests
 		await That(sut.Mock.Verify(It.IsAny<short>(), It.IsAny<string>())).Twice();
 	}
 
-	internal delegate int DoSomething(int x, string y, bool p);
+	internal delegate int Dispense(int amount, string type, bool wrapped);
 
-	internal delegate void DoSomethingWithRefAndOut(int x, ref int y, out int z);
+	internal delegate void DispenseWithRefAndOut(int amount, ref int stock, out int change);
 
-	internal delegate int DoGeneric<T1, T2>(T1 x, T2 y)
+	internal delegate int Blend<T1, T2>(T1 x, T2 y)
 		where T1 : struct
 		where T2 : class;
 
-	internal delegate int DoSomethingWithInts(int a, int b, int c);
+	internal delegate int MixThreeIngredients(int a, int b, int c);
 
-	internal delegate int DoSomethingWithSevenInts(int a, int b, int c, int d, int e, int f, int g);
+	internal delegate int MixSevenIngredients(int a, int b, int c, int d, int e, int f, int g);
 
-	internal delegate int DoSomethingWithEighteenInts(int a, int b, int c, int d, int e, int f, int g, int h, int i,
+	internal delegate int MixEighteenIngredients(int a, int b, int c, int d, int e, int f, int g, int h, int i,
 		int j, int k, int l, int m, int n, int o, int p, int q, int r);
 }

@@ -35,14 +35,14 @@ public sealed partial class MockRegistryTests
 	[Test]
 	public async Task GetUnusedSetups_WithMethodSetup_ShouldHaveCorrectString()
 	{
-		IMyService sut = IMyService.CreateMock();
-		sut.Mock.Setup.DoSomething(null, 3.5, It.IsAny<string>()).DoesNotThrow();
+		IChocolateShop sut = IChocolateShop.CreateMock();
+		sut.Mock.Setup.Order(null, 3.5, It.IsAny<string>()).DoesNotThrow();
 		MockRegistry registry = ((IMock)sut).MockRegistry;
 
 		IReadOnlyCollection<ISetup> result = registry.GetUnusedSetups(new MockInteractions(0));
 
 		ISetup setup = await That(result).HasSingle();
-		await That(setup.ToString()).IsEqualTo("void DoSomething(null, 3.5, It.IsAny<string>())");
+		await That(setup.ToString()).IsEqualTo("void Order(null, 3.5, It.IsAny<string>())");
 	}
 
 	[Test]
@@ -61,14 +61,14 @@ public sealed partial class MockRegistryTests
 	[Test]
 	public async Task GetUnusedSetups_WithNullableDouble_ShouldHaveCorrectString()
 	{
-		IMyService sut = IMyService.CreateMock();
-		sut.Mock.Setup.DoSomething(new DateTime(2026, 4, 1, 12, 0, 0), 3.5).DoesNotThrow();
+		IChocolateShop sut = IChocolateShop.CreateMock();
+		sut.Mock.Setup.Order(new DateTime(2026, 4, 1, 12, 0, 0), 3.5).DoesNotThrow();
 		MockRegistry registry = ((IMock)sut).MockRegistry;
 
 		IReadOnlyCollection<ISetup> result = registry.GetUnusedSetups(new MockInteractions(0));
 
 		ISetup setup = await That(result).HasSingle();
-		await That(setup.ToString()).IsEqualTo("void DoSomething(04/01/2026 12:00:00, 3.5)");
+		await That(setup.ToString()).IsEqualTo("void Order(04/01/2026 12:00:00, 3.5)");
 	}
 
 	[Test]
@@ -293,7 +293,7 @@ public sealed partial class MockRegistryTests
 
 		public interface IPropertyService
 		{
-			int MyProperty { get; set; }
+			int Property { get; set; }
 		}
 
 		private sealed class InitializeValueCountingPropertySetup<T>(string name)

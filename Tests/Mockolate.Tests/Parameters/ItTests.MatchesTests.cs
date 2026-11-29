@@ -17,11 +17,11 @@ public sealed partial class ItTests
 		public async Task AsRegex_WithCaseSensitive_ShouldMatchRegexCaseSensitive(
 			string value, string regex, int expectedCount)
 		{
-			IMyServiceWithNullable sut = IMyServiceWithNullable.CreateMock();
+			IChocolateScale sut = IChocolateScale.CreateMock();
 
-			sut.DoSomethingWithString(value);
+			sut.WeighString(value);
 
-			await That(sut.Mock.Verify.DoSomethingWithString(It.Matches(regex).AsRegex().CaseSensitive()))
+			await That(sut.Mock.Verify.WeighString(It.Matches(regex).AsRegex().CaseSensitive()))
 				.Exactly(expectedCount);
 		}
 
@@ -32,22 +32,22 @@ public sealed partial class ItTests
 		[Arguments("foobar", "f[aeiou]*BAR", 1)]
 		public async Task AsRegex_ShouldMatchRegexCaseInsensitive(string value, string regex, int expectedCount)
 		{
-			IMyServiceWithNullable sut = IMyServiceWithNullable.CreateMock();
+			IChocolateScale sut = IChocolateScale.CreateMock();
 
-			sut.DoSomethingWithString(value);
+			sut.WeighString(value);
 
-			await That(sut.Mock.Verify.DoSomethingWithString(It.Matches(regex).AsRegex()))
+			await That(sut.Mock.Verify.WeighString(It.Matches(regex).AsRegex()))
 				.Exactly(expectedCount);
 		}
 
 		[Test]
 		public async Task AsRegex_WithRegexOptions_ShouldUseRegexOption()
 		{
-			IMyServiceWithNullable sut = IMyServiceWithNullable.CreateMock();
+			IChocolateScale sut = IChocolateScale.CreateMock();
 
-			sut.DoSomethingWithString("foo");
+			sut.WeighString("foo");
 
-			await That(sut.Mock.Verify.DoSomethingWithString(
+			await That(sut.Mock.Verify.WeighString(
 					It.Matches("F[aeiou]+o").AsRegex(RegexOptions.IgnoreCase)))
 				.Exactly(1);
 		}
@@ -55,12 +55,12 @@ public sealed partial class ItTests
 		[Test]
 		public async Task AsRegex_WithZeroTimeout_ShouldThrowArgumentOutOfRangeException()
 		{
-			IMyServiceWithNullable sut = IMyServiceWithNullable.CreateMock();
-			sut.DoSomethingWithString("foo");
+			IChocolateScale sut = IChocolateScale.CreateMock();
+			sut.WeighString("foo");
 
 			void Act()
 			{
-				sut.Mock.Verify.DoSomethingWithString(
+				sut.Mock.Verify.WeighString(
 					It.Matches("F[aeiou]+o").AsRegex(timeout: 0.Seconds())).AtLeastOnce();
 			}
 
@@ -79,11 +79,11 @@ public sealed partial class ItTests
 		public async Task CaseSensitive_ShouldMatchWildcardCaseSensitive(
 			string value, string wildcard, int expectedCount)
 		{
-			IMyServiceWithNullable sut = IMyServiceWithNullable.CreateMock();
+			IChocolateScale sut = IChocolateScale.CreateMock();
 
-			sut.DoSomethingWithString(value);
+			sut.WeighString(value);
 
-			await That(sut.Mock.Verify.DoSomethingWithString(It.Matches(wildcard).CaseSensitive()))
+			await That(sut.Mock.Verify.WeighString(It.Matches(wildcard).CaseSensitive()))
 				.Exactly(expectedCount);
 		}
 
@@ -113,11 +113,11 @@ public sealed partial class ItTests
 		[Arguments("foobar", "f??bar", 1)]
 		public async Task ShouldMatchWildcardCaseInsensitive(string value, string wildcard, int expectedCount)
 		{
-			IMyServiceWithNullable sut = IMyServiceWithNullable.CreateMock();
+			IChocolateScale sut = IChocolateScale.CreateMock();
 
-			sut.DoSomethingWithString(value);
+			sut.WeighString(value);
 
-			await That(sut.Mock.Verify.DoSomethingWithString(It.Matches(wildcard))).Exactly(expectedCount);
+			await That(sut.Mock.Verify.WeighString(It.Matches(wildcard))).Exactly(expectedCount);
 		}
 
 		[Test]

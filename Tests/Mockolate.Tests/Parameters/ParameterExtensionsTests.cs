@@ -9,15 +9,15 @@ public sealed partial class ParameterExtensionsTests
 	public async Task Monitor_WithOutParameterAndMultipleMonitors_ShouldRecordTheAssignedValuesInEach()
 	{
 		int idx = 1;
-		IMyService sut = IMyService.CreateMock();
-		sut.Mock.Setup.MyMethodWithOutParam(It.IsOut(() => idx++)
+		IChocolateShop sut = IChocolateShop.CreateMock();
+		sut.Mock.Setup.TakeTicket(It.IsOut(() => idx++)
 			.Monitor(out IParameterMonitor<int> monitor1)
 			.Monitor(out IParameterMonitor<int> monitor2));
 
-		sut.MyMethodWithOutParam(out _);
-		sut.MyMethodWithOutParam(out _);
-		sut.MyMethodWithOutParam(out _);
-		sut.MyMethodWithOptionalParameters(5);
+		sut.TakeTicket(out _);
+		sut.TakeTicket(out _);
+		sut.TakeTicket(out _);
+		sut.Sell(5);
 
 		await That(monitor1.Values).IsEqualTo([1, 2, 3,]);
 		await That(monitor2.Values).IsEqualTo([1, 2, 3,]);
@@ -27,12 +27,12 @@ public sealed partial class ParameterExtensionsTests
 	public async Task Monitor_WithOutParameter_ShouldRecordTheAssignedValues()
 	{
 		int idx = 1;
-		IMyService sut = IMyService.CreateMock();
-		sut.Mock.Setup.MyMethodWithOutParam(
+		IChocolateShop sut = IChocolateShop.CreateMock();
+		sut.Mock.Setup.TakeTicket(
 			It.IsOut(() => idx++).Monitor(out IParameterMonitor<int> monitor));
 
-		sut.MyMethodWithOutParam(out _);
-		sut.MyMethodWithOutParam(out _);
+		sut.TakeTicket(out _);
+		sut.TakeTicket(out _);
 
 		await That(monitor.Values).IsEqualTo([1, 2,]);
 	}
@@ -89,15 +89,15 @@ public sealed partial class ParameterExtensionsTests
 	[Test]
 	public async Task Monitor_WithRefParameterAndMultipleMonitors_ShouldRecordTheAssignedValuesInEach()
 	{
-		IMyService sut = IMyService.CreateMock();
-		sut.Mock.Setup.MyMethodWithRefParam(It.IsRef<int>(v => 2 * v)
+		IChocolateShop sut = IChocolateShop.CreateMock();
+		sut.Mock.Setup.ApplyDiscount(It.IsRef<int>(v => 2 * v)
 			.Monitor(out IParameterMonitor<int> monitor1)
 			.Monitor(out IParameterMonitor<int> monitor2));
 		int value1 = 3;
 		int value2 = 7;
 
-		sut.MyMethodWithRefParam(ref value1);
-		sut.MyMethodWithRefParam(ref value2);
+		sut.ApplyDiscount(ref value1);
+		sut.ApplyDiscount(ref value2);
 
 		await That(monitor1.Values).IsEqualTo([6, 14,]);
 		await That(monitor2.Values).IsEqualTo([6, 14,]);
@@ -106,14 +106,14 @@ public sealed partial class ParameterExtensionsTests
 	[Test]
 	public async Task Monitor_WithRefParameter_ShouldRecordTheAssignedValues()
 	{
-		IMyService sut = IMyService.CreateMock();
-		sut.Mock.Setup.MyMethodWithRefParam(It.IsRef<int>(v => 2 * v)
+		IChocolateShop sut = IChocolateShop.CreateMock();
+		sut.Mock.Setup.ApplyDiscount(It.IsRef<int>(v => 2 * v)
 			.Monitor(out IParameterMonitor<int> monitor));
 		int value1 = 3;
 		int value2 = 7;
 
-		sut.MyMethodWithRefParam(ref value1);
-		sut.MyMethodWithRefParam(ref value2);
+		sut.ApplyDiscount(ref value1);
+		sut.ApplyDiscount(ref value2);
 
 		await That(monitor.Values).IsEqualTo([6, 14,]);
 	}
@@ -121,15 +121,15 @@ public sealed partial class ParameterExtensionsTests
 	[Test]
 	public async Task Monitor_WithRefParameterAndPredicate_ShouldOnlyRecordTheAssignedValuesOfMatches()
 	{
-		IMyService sut = IMyService.CreateMock();
-		sut.Mock.Setup.MyMethodWithRefParam(It.IsRef<int>(i => i > 4, v => 2 * v)
+		IChocolateShop sut = IChocolateShop.CreateMock();
+		sut.Mock.Setup.ApplyDiscount(It.IsRef<int>(i => i > 4, v => 2 * v)
 			.Monitor(out IParameterMonitor<int> monitor));
 
 		int[] values = [3, 5, 4, 6, 7, 1, 8,];
 		foreach (int value in values)
 		{
 			int refValue = value;
-			sut.MyMethodWithRefParam(ref refValue);
+			sut.ApplyDiscount(ref refValue);
 		}
 
 		await That(monitor.Values).IsEqualTo([10, 12, 14, 16,]);

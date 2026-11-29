@@ -73,14 +73,14 @@ public sealed partial class ItTests
 		[Test]
 		public async Task ShouldSupportCovarianceInSetup()
 		{
-			IMyService sut = IMyService.CreateMock();
-			sut.Mock.Setup.DoSomething(It.Satisfies<MyImplementation>(_ => true))
+			IChocolateTaster sut = IChocolateTaster.CreateMock();
+			sut.Mock.Setup.Taste(It.Satisfies<DarkChocolate>(_ => true))
 				.Returns(3);
-			MyImplementation value1 = new();
-			MyOtherImplementation value2 = new();
+			DarkChocolate value1 = new();
+			MilkChocolate value2 = new();
 
-			int result1 = sut.DoSomething(value1);
-			int result2 = sut.DoSomething(value2);
+			int result1 = sut.Taste(value1);
+			int result2 = sut.Taste(value2);
 
 			await That(result1).IsEqualTo(3);
 			await That(result2).IsEqualTo(0);
@@ -89,19 +89,19 @@ public sealed partial class ItTests
 		[Test]
 		public async Task ShouldSupportCovarianceInVerify()
 		{
-			IMyService sut = IMyService.CreateMock();
-			sut.Mock.Setup.DoSomething(It.Satisfies<MyImplementation>(_ => true))
-				.Do(d => d.DoWork())
+			IChocolateTaster sut = IChocolateTaster.CreateMock();
+			sut.Mock.Setup.Taste(It.Satisfies<DarkChocolate>(_ => true))
+				.Do(d => d.Bite())
 				.Returns(3);
-			MyImplementation value1 = new();
+			DarkChocolate value1 = new();
 
-			int result1 = sut.DoSomething(value1);
+			int result1 = sut.Taste(value1);
 
-			await That(sut.Mock.Verify.DoSomething(It.Satisfies<MyImplementation>(p => p.Progress > 0))).Once();
-			await That(sut.Mock.Verify.DoSomething(It.Satisfies<MyImplementation>(p => p.Progress > 1))).Never();
-			await That(value1.Progress).IsEqualTo(1);
+			await That(sut.Mock.Verify.Taste(It.Satisfies<DarkChocolate>(p => p.BitesTaken > 0))).Once();
+			await That(sut.Mock.Verify.Taste(It.Satisfies<DarkChocolate>(p => p.BitesTaken > 1))).Never();
+			await That(value1.BitesTaken).IsEqualTo(1);
 			await That(result1).IsEqualTo(3);
-			await That(sut.Mock.Verify.DoSomething(It.Satisfies<MyOtherImplementation>(_ => true))).Never();
+			await That(sut.Mock.Verify.Taste(It.Satisfies<MilkChocolate>(_ => true))).Never();
 		}
 
 		[Test]
@@ -113,38 +113,6 @@ public sealed partial class ItTests
 			string? result = sut.ToString();
 
 			await That(result).IsEqualTo(expectedValue);
-		}
-
-		public interface IMyBase
-		{
-			int DoWork();
-		}
-
-		public class MyImplementation : IMyBase
-		{
-			public int Progress { get; private set; }
-
-			public int DoWork()
-			{
-				Progress++;
-				return Progress;
-			}
-		}
-
-		public class MyOtherImplementation : IMyBase
-		{
-			public string Output { get; private set; } = "";
-
-			public int DoWork()
-			{
-				Output += "did something\n";
-				return 1;
-			}
-		}
-
-		public interface IMyService
-		{
-			int DoSomething(IMyBase value);
 		}
 
 		public interface IOverloadedByRef

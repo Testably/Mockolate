@@ -32,7 +32,7 @@ public sealed partial class MockSetupsTests
 	public async Task ToString_ShouldReturnExpectedValue(
 		int methodCount, int propertyCount, int indexerCount, int eventCount, string expected)
 	{
-		IMyService sut = IMyService.CreateMock();
+		IEmptyChocolateBox sut = IEmptyChocolateBox.CreateMock();
 		IMock mock = (IMock)sut;
 
 		for (int i = 0; i < methodCount; i++)
@@ -84,7 +84,7 @@ public sealed partial class MockSetupsTests
 		await That(scenario).IsSameAs(setups);
 	}
 
-	internal interface IMyService
+	internal interface IEmptyChocolateBox
 	{
 	}
 

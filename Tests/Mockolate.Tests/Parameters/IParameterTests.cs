@@ -8,26 +8,26 @@ public sealed partial class IParameterTests
 	[Test]
 	public async Task WithRefStructTypeArgument_ShouldMatchTheTypedValue()
 	{
-		IParameter<MyRefStruct> parameter = new AnyRefStructMatch();
-		IParameterMatch<MyRefStruct> match = (IParameterMatch<MyRefStruct>)parameter;
+		IParameter<ChocolateChip> parameter = new AnyRefStructMatch();
+		IParameterMatch<ChocolateChip> match = (IParameterMatch<ChocolateChip>)parameter;
 
-		MyRefStruct value = new(42);
+		ChocolateChip value = new(42);
 		bool result = match.Matches(value);
 
 		await That(result).IsTrue();
 	}
 
-	private ref struct MyRefStruct(int id)
+	private ref struct ChocolateChip(int id)
 	{
 		public int Id => id;
 	}
 
-	private sealed class AnyRefStructMatch : IParameter<MyRefStruct>, IParameterMatch<MyRefStruct>
+	private sealed class AnyRefStructMatch : IParameter<ChocolateChip>, IParameterMatch<ChocolateChip>
 	{
 		public bool Matches(object? value) => false;
-		public bool Matches(MyRefStruct value) => true;
+		public bool Matches(ChocolateChip value) => true;
 		public void InvokeCallbacks(object? value) { }
-		public void InvokeCallbacks(MyRefStruct value) { }
+		public void InvokeCallbacks(ChocolateChip value) { }
 	}
 }
 #endif

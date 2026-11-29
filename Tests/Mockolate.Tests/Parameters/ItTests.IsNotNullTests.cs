@@ -22,12 +22,12 @@ public sealed partial class ItTests
 		[Arguments(1, 1)]
 		public async Task ShouldMatchWhenNotNull(int? value, int expectedCount)
 		{
-			IMyServiceWithNullable sut = IMyServiceWithNullable.CreateMock();
-			sut.Mock.Setup.DoSomething(It.IsNotNull<int?>(), It.Is(true));
+			IChocolateScale sut = IChocolateScale.CreateMock();
+			sut.Mock.Setup.Weigh(It.IsNotNull<int?>(), It.Is(true));
 
-			sut.DoSomething(value, true);
+			sut.Weigh(value, true);
 
-			await That(sut.Mock.Verify.DoSomething(It.IsNotNull<int?>(), It.Is(true))).Exactly(expectedCount);
+			await That(sut.Mock.Verify.Weigh(It.IsNotNull<int?>(), It.Is(true))).Exactly(expectedCount);
 		}
 
 		[Test]
@@ -53,7 +53,7 @@ public sealed partial class ItTests
 		[Test]
 		public async Task WhenTypeDoesNotMatch_ShouldReturnTrue()
 		{
-			MyFlavor flavor = MyFlavor.Dark;
+			ChocolateFlavor flavor = ChocolateFlavor.Dark;
 			IParameter<string?> sut = It.IsNotNull<string?>();
 
 			bool result = sut.Matches(flavor);

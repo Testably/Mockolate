@@ -40,7 +40,7 @@ public sealed partial class ItTests
 		[Test]
 		public async Task WhenTypeDoesNotMatch_ShouldReturnFalse()
 		{
-			MyFlavor flavor = MyFlavor.Dark;
+			ChocolateFlavor flavor = ChocolateFlavor.Dark;
 			IParameter<string?> sut = It.IsNull<string?>();
 
 			bool result = sut.Matches(flavor);

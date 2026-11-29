@@ -16,7 +16,7 @@ public sealed partial class MockBehaviorTests
 		{
 			IDefaultValueGeneratorProperties sut = IDefaultValueGeneratorProperties.CreateMock(MockBehavior.Default.SkippingAutoMocking());
 
-			IMyRecursiveService result = sut.RecursiveService;
+			IChocolateCounter result = sut.RecursiveService;
 
 			await That(result).IsNull();
 		}
@@ -470,7 +470,7 @@ public sealed partial class MockBehaviorTests
 			Task<int[]> IntArrayTask { get; }
 			ValueTask<int> IntValueTask { get; }
 			ValueTask<int[]> IntArrayValueTask { get; }
-			IMyRecursiveService RecursiveService { get; }
+			IChocolateCounter RecursiveService { get; }
 			HttpResponseMessage HttpResponseMessage { get; }
 			Func<string, string> Options { get; }
 			Action<List<int>> Configure { get; }
@@ -480,7 +480,7 @@ public sealed partial class MockBehaviorTests
 			(int V1, string V2) GetNamedValueTuple(int value);
 			ValueTuple<string> GetSingleValueTuple(int value);
 			ValueTuple GetEmptyValueTuple();
-			Type GetMyType();
+			Type GetDefaultType();
 		}
 
 		public interface IDefaultValueGeneratorIndexers
@@ -493,9 +493,9 @@ public sealed partial class MockBehaviorTests
 			List<int> this[int key1, int key2, int key3, int key4, int key5] { get; }
 		}
 
-		public interface IMyRecursiveService
+		public interface IChocolateCounter
 		{
-			int GetCalled(int value);
+			int Count(int value);
 		}
 	}
 }

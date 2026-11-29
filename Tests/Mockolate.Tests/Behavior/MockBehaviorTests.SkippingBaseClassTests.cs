@@ -7,8 +7,8 @@ public sealed partial class MockBehaviorTests
 		[Test]
 		public async Task MethodWithRefAndOutParameters_WithDefaultBehavior_WhenNotSetup_ShouldUseTheBaseClassValues()
 		{
-			MyBaseClassWithVirtualCalls sut =
-				MyBaseClassWithVirtualCalls.CreateMock(MockBehavior.Default);
+			ChocolateMachineBase sut =
+				ChocolateMachineBase.CreateMock(MockBehavior.Default);
 			int value1 = 5;
 
 			int sum = sut.VirtualMethodWithRefAndOutParameters(ref value1, out int value2);
@@ -22,8 +22,8 @@ public sealed partial class MockBehaviorTests
 		[Test]
 		public async Task MethodWithRefAndOutParameters_WithDefaultBehavior_WhenSetup_ShouldUseSetupValues()
 		{
-			MyBaseClassWithVirtualCalls sut =
-				MyBaseClassWithVirtualCalls.CreateMock(MockBehavior.Default);
+			ChocolateMachineBase sut =
+				ChocolateMachineBase.CreateMock(MockBehavior.Default);
 			int value1 = 5;
 			sut.Mock.Setup.VirtualMethodWithRefAndOutParameters(It.IsRef<int>(x => x + 1), It.IsOut(() => 8))
 				.Returns(10);
@@ -39,8 +39,8 @@ public sealed partial class MockBehaviorTests
 		[Test]
 		public async Task Indexer_WithDefaultBehavior_WhenNotSetup_ShouldInitializeValuesFromBaseClass()
 		{
-			MyBaseClassWithVirtualCalls sut =
-				MyBaseClassWithVirtualCalls.CreateMock(MockBehavior.Default);
+			ChocolateMachineBase sut =
+				ChocolateMachineBase.CreateMock(MockBehavior.Default);
 
 			int result = sut[4];
 			sut[4] = 42;
@@ -57,8 +57,8 @@ public sealed partial class MockBehaviorTests
 		[Test]
 		public async Task Indexer_WithDefaultBehavior_WhenSetup_ShouldUseSetupValues()
 		{
-			MyBaseClassWithVirtualCalls sut =
-				MyBaseClassWithVirtualCalls.CreateMock(MockBehavior.Default);
+			ChocolateMachineBase sut =
+				ChocolateMachineBase.CreateMock(MockBehavior.Default);
 			sut.Mock.Setup[It.IsAny<int>()].Returns(15);
 
 			int result = sut[1];
@@ -74,8 +74,8 @@ public sealed partial class MockBehaviorTests
 		[Test]
 		public async Task Method_WithDefaultBehavior_WhenNotSetup_ShouldReturnBaseValues()
 		{
-			MyBaseClassWithVirtualCalls sut =
-				MyBaseClassWithVirtualCalls.CreateMock(MockBehavior.Default);
+			ChocolateMachineBase sut =
+				ChocolateMachineBase.CreateMock(MockBehavior.Default);
 
 			int[] value = sut.VirtualMethod();
 
@@ -86,8 +86,8 @@ public sealed partial class MockBehaviorTests
 		[Test]
 		public async Task Method_WithDefaultBehavior_WhenSetup_ShouldReturnSetupValues()
 		{
-			MyBaseClassWithVirtualCalls sut =
-				MyBaseClassWithVirtualCalls.CreateMock(MockBehavior.Default);
+			ChocolateMachineBase sut =
+				ChocolateMachineBase.CreateMock(MockBehavior.Default);
 			sut.Mock.Setup.VirtualMethod().Returns([10, 20,]);
 
 			int[] value = sut.VirtualMethod();
@@ -99,8 +99,8 @@ public sealed partial class MockBehaviorTests
 		[Test]
 		public async Task Property_WithDefaultBehavior_WhenNotSetup_ShouldInitializeWithValueFromBaseClass()
 		{
-			MyBaseClassWithVirtualCalls sut =
-				MyBaseClassWithVirtualCalls.CreateMock(MockBehavior.Default);
+			ChocolateMachineBase sut =
+				ChocolateMachineBase.CreateMock(MockBehavior.Default);
 
 			int result = sut.VirtualProperty;
 			sut.VirtualProperty = 42;
@@ -116,8 +116,8 @@ public sealed partial class MockBehaviorTests
 		[Test]
 		public async Task Property_WithDefaultBehavior_WhenSetup_ShouldUseSetupValues()
 		{
-			MyBaseClassWithVirtualCalls sut =
-				MyBaseClassWithVirtualCalls.CreateMock(MockBehavior.Default);
+			ChocolateMachineBase sut =
+				ChocolateMachineBase.CreateMock(MockBehavior.Default);
 			sut.Mock.Setup.VirtualProperty.Returns(15);
 
 			int result = sut.VirtualProperty;
@@ -135,8 +135,8 @@ public sealed partial class MockBehaviorTests
 		public async Task
 			MethodWithRefAndOutParameters_WhenNotSetup_ShouldSetToPreviousOrDefaultValues()
 		{
-			MyBaseClassWithVirtualCalls sut =
-				MyBaseClassWithVirtualCalls.CreateMock(MockBehavior.Default.SkippingBaseClass());
+			ChocolateMachineBase sut =
+				ChocolateMachineBase.CreateMock(MockBehavior.Default.SkippingBaseClass());
 			int value1 = 5;
 
 			int sum = sut.VirtualMethodWithRefAndOutParameters(ref value1, out int value2);
@@ -150,8 +150,8 @@ public sealed partial class MockBehaviorTests
 		[Test]
 		public async Task ShouldNotCallIndexersOfBaseClass()
 		{
-			MyBaseClassWithVirtualCalls sut =
-				MyBaseClassWithVirtualCalls.CreateMock(MockBehavior.Default.SkippingBaseClass());
+			ChocolateMachineBase sut =
+				ChocolateMachineBase.CreateMock(MockBehavior.Default.SkippingBaseClass());
 
 			int result = sut[1];
 			sut[1] = 2;
@@ -166,8 +166,8 @@ public sealed partial class MockBehaviorTests
 		[Test]
 		public async Task ShouldNotCallMethodOfBaseClass()
 		{
-			MyBaseClassWithVirtualCalls sut =
-				MyBaseClassWithVirtualCalls.CreateMock(MockBehavior.Default.SkippingBaseClass());
+			ChocolateMachineBase sut =
+				ChocolateMachineBase.CreateMock(MockBehavior.Default.SkippingBaseClass());
 
 			_ = sut.VirtualMethod();
 
@@ -177,8 +177,8 @@ public sealed partial class MockBehaviorTests
 		[Test]
 		public async Task ShouldNotCallPropertiesOfBaseClass()
 		{
-			MyBaseClassWithVirtualCalls sut =
-				MyBaseClassWithVirtualCalls.CreateMock(MockBehavior.Default.SkippingBaseClass());
+			ChocolateMachineBase sut =
+				ChocolateMachineBase.CreateMock(MockBehavior.Default.SkippingBaseClass());
 
 			int result = sut.VirtualProperty;
 			sut.VirtualProperty = 42;
@@ -190,7 +190,7 @@ public sealed partial class MockBehaviorTests
 			await That(sut.VirtualPropertySetterCallCount).IsEqualTo(0);
 		}
 
-		public class MyBaseClassWithVirtualCalls
+		public class ChocolateMachineBase
 		{
 			public int Sum { get; private set; }
 

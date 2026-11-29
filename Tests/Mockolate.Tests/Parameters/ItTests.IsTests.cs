@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Mockolate.Parameters;
+using Mockolate.TestHelpers;
 
 namespace Mockolate.Tests.Parameters;
 
@@ -24,14 +25,14 @@ public sealed partial class ItTests
 		[Test]
 		public async Task ShouldSupportCovarianceInSetup()
 		{
-			IMyService sut = IMyService.CreateMock();
-			MyImplementation value1 = new();
-			MyOtherImplementation value2 = new();
-			sut.Mock.Setup.DoSomething(It.Is(value1))
+			IChocolateTaster sut = IChocolateTaster.CreateMock();
+			DarkChocolate value1 = new();
+			MilkChocolate value2 = new();
+			sut.Mock.Setup.Taste(It.Is(value1))
 				.Returns(3);
 
-			int result1 = sut.DoSomething(value1);
-			int result2 = sut.DoSomething(value2);
+			int result1 = sut.Taste(value1);
+			int result2 = sut.Taste(value2);
 
 			await That(result1).IsEqualTo(3);
 			await That(result2).IsEqualTo(0);
@@ -249,23 +250,23 @@ public sealed partial class ItTests
 		[Test]
 		public async Task Within_ShouldVerifyMockInvocation()
 		{
-			IMyServiceWithNullable sut = IMyServiceWithNullable.CreateMock();
+			IChocolateScale sut = IChocolateScale.CreateMock();
 
-			sut.DoSomethingWithDouble(4.95);
+			sut.WeighDouble(4.95);
 
-			await That(sut.Mock.Verify.DoSomethingWithDouble(It.Is(5.0).Within(0.1))).Once();
-			await That(sut.Mock.Verify.DoSomethingWithDouble(It.Is(5.0).Within(0.01))).Never();
+			await That(sut.Mock.Verify.WeighDouble(It.Is(5.0).Within(0.1))).Once();
+			await That(sut.Mock.Verify.WeighDouble(It.Is(5.0).Within(0.01))).Never();
 		}
 
 		[Test]
 		public async Task Within_WithNullableParameter_ShouldVerifyMockInvocation()
 		{
-			IMyServiceWithNullable sut = IMyServiceWithNullable.CreateMock();
+			IChocolateScale sut = IChocolateScale.CreateMock();
 
-			sut.DoSomethingWithNullableDouble(4.95);
+			sut.WeighNullableDouble(4.95);
 
-			await That(sut.Mock.Verify.DoSomethingWithNullableDouble(It.Is<double?>(5.0).Within(0.1))).Once();
-			await That(sut.Mock.Verify.DoSomethingWithNullableDouble(It.Is<double?>(5.0).Within(0.01))).Never();
+			await That(sut.Mock.Verify.WeighNullableDouble(It.Is<double?>(5.0).Within(0.1))).Once();
+			await That(sut.Mock.Verify.WeighNullableDouble(It.Is<double?>(5.0).Within(0.01))).Never();
 		}
 
 		[Test]
@@ -322,38 +323,6 @@ public sealed partial class ItTests
 			await That(((IParameterMatch<TimeSpan>)timeSpanMatcher).Matches(TimeSpan.MinValue)).IsFalse();
 			await That(((IParameterMatch<TimeSpan>)timeSpanMatcher).Matches(TimeSpan.FromSeconds(-1))).IsTrue();
 			await That(((IParameterMatch<DateTime>)dateTimeMatcher).Matches(DateTime.MinValue)).IsFalse();
-		}
-
-		public interface IMyBase
-		{
-			int DoWork();
-		}
-
-		public class MyImplementation : IMyBase
-		{
-			public int Progress { get; private set; }
-
-			public int DoWork()
-			{
-				Progress++;
-				return Progress;
-			}
-		}
-
-		public class MyOtherImplementation : IMyBase
-		{
-			public string Output { get; private set; } = "";
-
-			public int DoWork()
-			{
-				Output += "did something\n";
-				return 1;
-			}
-		}
-
-		public interface IMyService
-		{
-			int DoSomething(IMyBase value);
 		}
 	}
 }
