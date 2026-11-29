@@ -5,7 +5,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Internal.Tests.Verify;
 
-public class CountSourceTests
+public sealed partial class CountSourceTests
 {
 	[Test]
 	public async Task Event_WithSubscriptions_ShouldCountMatchingInteractions()

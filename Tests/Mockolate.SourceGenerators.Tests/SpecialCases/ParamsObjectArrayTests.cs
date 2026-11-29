@@ -3,7 +3,7 @@ using Microsoft.CodeAnalysis.CSharp;
 
 namespace Mockolate.SourceGenerators.Tests.SpecialCases;
 
-public sealed class ParamsObjectArrayTests
+public sealed partial class ParamsObjectArrayTests
 {
 	private const string Declarations = """
 	                                    public interface ILog

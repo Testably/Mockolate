@@ -2,7 +2,7 @@
 
 namespace Mockolate.Tests.Exceptions;
 
-public sealed class MockNotSetupExceptionTests
+public sealed partial class MockNotSetupExceptionTests
 {
 	[Test]
 	public async Task ShouldForwardInnerException()

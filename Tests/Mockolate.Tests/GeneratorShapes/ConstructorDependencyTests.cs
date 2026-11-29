@@ -5,7 +5,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Tests.GeneratorShapes;
 
-public sealed class ConstructorDependencyTests
+public sealed partial class ConstructorDependencyTests
 {
 	[Test]
 	public async Task CreateMock_WithConstructorDependencies_ShouldMockThemAndUseTheDefaults()
@@ -216,89 +216,6 @@ public sealed class ConstructorDependencyTests
 		await That(sut.Dependency).IsSameAs(sut.Mock.ConstructorArgument<IConstructorDependency>());
 	}
 
-	[Test]
-	public async Task ConstructorArgument_WithExplicitArguments_ShouldReturnThem()
-	{
-		IConstructorOtherDependency other = IConstructorOtherDependency.CreateMock();
-
-		ConstructorDependencyOverloads sut = ConstructorDependencyOverloads.CreateMock([other,]);
-
-		await That(sut.Dependency).IsNull();
-		await That(sut.Mock.ConstructorArgument<IConstructorOtherDependency>()).IsSameAs(other);
-	}
-
-	[Test]
-	public async Task ConstructorArgument_WithoutArgumentOfTheType_ShouldThrowMockException()
-	{
-		ConstructorDependencyOverloads sut = ConstructorDependencyOverloads.CreateMock([
-			IConstructorOtherDependency.CreateMock(),
-		]);
-
-		void Act()
-			=> sut.Mock.ConstructorArgument<IConstructorDependency>();
-
-		await That(Act).Throws<MockException>()
-			.WithMessage("The constructor *ConstructorDependencyOverloads(IConstructorOtherDependency) received no argument of type *IConstructorDependency.").AsWildcard();
-	}
-
-	[Test]
-	public async Task ConstructorArgument_WithSeveralArgumentsOfTheType_ShouldThrowMockException()
-	{
-		ConstructorDependencyTwice sut = ConstructorDependencyTwice.CreateMock();
-
-		void Act()
-			=> sut.Mock.ConstructorArgument<IConstructorDependency>();
-
-		await That(Act).Throws<MockException>()
-			.WithMessage("The constructor *ConstructorDependencyTwice(IConstructorDependency, IConstructorDependency) received several arguments of type *IConstructorDependency ('first', 'second'). Pass the name of the parameter.").AsWildcard();
-	}
-
-	[Test]
-	public async Task ConstructorArgument_WithParameterName_ShouldReturnThatArgument()
-	{
-		ConstructorDependencyTwice sut = ConstructorDependencyTwice.CreateMock();
-
-		await That(sut.Mock.ConstructorArgument<IConstructorDependency>("first")).IsSameAs(sut.First);
-		await That(sut.Mock.ConstructorArgument<IConstructorDependency>("second")).IsSameAs(sut.Second);
-	}
-
-	[Test]
-	public async Task ConstructorArgument_WithUnknownParameterName_ShouldThrowMockException()
-	{
-		ConstructorDependencyTwice sut = ConstructorDependencyTwice.CreateMock();
-
-		void Act()
-			=> sut.Mock.ConstructorArgument<IConstructorDependency>("third");
-
-		await That(Act).Throws<MockException>()
-			.WithMessage("The constructor *ConstructorDependencyTwice(IConstructorDependency, IConstructorDependency) has no parameter 'third'.").AsWildcard();
-	}
-
-	[Test]
-	public async Task ConstructorArgument_WithOtherTypeThanTheArgument_ShouldThrowMockException()
-	{
-		ConstructorDependencyService sut = ConstructorDependencyService.CreateMock();
-
-		void Act()
-			=> sut.Mock.ConstructorArgument<string>("retries");
-
-		await That(Act).Throws<MockException>()
-			.WithMessage("The argument of the parameter 'retries' of the constructor *ConstructorDependencyService(*) is of type int, but must be of type string.").AsWildcard();
-	}
-
-	[Test]
-	public async Task ConstructorArgument_WithNullArgument_ShouldReturnNull()
-	{
-		ConstructorDependencyService sut = ConstructorDependencyService.CreateMock();
-
-		void Act()
-			=> sut.Mock.ConstructorArgument<int>("name");
-
-		await That(sut.Mock.ConstructorArgument<string?>("name")).IsNull();
-		await That(Act).Throws<MockException>()
-			.WithMessage("The argument of the parameter 'name' of the constructor *ConstructorDependencyService(*) is null, but must be of type int.").AsWildcard();
-	}
-
 #if NET9_0_OR_GREATER
 	[Test]
 	public async Task CreateMock_WithSpanConstructor_ShouldFillTheShorterConstructor()
@@ -385,15 +302,6 @@ public sealed class ConstructorDependencyTests
 
 		await That(Act).Throws<MockException>().WithMessage(
 			"There is no argument for the constructor parameter 'address' of Mockolate.Tests.GeneratorCoverage.ConstructorDependencySealedRequired. Pass it, or register a default value for its type with WithDefaultValueFor.");
-	}
-
-	[Test]
-	public async Task ConstructorArgument_ShouldPreferTheDeclaredTypeOverAConvertibleArgument()
-	{
-		ConstructorDependencyHierarchy sut = ConstructorDependencyHierarchy.CreateMock();
-
-		await That(sut.Mock.ConstructorArgument<IConstructorBaseDependency>()).IsSameAs(sut.Base);
-		await That(sut.Mock.ConstructorArgument<IConstructorDerivedDependency>()).IsSameAs(sut.Derived);
 	}
 
 	[Test]

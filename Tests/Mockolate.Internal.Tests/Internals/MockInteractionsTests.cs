@@ -7,7 +7,7 @@ using Mockolate.Parameters;
 
 namespace Mockolate.Internal.Tests.Internals;
 
-public class MockInteractionsTests
+public sealed partial class MockInteractionsTests
 {
 	[Test]
 	public async Task Append_ShouldRaiseInteractionAdded()
@@ -140,7 +140,7 @@ public class MockInteractionsTests
 		// single PropertyGetterAccess singleton across records (it is cached in the buffer's
 		// `_access` field, which Clear does NOT reset). With the `_verified = null` write
 		// removed, the verified set keeps the singleton across Clear, and a fresh post-Clear
-		// Append would surface as already-verified — masking the new interaction.
+		// Append would surface as already-verified, masking the new interaction.
 		MockInteractions sut = new(1);
 		PropertyGetterRecords buffer = InstallPropertyGetter(sut, 0);
 		buffer.Append();

@@ -142,28 +142,6 @@ public sealed partial class VerifyInvokedTests
 	}
 
 	[Test]
-	[Arguments(true)]
-	[Arguments(false)]
-	public async Task VoidMethod_WhenNotSetup_ShouldThrowMockNotSetupExceptionOnlyIfConfigured(
-		bool throwWhenNotSetup)
-	{
-		MockTests.IMyService sut = MockTests.IMyService.CreateMock(MockBehavior.Default with
-		{
-			ThrowWhenNotSetup = throwWhenNotSetup,
-		});
-
-		void Act()
-		{
-			sut.SetIsValid(true, null);
-		}
-
-		await That(Act).Throws<MockNotSetupException>().OnlyIf(throwWhenNotSetup)
-			.WithMessage("""
-			             The method 'global::Mockolate.Tests.Mocks.MockTests.IMyService.SetIsValid(bool, Func<bool>?)' was invoked without prior setup.
-			             """);
-	}
-
-	[Test]
 	public async Task WithThrowWhenNotSetup_WhenNotSetup_ShouldThrowMockNotSetupException()
 	{
 		MockTests.IMyService sut = MockTests.IMyService.CreateMock(MockBehavior.Default with
@@ -180,16 +158,6 @@ public sealed partial class VerifyInvokedTests
 			.WithMessage("""
 			             The method 'global::Mockolate.Tests.Mocks.MockTests.IMyService.Multiply(int, int?)' was invoked without prior setup.
 			             """);
-	}
-
-	[Test]
-	public async Task WhenNotSetup_ShouldReturnDefaultValue()
-	{
-		MockTests.IMyService sut = MockTests.IMyService.CreateMock();
-
-		int result = sut.Multiply(3, 4);
-
-		await That(result).IsEqualTo(default(int));
 	}
 
 	[Test]
@@ -218,7 +186,7 @@ public sealed partial class VerifyInvokedTests
 		await That(sut.Mock.Verify.MyMethodWithOptionalParameters(5)).Once();
 	}
 
-	public class ReturnMethodWith1ParametersTests
+	public sealed class ReturnMethodWith1ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()
@@ -255,7 +223,7 @@ public sealed partial class VerifyInvokedTests
 		}
 	}
 
-	public class ReturnMethodWith2ParametersTests
+	public sealed class ReturnMethodWith2ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()
@@ -303,7 +271,7 @@ public sealed partial class VerifyInvokedTests
 		}
 	}
 
-	public class ReturnMethodWith3ParametersTests
+	public sealed class ReturnMethodWith3ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()
@@ -363,7 +331,7 @@ public sealed partial class VerifyInvokedTests
 		}
 	}
 
-	public class ReturnMethodWith5ParametersTests
+	public sealed class ReturnMethodWith5ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()
@@ -392,7 +360,7 @@ public sealed partial class VerifyInvokedTests
 		}
 	}
 
-	public class ReturnMethodWith4ParametersTests
+	public sealed class ReturnMethodWith4ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()
@@ -464,7 +432,7 @@ public sealed partial class VerifyInvokedTests
 		}
 	}
 
-	public class VoidMethodWith1ParametersTests
+	public sealed class VoidMethodWith1ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()
@@ -478,7 +446,7 @@ public sealed partial class VerifyInvokedTests
 		}
 	}
 
-	public class VoidMethodWith2ParametersTests
+	public sealed class VoidMethodWith2ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()
@@ -492,7 +460,7 @@ public sealed partial class VerifyInvokedTests
 		}
 	}
 
-	public class VoidMethodWith3ParametersTests
+	public sealed class VoidMethodWith3ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()
@@ -506,7 +474,7 @@ public sealed partial class VerifyInvokedTests
 		}
 	}
 
-	public class VoidMethodWith4ParametersTests
+	public sealed class VoidMethodWith4ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()
@@ -520,7 +488,7 @@ public sealed partial class VerifyInvokedTests
 		}
 	}
 
-	public class VoidMethodWith5ParametersTests
+	public sealed class VoidMethodWith5ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()

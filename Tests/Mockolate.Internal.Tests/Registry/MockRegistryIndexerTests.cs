@@ -4,7 +4,7 @@ using Mockolate.Setup;
 
 namespace Mockolate.Internal.Tests.Registry;
 
-public sealed class MockRegistryIndexerTests
+public sealed partial class MockRegistryIndexerTests
 {
 	[Test]
 	public async Task FindIndexerGetterSetup_WhenSetupIsRegisteredInActiveScenario_ShouldReturnSetup()

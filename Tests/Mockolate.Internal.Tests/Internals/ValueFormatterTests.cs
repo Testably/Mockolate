@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace Mockolate.Internal.Tests.Internals;
 
-public class ValueFormatterTests
+public sealed partial class ValueFormatterTests
 {
 	[Test]
 	public async Task Format_ShouldFormatIndependentOfCurrentCulture()

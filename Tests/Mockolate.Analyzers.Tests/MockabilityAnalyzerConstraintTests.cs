@@ -3,7 +3,7 @@ using Verifier = Mockolate.Analyzers.Tests.Verifiers.CSharpAnalyzerVerifier<Mock
 
 namespace Mockolate.Analyzers.Tests;
 
-public class MockabilityAnalyzerConstraintTests
+public sealed partial class MockabilityAnalyzerConstraintTests
 {
 	[Test]
 	[Arguments("class, T", "int", "object", "class", "int")]

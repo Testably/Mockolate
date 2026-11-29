@@ -4,7 +4,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Tests.MockProperties;
 
-public sealed class VerifySetTests
+public sealed partial class VerifySetTests
 {
 	[Test]
 	public async Task Set_WithExplicitParameter_ShouldCheckForEquality()

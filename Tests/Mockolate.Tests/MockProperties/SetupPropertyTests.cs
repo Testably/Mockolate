@@ -1,36 +1,7 @@
-using Mockolate.Exceptions;
-using Mockolate.Setup;
-
 namespace Mockolate.Tests.MockProperties;
 
 public sealed partial class SetupPropertyTests
 {
-	[Test]
-	public async Task InvokeGetter_WithDifferentType_ShouldFallBackToDefaultValueGenerator()
-	{
-		MyPropertySetup<int> setup = new();
-
-		string? result = setup.InvokeGetter<string?>(() => "fallback");
-
-		await That(result).IsEqualTo("fallback");
-	}
-
-	[Test]
-	public async Task InvokeSetter_WithDifferentType_ShouldThrowMockException()
-	{
-		MyPropertySetup<int> setup = new();
-
-		void Act()
-		{
-			setup.InvokeSetter<string>("foo");
-		}
-
-		await That(Act).Throws<MockException>()
-			.WithMessage("""
-			             The property value only supports 'int', but is 'string'.
-			             """);
-	}
-
 	[Test]
 	public async Task WithoutSetup_WhenSettingMultipleProperties_ShouldStoreEachValueSeparately()
 	{
@@ -77,16 +48,6 @@ public sealed partial class SetupPropertyTests
 	}
 
 	[Test]
-	public async Task ToString_ShouldReturnTypeAndName()
-	{
-		PropertySetup<int> setup = new(new MockRegistry(MockBehavior.Default, new MockInteractions(0)), "Foo");
-
-		string result = setup.ToString();
-
-		await That(result).IsEqualTo("int Foo");
-	}
-
-	[Test]
 	public async Task WhenMockInheritsPropertyMultipleTimes_ShouldSetUpAndVerifyTheMostDerivedProperty()
 	{
 		IMyPropertyService sut = IMyPropertyService.CreateMock().Implementing<IMyPropertyServiceBase1>();
@@ -113,21 +74,5 @@ public sealed partial class SetupPropertyTests
 		int MyProperty { get; set; }
 		int MyOtherProperty { get; set; }
 		string? MyStringProperty { get; set; }
-	}
-
-	private sealed class MyPropertySetup<T>()
-		: PropertySetup<T>(new MockRegistry(MockBehavior.Default, new MockInteractions(0)), "My.Property")
-	{
-		public void InvokeSetter<TValue>(TValue value)
-			=> InvokeSetter(value, MockBehavior.Default);
-
-		public TResult InvokeGetter<TResult>()
-			=> InvokeGetter<TResult>(MockBehavior.Default, () => default!);
-
-		public TResult InvokeGetter<TResult>(Func<TResult> defaultValueGenerator)
-			=> InvokeGetter(MockBehavior.Default, defaultValueGenerator);
-
-		public void MyInitializeValue(object? value)
-			=> InitializeValue(value);
 	}
 }

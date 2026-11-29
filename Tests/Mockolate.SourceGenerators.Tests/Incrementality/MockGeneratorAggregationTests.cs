@@ -3,7 +3,7 @@ using System.Net.Http;
 
 namespace Mockolate.SourceGenerators.Tests.Incrementality;
 
-public sealed class MockGeneratorAggregationTests
+public sealed partial class MockGeneratorAggregationTests
 {
 	[Test]
 	public async Task AllVoidMethods_ShouldNotEmitReturnsThrowsAsyncExtensions()

@@ -5,7 +5,7 @@ using Mockolate.Parameters;
 
 namespace Mockolate.Internal.Tests.Interactions;
 
-public class PropertyRecordsTests
+public sealed partial class PropertyRecordsTests
 {
 	[Test]
 	public async Task Enumeration_ShouldReturnGetterAndSetterAccessesInCallOrder()

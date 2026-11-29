@@ -5,9 +5,9 @@ using Mockolate.Setup;
 
 namespace Mockolate.Internal.Tests.Setup;
 
-public partial class MockSetupsTests
+public sealed partial class MockSetupsTests
 {
-	public class IndexersTests
+	public sealed class IndexersTests
 	{
 		[Test]
 		public async Task AddAndGetLatestOrDefault_ShouldReturnLatestMatching()

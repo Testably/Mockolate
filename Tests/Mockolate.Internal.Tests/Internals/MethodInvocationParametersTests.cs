@@ -4,7 +4,7 @@ using Mockolate.Interactions;
 
 namespace Mockolate.Internal.Tests.Internals;
 
-public sealed class MethodInvocationParametersTests
+public sealed partial class MethodInvocationParametersTests
 {
 	[Test]
 	[MethodDataSource(nameof(ProvideInvocations))]

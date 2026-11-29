@@ -165,32 +165,6 @@ public sealed partial class PropertyEmissionTests
 	}
 
 	[Test]
-	public async Task RefReturn_ShouldCompile()
-	{
-		GeneratorResult result = Generator
-			.Run("""
-			     using Mockolate;
-
-			     namespace MyCode;
-			     public class Program
-			     {
-			         public static void Main(string[] args)
-			         {
-			     		_ = IMyService.CreateMock();
-			         }
-			     }
-
-			     public interface IMyService
-			     {
-			         ref int GetByRef();
-			         ref readonly int GetByRefReadonly();
-			     }
-			     """);
-
-		await That(result.Diagnostics).IsEmpty();
-	}
-
-	[Test]
 	public async Task ShouldImplementAllPropertiesFromInterfaces()
 	{
 		GeneratorResult result = Generator

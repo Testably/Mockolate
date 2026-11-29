@@ -1,12 +1,14 @@
 #pragma warning disable CA1873 // Avoid potentially expensive logging
 using System.Collections.Generic;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging;
 using Mockolate.Exceptions;
+using Mockolate.Setup;
 using Mockolate.Tests.GeneratorCoverage;
 
 namespace Mockolate.Tests.Logging;
 
-public sealed class LoggerClassTests
+public sealed partial class LoggerClassTests
 {
 	[Test]
 	public async Task AbstractLogger_WithoutSetup_ShouldBeEnabled()
@@ -251,6 +253,19 @@ public sealed class LoggerClassTests
 		await That(result).IsFalse();
 	}
 
+	[Test]
+	public async Task ClassWithNonVirtualLogAndCacheMembers_ShouldThrowForLoggingSetups()
+	{
+		LoggingMemoryCacheBase cache = LoggingMemoryCacheBase.CreateMock();
+
+		void Act()
+			=> ((IMockSetup<ILogger>)cache.Mock.Setup).LogError();
+
+		await That(Act).Throws<MockException>()
+			.WithMessage("The logging setups and verifications do not support '*'.").AsWildcard()
+			.Because("the mock supports the cache members, but cannot intercept the non-virtual Log");
+	}
+
 	public abstract class AbstractLogger : ILogger
 	{
 		public abstract IDisposable? BeginScope<TState>(TState state) where TState : notnull;
@@ -306,5 +321,27 @@ public sealed class LoggerClassTests
 		public virtual void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception,
 			Func<TState, Exception?, string> formatter)
 			=> Messages.Add(formatter(state, exception));
+	}
+
+	public abstract class LoggingMemoryCacheBase : ILogger, IMemoryCache
+	{
+		public IDisposable? BeginScope<TState>(TState state) where TState : notnull
+			=> null;
+
+		public bool IsEnabled(LogLevel logLevel)
+			=> true;
+
+		public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception,
+			Func<TState, Exception?, string> formatter)
+		{
+		}
+
+		public abstract ICacheEntry CreateEntry(object key);
+
+		public abstract void Dispose();
+
+		public abstract void Remove(object key);
+
+		public abstract bool TryGetValue(object key, out object? value);
 	}
 }

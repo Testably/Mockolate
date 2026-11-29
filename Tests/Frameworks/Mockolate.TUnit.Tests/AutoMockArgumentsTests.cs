@@ -5,7 +5,7 @@ using Mockolate.Frameworks.TestHelpers.Domain;
 
 namespace Mockolate.TUnit.Tests;
 
-public sealed class AutoMockArgumentsTests
+public sealed partial class AutoMockArgumentsTests
 {
 	[Test]
 	[AutoMockArguments]

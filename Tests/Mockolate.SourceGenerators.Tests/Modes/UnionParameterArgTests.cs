@@ -5,7 +5,7 @@ using Mockolate.SourceGenerators.Sources;
 
 namespace Mockolate.SourceGenerators.Tests.Modes;
 
-public sealed class UnionParameterArgTests
+public sealed partial class UnionParameterArgTests
 {
 	private const string DisableUnionParametersProperty = "build_property.MockolateDisableUnionParameters";
 	private const string ParameterArgFile = "ParameterArg.g.cs";

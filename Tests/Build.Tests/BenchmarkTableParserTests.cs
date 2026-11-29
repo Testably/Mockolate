@@ -1,6 +1,6 @@
 namespace Build.Tests;
 
-public sealed class BenchmarkTableParserTests
+public sealed partial class BenchmarkTableParserTests
 {
 	[Test]
 	public async Task Reset_ShouldAllowFreshTable()

@@ -8,9 +8,9 @@ namespace Mockolate.SourceGenerators.Tests.Incrementality;
 ///     Direct coverage for the <c>Equals</c>/<c>GetHashCode</c> implementations on
 ///     <see cref="RefStructAggregate" /> and <see cref="NamedMock" />. Roslyn's incremental
 ///     generator pipeline does invoke these (during cache lookup), but coverage instrumentation
-///     of those internal Roslyn calls is unreliable — these unit tests pin the contract.
+///     of those internal Roslyn calls is unreliable; these unit tests pin the contract.
 /// </summary>
-public sealed class MockGeneratorEqualityTests
+public sealed partial class MockGeneratorEqualityTests
 {
 	public sealed class LoggerMockNamesTests
 	{
@@ -403,11 +403,15 @@ public sealed class MockGeneratorEqualityTests
 				new EquatableArray<NamedClass>([new NamedClass("X", mc),]));
 			NamedMock withNull = new("F", "P", mc, null);
 
-			_ = withAdditional.GetHashCode();
-			_ = withNull.GetHashCode();
-			await That(true).IsTrue()
+			void Act()
+			{
+				_ = withAdditional.GetHashCode();
+				_ = withNull.GetHashCode();
+			}
+
+			await That(Act).DoesNotThrow()
 				.Because(
-					"strict inequality of the two hash codes cannot be guaranteed, so this only pins that additionalClasses takes part in the hash at all");
+					"strict inequality of the two hash codes cannot be guaranteed, so this only pins that hashing works with and without additionalClasses");
 		}
 
 		private static MockClass CreateMockClass(string source = "public interface IFoo { void M(); }",

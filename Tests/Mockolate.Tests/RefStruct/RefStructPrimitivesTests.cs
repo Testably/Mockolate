@@ -13,7 +13,7 @@ namespace Mockolate.Tests.RefStruct;
 ///     End-to-end coverage through the generator lives in <see cref="GeneratedPacketSinkTests" />,
 ///     which uses the <see cref="Packet" /> ref struct defined alongside it.
 /// </summary>
-public sealed class RefStructPrimitivesTests
+public sealed partial class RefStructPrimitivesTests
 {
 	public sealed class MatcherTests
 	{
@@ -53,7 +53,7 @@ public sealed class RefStructPrimitivesTests
 		[Test]
 		public async Task IsRefStruct_WithPredicateOnTheSpanPayload_ShouldMatchWhenThePredicateHolds()
 		{
-			// Demonstrates the predicate can read into the ref struct's inline Span — which is the
+			// Demonstrates the predicate can read into the ref struct's inline Span, which is the
 			// whole reason ref-struct parameters exist. A non-ref-struct matcher could never do this
 			// because the Span couldn't flow through the parameter type.
 			IParameter<Packet> sut = It.IsRefStruct<Packet>(p =>

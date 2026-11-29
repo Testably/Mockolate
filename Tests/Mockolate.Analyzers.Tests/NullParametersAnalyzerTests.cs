@@ -3,7 +3,7 @@ using Verifier = Mockolate.Analyzers.Tests.Verifiers.CSharpAnalyzerVerifier<Mock
 
 namespace Mockolate.Analyzers.Tests;
 
-public class NullParametersAnalyzerTests
+public sealed partial class NullParametersAnalyzerTests
 {
 	[Test]
 	[Arguments("null")]

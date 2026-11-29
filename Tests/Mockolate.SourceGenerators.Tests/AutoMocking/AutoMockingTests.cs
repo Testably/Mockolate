@@ -6,7 +6,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Mockolate.SourceGenerators.Tests.AutoMocking;
 
-public sealed class AutoMockingTests
+public sealed partial class AutoMockingTests
 {
 	private static readonly Dictionary<string, string> AutoMockingEnabled = new();
 

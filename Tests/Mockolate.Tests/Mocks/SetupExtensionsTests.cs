@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace Mockolate.Tests.Mocks;
 
-public sealed class SetupExtensionsTests
+public sealed partial class SetupExtensionsTests
 {
 	public sealed class PropertySetupReturnWhenBuilderTests
 	{

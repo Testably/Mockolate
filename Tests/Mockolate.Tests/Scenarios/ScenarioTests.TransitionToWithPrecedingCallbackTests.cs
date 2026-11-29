@@ -4,10 +4,10 @@ namespace Mockolate.Tests.Scenarios;
 
 public sealed partial class ScenarioTests
 {
-	public sealed class TransitionToInParallelTests
+	public sealed class TransitionToWithPrecedingCallbackTests
 	{
 		[Test]
-		public async Task EventSubscription_WithPrecedingCallback_ShouldStillTransition()
+		public async Task EventSubscription_ShouldStillTransition()
 		{
 			IScenarioService sut = IScenarioService.CreateMock();
 
@@ -22,7 +22,7 @@ public sealed partial class ScenarioTests
 		}
 
 		[Test]
-		public async Task EventUnsubscription_WithPrecedingCallback_ShouldStillTransition()
+		public async Task EventUnsubscription_ShouldStillTransition()
 		{
 			IScenarioService sut = IScenarioService.CreateMock();
 
@@ -37,7 +37,7 @@ public sealed partial class ScenarioTests
 		}
 
 		[Test]
-		public async Task PropertyGetter_WithPrecedingCallback_ShouldStillTransition()
+		public async Task PropertyGetter_ShouldStillTransition()
 		{
 			IScenarioService sut = IScenarioService.CreateMock();
 
@@ -52,7 +52,7 @@ public sealed partial class ScenarioTests
 		}
 
 		[Test]
-		public async Task PropertySetter_WithPrecedingCallback_ShouldStillTransition()
+		public async Task PropertySetter_ShouldStillTransition()
 		{
 			IScenarioService sut = IScenarioService.CreateMock();
 
@@ -67,7 +67,7 @@ public sealed partial class ScenarioTests
 		}
 
 		[Test]
-		public async Task ReturnMethod_With1ParameterAndPrecedingCallback_ShouldStillTransition()
+		public async Task ReturnMethod_With1Parameter_ShouldStillTransition()
 		{
 			IScenarioService sut = IScenarioService.CreateMock();
 
@@ -82,7 +82,7 @@ public sealed partial class ScenarioTests
 		}
 
 		[Test]
-		public async Task ReturnMethod_With2ParametersAndPrecedingCallback_ShouldStillTransition()
+		public async Task ReturnMethod_With2Parameters_ShouldStillTransition()
 		{
 			IScenarioService sut = IScenarioService.CreateMock();
 
@@ -97,7 +97,7 @@ public sealed partial class ScenarioTests
 		}
 
 		[Test]
-		public async Task ReturnMethod_With3ParametersAndPrecedingCallback_ShouldStillTransition()
+		public async Task ReturnMethod_With3Parameters_ShouldStillTransition()
 		{
 			IScenarioService sut = IScenarioService.CreateMock();
 
@@ -113,7 +113,7 @@ public sealed partial class ScenarioTests
 		}
 
 		[Test]
-		public async Task ReturnMethod_With4ParametersAndPrecedingCallback_ShouldStillTransition()
+		public async Task ReturnMethod_With4Parameters_ShouldStillTransition()
 		{
 			IScenarioService sut = IScenarioService.CreateMock();
 
@@ -129,7 +129,7 @@ public sealed partial class ScenarioTests
 		}
 
 		[Test]
-		public async Task VoidMethod_With0ParametersAndPrecedingCallback_ShouldStillTransition()
+		public async Task VoidMethod_With0Parameters_ShouldStillTransition()
 		{
 			IScenarioService sut = IScenarioService.CreateMock();
 
@@ -144,7 +144,7 @@ public sealed partial class ScenarioTests
 		}
 
 		[Test]
-		public async Task VoidMethod_With1ParameterAndPrecedingCallback_ShouldStillTransition()
+		public async Task VoidMethod_With1Parameter_ShouldStillTransition()
 		{
 			IScenarioService sut = IScenarioService.CreateMock();
 
@@ -159,7 +159,7 @@ public sealed partial class ScenarioTests
 		}
 
 		[Test]
-		public async Task VoidMethod_With2ParametersAndPrecedingCallback_ShouldStillTransition()
+		public async Task VoidMethod_With2Parameters_ShouldStillTransition()
 		{
 			IScenarioService sut = IScenarioService.CreateMock();
 
@@ -174,7 +174,7 @@ public sealed partial class ScenarioTests
 		}
 
 		[Test]
-		public async Task VoidMethod_With3ParametersAndPrecedingCallback_ShouldStillTransition()
+		public async Task VoidMethod_With3Parameters_ShouldStillTransition()
 		{
 			IScenarioService sut = IScenarioService.CreateMock();
 
@@ -189,7 +189,7 @@ public sealed partial class ScenarioTests
 		}
 
 		[Test]
-		public async Task VoidMethod_With4ParametersAndPrecedingCallback_ShouldStillTransition()
+		public async Task VoidMethod_With4Parameters_ShouldStillTransition()
 		{
 			IScenarioService sut = IScenarioService.CreateMock();
 

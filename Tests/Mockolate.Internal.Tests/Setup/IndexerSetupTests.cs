@@ -5,7 +5,7 @@ using Mockolate.Setup;
 
 namespace Mockolate.Internal.Tests.Setup;
 
-public sealed class IndexerSetupTests
+public sealed partial class IndexerSetupTests
 {
 	[Test]
 	public async Task ExecuteGetterCallback_WhenGenericTypeDoesNotMatch_ShouldNotExecute()

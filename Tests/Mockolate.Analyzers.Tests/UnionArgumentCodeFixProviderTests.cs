@@ -9,7 +9,7 @@ namespace Mockolate.Analyzers.Tests;
 // The pinned test compiler predates C# unions, so the stand-in ParameterArg<T> below takes values through a plain
 // implicit operator. The errors it produces for these arguments match the union-typed overloads: neither passes the
 // parameter type on to target-typed expressions or chains a user-defined conversion.
-public class UnionArgumentCodeFixProviderTests
+public sealed partial class UnionArgumentCodeFixProviderTests
 {
 	private const string Declarations = """
 	                                    #nullable enable

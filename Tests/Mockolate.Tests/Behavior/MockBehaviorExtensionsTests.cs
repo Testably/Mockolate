@@ -1,6 +1,6 @@
 namespace Mockolate.Tests.Behavior;
 
-public sealed class MockBehaviorExtensionsTests
+public sealed partial class MockBehaviorExtensionsTests
 {
 	[Test]
 	public async Task SkippingBaseClass_ShouldSetSkipBaseClass()

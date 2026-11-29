@@ -56,22 +56,6 @@ public sealed partial class SetupIndexerTests
 		}
 
 		[Test]
-		public async Task WithNull_ShouldReturnNullForMatchingKeys()
-		{
-			IIndexerService sut = IIndexerService.CreateMock();
-			sut.Mock.Setup[It.IsAny<string?>(), It.Is(1), It.Is(2)]
-				.InitializeWith(42);
-			sut.Mock.Setup[It.Is("foo"), It.Is(1), It.Is(2)]
-				.InitializeWith((int?)null);
-
-			int? result1 = sut["bar", 1, 2];
-			int? result2 = sut["foo", 1, 2];
-
-			await That(result1).IsEqualTo(42);
-			await That(result2).IsNull();
-		}
-
-		[Test]
 		public async Task WhenAlreadyInitialized_ShouldThrowMockException()
 		{
 			IIndexerService sut = IIndexerService.CreateMock();
@@ -234,6 +218,22 @@ public sealed partial class SetupIndexerTests
 
 				await That(Act).Throws<MockException>()
 					.WithMessage("The indexer is already initialized. You cannot initialize it twice.");
+			}
+
+			[Test]
+			public async Task WithNull_ShouldReturnNullForMatchingKeys()
+			{
+				IIndexerService sut = IIndexerService.CreateMock();
+				sut.Mock.Setup[It.IsAny<string?>(), It.Is(1), It.Is(2)]
+					.InitializeWith(42);
+				sut.Mock.Setup[It.Is("foo"), It.Is(1), It.Is(2)]
+					.InitializeWith((int?)null);
+
+				int? result1 = sut["bar", 1, 2];
+				int? result2 = sut["foo", 1, 2];
+
+				await That(result1).IsEqualTo(42);
+				await That(result2).IsNull();
 			}
 		}
 

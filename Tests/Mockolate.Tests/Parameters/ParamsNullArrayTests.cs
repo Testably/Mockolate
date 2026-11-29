@@ -2,7 +2,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Tests.Parameters;
 
-public sealed class ParamsNullArrayTests
+public sealed partial class ParamsNullArrayTests
 {
 	[Test]
 	public async Task WithReferenceTypeElements_ShouldMatchOnlyANullArray()

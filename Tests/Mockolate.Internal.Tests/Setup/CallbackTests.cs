@@ -3,7 +3,7 @@ using Mockolate.Setup;
 
 namespace Mockolate.Internal.Tests.Setup;
 
-public sealed class CallbackTests
+public sealed partial class CallbackTests
 {
 	[Test]
 	public async Task SkipInvocations_ShouldContinueCountingAfterTheSkippedInvocations()

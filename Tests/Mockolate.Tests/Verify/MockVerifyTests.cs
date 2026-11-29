@@ -3,7 +3,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Tests.Verify;
 
-public class MockVerifyTests
+public sealed partial class MockVerifyTests
 {
 	[Test]
 	public async Task ThatAllInteractionsAreVerified_WhenCalledRepeatedly_ShouldReflectTheLatestInteractions()
@@ -233,25 +233,5 @@ public class MockVerifyTests
 		sut.Dispense("Dark", 1);
 
 		await That(sut.Mock.VerifyThatAllSetupsAreUsed()).IsTrue();
-	}
-
-	[Test]
-	public async Task VerificationResult_ShouldUpdateWhenInteractionsChange()
-	{
-		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
-
-		IVerificationResult result = sut.Mock.Verify.Dispense(It.Is("Dark"), It.IsAny<int>());
-		bool r0 = result.Verify(f => f.Length == 0);
-		sut.Dispense("Dark", 1);
-		bool r1 = result.Verify(f => f.Length == 1);
-		sut.Dispense("White", 2);
-		bool r2 = result.Verify(f => f.Length == 1);
-		sut.Dispense("Dark", 2);
-		bool r3 = result.Verify(f => f.Length == 2);
-
-		await That(r0).IsTrue().Because("No interaction was performed yet");
-		await That(r1).IsTrue().Because("One interaction was performed");
-		await That(r2).IsTrue().Because("The second interaction did not match");
-		await That(r3).IsTrue().Because("The third interaction did again match");
 	}
 }

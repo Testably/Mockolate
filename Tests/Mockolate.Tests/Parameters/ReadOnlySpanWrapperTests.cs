@@ -4,7 +4,7 @@ using Mockolate.Setup;
 
 namespace Mockolate.Tests.Parameters;
 
-public class ReadOnlySpanWrapperTests
+public sealed partial class ReadOnlySpanWrapperTests
 {
 	[Test]
 	public async Task Equals_WithDifferentLength_ShouldReturnFalse()

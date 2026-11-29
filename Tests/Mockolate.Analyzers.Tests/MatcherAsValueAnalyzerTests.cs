@@ -5,7 +5,7 @@ using Verifier = Mockolate.Analyzers.Tests.Verifiers.CSharpAnalyzerVerifier<Mock
 namespace Mockolate.Analyzers.Tests;
 
 // The pinned test compiler predates C# unions, so the stand-in ParameterArg<T> converts values with an implicit operator.
-public class MatcherAsValueAnalyzerTests
+public sealed partial class MatcherAsValueAnalyzerTests
 {
 	private const string ValueHint =
 		"use a matcher for 'object', or It.Is<object>(…) if the matcher itself is the expected value";

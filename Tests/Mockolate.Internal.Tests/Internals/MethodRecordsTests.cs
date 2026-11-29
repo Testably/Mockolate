@@ -4,7 +4,7 @@ using Mockolate.Parameters;
 
 namespace Mockolate.Internal.Tests.Internals;
 
-public class MethodRecordsTests
+public sealed partial class MethodRecordsTests
 {
 	[Test]
 	public async Task AppendBoxed_WithoutParameters_ShouldReuseTheBoxedRecord()

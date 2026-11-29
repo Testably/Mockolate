@@ -7,7 +7,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Tests.GeneratorShapes;
 
-public sealed class GenericMethodAnyTypeArgumentTests
+public sealed partial class GenericMethodAnyTypeArgumentTests
 {
 	[Test]
 	public async Task SetupGeneric_ShouldMatchEveryTypeArgument()

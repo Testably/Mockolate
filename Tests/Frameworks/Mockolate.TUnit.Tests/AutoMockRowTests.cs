@@ -7,7 +7,7 @@ using Mockolate.Frameworks.TestHelpers.Domain;
 
 namespace Mockolate.TUnit.Tests;
 
-public sealed class AutoMockRowTests
+public sealed partial class AutoMockRowTests
 {
 	[Test]
 	public async Task Create_WithSeveralParametersOfTheTypeAndNoMatchingName_ShouldThrow()

@@ -6,7 +6,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Internal.Tests.Registry;
 
-public class TypedVerifyFastPathTests
+public sealed partial class TypedVerifyFastPathTests
 {
 	[Test]
 	public async Task IndexerGot_WithMemberIdAndBuffer_ShouldCountTheRecordsAndDescribeTheExpectation()
@@ -315,18 +315,6 @@ public class TypedVerifyFastPathTests
 
 		await That(((IVerificationResult)result).Expectation).IsEqualTo("unsubscribed from event OnFoo");
 	}
-
-	[Test]
-	public async Task UnsubscribedFromTyped_WithoutBufferOfMatchingKind_ShouldDescribeTheEventInTheExpectation()
-	{
-		MockInteractions store = new(1);
-		MockRegistry registry = new(MockBehavior.Default, store);
-
-		VerificationResult<object> result = registry.UnsubscribedFromTyped(new object(), 0, "OnFoo");
-
-		await That(((IVerificationResult)result).Expectation).IsEqualTo("unsubscribed from event OnFoo");
-	}
-
 
 	[Test]
 	public async Task VerifyMethod0_ShouldCountTheRecords()

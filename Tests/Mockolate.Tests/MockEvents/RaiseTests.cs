@@ -5,36 +5,6 @@ namespace Mockolate.Tests.MockEvents;
 public sealed partial class RaiseTests
 {
 	[Test]
-	public async Task AddEvent_WithoutMethod_ShouldThrowMockException()
-	{
-		IRaiseEvent sut = IRaiseEvent.CreateMock();
-		MockRegistry registry = ((IMock)sut).MockRegistry;
-
-		void Act()
-		{
-			registry.AddEvent(nameof(IRaiseEvent.SomeEvent), this, null);
-		}
-
-		await That(Act).Throws<MockException>()
-			.WithMessage("The method of an event subscription may not be null.");
-	}
-
-	[Test]
-	public async Task RemoveEvent_WithoutMethod_ShouldThrowMockException()
-	{
-		IRaiseEvent sut = IRaiseEvent.CreateMock();
-		MockRegistry registry = ((IMock)sut).MockRegistry;
-
-		void Act()
-		{
-			registry.RemoveEvent(nameof(IRaiseEvent.SomeEvent), this, null);
-		}
-
-		await That(Act).Throws<MockException>()
-			.WithMessage("The method of an event unsubscription may not be null.");
-	}
-
-	[Test]
 	public async Task WhenSubscribing_ShouldRecordEachSubscription()
 	{
 		IRaiseEvent sut = IRaiseEvent.CreateMock();
@@ -185,6 +155,59 @@ public sealed partial class RaiseTests
 		}
 
 		await That(Act).DoesNotThrow();
+	}
+
+	[Test]
+	public async Task WhenBaseClassRaisesTheEventAfterUnsubscribe_ShouldNotForwardToSubscribers()
+	{
+		BroadcastingService sut = BroadcastingService.CreateMock();
+		int received = -1;
+
+		void Handler(int value)
+		{
+			received = value;
+		}
+
+		sut.Ping += Handler;
+		sut.Ping -= Handler;
+		sut.TriggerPing(42);
+
+		await That(received).IsEqualTo(-1);
+	}
+
+	[Test]
+	public async Task WhenBaseClassRaisesTheEvent_ShouldForwardToSubscribers()
+	{
+		BroadcastingService sut = BroadcastingService.CreateMock();
+		int received = -1;
+		sut.Ping += value => received = value;
+
+		sut.TriggerPing(42);
+
+		await That(received).IsEqualTo(42);
+	}
+
+	[Test]
+	public async Task WithSkippingBaseClass_WhenBaseClassRaisesTheEvent_ShouldNotForwardToSubscribers()
+	{
+		BroadcastingService sut = BroadcastingService.CreateMock(MockBehavior.Default.SkippingBaseClass());
+		int received = -1;
+		sut.Ping += value => received = value;
+
+		sut.TriggerPing(42);
+
+		await That(received).IsEqualTo(-1);
+	}
+
+	public delegate void PingDelegate(int value);
+
+	public class BroadcastingService
+	{
+#pragma warning disable CA1070
+		public virtual event PingDelegate? Ping;
+#pragma warning restore CA1070
+
+		public void TriggerPing(int value) => Ping?.Invoke(value);
 	}
 
 	public interface IMyEventService : IMyEventServiceBase1

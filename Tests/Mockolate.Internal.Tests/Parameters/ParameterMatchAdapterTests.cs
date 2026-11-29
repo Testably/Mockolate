@@ -2,7 +2,7 @@ using Mockolate.Parameters;
 
 namespace Mockolate.Internal.Tests.Parameters;
 
-public class ParameterMatchAdapterTests
+public sealed partial class ParameterMatchAdapterTests
 {
 	[Test]
 	public async Task Matches_WithoutTypedMatch_ShouldFallBackToTheBoxedMatches()

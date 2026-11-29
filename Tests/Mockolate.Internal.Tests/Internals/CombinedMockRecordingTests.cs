@@ -4,7 +4,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Internal.Tests.Internals;
 
-public sealed class CombinedMockRecordingTests
+public sealed partial class CombinedMockRecordingTests
 {
 	[Test]
 	public async Task Calls_ShouldBeRecordedTypedForTheMockedTypeAndTheAdditionalInterface()

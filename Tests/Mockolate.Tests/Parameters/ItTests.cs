@@ -1,6 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
 using Mockolate.Parameters;
 
 namespace Mockolate.Tests.Parameters;
@@ -89,18 +87,6 @@ public sealed partial class ItTests
 		((IParameterMatch<int>)sut).InvokeCallbacks(5);
 
 		await That(isCalled).IsEqualTo(5);
-	}
-
-	[Test]
-	public async Task ShouldOnlyHaveOneParameterlessPrivateConstructor()
-	{
-		ConstructorInfo[] constructors = typeof(Match)
-			.GetConstructors(BindingFlags.Instance | BindingFlags.NonPublic);
-
-		await That(constructors).HasSingle().Which
-			.Whose(c => c.GetParameters(), p => p.HasCount(0));
-
-		_ = constructors.Single().Invoke([]);
 	}
 
 	internal interface IMyServiceWithNullable

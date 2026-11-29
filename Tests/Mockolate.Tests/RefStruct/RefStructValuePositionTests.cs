@@ -17,7 +17,7 @@ namespace Mockolate.Tests.RefStruct;
 ///     net8.0 upwards, and <c>EventHandler&lt;T&gt;</c> gained its <c>allows ref struct</c>
 ///     anti-constraint in .NET 9.
 /// </remarks>
-public sealed class RefStructValuePositionTests
+public sealed partial class RefStructValuePositionTests
 {
 	public delegate void PacketHandler(Packet packet);
 

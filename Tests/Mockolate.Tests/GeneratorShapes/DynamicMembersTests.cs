@@ -5,7 +5,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Tests.GeneratorShapes;
 
-public sealed class DynamicMembersTests
+public sealed partial class DynamicMembersTests
 {
 	[Test]
 	public async Task Method_WithDynamicParameters_ShouldMatchValuesAndMatchers()

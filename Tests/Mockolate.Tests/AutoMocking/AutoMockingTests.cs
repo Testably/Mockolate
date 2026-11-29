@@ -9,7 +9,7 @@ using Mockolate.Tests.GeneratorCoverage;
 
 namespace Mockolate.Tests.AutoMocking;
 
-public sealed class AutoMockingTests
+public sealed partial class AutoMockingTests
 {
 	[Test]
 	public async Task Behavior_ShouldStillEqualTheBehaviorPassedToCreateMock()

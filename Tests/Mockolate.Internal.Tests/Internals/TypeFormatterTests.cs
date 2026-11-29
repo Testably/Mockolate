@@ -7,7 +7,7 @@ using Mockolate.Setup;
 
 namespace Mockolate.Internal.Tests.Internals;
 
-public sealed class TypeFormatterTests
+public sealed partial class TypeFormatterTests
 {
 	[Test]
 	public async Task GenericArguments_ShouldFormatToName()

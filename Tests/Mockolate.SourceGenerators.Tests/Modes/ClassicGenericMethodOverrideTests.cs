@@ -3,7 +3,7 @@ using Microsoft.CodeAnalysis.CSharp;
 
 namespace Mockolate.SourceGenerators.Tests.Modes;
 
-public sealed class ClassicGenericMethodOverrideTests
+public sealed partial class ClassicGenericMethodOverrideTests
 {
 	[Test]
 	public async Task Method_WithNullableTypeParameter_ShouldSetUpAndVerify()

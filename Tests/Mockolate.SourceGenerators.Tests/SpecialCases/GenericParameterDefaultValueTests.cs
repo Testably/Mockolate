@@ -3,7 +3,7 @@ using Microsoft.CodeAnalysis.CSharp;
 
 namespace Mockolate.SourceGenerators.Tests.SpecialCases;
 
-public sealed class GenericParameterDefaultValueTests
+public sealed partial class GenericParameterDefaultValueTests
 {
 	[Test]
 	[Arguments(LanguageVersion.CSharp14)]

@@ -4,7 +4,7 @@ using Mockolate.Parameters;
 
 namespace Mockolate.Internal.Tests.Internals;
 
-public sealed class GenericMethodInvocationsTests
+public sealed partial class GenericMethodInvocationsTests
 {
 	[Test]
 	public async Task TryGetInvocation_ShouldRequireTheNameAndTheParameterCount()

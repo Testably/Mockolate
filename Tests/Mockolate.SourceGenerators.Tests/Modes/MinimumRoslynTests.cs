@@ -3,7 +3,7 @@ using Microsoft.CodeAnalysis.CSharp;
 namespace Mockolate.SourceGenerators.Tests.Modes;
 
 // Only compiled for net10.0, which references MinimumRoslynVersion, a compiler without C# 15.
-public sealed class MinimumRoslynTests
+public sealed partial class MinimumRoslynTests
 {
 	[Test]
 	[Arguments(LanguageVersion.Latest)]

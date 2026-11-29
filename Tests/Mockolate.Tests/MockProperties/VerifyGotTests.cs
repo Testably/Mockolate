@@ -3,7 +3,7 @@ using Mockolate.Tests.Mocks;
 
 namespace Mockolate.Tests.MockProperties;
 
-public sealed class VerifyGotTests
+public sealed partial class VerifyGotTests
 {
 	[Test]
 	public async Task ShouldIncreaseInvocationCountOfGetter()
@@ -14,17 +14,6 @@ public sealed class VerifyGotTests
 
 		await That(sut.Mock.Verify.Counter.Got()).Once();
 		await That(sut.Mock.Verify.Counter.Set(It.IsAny<int>())).Never();
-	}
-
-	[Test]
-	public async Task ShouldReturnInitializedValue()
-	{
-		MockTests.IMyService sut = MockTests.IMyService.CreateMock();
-		sut.Mock.Setup.Counter.InitializeWith(24);
-
-		int result = sut.Counter;
-
-		await That(result).IsEqualTo(24);
 	}
 
 	[Test]

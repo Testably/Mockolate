@@ -7,7 +7,7 @@ using TUnit.Core;
 
 namespace Mockolate.Tests.DataSources;
 
-public sealed class MockDataSourceTests
+public sealed partial class MockDataSourceTests
 {
 	private static readonly System.Reflection.Assembly Assembly = typeof(MockDataSourceTests).Assembly;
 

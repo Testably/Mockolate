@@ -7,9 +7,9 @@ using Microsoft.CodeAnalysis.CSharp;
 using Mockolate.SourceGenerators.Entities;
 using Mockolate.SourceGenerators.Internals;
 
-namespace Mockolate.SourceGenerators.Tests.AutoMocking;
+namespace Mockolate.SourceGenerators.Tests.Incrementality;
 
-public sealed class AutoMockDiscoveryCacheTests
+public sealed partial class AutoMockDiscoveryCacheTests
 {
 	private static readonly CSharpParseOptions ParseOptions = new(LanguageVersion.CSharp14);
 

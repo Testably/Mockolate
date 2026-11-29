@@ -6,7 +6,7 @@ using Mockolate.SourceGenerators.Entities;
 
 namespace Mockolate.SourceGenerators.Tests.Incrementality;
 
-public class MockClassEqualityTests
+public sealed partial class MockClassEqualityTests
 {
 	[Test]
 	public async Task ReferenceEqualMockClasses_ShouldBeEqual()

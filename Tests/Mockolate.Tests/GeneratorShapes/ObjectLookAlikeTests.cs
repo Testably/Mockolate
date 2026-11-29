@@ -3,7 +3,7 @@ using Mockolate.Tests.GeneratorCoverage;
 
 namespace Mockolate.Tests.GeneratorShapes;
 
-public sealed class ObjectLookAlikeTests
+public sealed partial class ObjectLookAlikeTests
 {
 	[Test]
 	public async Task Equals_WithOtherReturnType_ShouldBeSetupAndVerifiable()

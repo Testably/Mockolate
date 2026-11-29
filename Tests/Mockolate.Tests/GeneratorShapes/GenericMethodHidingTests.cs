@@ -3,7 +3,7 @@ using Mockolate.Tests.GeneratorCoverage;
 
 namespace Mockolate.Tests.GeneratorShapes;
 
-public sealed class GenericMethodHidingTests
+public sealed partial class GenericMethodHidingTests
 {
 	[Test]
 	public async Task WithInterface_ShouldSetUpAndVerifyTheHiddenMethodSeparately()

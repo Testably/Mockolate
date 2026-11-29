@@ -1,6 +1,6 @@
 namespace Mockolate.Tests.MockMethods;
 
-public sealed class ReturnsThrowsAsyncExtensionsTests
+public sealed partial class ReturnsThrowsAsyncExtensionsTests
 {
 	public sealed class ReturnsTaskTests
 	{

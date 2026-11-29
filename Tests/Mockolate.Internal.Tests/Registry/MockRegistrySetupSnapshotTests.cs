@@ -5,7 +5,7 @@ using Mockolate.Setup;
 
 namespace Mockolate.Internal.Tests.Registry;
 
-public sealed class MockRegistrySetupSnapshotTests
+public sealed partial class MockRegistrySetupSnapshotTests
 {
 	private static PropertySetup?[]? GetPropertySnapshotTable(MockRegistry registry)
 	{
@@ -186,21 +186,6 @@ public sealed class MockRegistrySetupSnapshotTests
 		}
 
 		[Test]
-		public async Task SetupProperty_WithUserSetupThenDefault_ShouldKeepTheUserSetupInTheTable()
-		{
-			MockRegistry registry = new(MockBehavior.Default, new MockInteractions(0));
-			PropertySetup<int> userSetup = new(registry, "Pg");
-			userSetup.InitializeWith(7);
-
-			registry.SetupProperty(1, userSetup);
-			registry.SetupProperty(1, new PropertySetup.Default<int>("Pg", 0));
-
-			PropertySetup?[]? table = GetPropertySnapshotTable(registry);
-			await That(table).IsNotNull();
-			await That(table![1]).IsSameAs(userSetup);
-		}
-
-		[Test]
 		public async Task SetupProperty_WithDefaultThenUserSetup_ShouldPublishTheUserSetupToTheTable()
 		{
 			MockRegistry registry = new(MockBehavior.Default, new MockInteractions(0));
@@ -214,25 +199,6 @@ public sealed class MockRegistrySetupSnapshotTests
 			PropertySetup?[]? table = GetPropertySnapshotTable(registry);
 			await That(table).IsNotNull();
 			await That(table![1]).IsSameAs(userSetup);
-		}
-
-		[Test]
-		public async Task SetupProperty_WithGrowingMemberIds_ShouldKeepEarlierEntriesInTheTable()
-		{
-			MockRegistry registry = new(MockBehavior.Default, new MockInteractions(0));
-			PropertySetup<int> setupA = new(registry, "Pa");
-			setupA.InitializeWith(1);
-			PropertySetup<int> setupB = new(registry, "Pb");
-			setupB.InitializeWith(2);
-
-			registry.SetupProperty(0, setupA);
-			registry.SetupProperty(5, setupB);
-
-			PropertySetup?[]? table = GetPropertySnapshotTable(registry);
-			await That(table).IsNotNull();
-			await That(table!.Length).IsGreaterThanOrEqualTo(6);
-			await That(table[0]).IsSameAs(setupA);
-			await That(table[5]).IsSameAs(setupB);
 		}
 
 		[Test]
@@ -253,21 +219,6 @@ public sealed class MockRegistrySetupSnapshotTests
 			await That(registry.GetProperty(0, new PropertyGetterAccess("P0"), _ => -1)).IsEqualTo(10);
 			await That(registry.GetProperty(7, new PropertyGetterAccess("P7"), _ => -1)).IsEqualTo(70);
 			await That(registry.GetProperty(3, new PropertyGetterAccess("P3"), _ => -1)).IsEqualTo(30);
-		}
-
-		[Test]
-		public async Task SetupProperty_WithMemberId_ShouldPublishToTheTable()
-		{
-			MockRegistry registry = new(MockBehavior.Default, new MockInteractions(0));
-			PropertySetup<int> setup = new(registry, "P3");
-			setup.InitializeWith(33);
-
-			registry.SetupProperty(3, setup);
-
-			PropertySetup?[]? table = GetPropertySnapshotTable(registry);
-			await That(table).IsNotNull();
-			await That(table!.Length).IsGreaterThanOrEqualTo(4);
-			await That(table[3]).IsSameAs(setup);
 		}
 
 		[Test]
@@ -294,20 +245,6 @@ public sealed class MockRegistrySetupSnapshotTests
 
 			PropertySetup? snapshot = registry.GetPropertySetupSnapshot(5);
 			await That(snapshot).IsSameAs(setup);
-		}
-
-		[Test]
-		public async Task SetupProperty_WithMemberIdAndDefaultScenario_ShouldPublishToTheTable()
-		{
-			MockRegistry registry = new(MockBehavior.Default, new MockInteractions(0));
-			PropertySetup<int> setup = new(registry, "P3");
-			setup.InitializeWith(33);
-
-			registry.SetupProperty(3, "", setup);
-
-			PropertySetup?[]? table = GetPropertySnapshotTable(registry);
-			await That(table).IsNotNull();
-			await That(table![3]).IsSameAs(setup);
 		}
 
 		[Test]

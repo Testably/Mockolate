@@ -3,7 +3,7 @@ using Mockolate.Parameters;
 
 namespace Mockolate.Internal.Tests.Internals;
 
-public class LiteralParameterMatchTests
+public sealed partial class LiteralParameterMatchTests
 {
 	[Test]
 	[Arguments("a", true)]

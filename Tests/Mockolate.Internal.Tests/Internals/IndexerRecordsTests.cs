@@ -5,7 +5,7 @@ using Mockolate.Parameters;
 
 namespace Mockolate.Internal.Tests.Internals;
 
-public class IndexerRecordsTests
+public sealed partial class IndexerRecordsTests
 {
 	[Test]
 	public async Task IndexerGet_ShouldRecordInTheTypedBuffer()

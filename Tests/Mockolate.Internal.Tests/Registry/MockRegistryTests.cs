@@ -13,7 +13,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Internal.Tests.Registry;
 
-public sealed class MockRegistryTests
+public sealed partial class MockRegistryTests
 {
 	private static MethodInfo GetMethodInfo()
 		=> typeof(MockRegistryTests).GetMethod(nameof(GetMethodInfo),
@@ -69,6 +69,56 @@ public sealed class MockRegistryTests
 
 		ISetup setup = await That(result).HasSingle();
 		await That(setup.ToString()).IsEqualTo("void DoSomething(04/01/2026 12:00:00, 3.5)");
+	}
+
+	[Test]
+	public async Task Constructor_WithWrappedObject_WhenBehaviorSkipsInteractionRecording_ShouldAlsoSkipRecordingInTheWrappingRegistry()
+	{
+		MockBehavior behavior = MockBehavior.Default.SkippingInteractionRecording();
+		MockRegistry original = new(behavior, new MockInteractions(0, behavior.SkipInteractionRecording));
+		object wrapped = new();
+
+		MockRegistry wrappingRegistry = new(original, wrapped);
+
+		MethodInvocation interaction = new("test");
+		wrappingRegistry.Interactions.RegisterInteraction(interaction);
+
+		await That(wrappingRegistry.Interactions.Count).IsEqualTo(0);
+	}
+
+	[Test]
+	public async Task TrackCallOrder_WithCustomInteractions_ShouldThrowMockException()
+	{
+		StringKeyedPropertyTests.IPropertyService sut = StringKeyedPropertyTests.IPropertyService.CreateMock();
+		StringKeyedPropertyTests.IPropertyService other = StringKeyedPropertyTests.IPropertyService.CreateMock();
+		MockRegistry registry = new(MockBehavior.Default, new CustomInteractions());
+
+		void Act()
+		{
+			registry.TrackCallOrder((IMock)sut, (IMock)other, []);
+		}
+
+		await That(Act).Throws<MockException>()
+			.WithMessage("The call order of the * mock cannot be tracked, because it records its interactions in a *CustomInteractions.").AsWildcard();
+	}
+
+	[Test]
+	public async Task VerifyMethod_WithCustomInteractions_ShouldNotThrow()
+	{
+		// Pins the `Interactions is MockInteractions` type-pattern guard at the top of
+		// TryGetRecords. With a non-fast IMockInteractions implementation, the fast-path branch
+		// must short-circuit and the verification must succeed via the slow path. (Lives in the
+		// internal test project because the custom IMockInteractions implementation needs to
+		// satisfy the internal `Verified` contract.)
+		CustomInteractions store = new();
+		MockRegistry registry = new(MockBehavior.Default, store);
+
+		void Act()
+		{
+			registry.VerifyMethod(new object(), 0, "Foo", () => "Foo()").Never();
+		}
+
+		await That(Act).DoesNotThrow();
 	}
 
 	public sealed class AreAllInteractionsVerifiedTests
@@ -178,14 +228,17 @@ public sealed class MockRegistryTests
 		}
 
 		[Test]
-		public async Task SetProperty_WithMemberIdAndNoRecords_ShouldRecordTheAccess()
+		public async Task SetProperty_WithSetupSkippingTheBaseClass_ShouldReturnTrue()
 		{
 			MockRegistry registry = new(MockBehavior.Default, new MockInteractions(0));
+			PropertySetup<int> setup = new(registry, "P");
+			setup.InitializeWith(0);
+			((IPropertySetup<int>)setup).SkippingBaseClass();
+			registry.SetupProperty(setup);
 
-			bool result = registry.SetProperty(7, "Foo", 42);
+			bool skipBase = registry.SetProperty("P", 42);
 
-			await That(result).IsFalse();
-			await That(registry.Interactions.Count).IsEqualTo(1);
+			await That(skipBase).IsTrue();
 		}
 	}
 
@@ -259,6 +312,22 @@ public sealed class MockRegistryTests
 	public sealed class StringKeyedIndexerTests
 	{
 		[Test]
+		public async Task ApplyIndexerGetter_WithBaseValueAndNegativeSignatureIndex_ShouldThrow()
+		{
+			IIndexerService sut = IIndexerService.CreateMock();
+			MockRegistry registry = ((IMock)sut).MockRegistry;
+			IndexerGetterAccess<int> access = new(1);
+
+			void Act()
+			{
+				registry.ApplyIndexerGetter<string>(access, null, "base", -1);
+			}
+
+			await That(Act).Throws<ArgumentOutOfRangeException>()
+				.WithParamName("signatureIndex");
+		}
+
+		[Test]
 		public async Task ApplyIndexerGetter_WithGeneratorAndNegativeSignatureIndex_ShouldThrow()
 		{
 			IIndexerService sut = IIndexerService.CreateMock();
@@ -268,6 +337,22 @@ public sealed class MockRegistryTests
 			void Act()
 			{
 				registry.ApplyIndexerGetter<string>(access, null, () => "base", -1);
+			}
+
+			await That(Act).Throws<ArgumentOutOfRangeException>()
+				.WithParamName("signatureIndex");
+		}
+
+		[Test]
+		public async Task ApplyIndexerSetter_WithNegativeSignatureIndex_ShouldThrow()
+		{
+			IIndexerService sut = IIndexerService.CreateMock();
+			MockRegistry registry = ((IMock)sut).MockRegistry;
+			IndexerSetterAccess<int, string> access = new(1, "foo");
+
+			void Act()
+			{
+				registry.ApplyIndexerSetter<string>(access, null, "foo", -1);
 			}
 
 			await That(Act).Throws<ArgumentOutOfRangeException>()
@@ -286,6 +371,22 @@ public sealed class MockRegistryTests
 			void Act()
 			{
 				registry.ApplyIndexerSetup<string>(access, setup, static _ => "", -1);
+			}
+
+			await That(Act).Throws<ArgumentOutOfRangeException>()
+				.WithParamName("signatureIndex");
+		}
+
+		[Test]
+		public async Task GetIndexerFallback_WithNegativeSignatureIndex_ShouldThrow()
+		{
+			IIndexerService sut = IIndexerService.CreateMock();
+			MockRegistry registry = ((IMock)sut).MockRegistry;
+			IndexerGetterAccess<int> access = new(1);
+
+			void Act()
+			{
+				registry.GetIndexerFallback<string>(access, static _ => "", -1);
 			}
 
 			await That(Act).Throws<ArgumentOutOfRangeException>()
@@ -526,24 +627,6 @@ public sealed class MockRegistryTests
 
 			await That(result).IsEqualTo(42);
 			await That(counter).IsEqualTo(0);
-		}
-	}
-
-	public sealed class WrapConstructorTests
-	{
-		[Test]
-		public async Task WhenBehaviorSkipsInteractionRecording_ShouldAlsoSkipRecordingInTheWrappingRegistry()
-		{
-			MockBehavior behavior = MockBehavior.Default.SkippingInteractionRecording();
-			MockRegistry original = new(behavior, new MockInteractions(0, behavior.SkipInteractionRecording));
-			object wrapped = new();
-
-			MockRegistry wrappingRegistry = new(original, wrapped);
-
-			MethodInvocation interaction = new("test");
-			wrappingRegistry.Interactions.RegisterInteraction(interaction);
-
-			await That(wrappingRegistry.Interactions.Count).IsEqualTo(0);
 		}
 	}
 
@@ -801,6 +884,18 @@ public sealed class MockRegistryTests
 
 			await That(result).IsNull();
 		}
+
+		[Test]
+		public async Task WithMemberIdEqualToTheTableLength_ShouldReturnNullWithoutThrowing()
+		{
+			MockRegistry registry = new(MockBehavior.Default, new MockInteractions(0));
+			IndexerSetup<string, int> setup = new(registry, (IParameterMatch<int>)It.IsAny<int>());
+			registry.SetupIndexer(0, setup);
+
+			IndexerSetup[]? result = registry.GetIndexerSetupSnapshot(1);
+
+			await That(result).IsNull();
+		}
 	}
 
 	public sealed class GetEventSetupSnapshotTests
@@ -984,6 +1079,45 @@ public sealed class MockRegistryTests
 		}
 
 		[Test]
+		public async Task WithActiveScenario_ShouldWriteToTheScenarioSetup()
+		{
+			// Pins the `string.IsNullOrEmpty(Scenario)` scenario guard around the int-keyed
+			// snapshot lookup in SetProperty. Negation, `Scenario != null`, and
+			// `Scenario != ""` mutations all flip whether the hot path runs when a scenario
+			// is active, and would write to the wrong (default-scope) PropertySetup. Verified
+			// by reading the value back through GetProperty (which routes to the scenario
+			// setup via its cold path) and asserting the new value made it.
+			MockRegistry registry = new(MockBehavior.Default, new MockInteractions(0));
+			PropertySetup<int> defaultSetup = new(registry, "P");
+			defaultSetup.InitializeWith(100);
+			registry.SetupProperty(2, defaultSetup);
+
+			PropertySetup<int> scenarioSetup = new(registry, "P");
+			scenarioSetup.InitializeWith(999);
+			registry.SetupProperty(2, "myScenario", scenarioSetup);
+
+			registry.TransitionTo("myScenario");
+			registry.SetProperty(2, 3, "P", 42);
+
+			int result = registry.GetProperty(2, new PropertyGetterAccess("P"), _ => -1);
+
+			await That(result).IsEqualTo(42);
+		}
+
+		[Test]
+		public async Task WithMemberIdEqualToTheTableLength_ShouldReturnFalse()
+		{
+			MockRegistry registry = new(MockBehavior.Default, new MockInteractions(0));
+			PropertySetup<int> snapshot = new(registry, "P");
+			snapshot.InitializeWith(0);
+			registry.SetupProperty(0, snapshot);
+
+			bool skipBase = registry.SetProperty(1, 2, "P", 42);
+
+			await That(skipBase).IsFalse();
+		}
+
+		[Test]
 		public async Task WithoutSnapshotSetup_ShouldUseTheSetupRegisteredByName()
 		{
 			MockRegistry registry = new(MockBehavior.Default, new MockInteractions(0));
@@ -1011,6 +1145,35 @@ public sealed class MockRegistryTests
 			await That(skipBase).IsFalse();
 			int after = registry.GetProperty(2, new PropertyGetterAccess("P"), _ => -1);
 			await That(after).IsEqualTo(42);
+		}
+
+		[Test]
+		public async Task WithSnapshotSetupOnlyInTheTable_ShouldUseTheSnapshotSetup()
+		{
+			// Pins the `matchingSetup = table[memberId];` assignment inside SetProperty's
+			// hot-path block. With the block emptied, matchingSetup stays null and the cold
+			// path runs ResolvePropertySetup, which only consults Setup.Properties. Force the
+			// snapshot into the int-keyed table without registering it in Setup.Properties via
+			// reflection, then prove the hot path was used: ThrowWhenNotSetup behavior makes
+			// the cold path throw, so the test passing means we stayed on the hot path.
+			MockBehavior behavior = MockBehavior.Default.ThrowingWhenNotSetup();
+			MockRegistry registry = new(behavior, new MockInteractions(0, behavior.SkipInteractionRecording));
+
+			PropertySetup<int> snapshot = new(registry, "P");
+			snapshot.InitializeWith(0);
+
+			PropertySetup?[] table = new PropertySetup?[6];
+			table[5] = snapshot;
+			typeof(MockRegistry).GetField(
+					"_propertySetupsByMemberId", BindingFlags.NonPublic | BindingFlags.Instance)!
+				.SetValue(registry, table);
+
+			void Act()
+			{
+				registry.SetProperty(5, 6, "P", 42);
+			}
+
+			await That(Act).DoesNotThrow();
 		}
 	}
 
@@ -1040,19 +1203,6 @@ public sealed class MockRegistryTests
 
 			await That(subscribedCount).IsEqualTo(1);
 		}
-
-		[Test]
-		public async Task WithNullMethod_ShouldThrowMockException()
-		{
-			MockRegistry registry = new(MockBehavior.Default, new MockInteractions(0));
-
-			void Act()
-			{
-				registry.AddEvent(0, "OnFoo", this, null);
-			}
-
-			await That(Act).Throws<MockException>();
-		}
 	}
 
 	public sealed class RemoveEventMemberIdTests
@@ -1080,19 +1230,6 @@ public sealed class MockRegistryTests
 			registry.RemoveEvent(7, "OnFoo", this, GetMethodInfo());
 
 			await That(unsubscribedCount).IsEqualTo(1);
-		}
-
-		[Test]
-		public async Task WithNullMethod_ShouldThrowMockException()
-		{
-			MockRegistry registry = new(MockBehavior.Default, new MockInteractions(0));
-
-			void Act()
-			{
-				registry.RemoveEvent(0, "OnFoo", this, null);
-			}
-
-			await That(Act).Throws<MockException>();
 		}
 	}
 
@@ -1148,7 +1285,7 @@ public sealed class MockRegistryTests
 		public async Task WithCustomInteractions_ShouldBeIgnored()
 		{
 			MockRegistry first = new(MockBehavior.Default, new MockInteractions(0));
-			MockRegistry second = new(MockBehavior.Default, new TryGetRecordsTests.CustomInteractions());
+			MockRegistry second = new(MockBehavior.Default, new CustomInteractions());
 			MethodInvocation interaction = new("foo");
 			first.RegisterInteraction(interaction);
 
@@ -1163,196 +1300,8 @@ public sealed class MockRegistryTests
 		}
 	}
 
-	public sealed class TrackCallOrderTests
-	{
-		[Test]
-		public async Task WithCustomInteractions_ShouldThrowMockException()
-		{
-			StringKeyedPropertyTests.IPropertyService sut = StringKeyedPropertyTests.IPropertyService.CreateMock();
-			StringKeyedPropertyTests.IPropertyService other = StringKeyedPropertyTests.IPropertyService.CreateMock();
-			MockRegistry registry = new(MockBehavior.Default, new TryGetRecordsTests.CustomInteractions());
-
-			void Act()
-			{
-				registry.TrackCallOrder((IMock)sut, (IMock)other, []);
-			}
-
-			await That(Act).Throws<MockException>()
-				.WithMessage("The call order of the * mock cannot be tracked, because it records its interactions in a *CustomInteractions.").AsWildcard();
-		}
-	}
-
-	public sealed class TryGetRecordsTests
-	{
-		[Test]
-		public async Task VerifyMethod_WithCustomInteractions_ShouldNotThrow()
-		{
-			// Pins the `Interactions is MockInteractions` type-pattern guard at the top of
-			// TryGetRecords. With a non-fast IMockInteractions implementation, the fast-path branch
-			// must short-circuit and the verification must succeed via the slow path. (Lives in the
-			// internal test project because the custom IMockInteractions implementation needs to
-			// satisfy the internal `Verified` contract.)
-			CustomInteractions store = new();
-			MockRegistry registry = new(MockBehavior.Default, store);
-
-			void Act()
-			{
-				registry.VerifyMethod(new object(), 0, "Foo", () => "Foo()").Never();
-			}
-
-			await That(Act).DoesNotThrow();
-		}
-
-		internal sealed class CustomInteractions : IMockInteractions
-		{
-			private readonly List<IInteraction> _items = new();
-
-			public bool SkipInteractionRecording => false;
-
-			public int Count => _items.Count;
-
-			public event EventHandler? InteractionAdded
-			{
-				add { }
-				remove { }
-			}
-
-			public event EventHandler? OnClearing
-			{
-				add { }
-				remove { }
-			}
-
-			public TInteraction RegisterInteraction<TInteraction>(TInteraction interaction)
-				where TInteraction : IInteraction
-			{
-				_items.Add(interaction);
-				return interaction;
-			}
-
-			public IReadOnlyCollection<IInteraction> GetUnverifiedInteractions()
-				=> _items;
-
-			void IMockInteractions.Verified(IEnumerable<IInteraction> interactions) { }
-
-			public void Clear() => _items.Clear();
-
-			public IEnumerator<IInteraction> GetEnumerator() => _items.GetEnumerator();
-
-			IEnumerator IEnumerable.GetEnumerator() => _items.GetEnumerator();
-		}
-	}
-
-	public sealed class GetIndexerSetupSnapshotBoundaryTests
-	{
-		[Test]
-		public async Task WithMemberIdEqualToTheTableLength_ShouldReturnNullWithoutThrowing()
-		{
-			MockRegistry registry = new(MockBehavior.Default, new MockInteractions(0));
-			IndexerSetup<string, int> setup = new(registry, (IParameterMatch<int>)It.IsAny<int>());
-			registry.SetupIndexer(0, setup);
-
-			IndexerSetup[]? result = registry.GetIndexerSetupSnapshot(1);
-
-			await That(result).IsNull();
-		}
-	}
-
-	public sealed class GetPropertySnapshotNullSlotTests
-	{
-		[Test]
-		public async Task ShouldReturnTheDefaultValue()
-		{
-			MockRegistry registry = new(MockBehavior.Default, new MockInteractions(0));
-			PropertySetup<int> snapshotAtFive = new(registry, "P5");
-			snapshotAtFive.InitializeWith(50);
-			registry.SetupProperty(5, snapshotAtFive);
-
-			int result = registry.GetProperty(2, new PropertyGetterAccess("P"), _ => 7);
-
-			await That(result).IsEqualTo(7)
-				.Because(
-					"the snapshot table is long enough for the queried memberId but holds null there, so the `if (snapshot is not null)` guard inside ResolveProperty must skip the body instead of dereferencing it");
-		}
-	}
-
-	public sealed class SetPropertyScenarioRoutingTests
-	{
-		[Test]
-		public async Task ShouldWriteToTheActiveScenarioSetup()
-		{
-			// Pins the `string.IsNullOrEmpty(Scenario)` scenario guard around the int-keyed
-			// snapshot lookup in SetProperty. Negation, `Scenario != null`, and
-			// `Scenario != ""` mutations all flip whether the hot path runs when a scenario
-			// is active — and would write to the wrong (default-scope) PropertySetup. Verified
-			// by reading the value back through GetProperty (which routes to the scenario
-			// setup via its cold path) and asserting the new value made it.
-			MockRegistry registry = new(MockBehavior.Default, new MockInteractions(0));
-			PropertySetup<int> defaultSetup = new(registry, "P");
-			defaultSetup.InitializeWith(100);
-			registry.SetupProperty(2, defaultSetup);
-
-			PropertySetup<int> scenarioSetup = new(registry, "P");
-			scenarioSetup.InitializeWith(999);
-			registry.SetupProperty(2, "myScenario", scenarioSetup);
-
-			registry.TransitionTo("myScenario");
-			registry.SetProperty(2, 3, "P", 42);
-
-			int result = registry.GetProperty(2, new PropertyGetterAccess("P"), _ => -1);
-
-			await That(result).IsEqualTo(42);
-		}
-	}
-
-	public sealed class SetPropertySnapshotInTableOnlyTests
-	{
-		[Test]
-		public async Task ShouldUseTheSnapshotSetup()
-		{
-			// Pins the `matchingSetup = table[memberId];` assignment inside SetProperty's
-			// hot-path block. With the block emptied, matchingSetup stays null and the cold
-			// path runs ResolvePropertySetup, which only consults Setup.Properties. Force the
-			// snapshot into the int-keyed table without registering it in Setup.Properties via
-			// reflection, then prove the hot path was used: ThrowWhenNotSetup behavior makes
-			// the cold path throw, so the test passing means we stayed on the hot path.
-			MockBehavior behavior = MockBehavior.Default.ThrowingWhenNotSetup();
-			MockRegistry registry = new(behavior, new MockInteractions(0, behavior.SkipInteractionRecording));
-
-			PropertySetup<int> snapshot = new(registry, "P");
-			snapshot.InitializeWith(0);
-
-			PropertySetup?[] table = new PropertySetup?[6];
-			table[5] = snapshot;
-			typeof(MockRegistry).GetField(
-					"_propertySetupsByMemberId", BindingFlags.NonPublic | BindingFlags.Instance)!
-				.SetValue(registry, table);
-
-			void Act()
-			{
-				registry.SetProperty(5, 6, "P", 42);
-			}
-
-			await That(Act).DoesNotThrow();
-		}
-	}
-
 	public sealed class GetPropertyInteractionRecordingTests
 	{
-		[Test]
-		public async Task WithSharedAccessSingletonAndMatchingRecords_ShouldAppendToTheBuffer()
-		{
-			MockInteractions store = new(1);
-			PropertyGetterAccess access = new("P");
-			PropertyGetterRecords buffer = new(store, 0);
-			MockRegistry registry = new(MockBehavior.Default, store);
-
-			int result = registry.GetProperty(0, access, _ => 7);
-
-			await That(buffer.Count).IsEqualTo(1);
-			await That(result).IsEqualTo(7);
-		}
-
 		[Test]
 		public async Task WithSharedAccessSingletonAndNoMatchingBuffer_ShouldRegisterTheSingleton()
 		{
@@ -1480,33 +1429,14 @@ public sealed class MockRegistryTests
 		}
 
 		[Test]
-		public async Task SetPropertyByName_WithSetupSkippingTheBaseClass_ShouldReturnTrue()
+		public async Task WithoutMatchingBuffer_ShouldReturnFalseAndRecordTheAccess()
 		{
 			MockRegistry registry = new(MockBehavior.Default, new MockInteractions(0));
-			PropertySetup<int> setup = new(registry, "P");
-			setup.InitializeWith(0);
-			((IPropertySetup<int>)setup).SkippingBaseClass();
-			registry.SetupProperty(setup);
 
-			bool skipBase = registry.SetProperty("P", 42);
+			bool result = registry.SetProperty(7, "Foo", 42);
 
-			await That(skipBase).IsTrue();
-		}
-	}
-
-	public sealed class SetPropertyTableBoundaryTests
-	{
-		[Test]
-		public async Task ShouldReturnFalse()
-		{
-			MockRegistry registry = new(MockBehavior.Default, new MockInteractions(0));
-			PropertySetup<int> snapshot = new(registry, "P");
-			snapshot.InitializeWith(0);
-			registry.SetupProperty(0, snapshot);
-
-			bool skipBase = registry.SetProperty(1, 2, "P", 42);
-
-			await That(skipBase).IsFalse();
+			await That(result).IsFalse();
+			await That(registry.Interactions.Count).IsEqualTo(1);
 		}
 	}
 
@@ -1606,5 +1536,44 @@ public sealed class MockRegistryTests
 
 			await That(scenarioCallbackCount).IsEqualTo(1);
 		}
+	}
+
+	internal sealed class CustomInteractions : IMockInteractions
+	{
+		private readonly List<IInteraction> _items = new();
+
+		public bool SkipInteractionRecording => false;
+
+		public int Count => _items.Count;
+
+		public event EventHandler? InteractionAdded
+		{
+			add { }
+			remove { }
+		}
+
+		public event EventHandler? OnClearing
+		{
+			add { }
+			remove { }
+		}
+
+		public TInteraction RegisterInteraction<TInteraction>(TInteraction interaction)
+			where TInteraction : IInteraction
+		{
+			_items.Add(interaction);
+			return interaction;
+		}
+
+		public IReadOnlyCollection<IInteraction> GetUnverifiedInteractions()
+			=> _items;
+
+		void IMockInteractions.Verified(IEnumerable<IInteraction> interactions) { }
+
+		public void Clear() => _items.Clear();
+
+		public IEnumerator<IInteraction> GetEnumerator() => _items.GetEnumerator();
+
+		IEnumerator IEnumerable.GetEnumerator() => _items.GetEnumerator();
 	}
 }

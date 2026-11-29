@@ -3,7 +3,7 @@ using Microsoft.CodeAnalysis.CSharp;
 
 namespace Mockolate.SourceGenerators.Tests.Modes;
 
-public sealed class UnionOverloadTests
+public sealed partial class UnionOverloadTests
 {
 	private const string MockFile = "Mock.IMyService.g.cs";
 

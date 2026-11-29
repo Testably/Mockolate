@@ -11,7 +11,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Tests.Logging;
 
-public sealed class LoggerTests
+public sealed partial class LoggerTests
 {
 	[Test]
 	public async Task CombinationMock_ShouldSupportLoggingSetupsAndVerifications()

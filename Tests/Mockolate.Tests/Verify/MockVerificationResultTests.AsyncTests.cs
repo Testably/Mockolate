@@ -9,7 +9,7 @@ namespace Mockolate.Tests.Verify;
 
 public sealed partial class MockVerificationResultTests
 {
-	public class AsyncTests
+	public sealed class AsyncTests
 	{
 		[Test]
 		public async Task Within_WhenCalledTwice_ShouldOverwritePreviousTimeout()

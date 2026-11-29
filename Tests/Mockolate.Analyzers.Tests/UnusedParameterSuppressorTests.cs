@@ -3,7 +3,7 @@ using Verifier = Mockolate.Analyzers.Tests.Verifiers.CSharpSuppressorVerifier<Mo
 
 namespace Mockolate.Analyzers.Tests;
 
-public class UnusedParameterSuppressorTests
+public sealed partial class UnusedParameterSuppressorTests
 {
 	private const string Attributes = """
 	                                  [System.AttributeUsage(System.AttributeTargets.Method)]

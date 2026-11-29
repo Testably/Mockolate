@@ -7,7 +7,7 @@ using Mockolate.Web;
 
 namespace Mockolate.Tests.Web;
 
-public class HttpClientTests
+public sealed partial class HttpClientTests
 {
 	[Test]
 	public async Task WithSharedHandler_ShouldShareSetupsAndInteractionsBetweenClients()

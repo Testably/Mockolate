@@ -4,7 +4,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Internal.Tests.Registry;
 
-public sealed class UncalledMemberVerificationTests
+public sealed partial class UncalledMemberVerificationTests
 {
 	[Test]
 	public async Task Verify_WhenCalledAfterClear_ShouldNotCreateInteractionsAgain()

@@ -8,7 +8,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Tests.Caching;
 
-public sealed class MemoryCacheTests
+public sealed partial class MemoryCacheTests
 {
 	[Test]
 	public async Task Get_WhenCalledAfterSet_ShouldReturnStoredValue()
@@ -310,19 +310,6 @@ public sealed class MemoryCacheTests
 
 		await That(sut.Cache.Get<string>("order-42")).IsEqualTo("Dark");
 		await That(sut.Mock.ConstructorArgument<IMemoryCache>().Mock.Verify.Set("order-42", "Dark")).Once();
-	}
-
-	[Test]
-	public async Task ClassWithNonVirtualLogAndCacheMembers_ShouldThrowForLoggingSetups()
-	{
-		LoggingMemoryCacheBase cache = LoggingMemoryCacheBase.CreateMock();
-
-		void Act()
-			=> ((IMockSetup<ILogger>)cache.Mock.Setup).LogError();
-
-		await That(Act).Throws<MockException>()
-			.WithMessage("The logging setups and verifications do not support '*'.").AsWildcard()
-			.Because("the mock supports the cache members, but cannot intercept the non-virtual Log");
 	}
 
 	[Test]
@@ -721,27 +708,5 @@ public sealed class MemoryCacheTests
 	public class CachingService(IMemoryCache cache)
 	{
 		public IMemoryCache Cache { get; } = cache;
-	}
-
-	public abstract class LoggingMemoryCacheBase : ILogger, IMemoryCache
-	{
-		public IDisposable? BeginScope<TState>(TState state) where TState : notnull
-			=> null;
-
-		public bool IsEnabled(LogLevel logLevel)
-			=> true;
-
-		public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception,
-			Func<TState, Exception?, string> formatter)
-		{
-		}
-
-		public abstract ICacheEntry CreateEntry(object key);
-
-		public abstract void Dispose();
-
-		public abstract void Remove(object key);
-
-		public abstract bool TryGetValue(object key, out object? value);
 	}
 }

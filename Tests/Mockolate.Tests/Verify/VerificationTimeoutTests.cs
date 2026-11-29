@@ -5,10 +5,10 @@ using Mockolate.Verify;
 
 namespace Mockolate.Tests.Verify;
 
-public sealed class VerificationResultMutationTests
+public sealed partial class VerificationTimeoutTests
 {
 	[Test]
-	public async Task WithTimeout_WhenMatching_ShouldMarkMatchingInteractionsAsVerified()
+	public async Task Within_WhenVerifiedWithACount_ShouldMarkMatchingInteractionsAsVerified()
 	{
 		IMyService sut = IMyService.CreateMock();
 		sut.Mock.Setup.SomeFlag.InitializeWith(true);
@@ -21,11 +21,11 @@ public sealed class VerificationResultMutationTests
 	}
 
 	[Test]
-	public async Task WithTimeout_WhenVerifyingAPredicate_ShouldMarkMatchingInteractionsAsVerified()
+	public async Task Within_WhenVerifyingAPredicate_ShouldMarkMatchingInteractionsAsVerified()
 	{
 		// Pins the `_interactions.Verified(matchingInteractions);` call inside Awaitable's
 		// IVerificationResult.Verify (the records-array path). Statement-removal would skip the
-		// bookkeeping and leave the matching record in the unverified set — but the predicate
+		// bookkeeping and leave the matching record in the unverified set, but the predicate
 		// still returns true, so the failure surfaces only via GetUnverifiedInteractions().
 		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
 		sut.Dispense("Dark", 1);
@@ -41,7 +41,7 @@ public sealed class VerificationResultMutationTests
 	}
 
 	[Test]
-	public async Task WithTimeoutAndRecordingDisabled_ShouldThrowMockException()
+	public async Task Within_WithRecordingDisabled_ShouldThrowMockException()
 	{
 		IMyService sut = IMyService.CreateMock(MockBehavior.Default.SkippingInteractionRecording());
 		sut.Mock.Setup.SomeFlag.InitializeWith(true);

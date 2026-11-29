@@ -5,7 +5,7 @@ using Mockolate.Internals;
 
 namespace Mockolate.Internal.Tests.Internals;
 
-public sealed class InternalsSurfaceTests
+public sealed partial class InternalsSurfaceTests
 {
 	[Test]
 	public async Task PublicMembers_ShouldNotExposeTargetFrameworkDependentLockTypes()

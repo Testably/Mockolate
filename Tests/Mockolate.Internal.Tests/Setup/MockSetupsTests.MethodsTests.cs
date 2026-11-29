@@ -3,9 +3,9 @@ using Mockolate.Setup;
 
 namespace Mockolate.Internal.Tests.Setup;
 
-public partial class MockSetupsTests
+public sealed partial class MockSetupsTests
 {
-	public class MethodsTests
+	public sealed class MethodsTests
 	{
 		[Test]
 		public async Task Add_ShouldCountEverySetup()

@@ -3,9 +3,9 @@ using Mockolate.Setup;
 
 namespace Mockolate.Internal.Tests.Setup;
 
-public partial class MockSetupsTests
+public sealed partial class MockSetupsTests
 {
-	public class PropertiesTests
+	public sealed class PropertiesTests
 	{
 		[Test]
 		public async Task Add_WithDefaultAfterUserSetup_ShouldNotOverwriteUserSetup()

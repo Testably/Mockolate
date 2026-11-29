@@ -4,7 +4,7 @@ using Mockolate.Tests.MockProperties;
 
 namespace Mockolate.Tests.Mocks;
 
-public sealed class OverlappingSetupsTests
+public sealed partial class OverlappingSetupsTests
 {
 	[Test]
 	public async Task Indexer_WithNarrowMatcherDefinedLater_ShouldWinForMatchingArguments()

@@ -4,6 +4,7 @@ using Mockolate.Exceptions;
 using Mockolate.Parameters;
 using Mockolate.Setup;
 using Mockolate.TestHelpers;
+using Mockolate.Tests.Mocks;
 
 namespace Mockolate.Tests.MockMethods;
 
@@ -344,72 +345,6 @@ public sealed partial class SetupMethodTests
 	}
 
 	[Test]
-	public async Task ToString_WithOutParameterMatcher_ShouldDescribeTheMatcher()
-	{
-		IVerifyOutParameter<int> sut = It.IsOut<int>();
-		string expectedResult = "It.IsOut<int>()";
-
-		string? result = sut.ToString();
-
-		await That(result).IsEqualTo(expectedResult);
-	}
-
-	[Test]
-	public async Task ToString_WithOutParameterMatcherAndCallback_ShouldDescribeTheMatcher()
-	{
-		IOutParameter<int> sut = It.IsOut(() => 4);
-		string expectedResult = "It.IsOut<int>(() => 4)";
-
-		string? result = sut.ToString();
-
-		await That(result).IsEqualTo(expectedResult);
-	}
-
-	[Test]
-	public async Task ToString_WithRefParameterMatcher_ShouldDescribeTheMatcher()
-	{
-		IVerifyRefParameter<int> sut = It.IsRef<int>();
-		string expectedResult = "It.IsRef<int>()";
-
-		string? result = sut.ToString();
-
-		await That(result).IsEqualTo(expectedResult);
-	}
-
-	[Test]
-	public async Task ToString_WithRefParameterMatcherAndCallback_ShouldDescribeTheMatcher()
-	{
-		IRefParameter<int> sut = It.IsRef<int>(_ => 4);
-		string expectedResult = "It.IsRef<int>(_ => 4)";
-
-		string? result = sut.ToString();
-
-		await That(result).IsEqualTo(expectedResult);
-	}
-
-	[Test]
-	public async Task ToString_WithRefParameterMatcherAndPredicate_ShouldDescribeTheMatcher()
-	{
-		IRefParameter<int> sut = It.IsRef<int>(v => v > 4);
-		string expectedResult = "It.IsRef<int>(v => v > 4)";
-
-		string? result = sut.ToString();
-
-		await That(result).IsEqualTo(expectedResult);
-	}
-
-	[Test]
-	public async Task ToString_WithRefParameterMatcherPredicateAndCallback_ShouldDescribeTheMatcher()
-	{
-		IRefParameter<int> sut = It.IsRef<int>(v => v > 4, v => v * 5);
-		string expectedResult = "It.IsRef<int>(v => v > 4, v => v * 5)";
-
-		string? result = sut.ToString();
-
-		await That(result).IsEqualTo(expectedResult);
-	}
-
-	[Test]
 	public async Task ToString_ShouldReturnTheSetupValue()
 	{
 		string expectedResult = Guid.NewGuid().ToString();
@@ -478,6 +413,28 @@ public sealed partial class SetupMethodTests
 		await That(Act).Throws<MockNotSetupException>()
 			.WithMessage(
 				"The method 'global::Mockolate.Tests.MockMethods.SetupMethodTests.IMethodService.MyIntMethodWithoutParameters()' was invoked without prior setup.");
+	}
+
+	[Test]
+	[Arguments(true)]
+	[Arguments(false)]
+	public async Task VoidMethod_WhenNotSetup_ShouldThrowMockNotSetupExceptionOnlyIfConfigured(
+		bool throwWhenNotSetup)
+	{
+		MockTests.IMyService sut = MockTests.IMyService.CreateMock(MockBehavior.Default with
+		{
+			ThrowWhenNotSetup = throwWhenNotSetup,
+		});
+
+		void Act()
+		{
+			sut.SetIsValid(true, null);
+		}
+
+		await That(Act).Throws<MockNotSetupException>().OnlyIf(throwWhenNotSetup)
+			.WithMessage("""
+			             The method 'global::Mockolate.Tests.Mocks.MockTests.IMyService.SetIsValid(bool, Func<bool>?)' was invoked without prior setup.
+			             """);
 	}
 
 	[Test]
@@ -616,7 +573,7 @@ public sealed partial class SetupMethodTests
 		await That(result).IsEqualTo(3);
 	}
 
-	public class ReturnMethodWith0ParametersTests
+	public sealed class ReturnMethodWith0ParametersTests
 	{
 		[Test]
 		public async Task VerifySetup_ShouldCountMatchingInvocations()
@@ -627,16 +584,6 @@ public sealed partial class SetupMethodTests
 			sut.Method0();
 
 			await That(sut.Mock.VerifySetup(setup)).Once();
-		}
-
-		[Test]
-		public async Task ToString_ShouldReturnMethodSignature()
-		{
-			ReturnMethodSetup<int>.WithParameterCollection setup = new(new MockRegistry(MockBehavior.Default, new MockInteractions(0)), "Foo");
-
-			string result = setup.ToString();
-
-			await That(result).IsEqualTo("int Foo()");
 		}
 
 		[Test]
@@ -656,7 +603,7 @@ public sealed partial class SetupMethodTests
 		}
 	}
 
-	public class ReturnMethodWith1ParametersTests
+	public sealed class ReturnMethodWith1ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_WithUntypedDefaultArgument_ShouldBindToValuesOverload()
@@ -699,16 +646,6 @@ public sealed partial class SetupMethodTests
 		}
 
 		[Test]
-		public async Task ToString_WithAnyParameters_ShouldReturnMethodSignature()
-		{
-			ReturnMethodSetup<int, string>.WithParameters setup = new(new MockRegistry(MockBehavior.Default, new MockInteractions(0)), "Foo", Match.AnyParameters(), "p1");
-
-			string result = setup.ToString();
-
-			await That(result).IsEqualTo("int Foo(Match.AnyParameters())");
-		}
-
-		[Test]
 		public async Task ToString_ShouldIncludeParameterValues()
 		{
 			IReturnMethodSetupTest sut = IReturnMethodSetupTest.CreateMock();
@@ -719,16 +656,6 @@ public sealed partial class SetupMethodTests
 
 			ISetup setup = await That(result).HasSingle();
 			await That(setup.ToString()).IsEqualTo("string Method1(1)");
-		}
-
-		[Test]
-		public async Task ToString_ShouldReturnMethodSignature()
-		{
-			ReturnMethodSetup<int, string>.WithParameterCollection setup = new(new MockRegistry(MockBehavior.Default, new MockInteractions(0)), "Foo", (IParameterMatch<string>)It.IsAny<string>());
-
-			string result = setup.ToString();
-
-			await That(result).IsEqualTo("int Foo(It.IsAny<string>())");
 		}
 
 		[Test]
@@ -763,7 +690,7 @@ public sealed partial class SetupMethodTests
 		}
 	}
 
-	public class ReturnMethodWith2ParametersTests
+	public sealed class ReturnMethodWith2ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_WithUntypedDefaultArguments_ShouldBindToValuesOverload()
@@ -807,16 +734,6 @@ public sealed partial class SetupMethodTests
 		}
 
 		[Test]
-		public async Task ToString_WithAnyParameters_ShouldReturnMethodSignature()
-		{
-			ReturnMethodSetup<int, string, long>.WithParameters setup = new(new MockRegistry(MockBehavior.Default, new MockInteractions(0)), "Foo", Match.AnyParameters(), "p1", "p2");
-
-			string result = setup.ToString();
-
-			await That(result).IsEqualTo("int Foo(Match.AnyParameters())");
-		}
-
-		[Test]
 		public async Task ToString_ShouldIncludeParameterValues()
 		{
 			IReturnMethodSetupTest sut = IReturnMethodSetupTest.CreateMock();
@@ -827,18 +744,6 @@ public sealed partial class SetupMethodTests
 
 			ISetup setup = await That(result).HasSingle();
 			await That(setup.ToString()).IsEqualTo("string Method2(1, 2)");
-		}
-
-		[Test]
-		public async Task ToString_ShouldReturnMethodSignature()
-		{
-			ReturnMethodSetup<int, string, long>.WithParameterCollection setup = new(new MockRegistry(MockBehavior.Default, new MockInteractions(0)), "Foo",
-				(IParameterMatch<string>)It.IsAny<string>(),
-				(IParameterMatch<long>)It.IsAny<long>());
-
-			string result = setup.ToString();
-
-			await That(result).IsEqualTo("int Foo(It.IsAny<string>(), It.IsAny<long>())");
 		}
 
 		[Test]
@@ -905,7 +810,7 @@ public sealed partial class SetupMethodTests
 		}
 	}
 
-	public class ReturnMethodWith3ParametersTests
+	public sealed class ReturnMethodWith3ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()
@@ -937,16 +842,6 @@ public sealed partial class SetupMethodTests
 		}
 
 		[Test]
-		public async Task ToString_WithAnyParameters_ShouldReturnMethodSignature()
-		{
-			ReturnMethodSetup<int, string, long, int>.WithParameters setup = new(new MockRegistry(MockBehavior.Default, new MockInteractions(0)), "Foo", Match.AnyParameters(), "p1", "p2", "p3");
-
-			string result = setup.ToString();
-
-			await That(result).IsEqualTo("int Foo(Match.AnyParameters())");
-		}
-
-		[Test]
 		public async Task ToString_ShouldIncludeParameterValues()
 		{
 			IReturnMethodSetupTest sut = IReturnMethodSetupTest.CreateMock();
@@ -957,19 +852,6 @@ public sealed partial class SetupMethodTests
 
 			ISetup setup = await That(result).HasSingle();
 			await That(setup.ToString()).IsEqualTo("string Method3(1, 2, 3)");
-		}
-
-		[Test]
-		public async Task ToString_ShouldReturnMethodSignature()
-		{
-			ReturnMethodSetup<int, string, long, int>.WithParameterCollection setup = new(new MockRegistry(MockBehavior.Default, new MockInteractions(0)), "Foo",
-				(IParameterMatch<string>)It.IsAny<string>(),
-				(IParameterMatch<long>)It.IsAny<long>(),
-				(IParameterMatch<int>)It.IsAny<int>());
-
-			string result = setup.ToString();
-
-			await That(result).IsEqualTo("int Foo(It.IsAny<string>(), It.IsAny<long>(), It.IsAny<int>())");
 		}
 
 		[Test]
@@ -1104,7 +986,7 @@ public sealed partial class SetupMethodTests
 		}
 	}
 
-	public class ReturnMethodWith4ParametersTests
+	public sealed class ReturnMethodWith4ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()
@@ -1136,16 +1018,6 @@ public sealed partial class SetupMethodTests
 		}
 
 		[Test]
-		public async Task ToString_WithAnyParameters_ShouldReturnMethodSignature()
-		{
-			ReturnMethodSetup<int, string, long, int, int>.WithParameters setup = new(new MockRegistry(MockBehavior.Default, new MockInteractions(0)), "Foo", Match.AnyParameters(), "p1", "p2", "p3", "p4");
-
-			string result = setup.ToString();
-
-			await That(result).IsEqualTo("int Foo(Match.AnyParameters())");
-		}
-
-		[Test]
 		public async Task ToString_ShouldIncludeParameterValues()
 		{
 			IReturnMethodSetupTest sut = IReturnMethodSetupTest.CreateMock();
@@ -1156,22 +1028,6 @@ public sealed partial class SetupMethodTests
 
 			ISetup setup = await That(result).HasSingle();
 			await That(setup.ToString()).IsEqualTo("string Method4(1, 2, 3, 4)");
-		}
-
-		[Test]
-		public async Task ToString_ShouldReturnMethodSignature()
-		{
-			ReturnMethodSetup<int, string, long, int, int>.WithParameterCollection setup = new(new MockRegistry(MockBehavior.Default, new MockInteractions(0)), "Foo",
-				(IParameterMatch<string>)It.IsAny<string>(),
-				(IParameterMatch<long>)It.IsAny<long>(),
-				(IParameterMatch<int>)It.IsAny<int>(),
-				(IParameterMatch<int>)It.IsAny<int>());
-
-			string result = setup.ToString();
-
-			await That(result)
-				.IsEqualTo(
-					"int Foo(It.IsAny<string>(), It.IsAny<long>(), It.IsAny<int>(), It.IsAny<int>())");
 		}
 
 		[Test]
@@ -1450,7 +1306,7 @@ public sealed partial class SetupMethodTests
 		}
 	}
 
-	public class ReturnMethodWith5ParametersTests
+	public sealed class ReturnMethodWith5ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()
@@ -1564,7 +1420,7 @@ public sealed partial class SetupMethodTests
 		}
 	}
 
-	public class VoidMethodWith0ParametersTests
+	public sealed class VoidMethodWith0ParametersTests
 	{
 		[Test]
 		public async Task VerifySetup_ShouldCountMatchingInvocations()
@@ -1576,19 +1432,9 @@ public sealed partial class SetupMethodTests
 
 			await That(sut.Mock.VerifySetup(setup)).Once();
 		}
-
-		[Test]
-		public async Task ToString_ShouldReturnMethodSignature()
-		{
-			VoidMethodSetup.WithParameterCollection setup = new(new MockRegistry(MockBehavior.Default, new MockInteractions(0)), "Foo");
-
-			string result = setup.ToString();
-
-			await That(result).IsEqualTo("void Foo()");
-		}
 	}
 
-	public class VoidMethodWith1ParametersTests
+	public sealed class VoidMethodWith1ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()
@@ -1619,16 +1465,6 @@ public sealed partial class SetupMethodTests
 		}
 
 		[Test]
-		public async Task ToString_WithAnyParameters_ShouldReturnMethodSignature()
-		{
-			VoidMethodSetup<string>.WithParameters setup = new(new MockRegistry(MockBehavior.Default, new MockInteractions(0)), "Foo", Match.AnyParameters(), "p1");
-
-			string result = setup.ToString();
-
-			await That(result).IsEqualTo("void Foo(Match.AnyParameters())");
-		}
-
-		[Test]
 		public async Task ToString_ShouldIncludeParameterValues()
 		{
 			IVoidMethodSetupTest sut = IVoidMethodSetupTest.CreateMock();
@@ -1640,20 +1476,9 @@ public sealed partial class SetupMethodTests
 			ISetup setup = await That(result).HasSingle();
 			await That(setup.ToString()).IsEqualTo("void Method1(1)");
 		}
-
-		[Test]
-		public async Task ToString_ShouldReturnMethodSignature()
-		{
-			VoidMethodSetup<string>.WithParameterCollection setup = new(new MockRegistry(MockBehavior.Default, new MockInteractions(0)), "Foo",
-				(IParameterMatch<string>)It.IsAny<string>());
-
-			string result = setup.ToString();
-
-			await That(result).IsEqualTo("void Foo(It.IsAny<string>())");
-		}
 	}
 
-	public class VoidMethodWith2ParametersTests
+	public sealed class VoidMethodWith2ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()
@@ -1685,16 +1510,6 @@ public sealed partial class SetupMethodTests
 		}
 
 		[Test]
-		public async Task ToString_WithAnyParameters_ShouldReturnMethodSignature()
-		{
-			VoidMethodSetup<string, long>.WithParameters setup = new(new MockRegistry(MockBehavior.Default, new MockInteractions(0)), "Foo", Match.AnyParameters(), "p1", "p2");
-
-			string result = setup.ToString();
-
-			await That(result).IsEqualTo("void Foo(Match.AnyParameters())");
-		}
-
-		[Test]
 		public async Task ToString_ShouldIncludeParameterValues()
 		{
 			IVoidMethodSetupTest sut = IVoidMethodSetupTest.CreateMock();
@@ -1706,21 +1521,9 @@ public sealed partial class SetupMethodTests
 			ISetup setup = await That(result).HasSingle();
 			await That(setup.ToString()).IsEqualTo("void Method2(1, 2)");
 		}
-
-		[Test]
-		public async Task ToString_ShouldReturnMethodSignature()
-		{
-			VoidMethodSetup<string, long>.WithParameterCollection setup = new(new MockRegistry(MockBehavior.Default, new MockInteractions(0)), "Foo",
-				(IParameterMatch<string>)It.IsAny<string>(),
-				(IParameterMatch<long>)It.IsAny<long>());
-
-			string result = setup.ToString();
-
-			await That(result).IsEqualTo("void Foo(It.IsAny<string>(), It.IsAny<long>())");
-		}
 	}
 
-	public class VoidMethodWith3ParametersTests
+	public sealed class VoidMethodWith3ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()
@@ -1752,16 +1555,6 @@ public sealed partial class SetupMethodTests
 		}
 
 		[Test]
-		public async Task ToString_WithAnyParameters_ShouldReturnMethodSignature()
-		{
-			VoidMethodSetup<string, long, int>.WithParameters setup = new(new MockRegistry(MockBehavior.Default, new MockInteractions(0)), "Foo", Match.AnyParameters(), "p1", "p2", "p3");
-
-			string result = setup.ToString();
-
-			await That(result).IsEqualTo("void Foo(Match.AnyParameters())");
-		}
-
-		[Test]
 		public async Task ToString_ShouldIncludeParameterValues()
 		{
 			IVoidMethodSetupTest sut = IVoidMethodSetupTest.CreateMock();
@@ -1773,22 +1566,9 @@ public sealed partial class SetupMethodTests
 			ISetup setup = await That(result).HasSingle();
 			await That(setup.ToString()).IsEqualTo("void Method3(1, 2, 3)");
 		}
-
-		[Test]
-		public async Task ToString_ShouldReturnMethodSignature()
-		{
-			VoidMethodSetup<string, long, int>.WithParameterCollection setup = new(new MockRegistry(MockBehavior.Default, new MockInteractions(0)), "Foo",
-				(IParameterMatch<string>)It.IsAny<string>(),
-				(IParameterMatch<long>)It.IsAny<long>(),
-				(IParameterMatch<int>)It.IsAny<int>());
-
-			string result = setup.ToString();
-
-			await That(result).IsEqualTo("void Foo(It.IsAny<string>(), It.IsAny<long>(), It.IsAny<int>())");
-		}
 	}
 
-	public class VoidMethodWith4ParametersTests
+	public sealed class VoidMethodWith4ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()
@@ -1820,16 +1600,6 @@ public sealed partial class SetupMethodTests
 		}
 
 		[Test]
-		public async Task ToString_WithAnyParameters_ShouldReturnMethodSignature()
-		{
-			VoidMethodSetup<string, long, int, int>.WithParameters setup = new(new MockRegistry(MockBehavior.Default, new MockInteractions(0)), "Foo", Match.AnyParameters(), "p1", "p2", "p3", "p4");
-
-			string result = setup.ToString();
-
-			await That(result).IsEqualTo("void Foo(Match.AnyParameters())");
-		}
-
-		[Test]
 		public async Task ToString_ShouldIncludeParameterValues()
 		{
 			IVoidMethodSetupTest sut = IVoidMethodSetupTest.CreateMock();
@@ -1841,25 +1611,9 @@ public sealed partial class SetupMethodTests
 			ISetup setup = await That(result).HasSingle();
 			await That(setup.ToString()).IsEqualTo("void Method4(1, 2, 3, 4)");
 		}
-
-		[Test]
-		public async Task ToString_ShouldReturnMethodSignature()
-		{
-			VoidMethodSetup<string, long, int, int>.WithParameterCollection setup = new(new MockRegistry(MockBehavior.Default, new MockInteractions(0)), "Foo",
-				(IParameterMatch<string>)It.IsAny<string>(),
-				(IParameterMatch<long>)It.IsAny<long>(),
-				(IParameterMatch<int>)It.IsAny<int>(),
-				(IParameterMatch<int>)It.IsAny<int>());
-
-			string result = setup.ToString();
-
-			await That(result)
-				.IsEqualTo(
-					"void Foo(It.IsAny<string>(), It.IsAny<long>(), It.IsAny<int>(), It.IsAny<int>())");
-		}
 	}
 
-	public class VoidMethodWith5ParametersTests
+	public sealed class VoidMethodWith5ParametersTests
 	{
 		[Test]
 		public async Task AnyParameters_ShouldIgnoreExplicitParameters()
@@ -1931,7 +1685,7 @@ public sealed partial class SetupMethodTests
 		}
 	}
 
-	public class MethodWithDefaultParameterTests
+	public sealed class MethodWithDefaultParameterTests
 	{
 		[Test]
 		public async Task WithOmittedParameter_ShouldMatchAndVerifyTheInvocation()

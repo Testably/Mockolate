@@ -4,7 +4,7 @@ using Verifier = Mockolate.Analyzers.Tests.Verifiers.CSharpCodeFixVerifier<Mocko
 
 namespace Mockolate.Analyzers.Tests;
 
-public class NullParametersCodeFixProviderTests
+public sealed partial class NullParametersCodeFixProviderTests
 {
 	[Test]
 	[Arguments("null")]

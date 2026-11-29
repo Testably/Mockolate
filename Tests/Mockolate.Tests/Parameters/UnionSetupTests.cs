@@ -5,7 +5,7 @@ using Mockolate.Verify;
 namespace Mockolate.Tests.Parameters;
 
 // On this target the generator emits the union-typed setup and verify overloads (C# 15): one ParameterArg<T>? or Func<T, bool> slot per parameter.
-public sealed class UnionSetupTests
+public sealed partial class UnionSetupTests
 {
 	[Test]
 	public async Task Setup_WithPredicate_ShouldMatchOnlyWhenThePredicateHolds()

@@ -3,7 +3,7 @@ using Verifier = Mockolate.Analyzers.Tests.Verifiers.CSharpAnalyzerVerifier<Mock
 
 namespace Mockolate.Analyzers.Tests;
 
-public class MockabilityAnalyzerAccessibilityTests
+public sealed partial class MockabilityAnalyzerAccessibilityTests
 {
 	[Test]
 	[Arguments("internal abstract void MyMember();", "Ext.MyExternalType.MyMember()")]

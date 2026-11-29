@@ -5,7 +5,7 @@ using Mockolate.Verify;
 
 namespace Mockolate.Tests.GeneratorShapes;
 
-public sealed class GenericMethodClosedOverObjectTests
+public sealed partial class GenericMethodClosedOverObjectTests
 {
 	[Test]
 	public async Task WithMatcher_ShouldSetUpTheMethod()

@@ -4,7 +4,7 @@ using Mockolate.Tests.GeneratorCoverage;
 
 namespace Mockolate.Tests.GeneratorShapes;
 
-public sealed class AsyncEnumerableDefaultValuesTests
+public sealed partial class AsyncEnumerableDefaultValuesTests
 {
 	[Test]
 	public async Task Property_ShouldReturnEmptySequence()

@@ -26,33 +26,6 @@ public sealed partial class MockExtensionsTests
 		}
 
 		[Test]
-		public async Task WhenMonitorIsRunning_ShouldAlsoClearTheMonitorInteractions()
-		{
-			IChocolateDispenser sut = IChocolateDispenser.CreateMock();
-
-			sut.Dispense("Dark", 1);
-			MockMonitor<Mock.IMockVerifyForIChocolateDispenser> monitor = sut.Mock.Monitor();
-			using (_ = monitor.Run())
-			{
-				sut.Dispense("Light", 2);
-				sut.Dispense("Dark", 3);
-				sut.Mock.ClearAllInteractions();
-			}
-
-			sut.Dispense("Light", 4);
-
-			await That(sut.Mock.Verify.Dispense(It.Is("Dark"), It.Is(1))).Never();
-			await That(sut.Mock.Verify.Dispense(It.Is("Light"), It.Is(2))).Never();
-			await That(sut.Mock.Verify.Dispense(It.Is("Dark"), It.Is(3))).Never();
-			await That(sut.Mock.Verify.Dispense(It.Is("Light"), It.Is(4))).Once();
-
-			await That(monitor.Verify.Dispense(It.Is("Dark"), It.Is(1))).Never();
-			await That(monitor.Verify.Dispense(It.Is("Light"), It.Is(2))).Never();
-			await That(monitor.Verify.Dispense(It.Is("Dark"), It.Is(3))).Never();
-			await That(monitor.Verify.Dispense(It.Is("Light"), It.Is(4))).Never();
-		}
-
-		[Test]
 		public async Task WhenMonitorIsRunning_ShouldKeepMonitoringAfterwards()
 		{
 			IChocolateDispenser sut = IChocolateDispenser.CreateMock();

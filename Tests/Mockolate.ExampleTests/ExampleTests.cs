@@ -18,7 +18,7 @@ using Mockolate.Web;
 
 namespace Mockolate.ExampleTests;
 
-public class ExampleTests
+public sealed partial class ExampleTests
 {
 	[Test]
 	public async Task Any_ShouldAlwaysMatch()

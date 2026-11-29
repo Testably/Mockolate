@@ -7,7 +7,7 @@ using Event = Mockolate.SourceGenerators.Entities.Event;
 
 namespace Mockolate.SourceGenerators.Tests.Incrementality;
 
-public class EventEqualityComparerTests
+public sealed partial class EventEqualityComparerTests
 {
 	[Test]
 	public async Task WhenBothEventsAreNull_ShouldReturnTrue()

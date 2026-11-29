@@ -4,7 +4,7 @@ using System;
 namespace Mockolate.Tests.GeneratorCoverage;
 
 /// <summary>
-///     Members, parameters, and a generic type parameter all named after C# keywords —
+///     Members, parameters, and a generic type parameter all named after C# keywords:
 ///     forces the generator's <c>@</c>-escaping logic across every identifier slot.
 ///     Lives in a child namespace ending in a name that collides with <c>System</c>'s
 ///     conventions to also exercise <c>global::</c> qualification.
