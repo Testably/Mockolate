@@ -5,7 +5,7 @@ using Mockolate.Setup;
 
 namespace Mockolate.Internal.Tests.Setup;
 
-public sealed partial class MethodSetupMatchesTests
+public sealed partial class MethodSetupTests
 {
 	private static MockRegistry CreateRegistry()
 		=> new(MockBehavior.Default, new MockInteractions(0));

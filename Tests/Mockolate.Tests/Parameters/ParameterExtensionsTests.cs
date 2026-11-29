@@ -3,7 +3,7 @@ using Mockolate.TestHelpers;
 
 namespace Mockolate.Tests.Parameters;
 
-public sealed partial class MatchExtensionsTests
+public sealed partial class ParameterExtensionsTests
 {
 	[Test]
 	public async Task Monitor_WithOutParameterAndMultipleMonitors_ShouldRecordTheAssignedValuesInEach()

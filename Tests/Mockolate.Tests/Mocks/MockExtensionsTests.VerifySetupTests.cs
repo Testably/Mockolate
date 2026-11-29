@@ -7,7 +7,7 @@ namespace Mockolate.Tests.Mocks;
 
 public sealed partial class MockExtensionsTests
 {
-	public sealed class InvokedSetupTests
+	public sealed class VerifySetupTests
 	{
 		[Test]
 		public async Task WhenMethodSetupIsNotVerifiable_ShouldThrowMockException()

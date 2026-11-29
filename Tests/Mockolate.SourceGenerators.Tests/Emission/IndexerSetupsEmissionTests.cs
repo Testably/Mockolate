@@ -2,7 +2,7 @@ using System.Threading;
 
 namespace Mockolate.SourceGenerators.Tests.Emission;
 
-public sealed partial class IndexerSetupsTests
+public sealed partial class IndexerSetupsEmissionTests
 {
 	[Test]
 	public async Task WhenAnIndexerHasMoreThan4Parameters_ShouldGenerateIndexerSetups()

@@ -5,10 +5,10 @@ using Mockolate.Verify;
 
 namespace Mockolate.Tests.Verify;
 
-public sealed partial class VerificationResultMutationTests
+public sealed partial class VerificationTimeoutTests
 {
 	[Test]
-	public async Task WithTimeout_WhenMatching_ShouldMarkMatchingInteractionsAsVerified()
+	public async Task Within_WhenVerifiedWithACount_ShouldMarkMatchingInteractionsAsVerified()
 	{
 		IMyService sut = IMyService.CreateMock();
 		sut.Mock.Setup.SomeFlag.InitializeWith(true);
@@ -21,7 +21,7 @@ public sealed partial class VerificationResultMutationTests
 	}
 
 	[Test]
-	public async Task WithTimeout_WhenVerifyingAPredicate_ShouldMarkMatchingInteractionsAsVerified()
+	public async Task Within_WhenVerifyingAPredicate_ShouldMarkMatchingInteractionsAsVerified()
 	{
 		// Pins the `_interactions.Verified(matchingInteractions);` call inside Awaitable's
 		// IVerificationResult.Verify (the records-array path). Statement-removal would skip the
@@ -41,7 +41,7 @@ public sealed partial class VerificationResultMutationTests
 	}
 
 	[Test]
-	public async Task WithTimeoutAndRecordingDisabled_ShouldThrowMockException()
+	public async Task Within_WithRecordingDisabled_ShouldThrowMockException()
 	{
 		IMyService sut = IMyService.CreateMock(MockBehavior.Default.SkippingInteractionRecording());
 		sut.Mock.Setup.SomeFlag.InitializeWith(true);

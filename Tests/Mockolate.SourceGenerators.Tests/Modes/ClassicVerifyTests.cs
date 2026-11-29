@@ -4,7 +4,7 @@ using Microsoft.CodeAnalysis.CSharp;
 
 namespace Mockolate.SourceGenerators.Tests.Modes;
 
-public sealed partial class ClassicVerifyMessageTests
+public sealed partial class ClassicVerifyTests
 {
 	[Test]
 	public async Task Verify_WithNullLiteralOrNullMatcher_WhenVerificationFails_ShouldDescribeItAsNull()
