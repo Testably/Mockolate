@@ -536,7 +536,7 @@ public sealed class AutoMockRowTests
 	[Arguments(2, 9)]
 	public async Task GetValueFrom_WithCollection_ShouldReturnTheElementAtThePosition(int position, int expected)
 	{
-		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromValuesAndCollection))[1], position)!;
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromValuesAndCollection))[1], position, 3)!;
 
 		await That(valueFrom()).IsEqualTo(expected);
 	}
@@ -544,7 +544,7 @@ public sealed class AutoMockRowTests
 	[Test]
 	public async Task GetValueFrom_WithCollection_ShouldReadItOnEachCall()
 	{
-		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromNewServices))[0], 1)!;
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromNewServices))[0], 1, 2)!;
 
 		object? first = valueFrom();
 		object? second = valueFrom();
@@ -570,11 +570,11 @@ public sealed class AutoMockRowTests
 
 	[Test]
 	[Arguments(nameof(FromMissingMember), 0)]
-	[Arguments(nameof(FromThrowingCollection), 1)]
-	[Arguments(nameof(FromEmptyCollection), 1)]
+	[Arguments(nameof(FromThrowingCollection), -1)]
+	[Arguments(nameof(FromEmptyCollection), -1)]
 	[Arguments(nameof(FromDeclaredWiderCollection), 0)]
 	[Arguments(nameof(FromGenericParameter), 0)]
-	public async Task GetCases_WithValueFromThatCannotBeCounted_ShouldCountAtMostOneElement(string methodName,
+	public async Task GetCases_WithValueFromThatCannotBeCounted_ShouldNotCountTheElements(string methodName,
 		int expected)
 	{
 		AutoMockRow.GetCases(GetParameters(methodName), 0, out int[] counts);
@@ -585,7 +585,8 @@ public sealed class AutoMockRowTests
 	[Test]
 	[Arguments(nameof(FromProviderCollection), 3)]
 	[Arguments(nameof(FromProviderCollectionThatTheParameterTakes), 0)]
-	[Arguments(nameof(FromThrowingProvider), 0)]
+	[Arguments(nameof(FromThrowingProvider), -1)]
+	[Arguments(nameof(FromDeclaredSingleProvider), 0)]
 	public async Task GetCases_WithValueProvider_ShouldCountTheElementsOfTheCollectionItReturns(string methodName,
 		int expected)
 	{
@@ -646,6 +647,26 @@ public sealed class AutoMockRowTests
 	}
 
 	[Test]
+	public async Task GetValueFrom_WhenTheCollectionCouldNotBeCountedAndHasOneElement_ShouldReturnIt()
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromSingleElementCollection))[0])!;
+
+		await That(valueFrom()).IsEqualTo(42);
+	}
+
+	[Test]
+	public async Task GetValueFrom_WhenTheCollectionWasCountedButASingleValueIsReturned_ShouldThrow()
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromProviderCollectionThatTheParameterTakes))[0], 0, 2)!;
+
+		void Act()
+			=> valueFrom();
+
+		await That(Act).Throws<MockException>()
+			.WithMessage("The value provider 'Mockolate.Frameworks.TestHelpers.Domain.OneOfAttribute' returned a 'System.Object[]' for the parameter 'value', but a collection of 2 values when the test cases were created.");
+	}
+
+	[Test]
 	public async Task GetValueFrom_WithNullableParameterOfTheElementType_ShouldReturnTheElement()
 	{
 		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromNullableElements))[0], 1, 3)!;
@@ -656,7 +677,7 @@ public sealed class AutoMockRowTests
 	[Test]
 	public async Task GetValueFrom_WithNullElementForAValueType_ShouldThrow()
 	{
-		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromCollectionWithNull))[0], 1)!;
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromCollectionWithNull))[0], 1, 2)!;
 
 		void Act()
 			=> valueFrom();
@@ -668,7 +689,7 @@ public sealed class AutoMockRowTests
 	[Test]
 	public async Task GetValueFrom_WithElementOfAnotherType_ShouldThrow()
 	{
-		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromMixedCollection))[0], 1)!;
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromMixedCollection))[0], 1, 2)!;
 
 		void Act()
 			=> valueFrom();
@@ -690,15 +711,15 @@ public sealed class AutoMockRowTests
 	}
 
 	[Test]
-	public async Task GetValueFrom_WithPositionAfterTheElements_ShouldThrow()
+	public async Task GetValueFrom_WhenTheCollectionCouldNotBeCountedAndHasSeveralElements_ShouldThrow()
 	{
-		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromValuesAndCollection))[1], 3)!;
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromValuesAndCollection))[1])!;
 
 		void Act()
 			=> valueFrom();
 
 		await That(Act).Throws<MockException>()
-			.WithMessage("The member 'Numbers' of 'Mockolate.TUnit.Tests.AutoMockRowTests' returned 3 values for the [ValueFrom] parameter 'value', but at least 4 when the test cases were created.");
+			.WithMessage("The member 'Numbers' of 'Mockolate.TUnit.Tests.AutoMockRowTests' returned 3 values for the [ValueFrom] parameter 'value', but none when the test cases were created.");
 	}
 
 	private static string[] Format(int[][] cases)
@@ -858,12 +879,32 @@ public sealed class AutoMockRowTests
 	{
 	}
 
+	private static void FromDeclaredSingleProvider([DeclaredSingle] int value)
+	{
+	}
+
+	private static void FromSingleElementCollection([ValueFrom(nameof(SingleNumber))] int value)
+	{
+	}
+
+	private static int[] SingleNumber => [42,];
+
 	private static IEnumerable<int> DeclaredWider => new[] { 1, 2, };
 
 	[AttributeUsage(AttributeTargets.Parameter)]
 	internal sealed class ThrowingAttribute : Attribute, IParameterValueProvider
 	{
 		public object? ProvideValue(ParameterInfo parameter) => throw new InvalidOperationException("provider failed");
+	}
+
+	/// <summary>
+	///     Declares that it provides one <see langword="int" />, so Mockolate does not call it to count the test cases.
+	/// </summary>
+	[ProvidesValuesFor(typeof(int))]
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class DeclaredSingleAttribute : Attribute, IParameterValueProvider
+	{
+		public object? ProvideValue(ParameterInfo parameter) => throw new InvalidOperationException("must not be called");
 	}
 
 	private static void FromWholeCollection([ValueFrom(nameof(Numbers))] int[] value)

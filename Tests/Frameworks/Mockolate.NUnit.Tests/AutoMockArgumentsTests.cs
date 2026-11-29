@@ -226,6 +226,26 @@ public sealed class AutoMockArgumentsTests
 		=> await That(token.CanBeCanceled).IsTrue();
 
 	[AutoMockArguments]
+	[Repeat(2)]
+	public async Task ValueFrom_WithCollectionAndRepeat_ShouldGetTheSameElementAndNewMocksForEveryRun(
+		[ValueFrom(nameof(Percentages))] int percentage, IOrderRepository repository)
+	{
+		repository.Find(percentage);
+
+		await That(repository.Mock.Verify.Find(percentage)).Once();
+		await That(TestContext.CurrentContext.Test.Name).EndsWith($"(percentage: Percentages[{(percentage == 1 ? 0 : 1)}])");
+	}
+
+	[AutoMockArguments]
+	[CancelAfter(60_000)]
+	public async Task ValueFrom_WithCollectionAndCancellationTokenParameter_ShouldPassTheElementAndTheTokenOfNUnit(
+		[ValueFrom(nameof(Percentages))] int percentage, CancellationToken token)
+	{
+		await That(percentage).IsEqualTo(1).Or.IsEqualTo(3);
+		await That(token.CanBeCanceled).IsTrue();
+	}
+
+	[AutoMockArguments]
 	public static async Task WhenTheTestMethodIsStatic_ShouldGetTheArguments(OrderService sut, IOrderRepository repository)
 	{
 		sut.Ship(3);

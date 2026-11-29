@@ -19,7 +19,8 @@ internal static partial class SourceTemplates
 			                                                          			string[] names = global::System.Array.ConvertAll(parameters, parameter => parameter.Name);
 			                                                          			// The attribute is generated into every test assembly, next to the code that creates the parameters.
 			                                                          			global::System.Reflection.Assembly assembly = typeof(AutoMockArgumentsAttribute).Assembly;
-			                                                          			// Only a parameter that could be shared needs its reflection info, which older versions of TUnit can lack.
+			                                                          			// Only a parameter that could be shared or has a value source needs its reflection info, which older versions
+			                                                          			// of TUnit can lack.
 			                                                          			int[][] cases = global::Mockolate.Integrations.AutoMockRow.GetCases(
 			                                                          				global::System.Array.ConvertAll(parameters, parameter => (global::System.Reflection.ParameterInfo?)parameter.ReflectionInfo),
 			                                                          				Arguments.Length, out int[] counts);

@@ -24,7 +24,8 @@ namespace Mockolate.Integrations.Xunit
 	///     shared with a constructor parameter of its name. The given arguments and a <see cref="NotSharedAttribute">NotSharedAttribute</see>
 	///     parameter are not shared. An <see cref="AsDefaultAttribute">AsDefaultAttribute</see> parameter is the default value of its type and
 	///     of the types it names for all mocks, and is also shared with constructor dependencies of the types it names.
-	///     Each attribute on a method is one test case.
+	///     Each attribute on a method is one test case, or one for each combination of the elements of the collections
+	///     that the value providers and <see cref="ValueFromAttribute">ValueFromAttribute</see> members of the parameters return.
 	/// </remarks>
 	[global::System.AttributeUsage(global::System.AttributeTargets.Method, AllowMultiple = true)]
 	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
