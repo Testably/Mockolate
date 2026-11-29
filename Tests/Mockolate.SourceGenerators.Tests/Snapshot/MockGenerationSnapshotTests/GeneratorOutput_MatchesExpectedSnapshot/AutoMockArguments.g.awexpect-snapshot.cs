@@ -304,13 +304,39 @@ namespace Mockolate.Integrations
 		}
 
 		/// <summary>
-		///     Whether the <paramref name="parameterType" /> can take a value of the <paramref name="type" />, which is one of
-		///     its constructed types when it is a generic type definition, like <c>List&lt;&gt;</c> for a <c>List&lt;int&gt;</c>.
+		///     Whether the <paramref name="parameterType" /> can take a value of the <paramref name="type" />. A generic type
+		///     definition such as <c>List&lt;&gt;</c> stands for its constructed types, so it fits <see langword="object" /> and
+		///     a constructed type of itself or of one of its base classes, but not of an interface, whose lookup trimming
+		///     does not support.
 		/// </summary>
 		private static bool CanTake(global::System.Type parameterType, global::System.Type type)
-			=> type.IsGenericTypeDefinition
-				? parameterType.IsGenericType && parameterType.GetGenericTypeDefinition() == type
-				: parameterType.IsAssignableFrom(type);
+		{
+			if (!type.IsGenericTypeDefinition)
+			{
+				return parameterType.IsAssignableFrom(type);
+			}
+
+			if (parameterType == typeof(object))
+			{
+				return true;
+			}
+
+			if (!parameterType.IsGenericType)
+			{
+				return false;
+			}
+
+			global::System.Type definition = parameterType.GetGenericTypeDefinition();
+			for (global::System.Type? candidate = type; candidate is not null; candidate = candidate.BaseType)
+			{
+				if (candidate.IsGenericType && candidate.GetGenericTypeDefinition() == definition)
+				{
+					return true;
+				}
+			}
+
+			return false;
+		}
 
 		/// <summary>
 		///     The value of the <see cref="global::Mockolate.IParameterValueProvider">IParameterValueProvider</see> attribute of the

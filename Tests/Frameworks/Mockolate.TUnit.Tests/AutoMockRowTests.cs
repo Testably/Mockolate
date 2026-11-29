@@ -590,6 +590,7 @@ public sealed class AutoMockRowTests
 	[Arguments(nameof(FromDeclaredSingleProvider), 0)]
 	[Arguments(nameof(FromDeclaredCollectionProvider), 2)]
 	[Arguments(nameof(FromDeclaredOpenGenericProvider), 0)]
+	[Arguments(nameof(FromDeclaredOpenGenericProviderForObject), 0)]
 	[Arguments(nameof(FromGenericProviderParameter), 0)]
 	public async Task GetCases_WithValueProvider_ShouldCountTheElementsOfTheCollectionItReturns(string methodName,
 		int expected)
@@ -896,6 +897,10 @@ public sealed class AutoMockRowTests
 	}
 
 	private static void FromDeclaredOpenGenericProvider([DeclaredLists] List<int> value)
+	{
+	}
+
+	private static void FromDeclaredOpenGenericProviderForObject([DeclaredLists] object value)
 	{
 	}
 
