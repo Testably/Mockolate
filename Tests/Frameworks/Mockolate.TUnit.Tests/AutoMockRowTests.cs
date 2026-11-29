@@ -600,6 +600,63 @@ public sealed partial class AutoMockRowTests
 		await That(counts).IsEqualTo([expected,]);
 	}
 
+#if NET8_0_OR_GREATER
+	[Test]
+	[Arguments(nameof(FromCountingProvider), 3)]
+	[Arguments(nameof(FromProviderCountingNone), -1)]
+	[Arguments(nameof(FromProviderCountingSingle), 0)]
+	[Arguments(nameof(FromTypedSingleProvider), 0)]
+	[Arguments(nameof(FromTypedObjectProvider), -1)]
+	[Arguments(nameof(FromTypedCollectionProvider), 2)]
+	[Arguments(nameof(FromProviderCountingNegative), -1)]
+	[Arguments(nameof(FromProviderWithThrowingCount), -1)]
+	[Arguments(nameof(FromTypedProviderWithOwnCount), 5)]
+	[Arguments(nameof(FromTypedNullProvider), -1)]
+	[Arguments(nameof(FromNullProviderForNullable), -1)]
+	[Arguments(nameof(FromTypedNullableStructCollectionProvider), 2)]
+	[Arguments(nameof(FromTypedProviderWithDeclaredElementType), 2)]
+	[Arguments(nameof(FromTypedObjectProviderNarrowedToInt), 0)]
+	[Arguments(nameof(FromTypedEnumerableProviderWithOpenGenericDeclaration), 2)]
+	public async Task GetCases_WithCountValues_ShouldUseItsCount(string methodName, int expected)
+	{
+		AutoMockRow.GetCases(GetParameters(methodName), 0, out int[] counts);
+
+		await That(counts).IsEqualTo([expected,]);
+	}
+
+	[Test]
+	public async Task GetValueFrom_WithCountValues_ShouldCheckTheProvidedValuesAgainstItsCount()
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromCountingProvider))[0], 1, 3)!;
+
+		void Act()
+			=> valueFrom();
+
+		await That(Act).Throws<MockException>()
+			.WithMessage("The value provider 'Mockolate.TUnit.Tests.AutoMockRowTests+CountingAttribute' returned 2 values for the parameter 'value', but 3 when the test cases were created.");
+	}
+
+	[Test]
+	public async Task GetValueFrom_WhenCountValuesReturnedOneForASingleValue_ShouldReturnTheValue()
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromSingleValueCountedAsOne))[0], 0, 1)!;
+
+		await That(valueFrom()).IsEqualTo(7);
+	}
+
+	[Test]
+	public async Task GetValueFrom_WhenCountValuesReturnedNullButTheProviderReturnsACollection_ShouldThrow()
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromCountingProvider))[0], 0, 0)!;
+
+		void Act()
+			=> valueFrom();
+
+		await That(Act).Throws<MockException>()
+			.WithMessage("The value provider 'Mockolate.TUnit.Tests.AutoMockRowTests+CountingAttribute' returned a 'System.Int32[]', which is not assignable to the parameter 'value' of type 'System.Int32'.");
+	}
+#endif
+
 	[Test]
 	public async Task GetValueFrom_WithValueProviderCollection_ShouldReturnTheElementAtThePosition()
 	{
@@ -917,6 +974,174 @@ public sealed partial class AutoMockRowTests
 	private static int[] SingleNumber => [42,];
 
 	private static IEnumerable<int> DeclaredWider => new[] { 1, 2, };
+#if NET8_0_OR_GREATER
+
+	private static void FromCountingProvider([Counting(3)] int value)
+	{
+	}
+
+	private static void FromProviderCountingNone([Counting(0)] int value)
+	{
+	}
+
+	private static void FromProviderCountingSingle([Counting(null)] int value)
+	{
+	}
+
+	private static void FromTypedSingleProvider([TypedSingle] int value)
+	{
+	}
+
+	private static void FromTypedObjectProvider([TypedObject] int value)
+	{
+	}
+
+	private static void FromTypedCollectionProvider([TypedCollection] int value)
+	{
+	}
+
+	private static void FromProviderCountingNegative([Counting(-2)] int value)
+	{
+	}
+
+	private static void FromProviderWithThrowingCount([ThrowingCount] int value)
+	{
+	}
+
+	private static void FromTypedProviderWithOwnCount([TypedCounting] int value)
+	{
+	}
+
+	private static void FromTypedNullProvider([TypedNull] int value)
+	{
+	}
+
+	private static void FromTypedNullableStructCollectionProvider([TypedNullableStructCollection] int value)
+	{
+	}
+
+	private static void FromTypedProviderWithDeclaredElementType([DeclaredElementType] int value)
+	{
+	}
+
+	private static void FromTypedObjectProviderNarrowedToInt([NarrowedToInt] int value)
+	{
+	}
+
+	private static void FromSingleValueCountedAsOne([SingleValueCountedAsOne] int value)
+	{
+	}
+
+	private static void FromTypedEnumerableProviderWithOpenGenericDeclaration([NumbersAsLists] int value)
+	{
+	}
+
+	/// <summary>
+	///     Declares <c>List&lt;&gt;</c>, which would lose the <see langword="int" /> of <c>IEnumerable&lt;int&gt;</c>, so
+	///     Mockolate ignores it and counts the elements.
+	/// </summary>
+	[ProvidesValuesFor(typeof(List<>))]
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class NumbersAsListsAttribute : Attribute, IParameterValueProvider<IEnumerable<int>>
+	{
+		public IEnumerable<int> ProvideValue(ParameterInfo parameter) => new List<int> { 1, 2, };
+	}
+
+	/// <summary>
+	///     Declares the element type, which does not narrow <c>int[]</c>, so Mockolate ignores it and counts the elements.
+	/// </summary>
+	[ProvidesValuesFor(typeof(int))]
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class DeclaredElementTypeAttribute : Attribute, IParameterValueProvider<int[]>
+	{
+		public int[] ProvideValue(ParameterInfo parameter) => [10, 20,];
+	}
+
+	/// <summary>
+	///     Narrows <see langword="object" /> to <see langword="int" />, so Mockolate does not call it to count.
+	/// </summary>
+	[ProvidesValuesFor(typeof(int))]
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class NarrowedToIntAttribute : Attribute, IParameterValueProvider<object>
+	{
+		public object ProvideValue(ParameterInfo parameter) => throw new InvalidOperationException("must not be called");
+	}
+
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class SingleValueCountedAsOneAttribute : Attribute, IParameterValueProvider
+	{
+		public object? ProvideValue(ParameterInfo parameter) => 7;
+
+		public int? CountValues(ParameterInfo parameter) => 1;
+	}
+
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class ThrowingCountAttribute : Attribute, IParameterValueProvider
+	{
+		public object? ProvideValue(ParameterInfo parameter) => 1;
+
+		public int? CountValues(ParameterInfo parameter) => throw new InvalidOperationException("count failed");
+	}
+
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class TypedCountingAttribute : Attribute, IParameterValueProvider<int[]>
+	{
+		public int[] ProvideValue(ParameterInfo parameter) => throw new InvalidOperationException("must not be called");
+
+		public int? CountValues(ParameterInfo parameter) => 5;
+	}
+
+	/// <summary>
+	///     Returns <see langword="null" />, e.g. before a one-time setup, so the values cannot be counted yet.
+	/// </summary>
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class TypedNullAttribute : Attribute, IParameterValueProvider<int[]?>
+	{
+		public int[]? ProvideValue(ParameterInfo parameter) => null;
+	}
+
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class TypedNullableStructCollectionAttribute : Attribute, IParameterValueProvider<System.Collections.Immutable.ImmutableArray<int>?>
+	{
+		public System.Collections.Immutable.ImmutableArray<int>? ProvideValue(ParameterInfo parameter)
+			=> System.Collections.Immutable.ImmutableArray.Create(1, 2);
+	}
+
+	/// <summary>
+	///     Counts without creating the values; <see cref="ProvideValue" /> returns two values.
+	/// </summary>
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class CountingAttribute(object? count) : Attribute, IParameterValueProvider
+	{
+		public object? ProvideValue(ParameterInfo parameter) => new[] { 1, 2, };
+
+		public int? CountValues(ParameterInfo parameter) => (int?)count;
+	}
+
+	/// <summary>
+	///     Provides an <see langword="int" />, which cannot be a collection, so Mockolate does not call it to count.
+	/// </summary>
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class TypedSingleAttribute : Attribute, IParameterValueProvider<int>
+	{
+		public int ProvideValue(ParameterInfo parameter) => throw new InvalidOperationException("must not be called");
+	}
+
+	/// <summary>
+	///     Provides an <see langword="object" />, which may be a collection, so Mockolate calls it to count.
+	/// </summary>
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class TypedObjectAttribute : Attribute, IParameterValueProvider<object>
+	{
+		public object ProvideValue(ParameterInfo parameter) => throw new InvalidOperationException("called to count");
+	}
+
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class TypedCollectionAttribute : Attribute, IParameterValueProvider<int[]>
+	{
+		public int[] ProvideValue(ParameterInfo parameter) => [1, 2,];
+	}
+#endif
 
 	[AttributeUsage(AttributeTargets.Parameter)]
 	internal sealed class ThrowingAttribute : Attribute, IParameterValueProvider

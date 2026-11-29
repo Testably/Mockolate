@@ -262,9 +262,11 @@ isEnabledByDefault: true,
 			return Resources.Mockolate0014DeferredReason;
 		}
 
-		ITypeSymbol[]? providedTypes = GetProvidedTypes(providers[0]);
+		ITypeSymbol[]? providedTypes = GetProvidedTypes(providers[0], compilation, out bool isTypedValue);
 		return providedTypes is null || ConstructorRules.ContainsTypeParameter(parameter.Type) ||
-		       providedTypes.Any(type => IsProvided(type, parameter.Type, compilation))
+		       providedTypes.Any(type => isTypedValue
+			       ? MayProvideTypedValue(type, parameter.Type, compilation)
+			       : IsProvided(type, parameter.Type, compilation))
 			? null
 			: string.Format(CultureInfo.InvariantCulture, Resources.Mockolate0014NotProvidedReason,
 				providers[0].ToDisplayString(),
@@ -272,10 +274,79 @@ isEnabledByDefault: true,
 	}
 
 	/// <summary>
-	///     The types of the <c>[ProvidesValuesFor]</c> attribute of the <paramref name="provider" /> or its nearest base
-	///     class, or <see langword="null" /> when it has none, names no type or does not bind, so that any type is allowed.
+	///     The types of the <c>[ProvidesValuesFor]</c> attribute of the <paramref name="provider" /> that are assignable to
+	///     the <c>T</c> of an <c>IParameterValueProvider&lt;T&gt;</c> it implements, or else these <c>T</c>, with
+	///     <paramref name="isTypedValue" />, or <see langword="null" /> when it has neither, so that any type is allowed.
 	/// </summary>
-	private static ITypeSymbol[]? GetProvidedTypes(INamedTypeSymbol provider)
+	/// <remarks>
+	///     Every value of a typed provider is a <c>T</c>, so the declared types can only narrow it; the runtime ignores
+	///     the others the same way.
+	/// </remarks>
+	private static ITypeSymbol[]? GetProvidedTypes(INamedTypeSymbol provider, Compilation compilation,
+		out bool isTypedValue)
+	{
+		isTypedValue = false;
+		ITypeSymbol[] valueTypes = provider.AllInterfaces
+			.Where(@interface => @interface is { Name: "IParameterValueProvider", Arity: 1, } &&
+			                     AnalyzerHelpers.IsMockolateNamespace(@interface.ContainingNamespace))
+			.Select(@interface => @interface.TypeArguments[0])
+			.ToArray();
+		ITypeSymbol[]? declared = GetDeclaredProvidedTypes(provider);
+		if (valueTypes.Length == 0)
+		{
+			return declared;
+		}
+
+		ITypeSymbol[] narrowed = declared?
+			.Where(type => valueTypes.Any(valueType => Narrows(type, valueType, compilation)))
+			.ToArray() ?? [];
+		if (narrowed.Length > 0)
+		{
+			return narrowed;
+		}
+
+		isTypedValue = true;
+		return valueTypes;
+	}
+
+	/// <summary>
+	///     Whether every value of the declared <paramref name="type" /> is a <paramref name="valueType" />. An open generic
+	///     type such as <c>List&lt;&gt;</c> only narrows <see langword="object" /> and a non-generic base class or interface
+	///     of it, because it would lose the type arguments of a constructed <paramref name="valueType" />.
+	/// </summary>
+	private static bool Narrows(ITypeSymbol type, ITypeSymbol valueType, Compilation compilation)
+	{
+		if (type is not INamedTypeSymbol { IsUnboundGenericType: true, } unbound)
+		{
+			return IsAssignable(type, valueType, compilation);
+		}
+
+		if (valueType.SpecialType == SpecialType.System_Object)
+		{
+			return true;
+		}
+
+		INamedTypeSymbol definition = unbound.OriginalDefinition;
+		return valueType is INamedTypeSymbol { IsGenericType: false, } &&
+		       GetBaseTypes(definition).Concat(definition.AllInterfaces)
+			       .Any(candidate => SymbolEqualityComparer.Default.Equals(candidate, valueType));
+	}
+
+	/// <summary>
+	///     Whether a typed provider of <paramref name="valueType" /> may provide a value or a collection of values of the
+	///     <paramref name="parameterType" />: the type is provided, or it is wider than the parameter type or than an
+	///     element type, e.g. <see langword="object" /> for an <see langword="int" /> parameter.
+	/// </summary>
+	private static bool MayProvideTypedValue(ITypeSymbol valueType, ITypeSymbol parameterType, Compilation compilation)
+		=> IsProvided(valueType, parameterType, compilation) ||
+		   IsAssignable(parameterType, valueType, compilation) ||
+		   HasFittingElements(valueType, elementType => IsAssignable(parameterType, elementType, compilation));
+
+	/// <summary>
+	///     The types of the <c>[ProvidesValuesFor]</c> attribute of the <paramref name="provider" /> or its nearest base
+	///     class, or <see langword="null" /> when it has none, names no type or does not bind.
+	/// </summary>
+	private static ITypeSymbol[]? GetDeclaredProvidedTypes(INamedTypeSymbol provider)
 	{
 		for (INamedTypeSymbol? type = provider; type is not null; type = type.BaseType)
 		{
@@ -385,13 +456,20 @@ isEnabledByDefault: true,
 	/// </summary>
 	private static bool HasAssignableElements(ITypeSymbol memberType, ITypeSymbol parameterType,
 		Compilation compilation)
+		=> HasFittingElements(memberType, elementType => IsAssignable(elementType, parameterType, compilation));
+
+	/// <summary>
+	///     Whether the <paramref name="type" /> is a collection with an element type that <paramref name="fits" />, or a
+	///     collection without an element type, such as an <c>ArrayList</c>, which is only checked at runtime.
+	/// </summary>
+	private static bool HasFittingElements(ITypeSymbol type, Func<ITypeSymbol, bool> fits)
 	{
-		if (memberType is IArrayTypeSymbol array)
+		if (type is IArrayTypeSymbol array)
 		{
-			return IsAssignable(array.ElementType, parameterType, compilation);
+			return fits(array.ElementType);
 		}
 
-		ITypeSymbol[] elementTypes = new[] { memberType, }.Concat(memberType.AllInterfaces)
+		ITypeSymbol[] elementTypes = new[] { type, }.Concat(type.AllInterfaces)
 			.OfType<INamedTypeSymbol>()
 			.Where(candidate =>
 				candidate.OriginalDefinition.SpecialType == SpecialType.System_Collections_Generic_IEnumerable_T)
@@ -399,10 +477,10 @@ isEnabledByDefault: true,
 			.ToArray();
 		if (elementTypes.Length > 0)
 		{
-			return elementTypes.Any(elementType => IsAssignable(elementType, parameterType, compilation));
+			return elementTypes.Any(fits);
 		}
 
-		return new[] { memberType, }.Concat(memberType.AllInterfaces)
+		return new[] { type, }.Concat(type.AllInterfaces)
 			.Any(candidate => candidate.SpecialType == SpecialType.System_Collections_IEnumerable);
 	}
 

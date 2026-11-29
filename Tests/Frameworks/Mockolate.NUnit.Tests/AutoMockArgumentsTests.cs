@@ -128,6 +128,14 @@ public sealed partial class AutoMockArgumentsTests
 			$"{nameof(ValueProvider_WithCollection_ShouldRunANamedTestCaseForEachElement)}(retries: OneOf[{(retries == 2 ? 0 : 1)}])");
 	}
 
+#if NET8_0_OR_GREATER
+	[AutoMockArguments]
+	public async Task TypedValueProvider_WithCollection_ShouldRunANamedTestCaseForEachElement(
+		[Percentages(10, 20)] int percentage)
+		=> await That(TestContext.CurrentContext.Test.Name).IsEqualTo(
+			$"{nameof(TypedValueProvider_WithCollection_ShouldRunANamedTestCaseForEachElement)}(percentage: Percentages[{(percentage == 10 ? 0 : 1)}])");
+#endif
+
 	[AutoMockArguments(5)]
 	public async Task ValueFrom_WithGivenArgument_ShouldNameTheGivenArgumentFirst(int amount,
 		[ValueFrom(nameof(Percentages))] int percentage)

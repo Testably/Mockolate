@@ -440,6 +440,34 @@ public sealed partial class AutoMockArgumentsTests
 		await That(ProviderCases.Select(testCase => testCase.Repository).Distinct().Count()).IsEqualTo(2);
 	}
 
+#if NET8_0_OR_GREATER
+	[Test]
+	[AutoMockArguments]
+	public async Task TypedValueProvider_ShouldPassItsValueToTheClassUnderTest(PriceCalculator sut,
+		[TypedDiscount(25)] DiscountRule rule)
+	{
+		await That(sut.Rule).IsSameAs(rule);
+		await That(rule.Percentage).IsEqualTo(25m);
+	}
+
+	[Test]
+	[AutoMockArguments]
+	public async Task TypedValueProvider_WithCollection_ShouldRunOneTestCaseForEachElement(
+		[Percentages(10, 20)] int percentage)
+	{
+		TypedProviderCases.Add(percentage);
+
+		await That(percentage).IsEqualTo(10).Or.IsEqualTo(20);
+	}
+
+	[Test]
+	[DependsOn(nameof(TypedValueProvider_WithCollection_ShouldRunOneTestCaseForEachElement))]
+	public async Task TypedValueProvider_WithCollection_ShouldRunEveryElement()
+		=> await That(TypedProviderCases).IsEqualTo([10, 20,]).InAnyOrder();
+
+	private static readonly ConcurrentBag<int> TypedProviderCases = new();
+#endif
+
 	[Test]
 	[AutoMockArguments]
 	public async Task ValueFrom_WithCollection_ShouldShareTheElementByName([ValueFrom(nameof(Retries))] int retries,

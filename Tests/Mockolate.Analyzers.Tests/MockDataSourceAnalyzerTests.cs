@@ -39,6 +39,57 @@ public sealed partial class MockDataSourceAnalyzerTests
 	                                          public object? ProvideValue(System.Reflection.ParameterInfo parameter) => null;
 	                                      }
 
+	                                      public sealed class TypedAttribute : System.Attribute, Mockolate.IParameterValueProvider<int>
+	                                      {
+	                                          public int ProvideValue(System.Reflection.ParameterInfo parameter) => 1;
+	                                      }
+
+	                                      public sealed class TypedListsAttribute : System.Attribute, Mockolate.IParameterValueProvider<System.Collections.Generic.List<string>>
+	                                      {
+	                                          public System.Collections.Generic.List<string> ProvideValue(System.Reflection.ParameterInfo parameter) => [];
+	                                      }
+
+	                                      [Mockolate.ProvidesValuesFor(typeof(long))]
+	                                      public sealed class TypedAndDeclaredAttribute : System.Attribute, Mockolate.IParameterValueProvider<int>
+	                                      {
+	                                          public int ProvideValue(System.Reflection.ParameterInfo parameter) => 1;
+	                                      }
+
+	                                      public sealed class TypedObjectAttribute : System.Attribute, Mockolate.IParameterValueProvider<object>
+	                                      {
+	                                          public object ProvideValue(System.Reflection.ParameterInfo parameter) => 1;
+	                                      }
+
+	                                      public sealed class TypedObjectsAttribute : System.Attribute, Mockolate.IParameterValueProvider<object?[]>
+	                                      {
+	                                          public object?[] ProvideValue(System.Reflection.ParameterInfo parameter) => [1,];
+	                                      }
+
+	                                      public sealed class TypedComparableAttribute : System.Attribute, Mockolate.IParameterValueProvider<System.IComparable>
+	                                      {
+	                                          public System.IComparable ProvideValue(System.Reflection.ParameterInfo parameter) => 1;
+	                                      }
+
+	                                      [Mockolate.ProvidesValuesFor(typeof(System.Collections.Generic.List<>))]
+	                                      public sealed class TypedEnumerableAsListsAttribute : System.Attribute, Mockolate.IParameterValueProvider<System.Collections.IEnumerable>
+	                                      {
+	                                          public System.Collections.IEnumerable ProvideValue(System.Reflection.ParameterInfo parameter) => new System.Collections.Generic.List<int>();
+	                                      }
+
+	                                      [Mockolate.ProvidesValuesFor(typeof(System.Collections.Generic.List<>))]
+	                                      public sealed class TypedNumbersAsListsAttribute : System.Attribute, Mockolate.IParameterValueProvider<System.Collections.Generic.IEnumerable<int>>
+	                                      {
+	                                          public System.Collections.Generic.IEnumerable<int> ProvideValue(System.Reflection.ParameterInfo parameter) => new System.Collections.Generic.List<int>();
+	                                      }
+
+	                                      public sealed class NotComparable;
+
+	                                      [Mockolate.ProvidesValuesFor(typeof(int))]
+	                                      public sealed class TypedObjectNarrowedAttribute : System.Attribute, Mockolate.IParameterValueProvider<object>
+	                                      {
+	                                          public object ProvideValue(System.Reflection.ParameterInfo parameter) => 1;
+	                                      }
+
 	                                      [Mockolate.ProvidesValuesFor(typeof(int[]))]
 	                                      public sealed class NumbersAttribute : System.Attribute, Mockolate.IParameterValueProvider
 	                                      {
@@ -80,6 +131,12 @@ public sealed partial class MockDataSourceAnalyzerTests
 	                                              public interface IParameterValueProvider
 	                                              {
 	                                                  object? ProvideValue(System.Reflection.ParameterInfo parameter);
+	                                              }
+
+	                                              public interface IParameterValueProvider<out T> : IParameterValueProvider
+	                                              {
+	                                                  new T ProvideValue(System.Reflection.ParameterInfo parameter);
+	                                                  object? IParameterValueProvider.ProvideValue(System.Reflection.ParameterInfo parameter) => ProvideValue(parameter);
 	                                              }
 
 	                                              [System.AttributeUsage(System.AttributeTargets.Class)]
@@ -902,7 +959,9 @@ public sealed partial class MockDataSourceAnalyzerTests
 			              [Lists] System.Collections.Generic.IEnumerable<string> j, [Lists] object k,
 			              [NoTypes] IDep l, [NullTypes] IDep m,
 			              [Pairs] System.Collections.Generic.KeyValuePair<string, int>? n, [Pairs] dynamic o,
-			              [Numbers] int p, [Numbers] int[] q) { }
+			              [Numbers] int p, [Numbers] int[] q, [Typed] int r, [Typed] object s, [TypedLists] string t,
+			              [TypedLists] System.Collections.Generic.IEnumerable<string> u, [TypedObject] int v,
+			              [TypedObjects] int w, [TypedObjectNarrowed] int x, [Typed] IComparable y, [TypedNumbersAsLists] int z) { }
 
 			          [Data]
 			          public void Generic<T>([Max] T value, [Max] System.Collections.Generic.List<T> values) { }
@@ -939,7 +998,10 @@ public sealed partial class MockDataSourceAnalyzerTests
 			          [Data]
 			          public void Test([Max] string {|#0:a|}, [DerivedName] int {|#1:b|}, [Max, Any] int {|#2:c|},
 			              [Any, ValueFrom(nameof(Number))] int {|#3:d|}, [Any, Deferred] Func<IDep> {|#4:e|},
-			              [Lists] System.Collections.Generic.Dictionary<int, int> {|#6:f|}) { }
+			              [Lists] System.Collections.Generic.Dictionary<int, int> {|#6:f|}, [Typed] string {|#7:g|},
+			              [TypedLists] int {|#8:h|}, [TypedAndDeclared] long {|#9:i|}, [TypedObjectNarrowed] string {|#10:j|},
+			              [TypedComparable] NotComparable {|#11:k|}, [TypedEnumerableAsLists] int {|#12:l|},
+			              [TypedNumbersAsLists] System.Collections.Generic.List<string> {|#13:m|}) { }
 
 			          private static int Number => 1;
 			      }
@@ -978,7 +1040,21 @@ public sealed partial class MockDataSourceAnalyzerTests
 			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueProviderParameterRule).WithLocation(5)
 				.WithArguments("a", "gets a given argument of the attribute, which replaces the value of its value provider"),
 			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueProviderParameterRule).WithLocation(6)
-				.WithArguments("f", "has the value provider 'MyCode.ListsAttribute', which provides only values of type 'System.Collections.Generic.List<>'")
+				.WithArguments("f", "has the value provider 'MyCode.ListsAttribute', which provides only values of type 'System.Collections.Generic.List<>'"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueProviderParameterRule).WithLocation(7)
+				.WithArguments("g", "has the value provider 'MyCode.TypedAttribute', which provides only values of type 'int'"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueProviderParameterRule).WithLocation(8)
+				.WithArguments("h", "has the value provider 'MyCode.TypedListsAttribute', which provides only values of type 'System.Collections.Generic.List<string>'"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueProviderParameterRule).WithLocation(9)
+				.WithArguments("i", "has the value provider 'MyCode.TypedAndDeclaredAttribute', which provides only values of type 'int'"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueProviderParameterRule).WithLocation(10)
+				.WithArguments("j", "has the value provider 'MyCode.TypedObjectNarrowedAttribute', which provides only values of type 'int'"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueProviderParameterRule).WithLocation(11)
+				.WithArguments("k", "has the value provider 'MyCode.TypedComparableAttribute', which provides only values of type 'System.IComparable'"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueProviderParameterRule).WithLocation(12)
+				.WithArguments("l", "has the value provider 'MyCode.TypedEnumerableAsListsAttribute', which provides only values of type 'System.Collections.Generic.List<>'"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueProviderParameterRule).WithLocation(13)
+				.WithArguments("m", "has the value provider 'MyCode.TypedNumbersAsListsAttribute', which provides only values of type 'System.Collections.Generic.IEnumerable<int>'")
 		);
 
 	[Test]
