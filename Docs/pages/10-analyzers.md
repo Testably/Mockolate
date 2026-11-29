@@ -319,7 +319,7 @@ The rule also fires for a member that does not exist or is not static, for a par
 
 **A parameter with a value provider that is invalid.**
 
-An attribute that implements `IParameterValueProvider` [provides the value](04-mocks-as-test-parameters.md#provide-a-value-with-an-attribute) of a test parameter. When it declares the types of its values with `[ProvidesValuesFor]`, one of them must be assignable to the parameter. Otherwise, the test fails at runtime:
+An attribute that implements `IParameterValueProvider` [provides the value](04-mocks-as-test-parameters.md#provide-a-value-with-an-attribute) of a test parameter. When it declares the types of its values with `[ProvidesValuesFor]`, one of them, or the element type of a declared collection type, must be assignable to the parameter. Otherwise, the test fails at runtime:
 
 ```csharp
 using System.Reflection;

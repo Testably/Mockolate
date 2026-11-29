@@ -30,10 +30,17 @@ internal static partial class SourceTemplates
 			                         			}
 
 			                         			global::System.Array.Resize(ref parameters, parameterCount);
-			                         			int[] counts = new int[parameterCount];
-			                         			int[][] cases = Arguments.Length > parameterCount
-			                         				? new[] { new int[parameterCount], }
-			                         				: global::Mockolate.Integrations.AutoMockRow.GetCases(parameters, Arguments.Length, out counts);
+			                         			int[] counts;
+			                         			int[][] cases;
+			                         			if (Arguments.Length > parameterCount)
+			                         			{
+			                         				counts = new int[parameterCount];
+			                         				cases = new[] { new int[parameterCount], };
+			                         			}
+			                         			else
+			                         			{
+			                         				cases = global::Mockolate.Integrations.AutoMockRow.GetCases(parameters, Arguments.Length, out counts);
+			                         			}
 			                         			foreach (int[] positions in cases)
 			                         			{
 			                         				global::NUnit.Framework.Internal.TestCaseParameters testCase;

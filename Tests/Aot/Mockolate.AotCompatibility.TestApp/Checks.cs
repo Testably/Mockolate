@@ -338,35 +338,35 @@ internal static class Checks
 		{
 			System.Reflection.ParameterInfo parameter =
 				new Func<string, string>(MockDataSourceTargets.FromMember).Method.GetParameters()[0];
-			return Equal(AutoMockRow.GetValueFrom(parameter)?.Invoke(), (object?)"Lobby");
+			return Equal(AutoMockRow.GetValueFrom(parameter, 0, 0)?.Invoke(), (object?)"Lobby");
 		}),
 		new("a ValueFrom AutoMockArguments parameter of a nested test class reads a property that the trimmer keeps", () =>
 		{
 			System.Reflection.ParameterInfo parameter =
 				new Func<string, string>(MockDataSourceTargets.Nested.FromNestedMember).Method.GetParameters()[0];
-			return Equal(AutoMockRow.GetValueFrom(parameter)?.Invoke(), (object?)"Hall");
+			return Equal(AutoMockRow.GetValueFrom(parameter, 0, 0)?.Invoke(), (object?)"Hall");
 		}),
 		new("a ValueFrom AutoMockArguments parameter reads private constants that the trimmer keeps", () =>
 		{
 			object? slots = AutoMockRow.GetValueFrom(
-				new Func<int, int>(MockDataSourceTargets.FromConstant).Method.GetParameters()[0])?.Invoke();
+				new Func<int, int>(MockDataSourceTargets.FromConstant).Method.GetParameters()[0], 0, 0)?.Invoke();
 			object? price = AutoMockRow.GetValueFrom(
-				new Func<decimal, decimal>(MockDataSourceTargets.FromDecimalConstant).Method.GetParameters()[0])?.Invoke();
+				new Func<decimal, decimal>(MockDataSourceTargets.FromDecimalConstant).Method.GetParameters()[0], 0, 0)?.Invoke();
 			object? day = AutoMockRow.GetValueFrom(
-				new Func<DayOfWeek, DayOfWeek>(MockDataSourceTargets.FromEnumConstant).Method.GetParameters()[0])?.Invoke();
+				new Func<DayOfWeek, DayOfWeek>(MockDataSourceTargets.FromEnumConstant).Method.GetParameters()[0], 0, 0)?.Invoke();
 			return Equal((slots, price, day), ((object?)12, (object?)1.5m, (object?)DayOfWeek.Monday));
 		}),
 		new("a ValueFrom AutoMockArguments parameter reads a constant of the base class that the trimmer keeps", () =>
 		{
 			System.Reflection.ParameterInfo parameter =
 				new Func<int, int>(MockDataSourceTargets.ConstantDerived.FromBaseConstant).Method.GetParameters()[0];
-			return Equal(AutoMockRow.GetValueFrom(parameter)?.Invoke(), (object?)4);
+			return Equal(AutoMockRow.GetValueFrom(parameter, 0, 0)?.Invoke(), (object?)4);
 		}),
 		new("a value provider AutoMockArguments parameter gets the value of its attribute", () =>
 		{
 			System.Reflection.ParameterInfo parameter =
 				new Func<string, string>(MockDataSourceTargets.FromProvider).Method.GetParameters()[0];
-			return Equal(AutoMockRow.GetValueFrom(parameter)?.Invoke(), (object?)"entrance hall");
+			return Equal(AutoMockRow.GetValueFrom(parameter, 0, 0)?.Invoke(), (object?)"entrance hall");
 		}),
 		new("CreateMock with an out parameter creates a sealed class with mocked dependencies", () =>
 		{

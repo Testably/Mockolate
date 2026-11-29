@@ -154,8 +154,9 @@ namespace Mockolate.Integrations.MSTest
 	/// <summary>
 	///     Takes the value of the test parameter from a constant, static property or parameterless static method of
 	///     the test class, once per test case, instead of letting <see cref="AutoMockArgumentsAttribute">AutoMockArgumentsAttribute</see> create it.
-	///     When the member returns a collection that the parameter cannot take, each element is one test case. The
-	///     value is shared with the classes under test like a created parameter.
+	///     When the member returns a collection that the parameter cannot take, each element is one test case, and the
+	///     member is also read when the test cases are created, to count them. The value is shared with the classes
+	///     under test like a created parameter.
 	/// </summary>
 	[global::System.AttributeUsage(global::System.AttributeTargets.Parameter)]
 	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]

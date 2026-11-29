@@ -207,7 +207,8 @@ internal static partial class SourceTemplates
 		                              		///     the elements of the collections of the value provider and <see cref="ValueFromParameterAttribute" /> parameters
 		                              		///     after the given arguments, with the
 		                              		///     <paramref name="counts" /> of their elements, which are <c>0</c> for a parameter with one value and <c>-1</c>
-		                              		///     for a collection that cannot be read. A parameter without reflection info has one value.
+		                              		///     for a collection that cannot be read, is empty or <see langword="null" />. A parameter without reflection info
+		                              		///     has one value.
 		                              		/// </summary>
 		                              		public static int[][] GetCases(global::System.Reflection.ParameterInfo?[] parameters, int givenCount,
 		                              			out int[] counts)
@@ -288,6 +289,12 @@ internal static partial class SourceTemplates
 		                              			try
 		                              			{
 		                              				object? value = read();
+		                              				if (value is null)
+		                              				{
+		                              					// The collection may not exist yet, e.g. before a one-time setup.
+		                              					return -1;
+		                              				}
+
 		                              				if (!IsCollectionValue(parameter, value))
 		                              				{
 		                              					return 0;
@@ -323,8 +330,17 @@ internal static partial class SourceTemplates
 
 		                              			return global::System.Array.Exists(types, type => type is not null &&
 		                              			                                                  typeof(global::System.Collections.IEnumerable).IsAssignableFrom(type) &&
-		                              			                                                  !parameter.ParameterType.IsAssignableFrom(type));
+		                              			                                                  !CanTake(parameter.ParameterType, type));
 		                              		}
+
+		                              		/// <summary>
+		                              		///     Whether the <paramref name="parameterType" /> can take a value of the <paramref name="type" />, which is one of
+		                              		///     its constructed types when it is a generic type definition, like <c>List&lt;&gt;</c> for a <c>List&lt;int&gt;</c>.
+		                              		/// </summary>
+		                              		private static bool CanTake(global::System.Type parameterType, global::System.Type type)
+		                              			=> type.IsGenericTypeDefinition
+		                              				? parameterType.IsGenericType && parameterType.GetGenericTypeDefinition() == type
+		                              				: parameterType.IsAssignableFrom(type);
 
 		                              		/// <summary>
 		                              		///     The value of the <see cref="global::Mockolate.IParameterValueProvider" /> attribute of the
@@ -336,10 +352,10 @@ internal static partial class SourceTemplates
 		                              		/// <param name="position">The position of the element of the collection in the test case.</param>
 		                              		/// <param name="count">
 		                              		///     The number of elements of the collection when the test cases were created, <c>0</c> when the parameter takes
-		                              		///     one value, or <c>-1</c> when the collection could not be read then, so that the value that is returned decides.
+		                              		///     one value, or <c>-1</c> when the collection could not be read then, was empty or <see langword="null" />, so that the value that is returned decides.
 		                              		/// </param>
 		                              		public static global::System.Func<object?>? GetValueFrom(global::System.Reflection.ParameterInfo parameter,
-		                              			int position = 0, int count = -1)
+		                              			int position, int count)
 		                              		{
 		                              			global::System.Func<object?> read;
 		                              			string source;
@@ -356,11 +372,6 @@ internal static partial class SourceTemplates
 		                              					read = () => ReadMember(member);
 		                              					source = $"member '{valueFrom.MemberName}' of '{parameter.Member.DeclaringType}'";
 		                              					label = "[ValueFrom] parameter";
-		                              					if (!IsCollection(parameter, member))
-		                              					{
-		                              						count = 0;
-		                              					}
-
 		                              					break;
 		                              				default:
 		                              					return null;
@@ -908,8 +919,9 @@ internal static partial class SourceTemplates
 		                                	/// <summary>
 		                                	///     Takes the value of the test parameter from a constant, static property or parameterless static method of
 		                                	///     the test class, once per test case, instead of letting <see cref="AutoMockArgumentsAttribute" /> create it.
-		                                	///     When the member returns a collection that the parameter cannot take, each element is one test case. The
-		                                	///     value is shared with the classes under test like a created parameter.
+		                                	///     When the member returns a collection that the parameter cannot take, each element is one test case, and the
+		                                	///     member is also read when the test cases are created, to count them. The value is shared with the classes
+		                                	///     under test like a created parameter.
 		                                	/// </summary>
 		                                	[global::System.AttributeUsage(global::System.AttributeTargets.Parameter)]
 		                                	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]

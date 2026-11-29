@@ -188,7 +188,7 @@ private static decimal[] Prices => [20m, 4.5m];
 ```
 
 - The four test cases are named after the index of each element, e.g. `GetPrice_ShouldApplyEachDiscount(discount: Discounts[1], price: Prices[0])` with NUnit and MSTest; TUnit and xUnit describe the values themselves.
-- Mockolate reads the member when the test cases are created to count its elements, and again in each test case, so that a property that creates the elements gives each test case new instances. The member must return a finite collection with the same number of elements each time, or the test cases fail. A member that throws or returns no elements when the test cases are created runs one test case, which fails unless the member then returns a single value or a single element.
+- Mockolate reads the member when the test cases are created to count its elements, and again in each test case, so that a property that creates the elements gives each test case new instances. The member must return a finite collection with the same number of elements each time, or the test cases fail. A member that throws or returns `null` or no elements when the test cases are created, e.g. because a one-time setup fills it, runs one test case, which fails unless the member then returns a single value or a single element.
 - MSTest and xUnit create the values of all test cases together, so an element that the parameter cannot take fails all of them; NUnit and TUnit only fail its test case.
 - A parameter that can take the collection itself, such as an `int[]` or `IEnumerable<int>` parameter for an `int[]` member, gets the whole collection in one test case. So does a parameter of a type parameter of a generic test method.
 - A `string` is a collection of `char`, so a `char` parameter runs a test case for each character of a `string` member.
@@ -244,8 +244,8 @@ public async Task Buy_ShouldDispenseEachType(VendingMachine sut, IChocolateDispe
 }
 ```
 
-- Mockolate also calls the attribute when it creates the test cases, to count the elements, and discards that value. It skips this call when `[ProvidesValuesFor]` declares only types that the parameter can take, so declare the types of an attribute that never returns a collection, e.g. one that creates a resource.
-- The attribute must return the same number of elements each time. If it throws or returns no elements when the test cases are created, it runs one test case, which fails unless the attribute then returns a single value or a single element.
+- Mockolate also calls the attribute when it creates the test cases, to count the elements, and discards that value. It skips this call when `[ProvidesValuesFor]` declares no collection type that the parameter cannot take, so declare the types of an attribute that never returns a collection, e.g. one that creates a resource.
+- The attribute must return the same number of elements each time. If it throws or returns `null` or no elements when the test cases are created, it runs one test case, which fails unless the attribute then returns a single value or a single element.
 - Pick a name that does not clash with an attribute of your test framework, e.g. NUnit's `[Values]`.
 - The rules for [`[ValueFrom]` collections](#run-a-test-case-for-each-element) apply, e.g. for test names and for parameters that can take the collection itself.
 
@@ -393,7 +393,7 @@ TUnit needs nothing beyond the [setup](#set-up-your-test-framework). The other f
 ### xUnit
 
 - With v3, the attribute takes the settings of xUnit's data attributes, such as `Skip`, `Explicit`, `Timeout` and `Traits`. A project that references both v2 and v3 gets the attribute for v3.
-- A theory with mocks shows up as one test in the test explorer, with a result for each attribute. xUnit v2 may already create the arguments of the first attribute when it discovers the tests.
+- A theory with mocks shows up as one test in the test explorer, with a result for each test case. xUnit v2 may already create the arguments when it discovers the tests, and then does not read a [`[ValueFrom]`](#take-a-value-from-a-member) member again for each test case.
 - xUnit describes the arguments in the name of a test case and disposes them after the test. To describe a mock of a collection interface, such as `ISet<T>`, it may enumerate the mock, and a mock of a disposable interface gets a call to `Dispose`. Both calls count as interactions of the mock. On a strict mock, set up `Dispose`, or xUnit reports a cleanup error.
 
 ### NUnit

@@ -89,10 +89,17 @@ namespace Mockolate.Integrations.NUnit
 			}
 
 			global::System.Array.Resize(ref parameters, parameterCount);
-			int[] counts = new int[parameterCount];
-			int[][] cases = Arguments.Length > parameterCount
-				? new[] { new int[parameterCount], }
-				: global::Mockolate.Integrations.AutoMockRow.GetCases(parameters, Arguments.Length, out counts);
+			int[] counts;
+			int[][] cases;
+			if (Arguments.Length > parameterCount)
+			{
+				counts = new int[parameterCount];
+				cases = new[] { new int[parameterCount], };
+			}
+			else
+			{
+				cases = global::Mockolate.Integrations.AutoMockRow.GetCases(parameters, Arguments.Length, out counts);
+			}
 			foreach (int[] positions in cases)
 			{
 				global::NUnit.Framework.Internal.TestCaseParameters testCase;
@@ -227,8 +234,9 @@ namespace Mockolate.Integrations.NUnit
 	/// <summary>
 	///     Takes the value of the test parameter from a constant, static property or parameterless static method of
 	///     the test class, once per test case, instead of letting <see cref="AutoMockArgumentsAttribute">AutoMockArgumentsAttribute</see> create it.
-	///     When the member returns a collection that the parameter cannot take, each element is one test case. The
-	///     value is shared with the classes under test like a created parameter.
+	///     When the member returns a collection that the parameter cannot take, each element is one test case, and the
+	///     member is also read when the test cases are created, to count them. The value is shared with the classes
+	///     under test like a created parameter.
 	/// </summary>
 	[global::System.AttributeUsage(global::System.AttributeTargets.Parameter)]
 	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
