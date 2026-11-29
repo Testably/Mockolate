@@ -138,6 +138,23 @@ public sealed class AutoMockArgumentsTests
 
 	[Theory]
 	[AutoMockArguments]
+	public async Task ValueFrom_WithCollections_ShouldRunATestCaseForEachCombination(
+		[ValueFrom(nameof(Percentages))] int percentage, [ValueFrom(nameof(Rules))] DiscountRule rule, PriceCalculator sut)
+	{
+		await That(sut.Rule).IsSameAs(rule);
+		await That(TestContext.Current.Test?.TestDisplayName).Contains($"percentage: {percentage}");
+	}
+
+	private static int[] Percentages => [1, 3,];
+
+	private static DiscountRule[] Rules =>
+	[
+		new() { ProductCode = "Dark", Percentage = 10m, },
+		new() { ProductCode = "Milk", Percentage = 20m, },
+	];
+
+	[Theory]
+	[AutoMockArguments]
 	public async Task ValueProvider_ShouldPassTheValueToTheClassUnderTest(PriceCalculator sut,
 		[Discount(25)] DiscountRule rule)
 	{

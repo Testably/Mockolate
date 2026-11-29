@@ -19,11 +19,19 @@ internal static partial class SourceTemplates
 			#endif
 					global::Microsoft.VisualStudio.TestTools.UnitTesting.ITestDataSource
 			""", ParameterInfoArguments + """
+			                         		private static readonly global::System.Runtime.CompilerServices.ConditionalWeakTable<object?[], int[]> Positions = new();
+
 			                         		/// <inheritdoc />
 			                         		public global::System.Collections.Generic.IEnumerable<object?[]> GetData(
 			                         			global::System.Reflection.MethodInfo methodInfo)
 			                         		{
-			                         			yield return CreateArguments(methodInfo.GetParameters(), Arguments);
+			                         			global::System.Reflection.ParameterInfo[] parameters = methodInfo.GetParameters();
+			                         			foreach (int[] positions in global::Mockolate.Integrations.AutoMockRow.GetCases(parameters, Arguments.Length))
+			                         			{
+			                         				object?[] data = CreateArguments(parameters, Arguments, positions);
+			                         				Positions.Add(data, positions);
+			                         				yield return data;
+			                         			}
 			                         		}
 
 			                         		/// <inheritdoc />
@@ -32,7 +40,9 @@ internal static partial class SourceTemplates
 			                         				global::System.Reflection.CustomAttributeExtensions
 			                         					.GetCustomAttribute<global::Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute>(methodInfo, true)
 			                         					?.DisplayName ?? methodInfo.Name,
-			                         				Arguments);
+			                         				Arguments, methodInfo.GetParameters(),
+			                         				// MSTest passes the data of the row, unless it serialized it.
+			                         				data is not null && Positions.TryGetValue(data, out int[]? positions) ? positions : null);
 			                         #if MOCKOLATE_MSTEST3
 
 			                         		/// <summary>

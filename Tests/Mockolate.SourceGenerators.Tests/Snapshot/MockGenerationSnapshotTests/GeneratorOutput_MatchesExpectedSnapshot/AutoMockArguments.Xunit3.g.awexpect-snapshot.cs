@@ -58,7 +58,8 @@ namespace Mockolate.Integrations.Xunit
 		public static global::System.Func<global::Mockolate.MockBehavior?> DefaultBehavior { get; set; } = static () => null;
 
 		// The attribute is generated into every test assembly, next to the code that creates the parameters.
-		private static object?[] CreateArguments(global::System.Reflection.ParameterInfo[] parameters, object?[] arguments)
+		private static object?[] CreateArguments(global::System.Reflection.ParameterInfo[] parameters, object?[] arguments,
+			int[] positions)
 			=> new global::Mockolate.Integrations.AutoMockRow(typeof(AutoMockArgumentsAttribute).Assembly,
 				global::System.Array.ConvertAll(parameters, parameter => parameter.ParameterType),
 				global::System.Array.ConvertAll(parameters, parameter => parameter.Name ?? ""),
@@ -67,16 +68,18 @@ namespace Mockolate.Integrations.Xunit
 				index => global::System.Reflection.CustomAttributeExtensions.IsDefined(parameters[index],
 					typeof(global::Mockolate.Integrations.DeferredParameterAttribute), false),
 				index => global::Mockolate.Integrations.AutoMockRow.GetAsDefaultTypes(parameters[index]),
-				index => global::Mockolate.Integrations.AutoMockRow.GetValueFrom(parameters[index]),
+				index => global::Mockolate.Integrations.AutoMockRow.GetValueFrom(parameters[index], positions[index]),
 				arguments, DefaultBehavior?.Invoke()).Create();
 
 		/// <inheritdoc />
 		public override global::System.Threading.Tasks.ValueTask<global::System.Collections.Generic.IReadOnlyCollection<global::Xunit.ITheoryDataRow>> GetData(
 			global::System.Reflection.MethodInfo testMethod, global::Xunit.Sdk.DisposalTracker disposalTracker)
 		{
-			// Like xUnit's InlineData, the row takes every setting of the attribute that the version of xUnit knows.
+			global::System.Reflection.ParameterInfo[] parameters = testMethod.GetParameters();
+			int[][] cases = global::Mockolate.Integrations.AutoMockRow.GetCases(parameters, Arguments.Length);
+			// Like xUnit's InlineData, each row takes every setting of the attribute that the version of xUnit knows.
 			return new global::System.Threading.Tasks.ValueTask<global::System.Collections.Generic.IReadOnlyCollection<global::Xunit.ITheoryDataRow>>(
-				new global::Xunit.ITheoryDataRow[] { ConvertDataRow(CreateArguments(testMethod.GetParameters(), Arguments)), });
+				global::System.Array.ConvertAll(cases, positions => ConvertDataRow(CreateArguments(parameters, Arguments, positions))));
 		}
 
 		/// <summary>
@@ -112,7 +115,8 @@ namespace Mockolate.Integrations.Xunit
 
 	/// <summary>
 	///     Takes the value of the test parameter from a constant, static property or parameterless static method of
-	///     the test class, once per test case, instead of letting <see cref="AutoMockArgumentsAttribute">AutoMockArgumentsAttribute</see> create it. The
+	///     the test class, once per test case, instead of letting <see cref="AutoMockArgumentsAttribute">AutoMockArgumentsAttribute</see> create it.
+	///     When the member returns a collection that the parameter cannot take, each element is one test case. The
 	///     value is shared with the classes under test like a created parameter.
 	/// </summary>
 	[global::System.AttributeUsage(global::System.AttributeTargets.Parameter)]

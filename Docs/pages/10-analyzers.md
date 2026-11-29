@@ -295,7 +295,7 @@ Declare the parameter as a `Func<T>` of the type to create, and remove `[AsDefau
 
 **A `[ValueFrom]` parameter that is invalid.**
 
-A [`[ValueFrom]`](04-mocks-as-test-parameters.md#take-a-value-from-a-member) parameter takes its value from a constant, a static property or a static method without parameters of the test class or one of its base classes, whose type must be assignable to the parameter. Otherwise, the test fails at runtime:
+A [`[ValueFrom]`](04-mocks-as-test-parameters.md#take-a-value-from-a-member) parameter takes its value from a constant, a static property or a static method without parameters of the test class or one of its base classes, whose type must be assignable to the parameter. A member that returns a collection may instead have elements of a type that is assignable to the parameter, which [run a test case each](04-mocks-as-test-parameters.md#run-a-test-case-for-each-element). Otherwise, the test fails at runtime:
 
 ```csharp
 public class DiscountTests

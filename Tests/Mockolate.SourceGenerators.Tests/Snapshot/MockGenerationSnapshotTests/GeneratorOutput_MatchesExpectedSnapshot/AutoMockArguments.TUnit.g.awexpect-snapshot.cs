@@ -69,20 +69,26 @@ namespace Mockolate.Integrations.TUnit
 			// The attribute is generated into every test assembly, next to the code that creates the parameters.
 			global::System.Reflection.Assembly assembly = typeof(AutoMockArgumentsAttribute).Assembly;
 			// Only a parameter that could be shared needs its reflection info, which older versions of TUnit can lack.
-			yield return () => new global::Mockolate.Integrations.AutoMockRow(assembly, types, names,
-				index => parameters[index].ReflectionInfo is { } reflectionInfo &&
-				         global::System.Reflection.CustomAttributeExtensions.IsDefined(reflectionInfo,
-					         typeof(global::Mockolate.Integrations.NotSharedParameterAttribute), false),
-				index => parameters[index].ReflectionInfo is { } reflectionInfo &&
-				         global::System.Reflection.CustomAttributeExtensions.IsDefined(reflectionInfo,
-					         typeof(global::Mockolate.Integrations.DeferredParameterAttribute), false),
-				index => parameters[index].ReflectionInfo is { } reflectionInfo
-					? global::Mockolate.Integrations.AutoMockRow.GetAsDefaultTypes(reflectionInfo)
-					: null,
-				index => parameters[index].ReflectionInfo is { } reflectionInfo
-					? global::Mockolate.Integrations.AutoMockRow.GetValueFrom(reflectionInfo)
-					: null,
-				Arguments, DefaultBehavior?.Invoke()).Create();
+			int[][] cases = global::Mockolate.Integrations.AutoMockRow.GetCases(
+				global::System.Array.ConvertAll(parameters, parameter => (global::System.Reflection.ParameterInfo?)parameter.ReflectionInfo),
+				Arguments.Length);
+			foreach (int[] positions in cases)
+			{
+				yield return () => new global::Mockolate.Integrations.AutoMockRow(assembly, types, names,
+					index => parameters[index].ReflectionInfo is { } reflectionInfo &&
+					         global::System.Reflection.CustomAttributeExtensions.IsDefined(reflectionInfo,
+						         typeof(global::Mockolate.Integrations.NotSharedParameterAttribute), false),
+					index => parameters[index].ReflectionInfo is { } reflectionInfo &&
+					         global::System.Reflection.CustomAttributeExtensions.IsDefined(reflectionInfo,
+						         typeof(global::Mockolate.Integrations.DeferredParameterAttribute), false),
+					index => parameters[index].ReflectionInfo is { } reflectionInfo
+						? global::Mockolate.Integrations.AutoMockRow.GetAsDefaultTypes(reflectionInfo)
+						: null,
+					index => parameters[index].ReflectionInfo is { } reflectionInfo
+						? global::Mockolate.Integrations.AutoMockRow.GetValueFrom(reflectionInfo, positions[index])
+						: null,
+					Arguments, DefaultBehavior?.Invoke()).Create();
+			}
 		}
 	}
 
@@ -112,7 +118,8 @@ namespace Mockolate.Integrations.TUnit
 
 	/// <summary>
 	///     Takes the value of the test parameter from a constant, static property or parameterless static method of
-	///     the test class, once per test case, instead of letting <see cref="AutoMockArgumentsAttribute">AutoMockArgumentsAttribute</see> create it. The
+	///     the test class, once per test case, instead of letting <see cref="AutoMockArgumentsAttribute">AutoMockArgumentsAttribute</see> create it.
+	///     When the member returns a collection that the parameter cannot take, each element is one test case. The
 	///     value is shared with the classes under test like a created parameter.
 	/// </summary>
 	[global::System.AttributeUsage(global::System.AttributeTargets.Parameter)]

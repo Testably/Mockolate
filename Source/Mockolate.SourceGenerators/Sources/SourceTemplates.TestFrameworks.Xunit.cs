@@ -12,7 +12,11 @@ internal static partial class SourceTemplates
 			                                                            		public override global::System.Collections.Generic.IEnumerable<object[]> GetData(
 			                                                            			global::System.Reflection.MethodInfo testMethod)
 			                                                            		{
-			                                                            			yield return CreateArguments(testMethod.GetParameters(), Arguments)!;
+			                                                            			global::System.Reflection.ParameterInfo[] parameters = testMethod.GetParameters();
+			                                                            			foreach (int[] positions in global::Mockolate.Integrations.AutoMockRow.GetCases(parameters, Arguments.Length))
+			                                                            			{
+			                                                            				yield return CreateArguments(parameters, Arguments, positions)!;
+			                                                            			}
 			                                                            		}
 			                                                            """);
 
@@ -26,9 +30,11 @@ internal static partial class SourceTemplates
 			                                                           		public override global::System.Threading.Tasks.ValueTask<global::System.Collections.Generic.IReadOnlyCollection<global::Xunit.ITheoryDataRow>> GetData(
 			                                                           			global::System.Reflection.MethodInfo testMethod, global::Xunit.Sdk.DisposalTracker disposalTracker)
 			                                                           		{
-			                                                           			// Like xUnit's InlineData, the row takes every setting of the attribute that the version of xUnit knows.
+			                                                           			global::System.Reflection.ParameterInfo[] parameters = testMethod.GetParameters();
+			                                                           			int[][] cases = global::Mockolate.Integrations.AutoMockRow.GetCases(parameters, Arguments.Length);
+			                                                           			// Like xUnit's InlineData, each row takes every setting of the attribute that the version of xUnit knows.
 			                                                           			return new global::System.Threading.Tasks.ValueTask<global::System.Collections.Generic.IReadOnlyCollection<global::Xunit.ITheoryDataRow>>(
-			                                                           				new global::Xunit.ITheoryDataRow[] { ConvertDataRow(CreateArguments(testMethod.GetParameters(), Arguments)), });
+			                                                           				global::System.Array.ConvertAll(cases, positions => ConvertDataRow(CreateArguments(parameters, Arguments, positions))));
 			                                                           		}
 
 			                                                           		/// <summary>

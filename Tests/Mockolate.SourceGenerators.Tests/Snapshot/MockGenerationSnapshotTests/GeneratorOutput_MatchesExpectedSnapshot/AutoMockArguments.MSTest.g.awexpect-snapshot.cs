@@ -62,7 +62,8 @@ namespace Mockolate.Integrations.MSTest
 		public static global::System.Func<global::Mockolate.MockBehavior?> DefaultBehavior { get; set; } = static () => null;
 
 		// The attribute is generated into every test assembly, next to the code that creates the parameters.
-		private static object?[] CreateArguments(global::System.Reflection.ParameterInfo[] parameters, object?[] arguments)
+		private static object?[] CreateArguments(global::System.Reflection.ParameterInfo[] parameters, object?[] arguments,
+			int[] positions)
 			=> new global::Mockolate.Integrations.AutoMockRow(typeof(AutoMockArgumentsAttribute).Assembly,
 				global::System.Array.ConvertAll(parameters, parameter => parameter.ParameterType),
 				global::System.Array.ConvertAll(parameters, parameter => parameter.Name ?? ""),
@@ -71,14 +72,22 @@ namespace Mockolate.Integrations.MSTest
 				index => global::System.Reflection.CustomAttributeExtensions.IsDefined(parameters[index],
 					typeof(global::Mockolate.Integrations.DeferredParameterAttribute), false),
 				index => global::Mockolate.Integrations.AutoMockRow.GetAsDefaultTypes(parameters[index]),
-				index => global::Mockolate.Integrations.AutoMockRow.GetValueFrom(parameters[index]),
+				index => global::Mockolate.Integrations.AutoMockRow.GetValueFrom(parameters[index], positions[index]),
 				arguments, DefaultBehavior?.Invoke()).Create();
+
+		private static readonly global::System.Runtime.CompilerServices.ConditionalWeakTable<object?[], int[]> Positions = new();
 
 		/// <inheritdoc />
 		public global::System.Collections.Generic.IEnumerable<object?[]> GetData(
 			global::System.Reflection.MethodInfo methodInfo)
 		{
-			yield return CreateArguments(methodInfo.GetParameters(), Arguments);
+			global::System.Reflection.ParameterInfo[] parameters = methodInfo.GetParameters();
+			foreach (int[] positions in global::Mockolate.Integrations.AutoMockRow.GetCases(parameters, Arguments.Length))
+			{
+				object?[] data = CreateArguments(parameters, Arguments, positions);
+				Positions.Add(data, positions);
+				yield return data;
+			}
 		}
 
 		/// <inheritdoc />
@@ -87,7 +96,9 @@ namespace Mockolate.Integrations.MSTest
 				global::System.Reflection.CustomAttributeExtensions
 					.GetCustomAttribute<global::Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute>(methodInfo, true)
 					?.DisplayName ?? methodInfo.Name,
-				Arguments);
+				Arguments, methodInfo.GetParameters(),
+				// MSTest passes the data of the row, unless it serialized it.
+				data is not null && Positions.TryGetValue(data, out int[]? positions) ? positions : null);
 #if MOCKOLATE_MSTEST3
 
 		/// <summary>
@@ -124,7 +135,8 @@ namespace Mockolate.Integrations.MSTest
 
 	/// <summary>
 	///     Takes the value of the test parameter from a constant, static property or parameterless static method of
-	///     the test class, once per test case, instead of letting <see cref="AutoMockArgumentsAttribute">AutoMockArgumentsAttribute</see> create it. The
+	///     the test class, once per test case, instead of letting <see cref="AutoMockArgumentsAttribute">AutoMockArgumentsAttribute</see> create it.
+	///     When the member returns a collection that the parameter cannot take, each element is one test case. The
 	///     value is shared with the classes under test like a created parameter.
 	/// </summary>
 	[global::System.AttributeUsage(global::System.AttributeTargets.Parameter)]

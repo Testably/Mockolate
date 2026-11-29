@@ -636,7 +636,7 @@ namespace Mockolate.Analyzers {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to A [ValueFrom] parameter takes its value from a constant, static property or parameterless static method of the test class or a non-private one of its base classes, whose type must be assignable to the parameter. Any other field is not supported, because it would share one instance with all test cases. A given argument of the attribute replaces the value, and a [Deferred] marker contradicts it..
+        ///   Looks up a localized string similar to A [ValueFrom] parameter takes its value from a constant, static property or parameterless static method of the test class or a non-private one of its base classes, whose type, or the element type of the collection it returns, must be assignable to the parameter. Any other field is not supported, because it would share one instance with all test cases. A given argument of the attribute replaces the value, and a [Deferred] marker contradicts it..
         /// </summary>
         internal static string Mockolate0013Description {
             get {

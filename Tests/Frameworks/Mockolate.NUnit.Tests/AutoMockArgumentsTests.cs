@@ -107,6 +107,31 @@ public sealed class AutoMockArgumentsTests
 	}
 
 	[AutoMockArguments]
+	public async Task ValueFrom_WithCollections_ShouldRunANamedTestCaseForEachCombination(
+		[ValueFrom(nameof(Percentages))] int percentage, [ValueFrom(nameof(Rules))] DiscountRule rule, PriceCalculator sut)
+	{
+		int index = rule.ProductCode == "Dark" ? 0 : 1;
+
+		await That(sut.Rule).IsSameAs(rule);
+		await That(TestContext.CurrentContext.Test.Name).IsEqualTo(
+			$"{nameof(ValueFrom_WithCollections_ShouldRunANamedTestCaseForEachCombination)}(percentage: Percentages[{(percentage == 1 ? 0 : 1)}], rule: Rules[{index}])");
+	}
+
+	[AutoMockArguments(5)]
+	public async Task ValueFrom_WithGivenArgument_ShouldNameTheGivenArgumentFirst(int amount,
+		[ValueFrom(nameof(Percentages))] int percentage)
+		=> await That(TestContext.CurrentContext.Test.Name).IsEqualTo(
+			$"{nameof(ValueFrom_WithGivenArgument_ShouldNameTheGivenArgumentFirst)}(5, percentage: Percentages[{(percentage == 1 ? 0 : 1)}])");
+
+	private static int[] Percentages => [1, 3,];
+
+	private static DiscountRule[] Rules =>
+	[
+		new() { ProductCode = "Dark", Percentage = 10m, },
+		new() { ProductCode = "Milk", Percentage = 20m, },
+	];
+
+	[AutoMockArguments]
 	public async Task ValueProvider_ShouldPassTheValueToTheClassUnderTest(PriceCalculator sut,
 		[Discount(25)] DiscountRule rule)
 	{

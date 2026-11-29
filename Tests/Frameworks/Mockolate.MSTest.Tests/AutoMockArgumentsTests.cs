@@ -204,6 +204,26 @@ public sealed class AutoMockArgumentsTests
 
 	// The test project folds its data sources, like the documentation recommends, so every attempt gets new mocks.
 	[TestMethod]
+	[AutoMockArguments]
+	public async Task ValueFrom_WithCollections_ShouldRunANamedTestCaseForEachCombination(
+		[ValueFrom(nameof(Percentages))] int percentage, [ValueFrom(nameof(Rules))] DiscountRule rule, PriceCalculator sut)
+	{
+		int index = rule.ProductCode == "Dark" ? 0 : 1;
+
+		await That(sut.Rule).IsSameAs(rule);
+		await That(TestContext.TestDisplayName).IsEqualTo(
+			$"{nameof(ValueFrom_WithCollections_ShouldRunANamedTestCaseForEachCombination)}(percentage: Percentages[{(percentage == 1 ? 0 : 1)}], rule: Rules[{index}])");
+	}
+
+	private static int[] Percentages => [1, 3,];
+
+	private static DiscountRule[] Rules =>
+	[
+		new() { ProductCode = "Dark", Percentage = 10m, },
+		new() { ProductCode = "Milk", Percentage = 20m, },
+	];
+
+	[TestMethod]
 	[Retry(2)]
 	[AutoMockArguments]
 	public async Task WithRetry_ShouldGetNewMocksForEveryAttempt(IOrderRepository repository)

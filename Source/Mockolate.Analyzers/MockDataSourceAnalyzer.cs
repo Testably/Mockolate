@@ -368,11 +368,24 @@ isEnabledByDefault: true,
 			IPropertySymbol property => property.Type,
 			_ => ((IMethodSymbol)valueMember).ReturnType,
 		};
-		return IsAssignable(memberType, parameter.Type, compilation)
+		return IsAssignable(memberType, parameter.Type, compilation) ||
+		       (GetElementType(memberType) is { } elementType && IsAssignable(elementType, parameter.Type, compilation))
 			? null
 			: string.Format(CultureInfo.InvariantCulture, Resources.Mockolate0013NotAssignableReason, memberName,
 				memberType.ToDisplayString(), parameter.Type.ToDisplayString());
 	}
+
+	/// <summary>
+	///     The <c>T</c> of the <see cref="System.Collections.Generic.IEnumerable{T}" /> that the <paramref name="type" />
+	///     is or implements, whose elements the parameter takes one per test case, or <see langword="null" /> when there
+	///     is none.
+	/// </summary>
+	private static ITypeSymbol? GetElementType(ITypeSymbol type)
+		=> new[] { type, }.Concat(type.AllInterfaces)
+			.OfType<INamedTypeSymbol>()
+			.FirstOrDefault(candidate =>
+				candidate.OriginalDefinition.SpecialType == SpecialType.System_Collections_Generic_IEnumerable_T)
+			?.TypeArguments[0];
 
 	/// <summary>
 	///     The method that reads a value from the <paramref name="member" />: the getter of a property or a parameterless

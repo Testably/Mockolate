@@ -20,20 +20,26 @@ internal static partial class SourceTemplates
 			                                                          			// The attribute is generated into every test assembly, next to the code that creates the parameters.
 			                                                          			global::System.Reflection.Assembly assembly = typeof(AutoMockArgumentsAttribute).Assembly;
 			                                                          			// Only a parameter that could be shared needs its reflection info, which older versions of TUnit can lack.
-			                                                          			yield return () => new global::Mockolate.Integrations.AutoMockRow(assembly, types, names,
-			                                                          				index => parameters[index].ReflectionInfo is { } reflectionInfo &&
-			                                                          				         global::System.Reflection.CustomAttributeExtensions.IsDefined(reflectionInfo,
-			                                                          					         typeof(global::Mockolate.Integrations.NotSharedParameterAttribute), false),
-			                                                          				index => parameters[index].ReflectionInfo is { } reflectionInfo &&
-			                                                          				         global::System.Reflection.CustomAttributeExtensions.IsDefined(reflectionInfo,
-			                                                          					         typeof(global::Mockolate.Integrations.DeferredParameterAttribute), false),
-			                                                          				index => parameters[index].ReflectionInfo is { } reflectionInfo
-			                                                          					? global::Mockolate.Integrations.AutoMockRow.GetAsDefaultTypes(reflectionInfo)
-			                                                          					: null,
-			                                                          				index => parameters[index].ReflectionInfo is { } reflectionInfo
-			                                                          					? global::Mockolate.Integrations.AutoMockRow.GetValueFrom(reflectionInfo)
-			                                                          					: null,
-			                                                          				Arguments, DefaultBehavior?.Invoke()).Create();
+			                                                          			int[][] cases = global::Mockolate.Integrations.AutoMockRow.GetCases(
+			                                                          				global::System.Array.ConvertAll(parameters, parameter => (global::System.Reflection.ParameterInfo?)parameter.ReflectionInfo),
+			                                                          				Arguments.Length);
+			                                                          			foreach (int[] positions in cases)
+			                                                          			{
+			                                                          				yield return () => new global::Mockolate.Integrations.AutoMockRow(assembly, types, names,
+			                                                          					index => parameters[index].ReflectionInfo is { } reflectionInfo &&
+			                                                          					         global::System.Reflection.CustomAttributeExtensions.IsDefined(reflectionInfo,
+			                                                          						         typeof(global::Mockolate.Integrations.NotSharedParameterAttribute), false),
+			                                                          					index => parameters[index].ReflectionInfo is { } reflectionInfo &&
+			                                                          					         global::System.Reflection.CustomAttributeExtensions.IsDefined(reflectionInfo,
+			                                                          						         typeof(global::Mockolate.Integrations.DeferredParameterAttribute), false),
+			                                                          					index => parameters[index].ReflectionInfo is { } reflectionInfo
+			                                                          						? global::Mockolate.Integrations.AutoMockRow.GetAsDefaultTypes(reflectionInfo)
+			                                                          						: null,
+			                                                          					index => parameters[index].ReflectionInfo is { } reflectionInfo
+			                                                          						? global::Mockolate.Integrations.AutoMockRow.GetValueFrom(reflectionInfo, positions[index])
+			                                                          						: null,
+			                                                          					Arguments, DefaultBehavior?.Invoke()).Create();
+			                                                          			}
 			                                                          		}
 			                                                          """);
 }

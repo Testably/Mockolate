@@ -163,6 +163,35 @@ private static Discount TenPercentOffDark => new() { Type = "Dark", Percentage =
 
 The [Mockolate0013](10-analyzers.md#mockolate0013) analyzer reports a member that does not exist, is not static, is a field that is not constant or has a type that is not assignable to the parameter.
 
+### Run a test case for each element
+
+When the member returns a collection that the parameter cannot take, such as an array of `Discount` for a `Discount` parameter, each element is one test case. Several such parameters run every combination, and each test case gets its own mocks:
+
+```csharp
+[Test]
+[AutoMockArguments]
+public async Task GetPrice_ShouldApplyEachDiscount(ChocolateCashier sut, IChocolatePrices prices,
+    [ValueFrom(nameof(Discounts))] Discount discount, [ValueFrom(nameof(Prices))] decimal price)
+{
+    prices.Mock.Setup.GetPrice(discount.Type).Returns(price);
+
+    await That(sut.GetPrice(discount.Type)).IsEqualTo(price * (100 - discount.Percentage) / 100);
+}
+
+private static Discount[] Discounts =>
+[
+    new() { Type = "Dark", Percentage = 10m },
+    new() { Type = "Milk", Percentage = 25m },
+];
+
+private static decimal[] Prices => [20m, 4.5m];
+```
+
+- The four test cases are named after the index of each element, e.g. `GetPrice_ShouldApplyEachDiscount(discount: Discounts[1], price: Prices[0])` with NUnit and MSTest; TUnit and xUnit describe the values themselves.
+- Mockolate reads the member when the test cases are created to count its elements, and again in each test case, so that a property that creates the elements gives each test case new instances. The member must return the same number of elements each time.
+- A parameter that can take the collection itself, such as an `int[]` or `IEnumerable<int>` parameter for an `int[]` member, gets the whole collection in one test case.
+- A member of an element type that is not assignable to the parameter is reported by [Mockolate0013](10-analyzers.md#mockolate0013).
+
 ## Provide a value with an attribute
 
 To reuse how a value is made across test classes, write an attribute that implements `IParameterValueProvider` and put it on the parameter. Mockolate calls `ProvideValue` with the parameter, so the attribute can use its type or name:
@@ -341,16 +370,16 @@ TUnit needs nothing beyond the [setup](#set-up-your-test-framework). The other f
 ### NUnit
 
 - Mockolate creates the arguments after the `[SetUp]` methods, and `[Repeat]` and `[Retry]` give each run new mocks. With NUnit 4, a last `CancellationToken` parameter gets the token of `[CancelAfter]`.
-- The name of a test case only shows the given values, e.g. `Buy_ShouldDispenseTheRequestedChocolate("Dark", 4)`.
+- The name of a test case only shows the given values and the index of each [element of a collection](#run-a-test-case-for-each-element), e.g. `Buy_ShouldDispenseTheRequestedChocolate("Dark", 4)`.
 - The attribute has none of the settings of `[TestCase]`, such as `ExpectedResult` or `Ignore`. Use NUnit's attributes like `[Category]` or `[Ignore]` on the test method instead.
 - A generic test method works when the given values determine its type arguments.
-- [`[ValueFrom]`](#take-a-value-from-a-member) is not NUnit's `[ValueSource]`: it takes one value for the parameter in each test case instead of a test case for each element of a collection.
+- [`[ValueFrom]`](#take-a-value-from-a-member) is not NUnit's `[ValueSource]`, but it also [runs a test case for each element](#run-a-test-case-for-each-element) of a collection that the parameter cannot take.
 - With NUnit 4.5 or later, the `BeforeTestHook` and `AfterTestHook` of an execution hook on the test fixture or the assembly do not run for these tests. Put the hook attribute on the test method instead, but not between two hook attributes: place `[AutoMockArguments]` before or after all of them.
 
 ### MSTest
 
 - With MSTest 4, set the unfolding strategy described in [Set up your test framework](#set-up-your-test-framework).
-- The name of a test case only shows the given values, e.g. `Buy_ShouldDispenseTheRequestedChocolate("Dark", 4)`.
+- The name of a test case only shows the given values and the index of each [element of a collection](#run-a-test-case-for-each-element), e.g. `Buy_ShouldDispenseTheRequestedChocolate("Dark", 4)`.
 - Mockolate recognizes MSTest 3 only through its NuGet package, because earlier versions use the same assembly name.
 
 <details>

@@ -488,6 +488,129 @@ public sealed class AutoMockRowTests
 		await That(valueFrom()).IsNull();
 	}
 
+	[Test]
+	public async Task GetCases_WithoutValueFrom_ShouldReturnOneCase()
+	{
+		int[][] cases = AutoMockRow.GetCases(GetParameters(nameof(StockIndicatorAndStock)), 0);
+
+		await That(Format(cases)).IsEqualTo(["0,0",]);
+	}
+
+	[Test]
+	public async Task GetCases_WithValuesAndCollection_ShouldReturnEveryCombination()
+	{
+		int[][] cases = AutoMockRow.GetCases(GetParameters(nameof(FromValuesAndCollection)), 0);
+
+		await That(Format(cases)).IsEqualTo(["0,0,0", "0,1,0", "0,2,0", "1,0,0", "1,1,0", "1,2,0",]);
+	}
+
+	[Test]
+	public async Task GetCases_WithGivenArgument_ShouldNotCombineTheValuesOfItsParameter()
+	{
+		int[][] cases = AutoMockRow.GetCases(GetParameters(nameof(FromValuesAndCollection)), 1);
+
+		await That(Format(cases)).IsEqualTo(["0,0,0", "0,1,0", "0,2,0",]);
+	}
+
+	[Test]
+	[Arguments(nameof(FromMissingMember))]
+	[Arguments(nameof(FromThrowingCollection))]
+	[Arguments(nameof(FromEmptyCollection))]
+	public async Task GetCases_WithValueFromThatCannotBeUsed_ShouldReturnOneCaseThatReportsIt(string methodName)
+	{
+		int[][] cases = AutoMockRow.GetCases(GetParameters(methodName), 0);
+
+		await That(Format(cases)).IsEqualTo(["0",]);
+	}
+
+	[Test]
+	public async Task GetCases_WithCollectionThatTheParameterTakes_ShouldReturnOneCase()
+	{
+		int[][] cases = AutoMockRow.GetCases(GetParameters(nameof(FromWholeCollection)), 0);
+
+		await That(Format(cases)).IsEqualTo(["0",]);
+	}
+
+	[Test]
+	[Arguments(0, 7)]
+	[Arguments(2, 9)]
+	public async Task GetValueFrom_WithCollection_ShouldReturnTheElementAtThePosition(int position, int expected)
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromValuesAndCollection))[1], position)!;
+
+		await That(valueFrom()).IsEqualTo(expected);
+	}
+
+	[Test]
+	public async Task GetValueFrom_WithCollection_ShouldReadItOnEachCall()
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromNewServices))[0], 1)!;
+
+		object? first = valueFrom();
+		object? second = valueFrom();
+
+		await That(first).IsNotSameAs(second);
+	}
+
+	[Test]
+	public async Task GetValueFrom_WithCollectionThatTheParameterTakes_ShouldReturnTheCollection()
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromWholeCollection))[0])!;
+
+		await That((int[])valueFrom()!).IsEqualTo([7, 8, 9,]);
+	}
+
+	[Test]
+	public async Task GetValueFrom_WithNullElementForAValueType_ShouldThrow()
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromCollectionWithNull))[0], 1)!;
+
+		void Act()
+			=> valueFrom();
+
+		await That(Act).Throws<MockException>()
+			.WithMessage("The element at index 1 of the member 'WithNull' of 'Mockolate.TUnit.Tests.AutoMockRowTests' is null, which is not assignable to the [ValueFrom] parameter 'value' of type 'System.Int32'.");
+	}
+
+	[Test]
+	public async Task GetValueFrom_WithElementOfAnotherType_ShouldThrow()
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromMixedCollection))[0], 1)!;
+
+		void Act()
+			=> valueFrom();
+
+		await That(Act).Throws<MockException>()
+			.WithMessage("The element at index 1 of the member 'Mixed' of 'Mockolate.TUnit.Tests.AutoMockRowTests' is a 'System.String', which is not assignable to the [ValueFrom] parameter 'value' of type 'System.Int32'.");
+	}
+
+	[Test]
+	public async Task GetValueFrom_WithEmptyCollection_ShouldThrow()
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromEmptyCollection))[0])!;
+
+		void Act()
+			=> valueFrom();
+
+		await That(Act).Throws<MockException>()
+			.WithMessage("The member 'NoNumbers' of 'Mockolate.TUnit.Tests.AutoMockRowTests' returned no values for the [ValueFrom] parameter 'value'.");
+	}
+
+	[Test]
+	public async Task GetValueFrom_WithPositionAfterTheElements_ShouldThrow()
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(nameof(FromValuesAndCollection))[1], 3)!;
+
+		void Act()
+			=> valueFrom();
+
+		await That(Act).Throws<MockException>()
+			.WithMessage("The member 'Numbers' of 'Mockolate.TUnit.Tests.AutoMockRowTests' returned fewer values for the [ValueFrom] parameter 'value' than when the test cases were created.");
+	}
+
+	private static string[] Format(int[][] cases)
+		=> Array.ConvertAll(cases, positions => string.Join(",", positions));
+
 	private static AutoMockRow CreateRow(string methodName, params object?[] arguments)
 		=> new(typeof(AutoMockRowTests).Assembly, GetTypes(methodName), GetNames(methodName), _ => false, _ => false, _ => null,
 			_ => null, arguments, null);
@@ -604,6 +727,49 @@ public sealed class AutoMockRowTests
 	private static void FromNullConstant([ValueFrom(nameof(NoText))] string? value)
 	{
 	}
+
+	private static void FromValuesAndCollection([ValueFrom(nameof(Percentages))] int percentage,
+		[ValueFrom(nameof(Numbers))] int value, IChocolateStock stock)
+	{
+	}
+
+	private static void FromCollectionWithNull([ValueFrom(nameof(WithNull))] int value)
+	{
+	}
+
+	private static void FromWholeCollection([ValueFrom(nameof(Numbers))] int[] value)
+	{
+	}
+
+	private static void FromNewServices([ValueFrom(nameof(NewServices))] IUncreatableService service)
+	{
+	}
+
+	private static void FromMixedCollection([ValueFrom(nameof(Mixed))] int value)
+	{
+	}
+
+	private static void FromEmptyCollection([ValueFrom(nameof(NoNumbers))] int value)
+	{
+	}
+
+	private static void FromThrowingCollection([ValueFrom(nameof(ThrowingNumbers))] int value)
+	{
+	}
+
+	private static int[] Percentages => [1, 3,];
+
+	private static int[] Numbers => [7, 8, 9,];
+
+	private static object?[] WithNull => [1, null,];
+
+	private static int[] NoNumbers => [];
+
+	private static int[] ThrowingNumbers => throw new InvalidOperationException("member failed");
+
+	private static object[] Mixed => [1, "text",];
+
+	private static IUncreatableService[] NewServices => [new UncreatableService(), new UncreatableService(),];
 
 #pragma warning disable CS0414 // The field is assigned but its value is never used
 	private static readonly int ReadonlyNumber = 1;

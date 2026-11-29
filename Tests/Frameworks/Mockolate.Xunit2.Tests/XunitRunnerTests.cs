@@ -56,6 +56,8 @@ public sealed class XunitRunnerTests
 			"Mockolate.Xunit2.Tests.XunitTheories.AutoMockArguments_WithSeveralAttributes_ShouldRunOneTestCaseForEach",
 			"Mockolate.Xunit2.Tests.XunitTheories.AutoMockArguments_WithSingleNullArgument_ShouldPassNull",
 			"Mockolate.Xunit2.Tests.XunitTheories.AutoMockArguments_WithNotSharedParameter_ShouldNotShareItWithTheClassUnderTest",
+			"Mockolate.Xunit2.Tests.XunitTheories.ValueFrom_WithCollection_ShouldRunOneTestCaseForEachElement",
+			"Mockolate.Xunit2.Tests.XunitTheories.ValueFrom_WithCollection_ShouldRunOneTestCaseForEachElement",
 			"Mockolate.Xunit2.Tests.XunitTheories.DisplayName_ShouldNotReadTheProperties",
 		]).InAnyOrder();
 	}

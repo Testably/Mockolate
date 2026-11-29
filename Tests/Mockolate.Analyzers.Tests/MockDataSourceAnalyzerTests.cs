@@ -807,6 +807,64 @@ public class MockDataSourceAnalyzerTests
 		);
 
 	[Test]
+	public async Task WhenValueFromNamesACollectionOfTheParameterType_ShouldNotBeFlagged() => await Verifier
+		.VerifyAnalyzerAsync(
+			$$"""
+			  #nullable enable
+			  namespace MyCode
+			  {
+			      using Mockolate.Integrations;
+
+			      public interface IDep { int Get(); }
+
+			      public class Tests
+			      {
+			          [Data]
+			          public void Test([ValueFrom(nameof(Numbers))] int a, [ValueFrom(nameof(Deps))] IDep b,
+			              [ValueFrom(nameof(Numbers))] int[] c, [ValueFrom(nameof(Numbers))] object d,
+			              [ValueFrom(nameof(Numbers))] int? e) { }
+
+			          private static int[] Numbers => [1,];
+			          private static System.Collections.Generic.List<IDep> Deps => [];
+			      }
+
+			      {{DataAttribute}}
+			  }
+
+			  {{Markers}}
+			  """
+		);
+
+	[Test]
+	public async Task WhenValueFromNamesACollectionOfAnotherType_ShouldBeFlagged() => await Verifier
+		.VerifyAnalyzerAsync(
+			$$"""
+			  #nullable enable
+			  namespace MyCode
+			  {
+			      using Mockolate.Integrations;
+
+			      public class Tests
+			      {
+			          [Data]
+			          public void Test([ValueFrom(nameof(Texts))] int {|#0:a|}, [ValueFrom(nameof(Numbers))] long {|#1:b|}) { }
+
+			          private static string[] Texts => ["x",];
+			          private static int[] Numbers => [1,];
+			      }
+
+			      {{DataAttribute}}
+			  }
+
+			  {{Markers}}
+			  """,
+			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueFromParameterRule).WithLocation(0)
+				.WithArguments("a", "names 'Texts' of type 'string[]', which is not assignable to 'int'"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueFromParameterRule).WithLocation(1)
+				.WithArguments("b", "names 'Numbers' of type 'int[]', which is not assignable to 'long'")
+		);
+
+	[Test]
 	public async Task WhenValueProviderProvidesTheParameterType_ShouldNotBeFlagged() => await Verifier
 		.VerifyAnalyzerAsync(
 			$$"""
