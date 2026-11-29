@@ -1,6 +1,6 @@
 using Mockolate.Exceptions;
 using Mockolate.Setup;
-using Mockolate.Tests.Mocks;
+using Mockolate.TestHelpers;
 using static Mockolate.Tests.MockMethods.SetupMethodTests;
 
 namespace Mockolate.Tests.MockMethods;
@@ -55,12 +55,12 @@ public sealed partial class VerifyInvokedTests
 	[Arguments(1, 1)]
 	public async Task VerifySetup_ShouldCountMatchingInvocations(int firstParameter, int expectedCallCount)
 	{
-		MockTests.IMyService sut = MockTests.IMyService.CreateMock();
-		IMethodSetup setup = sut.Mock.Setup.Subtract(
+		IChocolateRegister sut = IChocolateRegister.CreateMock();
+		IMethodSetup setup = sut.Mock.Setup.Refund(
 			It.Satisfies<int>(x => x > 0),
 			It.IsAny<int?>()).Returns(1);
 
-		sut.Subtract(firstParameter, 4);
+		sut.Refund(firstParameter, 4);
 
 		await That(sut.Mock.VerifySetup(setup)).Exactly(expectedCallCount);
 	}
@@ -68,34 +68,34 @@ public sealed partial class VerifyInvokedTests
 	[Test]
 	public async Task WithDifferentMethodName_ShouldNotMatch()
 	{
-		MockTests.IMyService sut = MockTests.IMyService.CreateMock();
+		IChocolateRegister sut = IChocolateRegister.CreateMock();
 
-		sut.Multiply(1, 4);
-		sut.Multiply(2, 4);
+		sut.Charge(1, 4);
+		sut.Charge(2, 4);
 
-		await That(sut.Mock.Verify.Subtract(It.IsAny<int>(), It.IsAny<int?>())).Never();
+		await That(sut.Mock.Verify.Refund(It.IsAny<int>(), It.IsAny<int?>())).Never();
 	}
 
 	[Test]
 	public async Task WithDifferentMethodNameAndAnyParameters_ShouldNotMatch()
 	{
-		MockTests.IMyService sut = MockTests.IMyService.CreateMock();
+		IChocolateRegister sut = IChocolateRegister.CreateMock();
 
-		sut.Subtract(1, 4);
-		sut.Subtract(2, 4);
+		sut.Refund(1, 4);
+		sut.Refund(2, 4);
 
-		await That(sut.Mock.Verify.Multiply(Match.AnyParameters())).Never();
+		await That(sut.Mock.Verify.Charge(Match.AnyParameters())).Never();
 	}
 
 	[Test]
 	public async Task WithDifferentOverload_ShouldNotMatch()
 	{
-		MockTests.IMyService sut = MockTests.IMyService.CreateMock();
+		IChocolateRegister sut = IChocolateRegister.CreateMock();
 
-		sut.Subtract(1, 4, false);
-		sut.Subtract(2, 4, true);
+		sut.Refund(1, 4, false);
+		sut.Refund(2, 4, true);
 
-		await That(sut.Mock.Verify.Subtract(It.IsAny<int>(), It.IsAny<int?>())).Never();
+		await That(sut.Mock.Verify.Refund(It.IsAny<int>(), It.IsAny<int?>())).Never();
 	}
 
 	[Test]
@@ -103,15 +103,15 @@ public sealed partial class VerifyInvokedTests
 	[Arguments(42)]
 	public async Task ReturnMethod_ShouldCountEveryInvocation(int numberOfInvocations)
 	{
-		MockTests.IMyService sut = MockTests.IMyService.CreateMock();
-		sut.Mock.Setup.Multiply(It.IsAny<int>(), It.IsAny<int?>()).Returns(1);
+		IChocolateRegister sut = IChocolateRegister.CreateMock();
+		sut.Mock.Setup.Charge(It.IsAny<int>(), It.IsAny<int?>()).Returns(1);
 
 		for (int i = 0; i < numberOfInvocations; i++)
 		{
-			sut.Multiply(i, 4);
+			sut.Charge(i, 4);
 		}
 
-		await That(sut.Mock.Verify.Multiply(It.IsAny<int>(), It.IsAny<int?>())).Exactly(numberOfInvocations);
+		await That(sut.Mock.Verify.Charge(It.IsAny<int>(), It.IsAny<int?>())).Exactly(numberOfInvocations);
 	}
 
 	[Test]
@@ -129,34 +129,34 @@ public sealed partial class VerifyInvokedTests
 	[Arguments(42)]
 	public async Task VoidMethod_ShouldCountEveryInvocation(int numberOfInvocations)
 	{
-		MockTests.IMyService sut = MockTests.IMyService.CreateMock();
-		sut.Mock.Setup.SetIsValid(It.IsAny<bool>(), It.IsAny<Func<bool>?>());
+		IChocolateRegister sut = IChocolateRegister.CreateMock();
+		sut.Mock.Setup.SetOpen(It.IsAny<bool>(), It.IsAny<Func<bool>?>());
 
 		for (int i = 0; i < numberOfInvocations; i++)
 		{
-			sut.SetIsValid(i % 2 == 0, () => true);
+			sut.SetOpen(i % 2 == 0, () => true);
 		}
 
-		await That(sut.Mock.Verify.SetIsValid(It.IsAny<bool>(), It.IsAny<Func<bool>?>()))
+		await That(sut.Mock.Verify.SetOpen(It.IsAny<bool>(), It.IsAny<Func<bool>?>()))
 			.Exactly(numberOfInvocations);
 	}
 
 	[Test]
 	public async Task WithThrowWhenNotSetup_WhenNotSetup_ShouldThrowMockNotSetupException()
 	{
-		MockTests.IMyService sut = MockTests.IMyService.CreateMock(MockBehavior.Default with
+		IChocolateRegister sut = IChocolateRegister.CreateMock(MockBehavior.Default with
 		{
 			ThrowWhenNotSetup = true,
 		});
 
 		void Act()
 		{
-			sut.Multiply(3, null);
+			sut.Charge(3, null);
 		}
 
 		await That(Act).Throws<MockNotSetupException>()
 			.WithMessage("""
-			             The method 'global::Mockolate.Tests.Mocks.MockTests.IMyService.Multiply(int, int?)' was invoked without prior setup.
+			             The method 'global::Mockolate.TestHelpers.IChocolateRegister.Charge(int, int?)' was invoked without prior setup.
 			             """);
 	}
 

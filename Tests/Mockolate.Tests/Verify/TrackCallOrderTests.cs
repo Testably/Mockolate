@@ -438,16 +438,16 @@ public sealed partial class TrackCallOrderTests
 	[Test]
 	public async Task Then_WithTrackedMocks_ShouldSupportClassMocks()
 	{
-		MyServiceBase service = MyServiceBase.CreateMock();
+		ChocolateShopBase service = ChocolateShopBase.CreateMock();
 		IChocolateDispenser dispenser = IChocolateDispenser.CreateMock();
 		using IDisposable _ = service.Mock.TrackCallOrder(dispenser.Mock);
 
-		service.DoSomething(1, true);
+		service.Order(1, true);
 		dispenser.Dispense("Dark", 1);
 
 		void Act()
 		{
-			service.Mock.Verify.DoSomething(1, true).Then(dispenser.Mock.Verify.Dispense("Dark", 1));
+			service.Mock.Verify.Order(1, true).Then(dispenser.Mock.Verify.Dispense("Dark", 1));
 		}
 
 		await That(Act).DoesNotThrow();

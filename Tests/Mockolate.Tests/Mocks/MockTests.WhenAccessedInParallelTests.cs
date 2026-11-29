@@ -11,7 +11,7 @@ public sealed partial class MockTests
 		[Test]
 		public async Task Event_ShouldRecordEverySubscriptionAndUnsubscription()
 		{
-			IMyThreadSafetyService sut = IMyThreadSafetyService.CreateMock();
+			IBusyChocolateShop sut = IBusyChocolateShop.CreateMock();
 			ManualResetEventSlim barrier = new(false);
 			int taskCount = 50;
 			int iterationsPerTask = 20;
@@ -24,8 +24,8 @@ public sealed partial class MockTests
 					barrier.Wait();
 					for (int j = 0; j < iterationsPerTask; j++)
 					{
-						sut.MyEvent += handler;
-						sut.MyEvent -= handler;
+						sut.Opened += handler;
+						sut.Opened -= handler;
 					}
 				}, CancellationToken.None);
 			}
@@ -33,8 +33,8 @@ public sealed partial class MockTests
 			barrier.Set();
 			await Task.WhenAll(tasks);
 
-			await That(sut.Mock.Verify.MyEvent.Subscribed()).Exactly(taskCount * iterationsPerTask);
-			await That(sut.Mock.Verify.MyEvent.Unsubscribed()).Exactly(taskCount * iterationsPerTask);
+			await That(sut.Mock.Verify.Opened.Subscribed()).Exactly(taskCount * iterationsPerTask);
+			await That(sut.Mock.Verify.Opened.Unsubscribed()).Exactly(taskCount * iterationsPerTask);
 		}
 
 		[Test]
@@ -42,7 +42,7 @@ public sealed partial class MockTests
 		{
 			for (int round = 0; round < 10; round++)
 			{
-				IMyThreadSafetyService sut = IMyThreadSafetyService.CreateMock();
+				IBusyChocolateShop sut = IBusyChocolateShop.CreateMock();
 				int handlerCallCount = 0;
 				ManualResetEventSlim barrier = new(false);
 				int subscriberCount = 20;
@@ -60,7 +60,7 @@ public sealed partial class MockTests
 					tasks[i] = Task.Run(() =>
 					{
 						barrier.Wait();
-						sut.MyEvent += handlers[handlerIdx];
+						sut.Opened += handlers[handlerIdx];
 					}, CancellationToken.None);
 				}
 
@@ -72,7 +72,7 @@ public sealed partial class MockTests
 						barrier.Wait();
 						for (int j = 0; j < eventsPerSubscriber; j++)
 						{
-							sut.Mock.Raise.MyEvent(this, EventArgs.Empty);
+							sut.Mock.Raise.Opened(this, EventArgs.Empty);
 						}
 					}, CancellationToken.None);
 				}
@@ -84,15 +84,15 @@ public sealed partial class MockTests
 					tasks[idx] = Task.Run(() =>
 					{
 						barrier.Wait();
-						sut.MyEvent -= handlers[handlerIdx];
+						sut.Opened -= handlers[handlerIdx];
 					}, CancellationToken.None);
 				}
 
 				barrier.Set();
 				await Task.WhenAll(tasks);
 
-				await That(sut.Mock.Verify.MyEvent.Subscribed()).Exactly(subscriberCount);
-				await That(sut.Mock.Verify.MyEvent.Unsubscribed()).Exactly(subscriberCount);
+				await That(sut.Mock.Verify.Opened.Subscribed()).Exactly(subscriberCount);
+				await That(sut.Mock.Verify.Opened.Unsubscribed()).Exactly(subscriberCount);
 				await That(handlerCallCount).IsLessThanOrEqualTo(subscriberCount * eventsPerSubscriber * subscriberCount);
 			}
 		}
@@ -102,7 +102,7 @@ public sealed partial class MockTests
 		{
 			for (int round = 0; round < 5; round++)
 			{
-				IMyThreadSafetyService sut = IMyThreadSafetyService.CreateMock();
+				IBusyChocolateShop sut = IBusyChocolateShop.CreateMock();
 				int keyCount = 20;
 				for (int k = 0; k < keyCount; k++)
 				{
@@ -181,7 +181,7 @@ public sealed partial class MockTests
 		[Test]
 		public async Task Indexer_ShouldRecordEveryAccessAndReturnTheValue()
 		{
-			IMyThreadSafetyService sut = IMyThreadSafetyService.CreateMock();
+			IBusyChocolateShop sut = IBusyChocolateShop.CreateMock();
 			sut.Mock.Setup[0].InitializeWith("hello");
 			sut.Mock.Setup[1].InitializeWith("hello");
 			ConcurrentQueue<string> values = [];
@@ -232,8 +232,8 @@ public sealed partial class MockTests
 		{
 			for (int round = 0; round < 10; round++)
 			{
-				IMyThreadSafetyService sut = IMyThreadSafetyService.CreateMock();
-				sut.Mock.Setup.MyMethod(It.IsAny<int>()).Returns(42);
+				IBusyChocolateShop sut = IBusyChocolateShop.CreateMock();
+				sut.Mock.Setup.Restock(It.IsAny<int>()).Returns(42);
 				ConcurrentQueue<int> values = [];
 				ManualResetEventSlim barrier = new(false);
 				int taskCount = 60;
@@ -246,7 +246,7 @@ public sealed partial class MockTests
 						barrier.Wait();
 						for (int j = 0; j < iterationsPerTask; j++)
 						{
-							values.Enqueue(sut.MyMethod(j));
+							values.Enqueue(sut.Restock(j));
 						}
 					}, CancellationToken.None);
 				}
@@ -256,7 +256,7 @@ public sealed partial class MockTests
 
 				int expectedCalls = taskCount * iterationsPerTask;
 				await That(values).All().Satisfy(v => v == 42);
-				await That(sut.Mock.Verify.MyMethod(It.IsAny<int>())).Exactly(expectedCalls);
+				await That(sut.Mock.Verify.Restock(It.IsAny<int>())).Exactly(expectedCalls);
 			}
 		}
 
@@ -268,7 +268,7 @@ public sealed partial class MockTests
 			const int expectedCalls = threadCount * iterationsPerThread;
 			for (int round = 0; round < 500; round++)
 			{
-				IMyThreadSafetyService sut = IMyThreadSafetyService.CreateMock();
+				IBusyChocolateShop sut = IBusyChocolateShop.CreateMock();
 				using Barrier barrier = new(threadCount);
 				Thread[] threads = new Thread[threadCount];
 				for (int i = 0; i < threadCount; i++)
@@ -280,7 +280,7 @@ public sealed partial class MockTests
 						for (int j = 1; j <= iterationsPerThread; j++)
 						{
 							int value = offset + j;
-							sut.MyMethodWithFiveParameters(value, -value, value, -value, value);
+							sut.Ship(value, -value, value, -value, value);
 						}
 					});
 					threads[i].Start();
@@ -292,7 +292,7 @@ public sealed partial class MockTests
 				}
 
 				ConcurrentQueue<int> recorded = [];
-				await That(sut.Mock.Verify.MyMethodWithFiveParameters(
+				await That(sut.Mock.Verify.Ship(
 						It.Satisfies<int>(v =>
 						{
 							recorded.Enqueue(v);
@@ -310,8 +310,8 @@ public sealed partial class MockTests
 		[Test]
 		public async Task Method_ShouldRecordEveryCall()
 		{
-			IMyThreadSafetyService sut = IMyThreadSafetyService.CreateMock();
-			sut.Mock.Setup.MyMethod(It.IsAny<int>()).Returns(42);
+			IBusyChocolateShop sut = IBusyChocolateShop.CreateMock();
+			sut.Mock.Setup.Restock(It.IsAny<int>()).Returns(42);
 			ConcurrentQueue<int> values = [];
 			ManualResetEventSlim barrier = new(false);
 			int taskCount = 50;
@@ -324,7 +324,7 @@ public sealed partial class MockTests
 					barrier.Wait();
 					for (int j = 0; j < iterationsPerTask; j++)
 					{
-						values.Enqueue(sut.MyMethod(j));
+						values.Enqueue(sut.Restock(j));
 					}
 				}, CancellationToken.None);
 			}
@@ -332,7 +332,7 @@ public sealed partial class MockTests
 			barrier.Set();
 			await Task.WhenAll(tasks);
 
-			await That(sut.Mock.Verify.MyMethod(It.IsAny<int>())).Exactly(taskCount * iterationsPerTask);
+			await That(sut.Mock.Verify.Restock(It.IsAny<int>())).Exactly(taskCount * iterationsPerTask);
 			await That(values).Contains(42).Exactly(taskCount * iterationsPerTask);
 		}
 
@@ -341,7 +341,7 @@ public sealed partial class MockTests
 		{
 			for (int round = 0; round < 10; round++)
 			{
-				IMyThreadSafetyService sut = IMyThreadSafetyService.CreateMock();
+				IBusyChocolateShop sut = IBusyChocolateShop.CreateMock();
 				Guid expectedGuid = Guid.NewGuid();
 				ManualResetEventSlim barrier = new(false);
 				int readerCount = 30;
@@ -353,13 +353,13 @@ public sealed partial class MockTests
 				tasks[0] = Task.Run(() =>
 				{
 					barrier.Wait();
-					sut.Mock.Setup.MyStringProperty.InitializeWith("hello");
+					sut.Mock.Setup.Name.InitializeWith("hello");
 				}, CancellationToken.None);
 
 				tasks[1] = Task.Run(() =>
 				{
 					barrier.Wait();
-					sut.Mock.Setup.MyGuidProperty.InitializeWith(expectedGuid);
+					sut.Mock.Setup.OrderId.InitializeWith(expectedGuid);
 				}, CancellationToken.None);
 
 				for (int i = 0; i < readerCount; i++)
@@ -369,8 +369,8 @@ public sealed partial class MockTests
 						barrier.Wait();
 						for (int j = 0; j < iterationsPerReader; j++)
 						{
-							stringValues.Enqueue(sut.MyStringProperty);
-							guidValues.Enqueue(sut.MyGuidProperty);
+							stringValues.Enqueue(sut.Name);
+							guidValues.Enqueue(sut.OrderId);
 						}
 					}, CancellationToken.None);
 				}
@@ -382,14 +382,14 @@ public sealed partial class MockTests
 					.Because("each read sees either the pre-setup default or the configured value");
 				await That(guidValues).All().Satisfy(v => v == Guid.Empty || v == expectedGuid)
 					.Because("each read sees either the pre-setup default or the configured value");
-				await That(sut.MyStringProperty).IsEqualTo("hello")
+				await That(sut.Name).IsEqualTo("hello")
 					.Because(
 						"both setup tasks have finished by now, so a racing default insert must not have overwritten the configured value");
-				await That(sut.MyGuidProperty).IsEqualTo(expectedGuid)
+				await That(sut.OrderId).IsEqualTo(expectedGuid)
 					.Because(
 						"both setup tasks have finished by now, so a racing default insert must not have overwritten the configured value");
-				await That(sut.Mock.Verify.MyStringProperty.Got()).Exactly((readerCount * iterationsPerReader) + 1);
-				await That(sut.Mock.Verify.MyGuidProperty.Got()).Exactly((readerCount * iterationsPerReader) + 1);
+				await That(sut.Mock.Verify.Name.Got()).Exactly((readerCount * iterationsPerReader) + 1);
+				await That(sut.Mock.Verify.OrderId.Got()).Exactly((readerCount * iterationsPerReader) + 1);
 			}
 		}
 
@@ -398,8 +398,8 @@ public sealed partial class MockTests
 		{
 			for (int round = 0; round < 10; round++)
 			{
-				IMyThreadSafetyService sut = IMyThreadSafetyService.CreateMock();
-				sut.Mock.Setup.MyStringProperty.InitializeWith("test-value");
+				IBusyChocolateShop sut = IBusyChocolateShop.CreateMock();
+				sut.Mock.Setup.Name.InitializeWith("test-value");
 				ConcurrentQueue<string> values = [];
 				ManualResetEventSlim barrier = new(false);
 				int taskCount = 60;
@@ -412,7 +412,7 @@ public sealed partial class MockTests
 						barrier.Wait();
 						for (int j = 0; j < iterationsPerTask; j++)
 						{
-							values.Enqueue(sut.MyStringProperty);
+							values.Enqueue(sut.Name);
 						}
 					}, CancellationToken.None);
 				}
@@ -422,17 +422,17 @@ public sealed partial class MockTests
 
 				int expectedReads = taskCount * iterationsPerTask;
 				await That(values).All().Satisfy(v => v == "test-value");
-				await That(sut.Mock.Verify.MyStringProperty.Got()).Exactly(expectedReads);
+				await That(sut.Mock.Verify.Name.Got()).Exactly(expectedReads);
 			}
 		}
 
 		[Test]
 		public async Task Property_ShouldRecordEveryAccessAndReturnTheValue()
 		{
-			IMyThreadSafetyService sut = IMyThreadSafetyService.CreateMock();
+			IBusyChocolateShop sut = IBusyChocolateShop.CreateMock();
 			Guid expectedGuid = Guid.NewGuid();
-			sut.Mock.Setup.MyStringProperty.InitializeWith("hello");
-			sut.Mock.Setup.MyGuidProperty.InitializeWith(expectedGuid);
+			sut.Mock.Setup.Name.InitializeWith("hello");
+			sut.Mock.Setup.OrderId.InitializeWith(expectedGuid);
 			ConcurrentQueue<string> stringValues = [];
 			ConcurrentQueue<Guid> guidValues = [];
 			ManualResetEventSlim barrier = new(false);
@@ -448,8 +448,8 @@ public sealed partial class MockTests
 					barrier.Wait();
 					for (int j = 0; j < iterationsPerReader; j++)
 					{
-						stringValues.Enqueue(sut.MyStringProperty);
-						guidValues.Enqueue(sut.MyGuidProperty);
+						stringValues.Enqueue(sut.Name);
+						guidValues.Enqueue(sut.OrderId);
 					}
 				}, CancellationToken.None);
 			}
@@ -461,8 +461,8 @@ public sealed partial class MockTests
 					barrier.Wait();
 					for (int j = 0; j < iterationsPerWriter; j++)
 					{
-						sut.MyStringProperty = "hello";
-						sut.MyGuidProperty = expectedGuid;
+						sut.Name = "hello";
+						sut.OrderId = expectedGuid;
 					}
 				}, CancellationToken.None);
 			}
@@ -470,26 +470,26 @@ public sealed partial class MockTests
 			barrier.Set();
 			await Task.WhenAll(tasks);
 
-			await That(sut.Mock.Verify.MyStringProperty.Got())
+			await That(sut.Mock.Verify.Name.Got())
 				.Exactly(readerCount * iterationsPerReader);
-			await That(sut.Mock.Verify.MyGuidProperty.Got())
+			await That(sut.Mock.Verify.OrderId.Got())
 				.Exactly(readerCount * iterationsPerReader);
-			await That(sut.Mock.Verify.MyStringProperty.Set(It.IsAny<string>()))
+			await That(sut.Mock.Verify.Name.Set(It.IsAny<string>()))
 				.Exactly(writerCount * iterationsPerWriter);
-			await That(sut.Mock.Verify.MyGuidProperty.Set(It.IsAny<Guid>()))
+			await That(sut.Mock.Verify.OrderId.Set(It.IsAny<Guid>()))
 				.Exactly(writerCount * iterationsPerWriter);
 			await That(stringValues).All().Satisfy(v => v == "hello");
 			await That(guidValues).All().Satisfy(v => v == expectedGuid);
 		}
 
-		internal interface IMyThreadSafetyService
+		internal interface IBusyChocolateShop
 		{
-			string MyStringProperty { get; set; }
-			Guid MyGuidProperty { get; set; }
-			string this[int index] { get; set; }
-			int MyMethod(int value);
-			void MyMethodWithFiveParameters(int p1, int p2, int p3, int p4, int p5);
-			event EventHandler? MyEvent;
+			string Name { get; set; }
+			Guid OrderId { get; set; }
+			string this[int shelf] { get; set; }
+			int Restock(int amount);
+			void Ship(int p1, int p2, int p3, int p4, int p5);
+			event EventHandler? Opened;
 		}
 	}
 }

@@ -15,7 +15,7 @@ public sealed partial class VerificationResultExtensionsTests
 	public async Task AtLeast_ShouldThrowWhenCalledLessOften(int count, int times, bool expectSuccess)
 	{
 		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
-		ExecuteDoSomethingOn(sut, count);
+		ExecuteDispenseOn(sut, count);
 
 		void Act()
 		{
@@ -51,7 +51,7 @@ public sealed partial class VerificationResultExtensionsTests
 	public async Task AtLeastOnce_ShouldThrowWhenNeverCalled(int count, bool expectSuccess)
 	{
 		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
-		ExecuteDoSomethingOn(sut, count);
+		ExecuteDispenseOn(sut, count);
 
 		void Act()
 		{
@@ -87,7 +87,7 @@ public sealed partial class VerificationResultExtensionsTests
 	public async Task AtLeastTwice_ShouldThrowWhenCalledLessThanTwice(int count, bool expectSuccess)
 	{
 		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
-		ExecuteDoSomethingOn(sut, count);
+		ExecuteDispenseOn(sut, count);
 
 		void Act()
 		{
@@ -123,7 +123,7 @@ public sealed partial class VerificationResultExtensionsTests
 	public async Task AtMost_ShouldThrowWhenCalledMoreOften(int count, int times, bool expectSuccess)
 	{
 		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
-		ExecuteDoSomethingOn(sut, count);
+		ExecuteDispenseOn(sut, count);
 
 		void Act()
 		{
@@ -139,7 +139,7 @@ public sealed partial class VerificationResultExtensionsTests
 	public async Task AtMost_WhenTimedOut_ShouldThrowMockVerificationException()
 	{
 		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
-		ExecuteDoSomethingOn(sut, 5);
+		ExecuteDispenseOn(sut, 5);
 
 		void Act()
 		{
@@ -160,7 +160,7 @@ public sealed partial class VerificationResultExtensionsTests
 	public async Task AtMostOnce_ShouldThrowWhenCalledMoreThanOnce(int count, bool expectSuccess)
 	{
 		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
-		ExecuteDoSomethingOn(sut, count);
+		ExecuteDispenseOn(sut, count);
 
 		void Act()
 		{
@@ -176,7 +176,7 @@ public sealed partial class VerificationResultExtensionsTests
 	public async Task AtMostOnce_WhenTimedOut_ShouldThrowMockVerificationException()
 	{
 		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
-		ExecuteDoSomethingOn(sut, 2);
+		ExecuteDispenseOn(sut, 2);
 
 		void Act()
 		{
@@ -197,7 +197,7 @@ public sealed partial class VerificationResultExtensionsTests
 	public async Task AtMostTwice_ShouldThrowWhenCalledMoreThanTwice(int count, bool expectSuccess)
 	{
 		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
-		ExecuteDoSomethingOn(sut, count);
+		ExecuteDispenseOn(sut, count);
 
 		void Act()
 		{
@@ -213,7 +213,7 @@ public sealed partial class VerificationResultExtensionsTests
 	public async Task AtMostTwice_WhenTimedOut_ShouldThrowMockVerificationException()
 	{
 		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
-		ExecuteDoSomethingOn(sut, 3);
+		ExecuteDispenseOn(sut, 3);
 
 		void Act()
 		{
@@ -237,7 +237,7 @@ public sealed partial class VerificationResultExtensionsTests
 	public async Task Between_ShouldThrowWhenTheCountIsOutsideTheRange(int count, int minimum, int maximum, bool expectSuccess)
 	{
 		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
-		ExecuteDoSomethingOn(sut, count);
+		ExecuteDispenseOn(sut, count);
 
 		void Act()
 		{
@@ -311,7 +311,7 @@ public sealed partial class VerificationResultExtensionsTests
 	public async Task Exactly_ShouldThrowWhenTheCountDiffers(int count, int times, bool expectSuccess)
 	{
 		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
-		ExecuteDoSomethingOn(sut, count);
+		ExecuteDispenseOn(sut, count);
 
 		void Act()
 		{
@@ -347,7 +347,7 @@ public sealed partial class VerificationResultExtensionsTests
 	public async Task Never_ShouldThrowWhenCalled(int count, bool expectSuccess)
 	{
 		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
-		ExecuteDoSomethingOn(sut, count);
+		ExecuteDispenseOn(sut, count);
 
 		void Act()
 		{
@@ -363,7 +363,7 @@ public sealed partial class VerificationResultExtensionsTests
 	public async Task Never_WhenTimedOut_ShouldThrowMockVerificationException()
 	{
 		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
-		ExecuteDoSomethingOn(sut, 1);
+		ExecuteDispenseOn(sut, 1);
 
 		void Act()
 		{
@@ -384,7 +384,7 @@ public sealed partial class VerificationResultExtensionsTests
 	public async Task Once_ShouldThrowWhenNotCalledExactlyOnce(int count, bool expectSuccess)
 	{
 		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
-		ExecuteDoSomethingOn(sut, count);
+		ExecuteDispenseOn(sut, count);
 
 		void Act()
 		{
@@ -543,7 +543,7 @@ public sealed partial class VerificationResultExtensionsTests
 	public async Task Times_WithEvenPredicate_ShouldThrowWhenThePredicateDoesNotHold(int count, bool expectSuccess)
 	{
 		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
-		ExecuteDoSomethingOn(sut, count);
+		ExecuteDispenseOn(sut, count);
 
 		void Act()
 		{
@@ -575,7 +575,7 @@ public sealed partial class VerificationResultExtensionsTests
 	public async Task Times_WithPrimePredicate_ShouldThrowWhenThePredicateDoesNotHold(int count, bool expectSuccess)
 	{
 		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
-		ExecuteDoSomethingOn(sut, count);
+		ExecuteDispenseOn(sut, count);
 
 		void Act()
 		{
@@ -632,7 +632,7 @@ public sealed partial class VerificationResultExtensionsTests
 	public async Task Twice_ShouldThrowWhenNotCalledExactlyTwice(int count, bool expectSuccess)
 	{
 		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
-		ExecuteDoSomethingOn(sut, count);
+		ExecuteDispenseOn(sut, count);
 
 		void Act()
 		{
@@ -660,7 +660,7 @@ public sealed partial class VerificationResultExtensionsTests
 				"Expected that mock invoked method Dispense(It.IsAny<string>(), It.IsAny<int>()) exactly twice, but it timed out after 00:00:00.0200000.");
 	}
 
-	internal static void ExecuteDoSomethingOn(IChocolateDispenser mock, int amount)
+	internal static void ExecuteDispenseOn(IChocolateDispenser mock, int amount)
 	{
 		for (int i = 0; i < amount; i++)
 		{

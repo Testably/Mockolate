@@ -727,15 +727,15 @@ public sealed partial class ScenarioTests
 		[Test]
 		public async Task InScenario_WithLambda_ShouldSupportSetupProtected()
 		{
-			ProtectedMockTests.MyProtectedClass sut = ProtectedMockTests.MyProtectedClass.CreateMock();
+			ProtectedMockTests.ChocolateRecipe sut = ProtectedMockTests.ChocolateRecipe.CreateMock();
 
 			sut.Mock.InScenario("a", s =>
 			{
-				s.SetupProtected.MyProtectedMethod(It.IsAny<string>()).Returns("scoped");
+				s.SetupProtected.Prepare(It.IsAny<string>()).Returns("scoped");
 			});
 			sut.Mock.TransitionTo("a");
 
-			string result = sut.InvokeMyProtectedMethod("anything");
+			string result = sut.InvokePrepare("anything");
 
 			await That(result).IsEqualTo("scoped");
 		}
@@ -743,14 +743,14 @@ public sealed partial class ScenarioTests
 		[Test]
 		public async Task InScenario_WithMethodSetup_ShouldScopeTheSetup()
 		{
-			ProtectedMockTests.MyProtectedClass sut = ProtectedMockTests.MyProtectedClass.CreateMock();
+			ProtectedMockTests.ChocolateRecipe sut = ProtectedMockTests.ChocolateRecipe.CreateMock();
 
-			sut.Mock.InScenario("a").SetupProtected.MyProtectedMethod(It.IsAny<string>()).Returns("scoped");
-			sut.Mock.SetupProtected.MyProtectedMethod(It.IsAny<string>()).Returns("default");
+			sut.Mock.InScenario("a").SetupProtected.Prepare(It.IsAny<string>()).Returns("scoped");
+			sut.Mock.SetupProtected.Prepare(It.IsAny<string>()).Returns("default");
 
-			string defaultResult = sut.InvokeMyProtectedMethod("x");
+			string defaultResult = sut.InvokePrepare("x");
 			sut.Mock.TransitionTo("a");
-			string scopedResult = sut.InvokeMyProtectedMethod("x");
+			string scopedResult = sut.InvokePrepare("x");
 
 			await That(defaultResult).IsEqualTo("default");
 			await That(scopedResult).IsEqualTo("scoped");
@@ -759,13 +759,13 @@ public sealed partial class ScenarioTests
 		[Test]
 		public async Task InScenario_WithPropertySetup_ShouldScopeTheSetup()
 		{
-			ProtectedMockTests.MyProtectedClass sut = ProtectedMockTests.MyProtectedClass.CreateMock();
+			ProtectedMockTests.ChocolateRecipe sut = ProtectedMockTests.ChocolateRecipe.CreateMock();
 
-			sut.Mock.InScenario("a").SetupProtected.MyProtectedProperty.InitializeWith(99);
-			sut.Mock.SetupProtected.MyProtectedProperty.InitializeWith(1);
+			sut.Mock.InScenario("a").SetupProtected.SecretIngredients.InitializeWith(99);
+			sut.Mock.SetupProtected.SecretIngredients.InitializeWith(1);
 			sut.Mock.TransitionTo("a");
 
-			int result = sut.GetMyProtectedProperty();
+			int result = sut.GetSecretIngredients();
 
 			await That(result).IsEqualTo(99);
 		}
@@ -773,13 +773,13 @@ public sealed partial class ScenarioTests
 		[Test]
 		public async Task TransitionTo_WhenMethodIsInvoked_ShouldSwitchScenario()
 		{
-			ProtectedMockTests.MyProtectedClass sut = ProtectedMockTests.MyProtectedClass.CreateMock();
+			ProtectedMockTests.ChocolateRecipe sut = ProtectedMockTests.ChocolateRecipe.CreateMock();
 
-			sut.Mock.InScenario("a").SetupProtected.MyProtectedMethod(It.IsAny<string>())
+			sut.Mock.InScenario("a").SetupProtected.Prepare(It.IsAny<string>())
 				.Returns("scoped").TransitionTo("b");
 			sut.Mock.TransitionTo("a");
 
-			_ = sut.InvokeMyProtectedMethod("anything");
+			_ = sut.InvokePrepare("anything");
 
 			await That(((IMock)sut).MockRegistry.Scenario).IsEqualTo("b");
 		}

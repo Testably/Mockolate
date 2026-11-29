@@ -7,10 +7,10 @@ public sealed partial class MockTests
 	[Test]
 	public async Task WithDoubleNestedInterface_ShouldApplySetups()
 	{
-		Nested.Nested2.IMyDoubleNestedService sut = Nested.Nested2.IMyDoubleNestedService.CreateMock();
-		sut.Mock.Setup.IsValid.InitializeWith(true);
+		Nested.Nested2.IDoubleNestedChocolateShop sut = Nested.Nested2.IDoubleNestedChocolateShop.CreateMock();
+		sut.Mock.Setup.IsOpen.InitializeWith(true);
 
-		bool result = sut.IsValid;
+		bool result = sut.IsOpen;
 
 		await That(result).IsTrue();
 	}
@@ -18,29 +18,29 @@ public sealed partial class MockTests
 	[Test]
 	public async Task GenericMethodWithWhereClause_ShouldSupportSetupAndVerification()
 	{
-		IMyServiceWithGenericMethodsWithWhereClause sut = IMyServiceWithGenericMethodsWithWhereClause.CreateMock();
+		IChocolateSupplierWithWhereClause sut = IChocolateSupplierWithWhereClause.CreateMock();
 
-		sut.Mock.Setup.MyMethod<IChocolateDispenser>(It.IsTrue()).Returns(3);
+		sut.Mock.Setup.Supply<IChocolateDispenser>(It.IsTrue()).Returns(3);
 
-		int result = sut.MyMethod<IChocolateDispenser>(true);
+		int result = sut.Supply<IChocolateDispenser>(true);
 
 		await That(result).IsEqualTo(3);
-		await That(sut.Mock.Verify.MyMethod<IChocolateDispenser>(It.IsTrue())).Once();
+		await That(sut.Mock.Verify.Supply<IChocolateDispenser>(It.IsTrue())).Once();
 	}
 
 	[Test]
 	public async Task GenericMethodWithWhereClause_WhenImplementingAdditionalInterface_ShouldSupportSetupAndVerification()
 	{
 		IChocolateDispenser sut = IChocolateDispenser.CreateMock()
-			.Implementing<IMyServiceWithGenericMethodsWithWhereClause>();
-		IMyServiceWithGenericMethodsWithWhereClause service = (IMyServiceWithGenericMethodsWithWhereClause)sut;
+			.Implementing<IChocolateSupplierWithWhereClause>();
+		IChocolateSupplierWithWhereClause service = (IChocolateSupplierWithWhereClause)sut;
 
-		sut.Mock.As<IMyServiceWithGenericMethodsWithWhereClause>().Setup.MyMethod<IChocolateDispenser>(It.IsTrue()).Returns(3);
+		sut.Mock.As<IChocolateSupplierWithWhereClause>().Setup.Supply<IChocolateDispenser>(It.IsTrue()).Returns(3);
 
-		int result = service.MyMethod<IChocolateDispenser>(true);
+		int result = service.Supply<IChocolateDispenser>(true);
 
 		await That(result).IsEqualTo(3);
-		await That(sut.Mock.As<IMyServiceWithGenericMethodsWithWhereClause>().Verify.MyMethod<IChocolateDispenser>(It.IsTrue())).Once();
+		await That(sut.Mock.As<IChocolateSupplierWithWhereClause>().Verify.Supply<IChocolateDispenser>(It.IsTrue())).Once();
 	}
 
 	[Test]
@@ -56,11 +56,11 @@ public sealed partial class MockTests
 	[Test]
 	public async Task ToString_WithAdditionalInterface_ShouldAlsoNameTheAdditionalInterface()
 	{
-		IChocolateDispenser sut = IChocolateDispenser.CreateMock().Implementing<IMyService>();
+		IChocolateDispenser sut = IChocolateDispenser.CreateMock().Implementing<Nested.Nested2.IDoubleNestedChocolateShop>();
 
 		string result = ((IMock)sut).ToString();
 
-		await That(result).IsEqualTo("Mockolate.TestHelpers.IChocolateDispenser mock that also implements Mockolate.Tests.Mocks.MockTests.IMyService");
+		await That(result).IsEqualTo("Mockolate.TestHelpers.IChocolateDispenser mock that also implements Mockolate.Tests.Mocks.MockTests.Nested.Nested2.IDoubleNestedChocolateShop");
 	}
 
 	[Test]
@@ -77,7 +77,7 @@ public sealed partial class MockTests
 	[Test]
 	public async Task WithPropertiesNamedMockAndMockolate_Mock_ShouldAppendNumbers()
 	{
-		MyInterfaceWithMockAndMockolate_MockProperty sut = MyInterfaceWithMockAndMockolate_MockProperty.CreateMock();
+		IChocolateMachineWithMockAndMockolate_MockProperty sut = IChocolateMachineWithMockAndMockolate_MockProperty.CreateMock();
 
 		sut.Mockolate_Mock__2.Setup.Mock.Returns(4);
 		sut.Mockolate_Mock__2.Setup.Mockolate_Mock.Returns(true);
@@ -91,7 +91,7 @@ public sealed partial class MockTests
 	[Test]
 	public async Task WithPropertyNamedMock_ShouldUseMockolate_MockInstead()
 	{
-		MyInterfaceWithMockProperty sut = MyInterfaceWithMockProperty.CreateMock();
+		IChocolateMachine sut = IChocolateMachine.CreateMock();
 
 		sut.Mockolate_Mock.Setup.Mock.Returns(4);
 
@@ -103,7 +103,7 @@ public sealed partial class MockTests
 	[Test]
 	public async Task WithConstructorParameters_ShouldBeAccessibleViaMock()
 	{
-		MyBaseClassWithConstructor sut = MyBaseClassWithConstructor.CreateMock(["foo",]);
+		ChocolateMachineWithConstructor sut = ChocolateMachineWithConstructor.CreateMock(["foo",]);
 
 		IMock mock = (IMock)sut;
 
@@ -120,22 +120,22 @@ public sealed partial class MockTests
 		await That(mock.MockRegistry.ConstructorParameters).IsNull();
 	}
 
-	public interface MyInterfaceWithMockProperty
+	public interface IChocolateMachine
 	{
 		int Mock { get; }
 	}
 
-	public interface MyInterfaceWithMockAndMockolate_MockProperty
+	public interface IChocolateMachineWithMockAndMockolate_MockProperty
 	{
 		int Mock { get; }
 		bool Mockolate_Mock { get; }
 		string Mockolate_Mock__1 { get; }
 	}
 
-	public class MyServiceBaseWithVirtualCallsInConstructor
+	public class ChocolateMixerWithVirtualCallsInConstructor
 	{
 		// ReSharper disable VirtualMemberCallInConstructor
-		public MyServiceBaseWithVirtualCallsInConstructor()
+		public ChocolateMixerWithVirtualCallsInConstructor()
 		{
 			int[] values = VirtualMethod();
 			VirtualProperty = values[0];
@@ -147,36 +147,22 @@ public sealed partial class MockTests
 		public virtual int[] VirtualMethod() => [1, 2,];
 	}
 
-	public class MyServiceBaseWithMultipleConstructors
+	public class ChocolateMixerWithMultipleConstructors
 	{
 		// ReSharper disable once UnusedParameter.Local
-		public MyServiceBaseWithMultipleConstructors(int initialValue)
+		public ChocolateMixerWithMultipleConstructors(int initialValue)
 		{
 		}
 
 		// ReSharper disable once UnusedParameter.Local
-		public MyServiceBaseWithMultipleConstructors(DateTime initialValue)
+		public ChocolateMixerWithMultipleConstructors(DateTime initialValue)
 		{
 		}
 	}
 
-	public interface IMyService
+	public class ChocolateMachineWithConstructor
 	{
-		bool? IsValid { get; set; }
-		int Counter { get; set; }
-
-		int Multiply(int value, int? multiplier);
-
-		int Subtract(int minuend, int? subtrahend);
-
-		int Subtract(int minuend, int? subtrahend, bool flag);
-
-		void SetIsValid(bool isValid, Func<bool>? predicate);
-	}
-
-	public class MyBaseClassWithConstructor
-	{
-		public MyBaseClassWithConstructor(string text)
+		public ChocolateMachineWithConstructor(string text)
 		{
 			Text = text;
 		}
@@ -187,9 +173,9 @@ public sealed partial class MockTests
 		public virtual string VirtualMethod() => Text;
 	}
 
-	public class MyBaseClassWithoutConstructor
+	public class ChocolateMachineWithoutConstructor
 	{
-		private MyBaseClassWithoutConstructor()
+		private ChocolateMachineWithoutConstructor()
 		{
 		}
 
@@ -197,14 +183,14 @@ public sealed partial class MockTests
 		public int Number { get; }
 	}
 
-	public class MyBaseClassWithMultipleConstructors
+	public class ChocolateMachineWithMultipleConstructors
 	{
-		public MyBaseClassWithMultipleConstructors(string text)
+		public ChocolateMachineWithMultipleConstructors(string text)
 		{
 			Text = text;
 		}
 
-		public MyBaseClassWithMultipleConstructors(int number, string text = "default")
+		public ChocolateMachineWithMultipleConstructors(int number, string text = "default")
 		{
 			Number = number;
 			Text = text;
@@ -215,9 +201,9 @@ public sealed partial class MockTests
 		public virtual string VirtualMethod() => Text;
 	}
 
-	public class MyBaseClassWithDecimalDefault
+	public class ChocolateMachineWithDecimalDefault
 	{
-		public MyBaseClassWithDecimalDefault(decimal price = 19.95m)
+		public ChocolateMachineWithDecimalDefault(decimal price = 19.95m)
 		{
 			Price = price;
 		}
@@ -225,9 +211,9 @@ public sealed partial class MockTests
 		public decimal Price { get; }
 	}
 
-	public interface IMyServiceWithGenericMethodsWithWhereClause
+	public interface IChocolateSupplierWithWhereClause
 	{
-		int MyMethod<T>(bool flag) where T : IChocolateDispenser;
+		int Supply<T>(bool express) where T : IChocolateDispenser;
 	}
 
 	public interface IServiceWithMockRegistryMembers
@@ -242,14 +228,14 @@ public sealed partial class MockTests
 	{
 		public sealed class Nested2
 		{
-			public interface IMyDoubleNestedService
+			public interface IDoubleNestedChocolateShop
 			{
-				bool IsValid { get; }
+				bool IsOpen { get; }
 			}
 		}
 	}
 
-	public sealed class MySealedClass
+	public sealed class SealedChocolateBar
 	{
 	}
 }

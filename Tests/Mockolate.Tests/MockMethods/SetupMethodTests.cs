@@ -4,7 +4,6 @@ using Mockolate.Exceptions;
 using Mockolate.Parameters;
 using Mockolate.Setup;
 using Mockolate.TestHelpers;
-using Mockolate.Tests.Mocks;
 
 namespace Mockolate.Tests.MockMethods;
 
@@ -421,19 +420,19 @@ public sealed partial class SetupMethodTests
 	public async Task VoidMethod_WhenNotSetup_ShouldThrowMockNotSetupExceptionOnlyIfConfigured(
 		bool throwWhenNotSetup)
 	{
-		MockTests.IMyService sut = MockTests.IMyService.CreateMock(MockBehavior.Default with
+		IChocolateRegister sut = IChocolateRegister.CreateMock(MockBehavior.Default with
 		{
 			ThrowWhenNotSetup = throwWhenNotSetup,
 		});
 
 		void Act()
 		{
-			sut.SetIsValid(true, null);
+			sut.SetOpen(true, null);
 		}
 
 		await That(Act).Throws<MockNotSetupException>().OnlyIf(throwWhenNotSetup)
 			.WithMessage("""
-			             The method 'global::Mockolate.Tests.Mocks.MockTests.IMyService.SetIsValid(bool, Func<bool>?)' was invoked without prior setup.
+			             The method 'global::Mockolate.TestHelpers.IChocolateRegister.SetOpen(bool, Func<bool>?)' was invoked without prior setup.
 			             """);
 	}
 
