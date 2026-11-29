@@ -2094,6 +2094,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 10:47:02 2026 \u002B0100",
         "message": "feat: run a test case for each element of a [ValueFrom] collection (#1207)"
+      },
+      {
+        "sha": "d408c50d76dd70f08fe7880cb105d0394908269e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 12:30:03 2026 \u002B0100",
+        "message": "feat: add a typed IParameterValueProvider\u003CT\u003E and CountValues for .NET 8 and later (#1209)"
       }
     ],
     "labels": [
@@ -2445,7 +2451,8 @@ window.BENCHMARK_DATA = {
       "a198872d",
       "54726e5e",
       "4d4d842b",
-      "5d66f4cb"
+      "5d66f4cb",
+      "d408c50d"
     ],
     "datasets": [
       {
@@ -2800,7 +2807,8 @@ window.BENCHMARK_DATA = {
           111.47059238873996,
           153.76860136985778,
           209.79263191563743,
-          163.45719318389894
+          163.45719318389894,
+          160.32497707435064
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3129,6 +3137,7 @@ window.BENCHMARK_DATA = {
           800,
           800,
           800,
+          808,
           808,
           808,
           808,
@@ -3523,7 +3532,8 @@ window.BENCHMARK_DATA = {
           28108.968754359656,
           61558.2958984375,
           104873.95498046876,
-          62536.80708821615
+          62536.80708821615,
+          60401.429459635416
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3883,6 +3893,7 @@ window.BENCHMARK_DATA = {
           9055,
           9056,
           9135,
+          9056,
           9056
         ],
         "borderColor": "#A052B0",
@@ -4246,7 +4257,8 @@ window.BENCHMARK_DATA = {
           2116.3262669881183,
           3329.9666457543008,
           4516.615863255092,
-          3353.3604329427085
+          3353.3604329427085,
+          3697.8697596232096
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -4407,6 +4419,7 @@ window.BENCHMARK_DATA = {
           7896,
           7896,
           7896,
+          7864,
           7864,
           7864,
           7864,
@@ -4969,7 +4982,8 @@ window.BENCHMARK_DATA = {
           2140.24850491115,
           3211.5111838749476,
           4607.3693374633785,
-          3380.755758921305
+          3380.755758921305,
+          3531.704674021403
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -5323,6 +5337,7 @@ window.BENCHMARK_DATA = {
           6919,
           6930,
           6924,
+          6930,
           6930,
           6930,
           6930,
@@ -5692,7 +5707,8 @@ window.BENCHMARK_DATA = {
           118.22813597092262,
           152.58779294150216,
           200.28454448495592,
-          160.9206082344055
+          160.9206082344055,
+          163.62406611442566
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -5858,6 +5874,7 @@ window.BENCHMARK_DATA = {
           736,
           736,
           736,
+          616,
           616,
           616,
           616,
@@ -6415,7 +6432,8 @@ window.BENCHMARK_DATA = {
           207.36816304922104,
           261.9198508262634,
           349.9983701388041,
-          274.38146093913485
+          274.38146093913485,
+          287.1656078558702
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -6726,6 +6744,7 @@ window.BENCHMARK_DATA = {
           2056,
           2056,
           2056,
+          1352,
           1352,
           1352,
           1352,
@@ -8883,6 +8902,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 10:47:02 2026 \u002B0100",
         "message": "feat: run a test case for each element of a [ValueFrom] collection (#1207)"
+      },
+      {
+        "sha": "d408c50d76dd70f08fe7880cb105d0394908269e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 12:30:03 2026 \u002B0100",
+        "message": "feat: add a typed IParameterValueProvider\u003CT\u003E and CountValues for .NET 8 and later (#1209)"
       }
     ],
     "labels": [
@@ -9234,7 +9259,8 @@ window.BENCHMARK_DATA = {
       "a198872d",
       "54726e5e",
       "4d4d842b",
-      "5d66f4cb"
+      "5d66f4cb",
+      "d408c50d"
     ],
     "datasets": [
       {
@@ -9589,7 +9615,8 @@ window.BENCHMARK_DATA = {
           120.09898908649173,
           131.44524552027386,
           81.58919424670083,
-          153.73678166071574
+          153.73678166071574,
+          86.5056163924081
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -9918,6 +9945,7 @@ window.BENCHMARK_DATA = {
           712,
           712,
           712,
+          720,
           720,
           720,
           720,
@@ -10312,7 +10340,8 @@ window.BENCHMARK_DATA = {
           10371.680098470051,
           10926.580421447754,
           7033.898607526507,
-          15820.002465820313
+          15820.002465820313,
+          7301.998863807092
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -10672,7 +10701,8 @@ window.BENCHMARK_DATA = {
           12761,
           12760,
           12760,
-          12761
+          12761,
+          12760
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -11035,7 +11065,8 @@ window.BENCHMARK_DATA = {
           4017.479247501918,
           4456.4230962480815,
           2680.5022310529434,
-          5930.860775248209
+          5930.860775248209,
+          2804.248769124349
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -11196,6 +11227,7 @@ window.BENCHMARK_DATA = {
           9264,
           9264,
           9264,
+          9192,
           9192,
           9192,
           9192,
@@ -11758,7 +11790,8 @@ window.BENCHMARK_DATA = {
           195524.35346679686,
           196695.68102213542,
           103893.05839029948,
-          213538.95436197918
+          213538.95436197918,
+          116353.7301920573
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -12118,7 +12151,8 @@ window.BENCHMARK_DATA = {
           15619,
           15619,
           15630,
-          15586
+          15586,
+          15619
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -12481,7 +12515,8 @@ window.BENCHMARK_DATA = {
           145.74826002120972,
           150.1533371925354,
           100.4381731565182,
-          174.07032683917456
+          174.07032683917456,
+          106.06152932132993
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -12622,6 +12657,7 @@ window.BENCHMARK_DATA = {
           7352,
           7352,
           7352,
+          512,
           512,
           512,
           512,
@@ -13204,7 +13240,8 @@ window.BENCHMARK_DATA = {
           120.9692542723247,
           142.9367953459422,
           89.33363446822533,
-          170.25047351519268
+          170.25047351519268,
+          92.77698164326804
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -13338,6 +13375,7 @@ window.BENCHMARK_DATA = {
           1376,
           1376,
           1376,
+          1392,
           1392,
           1392,
           1392,
@@ -15672,6 +15710,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 10:47:02 2026 \u002B0100",
         "message": "feat: run a test case for each element of a [ValueFrom] collection (#1207)"
+      },
+      {
+        "sha": "d408c50d76dd70f08fe7880cb105d0394908269e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 12:30:03 2026 \u002B0100",
+        "message": "feat: add a typed IParameterValueProvider\u003CT\u003E and CountValues for .NET 8 and later (#1209)"
       }
     ],
     "labels": [
@@ -16023,7 +16067,8 @@ window.BENCHMARK_DATA = {
       "a198872d",
       "54726e5e",
       "4d4d842b",
-      "5d66f4cb"
+      "5d66f4cb",
+      "d408c50d"
     ],
     "datasets": [
       {
@@ -16378,7 +16423,8 @@ window.BENCHMARK_DATA = {
           455.7545592625936,
           457.37945934704373,
           387.94830220540365,
-          531.7156242370605
+          531.7156242370605,
+          612.3914724349976
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -16707,6 +16753,7 @@ window.BENCHMARK_DATA = {
           1824,
           1824,
           1840,
+          1848,
           1848,
           1848,
           1848,
@@ -17101,7 +17148,8 @@ window.BENCHMARK_DATA = {
           532597.4910714285,
           177881.02958984376,
           404218.92096354166,
-          539304.2429036458
+          539304.2429036458,
+          413361.94166666665
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -17461,7 +17509,8 @@ window.BENCHMARK_DATA = {
           38491,
           38380,
           38379,
-          38942
+          38942,
+          38542
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -17824,7 +17873,8 @@ window.BENCHMARK_DATA = {
           211432.317578125,
           60784.97649739583,
           112962.514453125,
-          212453.53610026042
+          212453.53610026042,
+          146862.58070591517
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -18184,7 +18234,8 @@ window.BENCHMARK_DATA = {
           28156,
           28142,
           28104,
-          28156
+          28156,
+          28155
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -18547,7 +18598,8 @@ window.BENCHMARK_DATA = {
           244135.22138671874,
           65135.65681675502,
           143226.39907226563,
-          245267.57418619792
+          245267.57418619792,
+          176236.63875325522
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -18907,7 +18959,8 @@ window.BENCHMARK_DATA = {
           30259,
           30247,
           30273,
-          30259
+          30259,
+          30253
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -19270,7 +19323,8 @@ window.BENCHMARK_DATA = {
           319.06343861988614,
           318.48902893066406,
           264.4099860509237,
-          357.05052944330066
+          357.05052944330066,
+          407.3597817738851
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -19630,6 +19684,7 @@ window.BENCHMARK_DATA = {
           1216,
           1216,
           1216,
+          1216,
           1216
         ],
         "borderColor": "#E84393",
@@ -19789,7 +19844,8 @@ window.BENCHMARK_DATA = {
           618.4754890441894,
           577.1224599565778,
           484.1748485883077,
-          726.9569296518962
+          726.9569296518962,
+          793.8176878611247
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -19896,6 +19952,7 @@ window.BENCHMARK_DATA = {
           2856,
           2856,
           2856,
+          2208,
           2208,
           2208,
           2208,
@@ -22053,6 +22110,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 10:47:02 2026 \u002B0100",
         "message": "feat: run a test case for each element of a [ValueFrom] collection (#1207)"
+      },
+      {
+        "sha": "d408c50d76dd70f08fe7880cb105d0394908269e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 12:30:03 2026 \u002B0100",
+        "message": "feat: add a typed IParameterValueProvider\u003CT\u003E and CountValues for .NET 8 and later (#1209)"
       }
     ],
     "labels": [
@@ -22404,7 +22467,8 @@ window.BENCHMARK_DATA = {
       "a198872d",
       "54726e5e",
       "4d4d842b",
-      "5d66f4cb"
+      "5d66f4cb",
+      "d408c50d"
     ],
     "datasets": [
       {
@@ -22759,7 +22823,8 @@ window.BENCHMARK_DATA = {
           1221.4521334511894,
           1248.7963932037353,
           937.7634141785758,
-          1317.997062410627
+          1317.997062410627,
+          1585.0191513061523
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -23088,6 +23153,7 @@ window.BENCHMARK_DATA = {
           2760,
           2760,
           2776,
+          2784,
           2784,
           2784,
           2784,
@@ -23482,7 +23548,8 @@ window.BENCHMARK_DATA = {
           540423.5518973215,
           212681.05268554686,
           414479.3283528646,
-          542404.6831054688
+          542404.6831054688,
+          438250.64198521205
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -23842,7 +23909,8 @@ window.BENCHMARK_DATA = {
           48063,
           48073,
           46962,
-          48518
+          48518,
+          48147
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -24205,7 +24273,8 @@ window.BENCHMARK_DATA = {
           231052.29326171876,
           81499.96719563802,
           129006.33455403645,
-          232223.54490559894
+          232223.54490559894,
+          162841.60927734376
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -24565,7 +24634,8 @@ window.BENCHMARK_DATA = {
           41271,
           41261,
           41215,
-          41271
+          41271,
+          41261
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -24928,7 +24998,8 @@ window.BENCHMARK_DATA = {
           269844.7652018229,
           83478.96623535156,
           157364.59521484375,
-          267953.8195988582
+          267953.8195988582,
+          195372.77444893974
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -25288,7 +25359,8 @@ window.BENCHMARK_DATA = {
           49926,
           49922,
           49930,
-          49926
+          49926,
+          49925
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -25651,7 +25723,8 @@ window.BENCHMARK_DATA = {
           782.0079614094326,
           684.6081886291504,
           638.5156422932943,
-          850.2185923894247
+          850.2185923894247,
+          921.4753509930202
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -26011,6 +26084,7 @@ window.BENCHMARK_DATA = {
           2296,
           2296,
           2296,
+          2296,
           2296
         ],
         "borderColor": "#E84393",
@@ -26170,7 +26244,8 @@ window.BENCHMARK_DATA = {
           2410.323043823242,
           2006.1276959737143,
           1786.0933456420898,
-          2476.7458803994314
+          2476.7458803994314,
+          2705.1590027442344
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -26277,6 +26352,7 @@ window.BENCHMARK_DATA = {
           5568,
           5568,
           5568,
+          5248,
           5248,
           5248,
           5248,
@@ -28434,6 +28510,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 10:47:02 2026 \u002B0100",
         "message": "feat: run a test case for each element of a [ValueFrom] collection (#1207)"
+      },
+      {
+        "sha": "d408c50d76dd70f08fe7880cb105d0394908269e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 12:30:03 2026 \u002B0100",
+        "message": "feat: add a typed IParameterValueProvider\u003CT\u003E and CountValues for .NET 8 and later (#1209)"
       }
     ],
     "labels": [
@@ -28785,7 +28867,8 @@ window.BENCHMARK_DATA = {
       "a198872d",
       "54726e5e",
       "4d4d842b",
-      "5d66f4cb"
+      "5d66f4cb",
+      "d408c50d"
     ],
     "datasets": [
       {
@@ -29140,7 +29223,8 @@ window.BENCHMARK_DATA = {
           104.0625365893046,
           108.2757150888443,
           73.7458406503384,
-          127.648415629069
+          127.648415629069,
+          76.5642809788386
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -29469,6 +29553,7 @@ window.BENCHMARK_DATA = {
           592,
           592,
           592,
+          600,
           600,
           600,
           600,
@@ -29863,7 +29948,8 @@ window.BENCHMARK_DATA = {
           3252.7483286539714,
           3311.109956359863,
           2349.007938639323,
-          3479.9109415690104
+          3479.9109415690104,
+          2535.2048928397044
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -30223,7 +30309,8 @@ window.BENCHMARK_DATA = {
           6552,
           6552,
           6552,
-          6840
+          6840,
+          6552
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -30586,7 +30673,8 @@ window.BENCHMARK_DATA = {
           4061.305356161935,
           4330.693045552572,
           2950.8471229553224,
-          4352.260813903808
+          4352.260813903808,
+          3014.073741912842
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -30876,6 +30964,7 @@ window.BENCHMARK_DATA = {
           9320,
           9320,
           9320,
+          9816,
           9816,
           9816,
           9816,
@@ -31309,7 +31398,8 @@ window.BENCHMARK_DATA = {
           3208.7362286885577,
           3431.819626617432,
           2321.896822865804,
-          3095.213650567191
+          3095.213650567191,
+          2352.9467613220213
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -31669,7 +31759,8 @@ window.BENCHMARK_DATA = {
           7517,
           7517,
           7517,
-          7509
+          7509,
+          7517
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -32032,7 +32123,8 @@ window.BENCHMARK_DATA = {
           147.0615088022672,
           148.79959930976233,
           116.07064092954,
-          184.96533946990968
+          184.96533946990968,
+          113.41003571237836
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -32322,6 +32414,7 @@ window.BENCHMARK_DATA = {
           728,
           728,
           728,
+          808,
           808,
           808,
           808,
@@ -32755,7 +32848,8 @@ window.BENCHMARK_DATA = {
           260.2570914540972,
           271.2471229689462,
           207.6882287343343,
-          329.98386314937045
+          329.98386314937045,
+          215.8185258070628
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -33066,6 +33160,7 @@ window.BENCHMARK_DATA = {
           2136,
           2136,
           2136,
+          1424,
           1424,
           1424,
           1424,
@@ -35223,6 +35318,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 10:47:02 2026 \u002B0100",
         "message": "feat: run a test case for each element of a [ValueFrom] collection (#1207)"
+      },
+      {
+        "sha": "d408c50d76dd70f08fe7880cb105d0394908269e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 12:30:03 2026 \u002B0100",
+        "message": "feat: add a typed IParameterValueProvider\u003CT\u003E and CountValues for .NET 8 and later (#1209)"
       }
     ],
     "labels": [
@@ -35574,7 +35675,8 @@ window.BENCHMARK_DATA = {
       "a198872d",
       "54726e5e",
       "4d4d842b",
-      "5d66f4cb"
+      "5d66f4cb",
+      "d408c50d"
     ],
     "datasets": [
       {
@@ -35929,7 +36031,8 @@ window.BENCHMARK_DATA = {
           282.63570250783647,
           283.5045726980482,
           232.76496158327376,
-          333.9036677678426
+          333.9036677678426,
+          235.55275670687357
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -36258,6 +36361,7 @@ window.BENCHMARK_DATA = {
           1096,
           1096,
           1096,
+          1104,
           1104,
           1104,
           1104,
@@ -36652,7 +36756,8 @@ window.BENCHMARK_DATA = {
           4625.951845804851,
           4861.502250671387,
           3398.8670806884766,
-          4932.899714787801
+          4932.899714787801,
+          3426.946914418538
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -37012,7 +37117,8 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10536,
-          10824
+          10824,
+          10536
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -37375,7 +37481,8 @@ window.BENCHMARK_DATA = {
           6199.067694527762,
           6430.988404846192,
           4545.345425197056,
-          6261.295268758138
+          6261.295268758138,
+          4363.8548093523295
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -37732,6 +37839,7 @@ window.BENCHMARK_DATA = {
           12841,
           12840,
           12841,
+          12840,
           12840,
           12840,
           12840,
@@ -38098,7 +38206,8 @@ window.BENCHMARK_DATA = {
           5699.392581646259,
           6332.255457560222,
           4413.210635884603,
-          5874.009688157302
+          5874.009688157302,
+          4115.169595336914
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -38458,7 +38567,8 @@ window.BENCHMARK_DATA = {
           15754,
           15754,
           15754,
-          15748
+          15748,
+          15754
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -38821,7 +38931,8 @@ window.BENCHMARK_DATA = {
           297.6855579058329,
           301.7336289542062,
           260.37710037231443,
-          345.93113737106324
+          345.93113737106324,
+          252.6244809286935
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -39111,6 +39222,7 @@ window.BENCHMARK_DATA = {
           1088,
           1088,
           1088,
+          1168,
           1168,
           1168,
           1168,
@@ -39544,7 +39656,8 @@ window.BENCHMARK_DATA = {
           880.942702738444,
           919.0974995295206,
           795.663994661967,
-          1048.1860686082107
+          1048.1860686082107,
+          796.4849136988322
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -39855,6 +39968,7 @@ window.BENCHMARK_DATA = {
           3888,
           3888,
           3888,
+          3288,
           3288,
           3288,
           3288,
@@ -42012,6 +42126,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 10:47:02 2026 \u002B0100",
         "message": "feat: run a test case for each element of a [ValueFrom] collection (#1207)"
+      },
+      {
+        "sha": "d408c50d76dd70f08fe7880cb105d0394908269e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 12:30:03 2026 \u002B0100",
+        "message": "feat: add a typed IParameterValueProvider\u003CT\u003E and CountValues for .NET 8 and later (#1209)"
       }
     ],
     "labels": [
@@ -42363,7 +42483,8 @@ window.BENCHMARK_DATA = {
       "a198872d",
       "54726e5e",
       "4d4d842b",
-      "5d66f4cb"
+      "5d66f4cb",
+      "d408c50d"
     ],
     "datasets": [
       {
@@ -42718,7 +42839,8 @@ window.BENCHMARK_DATA = {
           234.0296972433726,
           170.62534011327304,
           299.58658027648926,
-          315.1365588261531
+          315.1365588261531,
+          159.53258833885192
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -43047,6 +43169,7 @@ window.BENCHMARK_DATA = {
           920,
           920,
           920,
+          928,
           928,
           928,
           928,
@@ -43441,7 +43564,8 @@ window.BENCHMARK_DATA = {
           6966.75003521259,
           5582.6451965332035,
           10692.973937988281,
-          8746.309645432691
+          8746.309645432691,
+          5018.527012416294
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -43801,7 +43925,8 @@ window.BENCHMARK_DATA = {
           10568,
           10568,
           10569,
-          10457
+          10457,
+          10568
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -44164,7 +44289,8 @@ window.BENCHMARK_DATA = {
           5123.2986246744795,
           3985.145264943441,
           7678.3709716796875,
-          6501.688185628255
+          6501.688185628255,
+          3560.5709962111255
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -44510,6 +44636,7 @@ window.BENCHMARK_DATA = {
           11688,
           11664,
           11688,
+          11664,
           11664,
           11664,
           11664,
@@ -44887,7 +45014,8 @@ window.BENCHMARK_DATA = {
           4692.338693745931,
           4312.740251668294,
           8083.099208577474,
-          5928.212714640299
+          5928.212714640299,
+          3584.5165514628093
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -45247,7 +45375,8 @@ window.BENCHMARK_DATA = {
           11191,
           11196,
           11196,
-          11191
+          11191,
+          11196
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -45610,7 +45739,8 @@ window.BENCHMARK_DATA = {
           159.91805256207783,
           113.52531782218388,
           161.80364711468036,
-          209.9778081348964
+          209.9778081348964,
+          102.32327501590436
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -45776,6 +45906,7 @@ window.BENCHMARK_DATA = {
           616,
           616,
           616,
+          672,
           672,
           672,
           672,
@@ -46333,7 +46464,8 @@ window.BENCHMARK_DATA = {
           320.37697909673057,
           243.8256015141805,
           399.27225128809613,
-          435.4696212450663
+          435.4696212450663,
+          215.07705272947038
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -46644,6 +46776,7 @@ window.BENCHMARK_DATA = {
           1672,
           1672,
           1672,
+          1464,
           1464,
           1464,
           1464,
@@ -48801,6 +48934,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 10:47:02 2026 \u002B0100",
         "message": "feat: run a test case for each element of a [ValueFrom] collection (#1207)"
+      },
+      {
+        "sha": "d408c50d76dd70f08fe7880cb105d0394908269e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 12:30:03 2026 \u002B0100",
+        "message": "feat: add a typed IParameterValueProvider\u003CT\u003E and CountValues for .NET 8 and later (#1209)"
       }
     ],
     "labels": [
@@ -49152,7 +49291,8 @@ window.BENCHMARK_DATA = {
       "a198872d",
       "54726e5e",
       "4d4d842b",
-      "5d66f4cb"
+      "5d66f4cb",
+      "d408c50d"
     ],
     "datasets": [
       {
@@ -49507,7 +49647,8 @@ window.BENCHMARK_DATA = {
           566.7960626602173,
           435.66869206428527,
           769.7373535792033,
-          767.4499533726619
+          767.4499533726619,
+          392.4852069446019
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -49836,6 +49977,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1792,
           1792,
           1792,
           1792,
@@ -50230,7 +50372,8 @@ window.BENCHMARK_DATA = {
           11586.32958170573,
           9602.242594401041,
           17509.818345289965,
-          14516.831239972797
+          14516.831239972797,
+          8223.962770734515
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -50590,7 +50733,8 @@ window.BENCHMARK_DATA = {
           18504,
           18505,
           18505,
-          17384
+          17384,
+          18505
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -50953,7 +51097,8 @@ window.BENCHMARK_DATA = {
           11472.083653041294,
           9388.884372456869,
           17934.7412109375,
-          14863.750474112374
+          14863.750474112374,
+          8879.483545939127
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -51313,7 +51458,8 @@ window.BENCHMARK_DATA = {
           21528,
           21529,
           21529,
-          21528
+          21528,
+          21529
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -51676,7 +51822,8 @@ window.BENCHMARK_DATA = {
           12503.203946940104,
           10224.318962605794,
           18884.98225097656,
-          15555.248071289063
+          15555.248071289063,
+          9098.565822056362
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -52034,6 +52181,7 @@ window.BENCHMARK_DATA = {
           30785,
           30785,
           30780,
+          30785,
           30785,
           30785,
           30785
@@ -52399,7 +52547,8 @@ window.BENCHMARK_DATA = {
           333.1451137224833,
           271.1949814001719,
           321.22885484695433,
-          443.4469398718614
+          443.4469398718614,
+          241.0643611272176
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -52565,6 +52714,7 @@ window.BENCHMARK_DATA = {
           904,
           904,
           904,
+          960,
           960,
           960,
           960,
@@ -53122,7 +53272,8 @@ window.BENCHMARK_DATA = {
           1214.1083722432454,
           949.6965828577678,
           1320.1790593465169,
-          1563.6076600211006
+          1563.6076600211006,
+          824.5206233433315
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -53433,6 +53584,7 @@ window.BENCHMARK_DATA = {
           4024,
           4024,
           4024,
+          3600,
           3600,
           3600,
           3600,
@@ -55590,6 +55742,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 10:47:02 2026 \u002B0100",
         "message": "feat: run a test case for each element of a [ValueFrom] collection (#1207)"
+      },
+      {
+        "sha": "d408c50d76dd70f08fe7880cb105d0394908269e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 12:30:03 2026 \u002B0100",
+        "message": "feat: add a typed IParameterValueProvider\u003CT\u003E and CountValues for .NET 8 and later (#1209)"
       }
     ],
     "labels": [
@@ -55941,7 +56099,8 @@ window.BENCHMARK_DATA = {
       "a198872d",
       "54726e5e",
       "4d4d842b",
-      "5d66f4cb"
+      "5d66f4cb",
+      "d408c50d"
     ],
     "datasets": [
       {
@@ -56296,7 +56455,8 @@ window.BENCHMARK_DATA = {
           18.395614355802536,
           15.632147647937138,
           17.162837821245194,
-          16.743954865137734
+          16.743954865137734,
+          18.74490414261818
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -56526,6 +56686,7 @@ window.BENCHMARK_DATA = {
           160,
           160,
           160,
+          136,
           136,
           136,
           136,
@@ -57019,7 +57180,8 @@ window.BENCHMARK_DATA = {
           97.83033986886342,
           85.3722642660141,
           91.41746357282003,
-          88.3023031949997
+          88.3023031949997,
+          97.79567728837331
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -57185,6 +57347,7 @@ window.BENCHMARK_DATA = {
           576,
           576,
           576,
+          504,
           504,
           504,
           504,
@@ -57742,7 +57905,8 @@ window.BENCHMARK_DATA = {
           30.58054251273473,
           25.638058596423694,
           27.592655489077934,
-          27.17771479487419
+          27.17771479487419,
+          29.262059020996094
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -57876,6 +58040,7 @@ window.BENCHMARK_DATA = {
           200,
           200,
           200,
+          216,
           216,
           216,
           216,
@@ -58465,7 +58630,8 @@ window.BENCHMARK_DATA = {
           894.3568564732869,
           1348.9176809946696,
           1300.7965671539307,
-          1311.3049255098615
+          1311.3049255098615,
+          1336.3113585154215
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -58626,6 +58792,7 @@ window.BENCHMARK_DATA = {
           2096,
           2096,
           2096,
+          2088,
           2088,
           2088,
           2088,
@@ -59188,7 +59355,8 @@ window.BENCHMARK_DATA = {
           1282.9320802052816,
           1840.062809262957,
           1901.1134534200032,
-          1845.9873282568794
+          1845.9873282568794,
+          1973.5695280347552
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -59349,6 +59517,7 @@ window.BENCHMARK_DATA = {
           5048,
           5048,
           5048,
+          5032,
           5032,
           5032,
           5032,
@@ -59911,7 +60080,8 @@ window.BENCHMARK_DATA = {
           1093.0305679321289,
           1550.883012499128,
           1610.332209777832,
-          1549.0573583749624
+          1549.0573583749624,
+          1664.4525068918863
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -60269,6 +60439,7 @@ window.BENCHMARK_DATA = {
           2755,
           2755,
           2751,
+          2755,
           2755,
           2755,
           2755
@@ -61281,6 +61452,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 10:47:02 2026 \u002B0100",
         "message": "feat: run a test case for each element of a [ValueFrom] collection (#1207)"
+      },
+      {
+        "sha": "d408c50d76dd70f08fe7880cb105d0394908269e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 12:30:03 2026 \u002B0100",
+        "message": "feat: add a typed IParameterValueProvider\u003CT\u003E and CountValues for .NET 8 and later (#1209)"
       }
     ],
     "labels": [
@@ -61449,7 +61626,8 @@ window.BENCHMARK_DATA = {
       "a198872d",
       "54726e5e",
       "4d4d842b",
-      "5d66f4cb"
+      "5d66f4cb",
+      "d408c50d"
     ],
     "datasets": [
       {
@@ -61621,7 +61799,8 @@ window.BENCHMARK_DATA = {
           2278.139511362712,
           1624.5568569728307,
           2472.2561689104355,
-          2414.114212036133
+          2414.114212036133,
+          2199.4194918314615
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -61767,6 +61946,7 @@ window.BENCHMARK_DATA = {
           5264,
           5264,
           5264,
+          5296,
           5296,
           5296,
           5296,
@@ -61978,7 +62158,8 @@ window.BENCHMARK_DATA = {
           2391.6523440224782,
           2021.8823773701986,
           2624.29802949088,
-          2537.3242797851562
+          2537.3242797851562,
+          2293.0669978215146
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -62154,6 +62335,7 @@ window.BENCHMARK_DATA = {
           7385,
           7385,
           7384,
+          7385,
           7385,
           7385
         ],
@@ -62335,7 +62517,8 @@ window.BENCHMARK_DATA = {
           4426.780964152018,
           3441.682627995809,
           4746.89177594866,
-          4621.976737431118
+          4621.976737431118,
+          4399.122450764974
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -62463,6 +62646,7 @@ window.BENCHMARK_DATA = {
           17360,
           17360,
           17360,
+          10920,
           10920,
           10920,
           10920,
@@ -62692,7 +62876,8 @@ window.BENCHMARK_DATA = {
           1427545.3936298077,
           772581.9926382211,
           1446347.135044643,
-          1428996.767857143
+          1428996.767857143,
+          1417427.4556361607
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -62869,7 +63054,8 @@ window.BENCHMARK_DATA = {
           92305,
           92492,
           92270,
-          92233
+          92233,
+          92803
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -63049,7 +63235,8 @@ window.BENCHMARK_DATA = {
           315357.62730189733,
           244193.871875,
           315364.27447916666,
-          318315.73662109376
+          318315.73662109376,
+          311846.7893254207
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -63225,6 +63412,7 @@ window.BENCHMARK_DATA = {
           54382,
           54382,
           54356,
+          54382,
           54382,
           54382
         ],
@@ -63406,7 +63594,8 @@ window.BENCHMARK_DATA = {
           357720.6327427455,
           287452.1885091146,
           357095.47317940847,
-          366496.8427734375
+          366496.8427734375,
+          359098.5850585938
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -63583,7 +63772,8 @@ window.BENCHMARK_DATA = {
           65481,
           65550,
           65879,
-          65397
+          65397,
+          65711
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -64479,6 +64669,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 10:47:02 2026 \u002B0100",
         "message": "feat: run a test case for each element of a [ValueFrom] collection (#1207)"
+      },
+      {
+        "sha": "d408c50d76dd70f08fe7880cb105d0394908269e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 12:30:03 2026 \u002B0100",
+        "message": "feat: add a typed IParameterValueProvider\u003CT\u003E and CountValues for .NET 8 and later (#1209)"
       }
     ],
     "labels": [
@@ -64628,7 +64824,8 @@ window.BENCHMARK_DATA = {
       "a198872d",
       "54726e5e",
       "4d4d842b",
-      "5d66f4cb"
+      "5d66f4cb",
+      "d408c50d"
     ],
     "datasets": [
       {
@@ -64781,7 +64978,8 @@ window.BENCHMARK_DATA = {
           20037.383567301433,
           20432.493739201473,
           16100.176542154948,
-          21648.62686593192
+          21648.62686593192,
+          15760.777995518276
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -64908,6 +65106,7 @@ window.BENCHMARK_DATA = {
           56536,
           56536,
           56536,
+          56544,
           56544,
           56544,
           56544,
@@ -65100,7 +65299,8 @@ window.BENCHMARK_DATA = {
           17788.370471660906,
           18137.566717965263,
           13640.529926845005,
-          18509.303549630302
+          18509.303549630302,
+          13397.901197306315
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -65188,6 +65388,7 @@ window.BENCHMARK_DATA = {
           40688,
           40688,
           40688,
+          40768,
           40768,
           40768,
           40768,
@@ -65419,7 +65620,8 @@ window.BENCHMARK_DATA = {
           63607.53326822917,
           67165.14652913412,
           59794.078125,
-          79498.13780110677
+          79498.13780110677,
+          58294.51167649489
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -65577,7 +65779,8 @@ window.BENCHMARK_DATA = {
           178353,
           178353,
           178352,
-          178353
+          178353,
+          178352
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -65738,7 +65941,8 @@ window.BENCHMARK_DATA = {
           149779.76263020834,
           152125.46678059894,
           109037.66813151042,
-          153557.71439302884
+          153557.71439302884,
+          109442.5732334682
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -65896,7 +66100,8 @@ window.BENCHMARK_DATA = {
           423564,
           423564,
           423563,
-          423825
+          423825,
+          423563
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -66057,7 +66262,8 @@ window.BENCHMARK_DATA = {
           221954.84238978795,
           221283.4066813151,
           140402.07930814303,
-          184293.77584635417
+          184293.77584635417,
+          145290.18962214544
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -66215,7 +66421,8 @@ window.BENCHMARK_DATA = {
           378537,
           378536,
           378536,
-          378514
+          378514,
+          378535
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -66376,7 +66583,8 @@ window.BENCHMARK_DATA = {
           289018.7724283854,
           308005.06005859375,
           217227.62548828125,
-          297250.2811104911
+          297250.2811104911,
+          212398.5614188058
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -66534,7 +66742,8 @@ window.BENCHMARK_DATA = {
           943722,
           943722,
           943740,
-          943883
+          943883,
+          943722
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -67430,6 +67639,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 10:47:02 2026 \u002B0100",
         "message": "feat: run a test case for each element of a [ValueFrom] collection (#1207)"
+      },
+      {
+        "sha": "d408c50d76dd70f08fe7880cb105d0394908269e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 12:30:03 2026 \u002B0100",
+        "message": "feat: add a typed IParameterValueProvider\u003CT\u003E and CountValues for .NET 8 and later (#1209)"
       }
     ],
     "labels": [
@@ -67579,7 +67794,8 @@ window.BENCHMARK_DATA = {
       "a198872d",
       "54726e5e",
       "4d4d842b",
-      "5d66f4cb"
+      "5d66f4cb",
+      "d408c50d"
     ],
     "datasets": [
       {
@@ -67732,7 +67948,8 @@ window.BENCHMARK_DATA = {
           38167.73732096354,
           28013.20867919922,
           49261.54953874861,
-          49980.67682320731
+          49980.67682320731,
+          28475.45301936223
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -67859,6 +68076,7 @@ window.BENCHMARK_DATA = {
           96824,
           96824,
           96824,
+          96832,
           96832,
           96832,
           96832,
@@ -68051,7 +68269,8 @@ window.BENCHMARK_DATA = {
           18828.55464070638,
           15241.851705697867,
           16637.800144740515,
-          25771.947461809432
+          25771.947461809432,
+          15261.664641316731
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -68209,7 +68428,8 @@ window.BENCHMARK_DATA = {
           32640,
           32641,
           32641,
-          32640
+          32640,
+          32641
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -68370,7 +68590,8 @@ window.BENCHMARK_DATA = {
           97828.1753452846,
           74458.06796875,
           96898.94715294472,
-          122734.57643479567
+          122734.57643479567,
+          69635.52603352864
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -68504,6 +68725,7 @@ window.BENCHMARK_DATA = {
           218305,
           218305,
           218304,
+          218305,
           218305,
           218305,
           218305,
@@ -68689,7 +68911,8 @@ window.BENCHMARK_DATA = {
           446006.6573567708,
           393156.32677408855,
           674795.4370814732,
-          565680.9795735677
+          565680.9795735677,
+          352223.7685546875
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -68847,7 +69070,8 @@ window.BENCHMARK_DATA = {
           836449,
           836537,
           836541,
-          724447
+          724447,
+          836537
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -69008,7 +69232,8 @@ window.BENCHMARK_DATA = {
           687950.908342634,
           581025.2093424479,
           1131637.5096354166,
-          885671.9815755208
+          885671.9815755208,
+          538447.500375601
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -69166,7 +69391,8 @@ window.BENCHMARK_DATA = {
           1139621,
           1139699,
           1139704,
-          1139620
+          1139620,
+          1139699
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -69327,7 +69553,8 @@ window.BENCHMARK_DATA = {
           843138.5745442709,
           709377.5244140625,
           1234976.5533854167,
-          1074468.608173077
+          1074468.608173077,
+          609103.9947415865
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -69485,7 +69712,8 @@ window.BENCHMARK_DATA = {
           2194285,
           2194322,
           2194291,
-          2194291
+          2194291,
+          2194323
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -70381,6 +70609,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 10:47:02 2026 \u002B0100",
         "message": "feat: run a test case for each element of a [ValueFrom] collection (#1207)"
+      },
+      {
+        "sha": "d408c50d76dd70f08fe7880cb105d0394908269e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 12:30:03 2026 \u002B0100",
+        "message": "feat: add a typed IParameterValueProvider\u003CT\u003E and CountValues for .NET 8 and later (#1209)"
       }
     ],
     "labels": [
@@ -70530,7 +70764,8 @@ window.BENCHMARK_DATA = {
       "a198872d",
       "54726e5e",
       "4d4d842b",
-      "5d66f4cb"
+      "5d66f4cb",
+      "d408c50d"
     ],
     "datasets": [
       {
@@ -70683,7 +70918,8 @@ window.BENCHMARK_DATA = {
           81621.97190755208,
           84606.60825758714,
           66357.25436197917,
-          83043.70759277344
+          83043.70759277344,
+          111556.42631022136
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -70838,6 +71074,7 @@ window.BENCHMARK_DATA = {
           105745,
           105745,
           105744,
+          105745,
           105745,
           105745,
           105745,
@@ -71002,7 +71239,8 @@ window.BENCHMARK_DATA = {
           49826.423982747394,
           41634.94552815755,
           42353.236324055986,
-          54239.220483398436
+          54239.220483398436,
+          57213.09247639974
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -71160,7 +71398,8 @@ window.BENCHMARK_DATA = {
           121101,
           121097,
           121101,
-          121101
+          121101,
+          121100
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -71321,7 +71560,8 @@ window.BENCHMARK_DATA = {
           1457483.7181919643,
           814646.8229166666,
           1022695.0260416666,
-          1377972.6559244792
+          1377972.6559244792,
+          1368902.8568638393
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -71479,7 +71719,8 @@ window.BENCHMARK_DATA = {
           1048326,
           1048197,
           936305,
-          1048782
+          1048782,
+          1048360
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -71640,7 +71881,8 @@ window.BENCHMARK_DATA = {
           1926707.7193080357,
           1273676.5432291667,
           1402005.5305989583,
-          1974022.4493489584
+          1974022.4493489584,
+          2012007.2569754464
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -71798,7 +72040,8 @@ window.BENCHMARK_DATA = {
           1515916,
           1515778,
           1515860,
-          1515927
+          1515927,
+          1515881
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -71959,7 +72202,8 @@ window.BENCHMARK_DATA = {
           1704860.5110212055,
           1174005.6155348558,
           1231754.8316127232,
-          1761576.9627511161
+          1761576.9627511161,
+          1887164.0424479167
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -72117,7 +72361,8 @@ window.BENCHMARK_DATA = {
           2221384,
           2221354,
           2221424,
-          2221384
+          2221384,
+          2221373
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -72276,7 +72521,8 @@ window.BENCHMARK_DATA = {
           181355.04142878606,
           145410.66892903644,
           136186.70177408855,
-          175467.10846354166
+          175467.10846354166,
+          199233.5396158854
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -72383,6 +72629,7 @@ window.BENCHMARK_DATA = {
           300785,
           300785,
           300785,
+          299545,
           299545,
           299545,
           299545,
@@ -73280,6 +73527,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 10:47:02 2026 \u002B0100",
         "message": "feat: run a test case for each element of a [ValueFrom] collection (#1207)"
+      },
+      {
+        "sha": "d408c50d76dd70f08fe7880cb105d0394908269e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 12:30:03 2026 \u002B0100",
+        "message": "feat: add a typed IParameterValueProvider\u003CT\u003E and CountValues for .NET 8 and later (#1209)"
       }
     ],
     "labels": [
@@ -73421,7 +73674,8 @@ window.BENCHMARK_DATA = {
       "a198872d",
       "54726e5e",
       "4d4d842b",
-      "5d66f4cb"
+      "5d66f4cb",
+      "d408c50d"
     ],
     "datasets": [
       {
@@ -73566,7 +73820,8 @@ window.BENCHMARK_DATA = {
           445.42794666290285,
           349.66124369303384,
           432.9097618716104,
-          451.6681201798575
+          451.6681201798575,
+          432.84123299916587
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -73685,6 +73940,7 @@ window.BENCHMARK_DATA = {
           1544,
           1544,
           1560,
+          1568,
           1568,
           1568,
           1568,
@@ -73869,7 +74125,8 @@ window.BENCHMARK_DATA = {
           269.2155530611674,
           221.487882121404,
           249.227100054423,
-          262.0731978416443
+          262.0731978416443,
+          251.5922806446369
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -73881,6 +74138,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1088,
           1088,
           1088,
           1088,
@@ -74172,7 +74430,8 @@ window.BENCHMARK_DATA = {
           495.86603668757846,
           396.0128749529521,
           465.3590703010559,
-          472.13184623718263
+          472.13184623718263,
+          460.07916955947877
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -74273,6 +74532,7 @@ window.BENCHMARK_DATA = {
           1856,
           1856,
           1856,
+          1784,
           1784,
           1784,
           1784,
@@ -74475,7 +74735,8 @@ window.BENCHMARK_DATA = {
           114152.95489032452,
           71156.56402994791,
           115592.44874790737,
-          114865.65655924479
+          114865.65655924479,
+          114997.88151041667
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -74622,6 +74883,7 @@ window.BENCHMARK_DATA = {
           10009,
           10030,
           10009,
+          10030,
           10030,
           10030,
           10030,
@@ -74778,7 +75040,8 @@ window.BENCHMARK_DATA = {
           7560.5987467084615,
           5680.370449829102,
           7338.159652709961,
-          7617.942568461101
+          7617.942568461101,
+          7416.031535847982
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -74908,6 +75171,7 @@ window.BENCHMARK_DATA = {
           10248,
           10248,
           10416,
+          10248,
           10248,
           10248,
           10248,
@@ -75081,7 +75345,8 @@ window.BENCHMARK_DATA = {
           7554.194944109236,
           5408.676049296061,
           7305.2260335286455,
-          7345.808650716146
+          7345.808650716146,
+          7208.552884783064
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -75228,6 +75493,7 @@ window.BENCHMARK_DATA = {
           11848,
           11854,
           11848,
+          11854,
           11854,
           11854,
           11854,
@@ -76079,6 +76345,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 10:47:02 2026 \u002B0100",
         "message": "feat: run a test case for each element of a [ValueFrom] collection (#1207)"
+      },
+      {
+        "sha": "d408c50d76dd70f08fe7880cb105d0394908269e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 12:30:03 2026 \u002B0100",
+        "message": "feat: add a typed IParameterValueProvider\u003CT\u003E and CountValues for .NET 8 and later (#1209)"
       }
     ],
     "labels": [
@@ -76220,7 +76492,8 @@ window.BENCHMARK_DATA = {
       "a198872d",
       "54726e5e",
       "4d4d842b",
-      "5d66f4cb"
+      "5d66f4cb",
+      "d408c50d"
     ],
     "datasets": [
       {
@@ -76365,7 +76638,8 @@ window.BENCHMARK_DATA = {
           1583.0209605353218,
           1292.8827018737793,
           1562.048517481486,
-          1646.9147624969482
+          1646.9147624969482,
+          1588.7181549072266
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -76484,6 +76758,7 @@ window.BENCHMARK_DATA = {
           4016,
           4016,
           4032,
+          4040,
           4040,
           4040,
           4040,
@@ -76668,7 +76943,8 @@ window.BENCHMARK_DATA = {
           956.7710301081339,
           795.6018678029378,
           948.1360900218671,
-          932.5785879770915
+          932.5785879770915,
+          926.5908696101262
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -76680,6 +76956,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2960,
           2960,
           2960,
           2960,
@@ -76971,7 +77248,8 @@ window.BENCHMARK_DATA = {
           3277.6270100911456,
           2647.3060473124187,
           3108.392719541277,
-          3079.2122865404403
+          3079.2122865404403,
+          3015.369506581624
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -77072,6 +77350,7 @@ window.BENCHMARK_DATA = {
           8672,
           8672,
           8672,
+          8600,
           8600,
           8600,
           8600,
@@ -77274,7 +77553,8 @@ window.BENCHMARK_DATA = {
           130496.09708658855,
           81546.82494303385,
           143503.74497070312,
-          130520.21237792968
+          130520.21237792968,
+          129343.11679311898
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -77423,6 +77703,7 @@ window.BENCHMARK_DATA = {
           25108,
           25115,
           25114,
+          25115,
           25115,
           25115
         ],
@@ -77577,7 +77858,8 @@ window.BENCHMARK_DATA = {
           23560.593167114257,
           17206.557990440957,
           22151.8590230306,
-          23271.221948242186
+          23271.221948242186,
+          21872.175421578544
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -77724,6 +78006,7 @@ window.BENCHMARK_DATA = {
           23480,
           23481,
           23480,
+          23481,
           23481,
           23481,
           23481,
@@ -77880,7 +78163,8 @@ window.BENCHMARK_DATA = {
           28479.90484183175,
           19755.361220296225,
           26906.121321614584,
-          27952.2990234375
+          27952.2990234375,
+          26838.7885155311
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -78027,6 +78311,7 @@ window.BENCHMARK_DATA = {
           55213,
           55216,
           55213,
+          55216,
           55216,
           55216,
           55216,
@@ -78878,6 +79163,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 10:47:02 2026 \u002B0100",
         "message": "feat: run a test case for each element of a [ValueFrom] collection (#1207)"
+      },
+      {
+        "sha": "d408c50d76dd70f08fe7880cb105d0394908269e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 12:30:03 2026 \u002B0100",
+        "message": "feat: add a typed IParameterValueProvider\u003CT\u003E and CountValues for .NET 8 and later (#1209)"
       }
     ],
     "labels": [
@@ -79019,7 +79310,8 @@ window.BENCHMARK_DATA = {
       "a198872d",
       "54726e5e",
       "4d4d842b",
-      "5d66f4cb"
+      "5d66f4cb",
+      "d408c50d"
     ],
     "datasets": [
       {
@@ -79164,7 +79456,8 @@ window.BENCHMARK_DATA = {
           129717.6105782645,
           100780.96424967448,
           123675.62182617188,
-          135013.25768229167
+          135013.25768229167,
+          127985.03900615986
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -79304,6 +79597,7 @@ window.BENCHMARK_DATA = {
           273321,
           273321,
           273320,
+          273321,
           273321,
           273321,
           273321,
@@ -79467,7 +79761,8 @@ window.BENCHMARK_DATA = {
           80927.54867117746,
           66260.28015950522,
           80018.3664376395,
-          77026.04948542669
+          77026.04948542669,
+          78400.19607747396
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -79614,6 +79909,7 @@ window.BENCHMARK_DATA = {
           208881,
           208883,
           208881,
+          208883,
           208883,
           208883,
           208883,
@@ -79770,7 +80066,8 @@ window.BENCHMARK_DATA = {
           316208.72705078125,
           256219.15470377603,
           293989.35682896205,
-          292969.96858723956
+          292969.96858723956,
+          293383.89241536456
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -79916,6 +80213,7 @@ window.BENCHMARK_DATA = {
           707725,
           707721,
           707721,
+          707722,
           707722,
           707722,
           707722,
@@ -80073,7 +80371,8 @@ window.BENCHMARK_DATA = {
           1668861.7389573317,
           1151269.96875,
           1486621.2872395834,
-          1608851.2791666666
+          1608851.2791666666,
+          1467336.8617466518
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -80222,6 +80521,7 @@ window.BENCHMARK_DATA = {
           1692567,
           1692680,
           1692673,
+          1692680,
           1692680,
           1692680
         ],
@@ -80376,7 +80676,8 @@ window.BENCHMARK_DATA = {
           1794805.864388021,
           1339517.3051757812,
           1627824.8203125,
-          1731430.1934988839
+          1731430.1934988839,
+          1578983.1443684895
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -80523,6 +80824,7 @@ window.BENCHMARK_DATA = {
           1468807,
           1468915,
           1468807,
+          1468916,
           1468916,
           1468916,
           1468916,
@@ -80679,7 +80981,8 @@ window.BENCHMARK_DATA = {
           2947991.8255208335,
           2163849.7018229165,
           2774146.1802083333,
-          2863175.447005208
+          2863175.447005208,
+          2753242.781510417
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -80826,6 +81129,7 @@ window.BENCHMARK_DATA = {
           4803180,
           4803387,
           4803187,
+          4803387,
           4803387,
           4803387,
           4803387,
@@ -81473,6 +81777,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 10:47:02 2026 \u002B0100",
         "message": "feat: run a test case for each element of a [ValueFrom] collection (#1207)"
+      },
+      {
+        "sha": "d408c50d76dd70f08fe7880cb105d0394908269e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 12:30:03 2026 \u002B0100",
+        "message": "feat: add a typed IParameterValueProvider\u003CT\u003E and CountValues for .NET 8 and later (#1209)"
       }
     ],
     "labels": [
@@ -81580,7 +81890,8 @@ window.BENCHMARK_DATA = {
       "a198872d",
       "54726e5e",
       "4d4d842b",
-      "5d66f4cb"
+      "5d66f4cb",
+      "d408c50d"
     ],
     "datasets": [
       {
@@ -81691,7 +82002,8 @@ window.BENCHMARK_DATA = {
           339.96427532831825,
           230.3259431997935,
           223.6934683005015,
-          187.04115988658026
+          187.04115988658026,
+          308.57999458312986
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -81776,6 +82088,7 @@ window.BENCHMARK_DATA = {
           1024,
           1024,
           1024,
+          1032,
           1032,
           1032,
           1032,
@@ -81926,7 +82239,8 @@ window.BENCHMARK_DATA = {
           407.3378846461956,
           308.5254279772441,
           280.3621812184652,
-          250.04189433370317
+          250.04189433370317,
+          415.8337116241455
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -81938,6 +82252,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1616,
           1616,
           1616,
           1616,
@@ -82161,7 +82476,8 @@ window.BENCHMARK_DATA = {
           807.9785495904775,
           564.2365407943726,
           476.695893796285,
-          496.39137682547937
+          496.39137682547937,
+          718.2860243661063
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -82228,6 +82544,7 @@ window.BENCHMARK_DATA = {
           4464,
           4464,
           4464,
+          2632,
           2632,
           2632,
           2632,
@@ -82396,7 +82713,8 @@ window.BENCHMARK_DATA = {
           334573.42434895836,
           99446.45975748698,
           97639.94825846354,
-          95791.96772460938
+          95791.96772460938,
+          121239.78190104167
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -82512,7 +82830,8 @@ window.BENCHMARK_DATA = {
           23441,
           23313,
           23312,
-          23313
+          23313,
+          23307
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -82631,7 +82950,8 @@ window.BENCHMARK_DATA = {
           15940.615729195732,
           8757.36458943685,
           7599.735504150391,
-          7471.46456451416
+          7471.46456451416,
+          10861.058834838866
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -82747,7 +83067,8 @@ window.BENCHMARK_DATA = {
           19554,
           19742,
           19553,
-          19544
+          19544,
+          19515
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -82866,7 +83187,8 @@ window.BENCHMARK_DATA = {
           11571.648487345377,
           6256.634738922119,
           5480.488143920898,
-          5335.871572875976
+          5335.871572875976,
+          7063.7693276038535
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -82982,7 +83304,8 @@ window.BENCHMARK_DATA = {
           14444,
           14332,
           14332,
-          14332
+          14332,
+          14325
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -83626,6 +83949,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 10:47:02 2026 \u002B0100",
         "message": "feat: run a test case for each element of a [ValueFrom] collection (#1207)"
+      },
+      {
+        "sha": "d408c50d76dd70f08fe7880cb105d0394908269e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 12:30:03 2026 \u002B0100",
+        "message": "feat: add a typed IParameterValueProvider\u003CT\u003E and CountValues for .NET 8 and later (#1209)"
       }
     ],
     "labels": [
@@ -83733,7 +84062,8 @@ window.BENCHMARK_DATA = {
       "a198872d",
       "54726e5e",
       "4d4d842b",
-      "5d66f4cb"
+      "5d66f4cb",
+      "d408c50d"
     ],
     "datasets": [
       {
@@ -83844,7 +84174,8 @@ window.BENCHMARK_DATA = {
           1590.0744887034098,
           1049.179167475019,
           937.6791902688833,
-          972.1620887120565
+          972.1620887120565,
+          1260.0273223876952
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -83929,6 +84260,7 @@ window.BENCHMARK_DATA = {
           3040,
           3040,
           3040,
+          3048,
           3048,
           3048,
           3048,
@@ -84079,7 +84411,8 @@ window.BENCHMARK_DATA = {
           1435.5511455535889,
           993.8054933547974,
           892.8854554494222,
-          894.1440078190395
+          894.1440078190395,
+          1264.167418553279
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -84091,6 +84424,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          3488,
           3488,
           3488,
           3488,
@@ -84314,7 +84648,8 @@ window.BENCHMARK_DATA = {
           4423.4466860453285,
           2933.245678828313,
           2628.8874827067057,
-          2713.47684941973
+          2713.47684941973,
+          3693.505153910319
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -84381,6 +84716,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10536,
+          9440,
           9440,
           9440,
           9440,
@@ -84549,7 +84885,8 @@ window.BENCHMARK_DATA = {
           375112.9805989583,
           124146.84796549479,
           111366.00641276041,
-          119092.21176382211
+          119092.21176382211,
+          150509.8813964844
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -84665,7 +85002,8 @@ window.BENCHMARK_DATA = {
           41315,
           41152,
           41152,
-          41151
+          41151,
+          41143
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -84784,7 +85122,8 @@ window.BENCHMARK_DATA = {
           28011.633481706893,
           15853.338620503744,
           13769.254891967774,
-          14704.289943695068
+          14704.289943695068,
+          18347.946232722355
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -84900,7 +85239,8 @@ window.BENCHMARK_DATA = {
           30101,
           31330,
           30095,
-          30095
+          30095,
+          30082
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -85019,7 +85359,8 @@ window.BENCHMARK_DATA = {
           43814.76960972377,
           25997.553505452473,
           23106.81537068685,
-          24625.98387967623
+          24625.98387967623,
+          28282.299959309898
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -85135,7 +85476,8 @@ window.BENCHMARK_DATA = {
           60607,
           60496,
           60496,
-          60496
+          60496,
+          60493
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -85779,6 +86121,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 10:47:02 2026 \u002B0100",
         "message": "feat: run a test case for each element of a [ValueFrom] collection (#1207)"
+      },
+      {
+        "sha": "d408c50d76dd70f08fe7880cb105d0394908269e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 12:30:03 2026 \u002B0100",
+        "message": "feat: add a typed IParameterValueProvider\u003CT\u003E and CountValues for .NET 8 and later (#1209)"
       }
     ],
     "labels": [
@@ -85886,7 +86234,8 @@ window.BENCHMARK_DATA = {
       "a198872d",
       "54726e5e",
       "4d4d842b",
-      "5d66f4cb"
+      "5d66f4cb",
+      "d408c50d"
     ],
     "datasets": [
       {
@@ -85997,7 +86346,8 @@ window.BENCHMARK_DATA = {
           139282.4442983774,
           89560.20638602121,
           86368.10342203776,
-          84836.41487630208
+          84836.41487630208,
+          110494.13515799386
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -86108,6 +86458,7 @@ window.BENCHMARK_DATA = {
           224809,
           224809,
           224808,
+          224809,
           224809,
           224809,
           224809,
@@ -86232,7 +86583,8 @@ window.BENCHMARK_DATA = {
           110836.64212740384,
           76875.88005719866,
           72073.59190955528,
-          68728.09055582683
+          68728.09055582683,
+          104989.49969075521
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -86348,6 +86700,7 @@ window.BENCHMARK_DATA = {
           209409,
           209408,
           209408,
+          209409,
           209409
         ],
         "borderColor": "#E84393",
@@ -86467,7 +86820,8 @@ window.BENCHMARK_DATA = {
           401535.26666666666,
           246009.6067082332,
           244704.54908970423,
-          223176.31032151444
+          223176.31032151444,
+          307246.0098958333
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -86583,7 +86937,8 @@ window.BENCHMARK_DATA = {
           653538,
           653538,
           653537,
-          653536
+          653536,
+          653538
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -86702,7 +87057,8 @@ window.BENCHMARK_DATA = {
           4268430.189002404,
           2366444.5498798075,
           2286747.564322917,
-          2245397.5830729166
+          2245397.5830729166,
+          2504737.884375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -86818,7 +87174,8 @@ window.BENCHMARK_DATA = {
           1936589,
           1936409,
           1936394,
-          1936410
+          1936410,
+          1936120
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -86937,7 +87294,8 @@ window.BENCHMARK_DATA = {
           1244166.105078125,
           803024.9552083333,
           706079.1450892857,
-          678482.0901367187
+          678482.0901367187,
+          771106.1787109375
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -87053,7 +87411,8 @@ window.BENCHMARK_DATA = {
           1119153,
           1231478,
           1118922,
-          1119115
+          1119115,
+          1117064
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -87172,7 +87531,8 @@ window.BENCHMARK_DATA = {
           3921561.713020833,
           2551779.4697916666,
           2721981.9604166667,
-          2347996.7955729165
+          2347996.7955729165,
+          3041395.2604166665
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -87288,7 +87648,8 @@ window.BENCHMARK_DATA = {
           5051850,
           5051791,
           5051810,
-          5051794
+          5051794,
+          5051646
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -87932,6 +88293,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 29 10:47:02 2026 \u002B0100",
         "message": "feat: run a test case for each element of a [ValueFrom] collection (#1207)"
+      },
+      {
+        "sha": "d408c50d76dd70f08fe7880cb105d0394908269e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Nov 29 12:30:03 2026 \u002B0100",
+        "message": "feat: add a typed IParameterValueProvider\u003CT\u003E and CountValues for .NET 8 and later (#1209)"
       }
     ],
     "labels": [
@@ -88039,7 +88406,8 @@ window.BENCHMARK_DATA = {
       "a198872d",
       "54726e5e",
       "4d4d842b",
-      "5d66f4cb"
+      "5d66f4cb",
+      "d408c50d"
     ],
     "datasets": [
       {
@@ -88150,7 +88518,8 @@ window.BENCHMARK_DATA = {
           2756.4536200932093,
           2828.433115641276,
           2043.020075389317,
-          3160.7373123168945
+          3160.7373123168945,
+          2577.663488705953
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -88235,6 +88604,7 @@ window.BENCHMARK_DATA = {
           2288,
           2288,
           2288,
+          2296,
           2296,
           2296,
           2296,
@@ -88385,7 +88755,8 @@ window.BENCHMARK_DATA = {
           2473.810198465983,
           2335.044876371111,
           1920.409247618455,
-          2537.4059794108075
+          2537.4059794108075,
+          2343.4038677215576
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -88397,6 +88768,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2288,
           2288,
           2288,
           2288,
@@ -88620,7 +88992,8 @@ window.BENCHMARK_DATA = {
           2890.03920173645,
           3040.3722250802175,
           2203.2429275512695,
-          2995.121376855033
+          2995.121376855033,
+          2761.059196618887
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -88687,6 +89060,7 @@ window.BENCHMARK_DATA = {
           3344,
           3344,
           3344,
+          2912,
           2912,
           2912,
           2912,
@@ -88855,7 +89229,8 @@ window.BENCHMARK_DATA = {
           10135.57400004069,
           10019.781143188477,
           7593.473311288016,
-          10762.623340061733
+          10762.623340061733,
+          9688.516283475436
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -88926,6 +89301,7 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11049,
+          11048,
           11048,
           11048,
           11048,
@@ -89090,7 +89466,8 @@ window.BENCHMARK_DATA = {
           9073.624447631835,
           9164.441672188896,
           6750.313519111047,
-          10057.817667643229
+          10057.817667643229,
+          8457.06939462515
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -89206,7 +89583,8 @@ window.BENCHMARK_DATA = {
           14633,
           14632,
           14633,
-          14632
+          14632,
+          14633
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -89325,7 +89703,8 @@ window.BENCHMARK_DATA = {
           9184.2230662028,
           9498.751722208659,
           7112.320274861654,
-          10379.291217258999
+          10379.291217258999,
+          8770.728440348308
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -89441,7 +89820,8 @@ window.BENCHMARK_DATA = {
           14620,
           14614,
           14620,
-          14614
+          14614,
+          14620
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
