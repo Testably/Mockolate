@@ -785,6 +785,159 @@ public sealed partial class AutoMockRowTests
 			.WithMessage("The member 'Numbers' of 'Mockolate.TUnit.Tests.AutoMockRowTests' returned 3 values for the [ValueFrom] parameter 'value', but none when the test cases were created.");
 	}
 
+	[Test]
+	public async Task GetCases_ShouldReturnTheElementsOfEachCollection()
+	{
+		AutoMockRow.GetCases(GetParameters(nameof(FromValuesAndCollection)), 0, out _, out object?[]?[] elements);
+
+		await That(elements[0]).IsEqualTo(new object?[] { 1, 3, });
+		await That(elements[1]).IsEqualTo(new object?[] { 7, 8, 9, });
+		await That(elements[2]).IsNull().Because("the parameter is created and has no collection");
+	}
+
+	[Test]
+	public async Task GetCases_WithElementsThatAreNotSimpleValues_ShouldHideThemFromTheNames()
+	{
+		AutoMockRow.GetCases(GetParameters(nameof(FromComparables)), 0, out _, out object?[]?[] elements);
+		string?[]?[] values = AutoMockRow.FormatValues(elements, FormatValue);
+
+		await That(values[0]).IsEqualTo(["1", null,])
+			.Because("formatting a class could run user code before the test starts");
+	}
+
+	[Test]
+	public async Task GetCases_WithoutSimpleElements_ShouldNotReadTheCollectionAgain()
+	{
+		AutoMockRow.GetCases(GetParameters(nameof(FromVersionsWithThrowingSecondRead)), 0, out int[] counts, out object?[]?[] elements);
+
+		await That(counts).IsEqualTo([2,]);
+		await That(elements[0]).HasCount(2).Because("a second read would have thrown and discarded the elements");
+	}
+
+	[Test]
+	public async Task GetCases_WhenTheSecondReadReturnsOtherValues_ShouldNotShowTheChangedElements()
+	{
+		AutoMockRow.GetCases(GetParameters(nameof(FromSecondReadChanged)), 0, out int[] counts, out object?[]?[] elements);
+		string?[]?[] values = AutoMockRow.FormatValues(elements, FormatValue);
+
+		await That(counts).IsEqualTo([3,]);
+		await That(values[0]).IsEqualTo(["1", null, "3",])
+			.Because("the name of the test case would differ between discovery and execution");
+	}
+
+	[Test]
+	[Arguments(nameof(FromSecondReadThrowing))]
+	[Arguments(nameof(FromSecondReadNull))]
+	[Arguments(nameof(FromSecondReadShorter))]
+	public async Task GetCases_WhenTheSecondReadDoesNotReturnAsManyElements_ShouldReturnNoElements(string methodName)
+	{
+		AutoMockRow.GetCases(GetParameters(methodName), 0, out int[] counts, out object?[]?[] elements);
+
+		await That(counts).IsEqualTo([2,]).Because("the test cases are counted from the first read");
+		await That(elements[0]).IsNull().Because("no element can be shown as stable");
+	}
+#if NET8_0_OR_GREATER
+
+	[Test]
+	public async Task GetCases_WithCountValuesThatDelegatesToTheDefault_ShouldReturnTheCountedElements()
+	{
+		AutoMockRow.GetCases(GetParameters(nameof(FromDelegatingCount)), 0, out int[] counts, out object?[]?[] elements);
+
+		await That(counts).IsEqualTo([2,]);
+		await That(elements[0]).IsEqualTo(new object?[] { 4, 6, });
+	}
+
+	[Test]
+	public async Task GetCases_WithCountValuesThatCountsOtherThanTheElements_ShouldReturnNoElements()
+	{
+		AutoMockRow.GetCases(GetParameters(nameof(FromMiscounting)), 0, out int[] counts, out object?[]?[] elements);
+
+		await That(counts).IsEqualTo([3,]);
+		await That(elements[0]).IsNull().Because("a test case without an element would get the value of another index");
+	}
+
+	[Test]
+	public async Task GetCases_WithCountValuesThatDoesNotProvideTheValues_ShouldReturnNoElements()
+	{
+		AutoMockRow.GetCases(GetParameters(nameof(FromCountingProvider)), 0, out int[] counts, out object?[]?[] elements);
+
+		await That(counts).IsEqualTo([3,]);
+		await That(elements[0]).IsNull();
+	}
+#endif
+
+	[Test]
+	public async Task FormatValues_WhenElementsShareAFormattedValue_ShouldShowNeitherOfThem()
+	{
+		string?[]?[] values = AutoMockRow.FormatValues([[1, "1", 2,],], FormatValue);
+
+		await That(values[0]).IsEqualTo([null, null, "2",])
+			.Because("the names of the test cases must be unique");
+	}
+
+	[Test]
+	public async Task FormatValues_WithoutElementsOfAParameter_ShouldReturnNoValuesForIt()
+	{
+		string?[]?[] values = AutoMockRow.FormatValues([null, [7,],], FormatValue);
+
+		await That(values[0]).IsNull();
+		await That(values[1]).IsEqualTo(["7",]);
+	}
+
+	[Test]
+	public async Task FormatValues_WithAnUnstableElement_ShouldNotFormatIt()
+	{
+		AutoMockRow.GetCases(GetParameters(nameof(FromSecondReadChanged)), 0, out _, out object?[]?[] elements);
+		List<object?> formatted = [];
+
+		AutoMockRow.FormatValues(elements, value =>
+		{
+			formatted.Add(value);
+			return FormatValue(value);
+		});
+
+		await That(formatted).IsEqualTo([1, 3,]);
+	}
+
+	[Test]
+	public async Task GetDisplayName_WithArgumentsDisplayName_ShouldShowItInPlaceOfTheArguments()
+	{
+		string name = AutoMockRow.GetDisplayName("Test", "custom", [3,], GetParameters(nameof(FromValuesAndCollection)),
+			[0, 1, 0,], [0, 3, 0,], [null, ["7", "8", "9",], null,], value => $"<{value}>");
+
+		await That(name).IsEqualTo("Test(custom, value: 8)");
+	}
+
+	[Test]
+	public async Task GetDisplayName_WithValues_ShouldShowTheValueOfTheElement()
+	{
+		string name = AutoMockRow.GetDisplayName("Test", null, [3,], GetParameters(nameof(FromValuesAndCollection)),
+			[0, 1, 0,], [0, 3, 0,], [null, ["7", "8", "9",], null,], value => $"<{value}>");
+
+		await That(name).IsEqualTo("Test(<3>, value: 8)");
+	}
+
+	[Test]
+	public async Task GetDisplayName_WithoutValueOfTheElement_ShouldShowItsIndex()
+	{
+		string name = AutoMockRow.GetDisplayName("Test", null, [3,], GetParameters(nameof(FromValuesAndCollection)),
+			[0, 1, 0,], [0, 3, 0,], [null, ["7", null, "9",], null,], value => $"<{value}>");
+
+		await That(name).IsEqualTo("Test(<3>, value: Numbers[1])");
+	}
+
+	[Test]
+	public async Task GetDisplayName_WithoutValuesOfAValueProvider_ShouldShowTheIndexAfterTheNameOfTheAttribute()
+	{
+		string name = AutoMockRow.GetDisplayName("Test", null, [], GetParameters(nameof(FromProviderCollection)),
+			[2,], [3,]);
+
+		await That(name).IsEqualTo("Test(value: OneOf[2])");
+	}
+
+	private static string FormatValue(object? value)
+		=> value?.ToString() ?? "null";
+
 	private static string[] Format(int[][] cases)
 		=> Array.ConvertAll(cases, positions => string.Join(",", positions));
 
@@ -974,6 +1127,58 @@ public sealed partial class AutoMockRowTests
 	{
 	}
 
+	private static void FromComparables([ValueFrom(nameof(Comparables))] IComparable value)
+	{
+	}
+
+	private static void FromSecondReadChanged([SecondRead(new[] { 1, 2, 3, }, new[] { 1, 5, 3, })] int value)
+	{
+	}
+
+	private static void FromSecondReadNull([SecondRead(new[] { 1, 2, }, null)] int value)
+	{
+	}
+
+	private static void FromSecondReadShorter([SecondRead(new[] { 1, 2, }, new[] { 1, })] int value)
+	{
+	}
+
+	private static void FromSecondReadThrowing([ThrowingSecondRead] int value)
+	{
+	}
+
+	private static void FromVersionsWithThrowingSecondRead([ThrowingSecondReadOfVersions] Version value)
+	{
+	}
+
+	private static IComparable[] Comparables => [1, new Version(2, 0),];
+
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class ThrowingSecondReadOfVersionsAttribute : Attribute, IParameterValueProvider
+	{
+		private int _reads;
+
+		public object? ProvideValue(ParameterValueContext context)
+			=> ++_reads == 1 ? new[] { new Version(1, 0), new Version(2, 0), } : throw new InvalidOperationException("second read failed");
+	}
+
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class SecondReadAttribute(int[] first, int[]? second) : Attribute, IParameterValueProvider
+	{
+		private int _reads;
+
+		public object? ProvideValue(ParameterValueContext context) => ++_reads == 1 ? first : second;
+	}
+
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class ThrowingSecondReadAttribute : Attribute, IParameterValueProvider
+	{
+		private int _reads;
+
+		public object? ProvideValue(ParameterValueContext context)
+			=> ++_reads == 1 ? new[] { 1, 2, } : throw new InvalidOperationException("second read failed");
+	}
+
 	private static int[]? NullNumbers => null;
 
 	private static int[] SingleNumber => [42,];
@@ -1039,6 +1244,23 @@ public sealed partial class AutoMockRowTests
 
 	private static void FromTypedEnumerableProviderWithOpenGenericDeclaration([NumbersAsLists] int value)
 	{
+	}
+
+	private static void FromDelegatingCount([DelegatingCount(0)] int value)
+	{
+	}
+
+	private static void FromMiscounting([DelegatingCount(1)] int value)
+	{
+	}
+
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class DelegatingCountAttribute(int extra) : Attribute, IParameterValueProvider
+	{
+		public object? ProvideValue(ParameterValueContext context) => new[] { 4, 6, };
+
+		public int? CountValues(ParameterValueContext context)
+			=> Mockolate.Internals.ParameterValueCounter.CountValues(this, context) + extra;
 	}
 
 	/// <summary>
