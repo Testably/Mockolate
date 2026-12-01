@@ -541,16 +541,19 @@ internal static partial class SourceTemplates
 		                              			return null;
 		                              		}
 
-		                              #if MOCKOLATE_NUNIT || MOCKOLATE_MSTEST
+		                              #if MOCKOLATE_NUNIT || MOCKOLATE_MSTEST || MOCKOLATE_TUNIT
 		                              		/// <summary>
-		                              		///     The name of a test case. It contains the given arguments and, for a parameter whose value provider or
-		                              		///     <see cref="ValueFromParameterAttribute" /> member returns a collection, the index of its element, but no created
-		                              		///     value, because formatting a mock would call its members before the test starts.
+		                              		///     The name of a test case. It contains the given arguments, or the <paramref name="argumentsDisplayName" />
+		                              		///     in their place, and, for a parameter whose value provider or <see cref="ValueFromParameterAttribute" /> member
+		                              		///     returns a collection, the index of its element, but no created value, because formatting a mock would call
+		                              		///     its members before the test starts.
 		                              		/// </summary>
-		                              		public static string GetDisplayName(string name, object?[] arguments,
-		                              			global::System.Reflection.ParameterInfo[] parameters, int[]? positions, int[]? counts)
+		                              		public static string GetDisplayName(string name, string? argumentsDisplayName, object?[] arguments,
+		                              			global::System.Reflection.ParameterInfo?[] parameters, int[]? positions, int[]? counts)
 		                              		{
-		                              			global::System.Collections.Generic.List<string> items = new(global::System.Array.ConvertAll(arguments, FormatValue));
+		                              			global::System.Collections.Generic.List<string> items = argumentsDisplayName is null
+		                              				? new(global::System.Array.ConvertAll(arguments, FormatValue))
+		                              				: new() { argumentsDisplayName, };
 		                              			for (int index = arguments.Length; positions is not null && counts is not null && index < parameters.Length; index++)
 		                              			{
 		                              				// Only a parameter with a counted collection has a positive count, so it has a single value source.
@@ -560,7 +563,7 @@ internal static partial class SourceTemplates
 		                              				}
 
 		                              				string source;
-		                              				object? valueSource = GetValueSource(parameters[index]);
+		                              				object? valueSource = GetValueSource(parameters[index]!);
 		                              				if (valueSource is ValueFromParameterAttribute valueFrom)
 		                              				{
 		                              					source = valueFrom.MemberName;
@@ -575,7 +578,7 @@ internal static partial class SourceTemplates
 		                              					}
 		                              				}
 
-		                              				items.Add($"{parameters[index].Name}: {source}[{positions[index]}]");
+		                              				items.Add($"{parameters[index]!.Name}: {source}[{positions[index]}]");
 		                              			}
 
 		                              			return items.Count == 0 ? name : $"{name}({string.Join(", ", items)})";

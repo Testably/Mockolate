@@ -13,12 +13,13 @@ public sealed partial class XunitRunnerTests
 	public async Task ShouldRunTheTheoriesWithTheArguments()
 	{
 		List<string> passed = [];
+		List<string> skipped = [];
 		List<string> problems = [];
 		TaskCompletionSource<bool> finished = new(TaskCreationOptions.RunContinuationsAsynchronously);
 		AssemblyRunner runner = AssemblyRunner.WithoutAppDomain(typeof(XunitRunnerTests).Assembly.Location);
 		runner.OnTestPassed = info => Add(passed, info.TestDisplayName);
 		runner.OnTestFailed = info => Add(problems, $"failed {info.TestDisplayName}: {info.ExceptionMessage}");
-		runner.OnTestSkipped = info => Add(problems, $"skipped {info.TestDisplayName}: {info.SkipReason}");
+		runner.OnTestSkipped = info => Add(skipped, $"{info.TestDisplayName.Split('(')[0]}: {info.SkipReason}");
 		runner.OnErrorMessage = info => Add(problems, $"error {info.ExceptionType}: {info.ExceptionMessage}");
 		runner.OnExecutionComplete = _ => finished.TrySetResult(true);
 		runner.Start(new AssemblyRunnerStartOptions { TypesToRun = [typeof(XunitTheories).FullName!,], });
@@ -48,6 +49,9 @@ public sealed partial class XunitRunnerTests
 		await That(hasFinished).IsTrue().Because("the xUnit runner must finish within a minute");
 
 		await That(problems).IsEmpty();
+		await That(skipped).IsEqualTo([
+			"Mockolate.Xunit2.Tests.XunitTheories.Skip_ShouldSkipTheTestCase: The attribute skips it.",
+		]);
 		await That(passed).Contains(
 			"Mockolate.Xunit2.Tests.XunitTheories.DisplayName_ShouldNotReadTheProperties(stock: Mockolate.Frameworks.TestHelpers.Domain.IChocolateStock mock)");
 		await That(passed.Select(name => name.Split('(')[0])).IsEqualTo([
