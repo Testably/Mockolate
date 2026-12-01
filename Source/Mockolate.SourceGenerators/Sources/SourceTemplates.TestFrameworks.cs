@@ -212,11 +212,28 @@ internal static partial class SourceTemplates
 		                              		/// </summary>
 		                              		public static int[][] GetCases(global::System.Reflection.ParameterInfo?[] parameters, int givenCount,
 		                              			out int[] counts)
+		                              			=> GetCases(parameters, givenCount, false, out counts, out _);
+
+		                              		/// <summary>
+		                              		///     Like <see cref="GetCases(global::System.Reflection.ParameterInfo[], int, out int[])" />, with the
+		                              		///     <paramref name="elements" /> of the collections that were read to count them, for the names of the test
+		                              		///     cases. An element that is not the same in a second read is replaced by <see cref="UnstableElement" />, and
+		                              		///     the elements are <see langword="null" /> for a parameter whose collection was counted without reading it.
+		                              		/// </summary>
+		                              		public static int[][] GetCases(global::System.Reflection.ParameterInfo?[] parameters, int givenCount,
+		                              			out int[] counts, out object?[]?[] elements)
+		                              			=> GetCases(parameters, givenCount, true, out counts, out elements);
+
+		                              		private static int[][] GetCases(global::System.Reflection.ParameterInfo?[] parameters, int givenCount,
+		                              			bool readElements, out int[] counts, out object?[]?[] elements)
 		                              		{
 		                              			counts = new int[parameters.Length];
+		                              			elements = new object?[]?[parameters.Length];
 		                              			for (int index = 0; index < parameters.Length; index++)
 		                              			{
-		                              				counts[index] = index >= givenCount && parameters[index] is { } parameter ? GetValueCount(parameter) : 0;
+		                              				counts[index] = index >= givenCount && parameters[index] is { } parameter
+		                              					? GetValueCount(parameter, readElements, out elements[index])
+		                              					: 0;
 		                              			}
 
 		                              			global::System.Collections.Generic.List<int[]> cases = new();
@@ -248,10 +265,14 @@ internal static partial class SourceTemplates
 		                              		///     reports why the collection cannot be read otherwise. A value provider counts its values with its
 		                              		///     <c>CountValues</c> on .NET 8 or later, and like its default implementation otherwise. A parameter of a type
 		                              		///     parameter of the test method takes one value, because it may take the collection once the test framework
-		                              		///     constructs the method.
+		                              		///     constructs the method. With <paramref name="readElements" />, the <paramref name="elements" /> are the
+		                              		///     counted elements, if they were read, prepared for the names of the test cases by
+		                              		///     <see cref="KeepStableElements" />.
 		                              		/// </remarks>
-		                              		private static int GetValueCount(global::System.Reflection.ParameterInfo parameter)
+		                              		private static int GetValueCount(global::System.Reflection.ParameterInfo parameter, bool readElements,
+		                              			out object?[]? elements)
 		                              		{
+		                              			elements = null;
 		                              			object? source;
 		                              			try
 		                              			{
@@ -280,6 +301,12 @@ internal static partial class SourceTemplates
 		                              #else
 		                              						count = global::Mockolate.Internals.ParameterValueCounter.CountValues(provider, context);
 		                              #endif
+		                              						elements = global::Mockolate.Internals.ParameterValueCounter.GetCountedElements(context);
+		                              						if (readElements && elements is not null)
+		                              						{
+		                              							elements = KeepStableElements(elements, () => provider.ProvideValue(context), parameter);
+		                              						}
+
 		                              						break;
 		                              					case ValueFromParameterAttribute valueFrom:
 		                              						global::System.Reflection.MemberInfo member;
@@ -299,10 +326,23 @@ internal static partial class SourceTemplates
 		                              						}
 
 		                              						// A null collection may not exist yet, e.g. before a one-time setup.
-		                              						count = ReadMember(member) is { } value ? global::Mockolate.Internals.ParameterValueCounter.Count(value, parameter) : -1;
+		                              						object? collection = ReadMember(member);
+		                              						elements = global::Mockolate.Internals.ParameterValueCounter.GetElements(collection, parameter);
+		                              						count = collection is null ? -1 : elements?.Length;
+		                              						if (readElements && elements is not null)
+		                              						{
+		                              							elements = KeepStableElements(elements, () => ReadMember(member), parameter);
+		                              						}
+
 		                              						break;
 		                              					default:
 		                              						return 0;
+		                              				}
+
+		                              				if (!readElements || count is not > 0 || elements?.Length != count)
+		                              				{
+		                              					// A CountValues of its own may count differently than the elements it read.
+		                              					elements = null;
 		                              				}
 
 		                              				return count switch
@@ -314,8 +354,65 @@ internal static partial class SourceTemplates
 		                              			}
 		                              			catch (global::System.Exception)
 		                              			{
+		                              				elements = null;
 		                              				return -1;
 		                              			}
+		                              		}
+
+		                              		/// <summary>
+		                              		///     Stands for an element that the name of its test case does not show, because it is no <see langword="null" />,
+		                              		///     string, enum, primitive or decimal value, whose <c>ToString</c> may be user code or a mock, or because the
+		                              		///     collection returned another value for it when it was read again.
+		                              		/// </summary>
+		                              		private static readonly object UnstableElement = new();
+
+		                              		/// <summary>
+		                              		///     The <paramref name="elements" />, with <see cref="UnstableElement" /> for each one that is no simple value or
+		                              		///     not equal to the element at its index in a second <paramref name="read" />, or <see langword="null" /> when
+		                              		///     that throws or returns no collection of as many elements. Without a simple value, it does not read again.
+		                              		/// </summary>
+		                              		private static object?[]? KeepStableElements(object?[] elements, global::System.Func<object?> read,
+		                              			global::System.Reflection.ParameterInfo parameter)
+		                              		{
+		                              			for (int index = 0; index < elements.Length; index++)
+		                              			{
+		                              				object? element = elements[index];
+		                              				if (!(element is null or string or decimal or global::System.Enum || element.GetType().IsPrimitive))
+		                              				{
+		                              					elements[index] = UnstableElement;
+		                              				}
+		                              			}
+
+		                              			if (global::System.Array.TrueForAll(elements, element => ReferenceEquals(element, UnstableElement)))
+		                              			{
+		                              				return elements;
+		                              			}
+
+		                              			object?[]? others;
+		                              			try
+		                              			{
+		                              				others = global::Mockolate.Internals.ParameterValueCounter.GetElements(read(), parameter);
+		                              			}
+		                              			catch (global::System.Exception)
+		                              			{
+		                              				// The test case reads the collection again and reports the exception.
+		                              				return null;
+		                              			}
+
+		                              			if (others?.Length != elements.Length)
+		                              			{
+		                              				return null;
+		                              			}
+
+		                              			for (int index = 0; index < elements.Length; index++)
+		                              			{
+		                              				if (!Equals(elements[index], others[index]))
+		                              				{
+		                              					elements[index] = UnstableElement;
+		                              				}
+		                              			}
+
+		                              			return elements;
 		                              		}
 
 		                              		/// <summary>
@@ -545,22 +642,30 @@ internal static partial class SourceTemplates
 
 		                              #if MOCKOLATE_NUNIT || MOCKOLATE_MSTEST || MOCKOLATE_TUNIT
 		                              		/// <summary>
-		                              		///     The name of a test case. It contains the given arguments, or the <paramref name="argumentsDisplayName" />
-		                              		///     in their place, and, for a parameter whose value provider or <see cref="ValueFromParameterAttribute" /> member
-		                              		///     returns a collection, the index of its element, but no created value, because formatting a mock would call
-		                              		///     its members before the test starts.
+		                              		///     The name of a test case. It contains the given arguments, formatted with the <paramref name="format" />, or the
+		                              		///     <paramref name="argumentsDisplayName" /> in their place, and, for a parameter whose value provider or
+		                              		///     <see cref="ValueFromParameterAttribute" /> member returns a collection, the formatted value of its element
+		                              		///     from the <paramref name="values" />, or else its index. It contains no created value, because formatting a mock
+		                              		///     would call its members before the test starts.
 		                              		/// </summary>
 		                              		public static string GetDisplayName(string name, string? argumentsDisplayName, object?[] arguments,
-		                              			global::System.Reflection.ParameterInfo?[] parameters, int[]? positions, int[]? counts)
+		                              			global::System.Reflection.ParameterInfo?[] parameters, int[]? positions, int[]? counts,
+		                              			string?[]?[]? values = null, global::System.Func<object?, string>? format = null)
 		                              		{
 		                              			global::System.Collections.Generic.List<string> items = argumentsDisplayName is null
-		                              				? new(global::System.Array.ConvertAll(arguments, FormatValue))
+		                              				? new(global::System.Array.ConvertAll(arguments, argument => format!(argument)))
 		                              				: new() { argumentsDisplayName, };
 		                              			for (int index = arguments.Length; positions is not null && counts is not null && index < parameters.Length; index++)
 		                              			{
 		                              				// Only a parameter with a counted collection has a positive count, so it has a single value source.
 		                              				if (counts[index] <= 0)
 		                              				{
+		                              					continue;
+		                              				}
+
+		                              				if (values?[index]?[positions[index]] is { } value)
+		                              				{
+		                              					items.Add($"{parameters[index]!.Name}: {value}");
 		                              					continue;
 		                              				}
 
@@ -586,83 +691,41 @@ internal static partial class SourceTemplates
 		                              			return items.Count == 0 ? name : $"{name}({string.Join(", ", items)})";
 		                              		}
 
-		                              		private static string FormatValue(object? value)
+		                              		/// <summary>
+		                              		///     The formatted values of the <paramref name="elements" /> of the collection of each parameter from
+		                              		///     <see cref="GetCases(global::System.Reflection.ParameterInfo[], int, out int[], out object[][])" />, or
+		                              		///     <see langword="null" /> for an element whose value is not shown in the name of its test case.
+		                              		/// </summary>
+		                              		/// <remarks>
+		                              		///     An element whose formatted value another element shares keeps its index, so that the name of each test case
+		                              		///     is unique.
+		                              		/// </remarks>
+		                              		public static string?[]?[] FormatValues(object?[]?[] elements, global::System.Func<object?, string> format)
 		                              		{
-		                              			global::System.Globalization.CultureInfo culture = global::System.Globalization.CultureInfo.InvariantCulture;
-		                              			switch (value)
+		                              			string?[]?[] values = new string?[]?[elements.Length];
+		                              			for (int index = 0; index < elements.Length; index++)
 		                              			{
-		                              				case null:
-		                              					return "null";
-		                              				case string text:
-		                              					return $"\"{Escape(text, '"')}\"";
-		                              				case char character:
-		                              					return $"'{Escape(character.ToString(), '\'')}'";
-		                              				case bool flag:
-		                              					return flag ? "true" : "false";
-		                              				case long number:
-		                              					return number.ToString(culture) + "L";
-		                              				case ulong number:
-		                              					return number.ToString(culture) + "UL";
-		                              				case uint number:
-		                              					return number.ToString(culture) + "U";
-		                              				case float number when float.IsNaN(number) || float.IsInfinity(number):
-		                              					return float.IsNaN(number) ? "float.NaN" : number > 0 ? "float.PositiveInfinity" : "float.NegativeInfinity";
-		                              				case float number:
-		                              					return number.ToString("R", culture) + "F";
-		                              				case double number when double.IsNaN(number) || double.IsInfinity(number):
-		                              					return double.IsNaN(number) ? "double.NaN" : number > 0 ? "double.PositiveInfinity" : "double.NegativeInfinity";
-		                              				case double number:
-		                              					return number.ToString("R", culture) + "D";
-		                              				case decimal number:
-		                              					return number.ToString(culture) + "M";
-		                              				case global::System.Array array:
-		                              					string[] items = new string[array.Length];
-		                              					for (int index = 0; index < items.Length; index++)
-		                              					{
-		                              						items[index] = FormatValue(array.GetValue(index));
-		                              					}
-
-		                              					return $"[{string.Join(", ", items)}]";
-		                              				case global::System.Enum enumValue:
-		                              					return $"{enumValue.GetType().Name}.{enumValue}";
-		                              				case global::System.IFormattable formattable:
-		                              					return formattable.ToString(null, culture);
-		                              				default:
-		                              					return value.ToString() ?? "null";
-		                              			}
-		                              		}
-
-		                              		private static string Escape(string text, char quote)
-		                              		{
-		                              			global::System.Text.StringBuilder builder = new global::System.Text.StringBuilder(text.Length);
-		                              			foreach (char character in text)
-		                              			{
-		                              				switch (character)
+		                              				if (elements[index] is not { } parameterElements)
 		                              				{
-		                              					case '\\': builder.Append("\\\\"); break;
-		                              					case '\0': builder.Append("\\0"); break;
-		                              					case '\n': builder.Append("\\n"); break;
-		                              					case '\r': builder.Append("\\r"); break;
-		                              					case '\t': builder.Append("\\t"); break;
-		                              					default:
-		                              						if (character == quote)
-		                              						{
-		                              							builder.Append('\\').Append(character);
-		                              						}
-		                              						else if (char.IsControl(character))
-		                              						{
-		                              							builder.Append("\\u").Append(((int)character).ToString("x4", global::System.Globalization.CultureInfo.InvariantCulture));
-		                              						}
-		                              						else
-		                              						{
-		                              							builder.Append(character);
-		                              						}
-
-		                              						break;
+		                              					continue;
 		                              				}
+
+		                              				string?[] formatted = global::System.Array.ConvertAll(parameterElements,
+		                              					element => ReferenceEquals(element, UnstableElement) ? null : format(element));
+		                              				global::System.Collections.Generic.Dictionary<string, int> occurrences = new();
+		                              				foreach (string? value in formatted)
+		                              				{
+		                              					if (value is not null)
+		                              					{
+		                              						occurrences[value] = occurrences.TryGetValue(value, out int occurrence) ? occurrence + 1 : 1;
+		                              					}
+		                              				}
+
+		                              				values[index] = global::System.Array.ConvertAll(formatted,
+		                              					value => value is not null && occurrences[value] == 1 ? value : null);
 		                              			}
 
-		                              			return builder.ToString();
+		                              			return values;
 		                              		}
 		                              #endif
 

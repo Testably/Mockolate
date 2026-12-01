@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Reflection;
@@ -26,9 +27,9 @@ public static class ParameterValueCounter
 	/// </summary>
 	/// <remarks>
 	///     A provider whose <see cref="ProvidesValuesForAttribute" /> declares no collection that the parameter cannot take
-	///     provides one value without being called. Otherwise, the provider is called and the value is discarded; a
-	///     <see langword="null" /> value cannot be counted, because the collection may not exist yet, e.g. before a one-time
-	///     setup.
+	///     provides one value without being called. Otherwise, the provider is called and the elements of the value are
+	///     kept on the <paramref name="context" /> for <see cref="GetCountedElements(ParameterValueContext)" />; a
+	///     <see langword="null" /> value cannot be counted, because the collection may not exist yet, e.g. before a one-time setup.
 	/// </remarks>
 	public static int? CountValues(IParameterValueProvider provider, ParameterValueContext context)
 		=> CountValues(provider, context, null);
@@ -44,27 +45,46 @@ public static class ParameterValueCounter
 			return null;
 		}
 
-		return provider.ProvideValue(context) is { } value ? Count(value, context.Parameter) : 0;
+		object? value = provider.ProvideValue(context);
+		if (value is null)
+		{
+			return 0;
+		}
+
+		object?[]? elements = GetElements(value, context.Parameter);
+		context.CountedElements = elements;
+		return elements?.Length;
 	}
 
 	/// <summary>
-	///     The number of elements of the <paramref name="value" />, or <see langword="null" /> when it is no collection
-	///     that the <paramref name="parameter" /> cannot take.
+	///     Gets the elements that <see cref="CountValues(IParameterValueProvider, ParameterValueContext)" /> counted with
+	///     the <paramref name="context" />, so that the test case names can show them.
 	/// </summary>
-	public static int? Count(object? value, ParameterInfo parameter)
+	/// <returns>
+	///     The counted elements, or <see langword="null" /> when no elements were counted with the
+	///     <paramref name="context" />, e.g. because the provider counts its values itself.
+	/// </returns>
+	public static object?[]? GetCountedElements(ParameterValueContext context)
+		=> context.CountedElements;
+
+	/// <summary>
+	///     The elements of the <paramref name="value" />, or <see langword="null" /> when it is no collection that the
+	///     <paramref name="parameter" /> cannot take.
+	/// </summary>
+	public static object?[]? GetElements(object? value, ParameterInfo parameter)
 	{
-		if (value is not IEnumerable elements || parameter.ParameterType.IsInstanceOfType(value))
+		if (value is not IEnumerable collection || parameter.ParameterType.IsInstanceOfType(value))
 		{
 			return null;
 		}
 
-		int count = 0;
-		foreach (object? _ in elements)
+		List<object?> elements = [];
+		foreach (object? element in collection)
 		{
-			count++;
+			elements.Add(element);
 		}
 
-		return count;
+		return elements.ToArray();
 	}
 
 	/// <summary>

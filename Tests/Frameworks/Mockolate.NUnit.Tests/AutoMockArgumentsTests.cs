@@ -15,6 +15,7 @@ namespace Mockolate.NUnit.Tests;
 public sealed partial class AutoMockArgumentsTests
 {
 	private static int _retries;
+	private static int _reads;
 	private static readonly ConcurrentBag<IChocolateStock> Stocks = new();
 
 	[ModuleInitializer]
@@ -115,7 +116,7 @@ public sealed partial class AutoMockArgumentsTests
 
 		await That(sut.Rule).IsSameAs(rule);
 		await That(TestContext.CurrentContext.Test.Name).IsEqualTo(
-			$"{nameof(ValueFrom_WithCollections_ShouldRunANamedTestCaseForEachCombination)}(percentage: Percentages[{(percentage == 1 ? 0 : 1)}], rule: Rules[{index}])");
+			$"{nameof(ValueFrom_WithCollections_ShouldRunANamedTestCaseForEachCombination)}(percentage: {percentage}, rule: Rules[{index}])");
 		await That(TestExecutionContext.CurrentContext.CurrentTest.Parent!.Tests.Count(test =>
 				test.Name.StartsWith($"{nameof(ValueFrom_WithCollections_ShouldRunANamedTestCaseForEachCombination)}(", StringComparison.Ordinal)))
 			.IsEqualTo(4);
@@ -132,7 +133,7 @@ public sealed partial class AutoMockArgumentsTests
 		await That(isGift).IsEqualTo(amount == 1);
 		await That(sut.Rule).IsSameAs(rule);
 		await That(TestContext.CurrentContext.Test.Name).IsEqualTo(
-			$"{nameof(ValueFrom_WithCollectionsAndGivenArguments_ShouldRunANamedTestCaseForEachCombinationPerAttribute)}({amount}, {isGift.ToString().ToLowerInvariant()}, percentage: Percentages[{(percentage == 1 ? 0 : 1)}], rule: Rules[{index}])");
+			$"{nameof(ValueFrom_WithCollectionsAndGivenArguments_ShouldRunANamedTestCaseForEachCombinationPerAttribute)}({amount}, {isGift}, percentage: {percentage}, rule: Rules[{index}])");
 		await That(TestExecutionContext.CurrentContext.CurrentTest.Parent!.Tests.Count(test =>
 				test.Name.StartsWith($"{nameof(ValueFrom_WithCollectionsAndGivenArguments_ShouldRunANamedTestCaseForEachCombinationPerAttribute)}(", StringComparison.Ordinal)))
 			.IsEqualTo(8).Because("each attribute is crossed only with the collections after its given arguments");
@@ -147,7 +148,7 @@ public sealed partial class AutoMockArgumentsTests
 	{
 		await That(sut.Retries).IsEqualTo(retries);
 		await That(TestContext.CurrentContext.Test.Name).IsEqualTo(
-			$"{nameof(ValueProvider_WithCollection_ShouldRunANamedTestCaseForEachElement)}(retries: OneOf[{(retries == 2 ? 0 : 1)}])");
+			$"{nameof(ValueProvider_WithCollection_ShouldRunANamedTestCaseForEachElement)}(retries: {retries})");
 	}
 
 #if NET8_0_OR_GREATER
@@ -155,14 +156,14 @@ public sealed partial class AutoMockArgumentsTests
 	public async Task TypedValueProvider_WithCollection_ShouldRunANamedTestCaseForEachElement(
 		[Percentages(10, 20)] int percentage)
 		=> await That(TestContext.CurrentContext.Test.Name).IsEqualTo(
-			$"{nameof(TypedValueProvider_WithCollection_ShouldRunANamedTestCaseForEachElement)}(percentage: Percentages[{(percentage == 10 ? 0 : 1)}])");
+			$"{nameof(TypedValueProvider_WithCollection_ShouldRunANamedTestCaseForEachElement)}(percentage: {percentage})");
 #endif
 
 	[AutoMockArguments(5)]
 	public async Task ValueFrom_WithGivenArgument_ShouldNameTheGivenArgumentFirst(int amount,
 		[ValueFrom(nameof(Percentages))] int percentage)
 		=> await That(TestContext.CurrentContext.Test.Name).IsEqualTo(
-			$"{nameof(ValueFrom_WithGivenArgument_ShouldNameTheGivenArgumentFirst)}(5, percentage: Percentages[{(percentage == 1 ? 0 : 1)}])");
+			$"{nameof(ValueFrom_WithGivenArgument_ShouldNameTheGivenArgumentFirst)}(5, percentage: {percentage})");
 
 	private static int[] Percentages => [1, 3,];
 
@@ -262,7 +263,7 @@ public sealed partial class AutoMockArgumentsTests
 		repository.Find(percentage);
 
 		await That(repository.Mock.Verify.Find(percentage)).Once();
-		await That(TestContext.CurrentContext.Test.Name).EndsWith($"(percentage: Percentages[{(percentage == 1 ? 0 : 1)}])");
+		await That(TestContext.CurrentContext.Test.Name).EndsWith($"(percentage: {percentage})");
 	}
 
 	[AutoMockArguments]
@@ -291,10 +292,77 @@ public sealed partial class AutoMockArgumentsTests
 	public async Task WithTestCaseAttribute_ShouldOnlyFillItsOwnTestCase(int id, IOrderRepository? repository)
 		=> await That(repository is null).IsEqualTo(id == 5);
 
-	[AutoMockArguments(double.NaN, float.PositiveInfinity, Flavor.Milk)]
-	public async Task TestName_ShouldFormatSpecialValuesAndEnumsLikeCSharp(double ratio, float limit, Flavor flavor)
+	[AutoMockArguments(double.NaN, float.PositiveInfinity, Flavor.Milk, true)]
+	public async Task TestName_ShouldFormatTheGivenArgumentsLikeTestCase(double ratio, float limit, Flavor flavor, bool flag)
 		=> await That(TestContext.CurrentContext.Test.Name).IsEqualTo(
-			"TestName_ShouldFormatSpecialValuesAndEnumsLikeCSharp(double.NaN, float.PositiveInfinity, Flavor.Milk)");
+			"TestName_ShouldFormatTheGivenArgumentsLikeTestCase(double.NaN, float.PositiveInfinity, Milk, True)");
+
+	[AutoMockArguments]
+	public async Task TestName_WithElementsOfSimpleTypes_ShouldFormatThemLikeTestCase(
+		[OneOf("Dark \"70%\"")] string text, [OneOf('c')] char letter, [OneOf(true)] bool flag, [OneOf(4L)] long amount,
+		[OneOf(2.5)] double ratio, [ValueFrom(nameof(Prices))] decimal price, [OneOf(Flavor.Milk)] Flavor flavor)
+		=> await That(TestContext.CurrentContext.Test.Name).IsEqualTo(
+			"TestName_WithElementsOfSimpleTypes_ShouldFormatThemLikeTestCase(text: \"Dark \\\"70%\\\"\", letter: 'c', flag: True, amount: 4L, ratio: 2.5d, price: 1.5m, flavor: Milk)");
+
+	[AutoMockArguments]
+	public async Task TestName_WithNullElement_ShouldShowNull([OneOf(null, "Milk")] string? flavor)
+		=> await That(TestContext.CurrentContext.Test.Name).IsEqualTo(
+			$"{nameof(TestName_WithNullElement_ShouldShowNull)}(flavor: {(flavor is null ? "null" : "\"Milk\"")})");
+
+	[AutoMockArguments]
+	public async Task TestName_WithEqualElements_ShouldNameThemByIndex([OneOf(2, 2, 3)] int retries)
+		=> await That(TestExecutionContext.CurrentContext.CurrentTest.Parent!.Tests
+				.Select(test => test.Name)
+				.Where(name => name.StartsWith($"{nameof(TestName_WithEqualElements_ShouldNameThemByIndex)}(", StringComparison.Ordinal)))
+			.IsEqualTo([
+				$"{nameof(TestName_WithEqualElements_ShouldNameThemByIndex)}(retries: OneOf[0])",
+				$"{nameof(TestName_WithEqualElements_ShouldNameThemByIndex)}(retries: OneOf[1])",
+				$"{nameof(TestName_WithEqualElements_ShouldNameThemByIndex)}(retries: 3)",
+			]).InAnyOrder()
+			.Because("two test cases with the same name could not be told apart");
+
+	[AutoMockArguments]
+	public async Task TestName_WithElementsOfAClass_ShouldNameThemByIndexWithoutCallingToString(
+		[ValueFrom(nameof(Bars))] ChocolateBar bar)
+	{
+		await That(TestContext.CurrentContext.Test.Name).IsEqualTo(
+			$"{nameof(TestName_WithElementsOfAClass_ShouldNameThemByIndexWithoutCallingToString)}(bar: Bars[{(bar.Flavor == "Dark" ? 0 : 1)}])");
+		await That(ChocolateBar.ToStringCalls).IsEqualTo(0)
+			.Because("the ToString of a class can be user code with side effects");
+	}
+
+	[AutoMockArguments]
+	public async Task TestName_WithMockElements_ShouldNameThemByIndex([ValueFrom(nameof(Repositories))] IOrderRepository repository)
+		=> await That(TestContext.CurrentContext.Test.Name).StartsWith(
+			$"{nameof(TestName_WithMockElements_ShouldNameThemByIndex)}(repository: Repositories[");
+
+	[AutoMockArguments]
+	public async Task TestName_WhenTheElementsChange_ShouldNameThemByIndex([ValueFrom(nameof(ChangingNumbers))] int number)
+		=> await That(TestContext.CurrentContext.Test.Name).IsEqualTo(
+				$"{nameof(TestName_WhenTheElementsChange_ShouldNameThemByIndex)}(number: ChangingNumbers[0])")
+			.Because("the name must be the same each time the test cases are created");
+
+	[AutoMockArguments]
+	public async Task TestName_WhenTheProvidedElementsChange_ShouldNameThemByIndex([Changing] int number)
+		=> await That(TestContext.CurrentContext.Test.Name).IsEqualTo(
+				$"{nameof(TestName_WhenTheProvidedElementsChange_ShouldNameThemByIndex)}(number: Changing[0])")
+			.Because("the name must be the same each time the test cases are created");
+
+#if NET8_0_OR_GREATER
+	[AutoMockArguments]
+	public async Task TestName_WhenTheProviderCountsWithoutProvidingTheValues_ShouldNameThemByIndex([Counted(1, 2)] int number)
+		=> await That(TestContext.CurrentContext.Test.Name).IsEqualTo(
+				$"{nameof(TestName_WhenTheProviderCountsWithoutProvidingTheValues_ShouldNameThemByIndex)}(number: Counted[{number - 1}])")
+			.Because("the provider is not called to name the test cases");
+#endif
+
+	private static decimal[] Prices => [1.5m,];
+
+	private static ChocolateBar[] Bars => [new("Dark"), new("Milk"),];
+
+	private static IOrderRepository[] Repositories => [IOrderRepository.CreateMock(), IOrderRepository.CreateMock(),];
+
+	private static int[] ChangingNumbers => [Interlocked.Increment(ref _reads),];
 
 	[AutoMockArguments]
 	public async Task WithSealedClassParameterWhoseConstructorCanFail_ShouldCreateIt(FailingService sut)

@@ -29,4 +29,6 @@ public sealed class ParameterValueContext
 	///     The test parameter, whose <see cref="ParameterInfo.ParameterType" /> the provided value must be assignable to.
 	/// </summary>
 	public ParameterInfo Parameter { get; }
+
+	internal object?[]? CountedElements { get; set; }
 }

@@ -22,10 +22,10 @@ public sealed partial class AutoMockArgumentsTests
 				.IsEqualTo($"{nameof(TestName_WithPattern_ShouldReplaceThePatternsOfNUnit)}: (\"Dark\",4)");
 
 		[AutoMockArguments(TestName = "Each percentage")]
-		public async Task TestName_WithCollection_ShouldEndWithTheIndexOfTheElement(
+		public async Task TestName_WithCollection_ShouldEndWithTheElement(
 			[ValueFrom(nameof(Percentages))] int percentage)
 			=> await That(TestContext.CurrentContext.Test.Name)
-				.IsEqualTo($"Each percentage(percentage: Percentages[{(percentage == 1 ? 0 : 1)}])")
+				.IsEqualTo($"Each percentage(percentage: {percentage})")
 				.Because("the test cases of the elements must have unique names");
 
 		[AutoMockArguments(Category = "Fast,Mockolate")]
