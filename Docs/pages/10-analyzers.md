@@ -337,8 +337,6 @@ public void Export_ShouldWriteTheFile(
 
 The rule also fires for a parameter with more than one value provider or `[ValueFrom]`, for a parameter that is also `[Deferred]`, whose delegate Mockolate creates, and for a parameter that gets a value of the attribute, which replaces the provided value. Use a value provider that declares the type of the parameter, and keep one value provider per parameter.
 
-The rule does not check the type of a parameter that contains a type parameter of the test method, which [always gets the whole value](#mockolate0013), or of the test class, whose type argument the test framework decides. So a value provider of an `int[]`, typed or untyped, on a `TStruct` parameter with `where TStruct : struct` is not reported and fails at runtime. Declare the parameter as the element type or as the collection type.
-
 ## Mockolate0015
 
 **Memory cache setups and verifications on the mock of a class that does not behave like a cache.**
