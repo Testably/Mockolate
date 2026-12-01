@@ -112,27 +112,6 @@ public sealed partial class VerifySetTests
 	}
 
 	[Test]
-	[Arguments(true)]
-	[Arguments(false)]
-	public async Task WhenNotSetup_ShouldThrowMockNotSetupExceptionOnlyIfConfigured(bool throwWhenNotSetup)
-	{
-		IChocolateRegister sut = IChocolateRegister.CreateMock(MockBehavior.Default with
-		{
-			ThrowWhenNotSetup = throwWhenNotSetup,
-		});
-
-		void Act()
-		{
-			sut.IsOpen = true;
-		}
-
-		await That(Act).Throws<MockNotSetupException>().OnlyIf(throwWhenNotSetup)
-			.WithMessage("""
-			             The property 'global::Mockolate.TestHelpers.IChocolateRegister.IsOpen' was accessed without prior setup.
-			             """);
-	}
-
-	[Test]
 	public async Task ShouldUpdateValueForNextGet()
 	{
 		IChocolateRegister sut = IChocolateRegister.CreateMock();

@@ -8,6 +8,27 @@ public sealed partial class MockBehaviorTests
 	public sealed class ThrowWhenNotSetupTests
 	{
 		[Test]
+		public async Task ThrowingWhenNotSetup_ShouldSetThrowWhenNotSetup()
+		{
+			MockBehavior sut = MockBehavior.Default;
+
+			MockBehavior result = sut.ThrowingWhenNotSetup();
+
+			await That(result.ThrowWhenNotSetup).IsTrue();
+		}
+
+		[Test]
+		public async Task ThrowingWhenNotSetup_WithFalse_ShouldUpdateThrowWhenNotSetup()
+		{
+			bool initializedValue = true;
+			MockBehavior sut = MockBehavior.Default.ThrowingWhenNotSetup(initializedValue);
+
+			MockBehavior result = sut.ThrowingWhenNotSetup(false);
+
+			await That(result.ThrowWhenNotSetup).IsFalse();
+		}
+
+		[Test]
 		public async Task WhenFalse_ShouldReturnDefaultValueInNotSetupMethods()
 		{
 			IChocolateShop sut = IChocolateShop.CreateMock(MockBehavior.Default with
