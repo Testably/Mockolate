@@ -378,6 +378,8 @@ Declare the parameter as the collection type, e.g. `int[]`, to take the whole co
 
 The rule does not report a member or provided type that is not a collection, such as `object`. It does not report an untyped value provider without `[ProvidesValuesFor]`, whose values are only known at runtime. It also does not report a parameter with a type parameter of a generic test class, whose type argument the test framework decides.
 
+An open generic type of `[ProvidesValuesFor]`, such as `typeof(List<>)`, is not reported for a parameter of a constructed generic type without type parameters of the test method, such as `IEnumerable<string>`, although it could take a `List<string>` as a whole or a `List<string[]>` element by element. Such a parameter gets the returned list as a whole when it can take it, and otherwise runs a test case for each element, unless it is a [constructed type of the open generic type or of one of its base classes](04-mocks-as-test-parameters.md#provide-several-values), such as `List<int>`, which always takes the value as a whole. Declare the constructed type, e.g. `typeof(List<string>)`, or implement `IParameterValueProvider<List<string>>`, so that the rule can check the parameter.
+
 ## Mockolate1001
 
 **IDE0060 is suppressed for an `[AsDefault]`, `[ValueFrom]` or value provider parameter.**

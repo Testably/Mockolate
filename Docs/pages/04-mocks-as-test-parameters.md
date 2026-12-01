@@ -440,7 +440,7 @@ A setting applies to all test cases of the attribute. When it [runs a test case 
 ### MSTest
 
 - With MSTest 4, set the unfolding strategy described in [Set up your test framework](#set-up-your-test-framework).
-- Like `[DataRow]`, the attribute takes `DisplayName`, `ArgumentsDisplayName` and, from MSTest 3.8, `IgnoreMessage`. `ArgumentsDisplayName` replaces the given values in the name also with versions before MSTest 4.5, whose `[DataRow]` does not have it yet.
+- Like `[DataRow]`, the attribute takes `DisplayName`, `ArgumentsDisplayName` and, from MSTest 3.8, `IgnoreMessage`. `ArgumentsDisplayName` replaces the given values in the name also with versions before MSTest 4.5, whose `[DataRow]` does not have it yet. With MSTest 3, the test cases of an attribute with `IgnoreMessage` show up as one skipped test named after the method, because MSTest 3 skips the attribute before it reads the test cases.
 - The name of a test case shows the given values and the value or index of each [element of a collection](#run-a-test-case-for-each-element), each formatted like an argument of `[DataRow]` in MSTest 4 but with the invariant culture, e.g. `Buy_ShouldDispenseEachType(type: "Dark")`. It never shows a value that Mockolate creates, such as a mock.
 - Mockolate recognizes MSTest 3 only through its NuGet package, because earlier versions use the same assembly name.
 
