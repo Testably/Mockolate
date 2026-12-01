@@ -19,7 +19,7 @@ public sealed partial class AutoMockArgumentsTests
 	private static int _retries;
 	private static int _reads;
 	private static IOrderRepository? _firstRepository;
-	private static readonly ConcurrentBag<IChocolateStock> Stocks = new();
+	private static readonly ConcurrentBag<IChocolateStock> Stocks = [];
 
 	public TestContext TestContext { get; set; } = null!;
 
