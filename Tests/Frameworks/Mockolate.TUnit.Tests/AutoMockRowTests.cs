@@ -585,6 +585,7 @@ public sealed partial class AutoMockRowTests
 
 	[Test]
 	[Arguments(nameof(FromProviderCollection), 3)]
+	[Arguments(nameof(FromParameterNameLetters), 3)]
 	[Arguments(nameof(FromProviderCollectionThatTheParameterTakes), 0)]
 	[Arguments(nameof(FromThrowingProvider), -1)]
 	[Arguments(nameof(FromDeclaredSingleProvider), 0)]
@@ -929,6 +930,10 @@ public sealed partial class AutoMockRowTests
 	{
 	}
 
+	private static void FromParameterNameLetters([ParameterNameLetters] char abc)
+	{
+	}
+
 	private static void FromProviderCollectionThatTheParameterTakes([OneOf(1, 3)] object value)
 	{
 	}
@@ -1044,7 +1049,7 @@ public sealed partial class AutoMockRowTests
 	[AttributeUsage(AttributeTargets.Parameter)]
 	internal sealed class NumbersAsListsAttribute : Attribute, IParameterValueProvider<IEnumerable<int>>
 	{
-		public IEnumerable<int> ProvideValue(ParameterInfo parameter) => new List<int> { 1, 2, };
+		public IEnumerable<int> ProvideValue(ParameterValueContext context) => new List<int> { 1, 2, };
 	}
 
 	/// <summary>
@@ -1054,7 +1059,7 @@ public sealed partial class AutoMockRowTests
 	[AttributeUsage(AttributeTargets.Parameter)]
 	internal sealed class DeclaredElementTypeAttribute : Attribute, IParameterValueProvider<int[]>
 	{
-		public int[] ProvideValue(ParameterInfo parameter) => [10, 20,];
+		public int[] ProvideValue(ParameterValueContext context) => [10, 20,];
 	}
 
 	/// <summary>
@@ -1064,31 +1069,31 @@ public sealed partial class AutoMockRowTests
 	[AttributeUsage(AttributeTargets.Parameter)]
 	internal sealed class NarrowedToIntAttribute : Attribute, IParameterValueProvider<object>
 	{
-		public object ProvideValue(ParameterInfo parameter) => throw new InvalidOperationException("must not be called");
+		public object ProvideValue(ParameterValueContext context) => throw new InvalidOperationException("must not be called");
 	}
 
 	[AttributeUsage(AttributeTargets.Parameter)]
 	internal sealed class SingleValueCountedAsOneAttribute : Attribute, IParameterValueProvider
 	{
-		public object? ProvideValue(ParameterInfo parameter) => 7;
+		public object? ProvideValue(ParameterValueContext context) => 7;
 
-		public int? CountValues(ParameterInfo parameter) => 1;
+		public int? CountValues(ParameterValueContext context) => 1;
 	}
 
 	[AttributeUsage(AttributeTargets.Parameter)]
 	internal sealed class ThrowingCountAttribute : Attribute, IParameterValueProvider
 	{
-		public object? ProvideValue(ParameterInfo parameter) => 1;
+		public object? ProvideValue(ParameterValueContext context) => 1;
 
-		public int? CountValues(ParameterInfo parameter) => throw new InvalidOperationException("count failed");
+		public int? CountValues(ParameterValueContext context) => throw new InvalidOperationException("count failed");
 	}
 
 	[AttributeUsage(AttributeTargets.Parameter)]
 	internal sealed class TypedCountingAttribute : Attribute, IParameterValueProvider<int[]>
 	{
-		public int[] ProvideValue(ParameterInfo parameter) => throw new InvalidOperationException("must not be called");
+		public int[] ProvideValue(ParameterValueContext context) => throw new InvalidOperationException("must not be called");
 
-		public int? CountValues(ParameterInfo parameter) => 5;
+		public int? CountValues(ParameterValueContext context) => 5;
 	}
 
 	/// <summary>
@@ -1097,13 +1102,13 @@ public sealed partial class AutoMockRowTests
 	[AttributeUsage(AttributeTargets.Parameter)]
 	internal sealed class TypedNullAttribute : Attribute, IParameterValueProvider<int[]?>
 	{
-		public int[]? ProvideValue(ParameterInfo parameter) => null;
+		public int[]? ProvideValue(ParameterValueContext context) => null;
 	}
 
 	[AttributeUsage(AttributeTargets.Parameter)]
 	internal sealed class TypedNullableStructCollectionAttribute : Attribute, IParameterValueProvider<System.Collections.Immutable.ImmutableArray<int>?>
 	{
-		public System.Collections.Immutable.ImmutableArray<int>? ProvideValue(ParameterInfo parameter)
+		public System.Collections.Immutable.ImmutableArray<int>? ProvideValue(ParameterValueContext context)
 			=> System.Collections.Immutable.ImmutableArray.Create(1, 2);
 	}
 
@@ -1113,9 +1118,9 @@ public sealed partial class AutoMockRowTests
 	[AttributeUsage(AttributeTargets.Parameter)]
 	internal sealed class CountingAttribute(object? count) : Attribute, IParameterValueProvider
 	{
-		public object? ProvideValue(ParameterInfo parameter) => new[] { 1, 2, };
+		public object? ProvideValue(ParameterValueContext context) => new[] { 1, 2, };
 
-		public int? CountValues(ParameterInfo parameter) => (int?)count;
+		public int? CountValues(ParameterValueContext context) => (int?)count;
 	}
 
 	/// <summary>
@@ -1124,7 +1129,7 @@ public sealed partial class AutoMockRowTests
 	[AttributeUsage(AttributeTargets.Parameter)]
 	internal sealed class TypedSingleAttribute : Attribute, IParameterValueProvider<int>
 	{
-		public int ProvideValue(ParameterInfo parameter) => throw new InvalidOperationException("must not be called");
+		public int ProvideValue(ParameterValueContext context) => throw new InvalidOperationException("must not be called");
 	}
 
 	/// <summary>
@@ -1133,20 +1138,20 @@ public sealed partial class AutoMockRowTests
 	[AttributeUsage(AttributeTargets.Parameter)]
 	internal sealed class TypedObjectAttribute : Attribute, IParameterValueProvider<object>
 	{
-		public object ProvideValue(ParameterInfo parameter) => throw new InvalidOperationException("called to count");
+		public object ProvideValue(ParameterValueContext context) => throw new InvalidOperationException("called to count");
 	}
 
 	[AttributeUsage(AttributeTargets.Parameter)]
 	internal sealed class TypedCollectionAttribute : Attribute, IParameterValueProvider<int[]>
 	{
-		public int[] ProvideValue(ParameterInfo parameter) => [1, 2,];
+		public int[] ProvideValue(ParameterValueContext context) => [1, 2,];
 	}
 #endif
 
 	[AttributeUsage(AttributeTargets.Parameter)]
 	internal sealed class ThrowingAttribute : Attribute, IParameterValueProvider
 	{
-		public object? ProvideValue(ParameterInfo parameter) => throw new InvalidOperationException("provider failed");
+		public object? ProvideValue(ParameterValueContext context) => throw new InvalidOperationException("provider failed");
 	}
 
 	/// <summary>
@@ -1156,14 +1161,14 @@ public sealed partial class AutoMockRowTests
 	[AttributeUsage(AttributeTargets.Parameter)]
 	internal sealed class DeclaredSingleAttribute : Attribute, IParameterValueProvider
 	{
-		public object? ProvideValue(ParameterInfo parameter) => throw new InvalidOperationException("must not be called");
+		public object? ProvideValue(ParameterValueContext context) => throw new InvalidOperationException("must not be called");
 	}
 
 	[ProvidesValuesFor(typeof(int[]))]
 	[AttributeUsage(AttributeTargets.Parameter)]
 	internal sealed class DeclaredNumbersAttribute : Attribute, IParameterValueProvider
 	{
-		public object? ProvideValue(ParameterInfo parameter) => new[] { 1, 2, };
+		public object? ProvideValue(ParameterValueContext context) => new[] { 1, 2, };
 	}
 
 	/// <summary>
@@ -1174,7 +1179,7 @@ public sealed partial class AutoMockRowTests
 	[AttributeUsage(AttributeTargets.Parameter)]
 	internal sealed class DeclaredListsAttribute : Attribute, IParameterValueProvider
 	{
-		public object? ProvideValue(ParameterInfo parameter) => throw new InvalidOperationException("must not be called");
+		public object? ProvideValue(ParameterValueContext context) => throw new InvalidOperationException("must not be called");
 	}
 
 	private static void FromWholeCollection([ValueFrom(nameof(Numbers))] int[] value)
@@ -1246,19 +1251,25 @@ public sealed partial class AutoMockRowTests
 	[AttributeUsage(AttributeTargets.Parameter)]
 	internal sealed class ParameterNameAttribute : Attribute, IParameterValueProvider
 	{
-		public object? ProvideValue(ParameterInfo parameter) => parameter.Name;
+		public object? ProvideValue(ParameterValueContext context) => context.Parameter.Name;
+	}
+
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class ParameterNameLettersAttribute : Attribute, IParameterValueProvider
+	{
+		public object? ProvideValue(ParameterValueContext context) => context.Parameter.Name!.ToCharArray();
 	}
 
 	[AttributeUsage(AttributeTargets.Parameter)]
 	internal sealed class NumberAttribute : Attribute, IParameterValueProvider
 	{
-		public object? ProvideValue(ParameterInfo parameter) => 42;
+		public object? ProvideValue(ParameterValueContext context) => 42;
 	}
 
 	[AttributeUsage(AttributeTargets.Parameter)]
 	internal sealed class NullAttribute : Attribute, IParameterValueProvider
 	{
-		public object? ProvideValue(ParameterInfo parameter) => null;
+		public object? ProvideValue(ParameterValueContext context) => null;
 	}
 
 	private sealed class UncreatableService : IUncreatableService;

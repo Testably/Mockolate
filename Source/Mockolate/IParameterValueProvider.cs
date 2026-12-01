@@ -1,5 +1,3 @@
-using System.Reflection;
-
 namespace Mockolate;
 
 /// <summary>
@@ -7,7 +5,7 @@ namespace Mockolate;
 ///     is applied to the parameter.
 /// </summary>
 /// <remarks>
-///     Mockolate calls <see cref="ProvideValue(ParameterInfo)" /> once per test case and shares the value with the
+///     Mockolate calls <see cref="ProvideValue(ParameterValueContext)" /> once per test case and shares the value with the
 ///     classes under test like a created parameter. A returned collection that the parameter cannot take, such as an
 ///     <c>int[]</c> for an <see langword="int" /> parameter, runs one test case for each element. To count them, Mockolate
 ///     also calls the provider when it creates the test cases and discards the value, unless the
@@ -19,34 +17,35 @@ namespace Mockolate;
 public interface IParameterValueProvider
 {
 	/// <summary>
-	///     Provides the value of the <paramref name="parameter" />.
+	///     Provides the value of the <see cref="ParameterValueContext.Parameter" /> of the <paramref name="context" />.
 	/// </summary>
-	/// <param name="parameter">The test parameter, whose <see cref="ParameterInfo.ParameterType" /> the value must be assignable to.</param>
+	/// <param name="context">The context of the test parameter; the value must be assignable to the type of its <see cref="ParameterValueContext.Parameter" />.</param>
 	/// <returns>The value of the test parameter, or a collection of its values, one test case for each.</returns>
-	object? ProvideValue(ParameterInfo parameter);
+	object? ProvideValue(ParameterValueContext context);
 #if NET8_0_OR_GREATER
 
 	/// <summary>
-	///     Counts the values that <see cref="ProvideValue(ParameterInfo)" /> returns for the <paramref name="parameter" />
-	///     when Mockolate creates the test cases, one test case for each.
+	///     Counts the values that <see cref="ProvideValue(ParameterValueContext)" /> returns for the
+	///     <see cref="ParameterValueContext.Parameter" /> of the <paramref name="context" /> when Mockolate creates the
+	///     test cases, one test case for each.
 	/// </summary>
 	/// <remarks>
-	///     By default, it calls <see cref="ProvideValue(ParameterInfo)" /> and counts the elements of a returned collection
-	///     that the parameter cannot take, unless the <see cref="ProvidesValuesForAttribute" /> of the provider's type
-	///     declares no such collection type; a returned <see langword="null" /> cannot be counted yet. Implement it to
-	///     count without creating the values. Each test case checks that <see cref="ProvideValue(ParameterInfo)" /> then
-	///     returns this number of values. A provider library must target .NET 8 or later for its implementation to be
-	///     used; one built for .NET Standard only gets the default.
+	///     By default, it calls <see cref="ProvideValue(ParameterValueContext)" /> and counts the elements of a returned
+	///     collection that the parameter cannot take, unless the <see cref="ProvidesValuesForAttribute" /> of the
+	///     provider's type declares no such collection type; a returned <see langword="null" /> cannot be counted yet.
+	///     Implement it to count without creating the values. Each test case checks that
+	///     <see cref="ProvideValue(ParameterValueContext)" /> then returns this number of values. A provider library must
+	///     target .NET 8 or later for its implementation to be used; one built for .NET Standard only gets the default.
 	/// </remarks>
-	/// <param name="parameter">The test parameter.</param>
+	/// <param name="context">The context with the test parameter.</param>
 	/// <returns>
 	///     The number of values, one test case for each; <see langword="null" /> when
-	///     <see cref="ProvideValue(ParameterInfo)" /> returns one value, for which <c>1</c> works as well; or <c>0</c> or
-	///     less when the values cannot be counted yet, so that one test case runs, which takes a single value or a single
-	///     element and fails otherwise. An exception counts as <c>0</c>.
+	///     <see cref="ProvideValue(ParameterValueContext)" /> returns one value, for which <c>1</c> works as well; or
+	///     <c>0</c> or less when the values cannot be counted yet, so that one test case runs, which takes a single value
+	///     or a single element and fails otherwise. An exception counts as <c>0</c>.
 	/// </returns>
-	int? CountValues(ParameterInfo parameter)
-		=> Internals.ParameterValueCounter.CountValues(this, parameter);
+	int? CountValues(ParameterValueContext context)
+		=> Internals.ParameterValueCounter.CountValues(this, context);
 #endif
 }
 #if NET8_0_OR_GREATER
@@ -56,37 +55,37 @@ public interface IParameterValueProvider
 ///     when an attribute that implements it is applied to the parameter.
 /// </summary>
 /// <remarks>
-///     It implements <see cref="IParameterValueProvider.ProvideValue(ParameterInfo)" />, so an attribute only implements
-///     <see cref="ProvideValue(ParameterInfo)" />, and the analyzer reports parameters that cannot take a
-///     <typeparamref name="T" />; the types of a <see cref="ProvidesValuesForAttribute" /> only count where they narrow
-///     it. A <typeparamref name="T" /> that is a collection which the parameter cannot take runs one test case for each
-///     element, as for <see cref="IParameterValueProvider" />. With two <typeparamref name="T" />, C# cannot choose between
-///     their implementations of the untyped members, so the provider must implement them itself. An untyped
-///     <see cref="IParameterValueProvider.ProvideValue(ParameterInfo)" /> that the provider inherits from a base class
-///     replaces this implementation.
+///     It implements <see cref="IParameterValueProvider.ProvideValue(ParameterValueContext)" />, so an attribute only
+///     implements <see cref="ProvideValue(ParameterValueContext)" />, and the analyzer reports parameters that cannot
+///     take a <typeparamref name="T" />; the types of a <see cref="ProvidesValuesForAttribute" /> only count where they
+///     narrow it. A <typeparamref name="T" /> that is a collection which the parameter cannot take runs one test case for
+///     each element, as for <see cref="IParameterValueProvider" />. With two <typeparamref name="T" />, C# cannot choose
+///     between their implementations of the untyped members, so the provider must implement them itself. An untyped
+///     <see cref="IParameterValueProvider.ProvideValue(ParameterValueContext)" /> that the provider inherits from a base
+///     class replaces this implementation.
 /// </remarks>
 /// <typeparam name="T">The type of the provided values.</typeparam>
 public interface IParameterValueProvider<out T> : IParameterValueProvider
 {
 	/// <summary>
-	///     Provides the value of the <paramref name="parameter" />.
+	///     Provides the value of the <see cref="ParameterValueContext.Parameter" /> of the <paramref name="context" />.
 	/// </summary>
-	/// <param name="parameter">The test parameter, whose <see cref="ParameterInfo.ParameterType" /> the value must be assignable to.</param>
+	/// <param name="context">The context of the test parameter; the value must be assignable to the type of its <see cref="ParameterValueContext.Parameter" />.</param>
 	/// <returns>The value of the test parameter, or a collection of its values, one test case for each.</returns>
-	new T ProvideValue(ParameterInfo parameter);
+	new T ProvideValue(ParameterValueContext context);
 
 	/// <inheritdoc />
-	object? IParameterValueProvider.ProvideValue(ParameterInfo parameter) => ProvideValue(parameter);
+	object? IParameterValueProvider.ProvideValue(ParameterValueContext context) => ProvideValue(context);
 
 	/// <inheritdoc />
 	/// <remarks>
 	///     By default, a <typeparamref name="T" /> that cannot be a collection which the parameter cannot take provides one
-	///     value without a call to <see cref="ProvideValue(ParameterInfo)" />; otherwise, it counts like
-	///     <see cref="IParameterValueProvider.CountValues(ParameterInfo)" />.
+	///     value without a call to <see cref="ProvideValue(ParameterValueContext)" />; otherwise, it counts like
+	///     <see cref="IParameterValueProvider.CountValues(ParameterValueContext)" />.
 	/// </remarks>
-	int? IParameterValueProvider.CountValues(ParameterInfo parameter)
-		=> Internals.ParameterValueCounter.MayBeCollection(typeof(T), parameter)
-			? Internals.ParameterValueCounter.CountValues(this, parameter, typeof(T))
+	int? IParameterValueProvider.CountValues(ParameterValueContext context)
+		=> Internals.ParameterValueCounter.MayBeCollection(typeof(T), context.Parameter)
+			? Internals.ParameterValueCounter.CountValues(this, context, typeof(T))
 			: null;
 }
 #endif

@@ -274,10 +274,11 @@ internal static partial class SourceTemplates
 		                              				switch (source)
 		                              				{
 		                              					case global::Mockolate.IParameterValueProvider provider:
+		                              						global::Mockolate.ParameterValueContext context = new(parameter);
 		                              #if NET8_0_OR_GREATER
-		                              						count = provider.CountValues(parameter);
+		                              						count = provider.CountValues(context);
 		                              #else
-		                              						count = global::Mockolate.Internals.ParameterValueCounter.CountValues(provider, parameter);
+		                              						count = global::Mockolate.Internals.ParameterValueCounter.CountValues(provider, context);
 		                              #endif
 		                              						break;
 		                              					case ValueFromParameterAttribute valueFrom:
@@ -338,7 +339,8 @@ internal static partial class SourceTemplates
 		                              			switch (GetValueSource(parameter))
 		                              			{
 		                              				case global::Mockolate.IParameterValueProvider provider:
-		                              					read = () => provider.ProvideValue(parameter);
+		                              					global::Mockolate.ParameterValueContext context = new(parameter);
+		                              					read = () => provider.ProvideValue(context);
 		                              					source = $"value provider '{provider.GetType()}'";
 		                              					label = "parameter";
 		                              					break;

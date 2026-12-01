@@ -20,8 +20,9 @@ namespace Mockolate.Internals;
 public static class ParameterValueCounter
 {
 	/// <summary>
-	///     The number of values that the <paramref name="provider" /> provides for the <paramref name="parameter" />,
-	///     <see langword="null" /> when it provides one value, or <c>0</c> when they cannot be counted yet.
+	///     The number of values that the <paramref name="provider" /> provides for the parameter of the
+	///     <paramref name="context" />, <see langword="null" /> when it provides one value, or <c>0</c> when they cannot be
+	///     counted yet.
 	/// </summary>
 	/// <remarks>
 	///     A provider whose <see cref="ProvidesValuesForAttribute" /> declares no collection that the parameter cannot take
@@ -29,21 +30,21 @@ public static class ParameterValueCounter
 	///     <see langword="null" /> value cannot be counted, because the collection may not exist yet, e.g. before a one-time
 	///     setup.
 	/// </remarks>
-	public static int? CountValues(IParameterValueProvider provider, ParameterInfo parameter)
-		=> CountValues(provider, parameter, null);
+	public static int? CountValues(IParameterValueProvider provider, ParameterValueContext context)
+		=> CountValues(provider, context, null);
 
 	/// <summary>
-	///     Like <see cref="CountValues(IParameterValueProvider, ParameterInfo)" />, for a provider whose values are all of the
-	///     <paramref name="valueType" />, so that only the declared types that narrow it count.
+	///     Like <see cref="CountValues(IParameterValueProvider, ParameterValueContext)" />, for a provider whose values are
+	///     all of the <paramref name="valueType" />, so that only the declared types that narrow it count.
 	/// </summary>
-	internal static int? CountValues(IParameterValueProvider provider, ParameterInfo parameter, Type? valueType)
+	internal static int? CountValues(IParameterValueProvider provider, ParameterValueContext context, Type? valueType)
 	{
-		if (!MayProvideCollection(provider, parameter, valueType))
+		if (!MayProvideCollection(provider, context.Parameter, valueType))
 		{
 			return null;
 		}
 
-		return provider.ProvideValue(parameter) is { } value ? Count(value, parameter) : 0;
+		return provider.ProvideValue(context) is { } value ? Count(value, context.Parameter) : 0;
 	}
 
 	/// <summary>

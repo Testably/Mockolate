@@ -14,7 +14,7 @@ public sealed partial class UnusedParameterSuppressorTests
 
 	                                  public sealed class ProviderAttribute : System.Attribute, Mockolate.IParameterValueProvider
 	                                  {
-	                                      object? Mockolate.IParameterValueProvider.ProvideValue(System.Reflection.ParameterInfo parameter) => null;
+	                                      object? Mockolate.IParameterValueProvider.ProvideValue(Mockolate.ParameterValueContext context) => null;
 	                                  }
 	                                  """;
 
