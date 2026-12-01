@@ -2166,6 +2166,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 17:38:03 2026 \u002B0100",
         "message": "docs: document the known limitations of value sources (#1219)"
+      },
+      {
+        "sha": "2c3d9be350278c5efc187637630a402358f9b82e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:42:26 2026 \u002B0100",
+        "message": "test: simplify collection initialization in AutoMockArguments tests (#1222)"
       }
     ],
     "labels": [
@@ -2529,7 +2535,8 @@ window.BENCHMARK_DATA = {
       "b4b3ec35",
       "043a639e",
       "3e65eb61",
-      "64815bf1"
+      "64815bf1",
+      "2c3d9be3"
     ],
     "datasets": [
       {
@@ -2896,7 +2903,8 @@ window.BENCHMARK_DATA = {
           126.36048812866211,
           200.5635141985757,
           124.6727470618028,
-          239.09721565246582
+          239.09721565246582,
+          204.3269568681717
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3225,6 +3233,7 @@ window.BENCHMARK_DATA = {
           800,
           800,
           800,
+          808,
           808,
           808,
           808,
@@ -3643,7 +3652,8 @@ window.BENCHMARK_DATA = {
           29609.179142878605,
           104794.11518205915,
           30033.303637695313,
-          44706.43881835938
+          44706.43881835938,
+          103849.0556640625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4015,7 +4025,8 @@ window.BENCHMARK_DATA = {
           9055,
           9056,
           9055,
-          9033
+          9033,
+          9056
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4390,7 +4401,8 @@ window.BENCHMARK_DATA = {
           2214.3544576009112,
           4544.651206461588,
           2238.7076436360676,
-          4076.8804337637766
+          4076.8804337637766,
+          4618.461931355794
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -4551,6 +4563,7 @@ window.BENCHMARK_DATA = {
           7896,
           7896,
           7896,
+          7864,
           7864,
           7864,
           7864,
@@ -5137,7 +5150,8 @@ window.BENCHMARK_DATA = {
           2229.909829457601,
           4588.958577669584,
           2225.722357813517,
-          3612.587318147932
+          3612.587318147932,
+          4588.554578145345
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -5509,7 +5523,8 @@ window.BENCHMARK_DATA = {
           6930,
           6930,
           6930,
-          6924
+          6924,
+          6930
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -5884,7 +5899,8 @@ window.BENCHMARK_DATA = {
           131.93980525221144,
           204.48901038903458,
           123.82543134689331,
-          237.45176118214926
+          237.45176118214926,
+          202.02226031621296
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -6050,6 +6066,7 @@ window.BENCHMARK_DATA = {
           736,
           736,
           736,
+          616,
           616,
           616,
           616,
@@ -6631,7 +6648,8 @@ window.BENCHMARK_DATA = {
           230.4371838569641,
           340.481369137764,
           219.20896444320678,
-          422.60203247803906
+          422.60203247803906,
+          338.6561160405477
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -6942,6 +6960,7 @@ window.BENCHMARK_DATA = {
           2056,
           2056,
           2056,
+          1352,
           1352,
           1352,
           1352,
@@ -9183,6 +9202,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 17:38:03 2026 \u002B0100",
         "message": "docs: document the known limitations of value sources (#1219)"
+      },
+      {
+        "sha": "2c3d9be350278c5efc187637630a402358f9b82e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:42:26 2026 \u002B0100",
+        "message": "test: simplify collection initialization in AutoMockArguments tests (#1222)"
       }
     ],
     "labels": [
@@ -9546,7 +9571,8 @@ window.BENCHMARK_DATA = {
       "b4b3ec35",
       "043a639e",
       "3e65eb61",
-      "64815bf1"
+      "64815bf1",
+      "2c3d9be3"
     ],
     "datasets": [
       {
@@ -9913,7 +9939,8 @@ window.BENCHMARK_DATA = {
           191.37887738545734,
           170.7177707831065,
           126.16251260439554,
-          85.90285652478536
+          85.90285652478536,
+          144.399019241333
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -10242,6 +10269,7 @@ window.BENCHMARK_DATA = {
           712,
           712,
           712,
+          720,
           720,
           720,
           720,
@@ -10660,7 +10688,8 @@ window.BENCHMARK_DATA = {
           12611.559460449218,
           15368.366840069111,
           10796.726815359933,
-          7342.453750610352
+          7342.453750610352,
+          9826.490958077567
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -11032,7 +11061,8 @@ window.BENCHMARK_DATA = {
           12761,
           12761,
           12761,
-          12760
+          12760,
+          12761
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -11407,7 +11437,8 @@ window.BENCHMARK_DATA = {
           5226.6503655569895,
           5994.92403717041,
           4440.699825541178,
-          2801.1139802199145
+          2801.1139802199145,
+          4112.38802541097
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -11568,6 +11599,7 @@ window.BENCHMARK_DATA = {
           9264,
           9264,
           9264,
+          9192,
           9192,
           9192,
           9192,
@@ -12154,7 +12186,8 @@ window.BENCHMARK_DATA = {
           150084.01567731585,
           215599.52600911458,
           196712.15567452568,
-          112509.84411621094
+          112509.84411621094,
+          110599.06685965402
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -12526,7 +12559,8 @@ window.BENCHMARK_DATA = {
           15579,
           15586,
           15619,
-          15619
+          15619,
+          15578
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -12901,7 +12935,8 @@ window.BENCHMARK_DATA = {
           214.3226135628564,
           181.29308066368102,
           151.73124538149153,
-          109.25225518430982
+          109.25225518430982,
+          167.95388913154602
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -13042,6 +13077,7 @@ window.BENCHMARK_DATA = {
           7352,
           7352,
           7352,
+          512,
           512,
           512,
           512,
@@ -13648,7 +13684,8 @@ window.BENCHMARK_DATA = {
           246.3006543159485,
           178.66776136251596,
           130.61234440803528,
-          92.74928417572609
+          92.74928417572609,
+          203.31680550575257
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -13782,6 +13819,7 @@ window.BENCHMARK_DATA = {
           1376,
           1376,
           1376,
+          1392,
           1392,
           1392,
           1392,
@@ -16200,6 +16238,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 17:38:03 2026 \u002B0100",
         "message": "docs: document the known limitations of value sources (#1219)"
+      },
+      {
+        "sha": "2c3d9be350278c5efc187637630a402358f9b82e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:42:26 2026 \u002B0100",
+        "message": "test: simplify collection initialization in AutoMockArguments tests (#1222)"
       }
     ],
     "labels": [
@@ -16563,7 +16607,8 @@ window.BENCHMARK_DATA = {
       "b4b3ec35",
       "043a639e",
       "3e65eb61",
-      "64815bf1"
+      "64815bf1",
+      "2c3d9be3"
     ],
     "datasets": [
       {
@@ -16930,7 +16975,8 @@ window.BENCHMARK_DATA = {
           270.9145949803866,
           474.66309413909914,
           374.008305199941,
-          363.86495736440025
+          363.86495736440025,
+          311.7224864323934
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -17259,6 +17305,7 @@ window.BENCHMARK_DATA = {
           1824,
           1824,
           1840,
+          1848,
           1848,
           1848,
           1848,
@@ -17677,7 +17724,8 @@ window.BENCHMARK_DATA = {
           161259.71759905134,
           530882.763671875,
           405815.7648577009,
-          403956.86376953125
+          403956.86376953125,
+          169251.91477864582
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -18049,7 +18097,8 @@ window.BENCHMARK_DATA = {
           38566,
           38491,
           38491,
-          38378
+          38378,
+          38995
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -18424,7 +18473,8 @@ window.BENCHMARK_DATA = {
           41478.55454101563,
           210911.3038736979,
           114300.14576067243,
-          112869.25444335937
+          112869.25444335937,
+          46306.51252092634
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -18796,7 +18846,8 @@ window.BENCHMARK_DATA = {
           28107,
           28156,
           28160,
-          28160
+          28160,
+          28104
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -19171,7 +19222,8 @@ window.BENCHMARK_DATA = {
           58936.594329833984,
           246570.59050641741,
           141745.39273507256,
-          143560.257418119
+          143560.257418119,
+          60220.718249511716
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -19543,7 +19595,8 @@ window.BENCHMARK_DATA = {
           30276,
           30273,
           30273,
-          30273
+          30273,
+          30272
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -19918,7 +19971,8 @@ window.BENCHMARK_DATA = {
           214.31523343722026,
           331.62018893559775,
           271.8205068588257,
-          277.16173159281414
+          277.16173159281414,
+          225.36984284718832
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -20290,6 +20344,7 @@ window.BENCHMARK_DATA = {
           1216,
           1216,
           1216,
+          1216,
           1216
         ],
         "borderColor": "#E84393",
@@ -20461,7 +20516,8 @@ window.BENCHMARK_DATA = {
           442.89259137426103,
           669.4484878540039,
           503.16899458567303,
-          517.3373118082683
+          517.3373118082683,
+          443.76844380696616
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -20568,6 +20624,7 @@ window.BENCHMARK_DATA = {
           2856,
           2856,
           2856,
+          2208,
           2208,
           2208,
           2208,
@@ -22809,6 +22866,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 17:38:03 2026 \u002B0100",
         "message": "docs: document the known limitations of value sources (#1219)"
+      },
+      {
+        "sha": "2c3d9be350278c5efc187637630a402358f9b82e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:42:26 2026 \u002B0100",
+        "message": "test: simplify collection initialization in AutoMockArguments tests (#1222)"
       }
     ],
     "labels": [
@@ -23172,7 +23235,8 @@ window.BENCHMARK_DATA = {
       "b4b3ec35",
       "043a639e",
       "3e65eb61",
-      "64815bf1"
+      "64815bf1",
+      "2c3d9be3"
     ],
     "datasets": [
       {
@@ -23539,7 +23603,8 @@ window.BENCHMARK_DATA = {
           863.8502953211466,
           1262.0899509429933,
           943.0400274912516,
-          993.6796056111654
+          993.6796056111654,
+          987.9298251225398
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -23868,6 +23933,7 @@ window.BENCHMARK_DATA = {
           2760,
           2760,
           2776,
+          2784,
           2784,
           2784,
           2784,
@@ -24286,7 +24352,8 @@ window.BENCHMARK_DATA = {
           160302.7036621094,
           534343.2884114584,
           413379.26436360675,
-          420742.56419270835
+          420742.56419270835,
+          181203.5587890625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -24658,7 +24725,8 @@ window.BENCHMARK_DATA = {
           48168,
           47056,
           48079,
-          46962
+          46962,
+          48596
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -25033,7 +25101,8 @@ window.BENCHMARK_DATA = {
           46880.66477457682,
           229109.1935221354,
           129407.71979166666,
-          126254.73001802884
+          126254.73001802884,
+          52087.60145263672
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -25405,7 +25474,8 @@ window.BENCHMARK_DATA = {
           41213,
           41271,
           41271,
-          41271
+          41271,
+          41213
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -25780,7 +25850,8 @@ window.BENCHMARK_DATA = {
           59177.4085530599,
           264714.4725260417,
           161545.3559733073,
-          159405.13955078126
+          159405.13955078126,
+          69869.2663248698
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -26152,7 +26223,8 @@ window.BENCHMARK_DATA = {
           49924,
           49926,
           49930,
-          49930
+          49930,
+          49924
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -26527,7 +26599,8 @@ window.BENCHMARK_DATA = {
           476.82108913149153,
           814.3682084401448,
           644.7229918752398,
-          679.1965515272958
+          679.1965515272958,
+          573.743799345834
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -26899,6 +26972,7 @@ window.BENCHMARK_DATA = {
           2296,
           2296,
           2296,
+          2296,
           2296
         ],
         "borderColor": "#E84393",
@@ -27070,7 +27144,8 @@ window.BENCHMARK_DATA = {
           1473.373568725586,
           2369.265169270833,
           1786.5605963389078,
-          1910.5895319620768
+          1910.5895319620768,
+          1692.2016428538732
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -27177,6 +27252,7 @@ window.BENCHMARK_DATA = {
           5568,
           5568,
           5568,
+          5248,
           5248,
           5248,
           5248,
@@ -29418,6 +29494,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 17:38:03 2026 \u002B0100",
         "message": "docs: document the known limitations of value sources (#1219)"
+      },
+      {
+        "sha": "2c3d9be350278c5efc187637630a402358f9b82e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:42:26 2026 \u002B0100",
+        "message": "test: simplify collection initialization in AutoMockArguments tests (#1222)"
       }
     ],
     "labels": [
@@ -29781,7 +29863,8 @@ window.BENCHMARK_DATA = {
       "b4b3ec35",
       "043a639e",
       "3e65eb61",
-      "64815bf1"
+      "64815bf1",
+      "2c3d9be3"
     ],
     "datasets": [
       {
@@ -30148,7 +30231,8 @@ window.BENCHMARK_DATA = {
           80.60880224704742,
           173.84525443957403,
           132.4225843111674,
-          167.1367333094279
+          167.1367333094279,
+          134.95927565892538
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -30477,6 +30561,7 @@ window.BENCHMARK_DATA = {
           592,
           592,
           592,
+          600,
           600,
           600,
           600,
@@ -30895,7 +30980,8 @@ window.BENCHMARK_DATA = {
           2592.1197723388673,
           4169.415004185268,
           3114.0007509504044,
-          3974.9593411959136
+          3974.9593411959136,
+          4156.578432210286
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -31256,6 +31342,7 @@ window.BENCHMARK_DATA = {
           6552,
           6552,
           6840,
+          6552,
           6552,
           6552,
           6552,
@@ -31642,7 +31729,8 @@ window.BENCHMARK_DATA = {
           3125.259283955892,
           5665.67168698992,
           4235.15970916748,
-          5478.264781951904
+          5478.264781951904,
+          5284.770383017404
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -31932,6 +32020,7 @@ window.BENCHMARK_DATA = {
           9320,
           9320,
           9320,
+          9816,
           9816,
           9816,
           9816,
@@ -32389,7 +32478,8 @@ window.BENCHMARK_DATA = {
           2487.6400365193686,
           3814.4651947021484,
           2989.6037206014,
-          3774.679936817714
+          3774.679936817714,
+          4070.943416595459
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -32761,7 +32851,8 @@ window.BENCHMARK_DATA = {
           7517,
           7509,
           7509,
-          7509
+          7509,
+          7517
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -33136,7 +33227,8 @@ window.BENCHMARK_DATA = {
           116.53858738679152,
           226.47505083084107,
           179.00866166182928,
-          211.60694176355997
+          211.60694176355997,
+          188.3981671516712
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -33426,6 +33518,7 @@ window.BENCHMARK_DATA = {
           728,
           728,
           728,
+          808,
           808,
           808,
           808,
@@ -33883,7 +33976,8 @@ window.BENCHMARK_DATA = {
           216.70319887307974,
           412.88326340455274,
           316.67692540486655,
-          399.4973446846008
+          399.4973446846008,
+          332.00488936106365
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -34194,6 +34288,7 @@ window.BENCHMARK_DATA = {
           2136,
           2136,
           2136,
+          1424,
           1424,
           1424,
           1424,
@@ -36435,6 +36530,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 17:38:03 2026 \u002B0100",
         "message": "docs: document the known limitations of value sources (#1219)"
+      },
+      {
+        "sha": "2c3d9be350278c5efc187637630a402358f9b82e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:42:26 2026 \u002B0100",
+        "message": "test: simplify collection initialization in AutoMockArguments tests (#1222)"
       }
     ],
     "labels": [
@@ -36798,7 +36899,8 @@ window.BENCHMARK_DATA = {
       "b4b3ec35",
       "043a639e",
       "3e65eb61",
-      "64815bf1"
+      "64815bf1",
+      "2c3d9be3"
     ],
     "datasets": [
       {
@@ -37165,7 +37267,8 @@ window.BENCHMARK_DATA = {
           244.03351464271546,
           421.19962170918785,
           310.8861972604479,
-          420.2181278008681
+          420.2181278008681,
+          352.9959795475006
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -37494,6 +37597,7 @@ window.BENCHMARK_DATA = {
           1096,
           1096,
           1096,
+          1104,
           1104,
           1104,
           1104,
@@ -37912,7 +38016,8 @@ window.BENCHMARK_DATA = {
           3511.5506406930776,
           6198.128067016602,
           4793.005922045027,
-          6090.347361973354
+          6090.347361973354,
+          5959.607109578451
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -38273,6 +38378,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10824,
+          10536,
           10536,
           10536,
           10536,
@@ -38659,7 +38765,8 @@ window.BENCHMARK_DATA = {
           4360.196916852678,
           8107.400615437826,
           6309.925686645508,
-          7953.901431274414
+          7953.901431274414,
+          7956.774160531851
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -39031,7 +39138,8 @@ window.BENCHMARK_DATA = {
           12840,
           12840,
           12840,
-          12840
+          12840,
+          12841
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -39406,7 +39514,8 @@ window.BENCHMARK_DATA = {
           4065.4424835205077,
           7398.437609863281,
           5896.935749816895,
-          7206.451271057129
+          7206.451271057129,
+          7345.005045318603
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -39778,7 +39887,8 @@ window.BENCHMARK_DATA = {
           15754,
           15748,
           15748,
-          15748
+          15748,
+          15754
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -40153,7 +40263,8 @@ window.BENCHMARK_DATA = {
           252.97888572399432,
           441.95118306477866,
           331.2791495958964,
-          432.7180282274882
+          432.7180282274882,
+          368.1587988413297
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -40443,6 +40554,7 @@ window.BENCHMARK_DATA = {
           1088,
           1088,
           1088,
+          1168,
           1168,
           1168,
           1168,
@@ -40900,7 +41012,8 @@ window.BENCHMARK_DATA = {
           779.9338209788004,
           1399.9587428229195,
           1049.407421875,
-          1385.0346847534179
+          1385.0346847534179,
+          1133.5648325602212
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -41211,6 +41324,7 @@ window.BENCHMARK_DATA = {
           3888,
           3888,
           3888,
+          3288,
           3288,
           3288,
           3288,
@@ -43452,6 +43566,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 17:38:03 2026 \u002B0100",
         "message": "docs: document the known limitations of value sources (#1219)"
+      },
+      {
+        "sha": "2c3d9be350278c5efc187637630a402358f9b82e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:42:26 2026 \u002B0100",
+        "message": "test: simplify collection initialization in AutoMockArguments tests (#1222)"
       }
     ],
     "labels": [
@@ -43815,7 +43935,8 @@ window.BENCHMARK_DATA = {
       "b4b3ec35",
       "043a639e",
       "3e65eb61",
-      "64815bf1"
+      "64815bf1",
+      "2c3d9be3"
     ],
     "datasets": [
       {
@@ -44182,7 +44303,8 @@ window.BENCHMARK_DATA = {
           255.43771716526575,
           191.09730359224173,
           157.30215950012206,
-          259.4959732935979
+          259.4959732935979,
+          168.8197397549947
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -44511,6 +44633,7 @@ window.BENCHMARK_DATA = {
           920,
           920,
           920,
+          928,
           928,
           928,
           928,
@@ -44929,7 +45052,8 @@ window.BENCHMARK_DATA = {
           11269.914733886719,
           7636.858537946428,
           5147.564798990886,
-          10836.588126627605
+          10836.588126627605,
+          5668.808508736746
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -45301,7 +45425,8 @@ window.BENCHMARK_DATA = {
           10569,
           10793,
           10568,
-          10569
+          10569,
+          10568
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -45676,7 +45801,8 @@ window.BENCHMARK_DATA = {
           7885.032199566181,
           5253.7771204630535,
           3414.863093512399,
-          7687.548521775466
+          7687.548521775466,
+          3847.198424748012
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -46039,6 +46165,7 @@ window.BENCHMARK_DATA = {
           11664,
           11664,
           11688,
+          11664,
           11664,
           11664,
           11664,
@@ -46423,7 +46550,8 @@ window.BENCHMARK_DATA = {
           8210.657102457682,
           5180.168788909912,
           3608.5090054103307,
-          7925.114638264974
+          7925.114638264974,
+          3777.2524250575475
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -46791,6 +46919,7 @@ window.BENCHMARK_DATA = {
           11196,
           11196,
           11191,
+          11196,
           11196,
           11196,
           11196,
@@ -47170,7 +47299,8 @@ window.BENCHMARK_DATA = {
           197.00323985304152,
           133.43665900230408,
           104.96148330824715,
-          169.89357369740804
+          169.89357369740804,
+          108.09224444230398
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -47336,6 +47466,7 @@ window.BENCHMARK_DATA = {
           616,
           616,
           616,
+          672,
           672,
           672,
           672,
@@ -47917,7 +48048,8 @@ window.BENCHMARK_DATA = {
           373.7485306944166,
           290.84754104614257,
           228.71602805455527,
-          376.74594999949136
+          376.74594999949136,
+          255.91362379391987
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -48228,6 +48360,7 @@ window.BENCHMARK_DATA = {
           1672,
           1672,
           1672,
+          1464,
           1464,
           1464,
           1464,
@@ -50469,6 +50602,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 17:38:03 2026 \u002B0100",
         "message": "docs: document the known limitations of value sources (#1219)"
+      },
+      {
+        "sha": "2c3d9be350278c5efc187637630a402358f9b82e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:42:26 2026 \u002B0100",
+        "message": "test: simplify collection initialization in AutoMockArguments tests (#1222)"
       }
     ],
     "labels": [
@@ -50832,7 +50971,8 @@ window.BENCHMARK_DATA = {
       "b4b3ec35",
       "043a639e",
       "3e65eb61",
-      "64815bf1"
+      "64815bf1",
+      "2c3d9be3"
     ],
     "datasets": [
       {
@@ -51199,7 +51339,8 @@ window.BENCHMARK_DATA = {
           656.635617843041,
           479.5566214243571,
           412.77760440508524,
-          627.8946835835775
+          627.8946835835775,
+          437.40240650177003
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -51528,6 +51669,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1792,
           1792,
           1792,
           1792,
@@ -51946,7 +52088,8 @@ window.BENCHMARK_DATA = {
           17835.34286717006,
           12138.695273844402,
           8539.616690499442,
-          17417.69529724121
+          17417.69529724121,
+          8869.06958211263
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -52317,6 +52460,7 @@ window.BENCHMARK_DATA = {
           18505,
           18505,
           18729,
+          18505,
           18505,
           18505
         ],
@@ -52693,7 +52837,8 @@ window.BENCHMARK_DATA = {
           18605.056579589844,
           12703.96440226237,
           8535.269888305664,
-          17599.058395385742
+          17599.058395385742,
+          8574.422033456656
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -53061,6 +53206,7 @@ window.BENCHMARK_DATA = {
           21529,
           21529,
           21528,
+          21529,
           21529,
           21529,
           21529,
@@ -53440,7 +53586,8 @@ window.BENCHMARK_DATA = {
           18925.257916259765,
           13051.135911051433,
           9060.34342549642,
-          19059.301297869002
+          19059.301297869002,
+          10082.341401163738
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -53808,6 +53955,7 @@ window.BENCHMARK_DATA = {
           30785,
           30785,
           30780,
+          30785,
           30785,
           30785,
           30785,
@@ -54187,7 +54335,8 @@ window.BENCHMARK_DATA = {
           351.4932367960612,
           269.2310165625352,
           257.9661442892892,
-          335.2172086920057
+          335.2172086920057,
+          273.7598457336426
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -54353,6 +54502,7 @@ window.BENCHMARK_DATA = {
           904,
           904,
           904,
+          960,
           960,
           960,
           960,
@@ -54934,7 +55084,8 @@ window.BENCHMARK_DATA = {
           1396.8363562266031,
           1016.3070847829183,
           867.1484432220459,
-          1315.9323743184407
+          1315.9323743184407,
+          924.5060517628988
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -55245,6 +55396,7 @@ window.BENCHMARK_DATA = {
           4024,
           4024,
           4024,
+          3600,
           3600,
           3600,
           3600,
@@ -57486,6 +57638,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 17:38:03 2026 \u002B0100",
         "message": "docs: document the known limitations of value sources (#1219)"
+      },
+      {
+        "sha": "2c3d9be350278c5efc187637630a402358f9b82e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:42:26 2026 \u002B0100",
+        "message": "test: simplify collection initialization in AutoMockArguments tests (#1222)"
       }
     ],
     "labels": [
@@ -57849,7 +58007,8 @@ window.BENCHMARK_DATA = {
       "b4b3ec35",
       "043a639e",
       "3e65eb61",
-      "64815bf1"
+      "64815bf1",
+      "2c3d9be3"
     ],
     "datasets": [
       {
@@ -58216,7 +58375,8 @@ window.BENCHMARK_DATA = {
           17.988707357219287,
           11.113601110378902,
           16.646858179569243,
-          15.648252857724826
+          15.648252857724826,
+          13.462517510239895
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -58446,6 +58606,7 @@ window.BENCHMARK_DATA = {
           160,
           160,
           160,
+          136,
           136,
           136,
           136,
@@ -58963,7 +59124,8 @@ window.BENCHMARK_DATA = {
           92.39995163281759,
           69.82789460817973,
           92.31277749538421,
-          77.5014591495196
+          77.5014591495196,
+          77.29905329431806
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -59129,6 +59291,7 @@ window.BENCHMARK_DATA = {
           576,
           576,
           576,
+          504,
           504,
           504,
           504,
@@ -59710,7 +59873,8 @@ window.BENCHMARK_DATA = {
           27.685529621747826,
           20.723263593514762,
           26.96574693279607,
-          22.9984300583601
+          22.9984300583601,
+          22.27572027593851
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -59844,6 +60008,7 @@ window.BENCHMARK_DATA = {
           200,
           200,
           200,
+          216,
           216,
           216,
           216,
@@ -60457,7 +60622,8 @@ window.BENCHMARK_DATA = {
           1342.4164903004964,
           847.8742362976075,
           1261.5334395090738,
-          1022.106702041626
+          1022.106702041626,
+          1023.2596589406331
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -60618,6 +60784,7 @@ window.BENCHMARK_DATA = {
           2096,
           2096,
           2096,
+          2088,
           2088,
           2088,
           2088,
@@ -61204,7 +61371,8 @@ window.BENCHMARK_DATA = {
           1984.277116230556,
           1269.2638921004075,
           1822.4471961975098,
-          1535.6159519195558
+          1535.6159519195558,
+          1402.643280846732
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -61365,6 +61533,7 @@ window.BENCHMARK_DATA = {
           5048,
           5048,
           5048,
+          5032,
           5032,
           5032,
           5032,
@@ -61951,7 +62120,8 @@ window.BENCHMARK_DATA = {
           1770.6441962378365,
           1123.9404917399088,
           1573.6291521072387,
-          1344.934450785319
+          1344.934450785319,
+          1208.6000343322753
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -62319,6 +62489,7 @@ window.BENCHMARK_DATA = {
           2755,
           2755,
           2751,
+          2755,
           2755,
           2755,
           2755,
@@ -63405,6 +63576,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 17:38:03 2026 \u002B0100",
         "message": "docs: document the known limitations of value sources (#1219)"
+      },
+      {
+        "sha": "2c3d9be350278c5efc187637630a402358f9b82e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:42:26 2026 \u002B0100",
+        "message": "test: simplify collection initialization in AutoMockArguments tests (#1222)"
       }
     ],
     "labels": [
@@ -63585,7 +63762,8 @@ window.BENCHMARK_DATA = {
       "b4b3ec35",
       "043a639e",
       "3e65eb61",
-      "64815bf1"
+      "64815bf1",
+      "2c3d9be3"
     ],
     "datasets": [
       {
@@ -63769,7 +63947,8 @@ window.BENCHMARK_DATA = {
           1668.4006333669026,
           1212.6812469482422,
           1220.2974811553954,
-          1815.657074101766
+          1815.657074101766,
+          1770.769615427653
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -63915,6 +64094,7 @@ window.BENCHMARK_DATA = {
           5264,
           5264,
           5264,
+          5296,
           5296,
           5296,
           5296,
@@ -64150,7 +64330,8 @@ window.BENCHMARK_DATA = {
           1847.4080432256062,
           1337.0821392876762,
           1309.8233510426112,
-          1970.51461130778
+          1970.51461130778,
+          2067.8844515482583
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -64339,7 +64520,8 @@ window.BENCHMARK_DATA = {
           7385,
           7385,
           7385,
-          7385
+          7385,
+          7384
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -64531,7 +64713,8 @@ window.BENCHMARK_DATA = {
           3244.492999013265,
           2325.7092435201007,
           2248.2228597913468,
-          3535.6985345567978
+          3535.6985345567978,
+          3578.147356033325
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -64659,6 +64842,7 @@ window.BENCHMARK_DATA = {
           17360,
           17360,
           17360,
+          10920,
           10920,
           10920,
           10920,
@@ -64912,7 +65096,8 @@ window.BENCHMARK_DATA = {
           1025347.2174479166,
           651353.7922175481,
           656194.4027994792,
-          1042038.6785714285
+          1042038.6785714285,
+          812344.346484375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -65101,7 +65286,8 @@ window.BENCHMARK_DATA = {
           92538,
           92033,
           92502,
-          92802
+          92802,
+          92957
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -65293,7 +65479,8 @@ window.BENCHMARK_DATA = {
           269465.6032714844,
           204894.63759765626,
           202929.55030110676,
-          272098.76510416664
+          272098.76510416664,
+          258002.57454427084
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -65482,7 +65669,8 @@ window.BENCHMARK_DATA = {
           54382,
           54379,
           54379,
-          54382
+          54382,
+          54356
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -65674,7 +65862,8 @@ window.BENCHMARK_DATA = {
           303164.79237583705,
           257079.03628305288,
           247421.42057291666,
-          307615.1680664063
+          307615.1680664063,
+          289076.4513753255
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -65863,7 +66052,8 @@ window.BENCHMARK_DATA = {
           65397,
           65396,
           65588,
-          65481
+          65481,
+          65828
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -66831,6 +67021,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 17:38:03 2026 \u002B0100",
         "message": "docs: document the known limitations of value sources (#1219)"
+      },
+      {
+        "sha": "2c3d9be350278c5efc187637630a402358f9b82e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:42:26 2026 \u002B0100",
+        "message": "test: simplify collection initialization in AutoMockArguments tests (#1222)"
       }
     ],
     "labels": [
@@ -66992,7 +67188,8 @@ window.BENCHMARK_DATA = {
       "b4b3ec35",
       "043a639e",
       "3e65eb61",
-      "64815bf1"
+      "64815bf1",
+      "2c3d9be3"
     ],
     "datasets": [
       {
@@ -67157,7 +67354,8 @@ window.BENCHMARK_DATA = {
           16025.808493980994,
           29078.398677571615,
           22109.21925354004,
-          28043.651818847655
+          28043.651818847655,
+          25629.643739972795
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -67284,6 +67482,7 @@ window.BENCHMARK_DATA = {
           56536,
           56536,
           56536,
+          56544,
           56544,
           56544,
           56544,
@@ -67500,7 +67699,8 @@ window.BENCHMARK_DATA = {
           13710.544267781575,
           23957.744269234794,
           18290.64345296224,
-          23134.98817545573
+          23134.98817545573,
+          23979.236513264976
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -67588,6 +67788,7 @@ window.BENCHMARK_DATA = {
           40688,
           40688,
           40688,
+          40768,
           40768,
           40768,
           40768,
@@ -67843,7 +68044,8 @@ window.BENCHMARK_DATA = {
           61663.12130737305,
           102928.37668282645,
           76933.05288085938,
-          99838.51462402343
+          99838.51462402343,
+          81402.44627278646
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -68011,6 +68213,7 @@ window.BENCHMARK_DATA = {
           178353,
           178353,
           178352,
+          178353,
           178353,
           178353,
           178353
@@ -68186,7 +68389,8 @@ window.BENCHMARK_DATA = {
           114308.0231608073,
           192748.2483561198,
           154186.3755446214,
-          185828.55188802083
+          185828.55188802083,
+          201580.08561197916
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -68356,7 +68560,8 @@ window.BENCHMARK_DATA = {
           423562,
           423539,
           423539,
-          423539
+          423539,
+          423563
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -68529,7 +68734,8 @@ window.BENCHMARK_DATA = {
           149026.033984375,
           237580.68079427083,
           188191.4889009916,
-          226346.19402204241
+          226346.19402204241,
+          278985.5234723772
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -68699,7 +68905,8 @@ window.BENCHMARK_DATA = {
           378537,
           378514,
           378514,
-          378514
+          378514,
+          378537
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -68872,7 +69079,8 @@ window.BENCHMARK_DATA = {
           217158.58645833333,
           385360.9861778846,
           310544.3341238839,
-          369913.3912760417
+          369913.3912760417,
+          417100.92986188614
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -69042,7 +69250,8 @@ window.BENCHMARK_DATA = {
           943741,
           943882,
           943882,
-          943883
+          943883,
+          943722
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -70010,6 +70219,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 17:38:03 2026 \u002B0100",
         "message": "docs: document the known limitations of value sources (#1219)"
+      },
+      {
+        "sha": "2c3d9be350278c5efc187637630a402358f9b82e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:42:26 2026 \u002B0100",
+        "message": "test: simplify collection initialization in AutoMockArguments tests (#1222)"
       }
     ],
     "labels": [
@@ -70171,7 +70386,8 @@ window.BENCHMARK_DATA = {
       "b4b3ec35",
       "043a639e",
       "3e65eb61",
-      "64815bf1"
+      "64815bf1",
+      "2c3d9be3"
     ],
     "datasets": [
       {
@@ -70336,7 +70552,8 @@ window.BENCHMARK_DATA = {
           40036.611127580916,
           32575.170340401786,
           27498.930131022134,
-          38824.47446289063
+          38824.47446289063,
+          29173.87188720703
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -70463,6 +70680,7 @@ window.BENCHMARK_DATA = {
           96824,
           96824,
           96824,
+          96832,
           96832,
           96832,
           96832,
@@ -70679,7 +70897,8 @@ window.BENCHMARK_DATA = {
           17049.23734741211,
           13098.638914841871,
           14331.984552236703,
-          16508.3657913208
+          16508.3657913208,
+          16376.725317382812
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -70845,6 +71064,7 @@ window.BENCHMARK_DATA = {
           32641,
           32641,
           32640,
+          32641,
           32641,
           32641,
           32641,
@@ -71022,7 +71242,8 @@ window.BENCHMARK_DATA = {
           103949.02491978237,
           75506.95018717447,
           66137.18085588727,
-          97183.49416097005
+          97183.49416097005,
+          73806.93449519231
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -71156,6 +71377,7 @@ window.BENCHMARK_DATA = {
           218305,
           218305,
           218304,
+          218305,
           218305,
           218305,
           218305,
@@ -71365,7 +71587,8 @@ window.BENCHMARK_DATA = {
           688646.3840144231,
           535107.7452473958,
           353375.00132533483,
-          712648.4341471355
+          712648.4341471355,
+          393525.05257161456
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -71535,7 +71758,8 @@ window.BENCHMARK_DATA = {
           836541,
           836768,
           836538,
-          836541
+          836541,
+          836536
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -71708,7 +71932,8 @@ window.BENCHMARK_DATA = {
           1140860.6544270834,
           872813.9163643973,
           540868.6812825521,
-          1130981.9711216518
+          1130981.9711216518,
+          591888.393359375
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -71878,7 +72103,8 @@ window.BENCHMARK_DATA = {
           1139704,
           1139701,
           1139697,
-          1139702
+          1139702,
+          1139698
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -72051,7 +72277,8 @@ window.BENCHMARK_DATA = {
           1233915.1630208334,
           1021508.177734375,
           649427.82265625,
-          1273909.7649739583
+          1273909.7649739583,
+          730862.015625
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -72221,7 +72448,8 @@ window.BENCHMARK_DATA = {
           2194291,
           2194291,
           2194325,
-          2194291
+          2194291,
+          2194325
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -73189,6 +73417,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 17:38:03 2026 \u002B0100",
         "message": "docs: document the known limitations of value sources (#1219)"
+      },
+      {
+        "sha": "2c3d9be350278c5efc187637630a402358f9b82e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:42:26 2026 \u002B0100",
+        "message": "test: simplify collection initialization in AutoMockArguments tests (#1222)"
       }
     ],
     "labels": [
@@ -73350,7 +73584,8 @@ window.BENCHMARK_DATA = {
       "b4b3ec35",
       "043a639e",
       "3e65eb61",
-      "64815bf1"
+      "64815bf1",
+      "2c3d9be3"
     ],
     "datasets": [
       {
@@ -73515,7 +73750,8 @@ window.BENCHMARK_DATA = {
           68139.44055175781,
           81490.43330891927,
           67723.28848470052,
-          66284.22204589844
+          66284.22204589844,
+          72172.33630371094
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -73685,6 +73921,7 @@ window.BENCHMARK_DATA = {
           105744,
           105745,
           105744,
+          105745,
           105745
         ],
         "borderColor": "#63A2AC",
@@ -73858,7 +74095,8 @@ window.BENCHMARK_DATA = {
           29861.15378011068,
           51908.880623372395,
           42864.88467610677,
-          43560.39600481306
+          43560.39600481306,
+          32190.965116373696
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -74025,6 +74263,7 @@ window.BENCHMARK_DATA = {
           121101,
           121101,
           121100,
+          121101,
           121101,
           121101,
           121101,
@@ -74201,7 +74440,8 @@ window.BENCHMARK_DATA = {
           622722.2936848958,
           1334763.34765625,
           1048547.9899739583,
-          1005179.18203125
+          1005179.18203125,
+          654642.2063337053
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -74371,7 +74611,8 @@ window.BENCHMARK_DATA = {
           1048391,
           936417,
           1048326,
-          936305
+          936305,
+          1048827
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -74544,7 +74785,8 @@ window.BENCHMARK_DATA = {
           918436.505078125,
           1882661.4940011161,
           1440485.4842447916,
-          1393961.9092548077
+          1393961.9092548077,
+          1000738.3077799479
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -74714,7 +74956,8 @@ window.BENCHMARK_DATA = {
           1515857,
           1515916,
           1515916,
-          1515916
+          1515916,
+          1515860
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -74887,7 +75130,8 @@ window.BENCHMARK_DATA = {
           865240.0696614584,
           1755787.53828125,
           1202111.1544270834,
-          1271770.3462239583
+          1271770.3462239583,
+          927081.884375
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -75057,7 +75301,8 @@ window.BENCHMARK_DATA = {
           2221397,
           2221384,
           2221420,
-          2221424
+          2221424,
+          2221398
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -75228,7 +75473,8 @@ window.BENCHMARK_DATA = {
           110076.48786621094,
           169521.46393694196,
           133847.09716796875,
-          138777.25008719307
+          138777.25008719307,
+          112990.62001255581
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -75335,6 +75581,7 @@ window.BENCHMARK_DATA = {
           300785,
           300785,
           300785,
+          299545,
           299545,
           299545,
           299545,
@@ -76316,6 +76563,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 17:38:03 2026 \u002B0100",
         "message": "docs: document the known limitations of value sources (#1219)"
+      },
+      {
+        "sha": "2c3d9be350278c5efc187637630a402358f9b82e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:42:26 2026 \u002B0100",
+        "message": "test: simplify collection initialization in AutoMockArguments tests (#1222)"
       }
     ],
     "labels": [
@@ -76469,7 +76722,8 @@ window.BENCHMARK_DATA = {
       "b4b3ec35",
       "043a639e",
       "3e65eb61",
-      "64815bf1"
+      "64815bf1",
+      "2c3d9be3"
     ],
     "datasets": [
       {
@@ -76626,7 +76880,8 @@ window.BENCHMARK_DATA = {
           487.65583953857424,
           457.800318974715,
           358.76562112172445,
-          278.011858190809
+          278.011858190809,
+          422.7732105595725
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -76745,6 +77000,7 @@ window.BENCHMARK_DATA = {
           1544,
           1544,
           1560,
+          1568,
           1568,
           1568,
           1568,
@@ -76953,7 +77209,8 @@ window.BENCHMARK_DATA = {
           295.5086991786957,
           303.72449266115825,
           228.79598059654236,
-          165.50258955955505
+          165.50258955955505,
+          286.3904313723246
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -76965,6 +77222,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1088,
           1088,
           1088,
           1088,
@@ -77280,7 +77538,8 @@ window.BENCHMARK_DATA = {
           513.2573095321656,
           549.6533203125,
           404.2745852810996,
-          315.2082487515041
+          315.2082487515041,
+          497.3704335530599
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -77381,6 +77640,7 @@ window.BENCHMARK_DATA = {
           1856,
           1856,
           1856,
+          1784,
           1784,
           1784,
           1784,
@@ -77607,7 +77867,8 @@ window.BENCHMARK_DATA = {
           114526.437726702,
           91339.81686197917,
           69659.09817940848,
-          30260.92501220703
+          30260.92501220703,
+          89959.25299479166
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -77769,7 +78030,8 @@ window.BENCHMARK_DATA = {
           10030,
           10030,
           10030,
-          10031
+          10031,
+          10030
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -77934,7 +78196,8 @@ window.BENCHMARK_DATA = {
           7694.873600260416,
           7326.249141148159,
           5709.765617879232,
-          3752.7636355082195
+          3752.7636355082195,
+          6935.590010579427
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -78096,7 +78359,8 @@ window.BENCHMARK_DATA = {
           10248,
           10248,
           10416,
-          10248
+          10248,
+          10416
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -78261,7 +78525,8 @@ window.BENCHMARK_DATA = {
           7868.04205758231,
           7104.17370300293,
           5310.835651652018,
-          3804.20856145223
+          3804.20856145223,
+          6610.800553894043
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -78423,7 +78688,8 @@ window.BENCHMARK_DATA = {
           11854,
           11854,
           11934,
-          11853
+          11853,
+          11854
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -79343,6 +79609,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 17:38:03 2026 \u002B0100",
         "message": "docs: document the known limitations of value sources (#1219)"
+      },
+      {
+        "sha": "2c3d9be350278c5efc187637630a402358f9b82e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:42:26 2026 \u002B0100",
+        "message": "test: simplify collection initialization in AutoMockArguments tests (#1222)"
       }
     ],
     "labels": [
@@ -79496,7 +79768,8 @@ window.BENCHMARK_DATA = {
       "b4b3ec35",
       "043a639e",
       "3e65eb61",
-      "64815bf1"
+      "64815bf1",
+      "2c3d9be3"
     ],
     "datasets": [
       {
@@ -79653,7 +79926,8 @@ window.BENCHMARK_DATA = {
           1678.9184647878012,
           1706.5840432303291,
           1294.003298187256,
-          1057.8987548828125
+          1057.8987548828125,
+          1578.6263281504314
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -79772,6 +80046,7 @@ window.BENCHMARK_DATA = {
           4016,
           4016,
           4032,
+          4040,
           4040,
           4040,
           4040,
@@ -79980,7 +80255,8 @@ window.BENCHMARK_DATA = {
           1029.8849759419759,
           1081.7492706298829,
           820.4559652964274,
-          635.3704477945963
+          635.3704477945963,
+          1014.345273844401
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -79992,6 +80268,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2960,
           2960,
           2960,
           2960,
@@ -80307,7 +80584,8 @@ window.BENCHMARK_DATA = {
           3435.3729190826416,
           3502.5498497009276,
           2747.4342473347983,
-          1965.6102394104005
+          1965.6102394104005,
+          3135.4156326293946
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -80408,6 +80686,7 @@ window.BENCHMARK_DATA = {
           8672,
           8672,
           8672,
+          8600,
           8600,
           8600,
           8600,
@@ -80634,7 +80913,8 @@ window.BENCHMARK_DATA = {
           129689.95853097098,
           106533.92782156808,
           82079.80481828962,
-          37523.668123372394
+          37523.668123372394,
+          104728.87078857422
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -80794,6 +81074,7 @@ window.BENCHMARK_DATA = {
           25108,
           25114,
           25115,
+          25114,
           25114,
           25114,
           25114
@@ -80961,7 +81242,8 @@ window.BENCHMARK_DATA = {
           23675.40051879883,
           21667.141887119837,
           18505.3556060791,
-          12165.679357910156
+          12165.679357910156,
+          22660.80407969157
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -81123,7 +81405,8 @@ window.BENCHMARK_DATA = {
           23481,
           23481,
           25665,
-          23481
+          23481,
+          25665
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -81288,7 +81571,8 @@ window.BENCHMARK_DATA = {
           30197.997149658204,
           28460.846110026043,
           21410.668032132664,
-          15573.348750523159
+          15573.348750523159,
+          25667.731090000696
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -81450,6 +81734,7 @@ window.BENCHMARK_DATA = {
           55216,
           55216,
           55296,
+          55216,
           55216
         ],
         "borderColor": "#4A6FA5",
@@ -82370,6 +82655,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 17:38:03 2026 \u002B0100",
         "message": "docs: document the known limitations of value sources (#1219)"
+      },
+      {
+        "sha": "2c3d9be350278c5efc187637630a402358f9b82e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:42:26 2026 \u002B0100",
+        "message": "test: simplify collection initialization in AutoMockArguments tests (#1222)"
       }
     ],
     "labels": [
@@ -82523,7 +82814,8 @@ window.BENCHMARK_DATA = {
       "b4b3ec35",
       "043a639e",
       "3e65eb61",
-      "64815bf1"
+      "64815bf1",
+      "2c3d9be3"
     ],
     "datasets": [
       {
@@ -82680,7 +82972,8 @@ window.BENCHMARK_DATA = {
           131705.65258789062,
           128600.27396334134,
           101144.39117838541,
-          89823.90178571429
+          89823.90178571429,
+          125393.94447544643
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -82842,7 +83135,8 @@ window.BENCHMARK_DATA = {
           273321,
           273321,
           273320,
-          273320
+          273320,
+          273321
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -83007,7 +83301,8 @@ window.BENCHMARK_DATA = {
           82605.17767740885,
           87555.87471516927,
           68868.8076259068,
-          54604.76783447266
+          54604.76783447266,
+          83147.95141601562
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -83165,6 +83460,7 @@ window.BENCHMARK_DATA = {
           208883,
           208881,
           208881,
+          208883,
           208883,
           208883,
           208883,
@@ -83334,7 +83630,8 @@ window.BENCHMARK_DATA = {
           320184.26979166665,
           332652.9310546875,
           269661.93722098216,
-          196256.06638183593
+          196256.06638183593,
+          293823.907296317
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -83496,7 +83793,8 @@ window.BENCHMARK_DATA = {
           707722,
           707722,
           707722,
-          707721
+          707721,
+          707722
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -83661,7 +83959,8 @@ window.BENCHMARK_DATA = {
           1637125.3006417411,
           1564848.7214006695,
           1193332.8614583334,
-          821864.0920061384
+          821864.0920061384,
+          1487218.1977163462
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -83823,7 +84122,8 @@ window.BENCHMARK_DATA = {
           1692680,
           1692680,
           1692679,
-          1692672
+          1692672,
+          1692675
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -83988,7 +84288,8 @@ window.BENCHMARK_DATA = {
           1726346.6252604167,
           1626843.3634207589,
           1465747.1703125,
-          925359.8834309896
+          925359.8834309896,
+          1755409.7130208334
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -84150,7 +84451,8 @@ window.BENCHMARK_DATA = {
           1468916,
           1468916,
           1692889,
-          1468911
+          1468911,
+          1692894
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -84315,7 +84617,8 @@ window.BENCHMARK_DATA = {
           2980475.1265625,
           3089545.9329427085,
           2545284.9497395833,
-          1801953.1798177084
+          1801953.1798177084,
+          2746485.381417411
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -84477,7 +84780,8 @@ window.BENCHMARK_DATA = {
           4803387,
           4803385,
           4803474,
-          4803374
+          4803374,
+          4803379
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -85193,6 +85497,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 17:38:03 2026 \u002B0100",
         "message": "docs: document the known limitations of value sources (#1219)"
+      },
+      {
+        "sha": "2c3d9be350278c5efc187637630a402358f9b82e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:42:26 2026 \u002B0100",
+        "message": "test: simplify collection initialization in AutoMockArguments tests (#1222)"
       }
     ],
     "labels": [
@@ -85312,7 +85622,8 @@ window.BENCHMARK_DATA = {
       "b4b3ec35",
       "043a639e",
       "3e65eb61",
-      "64815bf1"
+      "64815bf1",
+      "2c3d9be3"
     ],
     "datasets": [
       {
@@ -85435,7 +85746,8 @@ window.BENCHMARK_DATA = {
           254.42803087234498,
           352.68096742630007,
           326.52693500518797,
-          200.63357876028334
+          200.63357876028334,
+          334.55959310531614
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -85520,6 +85832,7 @@ window.BENCHMARK_DATA = {
           1024,
           1024,
           1024,
+          1032,
           1032,
           1032,
           1032,
@@ -85694,7 +86007,8 @@ window.BENCHMARK_DATA = {
           335.0417320911701,
           423.46349550882974,
           452.66685549418133,
-          283.1660394986471
+          283.1660394986471,
+          417.38572924931844
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -85706,6 +86020,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1616,
           1616,
           1616,
           1616,
@@ -85953,7 +86268,8 @@ window.BENCHMARK_DATA = {
           624.2774395942688,
           840.5090235301426,
           857.5475917180379,
-          512.3940469106038
+          512.3940469106038,
+          845.7462266921997
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -86020,6 +86336,7 @@ window.BENCHMARK_DATA = {
           4464,
           4464,
           4464,
+          2632,
           2632,
           2632,
           2632,
@@ -86212,7 +86529,8 @@ window.BENCHMARK_DATA = {
           204794.71474609376,
           334416.9061748798,
           271151.0274188702,
-          96224.17009626116
+          96224.17009626116,
+          333519.06187220983
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -86340,7 +86658,8 @@ window.BENCHMARK_DATA = {
           23302,
           23282,
           23413,
-          23536
+          23536,
+          23282
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -86471,7 +86790,8 @@ window.BENCHMARK_DATA = {
           10726.500464303153,
           16645.359629313152,
           14318.336623055595,
-          8089.71614074707
+          8089.71614074707,
+          16039.00508939303
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -86599,7 +86919,8 @@ window.BENCHMARK_DATA = {
           19553,
           19554,
           19553,
-          19742
+          19742,
+          19554
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -86730,7 +87051,8 @@ window.BENCHMARK_DATA = {
           7566.72176361084,
           11973.061014811197,
           10009.57712990897,
-          5840.13046499399
+          5840.13046499399,
+          11263.132469177246
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -86852,6 +87174,7 @@ window.BENCHMARK_DATA = {
           14332,
           14332,
           14469,
+          14332,
           14332,
           14332,
           14332,
@@ -87574,6 +87897,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 17:38:03 2026 \u002B0100",
         "message": "docs: document the known limitations of value sources (#1219)"
+      },
+      {
+        "sha": "2c3d9be350278c5efc187637630a402358f9b82e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:42:26 2026 \u002B0100",
+        "message": "test: simplify collection initialization in AutoMockArguments tests (#1222)"
       }
     ],
     "labels": [
@@ -87693,7 +88022,8 @@ window.BENCHMARK_DATA = {
       "b4b3ec35",
       "043a639e",
       "3e65eb61",
-      "64815bf1"
+      "64815bf1",
+      "2c3d9be3"
     ],
     "datasets": [
       {
@@ -87816,7 +88146,8 @@ window.BENCHMARK_DATA = {
           1214.5686472574869,
           1567.7890844345093,
           1565.438626352946,
-          963.9623027214637
+          963.9623027214637,
+          1487.9533395767212
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -87901,6 +88232,7 @@ window.BENCHMARK_DATA = {
           3040,
           3040,
           3040,
+          3048,
           3048,
           3048,
           3048,
@@ -88075,7 +88407,8 @@ window.BENCHMARK_DATA = {
           1098.8981638688308,
           1419.9792682011923,
           1438.8311606815882,
-          922.5730336734226
+          922.5730336734226,
+          1391.1746657235283
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -88087,6 +88420,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          3488,
           3488,
           3488,
           3488,
@@ -88334,7 +88668,8 @@ window.BENCHMARK_DATA = {
           3423.3637858799525,
           4529.522954668318,
           4308.265757242839,
-          2787.1064799172536
+          2787.1064799172536,
+          4148.163639831543
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -88401,6 +88736,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10536,
+          9440,
           9440,
           9440,
           9440,
@@ -88593,7 +88929,8 @@ window.BENCHMARK_DATA = {
           236745.236328125,
           378979.70340401784,
           313965.59716796875,
-          110481.57432338169
+          110481.57432338169,
+          375232.01426478795
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -88721,7 +89058,8 @@ window.BENCHMARK_DATA = {
           41153,
           41155,
           41267,
-          41375
+          41375,
+          41155
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -88852,7 +89190,8 @@ window.BENCHMARK_DATA = {
           18543.18002973284,
           28338.396488734656,
           25104.197407313757,
-          14262.700580051967
+          14262.700580051967,
+          27488.91569213867
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -88980,7 +89319,8 @@ window.BENCHMARK_DATA = {
           30101,
           30101,
           30101,
-          31331
+          31331,
+          30101
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -89111,7 +89451,8 @@ window.BENCHMARK_DATA = {
           29571.460693359375,
           44942.85530192057,
           41263.803177897134,
-          23392.38324991862
+          23392.38324991862,
+          42934.37156895229
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -89233,6 +89574,7 @@ window.BENCHMARK_DATA = {
           60495,
           60496,
           60647,
+          60496,
           60496,
           60496,
           60496,
@@ -89955,6 +90297,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 17:38:03 2026 \u002B0100",
         "message": "docs: document the known limitations of value sources (#1219)"
+      },
+      {
+        "sha": "2c3d9be350278c5efc187637630a402358f9b82e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:42:26 2026 \u002B0100",
+        "message": "test: simplify collection initialization in AutoMockArguments tests (#1222)"
       }
     ],
     "labels": [
@@ -90074,7 +90422,8 @@ window.BENCHMARK_DATA = {
       "b4b3ec35",
       "043a639e",
       "3e65eb61",
-      "64815bf1"
+      "64815bf1",
+      "2c3d9be3"
     ],
     "datasets": [
       {
@@ -90197,7 +90546,8 @@ window.BENCHMARK_DATA = {
           104497.20697490986,
           138177.64103190103,
           135932.38172325722,
-          83601.43246694711
+          83601.43246694711,
+          130249.66357421875
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -90318,6 +90668,7 @@ window.BENCHMARK_DATA = {
           224809,
           224809,
           224808,
+          224809,
           224809,
           224809,
           224809,
@@ -90456,7 +90807,8 @@ window.BENCHMARK_DATA = {
           86307.7126558744,
           114233.54619489398,
           117374.17054966518,
-          72529.58424595425
+          72529.58424595425,
+          111400.36102701823
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -90584,7 +90936,8 @@ window.BENCHMARK_DATA = {
           209409,
           209409,
           209409,
-          209408
+          209408,
+          209409
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -90715,7 +91068,8 @@ window.BENCHMARK_DATA = {
           297015.20748465403,
           380518.5025716146,
           356716.3781738281,
-          253188.3851888021
+          253188.3851888021,
+          348302.9905482701
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -90836,6 +91190,7 @@ window.BENCHMARK_DATA = {
           653537,
           653538,
           653537,
+          653538,
           653538,
           653538,
           653538,
@@ -90974,7 +91329,8 @@ window.BENCHMARK_DATA = {
           3092843.362723214,
           4476811.34765625,
           4136940.037239583,
-          2210616.927283654
+          2210616.927283654,
+          4238339.684495192
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -91102,7 +91458,8 @@ window.BENCHMARK_DATA = {
           1936410,
           1936429,
           1936541,
-          1936634
+          1936634,
+          1936429
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -91233,7 +91590,8 @@ window.BENCHMARK_DATA = {
           869846.9886067709,
           1239495.8744419643,
           1139165.921875,
-          740580.8103515625
+          740580.8103515625,
+          1163466.3549479167
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -91361,7 +91719,8 @@ window.BENCHMARK_DATA = {
           1119115,
           1119169,
           1119153,
-          1231477
+          1231477,
+          1119153
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -91492,7 +91851,8 @@ window.BENCHMARK_DATA = {
           2875952.9927083333,
           4226036.855729166,
           3914362.3303571427,
-          2356402.9291666667
+          2356402.9291666667,
+          3922005.148177083
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -91620,7 +91980,8 @@ window.BENCHMARK_DATA = {
           5051808,
           5052285,
           5051810,
-          5051797
+          5051797,
+          5051810
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -92336,6 +92697,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 17:38:03 2026 \u002B0100",
         "message": "docs: document the known limitations of value sources (#1219)"
+      },
+      {
+        "sha": "2c3d9be350278c5efc187637630a402358f9b82e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:42:26 2026 \u002B0100",
+        "message": "test: simplify collection initialization in AutoMockArguments tests (#1222)"
       }
     ],
     "labels": [
@@ -92455,7 +92822,8 @@ window.BENCHMARK_DATA = {
       "b4b3ec35",
       "043a639e",
       "3e65eb61",
-      "64815bf1"
+      "64815bf1",
+      "2c3d9be3"
     ],
     "datasets": [
       {
@@ -92578,7 +92946,8 @@ window.BENCHMARK_DATA = {
           2636.3864232381184,
           2661.110349527995,
           3354.093234743391,
-          3386.9783951441445
+          3386.9783951441445,
+          3411.5991208212718
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -92663,6 +93032,7 @@ window.BENCHMARK_DATA = {
           2288,
           2288,
           2288,
+          2296,
           2296,
           2296,
           2296,
@@ -92837,7 +93207,8 @@ window.BENCHMARK_DATA = {
           2460.982227912316,
           2479.9251594543457,
           3048.067328008016,
-          3048.28263168335
+          3048.28263168335,
+          3185.7334265027725
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -92849,6 +93220,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2288,
           2288,
           2288,
           2288,
@@ -93096,7 +93468,8 @@ window.BENCHMARK_DATA = {
           2880.6355173928396,
           2915.4888355548565,
           3575.8857752482095,
-          3563.4714686075845
+          3563.4714686075845,
+          3720.677186693464
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -93163,6 +93536,7 @@ window.BENCHMARK_DATA = {
           3344,
           3344,
           3344,
+          2912,
           2912,
           2912,
           2912,
@@ -93355,7 +93729,8 @@ window.BENCHMARK_DATA = {
           10207.592239379883,
           10287.462059607873,
           14677.590371704102,
-          14580.595552571614
+          14580.595552571614,
+          13975.10188293457
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -93426,6 +93801,7 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11049,
+          11048,
           11048,
           11048,
           11048,
@@ -93614,7 +93990,8 @@ window.BENCHMARK_DATA = {
           9201.681959885816,
           9214.9437889686,
           12627.423314412436,
-          12515.50221487192
+          12515.50221487192,
+          12456.449811808268
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -93742,7 +94119,8 @@ window.BENCHMARK_DATA = {
           15025,
           14633,
           14633,
-          14633
+          14633,
+          14632
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -93873,7 +94251,8 @@ window.BENCHMARK_DATA = {
           9640.724685668945,
           9676.487500704252,
           13370.224028451103,
-          13364.5712697347
+          13364.5712697347,
+          13079.009333292643
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -94001,7 +94380,8 @@ window.BENCHMARK_DATA = {
           14620,
           14620,
           14620,
-          14781
+          14781,
+          14608
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
