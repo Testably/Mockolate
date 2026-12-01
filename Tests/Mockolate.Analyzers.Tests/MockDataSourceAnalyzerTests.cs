@@ -884,7 +884,7 @@ public sealed partial class MockDataSourceAnalyzerTests
 			      {
 			          [Data]
 			          public void Test([ValueFrom(nameof(Numbers))] int a, [ValueFrom(nameof(Deps))] IDep b,
-			              [ValueFrom(nameof(Numbers))] int[] c, [ValueFrom(nameof(Numbers))] object d,
+			              [ValueFrom(nameof(Numbers))] int[] c, [ValueFrom(nameof(Numbers))] System.Collections.Generic.IEnumerable<int> d,
 			              [ValueFrom(nameof(Numbers))] int? e, [ValueFrom(nameof(Untyped))] int f, [ValueFrom(nameof(Grid))] int g,
 			              [ValueFrom(nameof(Both))] string h) { }
 
@@ -939,6 +939,196 @@ public sealed partial class MockDataSourceAnalyzerTests
 		);
 
 	[Test]
+	public async Task WhenValueFromCollectionCanBeTakenWholeAndByElement_ShouldBeFlagged() => await Verifier
+		.VerifyAnalyzerAsync(
+			$$"""
+			  #nullable enable
+			  namespace MyCode
+			  {
+			      using System.Collections.Generic;
+			      using Mockolate.Integrations;
+
+			      public class Tests
+			      {
+			          [Data]
+			          public void Test([ValueFrom(nameof(Numbers))] object {|#0:a|}, [ValueFrom(nameof(NullableNumbers))] object? {|#1:b|},
+			              [ValueFrom(nameof(List))] dynamic {|#2:c|}, [ValueFrom(nameof(Untyped))] object {|#3:d|},
+			              [ValueFrom(nameof(Objects))] object {|#4:e|}, [ValueFrom(nameof(Nested))] System.Collections.IEnumerable {|#5:f|},
+			              [ValueFrom(nameof(NestedTexts))] object[] {|#6:g|}, [ValueFrom(nameof(Sequence))] object {|#7:h|},
+			              [ValueFrom(nameof(Texts))] object {|#8:i|}, [ValueFrom(nameof(Grid))] object {|#9:j|},
+			              [ValueFrom(nameof(Numbers)), Deferred] object {|#11:l|}) { }
+
+			          [Data]
+			          public void Generic<T>([ValueFrom(nameof(Numbers))] T {|#12:a|}, [ValueFrom(nameof(Nested))] T[] {|#13:b|},
+			              [ValueFrom(nameof(Nested))] IEnumerable<T> {|#14:c|}, [ValueFrom(nameof(NullableNumbers))] T? {|#15:d|},
+			              [ValueFrom(nameof(Text))] List<T> {|#16:e|}) { }
+
+			          [Data]
+			          public void Constrained<TEnumerable, TClass, TStruct, TNew>([ValueFrom(nameof(Nested))] TEnumerable {|#17:a|},
+			              [ValueFrom(nameof(Nested))] TClass {|#18:b|}, [ValueFrom(nameof(Numbers))] TStruct {|#19:c|},
+			              [ValueFrom(nameof(Numbers))] TNew {|#20:d|}, [ValueFrom(nameof(Lists))] List<TClass> {|#21:e|},
+			              [ValueFrom(nameof(Enumerable))] object {|#22:f|})
+			              where TEnumerable : System.Collections.IEnumerable
+			              where TClass : class
+			              where TStruct : struct
+			              where TNew : new() { }
+
+			          [Data]
+			          public void MoreConstrained<TUnmanaged, TComparable, TStruct, TNew>(
+			              [ValueFrom(nameof(Numbers))] TUnmanaged {|#23:a|}, [ValueFrom(nameof(Numbers))] TComparable {|#24:b|},
+			              [ValueFrom(nameof(Number))] TStruct? c, [ValueFrom(nameof(Arrays))] TNew d)
+			              where TUnmanaged : unmanaged
+			              where TComparable : System.IComparable<TComparable>
+			              where TStruct : struct
+			              where TNew : new() { }
+
+			          private static int Number => 1;
+			          private static List<int[]> Arrays => [];
+			          private static List<int>[] Lists => [];
+			          private static System.Collections.IEnumerable Enumerable => new int[0];
+
+			          [ArgsData(1)]
+			          public void Given([ValueFrom(nameof(Numbers))] object {|#10:a|}) { }
+
+			          [Data]
+			          public void UntypedArray<T>([ValueFrom(nameof(Untyped))] T[] {|#25:a|}) { }
+
+			          private static string Text => "";
+
+			          private static int[] Numbers => [1,];
+			          private static int[]? NullableNumbers => null;
+			          private static List<int> List => [];
+			          private static System.Collections.ArrayList Untyped => new();
+			          private static object?[] Objects => [1, null,];
+			          private static int[][] Nested => [];
+			          private static string[][] NestedTexts => [];
+			          private static IEnumerable<int> Sequence => [];
+			          private static string[] Texts => [];
+			          private static int[,] Grid => new int[1, 1];
+			      }
+
+			      [Data]
+			      public class ClassTests
+			      {
+			          public ClassTests([ValueFrom(nameof(Numbers))] object {|#26:a|}) { }
+
+			          private static int[] Numbers => [1,];
+			      }
+
+			      [System.AttributeUsage(System.AttributeTargets.Method)]
+			      public sealed class ArgsDataAttribute : System.Attribute, Mockolate.Internals.IMockDataSource
+			      {
+			          public ArgsDataAttribute(params object?[]? arguments) { }
+			      }
+
+			      {{DataAttribute}}
+			  }
+
+			  {{Markers}}
+			  """,
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(0).WithArguments("a", "int[]"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(1).WithArguments("b", "int[]?"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(2)
+				.WithArguments("c", "System.Collections.Generic.List<int>"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(3)
+				.WithArguments("d", "System.Collections.ArrayList"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(4).WithArguments("e", "object?[]"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(5).WithArguments("f", "int[][]"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(6).WithArguments("g", "string[][]"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(7)
+				.WithArguments("h", "System.Collections.Generic.IEnumerable<int>"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(8).WithArguments("i", "string[]"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(9).WithArguments("j", "int[*,*]"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueFromParameterRule).WithLocation(10)
+				.WithArguments("a", "gets a given argument of the attribute, which replaces the value"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueFromParameterRule).WithLocation(11).WithArguments("l", "is also marked [Deferred]"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(12).WithArguments("a", "int[]"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(13).WithArguments("b", "int[][]"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(14).WithArguments("c", "int[][]"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(15).WithArguments("d", "int[]?"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueFromParameterRule).WithLocation(16)
+				.WithArguments("e", "names 'Text' of type 'string', which is not assignable to 'System.Collections.Generic.List<T>'"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(17).WithArguments("a", "int[][]"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(18).WithArguments("b", "int[][]"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueFromParameterRule).WithLocation(19)
+				.WithArguments("c", "names 'Numbers' of type 'int[]', which is not assignable to 'TStruct'"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueFromParameterRule).WithLocation(20)
+				.WithArguments("d", "names 'Numbers' of type 'int[]', which is not assignable to 'TNew'"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueFromParameterRule).WithLocation(21)
+				.WithArguments("e", "names 'Lists' of type 'System.Collections.Generic.List<int>[]', which is not assignable to 'System.Collections.Generic.List<TClass>'"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(22)
+				.WithArguments("f", "System.Collections.IEnumerable"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueFromParameterRule).WithLocation(23)
+				.WithArguments("a", "names 'Numbers' of type 'int[]', which is not assignable to 'TUnmanaged'"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(24).WithArguments("b", "int[]"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueFromParameterRule).WithLocation(25)
+				.WithArguments("a", "names 'Untyped' of type 'System.Collections.ArrayList', which is not assignable to 'T[]'"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(26).WithArguments("a", "int[]")
+		);
+
+	[Test]
+	public async Task WhenValueFromCollectionCanBeTakenOnlyWholeOrOnlyByElement_ShouldNotBeFlagged() => await Verifier
+		.VerifyAnalyzerAsync(
+			$$"""
+			  #nullable enable
+			  namespace MyCode
+			  {
+			      using System.Collections.Generic;
+			      using Mockolate.Integrations;
+
+			      public class Tests
+			      {
+			          [Data]
+			          public void Test([ValueFrom(nameof(Boxed))] object a, [ValueFrom(nameof(Name))] object b,
+			              [ValueFrom(nameof(Nested))] object[] c, [ValueFrom(nameof(Name))] System.IComparable d,
+			              [ValueFrom(nameof(Name))] IEnumerable<char> e, [ValueFrom(nameof(Numbers))] int f,
+			              [ValueFrom(nameof(Nested))] int[] g, [ValueFrom(nameof(Numbers))] IEnumerable<int> h) { }
+
+			          [Data]
+			          public void Generic<T>([ValueFrom(nameof(Number))] T a, [ValueFrom(nameof(Numbers))] T[] b,
+			              [ValueFrom(nameof(Numbers))] IEnumerable<T> c, [ValueFrom(nameof(Name))] T e) { }
+
+			          [Data]
+			          public void Constrained<TClass>([ValueFrom(nameof(Numbers))] TClass b,
+			              [ValueFrom(nameof(NullableBag))] object c)
+			              where TClass : class { }
+
+			          private static Bag? NullableBag => null;
+			          private static object Boxed => 1;
+			          private static string Name => "name";
+			          private static int Number => 1;
+			          private static int[] Numbers => [1,];
+			          private static int[][] Nested => [];
+			      }
+
+			      public struct Bag : IEnumerable<int>
+			      {
+			          public IEnumerator<int> GetEnumerator() => null!;
+			          System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => null!;
+			      }
+
+			      [Data]
+			      public class ClassTests<TClass>
+			      {
+			          public ClassTests([ValueFrom(nameof(Numbers))] TClass a, [ValueFrom(nameof(Numbers))] List<TClass> b,
+			              [ValueFrom(nameof(Numbers))] Holder<TClass>.Inner c) { }
+
+			          private static int[] Numbers => [1,];
+			      }
+
+			      public class Holder<T>
+			      {
+			          public class Inner;
+			      }
+
+			      {{DataAttribute}}
+			  }
+
+			  {{Markers}}
+			  """
+		);
+
+	[Test]
 	public async Task WhenValueProviderProvidesTheParameterType_ShouldNotBeFlagged() => await Verifier
 		.VerifyAnalyzerAsync(
 			$$"""
@@ -956,7 +1146,7 @@ public sealed partial class MockDataSourceAnalyzerTests
 			          public void Test([Max] int a, [Max] long? b, [Max] object c, [Name] string? d,
 			              [DerivedName] IComparable e, [Any] IDep f, [AsDefault, Any] IDep g, [NotShared, Max] int h,
 			              [Lists] System.Collections.Generic.List<int> i,
-			              [Lists] System.Collections.Generic.IEnumerable<string> j, [Lists] object k,
+			              [Lists] System.Collections.Generic.IEnumerable<string> j, [Lists] System.Collections.Generic.List<string> k,
 			              [NoTypes] IDep l, [NullTypes] IDep m,
 			              [Pairs] System.Collections.Generic.KeyValuePair<string, int>? n, [Pairs] dynamic o,
 			              [Numbers] int p, [Numbers] int[] q, [Typed] int r, [Typed] object s, [TypedLists] string t,
@@ -1055,6 +1245,134 @@ public sealed partial class MockDataSourceAnalyzerTests
 				.WithArguments("l", "has the value provider 'MyCode.TypedEnumerableAsListsAttribute', which provides only values of type 'System.Collections.Generic.List<>'"),
 			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueProviderParameterRule).WithLocation(13)
 				.WithArguments("m", "has the value provider 'MyCode.TypedNumbersAsListsAttribute', which provides only values of type 'System.Collections.Generic.IEnumerable<int>'")
+		);
+
+	[Test]
+	public async Task WhenValueProviderCollectionCanBeTakenWholeAndByElement_ShouldBeFlagged() => await Verifier
+		.VerifyAnalyzerAsync(
+			$$"""
+			  #nullable enable
+			  namespace MyCode
+			  {
+			      using System.Collections.Generic;
+			      using Mockolate.Integrations;
+
+			      public struct Bag : IEnumerable<int>
+			      {
+			          public IEnumerator<int> GetEnumerator() => null!;
+			          System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => null!;
+			      }
+
+			      public sealed class TypedNumbersAttribute : System.Attribute, Mockolate.IParameterValueProvider<int[]>
+			      {
+			          public int[] ProvideValue(System.Reflection.ParameterInfo parameter) => [];
+			      }
+
+			      public sealed class TypedBagAttribute : System.Attribute, Mockolate.IParameterValueProvider<Bag?>
+			      {
+			          public Bag? ProvideValue(System.Reflection.ParameterInfo parameter) => null;
+			      }
+
+			      [Mockolate.ProvidesValuesFor(typeof(int), typeof(int[]))]
+			      public sealed class MixedAttribute : System.Attribute, Mockolate.IParameterValueProvider
+			      {
+			          public object? ProvideValue(System.Reflection.ParameterInfo parameter) => null;
+			      }
+
+			      [Mockolate.ProvidesValuesFor(typeof(int[]))]
+			      public sealed class TypedObjectAsNumbersAttribute : System.Attribute, Mockolate.IParameterValueProvider<object>
+			      {
+			          public object ProvideValue(System.Reflection.ParameterInfo parameter) => new int[0];
+			      }
+
+			      public class Tests
+			      {
+			          [Data]
+			          public void Test([TypedNumbers] object {|#0:a|}, [Numbers] object? {|#1:b|}, [Lists] object {|#2:c|},
+			              [TypedObjects] object {|#3:d|}, [TypedEnumerableAsLists] object {|#4:e|}, [Mixed] object {|#5:f|},
+			              [TypedBag] object {|#6:g|}, [TypedNumbers, Max] object {|#7:h|},
+			              [TypedObjectAsNumbers] object {|#11:i|}, [Lists] System.Collections.IEnumerable {|#13:j|}) { }
+
+			          [Data]
+			          public void Generic<T>([TypedNumbers] T {|#8:a|}, [Numbers] T {|#9:b|}, [Lists] T {|#10:c|},
+			              [Lists] List<T> {|#12:d|}) { }
+			      }
+
+			      {{ValueProviders}}
+
+			      {{DataAttribute}}
+			  }
+
+			  {{Markers}}
+
+			  {{ValueProviderTypes}}
+			  """,
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(0).WithArguments("a", "int[]"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(1).WithArguments("b", "int[]"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(2)
+				.WithArguments("c", "System.Collections.Generic.List<>"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(3).WithArguments("d", "object?[]"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(4)
+				.WithArguments("e", "System.Collections.Generic.List<>"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(5).WithArguments("f", "int[]"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(6).WithArguments("g", "MyCode.Bag?"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.ValueProviderParameterRule).WithLocation(7)
+				.WithArguments("h", "has more than one value provider or [ValueFrom]"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(8).WithArguments("a", "int[]"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(9).WithArguments("b", "int[]"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(10)
+				.WithArguments("c", "System.Collections.Generic.List<>"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(11).WithArguments("i", "int[]"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(12)
+				.WithArguments("d", "System.Collections.Generic.List<>"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(13)
+				.WithArguments("j", "System.Collections.Generic.List<>")
+		);
+
+	[Test]
+	public async Task WhenValueProviderCollectionCanBeTakenOnlyWholeOrOnlyByElement_ShouldNotBeFlagged() => await Verifier
+		.VerifyAnalyzerAsync(
+			$$"""
+			  #nullable enable
+			  namespace MyCode
+			  {
+			      using System.Collections.Generic;
+			      using Mockolate.Integrations;
+
+			      public sealed class TypedNumbersAttribute : System.Attribute, Mockolate.IParameterValueProvider<int[]>
+			      {
+			          public int[] ProvideValue(System.Reflection.ParameterInfo parameter) => [];
+			      }
+
+			      public class Tests
+			      {
+			          [Data]
+			          public void Test([Any] object a, [TypedObject] object b, [Max] object c, [Name] object d,
+			              [TypedNumbers] int e, [TypedNumbers] int[] f, [Lists] List<int> g, [Numbers] int h,
+			              [TypedLists] IEnumerable<string> i) { }
+
+			          [Data]
+			          public void Generic<T>([Any] T a, [Max] T b, [Name] T c, [TypedNumbers] T[] d) { }
+
+			          [Data]
+			          public void Constrained<TStruct>([TypedNumbers] TStruct a) where TStruct : struct { }
+			      }
+
+			      [Data]
+			      public class ClassTests<TClass>
+			      {
+			          public ClassTests([TypedNumbers] TClass a, [Lists] TClass b) { }
+			      }
+
+			      {{ValueProviders}}
+
+			      {{DataAttribute}}
+			  }
+
+			  {{Markers}}
+
+			  {{ValueProviderTypes}}
+			  """
 		);
 
 	[Test]

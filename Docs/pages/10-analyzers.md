@@ -313,7 +313,7 @@ public class DiscountTests
 }
 ```
 
-The rule also fires for a member that does not exist or is not static, for a parameter that is also `[Deferred]`, whose delegate Mockolate creates, and for a parameter that gets a value of the attribute, which replaces the value of the member. Name a constant, a static property or a static method without parameters whose type is assignable to the parameter, and turn any other field into a property, e.g. `private static Discount Shared => new() { … };`.
+A parameter whose type contains a type parameter of a generic test method gets the whole value, so the type of the member has to fit it for some type argument that satisfies the constraints. The type is not checked for a parameter with a type parameter of a generic test class, whose type argument the test framework decides. The rule also fires for a member that does not exist or is not static, for a parameter that is also `[Deferred]`, whose delegate Mockolate creates, and for a parameter that gets a value of the attribute, which replaces the value of the member. Name a constant, a static property or a static method without parameters whose type is assignable to the parameter, and turn any other field into a property, e.g. `private static Discount Shared => new() { … };`.
 
 ## Mockolate0014
 
@@ -359,6 +359,26 @@ cache.Mock.Setup.Get("price-Dark").Returns(2.5m);
 ```
 
 Mock `IMemoryCache` instead, or wrap the class with `Wrapping(…)` on a mock of `IMemoryCache`.
+
+## Mockolate0016
+
+**A value collection that could fill the parameter as a whole or element by element.**
+
+A [`[ValueFrom]`](04-mocks-as-test-parameters.md#run-a-test-case-for-each-element) member or a [value provider](04-mocks-as-test-parameters.md#provide-several-values) that returns a collection runs a test case for each element when the parameter cannot take the collection itself. An `object` parameter, or a parameter of a type parameter of a generic test method, could take both the collection and its elements, so the rule reports it when the type of the member, the `T` of an `IParameterValueProvider<T>` or a type of `[ProvidesValuesFor]` is such a collection:
+
+```csharp
+[Test]
+[AutoMockArguments]
+public void Buy_ShouldDispense(
+    // Mockolate0016: The parameter 'amount' could take the collection of type 'int[]' as a whole or element by element; declare it as 'int[]' to take the whole collection in one test case, or as the type of its elements to run a test case for each element
+    [ValueFrom(nameof(Amounts))] object amount) { }
+
+private static int[] Amounts => [1, 4];
+```
+
+Declare the parameter as the collection type, e.g. `int[]`, to take the whole collection in one test case, or as the element type, e.g. `int`, to run a test case for each element. The same applies to a parameter like `IEnumerable<T>` or `object[]` that could take a nested collection such as `string[][]` and its elements. The constraints of a type parameter count: a `T` with `where T : class` cannot take an `int`, so it takes an `int[]` as a whole and is not reported. A parameter that can take a `string` always takes it as a whole.
+
+The rule does not report a member or provided type that is not a collection, such as `object`. It does not report an untyped value provider without `[ProvidesValuesFor]`, whose values are only known at runtime. It also does not report a parameter with a type parameter of a generic test class, whose type argument the test framework decides.
 
 ## Mockolate1001
 
