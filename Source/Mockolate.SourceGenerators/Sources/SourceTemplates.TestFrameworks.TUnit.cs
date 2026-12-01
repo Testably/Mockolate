@@ -57,10 +57,8 @@ internal static partial class SourceTemplates
 							yield return () =>
 							{
 								// Marks every test case, so that no other attribute takes it for its own.
-			#pragma warning disable CS0618 // Older versions of TUnit have no StateBag.
-								dataGeneratorMetadata.TestBuilderContext.Current.ObjectBag[TestCaseKey] =
+								dataGeneratorMetadata.TestBuilderContext.Current.StateBag[TestCaseKey] =
 									new TestCase(this, reflectionInfos, positions, counts);
-			#pragma warning restore CS0618
 
 								return new global::Mockolate.Integrations.AutoMockRow(assembly, types, names,
 									index => parameters[index].ReflectionInfo is { } reflectionInfo &&

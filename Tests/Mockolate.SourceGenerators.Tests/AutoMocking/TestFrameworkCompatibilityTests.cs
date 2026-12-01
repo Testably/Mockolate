@@ -11,30 +11,58 @@ namespace Mockolate.SourceGenerators.Tests.AutoMocking;
 
 /// <summary>
 ///     Compiles the generated <c>AutoMockArguments</c> attributes against the oldest version of each test framework that
-///     <c>Mockolate.targets</c> generates them for, which the test projects do not use.
+///     <c>Mockolate.targets</c> generates them for, which the test projects do not use, against later versions whose API
+///     differs, and against the version that the test projects use.
 /// </summary>
 public sealed partial class TestFrameworkCompatibilityTests
 {
+	private const string TUnitSource = """
+	                                   using Mockolate.Integrations.TUnit;
+
+	                                   namespace Compatibility
+	                                   {
+	                                   	public class Tests
+	                                   	{
+	                                   		[global::TUnit.Core.Test]
+	                                   		[AutoMockArguments("Dark", Skip = "Compiled only", DisplayName = "Buy $type", Categories = new[] { "Compatibility", })]
+	                                   		public void Buy(string type, IChocolateDispenser dispenser, [NotShared] IChocolateDispenser other) { }
+	                                   	}
+	                                   }
+	                                   """;
+
 	[Test]
-	public async Task TUnit_WithOldestSupportedVersion_ShouldCompile()
+	[Arguments("1.0.27")]
+	[Arguments("1.27.0")]
+	public async Task TUnit_WithSupportedVersions_ShouldCompile(string version)
+	{
+		string[] diagnostics = Compile(["MOCKOLATE_TEST_FRAMEWORK", "MOCKOLATE_TUNIT",],
+			[Path.Combine("tunit.core", version, "lib", "netstandard2.0", "TUnit.Core.dll"),],
+			TUnitSource);
+
+		await That(diagnostics).IsEmpty()
+			.Because("TUnit 1.0.27 is the oldest supported version, and TUnit 1.27.0 to 1.35.2 have no ObjectBag at all");
+	}
+
+	[Test]
+	public async Task TUnit_WithCurrentVersion_ShouldCompile()
+	{
+		string[] diagnostics = Compile(["MOCKOLATE_TEST_FRAMEWORK", "MOCKOLATE_TUNIT",],
+			[typeof(TestAttribute).Assembly.Location,],
+			TUnitSource);
+
+		await That(diagnostics).IsEmpty()
+			.Because("the attribute must compile without warnings against the TUnit that consumers update to");
+	}
+
+	[Test]
+	public async Task TUnit_WithVersionBeforeTheOldestSupported_ShouldLackTheApi()
 	{
 		string[] diagnostics = Compile(["MOCKOLATE_TEST_FRAMEWORK", "MOCKOLATE_TUNIT",],
 			[Path.Combine("tunit.core", "1.0.0", "lib", "netstandard2.0", "TUnit.Core.dll"),],
-			"""
-			using Mockolate.Integrations.TUnit;
+			TUnitSource);
 
-			namespace Compatibility
-			{
-				public class Tests
-				{
-					[global::TUnit.Core.Test]
-					[AutoMockArguments("Dark", Skip = "Compiled only", DisplayName = "Buy $type", Categories = new[] { "Compatibility", })]
-					public void Buy(string type, IChocolateDispenser dispenser, [NotShared] IChocolateDispenser other) { }
-				}
-			}
-			""");
-
-		await That(diagnostics).IsEmpty();
+		await That(diagnostics).Contains(diagnostic => diagnostic.Contains("TestBuilderContext") && diagnostic.Contains("StateBag"))
+			.Because("Mockolate.targets only generates the attribute from TUnit 1.0.27, the first version with this API");
 	}
 
 	[Test]

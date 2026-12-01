@@ -9,8 +9,9 @@
 	        AfterTargets="ResolveAssemblyReferences"
 	        Condition="'$(MockolateTestFrameworkIntegration)' != 'false' And '$(Language)' == 'C#'">
 		<ItemGroup>
+			<!-- TUnit 1.0.27 added the StateBag of the test builder, which flows into the test and carries its settings. -->
 			<_MockolateTUnitReference Include="@(ReferencePath)"
-			                          Condition="'%(ReferencePath.Filename)' == 'TUnit.Core' And ('%(ReferencePath.NuGetPackageVersion)' == '' Or $([MSBuild]::VersionGreaterThanOrEquals('%(ReferencePath.NuGetPackageVersion)', '1.0.0')))"/>
+			                          Condition="'%(ReferencePath.Filename)' == 'TUnit.Core' And ('%(ReferencePath.NuGetPackageVersion)' == '' Or $([MSBuild]::VersionGreaterThanOrEquals('%(ReferencePath.NuGetPackageVersion)', '1.0.27')))"/>
 			<_MockolateXunit2Reference Include="@(ReferencePath)"
 			                           Condition="'%(ReferencePath.Filename)' == 'xunit.core' And ('%(ReferencePath.NuGetPackageVersion)' == '' Or $([MSBuild]::VersionGreaterThanOrEquals('%(ReferencePath.NuGetPackageVersion)', '2.0.0')))"/>
 			<_MockolateXunit3Reference Include="@(ReferencePath)"

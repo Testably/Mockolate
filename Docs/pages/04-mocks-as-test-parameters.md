@@ -35,12 +35,12 @@ The attribute replaces the arrange code of [creating the class under test with m
 
 Mockolate generates the attribute for the test framework that your project references, so there is no other package to install. Import the namespace of your framework and use the attribute like the framework's own data attribute:
 
-| Test framework                                                                     | Versions     | Namespace                       | Put it              | Works like       |
-|------------------------------------------------------------------------------------|--------------|---------------------------------|---------------------|------------------|
-| [TUnit](https://tunit.dev/)                                                        | 1.0 or later | `Mockolate.Integrations.TUnit`  | on a `[Test]`       | `[Arguments]`    |
-| [xUnit](https://xunit.net/)                                                        | v2 and v3    | `Mockolate.Integrations.Xunit`  | on a `[Theory]`     | `[InlineData]`   |
-| [NUnit](https://nunit.org/)                                                        | 3.7 or later | `Mockolate.Integrations.NUnit`  | instead of `[Test]` | `[TestCase]`     |
-| [MSTest](https://learn.microsoft.com/dotnet/core/testing/unit-testing-mstest-intro) | 3.7 or later | `Mockolate.Integrations.MSTest` | on a `[TestMethod]` | `[DataRow]`      |
+| Test framework                                                                     | Versions        | Namespace                       | Put it              | Works like       |
+|------------------------------------------------------------------------------------|-----------------|---------------------------------|---------------------|------------------|
+| [TUnit](https://tunit.dev/)                                                        | 1.0.27 or later | `Mockolate.Integrations.TUnit`  | on a `[Test]`       | `[Arguments]`    |
+| [xUnit](https://xunit.net/)                                                        | v2 and v3       | `Mockolate.Integrations.Xunit`  | on a `[Theory]`     | `[InlineData]`   |
+| [NUnit](https://nunit.org/)                                                        | 3.7 or later    | `Mockolate.Integrations.NUnit`  | instead of `[Test]` | `[TestCase]`     |
+| [MSTest](https://learn.microsoft.com/dotnet/core/testing/unit-testing-mstest-intro) | 3.7 or later    | `Mockolate.Integrations.MSTest` | on a `[TestMethod]` | `[DataRow]`      |
 
 The examples on this page use TUnit. With NUnit, the attribute takes the place of `[Test]`:
 

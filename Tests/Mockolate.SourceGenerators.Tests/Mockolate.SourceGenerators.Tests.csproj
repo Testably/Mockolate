@@ -16,10 +16,10 @@
 		<PackageReference Include="Microsoft.Extensions.Logging.Abstractions"/>
 	</ItemGroup>
 
-	<!-- The oldest versions of the test frameworks that the generated AutoMockArguments attributes support, which
-	     TestFrameworkCompatibilityTests compiles against. -->
+	<!-- The oldest versions of the test frameworks that the generated AutoMockArguments attributes support, and later
+	     versions whose API differs, which TestFrameworkCompatibilityTests compiles against. -->
 	<ItemGroup>
-		<PackageDownload Include="TUnit.Core" Version="[1.0.0]"/>
+		<PackageDownload Include="TUnit.Core" Version="[1.0.0];[1.0.27];[1.27.0]"/>
 		<PackageDownload Include="xunit.v3.extensibility.core" Version="[1.0.0]"/>
 		<PackageDownload Include="xunit.v3.common" Version="[1.0.0]"/>
 		<PackageDownload Include="xunit.extensibility.core" Version="[2.0.0]"/>
