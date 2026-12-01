@@ -11,3 +11,4 @@
  Mockolate0013 | Usage    | Warning  | A [ValueFrom] parameter is invalid
  Mockolate0014 | Usage    | Warning  | A parameter with a value provider is invalid
  Mockolate0015 | Usage    | Error    | Memory cache setups and verifications need a mock that behaves like a cache
+ Mockolate0016 | Usage    | Error    | A value collection could fill the parameter as a whole or element by element

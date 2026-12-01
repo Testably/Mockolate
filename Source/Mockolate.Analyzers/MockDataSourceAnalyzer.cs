@@ -104,6 +104,22 @@ isEnabledByDefault: true,
 		new LocalizableResourceString(nameof(Resources.Mockolate0014Description),
 			Resources.ResourceManager, typeof(Resources)));
 
+	/// <summary>
+	///     A <c>[ValueFrom]</c> member or a value provider whose type is a collection that the test parameter could take
+	///     both as a whole and element by element, such as an <c>int[]</c> for an <see langword="object" /> parameter.
+	/// </summary>
+	public static readonly DiagnosticDescriptor AmbiguousValueCollectionRule = new(
+		"Mockolate0016",
+		new LocalizableResourceString(nameof(Resources.Mockolate0016Title),
+			Resources.ResourceManager, typeof(Resources)),
+		new LocalizableResourceString(nameof(Resources.Mockolate0016MessageFormat),
+			Resources.ResourceManager, typeof(Resources)),
+		"Usage",
+		DiagnosticSeverity.Error,
+isEnabledByDefault: true,
+		new LocalizableResourceString(nameof(Resources.Mockolate0016Description),
+			Resources.ResourceManager, typeof(Resources)));
+
 	/// <inheritdoc cref="DiagnosticAnalyzer.SupportedDiagnostics" />
 	public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics { get; } =
 	[
@@ -112,6 +128,7 @@ isEnabledByDefault: true,
 		DeferredParameterRule,
 		ValueFromParameterRule,
 		ValueProviderParameterRule,
+		AmbiguousValueCollectionRule,
 	];
 
 	/// <inheritdoc cref="DiagnosticAnalyzer.Initialize(AnalysisContext)" />
@@ -216,6 +233,16 @@ isEnabledByDefault: true,
 			{
 				diagnostic = Diagnostic.Create(ValueProviderParameterRule, location, parameter.Name, providerReason);
 			}
+			// The runtime counts the values of a typed provider of a nullable collection struct, such as an ImmutableArray<int>?, like the collection.
+			else if (GetProvidedTypes(providers[0], compilation, out _)?.FirstOrDefault(type =>
+				         IsAmbiguousCollection(
+					         type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T, } nullable
+						         ? nullable.TypeArguments[0]
+						         : type, parameter.Type, compilation)) is { } providedType)
+			{
+				diagnostic = Diagnostic.Create(AmbiguousValueCollectionRule, location, parameter.Name,
+					providedType.ToDisplayString());
+			}
 
 			return true;
 		}
@@ -225,15 +252,101 @@ isEnabledByDefault: true,
 			return false;
 		}
 
+		ITypeSymbol? memberType = null;
 		if ((parameter.Ordinal < valueFromAfter
 			    ? Resources.Mockolate0013GivenArgumentReason
-			    : GetValueFromReason(parameter, valueFrom, compilation)) is { } valueFromReason)
+			    : GetValueFromReason(parameter, valueFrom, compilation, out memberType)) is { } valueFromReason)
 		{
 			diagnostic = Diagnostic.Create(ValueFromParameterRule, location, parameter.Name, valueFromReason);
+		}
+		else if (memberType is not null && IsAmbiguousCollection(memberType, parameter.Type, compilation))
+		{
+			diagnostic = Diagnostic.Create(AmbiguousValueCollectionRule, location, parameter.Name,
+				memberType.ToDisplayString());
 		}
 
 		return true;
 	}
+
+	/// <summary>
+	///     Whether a value of the <paramref name="type" /> is a collection that the <paramref name="parameterType" /> could
+	///     take both as a whole and element by element. The runtime gives such a parameter the whole collection, which
+	///     Mockolate may change, e.g. by inferring the type argument of a generic test method from the elements.
+	/// </summary>
+	/// <remarks>
+	///     A <see langword="string" /> is always taken as a whole. A parameter that contains a type parameter of the test
+	///     class is not reported, because the runtime decides with the constructed class. An open generic type such as
+	///     <c>List&lt;&gt;</c> has elements of any type.
+	/// </remarks>
+	private static bool IsAmbiguousCollection(ITypeSymbol type, ITypeSymbol parameterType, Compilation compilation)
+	{
+		if (type is INamedTypeSymbol { IsUnboundGenericType: true, } unbound)
+		{
+			type = unbound.OriginalDefinition;
+		}
+
+		return type.SpecialType != SpecialType.System_String &&
+		       !ContainsTypeParameter(parameterType, TypeParameterKind.Type) &&
+		       (GetElementTypes(type) ?? [compilation.ObjectType,]) is { Length: > 0, } elementTypes &&
+		       MayTake(parameterType, type, compilation) &&
+		       elementTypes.Any(elementType => MayTake(parameterType, elementType, compilation));
+	}
+
+	/// <summary>
+	///     Whether the <paramref name="parameterType" /> may take a value of the <paramref name="type" /> for some type
+	///     arguments of the type parameters of the test method it contains. A <paramref name="type" /> that is a type
+	///     parameter, such as the element type of an open generic type, may be any type.
+	/// </summary>
+	private static bool MayTake(ITypeSymbol parameterType, ITypeSymbol type, Compilation compilation)
+		=> parameterType switch
+		{
+			ITypeParameterSymbol { TypeParameterKind: TypeParameterKind.Method, } typeParameter
+				=> SatisfiesConstraints(typeParameter, type, compilation),
+			_ when type is ITypeParameterSymbol => true,
+			_ when !ConstructorRules.ContainsTypeParameter(parameterType) => IsAssignable(type, parameterType, compilation),
+			INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T, } nullable
+				when type.OriginalDefinition.SpecialType != SpecialType.System_Nullable_T
+				=> MayTake(nullable.TypeArguments[0], type, compilation),
+			IArrayTypeSymbol parameterArray => type is IArrayTypeSymbol array && array.Rank == parameterArray.Rank &&
+			                                   MayTake(parameterArray.ElementType, array.ElementType, compilation),
+			INamedTypeSymbol named => new[] { type, }.Concat(GetBaseTypes(type)).Concat(type.AllInterfaces)
+				.OfType<INamedTypeSymbol>()
+				.Any(candidate => SymbolEqualityComparer.Default.Equals(candidate.OriginalDefinition,
+					                  named.OriginalDefinition) &&
+				                  candidate.TypeArguments.Zip(named.TypeArguments,
+						                  (typeArgument, parameterTypeArgument)
+							                  => MayTake(parameterTypeArgument, typeArgument, compilation))
+					                  .All(mayTake => mayTake)),
+			_ => false,
+		};
+
+	/// <summary>
+	///     Whether the <paramref name="type" /> may be the type argument of the <paramref name="typeParameter" />. Constraint
+	///     types that contain type parameters are not checked.
+	/// </summary>
+	private static bool SatisfiesConstraints(ITypeParameterSymbol typeParameter, ITypeSymbol type,
+		Compilation compilation)
+		=> type is ITypeParameterSymbol ||
+		   ((!typeParameter.HasValueTypeConstraint || type.IsValueType) &&
+		    (!typeParameter.HasUnmanagedTypeConstraint || type.IsUnmanagedType) &&
+		    (!typeParameter.HasReferenceTypeConstraint || type.IsReferenceType) &&
+		    (!typeParameter.HasConstructorConstraint || type.IsValueType ||
+		     (type is INamedTypeSymbol { IsAbstract: false, } named && named.InstanceConstructors.Any(constructor =>
+			     constructor is { Parameters.Length: 0, DeclaredAccessibility: Accessibility.Public, }))) &&
+		    typeParameter.ConstraintTypes.All(constraintType =>
+			    ConstructorRules.ContainsTypeParameter(constraintType) ||
+			    IsAssignable(type, constraintType, compilation)));
+
+	private static bool ContainsTypeParameter(ITypeSymbol type, TypeParameterKind kind)
+		=> type switch
+		{
+			ITypeParameterSymbol typeParameter => typeParameter.TypeParameterKind == kind,
+			IArrayTypeSymbol array => ContainsTypeParameter(array.ElementType, kind),
+			INamedTypeSymbol named => named.TypeArguments.Any(typeArgument => ContainsTypeParameter(typeArgument, kind)) ||
+			                          (named.ContainingType is { } containingType &&
+			                           ContainsTypeParameter(containingType, kind)),
+			_ => false,
+		};
 
 	internal static INamedTypeSymbol[] GetValueProviders(IParameterSymbol parameter)
 		=> parameter.GetAttributes()
@@ -401,11 +514,13 @@ isEnabledByDefault: true,
 
 	/// <summary>
 	///     Mirrors <c>AutoMockRow.FindValueMember</c>, which looks up a constant, static property or parameterless static
-	///     method of the type that declares the parameter, including the non-private ones of its base types.
+	///     method of the type that declares the parameter, including the non-private ones of its base types, with the
+	///     <paramref name="memberType" /> of the member it finds.
 	/// </summary>
 	private static string? GetValueFromReason(IParameterSymbol parameter, AttributeData attribute,
-		Compilation compilation)
+		Compilation compilation, out ITypeSymbol? memberType)
 	{
+		memberType = null;
 		if (HasMarker(parameter, "DeferredParameterAttribute"))
 		{
 			return Resources.Mockolate0013DeferredReason;
@@ -434,14 +549,17 @@ isEnabledByDefault: true,
 			return string.Format(CultureInfo.InvariantCulture, Resources.Mockolate0013NotStaticReason, memberName);
 		}
 
-		ITypeSymbol memberType = valueMember switch
+		memberType = valueMember switch
 		{
 			IFieldSymbol field => field.Type,
 			IPropertySymbol property => property.Type,
 			_ => ((IMethodSymbol)valueMember).ReturnType,
 		};
-		return IsAssignable(memberType, parameter.Type, compilation) ||
-		       HasAssignableElements(memberType, parameter.Type, compilation)
+		// The runtime gives a parameter of a type parameter of the test method the whole value.
+		return ContainsTypeParameter(parameter.Type, TypeParameterKind.Type) ||
+		       MayTake(parameter.Type, memberType, compilation) ||
+		       (!ConstructorRules.ContainsTypeParameter(parameter.Type) &&
+		        HasAssignableElements(memberType, parameter.Type, compilation))
 			? null
 			: string.Format(CultureInfo.InvariantCulture, Resources.Mockolate0013NotAssignableReason, memberName,
 				memberType.ToDisplayString(), parameter.Type.ToDisplayString());
@@ -463,10 +581,18 @@ isEnabledByDefault: true,
 	///     collection without an element type, such as an <c>ArrayList</c>, which is only checked at runtime.
 	/// </summary>
 	private static bool HasFittingElements(ITypeSymbol type, Func<ITypeSymbol, bool> fits)
+		=> GetElementTypes(type) is not { } elementTypes || elementTypes.Any(fits);
+
+	/// <summary>
+	///     The element types of the array or of each <see cref="System.Collections.Generic.IEnumerable{T}" /> that the
+	///     <paramref name="type" /> is or implements, none when it is no collection, or <see langword="null" /> for a
+	///     collection without an element type, such as an <c>ArrayList</c>.
+	/// </summary>
+	private static ITypeSymbol[]? GetElementTypes(ITypeSymbol type)
 	{
 		if (type is IArrayTypeSymbol array)
 		{
-			return fits(array.ElementType);
+			return [array.ElementType,];
 		}
 
 		ITypeSymbol[] elementTypes = new[] { type, }.Concat(type.AllInterfaces)
@@ -477,11 +603,13 @@ isEnabledByDefault: true,
 			.ToArray();
 		if (elementTypes.Length > 0)
 		{
-			return elementTypes.Any(fits);
+			return elementTypes;
 		}
 
 		return new[] { type, }.Concat(type.AllInterfaces)
-			.Any(candidate => candidate.SpecialType == SpecialType.System_Collections_IEnumerable);
+			.Any(candidate => candidate.SpecialType == SpecialType.System_Collections_IEnumerable)
+			? null
+			: [];
 	}
 
 	/// <summary>

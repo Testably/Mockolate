@@ -771,6 +771,33 @@ namespace Mockolate.Analyzers {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to A [ValueFrom] member or a value provider that returns a collection runs a test case for each element when the parameter cannot take the collection itself. A parameter that could take both the collection and its elements, such as an object parameter or a parameter of a type parameter of a generic test method for an int[], is ambiguous. Declare it as the collection type to take the whole collection in one test case, or as the element type to run a test case for each element. A parameter that can take a string always takes it as a whole..
+        /// </summary>
+        internal static string Mockolate0016Description {
+            get {
+                return ResourceManager.GetString("Mockolate0016Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The parameter &apos;{0}&apos; could take the collection of type &apos;{1}&apos; as a whole or element by element; declare it as &apos;{1}&apos; to take the whole collection in one test case, or as the type of its elements to run a test case for each element.
+        /// </summary>
+        internal static string Mockolate0016MessageFormat {
+            get {
+                return ResourceManager.GetString("Mockolate0016MessageFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A value collection could fill the parameter as a whole or element by element.
+        /// </summary>
+        internal static string Mockolate0016Title {
+            get {
+                return ResourceManager.GetString("Mockolate0016Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Add the explicit type '{0}'.
         /// </summary>
         internal static string UnionArgumentCodeFixTitle {

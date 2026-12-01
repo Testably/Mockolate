@@ -190,8 +190,9 @@ private static decimal[] Prices => [20m, 4.5m];
 - The four test cases are named after the index of each element, e.g. `GetPrice_ShouldApplyEachDiscount(discount: Discounts[1], price: Prices[0])` with NUnit and MSTest; TUnit and xUnit describe the values themselves.
 - Mockolate reads the member when the test cases are created to count its elements, and again in each test case, so that a property that creates the elements gives each test case new instances. The member must return a finite collection with the same number of elements each time, or the test cases fail. A member that throws or returns `null` or no elements when the test cases are created, e.g. because a one-time setup fills it, runs one test case, which fails unless the member then returns a single value or a single element.
 - MSTest and xUnit create the values of all test cases together, so an element that the parameter cannot take fails all of them; NUnit and TUnit only fail its test case.
-- A parameter that can take the collection itself, such as an `int[]` or `IEnumerable<int>` parameter for an `int[]` member, gets the whole collection in one test case. So does a parameter of a type parameter of a generic test method.
-- A `string` is a collection of `char`, so a `char` parameter runs a test case for each character of a `string` member.
+- A parameter that can take the collection itself, such as an `int[]` or `IEnumerable<int>` parameter for an `int[]` member, gets the whole collection in one test case.
+- A parameter that could take both the collection and its elements, such as an `object` parameter or a parameter of a type parameter of a generic test method for an `int[]` member, is reported by [Mockolate0016](10-analyzers.md#mockolate0016). Declare it as the collection type or as the element type.
+- A `string` is a collection of `char`, so a `char` parameter runs a test case for each character of a `string` member. A parameter that can take the `string` itself, such as `object`, always gets the whole `string`.
 - A member of an element type that is not assignable to the parameter is reported by [Mockolate0013](10-analyzers.md#mockolate0013).
 
 ## Provide a value with an attribute
@@ -261,7 +262,7 @@ public async Task Buy_ShouldDispenseEachType(VendingMachine sut, IChocolateDispe
 - Pick a name that does not clash with an attribute of your test framework, e.g. NUnit's `[Values]`.
 - The rules for [`[ValueFrom]` collections](#run-a-test-case-for-each-element) apply, e.g. for test names and for parameters that can take the collection itself.
 
-The [Mockolate0014](10-analyzers.md#mockolate0014) analyzer reports a parameter whose type cannot hold any of the declared types or of the elements of a declared collection type, a parameter with more than one value provider, and a value provider on a `[Deferred]` parameter or on a parameter that gets a value of `[AutoMockArguments]`.
+The [Mockolate0014](10-analyzers.md#mockolate0014) analyzer reports a parameter whose type cannot hold any of the declared types or of the elements of a declared collection type, a parameter with more than one value provider, and a value provider on a `[Deferred]` parameter or on a parameter that gets a value of `[AutoMockArguments]`. [Mockolate0016](10-analyzers.md#mockolate0016) reports a parameter that could take a declared collection type both as a whole and element by element, such as an `object` parameter for `IParameterValueProvider<int[]>`.
 
 ## Keep a mock out of the class under test
 
