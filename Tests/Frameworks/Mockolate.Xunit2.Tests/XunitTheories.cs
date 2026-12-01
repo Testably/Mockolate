@@ -61,6 +61,11 @@ public sealed class XunitTheories
 	public void DisplayName_ShouldNotReadTheProperties(IChocolateStock stock)
 		=> Check(stock.Mock.VerifyThatAllInteractionsAreVerified(), "Formatting the display name used the mock.");
 
+	[Theory]
+	[AutoMockArguments(Skip = "The attribute skips it.")]
+	public void Skip_ShouldSkipTheTestCase(IChocolateStock stock)
+		=> throw new InvalidOperationException($"A skipped test case ran with {stock}.");
+
 	private static void Check(bool condition, string message)
 	{
 		if (!condition)

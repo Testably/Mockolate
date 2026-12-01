@@ -400,19 +400,39 @@ Here `AutoFixtureGenerator` stands for your own implementation of `IDefaultValue
 
 ## Framework notes
 
-TUnit needs nothing beyond the [setup](#set-up-your-test-framework). The other frameworks differ as follows.
+The attribute takes the settings of the data attribute that it replaces, with the same names and meaning, as listed for each framework below, e.g. to skip a test case or give it a name with TUnit:
+
+```csharp
+[Test]
+[AutoMockArguments("Dark", 4, DisplayName = "Buy dark chocolate")]
+[AutoMockArguments("Ruby", 1, Skip = "Ruby chocolate is not sold yet")]
+public async Task Buy_ShouldDispenseTheRequestedChocolate(string type, int amount,
+    VendingMachine sut, IChocolateDispenser dispenser)
+{
+    sut.Buy(type, amount);
+
+    await That(dispenser.Mock.Verify.Dispense(type, amount)).Once();
+}
+```
+
+A setting applies to all test cases of the attribute. When it [runs a test case for each element](#run-a-test-case-for-each-element), a name that you give with `TestName` (NUnit), `DisplayName` (TUnit and MSTest) or `ArgumentsDisplayName` (MSTest) ends with the index of each element, e.g. `Each discount(discount: Discounts[1])`, so that each test case keeps a unique name. xUnit adds the arguments to a `TestDisplayName` itself.
+
+### TUnit
+
+- Like `[Arguments]`, the attribute takes `Skip`, `DisplayName` and `Categories`. In `DisplayName`, `$type` stands for the argument of the parameter `type` and `$arg1` for the first argument.
 
 ### xUnit
 
-- With v3, the attribute takes the settings of xUnit's data attributes, such as `Skip`, `Explicit`, `Timeout` and `Traits`. A project that references both v2 and v3 gets the attribute for v3.
+- The attribute takes the settings of xUnit's data attributes in the version that the project references: with v3 e.g. `Skip`, `Explicit`, `Timeout`, `Traits` and `TestDisplayName`, with v2.2 or later `Skip`. A project that references both v2 and v3 gets the attribute for v3.
 - A theory with mocks shows up as one test in the test explorer, with a result for each test case. xUnit v2 may already create the arguments when it discovers the tests, and then does not read a [`[ValueFrom]`](#take-a-value-from-a-member) member again for each test case.
 - xUnit describes the arguments in the name of a test case and disposes them after the test. To describe a mock of a collection interface, such as `ISet<T>`, it may enumerate the mock, and a mock of a disposable interface gets a call to `Dispose`. Both calls count as interactions of the mock. On a strict mock, set up `Dispose`, or xUnit reports a cleanup error.
 
 ### NUnit
 
 - Mockolate creates the arguments after the `[SetUp]` methods, and `[Repeat]` and `[Retry]` give each run new mocks. With NUnit 4, a last `CancellationToken` parameter gets the token of `[CancelAfter]`.
+- Like `[TestCase]`, the attribute takes `TestName`, `Category`, `Description`, `Author`, `TestOf`, `Ignore` or `IgnoreReason`, `Until`, `Explicit`, `Reason` and `ExpectedResult`. `TestName` can contain NUnit's patterns, such as `{m}` for the name of the method and `{a}` for the given values. Unlike with `[TestCase]`, the value of `ExpectedResult` is not converted to the return type of the method before NUnit compares it, e.g. from a `string` to a `DateTime`.
+- `IncludePlatform`, `ExcludePlatform` and `TypeArgs` of `[TestCase]` are not supported. Put `[Platform]` on the test method instead.
 - The name of a test case only shows the given values and the index of each [element of a collection](#run-a-test-case-for-each-element), e.g. `Buy_ShouldDispenseTheRequestedChocolate("Dark", 4)`.
-- The attribute has none of the settings of `[TestCase]`, such as `ExpectedResult` or `Ignore`. Use NUnit's attributes like `[Category]` or `[Ignore]` on the test method instead.
 - A generic test method works when the given values determine its type arguments.
 - [`[ValueFrom]`](#take-a-value-from-a-member) is not NUnit's `[ValueSource]`, but it also [runs a test case for each element](#run-a-test-case-for-each-element) of a collection that the parameter cannot take.
 - With NUnit 4.5 or later, the `BeforeTestHook` and `AfterTestHook` of an execution hook on the test fixture or the assembly do not run for these tests. Put the hook attribute on the test method instead, but not between two hook attributes: place `[AutoMockArguments]` before or after all of them.
@@ -420,6 +440,7 @@ TUnit needs nothing beyond the [setup](#set-up-your-test-framework). The other f
 ### MSTest
 
 - With MSTest 4, set the unfolding strategy described in [Set up your test framework](#set-up-your-test-framework).
+- Like `[DataRow]`, the attribute takes `DisplayName`, `ArgumentsDisplayName` and, from MSTest 3.8, `IgnoreMessage`. `ArgumentsDisplayName` replaces the given values in the name also with versions before MSTest 4.5, whose `[DataRow]` does not have it yet.
 - The name of a test case only shows the given values and the index of each [element of a collection](#run-a-test-case-for-each-element), e.g. `Buy_ShouldDispenseTheRequestedChocolate("Dark", 4)`.
 - Mockolate recognizes MSTest 3 only through its NuGet package, because earlier versions use the same assembly name.
 

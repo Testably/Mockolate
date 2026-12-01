@@ -279,6 +279,22 @@ public sealed partial class AutoMockArgumentsTests
 		=> throw new InvalidOperationException($"A skipped test case ran with {stock}.");
 
 	[Theory]
+	[AutoMockArguments(TestDisplayName = "Ships an order")]
+	public async Task TestDisplayName_ShouldReplaceTheNameOfTheMethod(IChocolateStock stock)
+	{
+		await That(stock).IsNotNull();
+		await That(TestContext.Current.Test?.TestDisplayName)
+			.IsEqualTo("Ships an order(stock: Mockolate.Frameworks.TestHelpers.Domain.IChocolateStock mock)");
+	}
+
+	[Theory]
+	[AutoMockArguments(TestDisplayName = "Each percentage")]
+	public async Task TestDisplayName_WithCollection_ShouldKeepTheArgumentsOfEachTestCase(
+		[ValueFrom(nameof(Percentages))] int percentage)
+		=> await That(TestContext.Current.Test?.TestDisplayName).IsEqualTo($"Each percentage(percentage: {percentage})")
+			.Because("xUnit describes the arguments after the display name, so the test cases of the elements have unique names");
+
+	[Theory]
 	[InlineData(3)]
 	[AutoMockArguments(4)]
 	public async Task WithInlineData_ShouldRunBoth(int id)

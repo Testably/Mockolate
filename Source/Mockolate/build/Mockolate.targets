@@ -22,6 +22,9 @@
 			                            Condition="'%(ReferencePath.Filename)' == 'MSTest.TestFramework'"/>
 			<_MockolateMSTest3Reference Include="@(ReferencePath)"
 			                            Condition="'%(ReferencePath.Filename)' == 'Microsoft.VisualStudio.TestPlatform.TestFramework' And '%(ReferencePath.NuGetPackageVersion)' != '' And $([MSBuild]::VersionGreaterThanOrEquals('%(ReferencePath.NuGetPackageVersion)', '3.7.0'))"/>
+			<!-- MSTest 3.8 added ignoring a single data row, which MSTest 4 always supports. -->
+			<_MockolateMSTest38Reference Include="@(ReferencePath)"
+			                             Condition="'%(ReferencePath.Filename)' == 'Microsoft.VisualStudio.TestPlatform.TestFramework' And '%(ReferencePath.NuGetPackageVersion)' != '' And $([MSBuild]::VersionGreaterThanOrEquals('%(ReferencePath.NuGetPackageVersion)', '3.8.0'))"/>
 		</ItemGroup>
 		<PropertyGroup Condition="'@(_MockolateTUnitReference)' != ''">
 			<DefineConstants>$(DefineConstants);MOCKOLATE_TEST_FRAMEWORK;MOCKOLATE_TUNIT</DefineConstants>
@@ -40,6 +43,9 @@
 		</PropertyGroup>
 		<PropertyGroup Condition="'@(_MockolateMSTest3Reference)' != ''">
 			<DefineConstants>$(DefineConstants);MOCKOLATE_TEST_FRAMEWORK;MOCKOLATE_MSTEST;MOCKOLATE_MSTEST3</DefineConstants>
+		</PropertyGroup>
+		<PropertyGroup Condition="'@(_MockolateMSTest38Reference)' != ''">
+			<DefineConstants>$(DefineConstants);MOCKOLATE_MSTEST_IGNORE</DefineConstants>
 		</PropertyGroup>
 	</Target>
 

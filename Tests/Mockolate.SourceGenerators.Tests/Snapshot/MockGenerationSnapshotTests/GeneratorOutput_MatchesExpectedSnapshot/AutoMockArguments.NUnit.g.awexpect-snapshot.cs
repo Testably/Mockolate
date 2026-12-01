@@ -73,6 +73,148 @@ namespace Mockolate.Integrations.NUnit
 				arguments, DefaultBehavior?.Invoke()).Create();
 
 		private static readonly global::System.Runtime.CompilerServices.ConditionalWeakTable<object?[], TestCase> TestCases = new();
+		private readonly global::NUnit.Framework.Internal.PropertyBag _properties = new();
+		private global::NUnit.Framework.Interfaces.RunState _runState = global::NUnit.Framework.Interfaces.RunState.Runnable;
+		private global::NUnit.Framework.Interfaces.RunState _originalRunState = global::NUnit.Framework.Interfaces.RunState.Runnable;
+		private global::System.DateTimeOffset? _untilDate;
+		private object? _expectedResult;
+		private global::System.Type? _testOf;
+
+		/// <summary>
+		///     The name of the test cases instead of the name of the test method and the given arguments, like
+		///     <c>TestCaseAttribute.TestName</c>. It can contain the patterns of NUnit, such as <c>{m}</c> for the name of
+		///     the method and <c>{a}</c> for the given arguments. When the attribute runs several test cases for the
+		///     elements of collections, each name ends with the index of its elements.
+		/// </summary>
+		public string? TestName { get; set; }
+
+		/// <summary>
+		///     The description of the test cases, like <c>TestCaseAttribute.Description</c>.
+		/// </summary>
+		public string? Description
+		{
+			get => _properties.Get(global::NUnit.Framework.Internal.PropertyNames.Description) as string;
+			set => _properties.Set(global::NUnit.Framework.Internal.PropertyNames.Description, value!);
+		}
+
+		/// <summary>
+		///     The author of the test cases, like <c>TestCaseAttribute.Author</c>.
+		/// </summary>
+		public string? Author
+		{
+			get => _properties.Get(global::NUnit.Framework.Internal.PropertyNames.Author) as string;
+			set => _properties.Set(global::NUnit.Framework.Internal.PropertyNames.Author, value!);
+		}
+
+		/// <summary>
+		///     The type that the test cases test, like <c>TestCaseAttribute.TestOf</c>.
+		/// </summary>
+		public global::System.Type? TestOf
+		{
+			get => _testOf;
+			set
+			{
+				_testOf = value;
+				_properties.Set(global::NUnit.Framework.Internal.PropertyNames.TestOf, value!.FullName ?? value.Name);
+			}
+		}
+
+		/// <summary>
+		///     The comma-separated categories of the test cases, like <c>TestCaseAttribute.Category</c>.
+		/// </summary>
+		public string? Category
+		{
+			get => _properties.Get(global::NUnit.Framework.Internal.PropertyNames.Category) as string;
+			set
+			{
+				foreach (string category in value!.Split(','))
+				{
+					_properties.Add(global::NUnit.Framework.Internal.PropertyNames.Category, category);
+				}
+			}
+		}
+
+		/// <summary>
+		///     Ignores the test cases with this reason, like <c>TestCaseAttribute.Ignore</c>.
+		/// </summary>
+		public string? Ignore
+		{
+			get => IgnoreReason;
+			set => IgnoreReason = value;
+		}
+
+		/// <summary>
+		///     Ignores the test cases with this reason, like <c>TestCaseAttribute.IgnoreReason</c>.
+		/// </summary>
+		public string? IgnoreReason
+		{
+			get => Reason;
+			set
+			{
+				_originalRunState = _runState;
+				_runState = global::NUnit.Framework.Interfaces.RunState.Ignored;
+				Reason = value;
+			}
+		}
+
+		/// <summary>
+		///     Ignores the test cases only until this date, in UTC unless it states a time zone, like
+		///     <c>TestCaseAttribute.Until</c>. Set <see cref="Ignore">Ignore</see> first, or the test cases cannot run.
+		/// </summary>
+		public string? Until
+		{
+			get => _properties.Get(global::NUnit.Framework.Internal.PropertyNames.IgnoreUntilDate) as string;
+			set
+			{
+				if (!string.IsNullOrEmpty(IgnoreReason))
+				{
+					_untilDate = global::System.DateTimeOffset.Parse(value!, global::System.Globalization.CultureInfo.InvariantCulture,
+						global::System.Globalization.DateTimeStyles.AssumeUniversal | global::System.Globalization.DateTimeStyles.AdjustToUniversal);
+					_properties.Set(global::NUnit.Framework.Internal.PropertyNames.IgnoreUntilDate,
+						_untilDate.Value.ToString("u", global::System.Globalization.CultureInfo.InvariantCulture));
+				}
+				else
+				{
+					_runState = global::NUnit.Framework.Interfaces.RunState.NotRunnable;
+				}
+			}
+		}
+
+		/// <summary>
+		///     Runs the test cases only when they are selected explicitly, like <c>TestCaseAttribute.Explicit</c>.
+		/// </summary>
+		public bool Explicit
+		{
+			get => _runState == global::NUnit.Framework.Interfaces.RunState.Explicit;
+			set => _runState = value ? global::NUnit.Framework.Interfaces.RunState.Explicit : global::NUnit.Framework.Interfaces.RunState.Runnable;
+		}
+
+		/// <summary>
+		///     The reason why the test cases are explicit or ignored, like <c>TestCaseAttribute.Reason</c>.
+		/// </summary>
+		public string? Reason
+		{
+			get => _properties.Get(global::NUnit.Framework.Internal.PropertyNames.SkipReason) as string;
+			set => _properties.Set(global::NUnit.Framework.Internal.PropertyNames.SkipReason, value!);
+		}
+
+		/// <summary>
+		///     The value that the test method must return, like <c>TestCaseAttribute.ExpectedResult</c>.
+		/// </summary>
+		public object? ExpectedResult
+		{
+			get => _expectedResult;
+			set
+			{
+				_expectedResult = value;
+				HasExpectedResult = true;
+			}
+		}
+
+		/// <summary>
+		///     Whether <see cref="ExpectedResult">ExpectedResult</see> is set.
+		/// </summary>
+		public bool HasExpectedResult { get; private set; }
 
 		/// <inheritdoc />
 		public global::System.Collections.Generic.IEnumerable<global::NUnit.Framework.Internal.TestMethod> BuildFrom(
@@ -115,12 +257,18 @@ namespace Mockolate.Integrations.NUnit
 					testCase = new global::NUnit.Framework.Internal.TestCaseParameters(reserved);
 				}
 
+				ApplySettings(testCase);
 				// NUnit would read braces in the given arguments as a pattern, so the name is set on the built test.
 				testCase.TestName = method.Name;
 				global::NUnit.Framework.Internal.TestMethod test =
 					new global::NUnit.Framework.Internal.Builders.NUnitTestCaseBuilder().BuildTestMethod(method, suite, testCase);
-				test.Name = global::Mockolate.Integrations.AutoMockRow.GetDisplayName(method.Name, Arguments, parameters,
-					positions, counts);
+				ApplyUntil(test);
+				test.Name = TestName is null
+					? global::Mockolate.Integrations.AutoMockRow.GetDisplayName(method.Name, null, Arguments, parameters,
+						positions, counts)
+					: global::Mockolate.Integrations.AutoMockRow.GetDisplayName(
+						new global::NUnit.Framework.Internal.TestNameGenerator(TestName).GetDisplayName(test, Arguments), null,
+						global::System.Array.Empty<object?>(), parameters, positions, counts);
 				test.FullName = $"{suite?.FullName ?? method.TypeInfo.FullName}.{test.Name}";
 				// A test case that is not runnable has no arguments with NUnit before 3.13, and shares an empty array otherwise.
 				if (test.Arguments is { Length: > 0, } reservedArguments)
@@ -129,6 +277,53 @@ namespace Mockolate.Integrations.NUnit
 				}
 
 				yield return test;
+			}
+		}
+
+		/// <summary>
+		///     Applies the settings of the attribute to a test case, like <c>TestCaseAttribute</c> does. A test case that
+		///     is not runnable keeps its state.
+		/// </summary>
+		private void ApplySettings(global::NUnit.Framework.Internal.TestCaseParameters testCase)
+		{
+			if (testCase.RunState != global::NUnit.Framework.Interfaces.RunState.NotRunnable)
+			{
+				testCase.RunState = _runState;
+			}
+
+			foreach (string key in _properties.Keys)
+			{
+				foreach (object value in _properties[key])
+				{
+					testCase.Properties.Add(key, value);
+				}
+			}
+
+			if (HasExpectedResult)
+			{
+				testCase.ExpectedResult = _expectedResult;
+			}
+		}
+
+		/// <summary>
+		///     Ignores the test until the date of <see cref="Until">Until</see>, and restores its state afterwards.
+		/// </summary>
+		private void ApplyUntil(global::NUnit.Framework.Internal.TestMethod test)
+		{
+			if (_untilDate is not { } untilDate || test.RunState == global::NUnit.Framework.Interfaces.RunState.NotRunnable)
+			{
+				return;
+			}
+
+			if (untilDate > global::System.DateTimeOffset.UtcNow)
+			{
+				test.RunState = global::NUnit.Framework.Interfaces.RunState.Ignored;
+				test.Properties.Set(global::NUnit.Framework.Internal.PropertyNames.SkipReason,
+					$"Ignoring until {untilDate.ToString("u", global::System.Globalization.CultureInfo.InvariantCulture)}. {IgnoreReason}");
+			}
+			else
+			{
+				test.RunState = _originalRunState;
 			}
 		}
 

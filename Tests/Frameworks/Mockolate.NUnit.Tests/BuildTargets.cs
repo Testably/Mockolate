@@ -18,4 +18,7 @@ public static class BuildTargets
 	public static void WithFailingService(FailingService sut)
 	{
 	}
+
+	public static int Double(int value, IOrderRepository repository)
+		=> value * 2;
 }

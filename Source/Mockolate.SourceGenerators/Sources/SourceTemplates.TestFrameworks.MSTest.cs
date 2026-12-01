@@ -17,9 +17,33 @@ internal static partial class SourceTemplates
 			#if MOCKOLATE_MSTEST3
 					global::Microsoft.VisualStudio.TestTools.UnitTesting.ITestDataSourceUnfoldingCapability,
 			#endif
+			#if !MOCKOLATE_MSTEST3 || MOCKOLATE_MSTEST_IGNORE
+					global::Microsoft.VisualStudio.TestTools.UnitTesting.ITestDataSourceIgnoreCapability,
+			#endif
 					global::Microsoft.VisualStudio.TestTools.UnitTesting.ITestDataSource
 			""", ParameterInfoArguments + """
 			                         		private static readonly global::System.Runtime.CompilerServices.ConditionalWeakTable<object?[], TestCase> TestCases = new();
+
+			                         		/// <summary>
+			                         		///     The name of the test cases in the test results, instead of the name of the test method and the given
+			                         		///     arguments, like <c>DataRowAttribute.DisplayName</c>. When the attribute runs several test cases for the
+			                         		///     elements of collections, each name ends with the index of its elements.
+			                         		/// </summary>
+			                         		public string? DisplayName { get; set; }
+
+			                         		/// <summary>
+			                         		///     The text that replaces the given arguments in the name of the test cases, after the name of the test
+			                         		///     method, like <c>DataRowAttribute.ArgumentsDisplayName</c>. A <see cref="DisplayName" /> takes precedence.
+			                         		/// </summary>
+			                         		public string? ArgumentsDisplayName { get; set; }
+			                         #if !MOCKOLATE_MSTEST3 || MOCKOLATE_MSTEST_IGNORE
+
+			                         		/// <summary>
+			                         		///     The reason to ignore the test cases of the attribute, like <c>DataRowAttribute.IgnoreMessage</c>. A value
+			                         		///     that is not <see langword="null" /> ignores them.
+			                         		/// </summary>
+			                         		public string? IgnoreMessage { get; set; }
+			                         #endif
 
 			                         		/// <inheritdoc />
 			                         		public global::System.Collections.Generic.IEnumerable<object?[]> GetData(
@@ -45,10 +69,17 @@ internal static partial class SourceTemplates
 			                         				TestCases.TryGetValue(data, out testCase);
 			                         			}
 
+			                         			if (!string.IsNullOrWhiteSpace(DisplayName))
+			                         			{
+			                         				return global::Mockolate.Integrations.AutoMockRow.GetDisplayName(DisplayName!, null,
+			                         					global::System.Array.Empty<object?>(), methodInfo.GetParameters(), testCase?.Positions, testCase?.Counts);
+			                         			}
+
 			                         			return global::Mockolate.Integrations.AutoMockRow.GetDisplayName(
 			                         				global::System.Reflection.CustomAttributeExtensions
 			                         					.GetCustomAttribute<global::Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute>(methodInfo, true)
 			                         					?.DisplayName ?? methodInfo.Name,
+			                         				string.IsNullOrWhiteSpace(ArgumentsDisplayName) ? null : ArgumentsDisplayName,
 			                         				Arguments, methodInfo.GetParameters(), testCase?.Positions, testCase?.Counts);
 			                         		}
 
