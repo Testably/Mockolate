@@ -2142,6 +2142,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 15:33:55 2026 \u002B0100",
         "message": "feat: pass a ParameterValueContext to value providers (#1218)"
+      },
+      {
+        "sha": "b4b3ec35902bafd4205cb5137dbfae064f273d91",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
+        "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
       }
     ],
     "labels": [
@@ -2501,7 +2507,8 @@ window.BENCHMARK_DATA = {
       "a51ce324",
       "59991a72",
       "d9d69e8a",
-      "e2f56e8b"
+      "e2f56e8b",
+      "b4b3ec35"
     ],
     "datasets": [
       {
@@ -2864,7 +2871,8 @@ window.BENCHMARK_DATA = {
           214.57185881932577,
           226.0125765959422,
           194.56106509367626,
-          157.03887957793015
+          157.03887957793015,
+          126.36048812866211
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3193,6 +3201,7 @@ window.BENCHMARK_DATA = {
           800,
           800,
           800,
+          808,
           808,
           808,
           808,
@@ -3603,7 +3612,8 @@ window.BENCHMARK_DATA = {
           104685.24745396206,
           105223.71271158854,
           102350.03282877603,
-          60678.12159075056
+          60678.12159075056,
+          29609.179142878605
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3971,7 +3981,8 @@ window.BENCHMARK_DATA = {
           9056,
           9056,
           9056,
-          9056
+          9056,
+          9055
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4342,7 +4353,8 @@ window.BENCHMARK_DATA = {
           4815.02600962321,
           4706.432266235352,
           4524.103602818081,
-          3294.39838180542
+          3294.39838180542,
+          2214.3544576009112
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -4503,6 +4515,7 @@ window.BENCHMARK_DATA = {
           7896,
           7896,
           7896,
+          7864,
           7864,
           7864,
           7864,
@@ -5081,7 +5094,8 @@ window.BENCHMARK_DATA = {
           4926.820624287923,
           4649.414031982422,
           4353.800331115723,
-          3213.3763598124187
+          3213.3763598124187,
+          2229.909829457601
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -5435,6 +5449,7 @@ window.BENCHMARK_DATA = {
           6919,
           6930,
           6924,
+          6930,
           6930,
           6930,
           6930,
@@ -5820,7 +5835,8 @@ window.BENCHMARK_DATA = {
           209.99278715451558,
           210.89803977012633,
           192.16090625983017,
-          155.79378085477012
+          155.79378085477012,
+          131.93980525221144
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -5986,6 +6002,7 @@ window.BENCHMARK_DATA = {
           736,
           736,
           736,
+          616,
           616,
           616,
           616,
@@ -6559,7 +6576,8 @@ window.BENCHMARK_DATA = {
           367.57761066300526,
           357.0345383644104,
           324.37467197009494,
-          270.1484529813131
+          270.1484529813131,
+          230.4371838569641
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -6870,6 +6888,7 @@ window.BENCHMARK_DATA = {
           2056,
           2056,
           2056,
+          1352,
           1352,
           1352,
           1352,
@@ -9083,6 +9102,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 15:33:55 2026 \u002B0100",
         "message": "feat: pass a ParameterValueContext to value providers (#1218)"
+      },
+      {
+        "sha": "b4b3ec35902bafd4205cb5137dbfae064f273d91",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
+        "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
       }
     ],
     "labels": [
@@ -9442,7 +9467,8 @@ window.BENCHMARK_DATA = {
       "a51ce324",
       "59991a72",
       "d9d69e8a",
-      "e2f56e8b"
+      "e2f56e8b",
+      "b4b3ec35"
     ],
     "datasets": [
       {
@@ -9805,7 +9831,8 @@ window.BENCHMARK_DATA = {
           84.21120746646609,
           124.47733395894369,
           121.60097675323486,
-          179.001607577006
+          179.001607577006,
+          191.37887738545734
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -10134,6 +10161,7 @@ window.BENCHMARK_DATA = {
           712,
           712,
           712,
+          720,
           720,
           720,
           720,
@@ -10544,7 +10572,8 @@ window.BENCHMARK_DATA = {
           7429.623207600912,
           10599.14355061849,
           10726.659651692707,
-          14846.696768624442
+          14846.696768624442,
+          12611.559460449218
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -10910,6 +10939,7 @@ window.BENCHMARK_DATA = {
           12761,
           12761,
           12760,
+          12761,
           12761,
           12761,
           12761
@@ -11283,7 +11313,8 @@ window.BENCHMARK_DATA = {
           2807.1188995361326,
           4209.569677734375,
           4342.679073878697,
-          5518.1020273061895
+          5518.1020273061895,
+          5226.6503655569895
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -11444,6 +11475,7 @@ window.BENCHMARK_DATA = {
           9264,
           9264,
           9264,
+          9192,
           9192,
           9192,
           9192,
@@ -12022,7 +12054,8 @@ window.BENCHMARK_DATA = {
           113210.63580729166,
           195496.35330403646,
           194716.5304361979,
-          226746.04848632813
+          226746.04848632813,
+          150084.01567731585
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -12390,7 +12423,8 @@ window.BENCHMARK_DATA = {
           15619,
           15619,
           15619,
-          15618
+          15618,
+          15579
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -12761,7 +12795,8 @@ window.BENCHMARK_DATA = {
           103.52116881098065,
           153.20261397728552,
           151.09094882011414,
-          187.90749713579814
+          187.90749713579814,
+          214.3226135628564
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -12902,6 +12937,7 @@ window.BENCHMARK_DATA = {
           7352,
           7352,
           7352,
+          512,
           512,
           512,
           512,
@@ -13500,7 +13536,8 @@ window.BENCHMARK_DATA = {
           90.01009370485941,
           122.9699876944224,
           128.69122290611267,
-          168.76753212610882
+          168.76753212610882,
+          246.3006543159485
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -13634,6 +13671,7 @@ window.BENCHMARK_DATA = {
           1376,
           1376,
           1376,
+          1392,
           1392,
           1392,
           1392,
@@ -16024,6 +16062,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 15:33:55 2026 \u002B0100",
         "message": "feat: pass a ParameterValueContext to value providers (#1218)"
+      },
+      {
+        "sha": "b4b3ec35902bafd4205cb5137dbfae064f273d91",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
+        "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
       }
     ],
     "labels": [
@@ -16383,7 +16427,8 @@ window.BENCHMARK_DATA = {
       "a51ce324",
       "59991a72",
       "d9d69e8a",
-      "e2f56e8b"
+      "e2f56e8b",
+      "b4b3ec35"
     ],
     "datasets": [
       {
@@ -16746,7 +16791,8 @@ window.BENCHMARK_DATA = {
           503.38791043417797,
           350.3840707370213,
           384.12398697535195,
-          560.5388238770621
+          560.5388238770621,
+          270.9145949803866
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -17075,6 +17121,7 @@ window.BENCHMARK_DATA = {
           1824,
           1824,
           1840,
+          1848,
           1848,
           1848,
           1848,
@@ -17485,7 +17532,8 @@ window.BENCHMARK_DATA = {
           532955.1394391741,
           402654.87146935094,
           409794.0890625,
-          389910.31618088944
+          389910.31618088944,
+          161259.71759905134
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -17853,7 +17901,8 @@ window.BENCHMARK_DATA = {
           38379,
           38379,
           38491,
-          38542
+          38542,
+          38566
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -18224,7 +18273,8 @@ window.BENCHMARK_DATA = {
           214423.3351236979,
           114794.47530110677,
           113917.07950846355,
-          140054.9769810268
+          140054.9769810268,
+          41478.55454101563
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -18592,7 +18642,8 @@ window.BENCHMARK_DATA = {
           28156,
           28104,
           28160,
-          28099
+          28099,
+          28107
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -18963,7 +19014,8 @@ window.BENCHMARK_DATA = {
           245497.2375,
           144865.03188852163,
           144076.56865234376,
-          164771.10424804688
+          164771.10424804688,
+          58936.594329833984
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -19331,7 +19383,8 @@ window.BENCHMARK_DATA = {
           30259,
           30273,
           30273,
-          30253
+          30253,
+          30276
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -19702,7 +19755,8 @@ window.BENCHMARK_DATA = {
           371.38018718132605,
           280.8144007410322,
           303.21489340464274,
-          380.71150837625777
+          380.71150837625777,
+          214.31523343722026
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -20070,6 +20124,7 @@ window.BENCHMARK_DATA = {
           1216,
           1216,
           1216,
+          1216,
           1216
         ],
         "borderColor": "#E84393",
@@ -20237,7 +20292,8 @@ window.BENCHMARK_DATA = {
           708.6606751124065,
           510.9345160211836,
           539.5103992462158,
-          754.7258837563651
+          754.7258837563651,
+          442.89259137426103
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -20344,6 +20400,7 @@ window.BENCHMARK_DATA = {
           2856,
           2856,
           2856,
+          2208,
           2208,
           2208,
           2208,
@@ -22557,6 +22614,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 15:33:55 2026 \u002B0100",
         "message": "feat: pass a ParameterValueContext to value providers (#1218)"
+      },
+      {
+        "sha": "b4b3ec35902bafd4205cb5137dbfae064f273d91",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
+        "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
       }
     ],
     "labels": [
@@ -22916,7 +22979,8 @@ window.BENCHMARK_DATA = {
       "a51ce324",
       "59991a72",
       "d9d69e8a",
-      "e2f56e8b"
+      "e2f56e8b",
+      "b4b3ec35"
     ],
     "datasets": [
       {
@@ -23279,7 +23343,8 @@ window.BENCHMARK_DATA = {
           1296.356714982253,
           1004.5842339442327,
           1008.1242974599203,
-          1508.9123133145845
+          1508.9123133145845,
+          863.8502953211466
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -23608,6 +23673,7 @@ window.BENCHMARK_DATA = {
           2760,
           2760,
           2776,
+          2784,
           2784,
           2784,
           2784,
@@ -24018,7 +24084,8 @@ window.BENCHMARK_DATA = {
           543402.8382161459,
           413806.33443777903,
           419250.7857096354,
-          408864.13406808034
+          408864.13406808034,
+          160302.7036621094
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -24386,7 +24453,8 @@ window.BENCHMARK_DATA = {
           46945,
           46962,
           48079,
-          48147
+          48147,
+          48168
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -24757,7 +24825,8 @@ window.BENCHMARK_DATA = {
           235340.3031575521,
           130898.4242640904,
           128888.75729604867,
-          153346.9165736607
+          153346.9165736607,
+          46880.66477457682
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -25125,7 +25194,8 @@ window.BENCHMARK_DATA = {
           41271,
           41215,
           41271,
-          41205
+          41205,
+          41213
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -25496,7 +25566,8 @@ window.BENCHMARK_DATA = {
           272417.14189453126,
           165070.03709309894,
           161608.78411458334,
-          185657.22775065104
+          185657.22775065104,
+          59177.4085530599
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -25864,7 +25935,8 @@ window.BENCHMARK_DATA = {
           49926,
           49930,
           49930,
-          49925
+          49925,
+          49924
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -26235,7 +26307,8 @@ window.BENCHMARK_DATA = {
           869.5108132729164,
           674.6405730247498,
           719.8841546376547,
-          848.330596446991
+          848.330596446991,
+          476.82108913149153
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -26603,6 +26676,7 @@ window.BENCHMARK_DATA = {
           2296,
           2296,
           2296,
+          2296,
           2296
         ],
         "borderColor": "#E84393",
@@ -26770,7 +26844,8 @@ window.BENCHMARK_DATA = {
           2644.7864390781947,
           1913.272014754159,
           1939.7900725773402,
-          2560.3848950703937
+          2560.3848950703937,
+          1473.373568725586
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -26877,6 +26952,7 @@ window.BENCHMARK_DATA = {
           5568,
           5568,
           5568,
+          5248,
           5248,
           5248,
           5248,
@@ -29090,6 +29166,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 15:33:55 2026 \u002B0100",
         "message": "feat: pass a ParameterValueContext to value providers (#1218)"
+      },
+      {
+        "sha": "b4b3ec35902bafd4205cb5137dbfae064f273d91",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
+        "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
       }
     ],
     "labels": [
@@ -29449,7 +29531,8 @@ window.BENCHMARK_DATA = {
       "a51ce324",
       "59991a72",
       "d9d69e8a",
-      "e2f56e8b"
+      "e2f56e8b",
+      "b4b3ec35"
     ],
     "datasets": [
       {
@@ -29812,7 +29895,8 @@ window.BENCHMARK_DATA = {
           103.07914716005325,
           134.64812150001526,
           106.43109726111093,
-          161.51429096857706
+          161.51429096857706,
+          80.60880224704742
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -30141,6 +30225,7 @@ window.BENCHMARK_DATA = {
           592,
           592,
           592,
+          600,
           600,
           600,
           600,
@@ -30551,7 +30636,8 @@ window.BENCHMARK_DATA = {
           3287.9629532950266,
           3169.698466491699,
           3476.270593770345,
-          4644.115818277995
+          4644.115818277995,
+          2592.1197723388673
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -30912,6 +30998,7 @@ window.BENCHMARK_DATA = {
           6552,
           6552,
           6840,
+          6552,
           6552,
           6552,
           6552,
@@ -31290,7 +31377,8 @@ window.BENCHMARK_DATA = {
           4203.988967386881,
           4392.368044026693,
           4313.766867574056,
-          6050.0869944254555
+          6050.0869944254555,
+          3125.259283955892
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -31580,6 +31668,7 @@ window.BENCHMARK_DATA = {
           9320,
           9320,
           9320,
+          9816,
           9816,
           9816,
           9816,
@@ -32029,7 +32118,8 @@ window.BENCHMARK_DATA = {
           3227.759827677409,
           3109.1913942190317,
           3450.9251777648924,
-          4828.598526509603
+          4828.598526509603,
+          2487.6400365193686
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -32396,6 +32486,7 @@ window.BENCHMARK_DATA = {
           7504,
           7517,
           7509,
+          7517,
           7517,
           7517
         ],
@@ -32768,7 +32859,8 @@ window.BENCHMARK_DATA = {
           147.3265319665273,
           181.45446801185608,
           147.4241851738521,
-          190.7140769958496
+          190.7140769958496,
+          116.53858738679152
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -33058,6 +33150,7 @@ window.BENCHMARK_DATA = {
           728,
           728,
           728,
+          808,
           808,
           808,
           808,
@@ -33507,7 +33600,8 @@ window.BENCHMARK_DATA = {
           258.3429727872213,
           330.82963733673097,
           269.6156097094218,
-          368.2708527247111
+          368.2708527247111,
+          216.70319887307974
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -33818,6 +33912,7 @@ window.BENCHMARK_DATA = {
           2136,
           2136,
           2136,
+          1424,
           1424,
           1424,
           1424,
@@ -36031,6 +36126,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 15:33:55 2026 \u002B0100",
         "message": "feat: pass a ParameterValueContext to value providers (#1218)"
+      },
+      {
+        "sha": "b4b3ec35902bafd4205cb5137dbfae064f273d91",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
+        "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
       }
     ],
     "labels": [
@@ -36390,7 +36491,8 @@ window.BENCHMARK_DATA = {
       "a51ce324",
       "59991a72",
       "d9d69e8a",
-      "e2f56e8b"
+      "e2f56e8b",
+      "b4b3ec35"
     ],
     "datasets": [
       {
@@ -36753,7 +36855,8 @@ window.BENCHMARK_DATA = {
           278.87384479386463,
           324.68356300989785,
           281.50875822703046,
-          400.595001633962
+          400.595001633962,
+          244.03351464271546
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -37082,6 +37185,7 @@ window.BENCHMARK_DATA = {
           1096,
           1096,
           1096,
+          1104,
           1104,
           1104,
           1104,
@@ -37492,7 +37596,8 @@ window.BENCHMARK_DATA = {
           4670.157778813289,
           4809.154681905111,
           4944.1772186279295,
-          6762.771659851074
+          6762.771659851074,
+          3511.5506406930776
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -37853,6 +37958,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10824,
+          10536,
           10536,
           10536,
           10536,
@@ -38231,7 +38337,8 @@ window.BENCHMARK_DATA = {
           6346.133976618449,
           6201.205578613281,
           6368.414832481971,
-          9187.002500261578
+          9187.002500261578,
+          4360.196916852678
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -38599,7 +38706,8 @@ window.BENCHMARK_DATA = {
           12840,
           12840,
           12840,
-          12841
+          12841,
+          12840
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -38970,7 +39078,8 @@ window.BENCHMARK_DATA = {
           5782.366384379069,
           5979.608056640625,
           6058.6734268188475,
-          9057.83791809082
+          9057.83791809082,
+          4065.4424835205077
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -39337,6 +39446,7 @@ window.BENCHMARK_DATA = {
           15754,
           15754,
           15748,
+          15754,
           15754,
           15754
         ],
@@ -39709,7 +39819,8 @@ window.BENCHMARK_DATA = {
           292.6612626222464,
           340.50245336385876,
           304.880111183439,
-          384.9225065867106
+          384.9225065867106,
+          252.97888572399432
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -39999,6 +40110,7 @@ window.BENCHMARK_DATA = {
           1088,
           1088,
           1088,
+          1168,
           1168,
           1168,
           1168,
@@ -40448,7 +40560,8 @@ window.BENCHMARK_DATA = {
           887.7586594361526,
           1052.7836413065593,
           891.096738878886,
-          1238.4462266286214
+          1238.4462266286214,
+          779.9338209788004
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -40759,6 +40872,7 @@ window.BENCHMARK_DATA = {
           3888,
           3888,
           3888,
+          3288,
           3288,
           3288,
           3288,
@@ -42972,6 +43086,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 15:33:55 2026 \u002B0100",
         "message": "feat: pass a ParameterValueContext to value providers (#1218)"
+      },
+      {
+        "sha": "b4b3ec35902bafd4205cb5137dbfae064f273d91",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
+        "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
       }
     ],
     "labels": [
@@ -43331,7 +43451,8 @@ window.BENCHMARK_DATA = {
       "a51ce324",
       "59991a72",
       "d9d69e8a",
-      "e2f56e8b"
+      "e2f56e8b",
+      "b4b3ec35"
     ],
     "datasets": [
       {
@@ -43694,7 +43815,8 @@ window.BENCHMARK_DATA = {
           260.92159264882406,
           256.26558246612547,
           252.840678246816,
-          198.92563794209406
+          198.92563794209406,
+          255.43771716526575
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -44023,6 +44145,7 @@ window.BENCHMARK_DATA = {
           920,
           920,
           920,
+          928,
           928,
           928,
           928,
@@ -44433,7 +44556,8 @@ window.BENCHMARK_DATA = {
           11146.27494594029,
           11258.404703776041,
           6957.477227347238,
-          7617.328386579241
+          7617.328386579241,
+          11269.914733886719
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -44801,6 +44925,7 @@ window.BENCHMARK_DATA = {
           10682,
           10682,
           10456,
+          10569,
           10569
         ],
         "borderColor": "#A052B0",
@@ -45172,7 +45297,8 @@ window.BENCHMARK_DATA = {
           7817.675932664138,
           7548.240651448567,
           5233.984671456473,
-          5468.70535496303
+          5468.70535496303,
+          7885.032199566181
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -45535,6 +45661,7 @@ window.BENCHMARK_DATA = {
           11664,
           11664,
           11688,
+          11664,
           11664,
           11664,
           11664,
@@ -45911,7 +46038,8 @@ window.BENCHMARK_DATA = {
           8031.76191813151,
           8033.166115315756,
           4801.230560302734,
-          5235.402295430501
+          5235.402295430501,
+          8210.657102457682
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -46279,6 +46407,7 @@ window.BENCHMARK_DATA = {
           11196,
           11196,
           11191,
+          11196,
           11196
         ],
         "borderColor": "#4A6FA5",
@@ -46650,7 +46779,8 @@ window.BENCHMARK_DATA = {
           176.0569925626119,
           163.26265863009863,
           171.99564962727683,
-          132.65940674146017
+          132.65940674146017,
+          197.00323985304152
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -46816,6 +46946,7 @@ window.BENCHMARK_DATA = {
           616,
           616,
           616,
+          672,
           672,
           672,
           672,
@@ -47389,7 +47520,8 @@ window.BENCHMARK_DATA = {
           375.37677618662514,
           363.96967322031657,
           343.45282020568845,
-          292.32462412516276
+          292.32462412516276,
+          373.7485306944166
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -47700,6 +47832,7 @@ window.BENCHMARK_DATA = {
           1672,
           1672,
           1672,
+          1464,
           1464,
           1464,
           1464,
@@ -49913,6 +50046,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 15:33:55 2026 \u002B0100",
         "message": "feat: pass a ParameterValueContext to value providers (#1218)"
+      },
+      {
+        "sha": "b4b3ec35902bafd4205cb5137dbfae064f273d91",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
+        "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
       }
     ],
     "labels": [
@@ -50272,7 +50411,8 @@ window.BENCHMARK_DATA = {
       "a51ce324",
       "59991a72",
       "d9d69e8a",
-      "e2f56e8b"
+      "e2f56e8b",
+      "b4b3ec35"
     ],
     "datasets": [
       {
@@ -50635,7 +50775,8 @@ window.BENCHMARK_DATA = {
           639.7294915744236,
           629.6527033487956,
           586.0250876971653,
-          486.7049340520586
+          486.7049340520586,
+          656.635617843041
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -50964,6 +51105,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1792,
           1792,
           1792,
           1792,
@@ -51374,7 +51516,8 @@ window.BENCHMARK_DATA = {
           17991.442460123697,
           18127.949449811662,
           11565.020485432942,
-          12253.0738087972
+          12253.0738087972,
+          17835.34286717006
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -51742,6 +51885,7 @@ window.BENCHMARK_DATA = {
           18617,
           18617,
           17384,
+          18505,
           18505
         ],
         "borderColor": "#A052B0",
@@ -52113,7 +52257,8 @@ window.BENCHMARK_DATA = {
           17746.949829101562,
           17343.668373694785,
           11847.725608317058,
-          13206.937822614398
+          13206.937822614398,
+          18605.056579589844
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -52481,6 +52626,7 @@ window.BENCHMARK_DATA = {
           21529,
           21529,
           21528,
+          21529,
           21529
         ],
         "borderColor": "#5E2750",
@@ -52852,7 +52998,8 @@ window.BENCHMARK_DATA = {
           18881.141204833984,
           19448.370204671224,
           13000.57825251988,
-          13509.213741048177
+          13509.213741048177,
+          18925.257916259765
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -53220,6 +53367,7 @@ window.BENCHMARK_DATA = {
           30785,
           30785,
           30780,
+          30785,
           30785
         ],
         "borderColor": "#4A6FA5",
@@ -53591,7 +53739,8 @@ window.BENCHMARK_DATA = {
           339.25012808579663,
           326.872401936849,
           353.30685669581095,
-          248.5423158009847
+          248.5423158009847,
+          351.4932367960612
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -53757,6 +53906,7 @@ window.BENCHMARK_DATA = {
           904,
           904,
           904,
+          960,
           960,
           960,
           960,
@@ -54330,7 +54480,8 @@ window.BENCHMARK_DATA = {
           1368.5486595789591,
           1363.5656453450522,
           1287.3316979726155,
-          1006.7649446214948
+          1006.7649446214948,
+          1396.8363562266031
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -54641,6 +54792,7 @@ window.BENCHMARK_DATA = {
           4024,
           4024,
           4024,
+          3600,
           3600,
           3600,
           3600,
@@ -56854,6 +57006,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 15:33:55 2026 \u002B0100",
         "message": "feat: pass a ParameterValueContext to value providers (#1218)"
+      },
+      {
+        "sha": "b4b3ec35902bafd4205cb5137dbfae064f273d91",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
+        "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
       }
     ],
     "labels": [
@@ -57213,7 +57371,8 @@ window.BENCHMARK_DATA = {
       "a51ce324",
       "59991a72",
       "d9d69e8a",
-      "e2f56e8b"
+      "e2f56e8b",
+      "b4b3ec35"
     ],
     "datasets": [
       {
@@ -57576,7 +57735,8 @@ window.BENCHMARK_DATA = {
           16.95041844887393,
           18.479279035329817,
           24.015125084381836,
-          16.74629942973455
+          16.74629942973455,
+          17.988707357219287
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -57806,6 +57966,7 @@ window.BENCHMARK_DATA = {
           160,
           160,
           160,
+          136,
           136,
           136,
           136,
@@ -58315,7 +58476,8 @@ window.BENCHMARK_DATA = {
           96.34048234423001,
           95.34908920923868,
           120.61529026031494,
-          92.02830708943881
+          92.02830708943881,
+          92.39995163281759
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -58481,6 +58643,7 @@ window.BENCHMARK_DATA = {
           576,
           576,
           576,
+          504,
           504,
           504,
           504,
@@ -59054,7 +59217,8 @@ window.BENCHMARK_DATA = {
           27.51964829649244,
           28.28409765958786,
           40.8710213581721,
-          27.51195010117122
+          27.51195010117122,
+          27.685529621747826
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -59188,6 +59352,7 @@ window.BENCHMARK_DATA = {
           200,
           200,
           200,
+          216,
           216,
           216,
           216,
@@ -59793,7 +59958,8 @@ window.BENCHMARK_DATA = {
           1284.16051902771,
           1330.1196845127986,
           1163.1685018539429,
-          1317.9212863922119
+          1317.9212863922119,
+          1342.4164903004964
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -59954,6 +60120,7 @@ window.BENCHMARK_DATA = {
           2096,
           2096,
           2096,
+          2088,
           2088,
           2088,
           2088,
@@ -60532,7 +60699,8 @@ window.BENCHMARK_DATA = {
           1723.9819998059954,
           1910.7715707506452,
           1669.2673773447673,
-          1885.110563659668
+          1885.110563659668,
+          1984.277116230556
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -60693,6 +60861,7 @@ window.BENCHMARK_DATA = {
           5048,
           5048,
           5048,
+          5032,
           5032,
           5032,
           5032,
@@ -61271,7 +61440,8 @@ window.BENCHMARK_DATA = {
           1496.230617014567,
           1635.905120340983,
           1354.0337065378824,
-          1553.4142541885376
+          1553.4142541885376,
+          1770.6441962378365
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -61639,6 +61809,7 @@ window.BENCHMARK_DATA = {
           2755,
           2755,
           2751,
+          2755,
           2755
         ],
         "borderColor": "#4A6FA5",
@@ -62697,6 +62868,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 15:33:55 2026 \u002B0100",
         "message": "feat: pass a ParameterValueContext to value providers (#1218)"
+      },
+      {
+        "sha": "b4b3ec35902bafd4205cb5137dbfae064f273d91",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
+        "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
       }
     ],
     "labels": [
@@ -62873,7 +63050,8 @@ window.BENCHMARK_DATA = {
       "a51ce324",
       "59991a72",
       "d9d69e8a",
-      "e2f56e8b"
+      "e2f56e8b",
+      "b4b3ec35"
     ],
     "datasets": [
       {
@@ -63053,7 +63231,8 @@ window.BENCHMARK_DATA = {
           2302.4626309712726,
           1687.5648087721604,
           2216.6776262919107,
-          1709.521819795881
+          1709.521819795881,
+          1668.4006333669026
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -63199,6 +63378,7 @@ window.BENCHMARK_DATA = {
           5264,
           5264,
           5264,
+          5296,
           5296,
           5296,
           5296,
@@ -63426,7 +63606,8 @@ window.BENCHMARK_DATA = {
           2326.6760240282333,
           1950.3933685009297,
           2348.489026876596,
-          1889.9009895324707
+          1889.9009895324707,
+          1847.4080432256062
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -63610,6 +63791,7 @@ window.BENCHMARK_DATA = {
           7385,
           7385,
           7384,
+          7385,
           7385,
           7385
         ],
@@ -63799,7 +63981,8 @@ window.BENCHMARK_DATA = {
           4513.296353149414,
           3526.19858278547,
           4404.929221852621,
-          3367.81167195638
+          3367.81167195638,
+          3244.492999013265
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -63927,6 +64110,7 @@ window.BENCHMARK_DATA = {
           17360,
           17360,
           17360,
+          10920,
           10920,
           10920,
           10920,
@@ -64172,7 +64356,8 @@ window.BENCHMARK_DATA = {
           1417054.12890625,
           793986.9729352678,
           1417584.845703125,
-          1022659.3268229166
+          1022659.3268229166,
+          1025347.2174479166
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -64357,7 +64542,8 @@ window.BENCHMARK_DATA = {
           92325,
           92645,
           92049,
-          92658
+          92658,
+          92538
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -64545,7 +64731,8 @@ window.BENCHMARK_DATA = {
           310914.94612630206,
           247285.29604867788,
           313216.9821940104,
-          271051.7451520647
+          271051.7451520647,
+          269465.6032714844
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -64729,6 +64916,7 @@ window.BENCHMARK_DATA = {
           54379,
           54382,
           54356,
+          54382,
           54382,
           54382
         ],
@@ -64918,7 +65106,8 @@ window.BENCHMARK_DATA = {
           353211.0475260417,
           274158.30831473216,
           356740.2472005208,
-          304978.1056966146
+          304978.1056966146,
+          303164.79237583705
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -65103,7 +65292,8 @@ window.BENCHMARK_DATA = {
           65397,
           65508,
           65398,
-          65879
+          65879,
+          65397
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -66047,6 +66237,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 15:33:55 2026 \u002B0100",
         "message": "feat: pass a ParameterValueContext to value providers (#1218)"
+      },
+      {
+        "sha": "b4b3ec35902bafd4205cb5137dbfae064f273d91",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
+        "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
       }
     ],
     "labels": [
@@ -66204,7 +66400,8 @@ window.BENCHMARK_DATA = {
       "a51ce324",
       "59991a72",
       "d9d69e8a",
-      "e2f56e8b"
+      "e2f56e8b",
+      "b4b3ec35"
     ],
     "datasets": [
       {
@@ -66365,7 +66562,8 @@ window.BENCHMARK_DATA = {
           20584.444333757674,
           21773.258054606118,
           20198.977268473307,
-          26768.78840128581
+          26768.78840128581,
+          16025.808493980994
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -66492,6 +66690,7 @@ window.BENCHMARK_DATA = {
           56536,
           56536,
           56536,
+          56544,
           56544,
           56544,
           56544,
@@ -66700,7 +66899,8 @@ window.BENCHMARK_DATA = {
           17783.294202532088,
           17964.117596435546,
           18145.49282836914,
-          22789.54486694336
+          22789.54486694336,
+          13710.544267781575
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -66788,6 +66988,7 @@ window.BENCHMARK_DATA = {
           40688,
           40688,
           40688,
+          40768,
           40768,
           40768,
           40768,
@@ -67035,7 +67236,8 @@ window.BENCHMARK_DATA = {
           63964.115966796875,
           76289.20573730468,
           65362.897241210936,
-          83739.9031656901
+          83739.9031656901,
+          61663.12130737305
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -67201,7 +67403,8 @@ window.BENCHMARK_DATA = {
           178353,
           178353,
           178353,
-          178353
+          178353,
+          178352
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -67370,7 +67573,8 @@ window.BENCHMARK_DATA = {
           149237.31232561384,
           148485.1492513021,
           158829.22983398437,
-          202208.06188964844
+          202208.06188964844,
+          114308.0231608073
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -67536,7 +67740,8 @@ window.BENCHMARK_DATA = {
           423564,
           423539,
           423564,
-          423564
+          423564,
+          423562
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -67705,7 +67910,8 @@ window.BENCHMARK_DATA = {
           216047.94173177084,
           174789.48860677084,
           223709.33850097656,
-          278425.7161458333
+          278425.7161458333,
+          149026.033984375
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -67871,7 +68077,8 @@ window.BENCHMARK_DATA = {
           378535,
           378514,
           378535,
-          378539
+          378539,
+          378537
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -68040,7 +68247,8 @@ window.BENCHMARK_DATA = {
           290105.69973958336,
           297638.14046223956,
           289647.6070963542,
-          431038.77923177084
+          431038.77923177084,
+          217158.58645833333
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -68206,7 +68414,8 @@ window.BENCHMARK_DATA = {
           943722,
           943883,
           943722,
-          943763
+          943763,
+          943741
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -69150,6 +69359,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 15:33:55 2026 \u002B0100",
         "message": "feat: pass a ParameterValueContext to value providers (#1218)"
+      },
+      {
+        "sha": "b4b3ec35902bafd4205cb5137dbfae064f273d91",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
+        "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
       }
     ],
     "labels": [
@@ -69307,7 +69522,8 @@ window.BENCHMARK_DATA = {
       "a51ce324",
       "59991a72",
       "d9d69e8a",
-      "e2f56e8b"
+      "e2f56e8b",
+      "b4b3ec35"
     ],
     "datasets": [
       {
@@ -69468,7 +69684,8 @@ window.BENCHMARK_DATA = {
           38965.11090557392,
           40505.65429251535,
           39516.093876139326,
-          33620.175834147136
+          33620.175834147136,
+          40036.611127580916
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -69595,6 +69812,7 @@ window.BENCHMARK_DATA = {
           96824,
           96824,
           96824,
+          96832,
           96832,
           96832,
           96832,
@@ -69803,7 +70021,8 @@ window.BENCHMARK_DATA = {
           16433.96463216146,
           16633.849515474758,
           19387.61120402018,
-          13308.70019124349
+          13308.70019124349,
+          17049.23734741211
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -69969,6 +70188,7 @@ window.BENCHMARK_DATA = {
           32641,
           32641,
           32640,
+          32641,
           32641
         ],
         "borderColor": "#E84393",
@@ -70138,7 +70358,8 @@ window.BENCHMARK_DATA = {
           98799.02820638022,
           100483.44180501302,
           99580.69830729166,
-          79248.88307291667
+          79248.88307291667,
+          103949.02491978237
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -70272,6 +70493,7 @@ window.BENCHMARK_DATA = {
           218305,
           218305,
           218304,
+          218305,
           218305,
           218305,
           218305,
@@ -70473,7 +70695,8 @@ window.BENCHMARK_DATA = {
           682524.6322916667,
           698540.9047526042,
           424153.50255408656,
-          542820.6251126803
+          542820.6251126803,
+          688646.3840144231
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -70639,7 +70862,8 @@ window.BENCHMARK_DATA = {
           836653,
           836653,
           724445,
-          836540
+          836540,
+          836541
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -70808,7 +71032,8 @@ window.BENCHMARK_DATA = {
           1077297.13671875,
           1068057.7573567708,
           704588.8011300223,
-          929789.5934895833
+          929789.5934895833,
+          1140860.6544270834
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -70974,7 +71199,8 @@ window.BENCHMARK_DATA = {
           1139704,
           1139704,
           1139621,
-          1139702
+          1139702,
+          1139704
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -71143,7 +71369,8 @@ window.BENCHMARK_DATA = {
           1248440.1485877405,
           1333984.1506510417,
           890607.61796875,
-          1034493.943359375
+          1034493.943359375,
+          1233915.1630208334
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -71309,6 +71536,7 @@ window.BENCHMARK_DATA = {
           2194291,
           2194291,
           2194285,
+          2194291,
           2194291
         ],
         "borderColor": "#4A6FA5",
@@ -72253,6 +72481,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 15:33:55 2026 \u002B0100",
         "message": "feat: pass a ParameterValueContext to value providers (#1218)"
+      },
+      {
+        "sha": "b4b3ec35902bafd4205cb5137dbfae064f273d91",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
+        "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
       }
     ],
     "labels": [
@@ -72410,7 +72644,8 @@ window.BENCHMARK_DATA = {
       "a51ce324",
       "59991a72",
       "d9d69e8a",
-      "e2f56e8b"
+      "e2f56e8b",
+      "b4b3ec35"
     ],
     "datasets": [
       {
@@ -72571,7 +72806,8 @@ window.BENCHMARK_DATA = {
           83252.7376273019,
           68203.9194132487,
           68363.89943033854,
-          109750.26203264509
+          109750.26203264509,
+          68139.44055175781
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -72737,7 +72973,8 @@ window.BENCHMARK_DATA = {
           105745,
           105745,
           105745,
-          105745
+          105745,
+          105744
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -72906,7 +73143,8 @@ window.BENCHMARK_DATA = {
           53523.354139055526,
           42714.05092366537,
           45632.62953839983,
-          54896.451063889726
+          54896.451063889726,
+          29861.15378011068
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -73072,7 +73310,8 @@ window.BENCHMARK_DATA = {
           121101,
           121101,
           121101,
-          121100
+          121100,
+          121101
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -73241,7 +73480,8 @@ window.BENCHMARK_DATA = {
           1366913.4305245536,
           1017090.6096354167,
           1036288.829938616,
-          1287361.384830729
+          1287361.384830729,
+          622722.2936848958
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -73407,7 +73647,8 @@ window.BENCHMARK_DATA = {
           936305,
           936305,
           1048326,
-          1048360
+          1048360,
+          1048391
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -73576,7 +73817,8 @@ window.BENCHMARK_DATA = {
           1887915.7505208333,
           1386336.8275240385,
           1388496.2693810095,
-          1864874.862079327
+          1864874.862079327,
+          918436.505078125
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -73742,7 +73984,8 @@ window.BENCHMARK_DATA = {
           1515916,
           1515860,
           1515916,
-          1515808
+          1515808,
+          1515857
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -73911,7 +74154,8 @@ window.BENCHMARK_DATA = {
           1741909.6830357143,
           1264776.3041666667,
           1219595.5169270833,
-          1690555.3692708334
+          1690555.3692708334,
+          865240.0696614584
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -74077,7 +74321,8 @@ window.BENCHMARK_DATA = {
           2221384,
           2221424,
           2221424,
-          2221373
+          2221373,
+          2221397
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -74244,7 +74489,8 @@ window.BENCHMARK_DATA = {
           188082.66831752233,
           137253.18587239584,
           138448.96847098213,
-          192019.13651529947
+          192019.13651529947,
+          110076.48786621094
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -74351,6 +74597,7 @@ window.BENCHMARK_DATA = {
           300785,
           300785,
           300785,
+          299545,
           299545,
           299545,
           299545,
@@ -75304,6 +75551,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 15:33:55 2026 \u002B0100",
         "message": "feat: pass a ParameterValueContext to value providers (#1218)"
+      },
+      {
+        "sha": "b4b3ec35902bafd4205cb5137dbfae064f273d91",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
+        "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
       }
     ],
     "labels": [
@@ -75453,7 +75706,8 @@ window.BENCHMARK_DATA = {
       "a51ce324",
       "59991a72",
       "d9d69e8a",
-      "e2f56e8b"
+      "e2f56e8b",
+      "b4b3ec35"
     ],
     "datasets": [
       {
@@ -75606,7 +75860,8 @@ window.BENCHMARK_DATA = {
           364.75091648101807,
           557.7390084584554,
           398.34805234273273,
-          328.6233773572104
+          328.6233773572104,
+          487.65583953857424
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -75725,6 +75980,7 @@ window.BENCHMARK_DATA = {
           1544,
           1544,
           1560,
+          1568,
           1568,
           1568,
           1568,
@@ -75925,7 +76181,8 @@ window.BENCHMARK_DATA = {
           230.08985850016276,
           327.9689849339999,
           243.14215728214808,
-          213.95732608863287
+          213.95732608863287,
+          295.5086991786957
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -75937,6 +76194,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1088,
           1088,
           1088,
           1088,
@@ -76244,7 +76502,8 @@ window.BENCHMARK_DATA = {
           411.1172948519389,
           606.6158683640616,
           446.8553540547689,
-          374.93611901601156
+          374.93611901601156,
+          513.2573095321656
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -76345,6 +76604,7 @@ window.BENCHMARK_DATA = {
           1856,
           1856,
           1856,
+          1784,
           1784,
           1784,
           1784,
@@ -76563,7 +76823,8 @@ window.BENCHMARK_DATA = {
           71395.20504557292,
           49143.80632672991,
           36383.29912109375,
-          70740.09643554688
+          70740.09643554688,
+          114526.437726702
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -76721,6 +76982,7 @@ window.BENCHMARK_DATA = {
           10030,
           10009,
           10009,
+          10030,
           10030
         ],
         "borderColor": "#A052B0",
@@ -76882,7 +77144,8 @@ window.BENCHMARK_DATA = {
           5783.686016337077,
           7126.451262253981,
           5569.145532461313,
-          5575.074396405901
+          5575.074396405901,
+          7694.873600260416
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -77038,6 +77301,7 @@ window.BENCHMARK_DATA = {
           10248,
           10248,
           10416,
+          10248,
           10248,
           10248,
           10248
@@ -77201,7 +77465,8 @@ window.BENCHMARK_DATA = {
           5744.6493118286135,
           6361.213780539377,
           4935.6773681640625,
-          5141.760805257161
+          5141.760805257161,
+          7868.04205758231
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -77359,6 +77624,7 @@ window.BENCHMARK_DATA = {
           11854,
           11848,
           11848,
+          11854,
           11854
         ],
         "borderColor": "#4A6FA5",
@@ -78255,6 +78521,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 15:33:55 2026 \u002B0100",
         "message": "feat: pass a ParameterValueContext to value providers (#1218)"
+      },
+      {
+        "sha": "b4b3ec35902bafd4205cb5137dbfae064f273d91",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
+        "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
       }
     ],
     "labels": [
@@ -78404,7 +78676,8 @@ window.BENCHMARK_DATA = {
       "a51ce324",
       "59991a72",
       "d9d69e8a",
-      "e2f56e8b"
+      "e2f56e8b",
+      "b4b3ec35"
     ],
     "datasets": [
       {
@@ -78557,7 +78830,8 @@ window.BENCHMARK_DATA = {
           1338.1483218329292,
           1912.0479293823241,
           1407.1694741566976,
-          1268.3442972623384
+          1268.3442972623384,
+          1678.9184647878012
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -78676,6 +78950,7 @@ window.BENCHMARK_DATA = {
           4016,
           4016,
           4032,
+          4040,
           4040,
           4040,
           4040,
@@ -78876,7 +79151,8 @@ window.BENCHMARK_DATA = {
           837.0613661448161,
           1157.239854812622,
           833.2293272018433,
-          824.4980691274008
+          824.4980691274008,
+          1029.8849759419759
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -78888,6 +79164,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2960,
           2960,
           2960,
           2960,
@@ -79195,7 +79472,8 @@ window.BENCHMARK_DATA = {
           2643.890493520101,
           3650.2433955852803,
           2818.6176022847494,
-          2477.1781227111815
+          2477.1781227111815,
+          3435.3729190826416
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -79296,6 +79574,7 @@ window.BENCHMARK_DATA = {
           8672,
           8672,
           8672,
+          8600,
           8600,
           8600,
           8600,
@@ -79514,7 +79793,8 @@ window.BENCHMARK_DATA = {
           82633.11938476562,
           66903.33841646634,
           51690.61577962239,
-          83717.48212890625
+          83717.48212890625,
+          129689.95853097098
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -79672,7 +79952,8 @@ window.BENCHMARK_DATA = {
           25114,
           25109,
           25108,
-          25114
+          25114,
+          25115
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -79833,7 +80114,8 @@ window.BENCHMARK_DATA = {
           18330.95273045131,
           19818.337938581193,
           15881.084171549479,
-          17101.20918375651
+          17101.20918375651,
+          23675.40051879883
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -79991,6 +80273,7 @@ window.BENCHMARK_DATA = {
           25665,
           23480,
           23480,
+          23481,
           23481
         ],
         "borderColor": "#5E2750",
@@ -80152,7 +80435,8 @@ window.BENCHMARK_DATA = {
           22543.87701198033,
           26733.567392985027,
           19557.89890950521,
-          21023.255142211914
+          21023.255142211914,
+          30197.997149658204
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -80310,6 +80594,7 @@ window.BENCHMARK_DATA = {
           55216,
           55213,
           55213,
+          55216,
           55216
         ],
         "borderColor": "#4A6FA5",
@@ -81206,6 +81491,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 15:33:55 2026 \u002B0100",
         "message": "feat: pass a ParameterValueContext to value providers (#1218)"
+      },
+      {
+        "sha": "b4b3ec35902bafd4205cb5137dbfae064f273d91",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
+        "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
       }
     ],
     "labels": [
@@ -81355,7 +81646,8 @@ window.BENCHMARK_DATA = {
       "a51ce324",
       "59991a72",
       "d9d69e8a",
-      "e2f56e8b"
+      "e2f56e8b",
+      "b4b3ec35"
     ],
     "datasets": [
       {
@@ -81508,7 +81800,8 @@ window.BENCHMARK_DATA = {
           98467.05283028739,
           155401.2103969029,
           115322.4360921224,
-          99404.00613839286
+          99404.00613839286,
+          131705.65258789062
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -81648,6 +81941,7 @@ window.BENCHMARK_DATA = {
           273321,
           273321,
           273320,
+          273321,
           273321,
           273321,
           273321,
@@ -81827,7 +82121,8 @@ window.BENCHMARK_DATA = {
           67052.76303536551,
           97894.03036499023,
           74786.14227701823,
-          66617.5483968099
+          66617.5483968099,
+          82605.17767740885
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -81985,6 +82280,7 @@ window.BENCHMARK_DATA = {
           208883,
           208881,
           208881,
+          208883,
           208883
         ],
         "borderColor": "#E84393",
@@ -82146,7 +82442,8 @@ window.BENCHMARK_DATA = {
           247108.65947265626,
           336208.22966657364,
           270634.79964192706,
-          232638.47358398436
+          232638.47358398436,
+          320184.26979166665
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -82304,7 +82601,8 @@ window.BENCHMARK_DATA = {
           707722,
           707722,
           707722,
-          707721
+          707721,
+          707722
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -82465,7 +82763,8 @@ window.BENCHMARK_DATA = {
           1215947.0166015625,
           1342409.291015625,
           1020759.5123046875,
-          1173435.9451171875
+          1173435.9451171875,
+          1637125.3006417411
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -82623,7 +82922,8 @@ window.BENCHMARK_DATA = {
           1692672,
           1692567,
           1692567,
-          1692672
+          1692672,
+          1692680
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -82784,7 +83084,8 @@ window.BENCHMARK_DATA = {
           1462054.8235212055,
           1350558.8427734375,
           1109214.7673527645,
-          1278553.6273716518
+          1278553.6273716518,
+          1726346.6252604167
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -82942,7 +83243,8 @@ window.BENCHMARK_DATA = {
           1692893,
           1468807,
           1468807,
-          1468912
+          1468912,
+          1468916
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -83103,7 +83405,8 @@ window.BENCHMARK_DATA = {
           2576618.3955729166,
           2714243.669140625,
           2292893.422135417,
-          2225615.0697916667
+          2225615.0697916667,
+          2980475.1265625
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -83261,7 +83564,8 @@ window.BENCHMARK_DATA = {
           4803382,
           4803191,
           4803191,
-          4803385
+          4803385,
+          4803387
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -83953,6 +84257,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 15:33:55 2026 \u002B0100",
         "message": "feat: pass a ParameterValueContext to value providers (#1218)"
+      },
+      {
+        "sha": "b4b3ec35902bafd4205cb5137dbfae064f273d91",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
+        "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
       }
     ],
     "labels": [
@@ -84068,7 +84378,8 @@ window.BENCHMARK_DATA = {
       "a51ce324",
       "59991a72",
       "d9d69e8a",
-      "e2f56e8b"
+      "e2f56e8b",
+      "b4b3ec35"
     ],
     "datasets": [
       {
@@ -84187,7 +84498,8 @@ window.BENCHMARK_DATA = {
           287.79547122546603,
           334.3845836321513,
           462.8274594942729,
-          358.79432119641984
+          358.79432119641984,
+          254.42803087234498
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -84272,6 +84584,7 @@ window.BENCHMARK_DATA = {
           1024,
           1024,
           1024,
+          1032,
           1032,
           1032,
           1032,
@@ -84438,7 +84751,8 @@ window.BENCHMARK_DATA = {
           359.7468559741974,
           401.24606496947155,
           349.3236281531198,
-          427.56353861490885
+          427.56353861490885,
+          335.0417320911701
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -84450,6 +84764,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1616,
           1616,
           1616,
           1616,
@@ -84689,7 +85004,8 @@ window.BENCHMARK_DATA = {
           679.6444593838283,
           831.9093483606974,
           635.4845814338097,
-          848.6390038808187
+          848.6390038808187,
+          624.2774395942688
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -84756,6 +85072,7 @@ window.BENCHMARK_DATA = {
           4464,
           4464,
           4464,
+          2632,
           2632,
           2632,
           2632,
@@ -84940,7 +85257,8 @@ window.BENCHMARK_DATA = {
           129762.41284179688,
           330620.9275948661,
           204239.77559407553,
-          338027.6013532366
+          338027.6013532366,
+          204794.71474609376
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -85064,7 +85382,8 @@ window.BENCHMARK_DATA = {
           23451,
           23282,
           23302,
-          23282
+          23282,
+          23302
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -85191,7 +85510,8 @@ window.BENCHMARK_DATA = {
           11506.585205078125,
           15432.508670043946,
           11158.423395792643,
-          16102.18884059361
+          16102.18884059361,
+          10726.500464303153
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -85315,7 +85635,8 @@ window.BENCHMARK_DATA = {
           19515,
           19553,
           19742,
-          19554
+          19554,
+          19553
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -85442,7 +85763,8 @@ window.BENCHMARK_DATA = {
           7640.5107762654625,
           11247.209927150181,
           7867.854164123535,
-          11882.353465488979
+          11882.353465488979,
+          7566.72176361084
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -85564,6 +85886,7 @@ window.BENCHMARK_DATA = {
           14332,
           14332,
           14469,
+          14332,
           14332,
           14332,
           14332
@@ -86258,6 +86581,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 15:33:55 2026 \u002B0100",
         "message": "feat: pass a ParameterValueContext to value providers (#1218)"
+      },
+      {
+        "sha": "b4b3ec35902bafd4205cb5137dbfae064f273d91",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
+        "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
       }
     ],
     "labels": [
@@ -86373,7 +86702,8 @@ window.BENCHMARK_DATA = {
       "a51ce324",
       "59991a72",
       "d9d69e8a",
-      "e2f56e8b"
+      "e2f56e8b",
+      "b4b3ec35"
     ],
     "datasets": [
       {
@@ -86492,7 +86822,8 @@ window.BENCHMARK_DATA = {
           1387.0287530081612,
           1495.8831661224365,
           1241.285445022583,
-          1682.3873006275721
+          1682.3873006275721,
+          1214.5686472574869
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -86577,6 +86908,7 @@ window.BENCHMARK_DATA = {
           3040,
           3040,
           3040,
+          3048,
           3048,
           3048,
           3048,
@@ -86743,7 +87075,8 @@ window.BENCHMARK_DATA = {
           1245.6545475006103,
           1381.8733585902623,
           1144.5365912573677,
-          1470.2536070505778
+          1470.2536070505778,
+          1098.8981638688308
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -86755,6 +87088,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          3488,
           3488,
           3488,
           3488,
@@ -86994,7 +87328,8 @@ window.BENCHMARK_DATA = {
           3625.9112401326497,
           4496.676214490618,
           3125.522192001343,
-          4506.05215219351
+          4506.05215219351,
+          3423.3637858799525
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -87061,6 +87396,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10536,
+          9440,
           9440,
           9440,
           9440,
@@ -87245,7 +87581,8 @@ window.BENCHMARK_DATA = {
           161748.5873860677,
           368009.4144005409,
           234428.84972205528,
-          379033.7569661458
+          379033.7569661458,
+          236745.236328125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -87369,7 +87706,8 @@ window.BENCHMARK_DATA = {
           41291,
           41155,
           41153,
-          41155
+          41155,
+          41153
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -87496,7 +87834,8 @@ window.BENCHMARK_DATA = {
           19237.79540311373,
           28038.84453531901,
           21024.204404558455,
-          27780.7933980306
+          27780.7933980306,
+          18543.18002973284
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -87620,6 +87959,7 @@ window.BENCHMARK_DATA = {
           30082,
           30101,
           32328,
+          30101,
           30101
         ],
         "borderColor": "#5E2750",
@@ -87747,7 +88087,8 @@ window.BENCHMARK_DATA = {
           30742.083459472655,
           43040.183927408856,
           30694.22443033854,
-          44781.3928527832
+          44781.3928527832,
+          29571.460693359375
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -87869,6 +88210,7 @@ window.BENCHMARK_DATA = {
           60495,
           60496,
           60647,
+          60496,
           60496,
           60496,
           60496
@@ -88563,6 +88905,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 15:33:55 2026 \u002B0100",
         "message": "feat: pass a ParameterValueContext to value providers (#1218)"
+      },
+      {
+        "sha": "b4b3ec35902bafd4205cb5137dbfae064f273d91",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
+        "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
       }
     ],
     "labels": [
@@ -88678,7 +89026,8 @@ window.BENCHMARK_DATA = {
       "a51ce324",
       "59991a72",
       "d9d69e8a",
-      "e2f56e8b"
+      "e2f56e8b",
+      "b4b3ec35"
     ],
     "datasets": [
       {
@@ -88797,7 +89146,8 @@ window.BENCHMARK_DATA = {
           114399.64510091145,
           130322.75444335937,
           109099.49302790716,
-          148339.30827985491
+          148339.30827985491,
+          104497.20697490986
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -88918,6 +89268,7 @@ window.BENCHMARK_DATA = {
           224809,
           224809,
           224808,
+          224809,
           224809,
           224809,
           224809,
@@ -89048,7 +89399,8 @@ window.BENCHMARK_DATA = {
           98899.25450788226,
           108863.22274344308,
           88394.2867995042,
-          114445.92043631418
+          114445.92043631418,
+          86307.7126558744
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -89172,6 +89524,7 @@ window.BENCHMARK_DATA = {
           209408,
           209409,
           209408,
+          209409,
           209409
         ],
         "borderColor": "#E84393",
@@ -89299,7 +89652,8 @@ window.BENCHMARK_DATA = {
           316027.51632254466,
           382469.12135416665,
           271079.86380440847,
-          384219.71334635414
+          384219.71334635414,
+          297015.20748465403
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -89420,6 +89774,7 @@ window.BENCHMARK_DATA = {
           653537,
           653538,
           653537,
+          653538,
           653538,
           653538,
           653538,
@@ -89550,7 +89905,8 @@ window.BENCHMARK_DATA = {
           2699015.6333333333,
           4181675.955208333,
           3253805.7828125,
-          4437768.702083333
+          4437768.702083333,
+          3092843.362723214
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -89674,7 +90030,8 @@ window.BENCHMARK_DATA = {
           1936263,
           1936429,
           1936402,
-          1936429
+          1936429,
+          1936410
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -89801,7 +90158,8 @@ window.BENCHMARK_DATA = {
           851372.4565755208,
           1250033.7546875,
           1174726.3331473214,
-          1199342.1279296875
+          1199342.1279296875,
+          869846.9886067709
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -89925,7 +90283,8 @@ window.BENCHMARK_DATA = {
           1117063,
           1119153,
           1343692,
-          1119153
+          1119153,
+          1119115
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -90052,7 +90411,8 @@ window.BENCHMARK_DATA = {
           2783974.6096540177,
           3942707.948918269,
           3323989.8258928573,
-          4053731.421875
+          4053731.421875,
+          2875952.9927083333
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -90176,7 +90536,8 @@ window.BENCHMARK_DATA = {
           5051776,
           5051944,
           5051809,
-          5051944
+          5051944,
+          5051808
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -90868,6 +91229,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 15:33:55 2026 \u002B0100",
         "message": "feat: pass a ParameterValueContext to value providers (#1218)"
+      },
+      {
+        "sha": "b4b3ec35902bafd4205cb5137dbfae064f273d91",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
+        "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
       }
     ],
     "labels": [
@@ -90983,7 +91350,8 @@ window.BENCHMARK_DATA = {
       "a51ce324",
       "59991a72",
       "d9d69e8a",
-      "e2f56e8b"
+      "e2f56e8b",
+      "b4b3ec35"
     ],
     "datasets": [
       {
@@ -91102,7 +91470,8 @@ window.BENCHMARK_DATA = {
           1917.8658798217773,
           3345.4360920832705,
           3847.0528935750326,
-          1800.1919040679932
+          1800.1919040679932,
+          2636.3864232381184
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -91187,6 +91556,7 @@ window.BENCHMARK_DATA = {
           2288,
           2288,
           2288,
+          2296,
           2296,
           2296,
           2296,
@@ -91353,7 +91723,8 @@ window.BENCHMARK_DATA = {
           1766.8113564809164,
           3034.5486997876847,
           3177.755076344808,
-          1713.3164911270142
+          1713.3164911270142,
+          2460.982227912316
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -91365,6 +91736,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2288,
           2288,
           2288,
           2288,
@@ -91604,7 +91976,8 @@ window.BENCHMARK_DATA = {
           2029.424407686506,
           3532.8693336486817,
           3656.409606170654,
-          1986.6323682149252
+          1986.6323682149252,
+          2880.6355173928396
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -91671,6 +92044,7 @@ window.BENCHMARK_DATA = {
           3344,
           3344,
           3344,
+          2912,
           2912,
           2912,
           2912,
@@ -91855,7 +92229,8 @@ window.BENCHMARK_DATA = {
           6876.242784940279,
           12592.666291300457,
           12919.377286638532,
-          6641.229754856655
+          6641.229754856655,
+          10207.592239379883
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -91926,6 +92301,7 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11049,
+          11048,
           11048,
           11048,
           11048,
@@ -92106,7 +92482,8 @@ window.BENCHMARK_DATA = {
           5781.643638102213,
           10958.198773193359,
           11545.6554914202,
-          5564.883119436411
+          5564.883119436411,
+          9201.681959885816
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -92230,6 +92607,7 @@ window.BENCHMARK_DATA = {
           14633,
           15025,
           14632,
+          15025,
           15025
         ],
         "borderColor": "#5E2750",
@@ -92357,7 +92735,8 @@ window.BENCHMARK_DATA = {
           6122.543301900228,
           11614.674560546875,
           11803.44197669396,
-          5889.809614328237
+          5889.809614328237,
+          9640.724685668945
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -92481,6 +92860,7 @@ window.BENCHMARK_DATA = {
           14620,
           14620,
           14614,
+          14620,
           14620
         ],
         "borderColor": "#4A6FA5",
