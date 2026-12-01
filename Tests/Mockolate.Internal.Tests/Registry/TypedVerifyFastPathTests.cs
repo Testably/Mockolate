@@ -289,9 +289,8 @@ public sealed partial class TypedVerifyFastPathTests
 		interactions.RegisterInteraction(new MethodInvocation("Foo"));
 		interactions.RegisterInteraction(new MethodInvocation("Foo"));
 
-		registry.VerifyMethod(new object(), 0, "Foo", () => "Foo()").Once();
-
-		await That(true).IsTrue();
+		await That(() => registry.VerifyMethod(new object(), 0, "Foo", () => "Foo()").Once()).DoesNotThrow()
+			.Because("only the interaction appended to the buffer is counted");
 	}
 
 	[Test]
@@ -327,9 +326,7 @@ public sealed partial class TypedVerifyFastPathTests
 		buffer.Append("Foo");
 		buffer.Append("Foo");
 
-		registry.VerifyMethod(new object(), 0, "Foo", () => "Foo()").Twice();
-
-		await That(true).IsTrue();
+		await That(() => registry.VerifyMethod(new object(), 0, "Foo", () => "Foo()").Twice()).DoesNotThrow();
 	}
 
 	[Test]
@@ -377,12 +374,10 @@ public sealed partial class TypedVerifyFastPathTests
 		buffer.Append("Foo", 2);
 		buffer.Append("Foo", 1);
 
-		registry.VerifyMethod(new object(), 0, "Foo",
-			(IParameterMatch<int>)It.Is(1), () => "Foo(1)").Twice();
-		registry.VerifyMethod(new object(), 0, "Foo",
-			(IParameterMatch<int>)It.IsAny<int>(), () => "Foo(*)").Exactly(3);
-
-		await That(true).IsTrue();
+		await That(() => registry.VerifyMethod(new object(), 0, "Foo",
+			(IParameterMatch<int>)It.Is(1), () => "Foo(1)").Twice()).DoesNotThrow();
+		await That(() => registry.VerifyMethod(new object(), 0, "Foo",
+			(IParameterMatch<int>)It.IsAny<int>(), () => "Foo(*)").Exactly(3)).DoesNotThrow();
 	}
 
 	[Test]
@@ -397,17 +392,14 @@ public sealed partial class TypedVerifyFastPathTests
 		buffer.Append("Foo", 2, "b");
 		buffer.Append("Foo", 3, "c");
 
-		// Without AnyParameters: only matches values where m1==1
 		VerificationResult<object>.IgnoreParameters result = registry.VerifyMethod(
 			new object(), 0, "Foo",
 			(IParameterMatch<int>)It.Is(1),
-			(IParameterMatch<string>)It.Is<string>("z"), // never matches
+			(IParameterMatch<string>)It.Is<string>("z"),
 			() => "Foo(1, z)");
 
-		// AnyParameters → CountAll → all 3 match
-		result.AnyParameters().Exactly(3);
-
-		await That(true).IsTrue();
+		await That(() => result.AnyParameters().Exactly(3)).DoesNotThrow()
+			.Because("AnyParameters counts all records although the \"z\" matcher matches none of them");
 	}
 
 	[Test]
