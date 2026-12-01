@@ -2148,6 +2148,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
         "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
+      },
+      {
+        "sha": "043a639e427d23b3daaeaf7a98919b1db41b8e46",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:17:20 2026 \u002B0100",
+        "message": "fix: apply the TUnit settings of [AutoMockArguments] without the obsolete ObjectBag (#1220)"
       }
     ],
     "labels": [
@@ -2508,7 +2514,8 @@ window.BENCHMARK_DATA = {
       "59991a72",
       "d9d69e8a",
       "e2f56e8b",
-      "b4b3ec35"
+      "b4b3ec35",
+      "043a639e"
     ],
     "datasets": [
       {
@@ -2872,7 +2879,8 @@ window.BENCHMARK_DATA = {
           226.0125765959422,
           194.56106509367626,
           157.03887957793015,
-          126.36048812866211
+          126.36048812866211,
+          200.5635141985757
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3201,6 +3209,7 @@ window.BENCHMARK_DATA = {
           800,
           800,
           800,
+          808,
           808,
           808,
           808,
@@ -3613,7 +3622,8 @@ window.BENCHMARK_DATA = {
           105223.71271158854,
           102350.03282877603,
           60678.12159075056,
-          29609.179142878605
+          29609.179142878605,
+          104794.11518205915
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3982,7 +3992,8 @@ window.BENCHMARK_DATA = {
           9056,
           9056,
           9056,
-          9055
+          9055,
+          9056
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4354,7 +4365,8 @@ window.BENCHMARK_DATA = {
           4706.432266235352,
           4524.103602818081,
           3294.39838180542,
-          2214.3544576009112
+          2214.3544576009112,
+          4544.651206461588
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -4515,6 +4527,7 @@ window.BENCHMARK_DATA = {
           7896,
           7896,
           7896,
+          7864,
           7864,
           7864,
           7864,
@@ -5095,7 +5108,8 @@ window.BENCHMARK_DATA = {
           4649.414031982422,
           4353.800331115723,
           3213.3763598124187,
-          2229.909829457601
+          2229.909829457601,
+          4588.958577669584
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -5449,6 +5463,7 @@ window.BENCHMARK_DATA = {
           6919,
           6930,
           6924,
+          6930,
           6930,
           6930,
           6930,
@@ -5836,7 +5851,8 @@ window.BENCHMARK_DATA = {
           210.89803977012633,
           192.16090625983017,
           155.79378085477012,
-          131.93980525221144
+          131.93980525221144,
+          204.48901038903458
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -6002,6 +6018,7 @@ window.BENCHMARK_DATA = {
           736,
           736,
           736,
+          616,
           616,
           616,
           616,
@@ -6577,7 +6594,8 @@ window.BENCHMARK_DATA = {
           357.0345383644104,
           324.37467197009494,
           270.1484529813131,
-          230.4371838569641
+          230.4371838569641,
+          340.481369137764
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -6888,6 +6906,7 @@ window.BENCHMARK_DATA = {
           2056,
           2056,
           2056,
+          1352,
           1352,
           1352,
           1352,
@@ -9108,6 +9127,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
         "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
+      },
+      {
+        "sha": "043a639e427d23b3daaeaf7a98919b1db41b8e46",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:17:20 2026 \u002B0100",
+        "message": "fix: apply the TUnit settings of [AutoMockArguments] without the obsolete ObjectBag (#1220)"
       }
     ],
     "labels": [
@@ -9468,7 +9493,8 @@ window.BENCHMARK_DATA = {
       "59991a72",
       "d9d69e8a",
       "e2f56e8b",
-      "b4b3ec35"
+      "b4b3ec35",
+      "043a639e"
     ],
     "datasets": [
       {
@@ -9832,7 +9858,8 @@ window.BENCHMARK_DATA = {
           124.47733395894369,
           121.60097675323486,
           179.001607577006,
-          191.37887738545734
+          191.37887738545734,
+          170.7177707831065
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -10161,6 +10188,7 @@ window.BENCHMARK_DATA = {
           712,
           712,
           712,
+          720,
           720,
           720,
           720,
@@ -10573,7 +10601,8 @@ window.BENCHMARK_DATA = {
           10599.14355061849,
           10726.659651692707,
           14846.696768624442,
-          12611.559460449218
+          12611.559460449218,
+          15368.366840069111
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -10939,6 +10968,7 @@ window.BENCHMARK_DATA = {
           12761,
           12761,
           12760,
+          12761,
           12761,
           12761,
           12761,
@@ -11314,7 +11344,8 @@ window.BENCHMARK_DATA = {
           4209.569677734375,
           4342.679073878697,
           5518.1020273061895,
-          5226.6503655569895
+          5226.6503655569895,
+          5994.92403717041
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -11475,6 +11506,7 @@ window.BENCHMARK_DATA = {
           9264,
           9264,
           9264,
+          9192,
           9192,
           9192,
           9192,
@@ -12055,7 +12087,8 @@ window.BENCHMARK_DATA = {
           195496.35330403646,
           194716.5304361979,
           226746.04848632813,
-          150084.01567731585
+          150084.01567731585,
+          215599.52600911458
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -12424,7 +12457,8 @@ window.BENCHMARK_DATA = {
           15619,
           15619,
           15618,
-          15579
+          15579,
+          15586
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -12796,7 +12830,8 @@ window.BENCHMARK_DATA = {
           153.20261397728552,
           151.09094882011414,
           187.90749713579814,
-          214.3226135628564
+          214.3226135628564,
+          181.29308066368102
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -12937,6 +12972,7 @@ window.BENCHMARK_DATA = {
           7352,
           7352,
           7352,
+          512,
           512,
           512,
           512,
@@ -13537,7 +13573,8 @@ window.BENCHMARK_DATA = {
           122.9699876944224,
           128.69122290611267,
           168.76753212610882,
-          246.3006543159485
+          246.3006543159485,
+          178.66776136251596
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -13671,6 +13708,7 @@ window.BENCHMARK_DATA = {
           1376,
           1376,
           1376,
+          1392,
           1392,
           1392,
           1392,
@@ -16068,6 +16106,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
         "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
+      },
+      {
+        "sha": "043a639e427d23b3daaeaf7a98919b1db41b8e46",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:17:20 2026 \u002B0100",
+        "message": "fix: apply the TUnit settings of [AutoMockArguments] without the obsolete ObjectBag (#1220)"
       }
     ],
     "labels": [
@@ -16428,7 +16472,8 @@ window.BENCHMARK_DATA = {
       "59991a72",
       "d9d69e8a",
       "e2f56e8b",
-      "b4b3ec35"
+      "b4b3ec35",
+      "043a639e"
     ],
     "datasets": [
       {
@@ -16792,7 +16837,8 @@ window.BENCHMARK_DATA = {
           350.3840707370213,
           384.12398697535195,
           560.5388238770621,
-          270.9145949803866
+          270.9145949803866,
+          474.66309413909914
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -17121,6 +17167,7 @@ window.BENCHMARK_DATA = {
           1824,
           1824,
           1840,
+          1848,
           1848,
           1848,
           1848,
@@ -17533,7 +17580,8 @@ window.BENCHMARK_DATA = {
           402654.87146935094,
           409794.0890625,
           389910.31618088944,
-          161259.71759905134
+          161259.71759905134,
+          530882.763671875
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -17902,7 +17950,8 @@ window.BENCHMARK_DATA = {
           38379,
           38491,
           38542,
-          38566
+          38566,
+          38491
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -18274,7 +18323,8 @@ window.BENCHMARK_DATA = {
           114794.47530110677,
           113917.07950846355,
           140054.9769810268,
-          41478.55454101563
+          41478.55454101563,
+          210911.3038736979
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -18643,7 +18693,8 @@ window.BENCHMARK_DATA = {
           28104,
           28160,
           28099,
-          28107
+          28107,
+          28156
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -19015,7 +19066,8 @@ window.BENCHMARK_DATA = {
           144865.03188852163,
           144076.56865234376,
           164771.10424804688,
-          58936.594329833984
+          58936.594329833984,
+          246570.59050641741
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -19384,7 +19436,8 @@ window.BENCHMARK_DATA = {
           30273,
           30273,
           30253,
-          30276
+          30276,
+          30273
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -19756,7 +19809,8 @@ window.BENCHMARK_DATA = {
           280.8144007410322,
           303.21489340464274,
           380.71150837625777,
-          214.31523343722026
+          214.31523343722026,
+          331.62018893559775
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -20125,6 +20179,7 @@ window.BENCHMARK_DATA = {
           1216,
           1216,
           1216,
+          1216,
           1216
         ],
         "borderColor": "#E84393",
@@ -20293,7 +20348,8 @@ window.BENCHMARK_DATA = {
           510.9345160211836,
           539.5103992462158,
           754.7258837563651,
-          442.89259137426103
+          442.89259137426103,
+          669.4484878540039
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -20400,6 +20456,7 @@ window.BENCHMARK_DATA = {
           2856,
           2856,
           2856,
+          2208,
           2208,
           2208,
           2208,
@@ -22620,6 +22677,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
         "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
+      },
+      {
+        "sha": "043a639e427d23b3daaeaf7a98919b1db41b8e46",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:17:20 2026 \u002B0100",
+        "message": "fix: apply the TUnit settings of [AutoMockArguments] without the obsolete ObjectBag (#1220)"
       }
     ],
     "labels": [
@@ -22980,7 +23043,8 @@ window.BENCHMARK_DATA = {
       "59991a72",
       "d9d69e8a",
       "e2f56e8b",
-      "b4b3ec35"
+      "b4b3ec35",
+      "043a639e"
     ],
     "datasets": [
       {
@@ -23344,7 +23408,8 @@ window.BENCHMARK_DATA = {
           1004.5842339442327,
           1008.1242974599203,
           1508.9123133145845,
-          863.8502953211466
+          863.8502953211466,
+          1262.0899509429933
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -23673,6 +23738,7 @@ window.BENCHMARK_DATA = {
           2760,
           2760,
           2776,
+          2784,
           2784,
           2784,
           2784,
@@ -24085,7 +24151,8 @@ window.BENCHMARK_DATA = {
           413806.33443777903,
           419250.7857096354,
           408864.13406808034,
-          160302.7036621094
+          160302.7036621094,
+          534343.2884114584
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -24454,7 +24521,8 @@ window.BENCHMARK_DATA = {
           46962,
           48079,
           48147,
-          48168
+          48168,
+          47056
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -24826,7 +24894,8 @@ window.BENCHMARK_DATA = {
           130898.4242640904,
           128888.75729604867,
           153346.9165736607,
-          46880.66477457682
+          46880.66477457682,
+          229109.1935221354
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -25195,7 +25264,8 @@ window.BENCHMARK_DATA = {
           41215,
           41271,
           41205,
-          41213
+          41213,
+          41271
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -25567,7 +25637,8 @@ window.BENCHMARK_DATA = {
           165070.03709309894,
           161608.78411458334,
           185657.22775065104,
-          59177.4085530599
+          59177.4085530599,
+          264714.4725260417
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -25936,7 +26007,8 @@ window.BENCHMARK_DATA = {
           49930,
           49930,
           49925,
-          49924
+          49924,
+          49926
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -26308,7 +26380,8 @@ window.BENCHMARK_DATA = {
           674.6405730247498,
           719.8841546376547,
           848.330596446991,
-          476.82108913149153
+          476.82108913149153,
+          814.3682084401448
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -26677,6 +26750,7 @@ window.BENCHMARK_DATA = {
           2296,
           2296,
           2296,
+          2296,
           2296
         ],
         "borderColor": "#E84393",
@@ -26845,7 +26919,8 @@ window.BENCHMARK_DATA = {
           1913.272014754159,
           1939.7900725773402,
           2560.3848950703937,
-          1473.373568725586
+          1473.373568725586,
+          2369.265169270833
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -26952,6 +27027,7 @@ window.BENCHMARK_DATA = {
           5568,
           5568,
           5568,
+          5248,
           5248,
           5248,
           5248,
@@ -29172,6 +29248,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
         "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
+      },
+      {
+        "sha": "043a639e427d23b3daaeaf7a98919b1db41b8e46",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:17:20 2026 \u002B0100",
+        "message": "fix: apply the TUnit settings of [AutoMockArguments] without the obsolete ObjectBag (#1220)"
       }
     ],
     "labels": [
@@ -29532,7 +29614,8 @@ window.BENCHMARK_DATA = {
       "59991a72",
       "d9d69e8a",
       "e2f56e8b",
-      "b4b3ec35"
+      "b4b3ec35",
+      "043a639e"
     ],
     "datasets": [
       {
@@ -29896,7 +29979,8 @@ window.BENCHMARK_DATA = {
           134.64812150001526,
           106.43109726111093,
           161.51429096857706,
-          80.60880224704742
+          80.60880224704742,
+          173.84525443957403
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -30225,6 +30309,7 @@ window.BENCHMARK_DATA = {
           592,
           592,
           592,
+          600,
           600,
           600,
           600,
@@ -30637,7 +30722,8 @@ window.BENCHMARK_DATA = {
           3169.698466491699,
           3476.270593770345,
           4644.115818277995,
-          2592.1197723388673
+          2592.1197723388673,
+          4169.415004185268
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -30998,6 +31084,7 @@ window.BENCHMARK_DATA = {
           6552,
           6552,
           6840,
+          6552,
           6552,
           6552,
           6552,
@@ -31378,7 +31465,8 @@ window.BENCHMARK_DATA = {
           4392.368044026693,
           4313.766867574056,
           6050.0869944254555,
-          3125.259283955892
+          3125.259283955892,
+          5665.67168698992
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -31668,6 +31756,7 @@ window.BENCHMARK_DATA = {
           9320,
           9320,
           9320,
+          9816,
           9816,
           9816,
           9816,
@@ -32119,7 +32208,8 @@ window.BENCHMARK_DATA = {
           3109.1913942190317,
           3450.9251777648924,
           4828.598526509603,
-          2487.6400365193686
+          2487.6400365193686,
+          3814.4651947021484
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -32488,7 +32578,8 @@ window.BENCHMARK_DATA = {
           7509,
           7517,
           7517,
-          7517
+          7517,
+          7509
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -32860,7 +32951,8 @@ window.BENCHMARK_DATA = {
           181.45446801185608,
           147.4241851738521,
           190.7140769958496,
-          116.53858738679152
+          116.53858738679152,
+          226.47505083084107
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -33150,6 +33242,7 @@ window.BENCHMARK_DATA = {
           728,
           728,
           728,
+          808,
           808,
           808,
           808,
@@ -33601,7 +33694,8 @@ window.BENCHMARK_DATA = {
           330.82963733673097,
           269.6156097094218,
           368.2708527247111,
-          216.70319887307974
+          216.70319887307974,
+          412.88326340455274
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -33912,6 +34006,7 @@ window.BENCHMARK_DATA = {
           2136,
           2136,
           2136,
+          1424,
           1424,
           1424,
           1424,
@@ -36132,6 +36227,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
         "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
+      },
+      {
+        "sha": "043a639e427d23b3daaeaf7a98919b1db41b8e46",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:17:20 2026 \u002B0100",
+        "message": "fix: apply the TUnit settings of [AutoMockArguments] without the obsolete ObjectBag (#1220)"
       }
     ],
     "labels": [
@@ -36492,7 +36593,8 @@ window.BENCHMARK_DATA = {
       "59991a72",
       "d9d69e8a",
       "e2f56e8b",
-      "b4b3ec35"
+      "b4b3ec35",
+      "043a639e"
     ],
     "datasets": [
       {
@@ -36856,7 +36958,8 @@ window.BENCHMARK_DATA = {
           324.68356300989785,
           281.50875822703046,
           400.595001633962,
-          244.03351464271546
+          244.03351464271546,
+          421.19962170918785
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -37185,6 +37288,7 @@ window.BENCHMARK_DATA = {
           1096,
           1096,
           1096,
+          1104,
           1104,
           1104,
           1104,
@@ -37597,7 +37701,8 @@ window.BENCHMARK_DATA = {
           4809.154681905111,
           4944.1772186279295,
           6762.771659851074,
-          3511.5506406930776
+          3511.5506406930776,
+          6198.128067016602
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -37958,6 +38063,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10824,
+          10536,
           10536,
           10536,
           10536,
@@ -38338,7 +38444,8 @@ window.BENCHMARK_DATA = {
           6201.205578613281,
           6368.414832481971,
           9187.002500261578,
-          4360.196916852678
+          4360.196916852678,
+          8107.400615437826
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -38707,6 +38814,7 @@ window.BENCHMARK_DATA = {
           12840,
           12840,
           12841,
+          12840,
           12840
         ],
         "borderColor": "#5E2750",
@@ -39079,7 +39187,8 @@ window.BENCHMARK_DATA = {
           5979.608056640625,
           6058.6734268188475,
           9057.83791809082,
-          4065.4424835205077
+          4065.4424835205077,
+          7398.437609863281
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -39448,7 +39557,8 @@ window.BENCHMARK_DATA = {
           15748,
           15754,
           15754,
-          15754
+          15754,
+          15748
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -39820,7 +39930,8 @@ window.BENCHMARK_DATA = {
           340.50245336385876,
           304.880111183439,
           384.9225065867106,
-          252.97888572399432
+          252.97888572399432,
+          441.95118306477866
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -40110,6 +40221,7 @@ window.BENCHMARK_DATA = {
           1088,
           1088,
           1088,
+          1168,
           1168,
           1168,
           1168,
@@ -40561,7 +40673,8 @@ window.BENCHMARK_DATA = {
           1052.7836413065593,
           891.096738878886,
           1238.4462266286214,
-          779.9338209788004
+          779.9338209788004,
+          1399.9587428229195
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -40872,6 +40985,7 @@ window.BENCHMARK_DATA = {
           3888,
           3888,
           3888,
+          3288,
           3288,
           3288,
           3288,
@@ -43092,6 +43206,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
         "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
+      },
+      {
+        "sha": "043a639e427d23b3daaeaf7a98919b1db41b8e46",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:17:20 2026 \u002B0100",
+        "message": "fix: apply the TUnit settings of [AutoMockArguments] without the obsolete ObjectBag (#1220)"
       }
     ],
     "labels": [
@@ -43452,7 +43572,8 @@ window.BENCHMARK_DATA = {
       "59991a72",
       "d9d69e8a",
       "e2f56e8b",
-      "b4b3ec35"
+      "b4b3ec35",
+      "043a639e"
     ],
     "datasets": [
       {
@@ -43816,7 +43937,8 @@ window.BENCHMARK_DATA = {
           256.26558246612547,
           252.840678246816,
           198.92563794209406,
-          255.43771716526575
+          255.43771716526575,
+          191.09730359224173
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -44145,6 +44267,7 @@ window.BENCHMARK_DATA = {
           920,
           920,
           920,
+          928,
           928,
           928,
           928,
@@ -44557,7 +44680,8 @@ window.BENCHMARK_DATA = {
           11258.404703776041,
           6957.477227347238,
           7617.328386579241,
-          11269.914733886719
+          11269.914733886719,
+          7636.858537946428
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -44926,7 +45050,8 @@ window.BENCHMARK_DATA = {
           10682,
           10456,
           10569,
-          10569
+          10569,
+          10793
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -45298,7 +45423,8 @@ window.BENCHMARK_DATA = {
           7548.240651448567,
           5233.984671456473,
           5468.70535496303,
-          7885.032199566181
+          7885.032199566181,
+          5253.7771204630535
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -45661,6 +45787,7 @@ window.BENCHMARK_DATA = {
           11664,
           11664,
           11688,
+          11664,
           11664,
           11664,
           11664,
@@ -46039,7 +46166,8 @@ window.BENCHMARK_DATA = {
           8033.166115315756,
           4801.230560302734,
           5235.402295430501,
-          8210.657102457682
+          8210.657102457682,
+          5180.168788909912
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -46407,6 +46535,7 @@ window.BENCHMARK_DATA = {
           11196,
           11196,
           11191,
+          11196,
           11196,
           11196
         ],
@@ -46780,7 +46909,8 @@ window.BENCHMARK_DATA = {
           163.26265863009863,
           171.99564962727683,
           132.65940674146017,
-          197.00323985304152
+          197.00323985304152,
+          133.43665900230408
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -46946,6 +47076,7 @@ window.BENCHMARK_DATA = {
           616,
           616,
           616,
+          672,
           672,
           672,
           672,
@@ -47521,7 +47652,8 @@ window.BENCHMARK_DATA = {
           363.96967322031657,
           343.45282020568845,
           292.32462412516276,
-          373.7485306944166
+          373.7485306944166,
+          290.84754104614257
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -47832,6 +47964,7 @@ window.BENCHMARK_DATA = {
           1672,
           1672,
           1672,
+          1464,
           1464,
           1464,
           1464,
@@ -50052,6 +50185,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
         "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
+      },
+      {
+        "sha": "043a639e427d23b3daaeaf7a98919b1db41b8e46",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:17:20 2026 \u002B0100",
+        "message": "fix: apply the TUnit settings of [AutoMockArguments] without the obsolete ObjectBag (#1220)"
       }
     ],
     "labels": [
@@ -50412,7 +50551,8 @@ window.BENCHMARK_DATA = {
       "59991a72",
       "d9d69e8a",
       "e2f56e8b",
-      "b4b3ec35"
+      "b4b3ec35",
+      "043a639e"
     ],
     "datasets": [
       {
@@ -50776,7 +50916,8 @@ window.BENCHMARK_DATA = {
           629.6527033487956,
           586.0250876971653,
           486.7049340520586,
-          656.635617843041
+          656.635617843041,
+          479.5566214243571
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -51105,6 +51246,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1792,
           1792,
           1792,
           1792,
@@ -51517,7 +51659,8 @@ window.BENCHMARK_DATA = {
           18127.949449811662,
           11565.020485432942,
           12253.0738087972,
-          17835.34286717006
+          17835.34286717006,
+          12138.695273844402
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -51886,7 +52029,8 @@ window.BENCHMARK_DATA = {
           18617,
           17384,
           18505,
-          18505
+          18505,
+          18729
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -52258,7 +52402,8 @@ window.BENCHMARK_DATA = {
           17343.668373694785,
           11847.725608317058,
           13206.937822614398,
-          18605.056579589844
+          18605.056579589844,
+          12703.96440226237
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -52626,6 +52771,7 @@ window.BENCHMARK_DATA = {
           21529,
           21529,
           21528,
+          21529,
           21529,
           21529
         ],
@@ -52999,7 +53145,8 @@ window.BENCHMARK_DATA = {
           19448.370204671224,
           13000.57825251988,
           13509.213741048177,
-          18925.257916259765
+          18925.257916259765,
+          13051.135911051433
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -53367,6 +53514,7 @@ window.BENCHMARK_DATA = {
           30785,
           30785,
           30780,
+          30785,
           30785,
           30785
         ],
@@ -53740,7 +53888,8 @@ window.BENCHMARK_DATA = {
           326.872401936849,
           353.30685669581095,
           248.5423158009847,
-          351.4932367960612
+          351.4932367960612,
+          269.2310165625352
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -53906,6 +54055,7 @@ window.BENCHMARK_DATA = {
           904,
           904,
           904,
+          960,
           960,
           960,
           960,
@@ -54481,7 +54631,8 @@ window.BENCHMARK_DATA = {
           1363.5656453450522,
           1287.3316979726155,
           1006.7649446214948,
-          1396.8363562266031
+          1396.8363562266031,
+          1016.3070847829183
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -54792,6 +54943,7 @@ window.BENCHMARK_DATA = {
           4024,
           4024,
           4024,
+          3600,
           3600,
           3600,
           3600,
@@ -57012,6 +57164,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
         "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
+      },
+      {
+        "sha": "043a639e427d23b3daaeaf7a98919b1db41b8e46",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:17:20 2026 \u002B0100",
+        "message": "fix: apply the TUnit settings of [AutoMockArguments] without the obsolete ObjectBag (#1220)"
       }
     ],
     "labels": [
@@ -57372,7 +57530,8 @@ window.BENCHMARK_DATA = {
       "59991a72",
       "d9d69e8a",
       "e2f56e8b",
-      "b4b3ec35"
+      "b4b3ec35",
+      "043a639e"
     ],
     "datasets": [
       {
@@ -57736,7 +57895,8 @@ window.BENCHMARK_DATA = {
           18.479279035329817,
           24.015125084381836,
           16.74629942973455,
-          17.988707357219287
+          17.988707357219287,
+          11.113601110378902
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -57966,6 +58126,7 @@ window.BENCHMARK_DATA = {
           160,
           160,
           160,
+          136,
           136,
           136,
           136,
@@ -58477,7 +58638,8 @@ window.BENCHMARK_DATA = {
           95.34908920923868,
           120.61529026031494,
           92.02830708943881,
-          92.39995163281759
+          92.39995163281759,
+          69.82789460817973
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -58643,6 +58805,7 @@ window.BENCHMARK_DATA = {
           576,
           576,
           576,
+          504,
           504,
           504,
           504,
@@ -59218,7 +59381,8 @@ window.BENCHMARK_DATA = {
           28.28409765958786,
           40.8710213581721,
           27.51195010117122,
-          27.685529621747826
+          27.685529621747826,
+          20.723263593514762
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -59352,6 +59516,7 @@ window.BENCHMARK_DATA = {
           200,
           200,
           200,
+          216,
           216,
           216,
           216,
@@ -59959,7 +60124,8 @@ window.BENCHMARK_DATA = {
           1330.1196845127986,
           1163.1685018539429,
           1317.9212863922119,
-          1342.4164903004964
+          1342.4164903004964,
+          847.8742362976075
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -60120,6 +60286,7 @@ window.BENCHMARK_DATA = {
           2096,
           2096,
           2096,
+          2088,
           2088,
           2088,
           2088,
@@ -60700,7 +60867,8 @@ window.BENCHMARK_DATA = {
           1910.7715707506452,
           1669.2673773447673,
           1885.110563659668,
-          1984.277116230556
+          1984.277116230556,
+          1269.2638921004075
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -60861,6 +61029,7 @@ window.BENCHMARK_DATA = {
           5048,
           5048,
           5048,
+          5032,
           5032,
           5032,
           5032,
@@ -61441,7 +61610,8 @@ window.BENCHMARK_DATA = {
           1635.905120340983,
           1354.0337065378824,
           1553.4142541885376,
-          1770.6441962378365
+          1770.6441962378365,
+          1123.9404917399088
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -61809,6 +61979,7 @@ window.BENCHMARK_DATA = {
           2755,
           2755,
           2751,
+          2755,
           2755,
           2755
         ],
@@ -62874,6 +63045,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
         "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
+      },
+      {
+        "sha": "043a639e427d23b3daaeaf7a98919b1db41b8e46",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:17:20 2026 \u002B0100",
+        "message": "fix: apply the TUnit settings of [AutoMockArguments] without the obsolete ObjectBag (#1220)"
       }
     ],
     "labels": [
@@ -63051,7 +63228,8 @@ window.BENCHMARK_DATA = {
       "59991a72",
       "d9d69e8a",
       "e2f56e8b",
-      "b4b3ec35"
+      "b4b3ec35",
+      "043a639e"
     ],
     "datasets": [
       {
@@ -63232,7 +63410,8 @@ window.BENCHMARK_DATA = {
           1687.5648087721604,
           2216.6776262919107,
           1709.521819795881,
-          1668.4006333669026
+          1668.4006333669026,
+          1212.6812469482422
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -63378,6 +63557,7 @@ window.BENCHMARK_DATA = {
           5264,
           5264,
           5264,
+          5296,
           5296,
           5296,
           5296,
@@ -63607,7 +63787,8 @@ window.BENCHMARK_DATA = {
           1950.3933685009297,
           2348.489026876596,
           1889.9009895324707,
-          1847.4080432256062
+          1847.4080432256062,
+          1337.0821392876762
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -63791,6 +63972,7 @@ window.BENCHMARK_DATA = {
           7385,
           7385,
           7384,
+          7385,
           7385,
           7385,
           7385
@@ -63982,7 +64164,8 @@ window.BENCHMARK_DATA = {
           3526.19858278547,
           4404.929221852621,
           3367.81167195638,
-          3244.492999013265
+          3244.492999013265,
+          2325.7092435201007
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -64110,6 +64293,7 @@ window.BENCHMARK_DATA = {
           17360,
           17360,
           17360,
+          10920,
           10920,
           10920,
           10920,
@@ -64357,7 +64541,8 @@ window.BENCHMARK_DATA = {
           793986.9729352678,
           1417584.845703125,
           1022659.3268229166,
-          1025347.2174479166
+          1025347.2174479166,
+          651353.7922175481
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -64543,7 +64728,8 @@ window.BENCHMARK_DATA = {
           92645,
           92049,
           92658,
-          92538
+          92538,
+          92033
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -64732,7 +64918,8 @@ window.BENCHMARK_DATA = {
           247285.29604867788,
           313216.9821940104,
           271051.7451520647,
-          269465.6032714844
+          269465.6032714844,
+          204894.63759765626
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -64918,7 +65105,8 @@ window.BENCHMARK_DATA = {
           54356,
           54382,
           54382,
-          54382
+          54382,
+          54379
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -65107,7 +65295,8 @@ window.BENCHMARK_DATA = {
           274158.30831473216,
           356740.2472005208,
           304978.1056966146,
-          303164.79237583705
+          303164.79237583705,
+          257079.03628305288
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -65293,7 +65482,8 @@ window.BENCHMARK_DATA = {
           65508,
           65398,
           65879,
-          65397
+          65397,
+          65396
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -66243,6 +66433,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
         "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
+      },
+      {
+        "sha": "043a639e427d23b3daaeaf7a98919b1db41b8e46",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:17:20 2026 \u002B0100",
+        "message": "fix: apply the TUnit settings of [AutoMockArguments] without the obsolete ObjectBag (#1220)"
       }
     ],
     "labels": [
@@ -66401,7 +66597,8 @@ window.BENCHMARK_DATA = {
       "59991a72",
       "d9d69e8a",
       "e2f56e8b",
-      "b4b3ec35"
+      "b4b3ec35",
+      "043a639e"
     ],
     "datasets": [
       {
@@ -66563,7 +66760,8 @@ window.BENCHMARK_DATA = {
           21773.258054606118,
           20198.977268473307,
           26768.78840128581,
-          16025.808493980994
+          16025.808493980994,
+          29078.398677571615
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -66690,6 +66888,7 @@ window.BENCHMARK_DATA = {
           56536,
           56536,
           56536,
+          56544,
           56544,
           56544,
           56544,
@@ -66900,7 +67099,8 @@ window.BENCHMARK_DATA = {
           17964.117596435546,
           18145.49282836914,
           22789.54486694336,
-          13710.544267781575
+          13710.544267781575,
+          23957.744269234794
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -66988,6 +67188,7 @@ window.BENCHMARK_DATA = {
           40688,
           40688,
           40688,
+          40768,
           40768,
           40768,
           40768,
@@ -67237,7 +67438,8 @@ window.BENCHMARK_DATA = {
           76289.20573730468,
           65362.897241210936,
           83739.9031656901,
-          61663.12130737305
+          61663.12130737305,
+          102928.37668282645
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -67404,7 +67606,8 @@ window.BENCHMARK_DATA = {
           178353,
           178353,
           178353,
-          178352
+          178352,
+          178353
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -67574,7 +67777,8 @@ window.BENCHMARK_DATA = {
           148485.1492513021,
           158829.22983398437,
           202208.06188964844,
-          114308.0231608073
+          114308.0231608073,
+          192748.2483561198
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -67741,7 +67945,8 @@ window.BENCHMARK_DATA = {
           423539,
           423564,
           423564,
-          423562
+          423562,
+          423539
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -67911,7 +68116,8 @@ window.BENCHMARK_DATA = {
           174789.48860677084,
           223709.33850097656,
           278425.7161458333,
-          149026.033984375
+          149026.033984375,
+          237580.68079427083
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -68078,7 +68284,8 @@ window.BENCHMARK_DATA = {
           378514,
           378535,
           378539,
-          378537
+          378537,
+          378514
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -68248,7 +68455,8 @@ window.BENCHMARK_DATA = {
           297638.14046223956,
           289647.6070963542,
           431038.77923177084,
-          217158.58645833333
+          217158.58645833333,
+          385360.9861778846
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -68415,7 +68623,8 @@ window.BENCHMARK_DATA = {
           943883,
           943722,
           943763,
-          943741
+          943741,
+          943882
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -69365,6 +69574,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
         "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
+      },
+      {
+        "sha": "043a639e427d23b3daaeaf7a98919b1db41b8e46",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:17:20 2026 \u002B0100",
+        "message": "fix: apply the TUnit settings of [AutoMockArguments] without the obsolete ObjectBag (#1220)"
       }
     ],
     "labels": [
@@ -69523,7 +69738,8 @@ window.BENCHMARK_DATA = {
       "59991a72",
       "d9d69e8a",
       "e2f56e8b",
-      "b4b3ec35"
+      "b4b3ec35",
+      "043a639e"
     ],
     "datasets": [
       {
@@ -69685,7 +69901,8 @@ window.BENCHMARK_DATA = {
           40505.65429251535,
           39516.093876139326,
           33620.175834147136,
-          40036.611127580916
+          40036.611127580916,
+          32575.170340401786
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -69812,6 +70029,7 @@ window.BENCHMARK_DATA = {
           96824,
           96824,
           96824,
+          96832,
           96832,
           96832,
           96832,
@@ -70022,7 +70240,8 @@ window.BENCHMARK_DATA = {
           16633.849515474758,
           19387.61120402018,
           13308.70019124349,
-          17049.23734741211
+          17049.23734741211,
+          13098.638914841871
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -70188,6 +70407,7 @@ window.BENCHMARK_DATA = {
           32641,
           32641,
           32640,
+          32641,
           32641,
           32641
         ],
@@ -70359,7 +70579,8 @@ window.BENCHMARK_DATA = {
           100483.44180501302,
           99580.69830729166,
           79248.88307291667,
-          103949.02491978237
+          103949.02491978237,
+          75506.95018717447
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -70493,6 +70714,7 @@ window.BENCHMARK_DATA = {
           218305,
           218305,
           218304,
+          218305,
           218305,
           218305,
           218305,
@@ -70696,7 +70918,8 @@ window.BENCHMARK_DATA = {
           698540.9047526042,
           424153.50255408656,
           542820.6251126803,
-          688646.3840144231
+          688646.3840144231,
+          535107.7452473958
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -70863,7 +71086,8 @@ window.BENCHMARK_DATA = {
           836653,
           724445,
           836540,
-          836541
+          836541,
+          836768
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -71033,7 +71257,8 @@ window.BENCHMARK_DATA = {
           1068057.7573567708,
           704588.8011300223,
           929789.5934895833,
-          1140860.6544270834
+          1140860.6544270834,
+          872813.9163643973
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -71200,7 +71425,8 @@ window.BENCHMARK_DATA = {
           1139704,
           1139621,
           1139702,
-          1139704
+          1139704,
+          1139701
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -71370,7 +71596,8 @@ window.BENCHMARK_DATA = {
           1333984.1506510417,
           890607.61796875,
           1034493.943359375,
-          1233915.1630208334
+          1233915.1630208334,
+          1021508.177734375
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -71536,6 +71763,7 @@ window.BENCHMARK_DATA = {
           2194291,
           2194291,
           2194285,
+          2194291,
           2194291,
           2194291
         ],
@@ -72487,6 +72715,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
         "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
+      },
+      {
+        "sha": "043a639e427d23b3daaeaf7a98919b1db41b8e46",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:17:20 2026 \u002B0100",
+        "message": "fix: apply the TUnit settings of [AutoMockArguments] without the obsolete ObjectBag (#1220)"
       }
     ],
     "labels": [
@@ -72645,7 +72879,8 @@ window.BENCHMARK_DATA = {
       "59991a72",
       "d9d69e8a",
       "e2f56e8b",
-      "b4b3ec35"
+      "b4b3ec35",
+      "043a639e"
     ],
     "datasets": [
       {
@@ -72807,7 +73042,8 @@ window.BENCHMARK_DATA = {
           68203.9194132487,
           68363.89943033854,
           109750.26203264509,
-          68139.44055175781
+          68139.44055175781,
+          81490.43330891927
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -72974,7 +73210,8 @@ window.BENCHMARK_DATA = {
           105745,
           105745,
           105745,
-          105744
+          105744,
+          105745
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -73144,7 +73381,8 @@ window.BENCHMARK_DATA = {
           42714.05092366537,
           45632.62953839983,
           54896.451063889726,
-          29861.15378011068
+          29861.15378011068,
+          51908.880623372395
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -73311,6 +73549,7 @@ window.BENCHMARK_DATA = {
           121101,
           121101,
           121100,
+          121101,
           121101
         ],
         "borderColor": "#E84393",
@@ -73481,7 +73720,8 @@ window.BENCHMARK_DATA = {
           1017090.6096354167,
           1036288.829938616,
           1287361.384830729,
-          622722.2936848958
+          622722.2936848958,
+          1334763.34765625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -73648,7 +73888,8 @@ window.BENCHMARK_DATA = {
           936305,
           1048326,
           1048360,
-          1048391
+          1048391,
+          936417
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -73818,7 +74059,8 @@ window.BENCHMARK_DATA = {
           1386336.8275240385,
           1388496.2693810095,
           1864874.862079327,
-          918436.505078125
+          918436.505078125,
+          1882661.4940011161
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -73985,7 +74227,8 @@ window.BENCHMARK_DATA = {
           1515860,
           1515916,
           1515808,
-          1515857
+          1515857,
+          1515916
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -74155,7 +74398,8 @@ window.BENCHMARK_DATA = {
           1264776.3041666667,
           1219595.5169270833,
           1690555.3692708334,
-          865240.0696614584
+          865240.0696614584,
+          1755787.53828125
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -74322,7 +74566,8 @@ window.BENCHMARK_DATA = {
           2221424,
           2221424,
           2221373,
-          2221397
+          2221397,
+          2221384
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -74490,7 +74735,8 @@ window.BENCHMARK_DATA = {
           137253.18587239584,
           138448.96847098213,
           192019.13651529947,
-          110076.48786621094
+          110076.48786621094,
+          169521.46393694196
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -74597,6 +74843,7 @@ window.BENCHMARK_DATA = {
           300785,
           300785,
           300785,
+          299545,
           299545,
           299545,
           299545,
@@ -75557,6 +75804,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
         "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
+      },
+      {
+        "sha": "043a639e427d23b3daaeaf7a98919b1db41b8e46",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:17:20 2026 \u002B0100",
+        "message": "fix: apply the TUnit settings of [AutoMockArguments] without the obsolete ObjectBag (#1220)"
       }
     ],
     "labels": [
@@ -75707,7 +75960,8 @@ window.BENCHMARK_DATA = {
       "59991a72",
       "d9d69e8a",
       "e2f56e8b",
-      "b4b3ec35"
+      "b4b3ec35",
+      "043a639e"
     ],
     "datasets": [
       {
@@ -75861,7 +76115,8 @@ window.BENCHMARK_DATA = {
           557.7390084584554,
           398.34805234273273,
           328.6233773572104,
-          487.65583953857424
+          487.65583953857424,
+          457.800318974715
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -75980,6 +76235,7 @@ window.BENCHMARK_DATA = {
           1544,
           1544,
           1560,
+          1568,
           1568,
           1568,
           1568,
@@ -76182,7 +76438,8 @@ window.BENCHMARK_DATA = {
           327.9689849339999,
           243.14215728214808,
           213.95732608863287,
-          295.5086991786957
+          295.5086991786957,
+          303.72449266115825
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -76194,6 +76451,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1088,
           1088,
           1088,
           1088,
@@ -76503,7 +76761,8 @@ window.BENCHMARK_DATA = {
           606.6158683640616,
           446.8553540547689,
           374.93611901601156,
-          513.2573095321656
+          513.2573095321656,
+          549.6533203125
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -76604,6 +76863,7 @@ window.BENCHMARK_DATA = {
           1856,
           1856,
           1856,
+          1784,
           1784,
           1784,
           1784,
@@ -76824,7 +77084,8 @@ window.BENCHMARK_DATA = {
           49143.80632672991,
           36383.29912109375,
           70740.09643554688,
-          114526.437726702
+          114526.437726702,
+          91339.81686197917
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -76982,6 +77243,7 @@ window.BENCHMARK_DATA = {
           10030,
           10009,
           10009,
+          10030,
           10030,
           10030
         ],
@@ -77145,7 +77407,8 @@ window.BENCHMARK_DATA = {
           7126.451262253981,
           5569.145532461313,
           5575.074396405901,
-          7694.873600260416
+          7694.873600260416,
+          7326.249141148159
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -77301,6 +77564,7 @@ window.BENCHMARK_DATA = {
           10248,
           10248,
           10416,
+          10248,
           10248,
           10248,
           10248,
@@ -77466,7 +77730,8 @@ window.BENCHMARK_DATA = {
           6361.213780539377,
           4935.6773681640625,
           5141.760805257161,
-          7868.04205758231
+          7868.04205758231,
+          7104.17370300293
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -77624,6 +77889,7 @@ window.BENCHMARK_DATA = {
           11854,
           11848,
           11848,
+          11854,
           11854,
           11854
         ],
@@ -78527,6 +78793,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
         "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
+      },
+      {
+        "sha": "043a639e427d23b3daaeaf7a98919b1db41b8e46",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:17:20 2026 \u002B0100",
+        "message": "fix: apply the TUnit settings of [AutoMockArguments] without the obsolete ObjectBag (#1220)"
       }
     ],
     "labels": [
@@ -78677,7 +78949,8 @@ window.BENCHMARK_DATA = {
       "59991a72",
       "d9d69e8a",
       "e2f56e8b",
-      "b4b3ec35"
+      "b4b3ec35",
+      "043a639e"
     ],
     "datasets": [
       {
@@ -78831,7 +79104,8 @@ window.BENCHMARK_DATA = {
           1912.0479293823241,
           1407.1694741566976,
           1268.3442972623384,
-          1678.9184647878012
+          1678.9184647878012,
+          1706.5840432303291
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -78950,6 +79224,7 @@ window.BENCHMARK_DATA = {
           4016,
           4016,
           4032,
+          4040,
           4040,
           4040,
           4040,
@@ -79152,7 +79427,8 @@ window.BENCHMARK_DATA = {
           1157.239854812622,
           833.2293272018433,
           824.4980691274008,
-          1029.8849759419759
+          1029.8849759419759,
+          1081.7492706298829
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -79164,6 +79440,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2960,
           2960,
           2960,
           2960,
@@ -79473,7 +79750,8 @@ window.BENCHMARK_DATA = {
           3650.2433955852803,
           2818.6176022847494,
           2477.1781227111815,
-          3435.3729190826416
+          3435.3729190826416,
+          3502.5498497009276
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -79574,6 +79852,7 @@ window.BENCHMARK_DATA = {
           8672,
           8672,
           8672,
+          8600,
           8600,
           8600,
           8600,
@@ -79794,7 +80073,8 @@ window.BENCHMARK_DATA = {
           66903.33841646634,
           51690.61577962239,
           83717.48212890625,
-          129689.95853097098
+          129689.95853097098,
+          106533.92782156808
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -79953,7 +80233,8 @@ window.BENCHMARK_DATA = {
           25109,
           25108,
           25114,
-          25115
+          25115,
+          25114
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -80115,7 +80396,8 @@ window.BENCHMARK_DATA = {
           19818.337938581193,
           15881.084171549479,
           17101.20918375651,
-          23675.40051879883
+          23675.40051879883,
+          21667.141887119837
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -80273,6 +80555,7 @@ window.BENCHMARK_DATA = {
           25665,
           23480,
           23480,
+          23481,
           23481,
           23481
         ],
@@ -80436,7 +80719,8 @@ window.BENCHMARK_DATA = {
           26733.567392985027,
           19557.89890950521,
           21023.255142211914,
-          30197.997149658204
+          30197.997149658204,
+          28460.846110026043
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -80594,6 +80878,7 @@ window.BENCHMARK_DATA = {
           55216,
           55213,
           55213,
+          55216,
           55216,
           55216
         ],
@@ -81497,6 +81782,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
         "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
+      },
+      {
+        "sha": "043a639e427d23b3daaeaf7a98919b1db41b8e46",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:17:20 2026 \u002B0100",
+        "message": "fix: apply the TUnit settings of [AutoMockArguments] without the obsolete ObjectBag (#1220)"
       }
     ],
     "labels": [
@@ -81647,7 +81938,8 @@ window.BENCHMARK_DATA = {
       "59991a72",
       "d9d69e8a",
       "e2f56e8b",
-      "b4b3ec35"
+      "b4b3ec35",
+      "043a639e"
     ],
     "datasets": [
       {
@@ -81801,7 +82093,8 @@ window.BENCHMARK_DATA = {
           155401.2103969029,
           115322.4360921224,
           99404.00613839286,
-          131705.65258789062
+          131705.65258789062,
+          128600.27396334134
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -81941,6 +82234,7 @@ window.BENCHMARK_DATA = {
           273321,
           273321,
           273320,
+          273321,
           273321,
           273321,
           273321,
@@ -82122,7 +82416,8 @@ window.BENCHMARK_DATA = {
           97894.03036499023,
           74786.14227701823,
           66617.5483968099,
-          82605.17767740885
+          82605.17767740885,
+          87555.87471516927
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -82280,6 +82575,7 @@ window.BENCHMARK_DATA = {
           208883,
           208881,
           208881,
+          208883,
           208883,
           208883
         ],
@@ -82443,7 +82739,8 @@ window.BENCHMARK_DATA = {
           336208.22966657364,
           270634.79964192706,
           232638.47358398436,
-          320184.26979166665
+          320184.26979166665,
+          332652.9310546875
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -82602,6 +82899,7 @@ window.BENCHMARK_DATA = {
           707722,
           707722,
           707721,
+          707722,
           707722
         ],
         "borderColor": "#FF8C00",
@@ -82764,7 +83062,8 @@ window.BENCHMARK_DATA = {
           1342409.291015625,
           1020759.5123046875,
           1173435.9451171875,
-          1637125.3006417411
+          1637125.3006417411,
+          1564848.7214006695
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -82923,6 +83222,7 @@ window.BENCHMARK_DATA = {
           1692567,
           1692567,
           1692672,
+          1692680,
           1692680
         ],
         "borderColor": "#A052B0",
@@ -83085,7 +83385,8 @@ window.BENCHMARK_DATA = {
           1350558.8427734375,
           1109214.7673527645,
           1278553.6273716518,
-          1726346.6252604167
+          1726346.6252604167,
+          1626843.3634207589
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -83244,6 +83545,7 @@ window.BENCHMARK_DATA = {
           1468807,
           1468807,
           1468912,
+          1468916,
           1468916
         ],
         "borderColor": "#5E2750",
@@ -83406,7 +83708,8 @@ window.BENCHMARK_DATA = {
           2714243.669140625,
           2292893.422135417,
           2225615.0697916667,
-          2980475.1265625
+          2980475.1265625,
+          3089545.9329427085
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -83565,7 +83868,8 @@ window.BENCHMARK_DATA = {
           4803191,
           4803191,
           4803385,
-          4803387
+          4803387,
+          4803385
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -84263,6 +84567,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
         "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
+      },
+      {
+        "sha": "043a639e427d23b3daaeaf7a98919b1db41b8e46",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:17:20 2026 \u002B0100",
+        "message": "fix: apply the TUnit settings of [AutoMockArguments] without the obsolete ObjectBag (#1220)"
       }
     ],
     "labels": [
@@ -84379,7 +84689,8 @@ window.BENCHMARK_DATA = {
       "59991a72",
       "d9d69e8a",
       "e2f56e8b",
-      "b4b3ec35"
+      "b4b3ec35",
+      "043a639e"
     ],
     "datasets": [
       {
@@ -84499,7 +84810,8 @@ window.BENCHMARK_DATA = {
           334.3845836321513,
           462.8274594942729,
           358.79432119641984,
-          254.42803087234498
+          254.42803087234498,
+          352.68096742630007
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -84584,6 +84896,7 @@ window.BENCHMARK_DATA = {
           1024,
           1024,
           1024,
+          1032,
           1032,
           1032,
           1032,
@@ -84752,7 +85065,8 @@ window.BENCHMARK_DATA = {
           401.24606496947155,
           349.3236281531198,
           427.56353861490885,
-          335.0417320911701
+          335.0417320911701,
+          423.46349550882974
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -84764,6 +85078,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1616,
           1616,
           1616,
           1616,
@@ -85005,7 +85320,8 @@ window.BENCHMARK_DATA = {
           831.9093483606974,
           635.4845814338097,
           848.6390038808187,
-          624.2774395942688
+          624.2774395942688,
+          840.5090235301426
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -85072,6 +85388,7 @@ window.BENCHMARK_DATA = {
           4464,
           4464,
           4464,
+          2632,
           2632,
           2632,
           2632,
@@ -85258,7 +85575,8 @@ window.BENCHMARK_DATA = {
           330620.9275948661,
           204239.77559407553,
           338027.6013532366,
-          204794.71474609376
+          204794.71474609376,
+          334416.9061748798
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -85383,7 +85701,8 @@ window.BENCHMARK_DATA = {
           23282,
           23302,
           23282,
-          23302
+          23302,
+          23282
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -85511,7 +85830,8 @@ window.BENCHMARK_DATA = {
           15432.508670043946,
           11158.423395792643,
           16102.18884059361,
-          10726.500464303153
+          10726.500464303153,
+          16645.359629313152
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -85636,7 +85956,8 @@ window.BENCHMARK_DATA = {
           19553,
           19742,
           19554,
-          19553
+          19553,
+          19554
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -85764,7 +86085,8 @@ window.BENCHMARK_DATA = {
           11247.209927150181,
           7867.854164123535,
           11882.353465488979,
-          7566.72176361084
+          7566.72176361084,
+          11973.061014811197
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -85886,6 +86208,7 @@ window.BENCHMARK_DATA = {
           14332,
           14332,
           14469,
+          14332,
           14332,
           14332,
           14332,
@@ -86587,6 +86910,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
         "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
+      },
+      {
+        "sha": "043a639e427d23b3daaeaf7a98919b1db41b8e46",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:17:20 2026 \u002B0100",
+        "message": "fix: apply the TUnit settings of [AutoMockArguments] without the obsolete ObjectBag (#1220)"
       }
     ],
     "labels": [
@@ -86703,7 +87032,8 @@ window.BENCHMARK_DATA = {
       "59991a72",
       "d9d69e8a",
       "e2f56e8b",
-      "b4b3ec35"
+      "b4b3ec35",
+      "043a639e"
     ],
     "datasets": [
       {
@@ -86823,7 +87153,8 @@ window.BENCHMARK_DATA = {
           1495.8831661224365,
           1241.285445022583,
           1682.3873006275721,
-          1214.5686472574869
+          1214.5686472574869,
+          1567.7890844345093
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -86908,6 +87239,7 @@ window.BENCHMARK_DATA = {
           3040,
           3040,
           3040,
+          3048,
           3048,
           3048,
           3048,
@@ -87076,7 +87408,8 @@ window.BENCHMARK_DATA = {
           1381.8733585902623,
           1144.5365912573677,
           1470.2536070505778,
-          1098.8981638688308
+          1098.8981638688308,
+          1419.9792682011923
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -87088,6 +87421,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          3488,
           3488,
           3488,
           3488,
@@ -87329,7 +87663,8 @@ window.BENCHMARK_DATA = {
           4496.676214490618,
           3125.522192001343,
           4506.05215219351,
-          3423.3637858799525
+          3423.3637858799525,
+          4529.522954668318
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -87396,6 +87731,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10536,
+          9440,
           9440,
           9440,
           9440,
@@ -87582,7 +87918,8 @@ window.BENCHMARK_DATA = {
           368009.4144005409,
           234428.84972205528,
           379033.7569661458,
-          236745.236328125
+          236745.236328125,
+          378979.70340401784
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -87707,7 +88044,8 @@ window.BENCHMARK_DATA = {
           41155,
           41153,
           41155,
-          41153
+          41153,
+          41155
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -87835,7 +88173,8 @@ window.BENCHMARK_DATA = {
           28038.84453531901,
           21024.204404558455,
           27780.7933980306,
-          18543.18002973284
+          18543.18002973284,
+          28338.396488734656
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -87959,6 +88298,7 @@ window.BENCHMARK_DATA = {
           30082,
           30101,
           32328,
+          30101,
           30101,
           30101
         ],
@@ -88088,7 +88428,8 @@ window.BENCHMARK_DATA = {
           43040.183927408856,
           30694.22443033854,
           44781.3928527832,
-          29571.460693359375
+          29571.460693359375,
+          44942.85530192057
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -88210,6 +88551,7 @@ window.BENCHMARK_DATA = {
           60495,
           60496,
           60647,
+          60496,
           60496,
           60496,
           60496,
@@ -88911,6 +89253,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
         "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
+      },
+      {
+        "sha": "043a639e427d23b3daaeaf7a98919b1db41b8e46",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:17:20 2026 \u002B0100",
+        "message": "fix: apply the TUnit settings of [AutoMockArguments] without the obsolete ObjectBag (#1220)"
       }
     ],
     "labels": [
@@ -89027,7 +89375,8 @@ window.BENCHMARK_DATA = {
       "59991a72",
       "d9d69e8a",
       "e2f56e8b",
-      "b4b3ec35"
+      "b4b3ec35",
+      "043a639e"
     ],
     "datasets": [
       {
@@ -89147,7 +89496,8 @@ window.BENCHMARK_DATA = {
           130322.75444335937,
           109099.49302790716,
           148339.30827985491,
-          104497.20697490986
+          104497.20697490986,
+          138177.64103190103
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -89268,6 +89618,7 @@ window.BENCHMARK_DATA = {
           224809,
           224809,
           224808,
+          224809,
           224809,
           224809,
           224809,
@@ -89400,7 +89751,8 @@ window.BENCHMARK_DATA = {
           108863.22274344308,
           88394.2867995042,
           114445.92043631418,
-          86307.7126558744
+          86307.7126558744,
+          114233.54619489398
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -89524,6 +89876,7 @@ window.BENCHMARK_DATA = {
           209408,
           209409,
           209408,
+          209409,
           209409,
           209409
         ],
@@ -89653,7 +90006,8 @@ window.BENCHMARK_DATA = {
           382469.12135416665,
           271079.86380440847,
           384219.71334635414,
-          297015.20748465403
+          297015.20748465403,
+          380518.5025716146
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -89774,6 +90128,7 @@ window.BENCHMARK_DATA = {
           653537,
           653538,
           653537,
+          653538,
           653538,
           653538,
           653538,
@@ -89906,7 +90261,8 @@ window.BENCHMARK_DATA = {
           4181675.955208333,
           3253805.7828125,
           4437768.702083333,
-          3092843.362723214
+          3092843.362723214,
+          4476811.34765625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -90031,7 +90387,8 @@ window.BENCHMARK_DATA = {
           1936429,
           1936402,
           1936429,
-          1936410
+          1936410,
+          1936429
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -90159,7 +90516,8 @@ window.BENCHMARK_DATA = {
           1250033.7546875,
           1174726.3331473214,
           1199342.1279296875,
-          869846.9886067709
+          869846.9886067709,
+          1239495.8744419643
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -90284,7 +90642,8 @@ window.BENCHMARK_DATA = {
           1119153,
           1343692,
           1119153,
-          1119115
+          1119115,
+          1119169
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -90412,7 +90771,8 @@ window.BENCHMARK_DATA = {
           3942707.948918269,
           3323989.8258928573,
           4053731.421875,
-          2875952.9927083333
+          2875952.9927083333,
+          4226036.855729166
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -90537,7 +90897,8 @@ window.BENCHMARK_DATA = {
           5051944,
           5051809,
           5051944,
-          5051808
+          5051808,
+          5052285
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -91235,6 +91596,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 1 16:27:20 2026 \u002B0100",
         "message": "feat: show the values of collection elements in NUnit and MSTest test names (#1217)"
+      },
+      {
+        "sha": "043a639e427d23b3daaeaf7a98919b1db41b8e46",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 1 17:17:20 2026 \u002B0100",
+        "message": "fix: apply the TUnit settings of [AutoMockArguments] without the obsolete ObjectBag (#1220)"
       }
     ],
     "labels": [
@@ -91351,7 +91718,8 @@ window.BENCHMARK_DATA = {
       "59991a72",
       "d9d69e8a",
       "e2f56e8b",
-      "b4b3ec35"
+      "b4b3ec35",
+      "043a639e"
     ],
     "datasets": [
       {
@@ -91471,7 +91839,8 @@ window.BENCHMARK_DATA = {
           3345.4360920832705,
           3847.0528935750326,
           1800.1919040679932,
-          2636.3864232381184
+          2636.3864232381184,
+          2661.110349527995
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -91556,6 +91925,7 @@ window.BENCHMARK_DATA = {
           2288,
           2288,
           2288,
+          2296,
           2296,
           2296,
           2296,
@@ -91724,7 +92094,8 @@ window.BENCHMARK_DATA = {
           3034.5486997876847,
           3177.755076344808,
           1713.3164911270142,
-          2460.982227912316
+          2460.982227912316,
+          2479.9251594543457
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -91736,6 +92107,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2288,
           2288,
           2288,
           2288,
@@ -91977,7 +92349,8 @@ window.BENCHMARK_DATA = {
           3532.8693336486817,
           3656.409606170654,
           1986.6323682149252,
-          2880.6355173928396
+          2880.6355173928396,
+          2915.4888355548565
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -92044,6 +92417,7 @@ window.BENCHMARK_DATA = {
           3344,
           3344,
           3344,
+          2912,
           2912,
           2912,
           2912,
@@ -92230,7 +92604,8 @@ window.BENCHMARK_DATA = {
           12592.666291300457,
           12919.377286638532,
           6641.229754856655,
-          10207.592239379883
+          10207.592239379883,
+          10287.462059607873
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -92301,6 +92676,7 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11049,
+          11048,
           11048,
           11048,
           11048,
@@ -92483,7 +92859,8 @@ window.BENCHMARK_DATA = {
           10958.198773193359,
           11545.6554914202,
           5564.883119436411,
-          9201.681959885816
+          9201.681959885816,
+          9214.9437889686
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -92608,7 +92985,8 @@ window.BENCHMARK_DATA = {
           15025,
           14632,
           15025,
-          15025
+          15025,
+          14633
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -92736,7 +93114,8 @@ window.BENCHMARK_DATA = {
           11614.674560546875,
           11803.44197669396,
           5889.809614328237,
-          9640.724685668945
+          9640.724685668945,
+          9676.487500704252
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -92860,6 +93239,7 @@ window.BENCHMARK_DATA = {
           14620,
           14620,
           14614,
+          14620,
           14620,
           14620
         ],
