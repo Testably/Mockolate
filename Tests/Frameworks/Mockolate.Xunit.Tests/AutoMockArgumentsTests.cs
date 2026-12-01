@@ -185,7 +185,7 @@ public sealed partial class AutoMockArgumentsTests
 		await That(rows.Select(row => row[5]).Distinct().Count()).IsEqualTo(8);
 	}
 
-	private static readonly ConcurrentBag<IChocolateStock> Stocks = new();
+	private static readonly ConcurrentBag<IChocolateStock> Stocks = [];
 
 	private static int[] Percentages => [1, 3,];
 

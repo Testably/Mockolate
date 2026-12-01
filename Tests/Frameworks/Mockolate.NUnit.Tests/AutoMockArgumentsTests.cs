@@ -16,7 +16,7 @@ public sealed partial class AutoMockArgumentsTests
 {
 	private static int _retries;
 	private static int _reads;
-	private static readonly ConcurrentBag<IChocolateStock> Stocks = new();
+	private static readonly ConcurrentBag<IChocolateStock> Stocks = [];
 
 	[ModuleInitializer]
 	internal static void Configure()

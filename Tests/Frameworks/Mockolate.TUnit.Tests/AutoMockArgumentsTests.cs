@@ -490,7 +490,7 @@ public sealed partial class AutoMockArgumentsTests
 	public async Task TypedValueProvider_WithCollection_ShouldRunEveryElement()
 		=> await That(TypedProviderCases).IsEqualTo([10, 20,]).InAnyOrder();
 
-	private static readonly ConcurrentBag<int> TypedProviderCases = new();
+	private static readonly ConcurrentBag<int> TypedProviderCases = [];
 #endif
 
 	[Test]
