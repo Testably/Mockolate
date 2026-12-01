@@ -423,6 +423,32 @@ public sealed partial class AutoMockArgumentsTests
 	}
 
 	[Test]
+	[AutoMockArguments(1, true)]
+	[AutoMockArguments(0, false)]
+	public async Task ValueFrom_WithCollectionsAndGivenArguments_ShouldRunOneTestCaseForEachCombinationPerAttribute(
+		int amount, bool isGift, [ValueFrom(nameof(Percentages))] int percentage,
+		[ValueFrom(nameof(Rules))] DiscountRule rule, PriceCalculator sut, IChocolateStock stock)
+	{
+		GivenArgumentsCases.Add((amount, isGift, percentage, rule.ProductCode, stock));
+
+		await That(sut.Rule).IsSameAs(rule);
+	}
+
+	[Test]
+	[DependsOn(nameof(ValueFrom_WithCollectionsAndGivenArguments_ShouldRunOneTestCaseForEachCombinationPerAttribute))]
+	public async Task ValueFrom_WithCollectionsAndGivenArguments_ShouldCreateNewMocksForEachTestCase()
+	{
+		await That(GivenArgumentsCases.Select(testCase
+			=> (testCase.Amount, testCase.IsGift, testCase.Percentage, testCase.ProductCode))).IsEqualTo([
+			(1, true, 1, "Dark"), (1, true, 1, "Milk"), (1, true, 3, "Dark"),
+			(1, true, 3, "Milk"), (1, true, 5, "Dark"), (1, true, 5, "Milk"),
+			(0, false, 1, "Dark"), (0, false, 1, "Milk"), (0, false, 3, "Dark"),
+			(0, false, 3, "Milk"), (0, false, 5, "Dark"), (0, false, 5, "Milk"),
+		]).InAnyOrder().Because("each attribute is crossed only with the collections after its given arguments");
+		await That(GivenArgumentsCases.Select(testCase => testCase.Stock).Distinct().Count()).IsEqualTo(12);
+	}
+
+	[Test]
 	[AutoMockArguments]
 	public async Task ValueProvider_WithCollection_ShouldRunOneTestCaseForEachElement([OneOf(2, 4)] int retries,
 		OptionalArgumentsService sut, IOrderRepository repository)
@@ -523,6 +549,9 @@ public sealed partial class AutoMockArgumentsTests
 	}
 
 	private static readonly ConcurrentBag<(int Percentage, string ProductCode, IChocolateStock Stock)> ValueFromCases = new();
+
+	private static readonly ConcurrentBag<(int Amount, bool IsGift, int Percentage, string ProductCode, IChocolateStock Stock)>
+		GivenArgumentsCases = new();
 
 	private static readonly ConcurrentBag<(int Retries, IOrderRepository Repository)> ProviderCases = new();
 
