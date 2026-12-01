@@ -187,7 +187,7 @@ private static Discount[] Discounts =>
 private static decimal[] Prices => [20m, 4.5m];
 ```
 
-- The four test cases are named after the index of each element, e.g. `GetPrice_ShouldApplyEachDiscount(discount: Discounts[1], price: Prices[0])` with NUnit and MSTest; TUnit and xUnit describe the values themselves.
+- With NUnit and MSTest, the name of each test case shows the value of an element when it is `null`, a string, a primitive number such as an `int` or a `double`, a `decimal`, a `char`, a `bool` or an enum, and the index of the element otherwise, e.g. `GetPrice_ShouldApplyEachDiscount(discount: Discounts[1], price: 20m)` with NUnit. To show them, Mockolate reads the collection a second time when it creates the test cases, and shows the index of an element whose value changed, e.g. a random number. A test runner can discover the tests in another process than it runs them, so values that only stay the same within a process, such as random numbers from a static field, change the names and must be avoided. An element that is shown like another element of the collection, e.g. `1` and `1L` with MSTest, is shown by its index too, so that each name is unique. TUnit and xUnit describe the values themselves.
 - Mockolate reads the member when the test cases are created to count its elements, and again in each test case, so that a property that creates the elements gives each test case new instances. The member must return a finite collection with the same number of elements each time, or the test cases fail. A member that throws or returns `null` or no elements when the test cases are created, e.g. because a one-time setup fills it, runs one test case, which fails unless the member then returns a single value or a single element.
 - MSTest and xUnit create the values of all test cases together, so an element that the parameter cannot take fails all of them; NUnit and TUnit only fail its test case.
 - A parameter that can take the collection itself, such as an `int[]` or `IEnumerable<int>` parameter for an `int[]` member, gets the whole collection in one test case.
@@ -255,8 +255,8 @@ public async Task Buy_ShouldDispenseEachType(VendingMachine sut, IChocolateDispe
 }
 ```
 
-- Mockolate also calls the attribute when it creates the test cases, to count the elements, and discards that value. It skips this call when `[ProvidesValuesFor]` declares no collection type that the parameter cannot take; an open generic type such as `typeof(List<>)` only counts as taken by `object` and by a parameter of a constructed type of it or of one of its base classes. So declare the types of an attribute that never returns a collection, e.g. one that creates a resource.
-- On .NET 8 or later, Mockolate asks `CountValues` instead, which calls the attribute by default. Implement it to count without creating the values, e.g. `public int? CountValues(ParameterValueContext context) => values.Length;`. Return `null` for a single value, and `0` when the values cannot be counted yet, like a collection that is `null` before a one-time setup. An `IParameterValueProvider<T>` whose `T` cannot be such a collection, e.g. an `int` or a sealed class that is no collection, is not called to count. A provider library must target .NET 8 or later for its `CountValues` to be used.
+- Mockolate also calls the attribute when it creates the test cases, to count the elements, and with NUnit and MSTest a second time when an element is a simple value, to [name the test cases](#run-a-test-case-for-each-element) with it. It skips this call when `[ProvidesValuesFor]` declares no collection type that the parameter cannot take; an open generic type such as `typeof(List<>)` only counts as taken by `object` and by a parameter of a constructed type of it or of one of its base classes. So declare the types of an attribute that never returns a collection, e.g. one that creates a resource.
+- On .NET 8 or later, Mockolate asks `CountValues` instead, which calls the attribute by default. Implement it to count without creating the values, e.g. `public int? CountValues(ParameterValueContext context) => values.Length;`; the names of NUnit and MSTest test cases then show the index of each element instead of its value. Return `null` for a single value, and `0` when the values cannot be counted yet, like a collection that is `null` before a one-time setup. An `IParameterValueProvider<T>` whose `T` cannot be such a collection, e.g. an `int` or a sealed class that is no collection, is not called to count. A provider library must target .NET 8 or later for its `CountValues` to be used.
 - The attribute must return the same number of elements each time. If it throws or returns `null` or no elements when the test cases are created, it runs one test case, which fails unless the attribute then returns a single value or a single element.
 - Pick a name that does not clash with an attribute of your test framework, e.g. NUnit's `[Values]`.
 - The rules for [`[ValueFrom]` collections](#run-a-test-case-for-each-element) apply, e.g. for test names and for parameters that can take the collection itself.
@@ -415,7 +415,7 @@ public async Task Buy_ShouldDispenseTheRequestedChocolate(string type, int amoun
 }
 ```
 
-A setting applies to all test cases of the attribute. When it [runs a test case for each element](#run-a-test-case-for-each-element), a name that you give with `TestName` (NUnit), `DisplayName` (TUnit and MSTest) or `ArgumentsDisplayName` (MSTest) ends with the index of each element, e.g. `Each discount(discount: Discounts[1])`, so that each test case keeps a unique name. xUnit adds the arguments to a `TestDisplayName` itself.
+A setting applies to all test cases of the attribute. When it [runs a test case for each element](#run-a-test-case-for-each-element), a name that you give with `TestName` (NUnit), `DisplayName` (TUnit and MSTest) or `ArgumentsDisplayName` (MSTest) ends with each element, shown like in the [name of a test case](#nunit) with NUnit and MSTest and as its index with TUnit, e.g. `Each discount(discount: Discounts[1])`, so that each test case keeps a unique name. xUnit adds the arguments to a `TestDisplayName` itself.
 
 ### TUnit
 
@@ -432,7 +432,7 @@ A setting applies to all test cases of the attribute. When it [runs a test case 
 - Mockolate creates the arguments after the `[SetUp]` methods, and `[Repeat]` and `[Retry]` give each run new mocks. With NUnit 4, a last `CancellationToken` parameter gets the token of `[CancelAfter]`.
 - Like `[TestCase]`, the attribute takes `TestName`, `Category`, `Description`, `Author`, `TestOf`, `Ignore` or `IgnoreReason`, `Until`, `Explicit`, `Reason` and `ExpectedResult`. `TestName` can contain NUnit's patterns, such as `{m}` for the name of the method and `{a}` for the given values. Unlike with `[TestCase]`, the value of `ExpectedResult` is not converted to the return type of the method before NUnit compares it, e.g. from a `string` to a `DateTime`.
 - `IncludePlatform`, `ExcludePlatform` and `TypeArgs` of `[TestCase]` are not supported. Put `[Platform]` on the test method instead.
-- The name of a test case only shows the given values and the index of each [element of a collection](#run-a-test-case-for-each-element), e.g. `Buy_ShouldDispenseTheRequestedChocolate("Dark", 4)`.
+- The name of a test case shows the given values and the value or index of each [element of a collection](#run-a-test-case-for-each-element), each formatted like an argument of `[TestCase]`, e.g. `Buy_ShouldDispenseEachType(type: "Dark")`. It never shows a value that Mockolate creates, such as a mock.
 - A generic test method works when the given values determine its type arguments.
 - [`[ValueFrom]`](#take-a-value-from-a-member) is not NUnit's `[ValueSource]`, but it also [runs a test case for each element](#run-a-test-case-for-each-element) of a collection that the parameter cannot take.
 - With NUnit 4.5 or later, the `BeforeTestHook` and `AfterTestHook` of an execution hook on the test fixture or the assembly do not run for these tests. Put the hook attribute on the test method instead, but not between two hook attributes: place `[AutoMockArguments]` before or after all of them.
@@ -441,7 +441,7 @@ A setting applies to all test cases of the attribute. When it [runs a test case 
 
 - With MSTest 4, set the unfolding strategy described in [Set up your test framework](#set-up-your-test-framework).
 - Like `[DataRow]`, the attribute takes `DisplayName`, `ArgumentsDisplayName` and, from MSTest 3.8, `IgnoreMessage`. `ArgumentsDisplayName` replaces the given values in the name also with versions before MSTest 4.5, whose `[DataRow]` does not have it yet.
-- The name of a test case only shows the given values and the index of each [element of a collection](#run-a-test-case-for-each-element), e.g. `Buy_ShouldDispenseTheRequestedChocolate("Dark", 4)`.
+- The name of a test case shows the given values and the value or index of each [element of a collection](#run-a-test-case-for-each-element), each formatted like an argument of `[DataRow]` in MSTest 4 but with the invariant culture, e.g. `Buy_ShouldDispenseEachType(type: "Dark")`. It never shows a value that Mockolate creates, such as a mock.
 - Mockolate recognizes MSTest 3 only through its NuGet package, because earlier versions use the same assembly name.
 
 <details>

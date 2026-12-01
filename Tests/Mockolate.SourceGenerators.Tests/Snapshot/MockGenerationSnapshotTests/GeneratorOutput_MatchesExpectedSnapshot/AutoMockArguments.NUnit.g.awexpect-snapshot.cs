@@ -232,16 +232,20 @@ namespace Mockolate.Integrations.NUnit
 
 			global::System.Array.Resize(ref parameters, parameterCount);
 			int[] counts;
+			object?[]?[] elements;
 			int[][] cases;
 			if (Arguments.Length > parameterCount)
 			{
 				counts = new int[parameterCount];
+				elements = new object?[]?[parameterCount];
 				cases = new[] { new int[parameterCount], };
 			}
 			else
 			{
-				cases = global::Mockolate.Integrations.AutoMockRow.GetCases(parameters, Arguments.Length, out counts);
+				cases = global::Mockolate.Integrations.AutoMockRow.GetCases(parameters, Arguments.Length, out counts,
+					out elements);
 			}
+			string?[]?[]? values = null;
 			foreach (int[] positions in cases)
 			{
 				global::NUnit.Framework.Internal.TestCaseParameters testCase;
@@ -263,12 +267,14 @@ namespace Mockolate.Integrations.NUnit
 				global::NUnit.Framework.Internal.TestMethod test =
 					new global::NUnit.Framework.Internal.Builders.NUnitTestCaseBuilder().BuildTestMethod(method, suite, testCase);
 				ApplyUntil(test);
+				values ??= global::Mockolate.Integrations.AutoMockRow.FormatValues(elements, value => FormatValue(test, value));
 				test.Name = TestName is null
 					? global::Mockolate.Integrations.AutoMockRow.GetDisplayName(method.Name, null, Arguments, parameters,
-						positions, counts)
+						positions, counts, values, value => FormatValue(test, value))
 					: global::Mockolate.Integrations.AutoMockRow.GetDisplayName(
 						new global::NUnit.Framework.Internal.TestNameGenerator(TestName).GetDisplayName(test, Arguments), null,
-						global::System.Array.Empty<object?>(), parameters, positions, counts);
+						global::System.Array.Empty<object?>(), parameters, positions, counts, values,
+						value => FormatValue(test, value));
 				test.FullName = $"{suite?.FullName ?? method.TypeInfo.FullName}.{test.Name}";
 				// A test case that is not runnable has no arguments with NUnit before 3.13, and shares an empty array otherwise.
 				if (test.Arguments is { Length: > 0, } reservedArguments)
@@ -325,6 +331,16 @@ namespace Mockolate.Integrations.NUnit
 			{
 				test.RunState = _originalRunState;
 			}
+		}
+
+		/// <summary>
+		///     Formats the <paramref name="value" /> like NUnit formats an argument of a <c>[TestCase]</c> in its name.
+		/// </summary>
+		private static string FormatValue(global::NUnit.Framework.Internal.TestMethod test, object? value)
+		{
+			string arguments = new global::NUnit.Framework.Internal.TestNameGenerator("{a}")
+				.GetDisplayName(test, new object?[] { value, });
+			return arguments.Substring(1, arguments.Length - 2);
 		}
 
 		/// <summary>

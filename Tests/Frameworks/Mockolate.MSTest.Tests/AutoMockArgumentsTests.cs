@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using System.Threading;
@@ -16,6 +17,7 @@ namespace Mockolate.MSTest.Tests;
 public sealed partial class AutoMockArgumentsTests
 {
 	private static int _retries;
+	private static int _reads;
 	private static IOrderRepository? _firstRepository;
 	private static readonly ConcurrentBag<IChocolateStock> Stocks = new();
 
@@ -179,7 +181,7 @@ public sealed partial class AutoMockArgumentsTests
 	[AutoMockArguments("Hello {0}", 4L)]
 	public async Task DisplayName_ShouldContainTheGivenArguments(string text, long amount, IOrderRepository repository)
 		=> await That(TestContext.TestDisplayName)
-			.IsEqualTo("DisplayName_ShouldContainTheGivenArguments(\"Hello {0}\", 4L)");
+			.IsEqualTo("DisplayName_ShouldContainTheGivenArguments(\"Hello {0}\", 4)");
 
 	[TestMethod]
 	[AutoMockArguments]
@@ -212,8 +214,118 @@ public sealed partial class AutoMockArgumentsTests
 
 		await That(sut.Rule).IsSameAs(rule);
 		await That(TestContext.TestDisplayName).IsEqualTo(
-			$"{nameof(ValueFrom_WithCollections_ShouldRunANamedTestCaseForEachCombination)}(percentage: Percentages[{(percentage == 1 ? 0 : 1)}], rule: Rules[{index}])");
+			$"{nameof(ValueFrom_WithCollections_ShouldRunANamedTestCaseForEachCombination)}(percentage: {percentage}, rule: Rules[{index}])");
 	}
+
+	[TestMethod]
+	[AutoMockArguments("a\"b\\\n", '\'', true, 1.5, Flavor.Milk, new[] { 1, 2, }, null)]
+	public async Task DisplayName_ShouldFormatTheGivenArgumentsLikeDataRow(string text, char letter, bool flag,
+		double ratio, Flavor flavor, int[] numbers, string? name)
+		=> await That(TestContext.TestDisplayName).IsEqualTo(
+			"DisplayName_ShouldFormatTheGivenArgumentsLikeDataRow(\"a\\\"b\\\\\\n\", '\\'', True, 1.5, Milk, [1,2], null)");
+
+	[TestMethod]
+	[AutoMockArguments]
+	public async Task DisplayName_WithElementsOfSimpleTypes_ShouldFormatThemLikeDataRow(
+		[OneOf("Dark \"70%\"")] string text, [OneOf('c')] char letter, [OneOf(true)] bool flag, [OneOf(4L)] long amount,
+		[OneOf(2.5)] double ratio, [ValueFrom(nameof(Prices))] decimal price, [OneOf(Flavor.Milk)] Flavor flavor)
+		=> await That(TestContext.TestDisplayName).IsEqualTo(
+			"DisplayName_WithElementsOfSimpleTypes_ShouldFormatThemLikeDataRow(text: \"Dark \\\"70%\\\"\", letter: 'c', flag: True, amount: 4, ratio: 2.5, price: 1.5, flavor: Milk)");
+
+	[TestMethod]
+	[AutoMockArguments]
+	public async Task DisplayName_WithNullElement_ShouldShowNull([OneOf(null, "Milk")] string? flavor)
+		=> await That(TestContext.TestDisplayName).IsEqualTo(
+			$"{nameof(DisplayName_WithNullElement_ShouldShowNull)}(flavor: {(flavor is null ? "null" : "\"Milk\"")})");
+
+	[TestMethod]
+	public async Task GetDisplayName_ShouldFormatEachGivenArgumentLikeDataRow()
+	{
+		MethodInfo method = typeof(DataTargets).GetMethod(nameof(DataTargets.OneValue))!;
+		object?[] values =
+		[
+			"a\"b\\'", new string(new[] { (char)7, (char)11, (char)0x2028, (char)0xD800, 'x', (char)0xD83D, (char)0xDE00, (char)0xDC00, }),
+			'\'', '"', '\\', (char)0xD800, true, Flavor.Milk, 4L, 1.5m, 2.5, new[] { 1, 2, }, null,
+		];
+		CultureInfo culture = CultureInfo.CurrentCulture;
+		CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+		List<string?> names;
+		List<string?> expected;
+		try
+		{
+			names = values.Select(value => new AutoMockArgumentsAttribute(value).GetDisplayName(method, null)).ToList();
+			expected = values.Select(value => new DataRowAttribute(value).GetDisplayName(method, [value,])?
+				.Replace($"{nameof(DataTargets.OneValue)} (", $"{nameof(DataTargets.OneValue)}(")).ToList();
+		}
+		finally
+		{
+			CultureInfo.CurrentCulture = culture;
+		}
+
+		await That(names).IsEqualTo(expected);
+	}
+
+	[TestMethod]
+	public async Task GetDisplayName_WithEqualElements_ShouldNameThemByIndex()
+	{
+		AutoMockArgumentsAttribute attribute = new();
+		MethodInfo method = typeof(DataTargets).GetMethod(nameof(DataTargets.WithEqualElements))!;
+
+		List<string?> names = attribute.GetData(method).Select(row => attribute.GetDisplayName(method, row)).ToList();
+
+		await That(names).IsEqualTo([
+				"WithEqualElements(retries: OneOf[0])", "WithEqualElements(retries: OneOf[1])", "WithEqualElements(retries: 3)",
+			])
+			.Because("two test cases with the same name could not be told apart");
+	}
+
+	[TestMethod]
+	[AutoMockArguments]
+	public async Task DisplayName_WithElementsOfAClass_ShouldNameThemByIndexWithoutCallingToString(
+		[ValueFrom(nameof(Bars))] ChocolateBar bar)
+	{
+		await That(TestContext.TestDisplayName).IsEqualTo(
+			$"{nameof(DisplayName_WithElementsOfAClass_ShouldNameThemByIndexWithoutCallingToString)}(bar: Bars[{(bar.Flavor == "Dark" ? 0 : 1)}])");
+		await That(ChocolateBar.ToStringCalls).IsEqualTo(0)
+			.Because("the ToString of a class can be user code with side effects");
+	}
+
+	[TestMethod]
+	[AutoMockArguments]
+	public async Task DisplayName_WithMockElements_ShouldNameThemByIndex([ValueFrom(nameof(Repositories))] IOrderRepository repository)
+		=> await That(TestContext.TestDisplayName).StartsWith(
+			$"{nameof(DisplayName_WithMockElements_ShouldNameThemByIndex)}(repository: Repositories[");
+
+	[TestMethod]
+	[AutoMockArguments]
+	public async Task DisplayName_WhenTheElementsChange_ShouldNameThemByIndex([ValueFrom(nameof(ChangingNumbers))] int number)
+		=> await That(TestContext.TestDisplayName).IsEqualTo(
+				$"{nameof(DisplayName_WhenTheElementsChange_ShouldNameThemByIndex)}(number: ChangingNumbers[0])")
+			.Because("the name must be the same each time the test cases are created");
+
+	[TestMethod]
+	[AutoMockArguments]
+	public async Task DisplayName_WhenTheProvidedElementsChange_ShouldNameThemByIndex([Changing] int number)
+		=> await That(TestContext.TestDisplayName).IsEqualTo(
+				$"{nameof(DisplayName_WhenTheProvidedElementsChange_ShouldNameThemByIndex)}(number: Changing[0])")
+			.Because("the name must be the same each time the test cases are created");
+
+#if NET8_0_OR_GREATER
+	[TestMethod]
+	[AutoMockArguments]
+	public async Task DisplayName_WhenTheProviderCountsWithoutProvidingTheValues_ShouldNameThemByIndex([Counted(1, 2)] int number)
+		=> await That(TestContext.TestDisplayName).IsEqualTo(
+				$"{nameof(DisplayName_WhenTheProviderCountsWithoutProvidingTheValues_ShouldNameThemByIndex)}(number: Counted[{number - 1}])")
+			.Because("the provider is not called to name the test cases");
+#endif
+
+	private static decimal[] Prices => [1.5m,];
+
+	private static ChocolateBar[] Bars => [new("Dark"), new("Milk"),];
+
+	private static IOrderRepository[] Repositories => [IOrderRepository.CreateMock(), IOrderRepository.CreateMock(),];
+
+	private static int[] ChangingNumbers => [Interlocked.Increment(ref _reads),];
 
 	[TestMethod]
 	public async Task ValueFrom_WithCollections_ShouldReturnARowForEachCombination()
@@ -240,7 +352,7 @@ public sealed partial class AutoMockArgumentsTests
 		await That(isGift).IsEqualTo(amount == 1);
 		await That(sut.Rule).IsSameAs(rule);
 		await That(TestContext.TestDisplayName).IsEqualTo(
-			$"{nameof(ValueFrom_WithCollectionsAndGivenArguments_ShouldRunATestCaseForEachCombinationPerAttribute)}({amount}, {isGift.ToString().ToLowerInvariant()}, percentage: Percentages[{(percentage == 1 ? 0 : 1)}], rule: Rules[{index}])");
+			$"{nameof(ValueFrom_WithCollectionsAndGivenArguments_ShouldRunATestCaseForEachCombinationPerAttribute)}({amount}, {isGift}, percentage: {percentage}, rule: Rules[{index}])");
 		await That(Stocks.Any(other => ReferenceEquals(other, stock))).IsFalse()
 			.Because("each test case creates its own mocks");
 		Stocks.Add(stock);

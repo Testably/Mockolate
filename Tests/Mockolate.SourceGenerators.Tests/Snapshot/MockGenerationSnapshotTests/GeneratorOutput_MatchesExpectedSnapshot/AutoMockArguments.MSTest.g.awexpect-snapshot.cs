@@ -107,11 +107,13 @@ namespace Mockolate.Integrations.MSTest
 			global::System.Reflection.MethodInfo methodInfo)
 		{
 			global::System.Reflection.ParameterInfo[] parameters = methodInfo.GetParameters();
-			int[][] cases = global::Mockolate.Integrations.AutoMockRow.GetCases(parameters, Arguments.Length, out int[] counts);
+			int[][] cases = global::Mockolate.Integrations.AutoMockRow.GetCases(parameters, Arguments.Length, out int[] counts,
+				out object?[]?[] elements);
+			string?[]?[] values = global::Mockolate.Integrations.AutoMockRow.FormatValues(elements, FormatValue);
 			foreach (int[] positions in cases)
 			{
 				object?[] data = CreateArguments(parameters, Arguments, positions, counts);
-				TestCases.Add(data, new TestCase(positions, counts));
+				TestCases.Add(data, new TestCase(positions, counts, values));
 				yield return data;
 			}
 		}
@@ -129,7 +131,8 @@ namespace Mockolate.Integrations.MSTest
 			if (!string.IsNullOrWhiteSpace(DisplayName))
 			{
 				return global::Mockolate.Integrations.AutoMockRow.GetDisplayName(DisplayName!, null,
-					global::System.Array.Empty<object?>(), methodInfo.GetParameters(), testCase?.Positions, testCase?.Counts);
+					global::System.Array.Empty<object?>(), methodInfo.GetParameters(), testCase?.Positions, testCase?.Counts,
+					testCase?.Values, FormatValue);
 			}
 
 			return global::Mockolate.Integrations.AutoMockRow.GetDisplayName(
@@ -137,16 +140,89 @@ namespace Mockolate.Integrations.MSTest
 					.GetCustomAttribute<global::Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute>(methodInfo, true)
 					?.DisplayName ?? methodInfo.Name,
 				string.IsNullOrWhiteSpace(ArgumentsDisplayName) ? null : ArgumentsDisplayName,
-				Arguments, methodInfo.GetParameters(), testCase?.Positions, testCase?.Counts);
+				Arguments, methodInfo.GetParameters(), testCase?.Positions, testCase?.Counts, testCase?.Values, FormatValue);
 		}
 
 		/// <summary>
-		///     The positions of the values of the parameters of a test case, and the numbers of elements of their collections.
+		///     Formats the <paramref name="value" /> like MSTest 4 formats an argument of a <c>[DataRow]</c> in its name, but
+		///     independent of the current culture.
 		/// </summary>
-		private sealed class TestCase(int[] positions, int[] counts)
+		private static string FormatValue(object? value)
+		{
+			switch (value)
+			{
+				case null:
+					return "null";
+				case string text:
+					return $"\"{Escape(text, '"')}\"";
+				case char character:
+					return $"'{Escape(character.ToString(), '\'')}'";
+				case global::System.Array array:
+					string[] items = new string[array.Length];
+					for (int index = 0; index < items.Length; index++)
+					{
+						items[index] = FormatValue(array.GetValue(index));
+					}
+
+					return $"[{string.Join(",", items)}]";
+				case global::System.IFormattable formattable:
+					return formattable.ToString(null, global::System.Globalization.CultureInfo.InvariantCulture);
+				default:
+					return value.ToString() ?? "";
+			}
+		}
+
+		/// <summary>
+		///     Escapes the <paramref name="text" /> like MSTest 4, which keeps only the surrogates that form a pair.
+		/// </summary>
+		private static string Escape(string text, char quote)
+		{
+			global::System.Text.StringBuilder builder = new global::System.Text.StringBuilder(text.Length);
+			for (int index = 0; index < text.Length; index++)
+			{
+				char character = text[index];
+				char escape = character switch
+				{
+					'\0' => '0',
+					'\a' => 'a',
+					'\b' => 'b',
+					'\f' => 'f',
+					'\n' => 'n',
+					'\r' => 'r',
+					'\t' => 't',
+					'\v' => 'v',
+					'\\' => '\\',
+					_ when character == quote => quote,
+					_ => '\0',
+				};
+				if (escape != '\0')
+				{
+					builder.Append('\\').Append(escape);
+				}
+				else if (char.IsControl(character) || (int)character is 0x2028 or 0x2029 ||
+				         (char.IsHighSurrogate(character) && !char.IsSurrogatePair(text, index)) ||
+				         (char.IsLowSurrogate(character) && (index == 0 || !char.IsSurrogatePair(text, index - 1))))
+				{
+					builder.Append("\\u").Append(((int)character).ToString("X4", global::System.Globalization.CultureInfo.InvariantCulture));
+				}
+				else
+				{
+					builder.Append(character);
+				}
+			}
+
+			return builder.ToString();
+		}
+
+		/// <summary>
+		///     The positions of the values of the parameters of a test case, the numbers of elements of their collections
+		///     and the formatted values of these elements.
+		/// </summary>
+		private sealed class TestCase(int[] positions, int[] counts, string?[]?[] values)
 		{
 			public int[] Positions { get; } = positions;
 			public int[] Counts { get; } = counts;
+			public string?[]?[] Values { get; } = values;
 		}
 #if MOCKOLATE_MSTEST3
 

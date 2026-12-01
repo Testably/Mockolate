@@ -7,11 +7,13 @@ namespace Mockolate;
 /// <remarks>
 ///     Mockolate calls <see cref="ProvideValue(ParameterValueContext)" /> once per test case and shares the value with the
 ///     classes under test like a created parameter. A returned collection that the parameter cannot take, such as an
-///     <c>int[]</c> for an <see langword="int" /> parameter, runs one test case for each element. To count them, Mockolate
-///     also calls the provider when it creates the test cases and discards the value, unless the
+///     <c>int[]</c> for an <see langword="int" /> parameter, runs one test case for each element. To count them,
+///     Mockolate also calls the provider when it creates the test cases, unless the
 ///     <see cref="ProvidesValuesForAttribute" /> of the attribute declares no collection type that the parameter cannot
 ///     take; on .NET 8 or later, it asks <c>CountValues</c> instead, which a provider can implement and which an
-///     <c>IParameterValueProvider&lt;T&gt;</c> answers from its type where it can. Mark the attribute with
+///     <c>IParameterValueProvider&lt;T&gt;</c> answers from its type where it can. With NUnit and MSTest, when
+///     the provider was called to count and returned a simple element such as a number, Mockolate calls it once more to
+///     check that the values that the names of the test cases show do not change. Mark the attribute with
 ///     <see cref="ProvidesValuesForAttribute" />, so that the analyzer reports parameters of other types.
 /// </remarks>
 public interface IParameterValueProvider
@@ -33,9 +35,10 @@ public interface IParameterValueProvider
 	///     By default, it calls <see cref="ProvideValue(ParameterValueContext)" /> and counts the elements of a returned
 	///     collection that the parameter cannot take, unless the <see cref="ProvidesValuesForAttribute" /> of the
 	///     provider's type declares no such collection type; a returned <see langword="null" /> cannot be counted yet.
-	///     Implement it to count without creating the values. Each test case checks that
-	///     <see cref="ProvideValue(ParameterValueContext)" /> then returns this number of values. A provider library must
-	///     target .NET 8 or later for its implementation to be used; one built for .NET Standard only gets the default.
+	///     Implement it to count without creating the values; the names of NUnit and MSTest test cases then show the index
+	///     of each value. Each test case checks that <see cref="ProvideValue(ParameterValueContext)" /> then returns this
+	///     number of values. A provider library must target .NET 8 or later for its implementation to be used; one built
+	///     for .NET Standard only gets the default.
 	/// </remarks>
 	/// <param name="context">The context with the test parameter.</param>
 	/// <returns>

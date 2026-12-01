@@ -1,3 +1,5 @@
+using Mockolate.Frameworks.TestHelpers.Domain;
+
 namespace Mockolate.MSTest.Tests;
 
 /// <summary>
@@ -6,6 +8,14 @@ namespace Mockolate.MSTest.Tests;
 public static class DataTargets
 {
 	public static void OneParameter(int id)
+	{
+	}
+
+	public static void WithEqualElements([OneOf(2, 2, 3)] int retries)
+	{
+	}
+
+	public static void OneValue(object? value)
 	{
 	}
 }

@@ -19,10 +19,10 @@ public sealed partial class AutoMockArgumentsTests
 
 		[TestMethod]
 		[AutoMockArguments(DisplayName = "Each percentage")]
-		public async Task DisplayName_WithCollection_ShouldEndWithTheIndexOfTheElement(
+		public async Task DisplayName_WithCollection_ShouldEndWithTheElement(
 			[ValueFrom(nameof(Percentages))] int percentage)
 			=> await That(TestContext.TestDisplayName)
-				.IsEqualTo($"Each percentage(percentage: Percentages[{(percentage == 1 ? 0 : 1)}])")
+				.IsEqualTo($"Each percentage(percentage: {percentage})")
 				.Because("the test cases of the elements must have unique names");
 
 		[TestMethod]
