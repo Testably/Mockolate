@@ -396,22 +396,15 @@ public sealed partial class MockGeneratorEqualityTests
 		}
 
 		[Test]
-		public async Task GetHashCode_WithOrWithoutAdditionalClasses_ShouldNotThrow()
+		public async Task GetHashCode_WithAdditionalClassesNullOnOnlyOneSide_ShouldDiffer()
 		{
 			MockClass mc = CreateMockClass();
 			NamedMock withAdditional = new("F", "P", mc,
 				new EquatableArray<NamedClass>([new NamedClass("X", mc),]));
 			NamedMock withNull = new("F", "P", mc, null);
 
-			void Act()
-			{
-				_ = withAdditional.GetHashCode();
-				_ = withNull.GetHashCode();
-			}
-
-			await That(Act).DoesNotThrow()
-				.Because(
-					"strict inequality of the two hash codes cannot be guaranteed, so this only pins that hashing works with and without additionalClasses");
+			await That(withAdditional.GetHashCode()).IsNotEqualTo(withNull.GetHashCode())
+				.Because("AdditionalClasses takes part in the hash code");
 		}
 
 		private static MockClass CreateMockClass(string source = "public interface IFoo { void M(); }",

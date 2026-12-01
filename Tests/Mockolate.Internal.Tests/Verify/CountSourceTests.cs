@@ -19,9 +19,7 @@ public sealed partial class CountSourceTests
 		buffer.AppendSubscription("OnFoo", null, m);
 		buffer.AppendSubscription("OnFoo", null, m);
 
-		registry.SubscribedToTyped(new object(), 0, "OnFoo").Twice();
-
-		await That(true).IsTrue();
+		await That(() => registry.SubscribedToTyped(new object(), 0, "OnFoo").Twice()).DoesNotThrow();
 	}
 
 	[Test]
@@ -37,9 +35,7 @@ public sealed partial class CountSourceTests
 		buffer.AppendUnsubscription("OnFoo", null, m);
 		buffer.AppendUnsubscription("OnFoo", null, m);
 
-		registry.UnsubscribedFromTyped(new object(), 0, "OnFoo").Exactly(3);
-
-		await That(true).IsTrue();
+		await That(() => registry.UnsubscribedFromTyped(new object(), 0, "OnFoo").Exactly(3)).DoesNotThrow();
 	}
 
 	[Test]
@@ -53,10 +49,8 @@ public sealed partial class CountSourceTests
 		buffer.Append(6);
 		buffer.Append(5);
 
-		registry.IndexerGotTyped(new object(), 0,
-			(IParameterMatch<int>)It.Is(5), () => "(5)").Twice();
-
-		await That(true).IsTrue();
+		await That(() => registry.IndexerGotTyped(new object(), 0,
+			(IParameterMatch<int>)It.Is(5), () => "(5)").Twice()).DoesNotThrow();
 	}
 
 	[Test]
@@ -70,12 +64,10 @@ public sealed partial class CountSourceTests
 		buffer.Append(6, "b");
 		buffer.Append(5, "a");
 
-		registry.IndexerGotTyped(new object(), 0,
+		await That(() => registry.IndexerGotTyped(new object(), 0,
 			(IParameterMatch<int>)It.Is(5),
 			(IParameterMatch<string>)It.Is<string>("a"),
-			() => "(5, a)").Twice();
-
-		await That(true).IsTrue();
+			() => "(5, a)").Twice()).DoesNotThrow();
 	}
 
 	[Test]
@@ -89,13 +81,11 @@ public sealed partial class CountSourceTests
 		buffer.Append(6, "b", false);
 		buffer.Append(5, "a", true);
 
-		registry.IndexerGotTyped(new object(), 0,
+		await That(() => registry.IndexerGotTyped(new object(), 0,
 			(IParameterMatch<int>)It.Is(5),
 			(IParameterMatch<string>)It.Is<string>("a"),
 			(IParameterMatch<bool>)It.Is(true),
-			() => "(5, a, true)").Twice();
-
-		await That(true).IsTrue();
+			() => "(5, a, true)").Twice()).DoesNotThrow();
 	}
 
 	[Test]
@@ -109,14 +99,12 @@ public sealed partial class CountSourceTests
 		buffer.Append(6, "b", false, 2.5);
 		buffer.Append(5, "a", true, 1.5);
 
-		registry.IndexerGotTyped(new object(), 0,
+		await That(() => registry.IndexerGotTyped(new object(), 0,
 			(IParameterMatch<int>)It.Is(5),
 			(IParameterMatch<string>)It.Is<string>("a"),
 			(IParameterMatch<bool>)It.Is(true),
 			(IParameterMatch<double>)It.Is(1.5),
-			() => "(5, a, true, 1.5)").Twice();
-
-		await That(true).IsTrue();
+			() => "(5, a, true, 1.5)").Twice()).DoesNotThrow();
 	}
 
 	[Test]
@@ -130,12 +118,10 @@ public sealed partial class CountSourceTests
 		buffer.Append(6, "w");
 		buffer.Append(5, "v");
 
-		registry.IndexerSetTyped(new object(), 0,
+		await That(() => registry.IndexerSetTyped(new object(), 0,
 			(IParameterMatch<int>)It.Is(5),
 			(IParameterMatch<string>)It.Is<string>("v"),
-			() => "(5)").Twice();
-
-		await That(true).IsTrue();
+			() => "(5)").Twice()).DoesNotThrow();
 	}
 
 	[Test]
@@ -149,13 +135,11 @@ public sealed partial class CountSourceTests
 		buffer.Append(6, "b", 2.5);
 		buffer.Append(5, "a", 1.5);
 
-		registry.IndexerSetTyped(new object(), 0,
+		await That(() => registry.IndexerSetTyped(new object(), 0,
 			(IParameterMatch<int>)It.Is(5),
 			(IParameterMatch<string>)It.Is<string>("a"),
 			(IParameterMatch<double>)It.Is(1.5),
-			() => "(5, a)").Twice();
-
-		await That(true).IsTrue();
+			() => "(5, a)").Twice()).DoesNotThrow();
 	}
 
 	[Test]
@@ -169,14 +153,12 @@ public sealed partial class CountSourceTests
 		buffer.Append(6, "b", false, 2.5);
 		buffer.Append(5, "a", true, 1.5);
 
-		registry.IndexerSetTyped(new object(), 0,
+		await That(() => registry.IndexerSetTyped(new object(), 0,
 			(IParameterMatch<int>)It.Is(5),
 			(IParameterMatch<string>)It.Is<string>("a"),
 			(IParameterMatch<bool>)It.Is(true),
 			(IParameterMatch<double>)It.Is(1.5),
-			() => "(5, a, true)").Twice();
-
-		await That(true).IsTrue();
+			() => "(5, a, true)").Twice()).DoesNotThrow();
 	}
 
 	[Test]
@@ -190,15 +172,13 @@ public sealed partial class CountSourceTests
 		buffer.Append(6, "b", false, 2.5, 200L);
 		buffer.Append(5, "a", true, 1.5, 100L);
 
-		registry.IndexerSetTyped(new object(), 0,
+		await That(() => registry.IndexerSetTyped(new object(), 0,
 			(IParameterMatch<int>)It.Is(5),
 			(IParameterMatch<string>)It.Is<string>("a"),
 			(IParameterMatch<bool>)It.Is(true),
 			(IParameterMatch<double>)It.Is(1.5),
 			(IParameterMatch<long>)It.Is(100L),
-			() => "(5, a, true, 1.5)").Twice();
-
-		await That(true).IsTrue();
+			() => "(5, a, true, 1.5)").Twice()).DoesNotThrow();
 	}
 
 	[Test]
@@ -212,10 +192,9 @@ public sealed partial class CountSourceTests
 		buffer.Append("Foo");
 		buffer.Append("Foo");
 
-		registry.VerifyMethod(new object(), 0, "Foo", () => "Foo()").Exactly(3);
-		registry.VerifyMethod(new object(), 0, "Foo", () => "Foo()").AnyParameters().Exactly(3);
-
-		await That(true).IsTrue();
+		await That(() => registry.VerifyMethod(new object(), 0, "Foo", () => "Foo()").Exactly(3)).DoesNotThrow();
+		await That(() => registry.VerifyMethod(new object(), 0, "Foo", () => "Foo()").AnyParameters().Exactly(3))
+			.DoesNotThrow();
 	}
 
 	[Test]
@@ -228,12 +207,10 @@ public sealed partial class CountSourceTests
 		buffer.Append("Foo", 1);
 		buffer.Append("Foo", 2);
 
-		registry.VerifyMethod(new object(), 0, "Foo",
-			(IParameterMatch<int>)It.Is(1), () => "Foo(1)").Once();
-		registry.VerifyMethod(new object(), 0, "Foo",
-			(IParameterMatch<int>)It.Is(99), () => "Foo(99)").AnyParameters().Exactly(2);
-
-		await That(true).IsTrue();
+		await That(() => registry.VerifyMethod(new object(), 0, "Foo",
+			(IParameterMatch<int>)It.Is(1), () => "Foo(1)").Once()).DoesNotThrow();
+		await That(() => registry.VerifyMethod(new object(), 0, "Foo",
+			(IParameterMatch<int>)It.Is(99), () => "Foo(99)").AnyParameters().Exactly(2)).DoesNotThrow();
 	}
 
 	[Test]
@@ -246,14 +223,13 @@ public sealed partial class CountSourceTests
 		buffer.Append("Foo", 1, "a");
 		buffer.Append("Foo", 2, "b");
 
-		registry.VerifyMethod(new object(), 0, "Foo",
+		await That(() => registry.VerifyMethod(new object(), 0, "Foo",
 			(IParameterMatch<int>)It.Is(1),
-			(IParameterMatch<string>)It.Is<string>("a"), () => "Foo(1, a)").Once();
-		registry.VerifyMethod(new object(), 0, "Foo",
+			(IParameterMatch<string>)It.Is<string>("a"), () => "Foo(1, a)").Once()).DoesNotThrow();
+		await That(() => registry.VerifyMethod(new object(), 0, "Foo",
 			(IParameterMatch<int>)It.Is(99),
-			(IParameterMatch<string>)It.Is<string>("z"), () => "Foo(99, z)").AnyParameters().Exactly(2);
-
-		await That(true).IsTrue();
+			(IParameterMatch<string>)It.Is<string>("z"), () => "Foo(99, z)").AnyParameters().Exactly(2))
+			.DoesNotThrow();
 	}
 
 	[Test]
@@ -267,18 +243,16 @@ public sealed partial class CountSourceTests
 		buffer.Append("Foo", 2, "b", false);
 		buffer.Append("Foo", 1, "a", true);
 
-		registry.VerifyMethod(new object(), 0, "Foo",
+		await That(() => registry.VerifyMethod(new object(), 0, "Foo",
 			(IParameterMatch<int>)It.Is(1),
 			(IParameterMatch<string>)It.Is<string>("a"),
 			(IParameterMatch<bool>)It.Is(true),
-			() => "Foo(1, a, true)").Twice();
-		registry.VerifyMethod(new object(), 0, "Foo",
+			() => "Foo(1, a, true)").Twice()).DoesNotThrow();
+		await That(() => registry.VerifyMethod(new object(), 0, "Foo",
 			(IParameterMatch<int>)It.Is(99),
 			(IParameterMatch<string>)It.Is<string>("z"),
 			(IParameterMatch<bool>)It.Is(false),
-			() => "Foo(99, z, false)").AnyParameters().Exactly(3);
-
-		await That(true).IsTrue();
+			() => "Foo(99, z, false)").AnyParameters().Exactly(3)).DoesNotThrow();
 	}
 
 	[Test]
@@ -291,20 +265,18 @@ public sealed partial class CountSourceTests
 		buffer.Append("Foo", 1, "a", true, 1.5);
 		buffer.Append("Foo", 2, "b", false, 2.5);
 
-		registry.VerifyMethod(new object(), 0, "Foo",
+		await That(() => registry.VerifyMethod(new object(), 0, "Foo",
 			(IParameterMatch<int>)It.Is(1),
 			(IParameterMatch<string>)It.Is<string>("a"),
 			(IParameterMatch<bool>)It.Is(true),
 			(IParameterMatch<double>)It.Is(1.5),
-			() => "Foo(1, a, true, 1.5)").Once();
-		registry.VerifyMethod(new object(), 0, "Foo",
+			() => "Foo(1, a, true, 1.5)").Once()).DoesNotThrow();
+		await That(() => registry.VerifyMethod(new object(), 0, "Foo",
 			(IParameterMatch<int>)It.Is(99),
 			(IParameterMatch<string>)It.Is<string>("z"),
 			(IParameterMatch<bool>)It.Is(false),
 			(IParameterMatch<double>)It.Is(0.0),
-			() => "Foo(99, z, false, 0.0)").AnyParameters().Exactly(2);
-
-		await That(true).IsTrue();
+			() => "Foo(99, z, false, 0.0)").AnyParameters().Exactly(2)).DoesNotThrow();
 	}
 
 	[Test]
@@ -317,9 +289,7 @@ public sealed partial class CountSourceTests
 		buffer.Append();
 		buffer.Append();
 
-		registry.VerifyPropertyTyped(new object(), 0, "P").Twice();
-
-		await That(true).IsTrue();
+		await That(() => registry.VerifyPropertyTyped(new object(), 0, "P").Twice()).DoesNotThrow();
 	}
 
 	[Test]
@@ -333,8 +303,7 @@ public sealed partial class CountSourceTests
 		buffer.Append("P", 2);
 		buffer.Append("P", 1);
 
-		registry.VerifyPropertyTyped(new object(), 0, "P", (IParameterMatch<int>)It.Is(1)).Twice();
-
-		await That(true).IsTrue();
+		await That(() => registry.VerifyPropertyTyped(new object(), 0, "P", (IParameterMatch<int>)It.Is(1)).Twice())
+			.DoesNotThrow();
 	}
 }

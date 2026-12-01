@@ -10,12 +10,12 @@ public sealed partial class SetupExtensionsTests
 		public async Task Forever_ShouldKeepApplyingTheSetup()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyProperty.Returns(1).Returns(2).Returns(3).Forever();
+			sut.Mock.Setup.Property.Returns(1).Returns(2).Returns(3).Forever();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				values[i] = sut.MyProperty;
+				values[i] = sut.Property;
 			}
 
 			await That(values).IsEqualTo([1, 2, 3, 3, 3, 3, 3, 3, 3, 3,]);
@@ -25,12 +25,12 @@ public sealed partial class SetupExtensionsTests
 		public async Task Forever_WithWhen_ShouldKeepApplyingTheSetupWhenThePredicateMatches()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyProperty.Returns(1).Returns(2).Returns(3).When(i => i >= 2).Forever();
+			sut.Mock.Setup.Property.Returns(1).Returns(2).Returns(3).When(i => i >= 2).Forever();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				values[i] = sut.MyProperty;
+				values[i] = sut.Property;
 			}
 
 			await That(values).IsEqualTo([1, 2, 1, 2, 1, 2, 3, 3, 3, 3,]);
@@ -40,13 +40,13 @@ public sealed partial class SetupExtensionsTests
 		public async Task OnlyOnce_ShouldApplySetupOnlyOnce()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyProperty.Returns(1).OnlyOnce();
+			sut.Mock.Setup.Property.Returns(1).OnlyOnce();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				sut.MyProperty = 0;
-				values[i] = sut.MyProperty;
+				sut.Property = 0;
+				values[i] = sut.Property;
 			}
 
 			await That(values).IsEqualTo([1, 0, 0, 0, 0, 0, 0, 0, 0, 0,]);
@@ -56,13 +56,13 @@ public sealed partial class SetupExtensionsTests
 		public async Task OnlyOnce_WithFor_ShouldApplySetupOnlyTheGivenNumberOfTimes()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyProperty.Returns(1).For(3).OnlyOnce();
+			sut.Mock.Setup.Property.Returns(1).For(3).OnlyOnce();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				sut.MyProperty = 0;
-				values[i] = sut.MyProperty;
+				sut.Property = 0;
+				values[i] = sut.Property;
 			}
 
 			await That(values).IsEqualTo([1, 1, 1, 0, 0, 0, 0, 0, 0, 0,]);
@@ -76,11 +76,11 @@ public sealed partial class SetupExtensionsTests
 		{
 			List<int> values = [];
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyProperty.OnGet.Do(() => values.Add(1)).OnlyOnce();
+			sut.Mock.Setup.Property.OnGet.Do(() => values.Add(1)).OnlyOnce();
 
 			for (int i = 0; i < 10; i++)
 			{
-				_ = sut.MyProperty;
+				_ = sut.Property;
 			}
 
 			await That(values).IsEqualTo([1,]);
@@ -91,11 +91,11 @@ public sealed partial class SetupExtensionsTests
 		{
 			List<int> values = [];
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyProperty.OnGet.Do(() => values.Add(1)).For(3).OnlyOnce();
+			sut.Mock.Setup.Property.OnGet.Do(() => values.Add(1)).For(3).OnlyOnce();
 
 			for (int i = 0; i < 10; i++)
 			{
-				_ = sut.MyProperty;
+				_ = sut.Property;
 			}
 
 			await That(values).IsEqualTo([1, 1, 1,]);
@@ -106,11 +106,11 @@ public sealed partial class SetupExtensionsTests
 		{
 			List<int> values = [];
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyProperty.OnSet.Do(() => values.Add(1)).For(3).OnlyOnce();
+			sut.Mock.Setup.Property.OnSet.Do(() => values.Add(1)).For(3).OnlyOnce();
 
 			for (int i = 0; i < 10; i++)
 			{
-				sut.MyProperty = i;
+				sut.Property = i;
 			}
 
 			await That(values).IsEqualTo([1, 1, 1,]);
@@ -781,12 +781,12 @@ public sealed partial class SetupExtensionsTests
 		public async Task Forever_With0Parameters_ShouldKeepApplyingTheSetup()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod().Returns(1).Returns(2).Returns(3).Forever();
+			sut.Mock.Setup.IntMethod().Returns(1).Returns(2).Returns(3).Forever();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				values[i] = sut.MyIntMethod();
+				values[i] = sut.IntMethod();
 			}
 
 			await That(values).IsEqualTo([1, 2, 3, 3, 3, 3, 3, 3, 3, 3,]);
@@ -796,12 +796,12 @@ public sealed partial class SetupExtensionsTests
 		public async Task Forever_With0ParametersAndWhen_ShouldKeepApplyingTheSetupWhenThePredicateMatches()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod().Returns(1).Returns(2).Returns(3).When(i => i >= 2).Forever();
+			sut.Mock.Setup.IntMethod().Returns(1).Returns(2).Returns(3).When(i => i >= 2).Forever();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				values[i] = sut.MyIntMethod();
+				values[i] = sut.IntMethod();
 			}
 
 			await That(values).IsEqualTo([1, 2, 1, 2, 1, 2, 3, 3, 3, 3,]);
@@ -811,12 +811,12 @@ public sealed partial class SetupExtensionsTests
 		public async Task Forever_With1Parameter_ShouldKeepApplyingTheSetup()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>()).Returns(1).Returns(2).Returns(3).Forever();
+			sut.Mock.Setup.IntMethod(It.IsAny<int>()).Returns(1).Returns(2).Returns(3).Forever();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				values[i] = sut.MyIntMethod(10);
+				values[i] = sut.IntMethod(10);
 			}
 
 			await That(values).IsEqualTo([1, 2, 3, 3, 3, 3, 3, 3, 3, 3,]);
@@ -826,13 +826,13 @@ public sealed partial class SetupExtensionsTests
 		public async Task Forever_With1ParameterAndWhen_ShouldKeepApplyingTheSetupWhenThePredicateMatches()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>()).Returns(1).Returns(2).Returns(3).When(i => i >= 2)
+			sut.Mock.Setup.IntMethod(It.IsAny<int>()).Returns(1).Returns(2).Returns(3).When(i => i >= 2)
 				.Forever();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				values[i] = sut.MyIntMethod(10);
+				values[i] = sut.IntMethod(10);
 			}
 
 			await That(values).IsEqualTo([1, 2, 1, 2, 1, 2, 3, 3, 3, 3,]);
@@ -842,13 +842,13 @@ public sealed partial class SetupExtensionsTests
 		public async Task Forever_With2Parameters_ShouldKeepApplyingTheSetup()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>(), It.IsAny<int>()).Returns(1).Returns(2).Returns(3)
+			sut.Mock.Setup.IntMethod(It.IsAny<int>(), It.IsAny<int>()).Returns(1).Returns(2).Returns(3)
 				.Forever();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				values[i] = sut.MyIntMethod(10, 20);
+				values[i] = sut.IntMethod(10, 20);
 			}
 
 			await That(values).IsEqualTo([1, 2, 3, 3, 3, 3, 3, 3, 3, 3,]);
@@ -858,13 +858,13 @@ public sealed partial class SetupExtensionsTests
 		public async Task Forever_With2ParametersAndWhen_ShouldKeepApplyingTheSetupWhenThePredicateMatches()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>(), It.IsAny<int>()).Returns(1).Returns(2).Returns(3)
+			sut.Mock.Setup.IntMethod(It.IsAny<int>(), It.IsAny<int>()).Returns(1).Returns(2).Returns(3)
 				.When(i => i >= 2).Forever();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				values[i] = sut.MyIntMethod(10, 20);
+				values[i] = sut.IntMethod(10, 20);
 			}
 
 			await That(values).IsEqualTo([1, 2, 1, 2, 1, 2, 3, 3, 3, 3,]);
@@ -874,13 +874,13 @@ public sealed partial class SetupExtensionsTests
 		public async Task Forever_With3Parameters_ShouldKeepApplyingTheSetup()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>()).Returns(1).Returns(2)
+			sut.Mock.Setup.IntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>()).Returns(1).Returns(2)
 				.Returns(3).Forever();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				values[i] = sut.MyIntMethod(10, 20, 30);
+				values[i] = sut.IntMethod(10, 20, 30);
 			}
 
 			await That(values).IsEqualTo([1, 2, 3, 3, 3, 3, 3, 3, 3, 3,]);
@@ -890,13 +890,13 @@ public sealed partial class SetupExtensionsTests
 		public async Task Forever_With3ParametersAndWhen_ShouldKeepApplyingTheSetupWhenThePredicateMatches()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>()).Returns(1).Returns(2)
+			sut.Mock.Setup.IntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>()).Returns(1).Returns(2)
 				.Returns(3).When(i => i >= 2).Forever();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				values[i] = sut.MyIntMethod(10, 20, 30);
+				values[i] = sut.IntMethod(10, 20, 30);
 			}
 
 			await That(values).IsEqualTo([1, 2, 1, 2, 1, 2, 3, 3, 3, 3,]);
@@ -906,13 +906,13 @@ public sealed partial class SetupExtensionsTests
 		public async Task Forever_With4Parameters_ShouldKeepApplyingTheSetup()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.IntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Returns(1).Returns(2).Returns(3).Forever();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				values[i] = sut.MyIntMethod(10, 20, 30, 40);
+				values[i] = sut.IntMethod(10, 20, 30, 40);
 			}
 
 			await That(values).IsEqualTo([1, 2, 3, 3, 3, 3, 3, 3, 3, 3,]);
@@ -922,13 +922,13 @@ public sealed partial class SetupExtensionsTests
 		public async Task Forever_With4ParametersAndWhen_ShouldKeepApplyingTheSetupWhenThePredicateMatches()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.IntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Returns(1).Returns(2).Returns(3).When(i => i >= 2).Forever();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				values[i] = sut.MyIntMethod(10, 20, 30, 40);
+				values[i] = sut.IntMethod(10, 20, 30, 40);
 			}
 
 			await That(values).IsEqualTo([1, 2, 1, 2, 1, 2, 3, 3, 3, 3,]);
@@ -938,13 +938,13 @@ public sealed partial class SetupExtensionsTests
 		public async Task Forever_With5Parameters_ShouldKeepApplyingTheSetup()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.IntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Returns(1).Returns(2).Returns(3).Forever();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				values[i] = sut.MyIntMethod(10, 20, 30, 40, 50);
+				values[i] = sut.IntMethod(10, 20, 30, 40, 50);
 			}
 
 			await That(values).IsEqualTo([1, 2, 3, 3, 3, 3, 3, 3, 3, 3,]);
@@ -954,13 +954,13 @@ public sealed partial class SetupExtensionsTests
 		public async Task Forever_With5ParametersAndWhen_ShouldKeepApplyingTheSetupWhenThePredicateMatches()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.IntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Returns(1).Returns(2).Returns(3).When(i => i >= 2).Forever();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				values[i] = sut.MyIntMethod(10, 20, 30, 40, 50);
+				values[i] = sut.IntMethod(10, 20, 30, 40, 50);
 			}
 
 			await That(values).IsEqualTo([1, 2, 1, 2, 1, 2, 3, 3, 3, 3,]);
@@ -970,12 +970,12 @@ public sealed partial class SetupExtensionsTests
 		public async Task OnlyOnce_With0Parameters_ShouldApplySetupOnlyOnce()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod().Returns(1).OnlyOnce();
+			sut.Mock.Setup.IntMethod().Returns(1).OnlyOnce();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				values[i] = sut.MyIntMethod();
+				values[i] = sut.IntMethod();
 			}
 
 			await That(values).IsEqualTo([1, 0, 0, 0, 0, 0, 0, 0, 0, 0,]);
@@ -985,12 +985,12 @@ public sealed partial class SetupExtensionsTests
 		public async Task OnlyOnce_With0ParametersAndFor_ShouldApplySetupOnlyTheGivenNumberOfTimes()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod().Returns(1).For(3).OnlyOnce();
+			sut.Mock.Setup.IntMethod().Returns(1).For(3).OnlyOnce();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				values[i] = sut.MyIntMethod();
+				values[i] = sut.IntMethod();
 			}
 
 			await That(values).IsEqualTo([1, 1, 1, 0, 0, 0, 0, 0, 0, 0,]);
@@ -1000,12 +1000,12 @@ public sealed partial class SetupExtensionsTests
 		public async Task OnlyOnce_With1Parameter_ShouldApplySetupOnlyOnce()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>()).Returns(1).OnlyOnce();
+			sut.Mock.Setup.IntMethod(It.IsAny<int>()).Returns(1).OnlyOnce();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				values[i] = sut.MyIntMethod(10);
+				values[i] = sut.IntMethod(10);
 			}
 
 			await That(values).IsEqualTo([1, 0, 0, 0, 0, 0, 0, 0, 0, 0,]);
@@ -1015,12 +1015,12 @@ public sealed partial class SetupExtensionsTests
 		public async Task OnlyOnce_With1ParameterAndFor_ShouldApplySetupOnlyTheGivenNumberOfTimes()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>()).Returns(1).For(3).OnlyOnce();
+			sut.Mock.Setup.IntMethod(It.IsAny<int>()).Returns(1).For(3).OnlyOnce();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				values[i] = sut.MyIntMethod(10);
+				values[i] = sut.IntMethod(10);
 			}
 
 			await That(values).IsEqualTo([1, 1, 1, 0, 0, 0, 0, 0, 0, 0,]);
@@ -1030,12 +1030,12 @@ public sealed partial class SetupExtensionsTests
 		public async Task OnlyOnce_With2Parameters_ShouldApplySetupOnlyOnce()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>(), It.IsAny<int>()).Returns(1).OnlyOnce();
+			sut.Mock.Setup.IntMethod(It.IsAny<int>(), It.IsAny<int>()).Returns(1).OnlyOnce();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				values[i] = sut.MyIntMethod(10, 20);
+				values[i] = sut.IntMethod(10, 20);
 			}
 
 			await That(values).IsEqualTo([1, 0, 0, 0, 0, 0, 0, 0, 0, 0,]);
@@ -1045,12 +1045,12 @@ public sealed partial class SetupExtensionsTests
 		public async Task OnlyOnce_With2ParametersAndFor_ShouldApplySetupOnlyTheGivenNumberOfTimes()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>(), It.IsAny<int>()).Returns(1).For(3).OnlyOnce();
+			sut.Mock.Setup.IntMethod(It.IsAny<int>(), It.IsAny<int>()).Returns(1).For(3).OnlyOnce();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				values[i] = sut.MyIntMethod(10, 20);
+				values[i] = sut.IntMethod(10, 20);
 			}
 
 			await That(values).IsEqualTo([1, 1, 1, 0, 0, 0, 0, 0, 0, 0,]);
@@ -1060,12 +1060,12 @@ public sealed partial class SetupExtensionsTests
 		public async Task OnlyOnce_With3Parameters_ShouldApplySetupOnlyOnce()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>()).Returns(1).OnlyOnce();
+			sut.Mock.Setup.IntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>()).Returns(1).OnlyOnce();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				values[i] = sut.MyIntMethod(10, 20, 30);
+				values[i] = sut.IntMethod(10, 20, 30);
 			}
 
 			await That(values).IsEqualTo([1, 0, 0, 0, 0, 0, 0, 0, 0, 0,]);
@@ -1075,13 +1075,13 @@ public sealed partial class SetupExtensionsTests
 		public async Task OnlyOnce_With3ParametersAndFor_ShouldApplySetupOnlyTheGivenNumberOfTimes()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>()).Returns(1).For(3)
+			sut.Mock.Setup.IntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>()).Returns(1).For(3)
 				.OnlyOnce();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				values[i] = sut.MyIntMethod(10, 20, 30);
+				values[i] = sut.IntMethod(10, 20, 30);
 			}
 
 			await That(values).IsEqualTo([1, 1, 1, 0, 0, 0, 0, 0, 0, 0,]);
@@ -1091,13 +1091,13 @@ public sealed partial class SetupExtensionsTests
 		public async Task OnlyOnce_With4Parameters_ShouldApplySetupOnlyOnce()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.IntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Returns(1).OnlyOnce();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				values[i] = sut.MyIntMethod(10, 20, 30, 40);
+				values[i] = sut.IntMethod(10, 20, 30, 40);
 			}
 
 			await That(values).IsEqualTo([1, 0, 0, 0, 0, 0, 0, 0, 0, 0,]);
@@ -1107,13 +1107,13 @@ public sealed partial class SetupExtensionsTests
 		public async Task OnlyOnce_With4ParametersAndFor_ShouldApplySetupOnlyTheGivenNumberOfTimes()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.IntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Returns(1).For(3).OnlyOnce();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				values[i] = sut.MyIntMethod(10, 20, 30, 40);
+				values[i] = sut.IntMethod(10, 20, 30, 40);
 			}
 
 			await That(values).IsEqualTo([1, 1, 1, 0, 0, 0, 0, 0, 0, 0,]);
@@ -1123,13 +1123,13 @@ public sealed partial class SetupExtensionsTests
 		public async Task OnlyOnce_With5Parameters_ShouldApplySetupOnlyOnce()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.IntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Returns(1).OnlyOnce();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				values[i] = sut.MyIntMethod(10, 20, 30, 40, 50);
+				values[i] = sut.IntMethod(10, 20, 30, 40, 50);
 			}
 
 			await That(values).IsEqualTo([1, 0, 0, 0, 0, 0, 0, 0, 0, 0,]);
@@ -1139,13 +1139,13 @@ public sealed partial class SetupExtensionsTests
 		public async Task OnlyOnce_With5ParametersAndFor_ShouldApplySetupOnlyTheGivenNumberOfTimes()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.IntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Returns(1).For(3).OnlyOnce();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
-				values[i] = sut.MyIntMethod(10, 20, 30, 40, 50);
+				values[i] = sut.IntMethod(10, 20, 30, 40, 50);
 			}
 
 			await That(values).IsEqualTo([1, 1, 1, 0, 0, 0, 0, 0, 0, 0,]);
@@ -1159,11 +1159,11 @@ public sealed partial class SetupExtensionsTests
 		{
 			List<int> values = [];
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod().Do(() => values.Add(1)).OnlyOnce();
+			sut.Mock.Setup.IntMethod().Do(() => values.Add(1)).OnlyOnce();
 
 			for (int i = 0; i < 10; i++)
 			{
-				_ = sut.MyIntMethod();
+				_ = sut.IntMethod();
 			}
 
 			await That(values).IsEqualTo([1,]);
@@ -1174,11 +1174,11 @@ public sealed partial class SetupExtensionsTests
 		{
 			List<int> values = [];
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod().Do(() => values.Add(1)).For(3).OnlyOnce();
+			sut.Mock.Setup.IntMethod().Do(() => values.Add(1)).For(3).OnlyOnce();
 
 			for (int i = 0; i < 10; i++)
 			{
-				_ = sut.MyIntMethod();
+				_ = sut.IntMethod();
 			}
 
 			await That(values).IsEqualTo([1, 1, 1,]);
@@ -1189,11 +1189,11 @@ public sealed partial class SetupExtensionsTests
 		{
 			List<int> values = [];
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>()).Do(() => values.Add(1)).OnlyOnce();
+			sut.Mock.Setup.IntMethod(It.IsAny<int>()).Do(() => values.Add(1)).OnlyOnce();
 
 			for (int i = 0; i < 10; i++)
 			{
-				_ = sut.MyIntMethod(10);
+				_ = sut.IntMethod(10);
 			}
 
 			await That(values).IsEqualTo([1,]);
@@ -1204,11 +1204,11 @@ public sealed partial class SetupExtensionsTests
 		{
 			List<int> values = [];
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>()).Do(() => values.Add(1)).For(3).OnlyOnce();
+			sut.Mock.Setup.IntMethod(It.IsAny<int>()).Do(() => values.Add(1)).For(3).OnlyOnce();
 
 			for (int i = 0; i < 10; i++)
 			{
-				_ = sut.MyIntMethod(10);
+				_ = sut.IntMethod(10);
 			}
 
 			await That(values).IsEqualTo([1, 1, 1,]);
@@ -1219,11 +1219,11 @@ public sealed partial class SetupExtensionsTests
 		{
 			List<int> values = [];
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>(), It.IsAny<int>()).Do(() => values.Add(1)).OnlyOnce();
+			sut.Mock.Setup.IntMethod(It.IsAny<int>(), It.IsAny<int>()).Do(() => values.Add(1)).OnlyOnce();
 
 			for (int i = 0; i < 10; i++)
 			{
-				_ = sut.MyIntMethod(10, 20);
+				_ = sut.IntMethod(10, 20);
 			}
 
 			await That(values).IsEqualTo([1,]);
@@ -1234,12 +1234,12 @@ public sealed partial class SetupExtensionsTests
 		{
 			List<int> values = [];
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>(), It.IsAny<int>()).Do(() => values.Add(1)).For(3)
+			sut.Mock.Setup.IntMethod(It.IsAny<int>(), It.IsAny<int>()).Do(() => values.Add(1)).For(3)
 				.OnlyOnce();
 
 			for (int i = 0; i < 10; i++)
 			{
-				_ = sut.MyIntMethod(10, 20);
+				_ = sut.IntMethod(10, 20);
 			}
 
 			await That(values).IsEqualTo([1, 1, 1,]);
@@ -1250,12 +1250,12 @@ public sealed partial class SetupExtensionsTests
 		{
 			List<int> values = [];
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>()).Do(() => values.Add(1))
+			sut.Mock.Setup.IntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>()).Do(() => values.Add(1))
 				.OnlyOnce();
 
 			for (int i = 0; i < 10; i++)
 			{
-				_ = sut.MyIntMethod(10, 20, 30);
+				_ = sut.IntMethod(10, 20, 30);
 			}
 
 			await That(values).IsEqualTo([1,]);
@@ -1266,12 +1266,12 @@ public sealed partial class SetupExtensionsTests
 		{
 			List<int> values = [];
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>()).Do(() => values.Add(1))
+			sut.Mock.Setup.IntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>()).Do(() => values.Add(1))
 				.For(3).OnlyOnce();
 
 			for (int i = 0; i < 10; i++)
 			{
-				_ = sut.MyIntMethod(10, 20, 30);
+				_ = sut.IntMethod(10, 20, 30);
 			}
 
 			await That(values).IsEqualTo([1, 1, 1,]);
@@ -1282,12 +1282,12 @@ public sealed partial class SetupExtensionsTests
 		{
 			List<int> values = [];
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.IntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Do(() => values.Add(1)).OnlyOnce();
 
 			for (int i = 0; i < 10; i++)
 			{
-				_ = sut.MyIntMethod(10, 20, 30, 40);
+				_ = sut.IntMethod(10, 20, 30, 40);
 			}
 
 			await That(values).IsEqualTo([1,]);
@@ -1298,12 +1298,12 @@ public sealed partial class SetupExtensionsTests
 		{
 			List<int> values = [];
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.IntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Do(() => values.Add(1)).For(3).OnlyOnce();
 
 			for (int i = 0; i < 10; i++)
 			{
-				_ = sut.MyIntMethod(10, 20, 30, 40);
+				_ = sut.IntMethod(10, 20, 30, 40);
 			}
 
 			await That(values).IsEqualTo([1, 1, 1,]);
@@ -1314,12 +1314,12 @@ public sealed partial class SetupExtensionsTests
 		{
 			List<int> values = [];
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.IntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Do(() => values.Add(1)).OnlyOnce();
 
 			for (int i = 0; i < 10; i++)
 			{
-				_ = sut.MyIntMethod(10, 20, 30, 40, 50);
+				_ = sut.IntMethod(10, 20, 30, 40, 50);
 			}
 
 			await That(values).IsEqualTo([1,]);
@@ -1330,12 +1330,12 @@ public sealed partial class SetupExtensionsTests
 		{
 			List<int> values = [];
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyIntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.IntMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Do(() => values.Add(1)).For(3).OnlyOnce();
 
 			for (int i = 0; i < 10; i++)
 			{
-				_ = sut.MyIntMethod(10, 20, 30, 40, 50);
+				_ = sut.IntMethod(10, 20, 30, 40, 50);
 			}
 
 			await That(values).IsEqualTo([1, 1, 1,]);
@@ -1348,7 +1348,7 @@ public sealed partial class SetupExtensionsTests
 		public async Task Forever_With0Parameters_ShouldKeepApplyingTheSetup()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod().Throws(new Exception("1")).Throws(new Exception("2"))
+			sut.Mock.Setup.VoidMethod().Throws(new Exception("1")).Throws(new Exception("2"))
 				.Throws(new Exception("3")).Forever();
 
 			int[] values = new int[10];
@@ -1356,7 +1356,7 @@ public sealed partial class SetupExtensionsTests
 			{
 				try
 				{
-					sut.MyVoidMethod();
+					sut.VoidMethod();
 				}
 				catch (Exception ex)
 				{
@@ -1371,7 +1371,7 @@ public sealed partial class SetupExtensionsTests
 		public async Task Forever_With0ParametersAndWhen_ShouldKeepApplyingTheSetupWhenThePredicateMatches()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod().Throws(new Exception("1")).Throws(new Exception("2"))
+			sut.Mock.Setup.VoidMethod().Throws(new Exception("1")).Throws(new Exception("2"))
 				.Throws(new Exception("3")).When(i => i >= 2).Forever();
 
 			int[] values = new int[10];
@@ -1379,7 +1379,7 @@ public sealed partial class SetupExtensionsTests
 			{
 				try
 				{
-					sut.MyVoidMethod();
+					sut.VoidMethod();
 				}
 				catch (Exception ex)
 				{
@@ -1394,7 +1394,7 @@ public sealed partial class SetupExtensionsTests
 		public async Task Forever_With1Parameter_ShouldKeepApplyingTheSetup()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>()).Throws(new Exception("1")).Throws(new Exception("2"))
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>()).Throws(new Exception("1")).Throws(new Exception("2"))
 				.Throws(new Exception("3")).Forever();
 
 			int[] values = new int[10];
@@ -1402,7 +1402,7 @@ public sealed partial class SetupExtensionsTests
 			{
 				try
 				{
-					sut.MyVoidMethod(10);
+					sut.VoidMethod(10);
 				}
 				catch (Exception ex)
 				{
@@ -1417,7 +1417,7 @@ public sealed partial class SetupExtensionsTests
 		public async Task Forever_With1ParameterAndWhen_ShouldKeepApplyingTheSetupWhenThePredicateMatches()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>()).Throws(new Exception("1")).Throws(new Exception("2"))
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>()).Throws(new Exception("1")).Throws(new Exception("2"))
 				.Throws(new Exception("3")).When(i => i >= 2)
 				.Forever();
 
@@ -1426,7 +1426,7 @@ public sealed partial class SetupExtensionsTests
 			{
 				try
 				{
-					sut.MyVoidMethod(10);
+					sut.VoidMethod(10);
 				}
 				catch (Exception ex)
 				{
@@ -1441,7 +1441,7 @@ public sealed partial class SetupExtensionsTests
 		public async Task Forever_With2Parameters_ShouldKeepApplyingTheSetup()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>(), It.IsAny<int>()).Throws(new Exception("1"))
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>(), It.IsAny<int>()).Throws(new Exception("1"))
 				.Throws(new Exception("2")).Throws(new Exception("3"))
 				.Forever();
 
@@ -1450,7 +1450,7 @@ public sealed partial class SetupExtensionsTests
 			{
 				try
 				{
-					sut.MyVoidMethod(10, 20);
+					sut.VoidMethod(10, 20);
 				}
 				catch (Exception ex)
 				{
@@ -1465,7 +1465,7 @@ public sealed partial class SetupExtensionsTests
 		public async Task Forever_With2ParametersAndWhen_ShouldKeepApplyingTheSetupWhenThePredicateMatches()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>(), It.IsAny<int>()).Throws(new Exception("1"))
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>(), It.IsAny<int>()).Throws(new Exception("1"))
 				.Throws(new Exception("2")).Throws(new Exception("3"))
 				.When(i => i >= 2).Forever();
 
@@ -1474,7 +1474,7 @@ public sealed partial class SetupExtensionsTests
 			{
 				try
 				{
-					sut.MyVoidMethod(10, 20);
+					sut.VoidMethod(10, 20);
 				}
 				catch (Exception ex)
 				{
@@ -1489,7 +1489,7 @@ public sealed partial class SetupExtensionsTests
 		public async Task Forever_With3Parameters_ShouldKeepApplyingTheSetup()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Throws(new Exception("1")).Throws(new Exception("2"))
 				.Throws(new Exception("3")).Forever();
 
@@ -1498,7 +1498,7 @@ public sealed partial class SetupExtensionsTests
 			{
 				try
 				{
-					sut.MyVoidMethod(10, 20, 30);
+					sut.VoidMethod(10, 20, 30);
 				}
 				catch (Exception ex)
 				{
@@ -1513,7 +1513,7 @@ public sealed partial class SetupExtensionsTests
 		public async Task Forever_With3ParametersAndWhen_ShouldKeepApplyingTheSetupWhenThePredicateMatches()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Throws(new Exception("1")).Throws(new Exception("2"))
 				.Throws(new Exception("3")).When(i => i >= 2).Forever();
 
@@ -1522,7 +1522,7 @@ public sealed partial class SetupExtensionsTests
 			{
 				try
 				{
-					sut.MyVoidMethod(10, 20, 30);
+					sut.VoidMethod(10, 20, 30);
 				}
 				catch (Exception ex)
 				{
@@ -1537,7 +1537,7 @@ public sealed partial class SetupExtensionsTests
 		public async Task Forever_With4Parameters_ShouldKeepApplyingTheSetup()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Throws(new Exception("1")).Throws(new Exception("2")).Throws(new Exception("3")).Forever();
 
 			int[] values = new int[10];
@@ -1545,7 +1545,7 @@ public sealed partial class SetupExtensionsTests
 			{
 				try
 				{
-					sut.MyVoidMethod(10, 20, 30, 40);
+					sut.VoidMethod(10, 20, 30, 40);
 				}
 				catch (Exception ex)
 				{
@@ -1560,7 +1560,7 @@ public sealed partial class SetupExtensionsTests
 		public async Task Forever_With4ParametersAndWhen_ShouldKeepApplyingTheSetupWhenThePredicateMatches()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Throws(new Exception("1")).Throws(new Exception("2")).Throws(new Exception("3")).When(i => i >= 2)
 				.Forever();
 
@@ -1569,7 +1569,7 @@ public sealed partial class SetupExtensionsTests
 			{
 				try
 				{
-					sut.MyVoidMethod(10, 20, 30, 40);
+					sut.VoidMethod(10, 20, 30, 40);
 				}
 				catch (Exception ex)
 				{
@@ -1584,7 +1584,7 @@ public sealed partial class SetupExtensionsTests
 		public async Task Forever_With5Parameters_ShouldKeepApplyingTheSetup()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Throws(new Exception("1")).Throws(new Exception("2")).Throws(new Exception("3")).Forever();
 
 			int[] values = new int[10];
@@ -1592,7 +1592,7 @@ public sealed partial class SetupExtensionsTests
 			{
 				try
 				{
-					sut.MyVoidMethod(10, 20, 30, 40, 50);
+					sut.VoidMethod(10, 20, 30, 40, 50);
 				}
 				catch (Exception ex)
 				{
@@ -1607,7 +1607,7 @@ public sealed partial class SetupExtensionsTests
 		public async Task Forever_With5ParametersAndWhen_ShouldKeepApplyingTheSetupWhenThePredicateMatches()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Throws(new Exception("1")).Throws(new Exception("2")).Throws(new Exception("3")).When(i => i >= 2)
 				.Forever();
 
@@ -1616,7 +1616,7 @@ public sealed partial class SetupExtensionsTests
 			{
 				try
 				{
-					sut.MyVoidMethod(10, 20, 30, 40, 50);
+					sut.VoidMethod(10, 20, 30, 40, 50);
 				}
 				catch (Exception ex)
 				{
@@ -1631,14 +1631,14 @@ public sealed partial class SetupExtensionsTests
 		public async Task OnlyOnce_With0Parameters_ShouldApplySetupOnlyOnce()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod().Throws(new Exception("1")).OnlyOnce();
+			sut.Mock.Setup.VoidMethod().Throws(new Exception("1")).OnlyOnce();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
 				try
 				{
-					sut.MyVoidMethod();
+					sut.VoidMethod();
 				}
 				catch (Exception ex)
 				{
@@ -1653,14 +1653,14 @@ public sealed partial class SetupExtensionsTests
 		public async Task OnlyOnce_With0ParametersAndFor_ShouldApplySetupOnlyTheGivenNumberOfTimes()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod().Throws(new Exception("1")).For(3).OnlyOnce();
+			sut.Mock.Setup.VoidMethod().Throws(new Exception("1")).For(3).OnlyOnce();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
 				try
 				{
-					sut.MyVoidMethod();
+					sut.VoidMethod();
 				}
 				catch (Exception ex)
 				{
@@ -1675,14 +1675,14 @@ public sealed partial class SetupExtensionsTests
 		public async Task OnlyOnce_With1Parameter_ShouldApplySetupOnlyOnce()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>()).Throws(new Exception("1")).OnlyOnce();
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>()).Throws(new Exception("1")).OnlyOnce();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
 				try
 				{
-					sut.MyVoidMethod(10);
+					sut.VoidMethod(10);
 				}
 				catch (Exception ex)
 				{
@@ -1697,14 +1697,14 @@ public sealed partial class SetupExtensionsTests
 		public async Task OnlyOnce_With1ParameterAndFor_ShouldApplySetupOnlyTheGivenNumberOfTimes()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>()).Throws(new Exception("1")).For(3).OnlyOnce();
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>()).Throws(new Exception("1")).For(3).OnlyOnce();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
 				try
 				{
-					sut.MyVoidMethod(10);
+					sut.VoidMethod(10);
 				}
 				catch (Exception ex)
 				{
@@ -1719,14 +1719,14 @@ public sealed partial class SetupExtensionsTests
 		public async Task OnlyOnce_With2Parameters_ShouldApplySetupOnlyOnce()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>(), It.IsAny<int>()).Throws(new Exception("1")).OnlyOnce();
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>(), It.IsAny<int>()).Throws(new Exception("1")).OnlyOnce();
 
 			int[] values = new int[10];
 			for (int i = 0; i < 10; i++)
 			{
 				try
 				{
-					sut.MyVoidMethod(10, 20);
+					sut.VoidMethod(10, 20);
 				}
 				catch (Exception ex)
 				{
@@ -1741,7 +1741,7 @@ public sealed partial class SetupExtensionsTests
 		public async Task OnlyOnce_With2ParametersAndFor_ShouldApplySetupOnlyTheGivenNumberOfTimes()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>(), It.IsAny<int>()).Throws(new Exception("1")).For(3)
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>(), It.IsAny<int>()).Throws(new Exception("1")).For(3)
 				.OnlyOnce();
 
 			int[] values = new int[10];
@@ -1749,7 +1749,7 @@ public sealed partial class SetupExtensionsTests
 			{
 				try
 				{
-					sut.MyVoidMethod(10, 20);
+					sut.VoidMethod(10, 20);
 				}
 				catch (Exception ex)
 				{
@@ -1764,7 +1764,7 @@ public sealed partial class SetupExtensionsTests
 		public async Task OnlyOnce_With3Parameters_ShouldApplySetupOnlyOnce()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Throws(new Exception("1")).OnlyOnce();
 
 			int[] values = new int[10];
@@ -1772,7 +1772,7 @@ public sealed partial class SetupExtensionsTests
 			{
 				try
 				{
-					sut.MyVoidMethod(10, 20, 30);
+					sut.VoidMethod(10, 20, 30);
 				}
 				catch (Exception ex)
 				{
@@ -1787,7 +1787,7 @@ public sealed partial class SetupExtensionsTests
 		public async Task OnlyOnce_With3ParametersAndFor_ShouldApplySetupOnlyTheGivenNumberOfTimes()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Throws(new Exception("1")).For(3)
 				.OnlyOnce();
 
@@ -1796,7 +1796,7 @@ public sealed partial class SetupExtensionsTests
 			{
 				try
 				{
-					sut.MyVoidMethod(10, 20, 30);
+					sut.VoidMethod(10, 20, 30);
 				}
 				catch (Exception ex)
 				{
@@ -1811,7 +1811,7 @@ public sealed partial class SetupExtensionsTests
 		public async Task OnlyOnce_With4Parameters_ShouldApplySetupOnlyOnce()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Throws(new Exception("1")).OnlyOnce();
 
 			int[] values = new int[10];
@@ -1819,7 +1819,7 @@ public sealed partial class SetupExtensionsTests
 			{
 				try
 				{
-					sut.MyVoidMethod(10, 20, 30, 40);
+					sut.VoidMethod(10, 20, 30, 40);
 				}
 				catch (Exception ex)
 				{
@@ -1834,7 +1834,7 @@ public sealed partial class SetupExtensionsTests
 		public async Task OnlyOnce_With4ParametersAndFor_ShouldApplySetupOnlyTheGivenNumberOfTimes()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Throws(new Exception("1")).For(3).OnlyOnce();
 
 			int[] values = new int[10];
@@ -1842,7 +1842,7 @@ public sealed partial class SetupExtensionsTests
 			{
 				try
 				{
-					sut.MyVoidMethod(10, 20, 30, 40);
+					sut.VoidMethod(10, 20, 30, 40);
 				}
 				catch (Exception ex)
 				{
@@ -1857,7 +1857,7 @@ public sealed partial class SetupExtensionsTests
 		public async Task OnlyOnce_With5Parameters_ShouldApplySetupOnlyOnce()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Throws(new Exception("1")).OnlyOnce();
 
 			int[] values = new int[10];
@@ -1865,7 +1865,7 @@ public sealed partial class SetupExtensionsTests
 			{
 				try
 				{
-					sut.MyVoidMethod(10, 20, 30, 40, 50);
+					sut.VoidMethod(10, 20, 30, 40, 50);
 				}
 				catch (Exception ex)
 				{
@@ -1880,7 +1880,7 @@ public sealed partial class SetupExtensionsTests
 		public async Task OnlyOnce_With5ParametersAndFor_ShouldApplySetupOnlyTheGivenNumberOfTimes()
 		{
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Throws(new Exception("1")).For(3).OnlyOnce();
 
 			int[] values = new int[10];
@@ -1888,7 +1888,7 @@ public sealed partial class SetupExtensionsTests
 			{
 				try
 				{
-					sut.MyVoidMethod(10, 20, 30, 40, 50);
+					sut.VoidMethod(10, 20, 30, 40, 50);
 				}
 				catch (Exception ex)
 				{
@@ -1907,11 +1907,11 @@ public sealed partial class SetupExtensionsTests
 		{
 			List<int> values = [];
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod().Do(() => values.Add(1)).OnlyOnce();
+			sut.Mock.Setup.VoidMethod().Do(() => values.Add(1)).OnlyOnce();
 
 			for (int i = 0; i < 10; i++)
 			{
-				sut.MyVoidMethod();
+				sut.VoidMethod();
 			}
 
 			await That(values).IsEqualTo([1,]);
@@ -1922,11 +1922,11 @@ public sealed partial class SetupExtensionsTests
 		{
 			List<int> values = [];
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod().Do(() => values.Add(1)).For(3).OnlyOnce();
+			sut.Mock.Setup.VoidMethod().Do(() => values.Add(1)).For(3).OnlyOnce();
 
 			for (int i = 0; i < 10; i++)
 			{
-				sut.MyVoidMethod();
+				sut.VoidMethod();
 			}
 
 			await That(values).IsEqualTo([1, 1, 1,]);
@@ -1937,11 +1937,11 @@ public sealed partial class SetupExtensionsTests
 		{
 			List<int> values = [];
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>()).Do(() => values.Add(1)).OnlyOnce();
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>()).Do(() => values.Add(1)).OnlyOnce();
 
 			for (int i = 0; i < 10; i++)
 			{
-				sut.MyVoidMethod(10);
+				sut.VoidMethod(10);
 			}
 
 			await That(values).IsEqualTo([1,]);
@@ -1952,11 +1952,11 @@ public sealed partial class SetupExtensionsTests
 		{
 			List<int> values = [];
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>()).Do(() => values.Add(1)).For(3).OnlyOnce();
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>()).Do(() => values.Add(1)).For(3).OnlyOnce();
 
 			for (int i = 0; i < 10; i++)
 			{
-				sut.MyVoidMethod(10);
+				sut.VoidMethod(10);
 			}
 
 			await That(values).IsEqualTo([1, 1, 1,]);
@@ -1967,11 +1967,11 @@ public sealed partial class SetupExtensionsTests
 		{
 			List<int> values = [];
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>(), It.IsAny<int>()).Do(() => values.Add(1)).OnlyOnce();
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>(), It.IsAny<int>()).Do(() => values.Add(1)).OnlyOnce();
 
 			for (int i = 0; i < 10; i++)
 			{
-				sut.MyVoidMethod(10, 20);
+				sut.VoidMethod(10, 20);
 			}
 
 			await That(values).IsEqualTo([1,]);
@@ -1982,12 +1982,12 @@ public sealed partial class SetupExtensionsTests
 		{
 			List<int> values = [];
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>(), It.IsAny<int>()).Do(() => values.Add(1)).For(3)
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>(), It.IsAny<int>()).Do(() => values.Add(1)).For(3)
 				.OnlyOnce();
 
 			for (int i = 0; i < 10; i++)
 			{
-				sut.MyVoidMethod(10, 20);
+				sut.VoidMethod(10, 20);
 			}
 
 			await That(values).IsEqualTo([1, 1, 1,]);
@@ -1998,12 +1998,12 @@ public sealed partial class SetupExtensionsTests
 		{
 			List<int> values = [];
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>()).Do(() => values.Add(1))
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>()).Do(() => values.Add(1))
 				.OnlyOnce();
 
 			for (int i = 0; i < 10; i++)
 			{
-				sut.MyVoidMethod(10, 20, 30);
+				sut.VoidMethod(10, 20, 30);
 			}
 
 			await That(values).IsEqualTo([1,]);
@@ -2014,12 +2014,12 @@ public sealed partial class SetupExtensionsTests
 		{
 			List<int> values = [];
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>()).Do(() => values.Add(1))
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>()).Do(() => values.Add(1))
 				.For(3).OnlyOnce();
 
 			for (int i = 0; i < 10; i++)
 			{
-				sut.MyVoidMethod(10, 20, 30);
+				sut.VoidMethod(10, 20, 30);
 			}
 
 			await That(values).IsEqualTo([1, 1, 1,]);
@@ -2030,12 +2030,12 @@ public sealed partial class SetupExtensionsTests
 		{
 			List<int> values = [];
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Do(() => values.Add(1)).OnlyOnce();
 
 			for (int i = 0; i < 10; i++)
 			{
-				sut.MyVoidMethod(10, 20, 30, 40);
+				sut.VoidMethod(10, 20, 30, 40);
 			}
 
 			await That(values).IsEqualTo([1,]);
@@ -2046,12 +2046,12 @@ public sealed partial class SetupExtensionsTests
 		{
 			List<int> values = [];
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Do(() => values.Add(1)).For(3).OnlyOnce();
 
 			for (int i = 0; i < 10; i++)
 			{
-				sut.MyVoidMethod(10, 20, 30, 40);
+				sut.VoidMethod(10, 20, 30, 40);
 			}
 
 			await That(values).IsEqualTo([1, 1, 1,]);
@@ -2062,12 +2062,12 @@ public sealed partial class SetupExtensionsTests
 		{
 			List<int> values = [];
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Do(() => values.Add(1)).OnlyOnce();
 
 			for (int i = 0; i < 10; i++)
 			{
-				sut.MyVoidMethod(10, 20, 30, 40, 50);
+				sut.VoidMethod(10, 20, 30, 40, 50);
 			}
 
 			await That(values).IsEqualTo([1,]);
@@ -2078,12 +2078,12 @@ public sealed partial class SetupExtensionsTests
 		{
 			List<int> values = [];
 			ISetupExtensionsTestService sut = ISetupExtensionsTestService.CreateMock();
-			sut.Mock.Setup.MyVoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			sut.Mock.Setup.VoidMethod(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
 				.Do(() => values.Add(1)).For(3).OnlyOnce();
 
 			for (int i = 0; i < 10; i++)
 			{
-				sut.MyVoidMethod(10, 20, 30, 40, 50);
+				sut.VoidMethod(10, 20, 30, 40, 50);
 			}
 
 			await That(values).IsEqualTo([1, 1, 1,]);
@@ -2092,7 +2092,7 @@ public sealed partial class SetupExtensionsTests
 
 	public interface ISetupExtensionsTestService
 	{
-		int MyProperty { get; set; }
+		int Property { get; set; }
 
 		int this[int index1] { get; set; }
 		int this[int index1, int index2] { get; set; }
@@ -2100,18 +2100,18 @@ public sealed partial class SetupExtensionsTests
 		int this[int index1, int index2, int index3, int index4] { get; set; }
 		int this[int index1, int index2, int index3, int index4, int index5] { get; set; }
 
-		int MyIntMethod();
-		int MyIntMethod(int param1);
-		int MyIntMethod(int param1, int param2);
-		int MyIntMethod(int param1, int param2, int param3);
-		int MyIntMethod(int param1, int param2, int param3, int param4);
-		int MyIntMethod(int param1, int param2, int param3, int param4, int param5);
+		int IntMethod();
+		int IntMethod(int param1);
+		int IntMethod(int param1, int param2);
+		int IntMethod(int param1, int param2, int param3);
+		int IntMethod(int param1, int param2, int param3, int param4);
+		int IntMethod(int param1, int param2, int param3, int param4, int param5);
 
-		void MyVoidMethod();
-		void MyVoidMethod(int param1);
-		void MyVoidMethod(int param1, int param2);
-		void MyVoidMethod(int param1, int param2, int param3);
-		void MyVoidMethod(int param1, int param2, int param3, int param4);
-		void MyVoidMethod(int param1, int param2, int param3, int param4, int param5);
+		void VoidMethod();
+		void VoidMethod(int param1);
+		void VoidMethod(int param1, int param2);
+		void VoidMethod(int param1, int param2, int param3);
+		void VoidMethod(int param1, int param2, int param3, int param4);
+		void VoidMethod(int param1, int param2, int param3, int param4, int param5);
 	}
 }
