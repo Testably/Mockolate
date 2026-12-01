@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -16,6 +17,7 @@ public sealed partial class AutoMockArgumentsTests
 {
 	private static int _retries;
 	private static IOrderRepository? _firstRepository;
+	private static readonly ConcurrentBag<IChocolateStock> Stocks = new();
 
 	public TestContext TestContext { get; set; } = null!;
 
@@ -224,6 +226,41 @@ public sealed partial class AutoMockArgumentsTests
 		await That(rows.Select(row => ((int)row[0]!, ((DiscountRule)row[1]!).ProductCode))).IsEqualTo([
 			(1, "Dark"), (1, "Milk"), (3, "Dark"), (3, "Milk"),
 		]);
+	}
+
+	[TestMethod]
+	[AutoMockArguments(1, true)]
+	[AutoMockArguments(0, false)]
+	public async Task ValueFrom_WithCollectionsAndGivenArguments_ShouldRunATestCaseForEachCombinationPerAttribute(
+		int amount, bool isGift, [ValueFrom(nameof(Percentages))] int percentage,
+		[ValueFrom(nameof(Rules))] DiscountRule rule, PriceCalculator sut, IChocolateStock stock)
+	{
+		int index = rule.ProductCode == "Dark" ? 0 : 1;
+
+		await That(isGift).IsEqualTo(amount == 1);
+		await That(sut.Rule).IsSameAs(rule);
+		await That(TestContext.TestDisplayName).IsEqualTo(
+			$"{nameof(ValueFrom_WithCollectionsAndGivenArguments_ShouldRunATestCaseForEachCombinationPerAttribute)}({amount}, {isGift.ToString().ToLowerInvariant()}, percentage: Percentages[{(percentage == 1 ? 0 : 1)}], rule: Rules[{index}])");
+		await That(Stocks.Any(other => ReferenceEquals(other, stock))).IsFalse()
+			.Because("each test case creates its own mocks");
+		Stocks.Add(stock);
+	}
+
+	[TestMethod]
+	public async Task ValueFrom_WithCollectionsAndGivenArguments_ShouldReturnARowForEachCombinationPerAttribute()
+	{
+		MethodInfo method = typeof(AutoMockArgumentsTests).GetMethod(
+			nameof(ValueFrom_WithCollectionsAndGivenArguments_ShouldRunATestCaseForEachCombinationPerAttribute))!;
+
+		List<object?[]> rows = method.GetCustomAttributes<AutoMockArgumentsAttribute>()
+			.SelectMany(attribute => attribute.GetData(method)).ToList();
+
+		await That(rows.Select(row => ((int)row[0]!, (bool)row[1]!, (int)row[2]!, ((DiscountRule)row[3]!).ProductCode)))
+			.IsEqualTo([
+				(1, true, 1, "Dark"), (1, true, 1, "Milk"), (1, true, 3, "Dark"), (1, true, 3, "Milk"),
+				(0, false, 1, "Dark"), (0, false, 1, "Milk"), (0, false, 3, "Dark"), (0, false, 3, "Milk"),
+			]).InAnyOrder().Because("each attribute is crossed only with the collections after its given arguments");
+		await That(rows.Select(row => row[5]).Distinct().Count()).IsEqualTo(8);
 	}
 
 	private static int[] Percentages => [1, 3,];

@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
@@ -14,6 +15,7 @@ namespace Mockolate.NUnit.Tests;
 public sealed partial class AutoMockArgumentsTests
 {
 	private static int _retries;
+	private static readonly ConcurrentBag<IChocolateStock> Stocks = new();
 
 	[ModuleInitializer]
 	internal static void Configure()
@@ -117,6 +119,26 @@ public sealed partial class AutoMockArgumentsTests
 		await That(TestExecutionContext.CurrentContext.CurrentTest.Parent!.Tests.Count(test =>
 				test.Name.StartsWith($"{nameof(ValueFrom_WithCollections_ShouldRunANamedTestCaseForEachCombination)}(", StringComparison.Ordinal)))
 			.IsEqualTo(4);
+	}
+
+	[AutoMockArguments(1, true)]
+	[AutoMockArguments(0, false)]
+	public async Task ValueFrom_WithCollectionsAndGivenArguments_ShouldRunANamedTestCaseForEachCombinationPerAttribute(
+		int amount, bool isGift, [ValueFrom(nameof(Percentages))] int percentage,
+		[ValueFrom(nameof(Rules))] DiscountRule rule, PriceCalculator sut, IChocolateStock stock)
+	{
+		int index = rule.ProductCode == "Dark" ? 0 : 1;
+
+		await That(isGift).IsEqualTo(amount == 1);
+		await That(sut.Rule).IsSameAs(rule);
+		await That(TestContext.CurrentContext.Test.Name).IsEqualTo(
+			$"{nameof(ValueFrom_WithCollectionsAndGivenArguments_ShouldRunANamedTestCaseForEachCombinationPerAttribute)}({amount}, {isGift.ToString().ToLowerInvariant()}, percentage: Percentages[{(percentage == 1 ? 0 : 1)}], rule: Rules[{index}])");
+		await That(TestExecutionContext.CurrentContext.CurrentTest.Parent!.Tests.Count(test =>
+				test.Name.StartsWith($"{nameof(ValueFrom_WithCollectionsAndGivenArguments_ShouldRunANamedTestCaseForEachCombinationPerAttribute)}(", StringComparison.Ordinal)))
+			.IsEqualTo(8).Because("each attribute is crossed only with the collections after its given arguments");
+		await That(Stocks.Any(other => ReferenceEquals(other, stock))).IsFalse()
+			.Because("each test case creates its own mocks");
+		Stocks.Add(stock);
 	}
 
 	[AutoMockArguments]

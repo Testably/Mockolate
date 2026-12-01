@@ -87,6 +87,24 @@ public sealed partial class AutoMockArgumentsTests
 		await That(((DiscountRule)row[1]).Percentage).IsEqualTo(25m);
 	}
 
+	[Test]
+	public async Task GetData_WithCollectionsAndGivenArguments_ShouldReturnARowForEachCombinationPerAttribute()
+	{
+		MethodInfo method = typeof(AutoMockArgumentsTests).GetMethod(nameof(CollectionsAndGivenArguments),
+			BindingFlags.NonPublic | BindingFlags.Static)!;
+
+		object[][] rows = method.GetCustomAttributes<AutoMockArgumentsAttribute>()
+			.SelectMany(attribute => attribute.GetData(method)).ToArray();
+
+		await That(rows.Select(row => ((int)row[0], (bool)row[1], (int)row[2], ((DiscountRule)row[3]).ProductCode)))
+			.IsEqualTo([
+				(1, true, 1, "Dark"), (1, true, 1, "Milk"), (1, true, 3, "Dark"), (1, true, 3, "Milk"),
+				(0, false, 1, "Dark"), (0, false, 1, "Milk"), (0, false, 3, "Dark"), (0, false, 3, "Milk"),
+			]).InAnyOrder().Because("each attribute is crossed only with the collections after its given arguments");
+		await That(rows.All(row => ReferenceEquals(((PriceCalculator)row[4]).Rule, row[3]))).IsTrue();
+		await That(rows.Select(row => row[5]).Distinct().Count()).IsEqualTo(8);
+	}
+
 	private static object[] GetSingleRow(string methodName)
 	{
 		MethodInfo method = typeof(AutoMockArgumentsTests).GetMethod(methodName, BindingFlags.NonPublic | BindingFlags.Static)!;
@@ -128,6 +146,22 @@ public sealed partial class AutoMockArgumentsTests
 	private static void ValueProvider(PriceCalculator sut, [Discount(25)] DiscountRule rule)
 	{
 	}
+
+	[AutoMockArguments(1, true)]
+	[AutoMockArguments(0, false)]
+	private static void CollectionsAndGivenArguments(int amount, bool isGift,
+		[ValueFrom(nameof(Percentages))] int percentage, [ValueFrom(nameof(Rules))] DiscountRule rule,
+		PriceCalculator sut, IChocolateStock stock)
+	{
+	}
+
+	private static int[] Percentages => [1, 3,];
+
+	private static DiscountRule[] Rules =>
+	[
+		new() { ProductCode = "Dark", Percentage = 10m, },
+		new() { ProductCode = "Milk", Percentage = 20m, },
+	];
 
 	private static DiscountRule TenPercentOff => new()
 	{
