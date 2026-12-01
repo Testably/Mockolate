@@ -97,12 +97,12 @@ namespace Mockolate
     }
     public interface IParameterValueProvider
     {
-        int? CountValues(System.Reflection.ParameterInfo parameter) { }
-        object? ProvideValue(System.Reflection.ParameterInfo parameter);
+        int? CountValues(Mockolate.ParameterValueContext context) { }
+        object? ProvideValue(Mockolate.ParameterValueContext context);
     }
     public interface IParameterValueProvider<out T> : Mockolate.IParameterValueProvider
     {
-        T ProvideValue(System.Reflection.ParameterInfo parameter);
+        T ProvideValue(Mockolate.ParameterValueContext context);
     }
     public class It
     {
@@ -288,6 +288,11 @@ namespace Mockolate
         {
             public Mockolate.Parameters.IRefParameter<T> Monitor(out Mockolate.Parameters.IParameterMonitor<T> monitor) { }
         }
+    }
+    public sealed class ParameterValueContext
+    {
+        public ParameterValueContext(System.Reflection.ParameterInfo parameter) { }
+        public System.Reflection.ParameterInfo Parameter { get; }
     }
     [System.AttributeUsage(System.AttributeTargets.Class)]
     public sealed class ProvidesValuesForAttribute : System.Attribute

@@ -1,5 +1,4 @@
 using System;
-using System.Reflection;
 
 namespace Mockolate.Frameworks.TestHelpers.Domain;
 
@@ -10,5 +9,5 @@ namespace Mockolate.Frameworks.TestHelpers.Domain;
 [AttributeUsage(AttributeTargets.Parameter)]
 public sealed class OneOfAttribute(params object?[] values) : Attribute, IParameterValueProvider
 {
-	public object? ProvideValue(ParameterInfo parameter) => values;
+	public object? ProvideValue(ParameterValueContext context) => values;
 }

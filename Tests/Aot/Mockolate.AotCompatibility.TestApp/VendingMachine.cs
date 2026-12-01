@@ -51,7 +51,7 @@ internal sealed class ValueFromAttribute(string memberName) : Mockolate.Integrat
 [AttributeUsage(AttributeTargets.Parameter)]
 internal sealed class LocationAttribute : Attribute, IParameterValueProvider
 {
-	public object? ProvideValue(System.Reflection.ParameterInfo parameter) => $"{parameter.Name} hall";
+	public object? ProvideValue(ParameterValueContext context) => $"{context.Parameter.Name} hall";
 }
 
 public static class MockDataSourceTargets

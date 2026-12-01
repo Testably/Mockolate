@@ -1,5 +1,4 @@
 using System;
-using System.Reflection;
 
 namespace Mockolate.Frameworks.TestHelpers.Domain;
 
@@ -7,9 +6,9 @@ namespace Mockolate.Frameworks.TestHelpers.Domain;
 [AttributeUsage(AttributeTargets.Parameter)]
 public sealed class DiscountAttribute(int percentage) : Attribute, IParameterValueProvider
 {
-	public object? ProvideValue(ParameterInfo parameter) => new DiscountRule
+	public object? ProvideValue(ParameterValueContext context) => new DiscountRule
 	{
-		ProductCode = parameter.Name!,
+		ProductCode = context.Parameter.Name!,
 		Percentage = percentage,
 	};
 }

@@ -23,63 +23,63 @@ public sealed partial class MockDataSourceAnalyzerTests
 	                                      [Mockolate.ProvidesValuesFor(typeof(int), typeof(long))]
 	                                      public sealed class MaxAttribute : System.Attribute, Mockolate.IParameterValueProvider
 	                                      {
-	                                          public object? ProvideValue(System.Reflection.ParameterInfo parameter) => null;
+	                                          public object? ProvideValue(Mockolate.ParameterValueContext context) => null;
 	                                      }
 
 	                                      [Mockolate.ProvidesValuesFor(typeof(string))]
 	                                      public class NameAttribute : System.Attribute, Mockolate.IParameterValueProvider
 	                                      {
-	                                          public object? ProvideValue(System.Reflection.ParameterInfo parameter) => null;
+	                                          public object? ProvideValue(Mockolate.ParameterValueContext context) => null;
 	                                      }
 
 	                                      public sealed class DerivedNameAttribute : NameAttribute;
 
 	                                      public sealed class AnyAttribute : System.Attribute, Mockolate.IParameterValueProvider
 	                                      {
-	                                          public object? ProvideValue(System.Reflection.ParameterInfo parameter) => null;
+	                                          public object? ProvideValue(Mockolate.ParameterValueContext context) => null;
 	                                      }
 
 	                                      public sealed class TypedAttribute : System.Attribute, Mockolate.IParameterValueProvider<int>
 	                                      {
-	                                          public int ProvideValue(System.Reflection.ParameterInfo parameter) => 1;
+	                                          public int ProvideValue(Mockolate.ParameterValueContext context) => 1;
 	                                      }
 
 	                                      public sealed class TypedListsAttribute : System.Attribute, Mockolate.IParameterValueProvider<System.Collections.Generic.List<string>>
 	                                      {
-	                                          public System.Collections.Generic.List<string> ProvideValue(System.Reflection.ParameterInfo parameter) => [];
+	                                          public System.Collections.Generic.List<string> ProvideValue(Mockolate.ParameterValueContext context) => [];
 	                                      }
 
 	                                      [Mockolate.ProvidesValuesFor(typeof(long))]
 	                                      public sealed class TypedAndDeclaredAttribute : System.Attribute, Mockolate.IParameterValueProvider<int>
 	                                      {
-	                                          public int ProvideValue(System.Reflection.ParameterInfo parameter) => 1;
+	                                          public int ProvideValue(Mockolate.ParameterValueContext context) => 1;
 	                                      }
 
 	                                      public sealed class TypedObjectAttribute : System.Attribute, Mockolate.IParameterValueProvider<object>
 	                                      {
-	                                          public object ProvideValue(System.Reflection.ParameterInfo parameter) => 1;
+	                                          public object ProvideValue(Mockolate.ParameterValueContext context) => 1;
 	                                      }
 
 	                                      public sealed class TypedObjectsAttribute : System.Attribute, Mockolate.IParameterValueProvider<object?[]>
 	                                      {
-	                                          public object?[] ProvideValue(System.Reflection.ParameterInfo parameter) => [1,];
+	                                          public object?[] ProvideValue(Mockolate.ParameterValueContext context) => [1,];
 	                                      }
 
 	                                      public sealed class TypedComparableAttribute : System.Attribute, Mockolate.IParameterValueProvider<System.IComparable>
 	                                      {
-	                                          public System.IComparable ProvideValue(System.Reflection.ParameterInfo parameter) => 1;
+	                                          public System.IComparable ProvideValue(Mockolate.ParameterValueContext context) => 1;
 	                                      }
 
 	                                      [Mockolate.ProvidesValuesFor(typeof(System.Collections.Generic.List<>))]
 	                                      public sealed class TypedEnumerableAsListsAttribute : System.Attribute, Mockolate.IParameterValueProvider<System.Collections.IEnumerable>
 	                                      {
-	                                          public System.Collections.IEnumerable ProvideValue(System.Reflection.ParameterInfo parameter) => new System.Collections.Generic.List<int>();
+	                                          public System.Collections.IEnumerable ProvideValue(Mockolate.ParameterValueContext context) => new System.Collections.Generic.List<int>();
 	                                      }
 
 	                                      [Mockolate.ProvidesValuesFor(typeof(System.Collections.Generic.List<>))]
 	                                      public sealed class TypedNumbersAsListsAttribute : System.Attribute, Mockolate.IParameterValueProvider<System.Collections.Generic.IEnumerable<int>>
 	                                      {
-	                                          public System.Collections.Generic.IEnumerable<int> ProvideValue(System.Reflection.ParameterInfo parameter) => new System.Collections.Generic.List<int>();
+	                                          public System.Collections.Generic.IEnumerable<int> ProvideValue(Mockolate.ParameterValueContext context) => new System.Collections.Generic.List<int>();
 	                                      }
 
 	                                      public sealed class NotComparable;
@@ -87,37 +87,37 @@ public sealed partial class MockDataSourceAnalyzerTests
 	                                      [Mockolate.ProvidesValuesFor(typeof(int))]
 	                                      public sealed class TypedObjectNarrowedAttribute : System.Attribute, Mockolate.IParameterValueProvider<object>
 	                                      {
-	                                          public object ProvideValue(System.Reflection.ParameterInfo parameter) => 1;
+	                                          public object ProvideValue(Mockolate.ParameterValueContext context) => 1;
 	                                      }
 
 	                                      [Mockolate.ProvidesValuesFor(typeof(int[]))]
 	                                      public sealed class NumbersAttribute : System.Attribute, Mockolate.IParameterValueProvider
 	                                      {
-	                                          public object? ProvideValue(System.Reflection.ParameterInfo parameter) => null;
+	                                          public object? ProvideValue(Mockolate.ParameterValueContext context) => null;
 	                                      }
 
 	                                      [Mockolate.ProvidesValuesFor(typeof(System.Collections.Generic.List<>))]
 	                                      public sealed class ListsAttribute : System.Attribute, Mockolate.IParameterValueProvider
 	                                      {
-	                                          public object? ProvideValue(System.Reflection.ParameterInfo parameter) => null;
+	                                          public object? ProvideValue(Mockolate.ParameterValueContext context) => null;
 	                                      }
 
 	                                      [Mockolate.ProvidesValuesFor(typeof(System.Collections.Generic.KeyValuePair<,>))]
 	                                      public sealed class PairsAttribute : System.Attribute, Mockolate.IParameterValueProvider
 	                                      {
-	                                          public object? ProvideValue(System.Reflection.ParameterInfo parameter) => null;
+	                                          public object? ProvideValue(Mockolate.ParameterValueContext context) => null;
 	                                      }
 
 	                                      [Mockolate.ProvidesValuesFor]
 	                                      public sealed class NoTypesAttribute : System.Attribute, Mockolate.IParameterValueProvider
 	                                      {
-	                                          public object? ProvideValue(System.Reflection.ParameterInfo parameter) => null;
+	                                          public object? ProvideValue(Mockolate.ParameterValueContext context) => null;
 	                                      }
 
 	                                      [Mockolate.ProvidesValuesFor(null)]
 	                                      public sealed class NullTypesAttribute : System.Attribute, Mockolate.IParameterValueProvider
 	                                      {
-	                                          public object? ProvideValue(System.Reflection.ParameterInfo parameter) => null;
+	                                          public object? ProvideValue(Mockolate.ParameterValueContext context) => null;
 	                                      }
 	                                      """;
 
@@ -130,13 +130,13 @@ public sealed partial class MockDataSourceAnalyzerTests
 	                                          {
 	                                              public interface IParameterValueProvider
 	                                              {
-	                                                  object? ProvideValue(System.Reflection.ParameterInfo parameter);
+	                                                  object? ProvideValue(Mockolate.ParameterValueContext context);
 	                                              }
 
 	                                              public interface IParameterValueProvider<out T> : IParameterValueProvider
 	                                              {
-	                                                  new T ProvideValue(System.Reflection.ParameterInfo parameter);
-	                                                  object? IParameterValueProvider.ProvideValue(System.Reflection.ParameterInfo parameter) => ProvideValue(parameter);
+	                                                  new T ProvideValue(Mockolate.ParameterValueContext context);
+	                                                  object? IParameterValueProvider.ProvideValue(Mockolate.ParameterValueContext context) => ProvideValue(context);
 	                                              }
 
 	                                              [System.AttributeUsage(System.AttributeTargets.Class)]

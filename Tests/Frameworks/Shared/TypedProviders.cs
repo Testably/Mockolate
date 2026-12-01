@@ -1,6 +1,5 @@
 #if NET8_0_OR_GREATER
 using System;
-using System.Reflection;
 
 namespace Mockolate.Frameworks.TestHelpers.Domain;
 
@@ -10,9 +9,9 @@ namespace Mockolate.Frameworks.TestHelpers.Domain;
 [AttributeUsage(AttributeTargets.Parameter)]
 public sealed class TypedDiscountAttribute(int percentage) : Attribute, IParameterValueProvider<DiscountRule>
 {
-	public DiscountRule ProvideValue(ParameterInfo parameter) => new()
+	public DiscountRule ProvideValue(ParameterValueContext context) => new()
 	{
-		ProductCode = parameter.Name!,
+		ProductCode = context.Parameter.Name!,
 		Percentage = percentage,
 	};
 }
@@ -23,6 +22,6 @@ public sealed class TypedDiscountAttribute(int percentage) : Attribute, IParamet
 [AttributeUsage(AttributeTargets.Parameter)]
 public sealed class PercentagesAttribute(params int[] percentages) : Attribute, IParameterValueProvider<int[]>
 {
-	public int[] ProvideValue(ParameterInfo parameter) => percentages;
+	public int[] ProvideValue(ParameterValueContext context) => percentages;
 }
 #endif

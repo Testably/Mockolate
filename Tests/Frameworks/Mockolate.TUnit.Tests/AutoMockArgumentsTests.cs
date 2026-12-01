@@ -1,6 +1,5 @@
 using System.Collections.Concurrent;
 using System.Linq;
-using System.Reflection;
 using System.Threading;
 using Mockolate.Integrations.TUnit;
 using Mockolate.Frameworks.TestHelpers.Domain;
@@ -545,7 +544,7 @@ public sealed partial class AutoMockArgumentsTests
 	[AttributeUsage(AttributeTargets.Parameter)]
 	internal sealed class OrderRepositoryAttribute : Attribute, IParameterValueProvider
 	{
-		public object? ProvideValue(ParameterInfo parameter) => IOrderRepository.CreateMock();
+		public object? ProvideValue(ParameterValueContext context) => IOrderRepository.CreateMock();
 	}
 
 	private static readonly ConcurrentBag<(int Percentage, string ProductCode, IChocolateStock Stock)> ValueFromCases = new();
