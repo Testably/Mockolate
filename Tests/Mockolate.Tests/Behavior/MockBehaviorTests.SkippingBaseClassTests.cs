@@ -190,6 +190,27 @@ public sealed partial class MockBehaviorTests
 			await That(sut.VirtualPropertySetterCallCount).IsEqualTo(0);
 		}
 
+		[Test]
+		public async Task SkippingBaseClass_ShouldSetSkipBaseClass()
+		{
+			MockBehavior sut = MockBehavior.Default;
+
+			MockBehavior result = sut.SkippingBaseClass();
+
+			await That(result.SkipBaseClass).IsTrue();
+		}
+
+		[Test]
+		public async Task SkippingBaseClass_WithFalse_ShouldUpdateSkipBaseClass()
+		{
+			bool initializedValue = true;
+			MockBehavior sut = MockBehavior.Default.SkippingBaseClass(initializedValue);
+
+			MockBehavior result = sut.SkippingBaseClass(false);
+
+			await That(result.SkipBaseClass).IsFalse();
+		}
+
 		public class ChocolateMachineBase
 		{
 			public int Sum { get; private set; }

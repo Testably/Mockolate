@@ -415,6 +415,25 @@ public sealed partial class SetupMethodTests
 	}
 
 	[Test]
+	public async Task WithThrowWhenNotSetup_WhenMethodWithParametersIsNotSetup_ShouldThrowMockNotSetupException()
+	{
+		IChocolateRegister sut = IChocolateRegister.CreateMock(MockBehavior.Default with
+		{
+			ThrowWhenNotSetup = true,
+		});
+
+		void Act()
+		{
+			sut.Charge(3, null);
+		}
+
+		await That(Act).Throws<MockNotSetupException>()
+			.WithMessage("""
+			             The method 'global::Mockolate.TestHelpers.IChocolateRegister.Charge(int, int?)' was invoked without prior setup.
+			             """);
+	}
+
+	[Test]
 	[Arguments(true)]
 	[Arguments(false)]
 	public async Task VoidMethod_WhenNotSetup_ShouldThrowMockNotSetupExceptionOnlyIfConfigured(

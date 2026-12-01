@@ -1,4 +1,3 @@
-using Mockolate.Exceptions;
 using Mockolate.Setup;
 using Mockolate.TestHelpers;
 using static Mockolate.Tests.MockMethods.SetupMethodTests;
@@ -139,25 +138,6 @@ public sealed partial class VerifyInvokedTests
 
 		await That(sut.Mock.Verify.SetOpen(It.IsAny<bool>(), It.IsAny<Func<bool>?>()))
 			.Exactly(numberOfInvocations);
-	}
-
-	[Test]
-	public async Task WithThrowWhenNotSetup_WhenNotSetup_ShouldThrowMockNotSetupException()
-	{
-		IChocolateRegister sut = IChocolateRegister.CreateMock(MockBehavior.Default with
-		{
-			ThrowWhenNotSetup = true,
-		});
-
-		void Act()
-		{
-			sut.Charge(3, null);
-		}
-
-		await That(Act).Throws<MockNotSetupException>()
-			.WithMessage("""
-			             The method 'global::Mockolate.TestHelpers.IChocolateRegister.Charge(int, int?)' was invoked without prior setup.
-			             """);
 	}
 
 	[Test]
