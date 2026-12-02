@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Globalization;
 using Microsoft.CodeAnalysis;
 
 namespace Mockolate.SourceGenerators.Entities;
@@ -272,7 +273,7 @@ internal record Method
 		GenericParameter[] typeParameters = genericParameters.Value.AsArray();
 		for (int position = 0; position < typeParameters.Length; position++)
 		{
-			identityName = ReplaceTypeParameter(identityName, typeParameters[position].Name, "!" + position);
+			identityName = ReplaceTypeParameter(identityName, typeParameters[position].Name, "!" + position.ToString(CultureInfo.InvariantCulture));
 		}
 
 		return identityName;
