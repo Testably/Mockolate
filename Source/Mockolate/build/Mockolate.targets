@@ -35,6 +35,10 @@
 			                           Condition="'%(ReferencePath.Filename)' == 'xunit.core' And ('%(ReferencePath.NuGetPackageVersion)' == '' Or $([MSBuild]::VersionGreaterThanOrEquals('%(ReferencePath.NuGetPackageVersion)', '2.0.0')))"/>
 			<_MockolateXunit3Reference Include="@(ReferencePath)"
 			                           Condition="'%(ReferencePath.Filename)' == 'xunit.v3.core' And ('%(ReferencePath.NuGetPackageVersion)' == '' Or $([MSBuild]::VersionGreaterThanOrEquals('%(ReferencePath.NuGetPackageVersion)', '1.0.0')))"/>
+			<!-- xUnit v3 3.0 added the label of a data row, which replaces the formatted arguments in the name of a test case.
+			     Earlier versions do not compile with it, so only a known version counts. -->
+			<_MockolateXunit3LabelReference Include="@(ReferencePath)"
+			                                Condition="'%(ReferencePath.Filename)' == 'xunit.v3.core' And '%(ReferencePath.NuGetPackageVersion)' != '' And $([MSBuild]::VersionGreaterThanOrEquals('%(ReferencePath.NuGetPackageVersion)', '3.0.0'))"/>
 			<_MockolateNUnitReference Include="@(ReferencePath)"
 			                          Condition="'%(ReferencePath.Filename)' == 'nunit.framework' And ('%(ReferencePath.NuGetPackageVersion)' == '' Or $([MSBuild]::VersionGreaterThanOrEquals('%(ReferencePath.NuGetPackageVersion)', '3.7.0')))"/>
 			<!-- MSTest v4 renamed the assembly that v1 to v3 share, so for v3 only a known version of 3.7 or later counts. -->
@@ -54,6 +58,9 @@
 		</PropertyGroup>
 		<PropertyGroup Condition="'@(_MockolateXunit3Reference)' != ''">
 			<DefineConstants>$(DefineConstants);MOCKOLATE_TEST_FRAMEWORK;MOCKOLATE_XUNIT3</DefineConstants>
+		</PropertyGroup>
+		<PropertyGroup Condition="'@(_MockolateXunit3LabelReference)' != ''">
+			<DefineConstants>$(DefineConstants);MOCKOLATE_XUNIT3_LABEL</DefineConstants>
 		</PropertyGroup>
 		<PropertyGroup Condition="'@(_MockolateNUnitReference)' != ''">
 			<DefineConstants>$(DefineConstants);MOCKOLATE_TEST_FRAMEWORK;MOCKOLATE_NUNIT</DefineConstants>

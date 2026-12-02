@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
@@ -250,14 +251,146 @@ public sealed partial class AutoMockArgumentsTests
 
 	[Theory]
 	[AutoMockArguments("Dark\n", 4)]
-	public async Task DisplayName_ShouldDescribeTheMocks(string type, int amount, IChocolateStock stock)
+	public async Task DisplayName_ShouldOnlyShowTheGivenArguments(string type, int amount, IChocolateStock stock)
 	{
 		await That(type).IsEqualTo("Dark\n");
 		await That(amount).IsEqualTo(4);
 		await That(stock.ToString()).IsEqualTo("Mockolate.Frameworks.TestHelpers.Domain.IChocolateStock mock");
 		// Runners choose whether the name starts with the class, as the default does, or only with the method, as Rider's does.
 		await That(TestContext.Current.Test?.TestDisplayName).EndsWith(
-			"DisplayName_ShouldDescribeTheMocks(type: \"Dark\\n\", amount: 4, stock: Mockolate.Frameworks.TestHelpers.Domain.IChocolateStock mock)");
+			"DisplayName_ShouldOnlyShowTheGivenArguments [type: \"Dark\\n\", amount: 4]");
+	}
+
+	[Theory]
+	[AutoMockArguments]
+	public async Task DisplayName_WithoutGivenArguments_ShouldBeTheNameOfTheTest(StockReport sut, IChocolateStock stock)
+	{
+		await That(sut).IsNotNull();
+		await That(stock).IsNotNull();
+		await That(TestContext.Current.Test?.TestDisplayName)
+			.EndsWith("DisplayName_WithoutGivenArguments_ShouldBeTheNameOfTheTest");
+	}
+
+	[Theory]
+	[AutoMockArguments(1.5, Flavor.Dark, null)]
+	public async Task DisplayName_WithGivenArgumentsAndCollections_ShouldShowThemWithTheInvariantCulture(double price,
+		Flavor flavor, string? note, [ValueFrom(nameof(Percentages))] int percentage,
+		[ValueFrom(nameof(Rules))] DiscountRule rule, PriceCalculator sut)
+	{
+		await That(price).IsEqualTo(1.5);
+		await That(note).IsNull();
+		await That(sut.Rule).IsSameAs(rule);
+		int ruleIndex = rule.ProductCode == "Dark" ? 0 : 1;
+		await That(TestContext.Current.Test?.TestDisplayName).EndsWith(
+			$"ShouldShowThemWithTheInvariantCulture [price: 1.5, flavor: {flavor}, note: null, percentage: {percentage}, rule: Rules[{ruleIndex}]]");
+	}
+
+	[Fact]
+	public async Task GetData_WithAnotherCulture_ShouldLabelTheRowsWithTheInvariantCulture()
+	{
+		MethodInfo method = typeof(AutoMockArgumentsTests).GetMethod(
+			nameof(DisplayName_WithGivenArgumentsAndCollections_ShouldShowThemWithTheInvariantCulture))!;
+		AutoMockArgumentsAttribute attribute = method.GetCustomAttribute<AutoMockArgumentsAttribute>()!;
+		await using DisposalTracker disposalTracker = new();
+		CultureInfo culture = CultureInfo.CurrentCulture;
+		IReadOnlyCollection<ITheoryDataRow> rows;
+		try
+		{
+			CultureInfo.CurrentCulture = new CultureInfo("de-DE");
+			rows = await attribute.GetData(method, disposalTracker);
+		}
+		finally
+		{
+			CultureInfo.CurrentCulture = culture;
+		}
+
+		await That(rows.Select(row => row.Label)).IsEqualTo([
+			"price: 1.5, flavor: Dark, note: null, percentage: 1, rule: Rules[0]",
+			"price: 1.5, flavor: Dark, note: null, percentage: 1, rule: Rules[1]",
+			"price: 1.5, flavor: Dark, note: null, percentage: 3, rule: Rules[0]",
+			"price: 1.5, flavor: Dark, note: null, percentage: 3, rule: Rules[1]",
+		]).InAnyOrder();
+	}
+
+	[Fact]
+	public async Task GetData_WithMoreArgumentsThanParameters_ShouldThrowMockException()
+	{
+		AutoMockArgumentsAttribute attribute = new(1, 2);
+		MethodInfo method = typeof(AutoMockArgumentsTests).GetMethod(nameof(WithInlineData_ShouldRunBoth))!;
+		await using DisposalTracker disposalTracker = new();
+
+		async Task Act()
+			=> await attribute.GetData(method, disposalTracker);
+
+		await That(Act).Throws<Mockolate.Exceptions.MockException>()
+			.WithMessage("AutoMockArguments has 2 arguments, but the test method has only 1 parameters.");
+	}
+
+	[Theory]
+	[AutoMockArguments]
+	public async Task DisplayName_WhenAGetterOfTheClassUnderTestCallsAMock_ShouldNotCallIt(StockReport sut,
+		IChocolateStock stock)
+	{
+		await That(stock.Mock.Verify.Count.Got()).Never()
+			.Because("the name of the test case does not read the properties of the class under test");
+		await That(stock.Mock.VerifyThatAllInteractionsAreVerified()).IsTrue();
+
+		stock.Mock.Setup.Count.Returns(3);
+
+		await That(sut.Available).IsEqualTo(3);
+	}
+
+	[Theory]
+	[AutoMockArguments]
+	public async Task DisplayName_WhenAGetterOfAMockedClassCallsAMock_ShouldNotCallIt(StockMonitor sut,
+		IChocolateStock stock)
+	{
+		await That(stock.Mock.Verify.Count.Got()).Never()
+			.Because("the name of the test case does not read the properties of the mocked class");
+		await That(sut.Mock.VerifyThatAllInteractionsAreVerified()).IsTrue();
+
+		stock.Mock.Setup.Count.Returns(3);
+
+		await That(sut.Available).IsEqualTo(3);
+	}
+
+	[Theory]
+	[AutoMockArguments(4, Label = "four")]
+	public async Task Label_ShouldReplaceTheArguments(int amount, IChocolateStock stock)
+	{
+		await That(amount).IsEqualTo(4);
+		await That(stock).IsNotNull();
+		await That(TestContext.Current.Test?.TestDisplayName).EndsWith("Label_ShouldReplaceTheArguments [four]");
+	}
+
+	[Theory]
+	[AutoMockArguments(4, Label = "four")]
+	public async Task Label_WithCollection_ShouldKeepTheElementOfEachTestCase(int amount,
+		[ValueFrom(nameof(Percentages))] int percentage)
+	{
+		await That(amount).IsEqualTo(4);
+		await That(TestContext.Current.Test?.TestDisplayName)
+			.EndsWith($"Label_WithCollection_ShouldKeepTheElementOfEachTestCase [four, percentage: {percentage}]")
+			.Because("the test cases of the elements need unique names");
+	}
+
+	[Theory]
+	[AutoMockArguments(4, TestDisplayName = "Buy chocolate", Label = "four")]
+	public async Task Label_WithTestDisplayName_ShouldFollowIt(int amount, IChocolateStock stock)
+	{
+		await That(amount).IsEqualTo(4);
+		await That(stock).IsNotNull();
+		await That(TestContext.Current.Test?.TestDisplayName).IsEqualTo("Buy chocolate [four]");
+	}
+
+	[Theory]
+	[AutoMockArguments(4, Label = "")]
+	public async Task Label_WhenEmpty_ShouldOnlyHideTheGivenArguments(int amount,
+		[ValueFrom(nameof(Percentages))] int percentage)
+	{
+		await That(amount).IsEqualTo(4);
+		await That(TestContext.Current.Test?.TestDisplayName)
+			.EndsWith($"Label_WhenEmpty_ShouldOnlyHideTheGivenArguments [percentage: {percentage}]");
 	}
 
 	[Theory]
@@ -284,15 +417,15 @@ public sealed partial class AutoMockArgumentsTests
 	{
 		await That(stock).IsNotNull();
 		await That(TestContext.Current.Test?.TestDisplayName)
-			.IsEqualTo("Ships an order(stock: Mockolate.Frameworks.TestHelpers.Domain.IChocolateStock mock)");
+			.IsEqualTo("Ships an order");
 	}
 
 	[Theory]
 	[AutoMockArguments(TestDisplayName = "Each percentage")]
 	public async Task TestDisplayName_WithCollection_ShouldKeepTheArgumentsOfEachTestCase(
 		[ValueFrom(nameof(Percentages))] int percentage)
-		=> await That(TestContext.Current.Test?.TestDisplayName).IsEqualTo($"Each percentage(percentage: {percentage})")
-			.Because("xUnit describes the arguments after the display name, so the test cases of the elements have unique names");
+		=> await That(TestContext.Current.Test?.TestDisplayName).IsEqualTo($"Each percentage [percentage: {percentage}]")
+			.Because("xUnit shows the label after the display name, so the test cases of the elements have unique names");
 
 	[Theory]
 	[InlineData(3)]

@@ -14,6 +14,16 @@ public sealed class StockIndicator(IChocolateStock stock)
 	public IChocolateStock Stock { get; } = stock;
 }
 
+public sealed class StockReport(IChocolateStock stock)
+{
+	public int Available => stock.Count;
+}
+
+public class StockMonitor(IChocolateStock stock)
+{
+	public virtual int Available => stock.Count;
+}
+
 public sealed class SealedOrderService(IOrderRepository repository)
 {
 	public IOrderRepository Repository { get; } = repository;

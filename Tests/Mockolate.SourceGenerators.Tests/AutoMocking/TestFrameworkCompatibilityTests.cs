@@ -91,6 +91,57 @@ public sealed partial class TestFrameworkCompatibilityTests
 	}
 
 	[Test]
+	public async Task XunitV3_Label_WithOldestVersionThatSupportsIt_ShouldCompile()
+	{
+		string[] diagnostics = Compile(["MOCKOLATE_TEST_FRAMEWORK", "MOCKOLATE_XUNIT3", "MOCKOLATE_XUNIT3_LABEL",],
+			[
+				Path.Combine("xunit.v3.extensibility.core", "3.0.0", "lib", "netstandard2.0", "xunit.v3.core.dll"),
+				Path.Combine("xunit.v3.common", "3.0.0", "lib", "netstandard2.0", "xunit.v3.common.dll"),
+			],
+			"""
+			using Mockolate.Integrations.Xunit;
+
+			namespace Compatibility
+			{
+				public class Tests
+				{
+					[global::Xunit.Theory]
+					[AutoMockArguments("Dark", Skip = "Compiled only", TestDisplayName = "Buy dark", Label = "dark")]
+					public void Buy(string type, IChocolateDispenser dispenser, [NotShared] IChocolateDispenser other) { }
+				}
+			}
+			""");
+
+		await That(diagnostics).IsEmpty();
+	}
+
+	[Test]
+	public async Task XunitV3_Label_WithVersionBeforeTheOldestThatSupportsIt_ShouldLackTheApi()
+	{
+		string[] diagnostics = Compile(["MOCKOLATE_TEST_FRAMEWORK", "MOCKOLATE_XUNIT3", "MOCKOLATE_XUNIT3_LABEL",],
+			[
+				Path.Combine("xunit.v3.extensibility.core", "2.0.3", "lib", "netstandard2.0", "xunit.v3.core.dll"),
+				Path.Combine("xunit.v3.common", "2.0.3", "lib", "netstandard2.0", "xunit.v3.common.dll"),
+			],
+			"""
+			using Mockolate.Integrations.Xunit;
+
+			namespace Compatibility
+			{
+				public class Tests
+				{
+					[global::Xunit.Theory]
+					[AutoMockArguments("Dark")]
+					public void Buy(string type, IChocolateDispenser dispenser, [NotShared] IChocolateDispenser other) { }
+				}
+			}
+			""");
+
+		await That(diagnostics).Contains(diagnostic => diagnostic.Contains("Label"))
+			.Because("Mockolate.targets only labels the test cases from xUnit v3 3.0.0, the first version with this API");
+	}
+
+	[Test]
 	public async Task XunitV2_WithOldestSupportedVersion_ShouldCompile()
 	{
 		const string portable = "portable-net45+win+wpa81+wp80+monotouch+monoandroid+Xamarin.iOS";

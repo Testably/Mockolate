@@ -640,17 +640,30 @@ internal static partial class SourceTemplates
 		                              			return null;
 		                              		}
 
-		                              #if MOCKOLATE_NUNIT || MOCKOLATE_MSTEST || MOCKOLATE_TUNIT
+		                              #if MOCKOLATE_NUNIT || MOCKOLATE_MSTEST || MOCKOLATE_TUNIT || MOCKOLATE_XUNIT3_LABEL
 		                              		/// <summary>
-		                              		///     The name of a test case. It contains the given arguments, formatted with the <paramref name="format" />, or the
-		                              		///     <paramref name="argumentsDisplayName" /> in their place, and, for a parameter whose value provider or
-		                              		///     <see cref="ValueFromParameterAttribute" /> member returns a collection, the formatted value of its element
-		                              		///     from the <paramref name="values" />, or else its index. It contains no created value, because formatting a mock
-		                              		///     would call its members before the test starts.
+		                              		///     The name of a test case: the <paramref name="name" />, followed by the
+		                              		///     <see cref="DescribeArguments">described arguments</see> in parentheses.
 		                              		/// </summary>
 		                              		public static string GetDisplayName(string name, string? argumentsDisplayName, object?[] arguments,
 		                              			global::System.Reflection.ParameterInfo?[] parameters, int[]? positions, int[]? counts,
 		                              			string?[]?[]? values = null, global::System.Func<object?, string>? format = null)
+		                              		{
+		                              			global::System.Collections.Generic.List<string> items = DescribeArguments(argumentsDisplayName, arguments, parameters,
+		                              				positions, counts, values, format);
+		                              			return items.Count == 0 ? name : $"{name}({string.Join(", ", items)})";
+		                              		}
+
+		                              		/// <summary>
+		                              		///     The arguments in the name of a test case: the given arguments, formatted with the <paramref name="format" />, or
+		                              		///     the <paramref name="argumentsDisplayName" /> in their place, and, for a parameter whose value provider or
+		                              		///     <see cref="ValueFromParameterAttribute" /> member returns a collection, the formatted value of its element
+		                              		///     from the <paramref name="values" />, or else its index. They contain no created value, because formatting a mock
+		                              		///     or a class under test would call its members before the test starts.
+		                              		/// </summary>
+		                              		public static global::System.Collections.Generic.List<string> DescribeArguments(string? argumentsDisplayName,
+		                              			object?[] arguments, global::System.Reflection.ParameterInfo?[] parameters, int[]? positions, int[]? counts,
+		                              			string?[]?[]? values, global::System.Func<object?, string>? format)
 		                              		{
 		                              			global::System.Collections.Generic.List<string> items = argumentsDisplayName is null
 		                              				? new(global::System.Array.ConvertAll(arguments, argument => format!(argument)))
@@ -688,7 +701,7 @@ internal static partial class SourceTemplates
 		                              				items.Add($"{parameters[index]!.Name}: {source}[{positions[index]}]");
 		                              			}
 
-		                              			return items.Count == 0 ? name : $"{name}({string.Join(", ", items)})";
+		                              			return items;
 		                              		}
 
 		                              		/// <summary>
@@ -726,6 +739,79 @@ internal static partial class SourceTemplates
 		                              			}
 
 		                              			return values;
+		                              		}
+		                              #endif
+
+		                              #if MOCKOLATE_MSTEST || MOCKOLATE_XUNIT3_LABEL
+		                              		/// <summary>
+		                              		///     Formats the <paramref name="value" /> like MSTest 4 formats an argument of a <c>[DataRow]</c> in its name, but
+		                              		///     independent of the current culture.
+		                              		/// </summary>
+		                              		public static string FormatValue(object? value)
+		                              		{
+		                              			switch (value)
+		                              			{
+		                              				case null:
+		                              					return "null";
+		                              				case string text:
+		                              					return $"\"{Escape(text, '"')}\"";
+		                              				case char character:
+		                              					return $"'{Escape(character.ToString(), '\'')}'";
+		                              				case global::System.Array array:
+		                              					string[] items = new string[array.Length];
+		                              					for (int index = 0; index < items.Length; index++)
+		                              					{
+		                              						items[index] = FormatValue(array.GetValue(index));
+		                              					}
+
+		                              					return $"[{string.Join(",", items)}]";
+		                              				case global::System.IFormattable formattable:
+		                              					return formattable.ToString(null, global::System.Globalization.CultureInfo.InvariantCulture);
+		                              				default:
+		                              					return value.ToString() ?? "";
+		                              			}
+		                              		}
+
+		                              		/// <summary>
+		                              		///     Escapes the <paramref name="text" /> like MSTest 4, which keeps only the surrogates that form a pair.
+		                              		/// </summary>
+		                              		private static string Escape(string text, char quote)
+		                              		{
+		                              			global::System.Text.StringBuilder builder = new global::System.Text.StringBuilder(text.Length);
+		                              			for (int index = 0; index < text.Length; index++)
+		                              			{
+		                              				char character = text[index];
+		                              				char escape = character switch
+		                              				{
+		                              					'\0' => '0',
+		                              					'\a' => 'a',
+		                              					'\b' => 'b',
+		                              					'\f' => 'f',
+		                              					'\n' => 'n',
+		                              					'\r' => 'r',
+		                              					'\t' => 't',
+		                              					'\v' => 'v',
+		                              					'\\' => '\\',
+		                              					_ when character == quote => quote,
+		                              					_ => '\0',
+		                              				};
+		                              				if (escape != '\0')
+		                              				{
+		                              					builder.Append('\\').Append(escape);
+		                              				}
+		                              				else if (char.IsControl(character) || (int)character is 0x2028 or 0x2029 ||
+		                              				         (char.IsHighSurrogate(character) && !char.IsSurrogatePair(text, index)) ||
+		                              				         (char.IsLowSurrogate(character) && (index == 0 || !char.IsSurrogatePair(text, index - 1))))
+		                              				{
+		                              					builder.Append("\\u").Append(((int)character).ToString("X4", global::System.Globalization.CultureInfo.InvariantCulture));
+		                              				}
+		                              				else
+		                              				{
+		                              					builder.Append(character);
+		                              				}
+		                              			}
+
+		                              			return builder.ToString();
 		                              		}
 		                              #endif
 
