@@ -11,6 +11,19 @@ internal readonly record struct MethodParameter
 		Type = Type.From(parameterSymbol.Type);
 		Name = Helpers.EscapeIfKeyword(parameterSymbol.Name);
 		RefKind = parameterSymbol.RefKind;
+		// A public attribute is the one of the framework or of a polyfill package, which the generated code can name.
+		IsUnscopedRef = RefKind != RefKind.None && parameterSymbol.GetAttributes().Any(attribute => attribute.AttributeClass is
+		{
+			Name: "UnscopedRefAttribute", DeclaredAccessibility: Accessibility.Public,
+			ContainingNamespace:
+			{
+				Name: "CodeAnalysis",
+				ContainingNamespace:
+				{
+					Name: "Diagnostics", ContainingNamespace: { Name: "System", ContainingNamespace.IsGlobalNamespace: true, },
+				},
+			},
+		});
 		IsNullableAnnotated = parameterSymbol.NullableAnnotation == NullableAnnotation.Annotated &&
 		                      !parameterSymbol.Type.IsValueType;
 		IsParams = parameterSymbol.IsParams;
@@ -51,6 +64,12 @@ internal readonly record struct MethodParameter
 	public Type Type { get; }
 	public string Name { get; }
 	public RefKind RefKind { get; }
+
+	/// <summary>
+	///     Whether the parameter is passed by reference and marked with a public <c>[UnscopedRef]</c>, which a mock
+	///     constructor repeats to pass the parameter on to the base constructor.
+	/// </summary>
+	public bool IsUnscopedRef { get; }
 
 	internal static MethodParameter From(IParameterSymbol symbol)
 	{

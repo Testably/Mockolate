@@ -469,11 +469,8 @@ hasProtectedEvents: false /* Interfaces cannot have protected events */,
 			}
 
 			sb.Append("\t\t}").AppendLine();
-			int constructorIndex = 0;
-			foreach (EquatableArray<MethodParameter> constructorParameters in constructors.Value
-				         .Select(constructor => constructor.Parameters))
+			foreach ((int constructorIndex, EquatableArray<MethodParameter> constructorParameters) in GetConstructorsInMatchingOrder(constructors.Value))
 			{
-				constructorIndex++;
 				// A ref struct cannot be passed in the object array of constructor parameters.
 				if (constructorParameters.Any(parameter => parameter.Type.IsRefStruct))
 				{
@@ -512,9 +509,10 @@ hasProtectedEvents: false /* Interfaces cannot have protected events */,
 				sb.Append(')').AppendLine();
 				sb.Append("\t\t{").AppendLine();
 				sb.Append("\t\t\tvalue = new global::Mockolate.Mock.").Append(fileName).Append("(mock.MockRegistry");
-				for (int j = 1; j <= constructorParameters.Count; j++)
+				int argumentIndex = 0;
+				foreach (MethodParameter parameter in constructorParameters)
 				{
-					sb.Append(", ").Append('c').Append(constructorIndex).Append('p').Append(j);
+					sb.Append(", ").Append(GetConstructorModifier(parameter)).Append('c').Append(constructorIndex).Append('p').Append(++argumentIndex);
 				}
 
 				sb.Append(");").AppendLine();

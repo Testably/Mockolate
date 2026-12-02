@@ -1117,8 +1117,8 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			}
 			else if (@class is MockClass { ConstructorWithDependencies: { } constructorWithDependencies, ConstructorDependencies: { } dependencies, })
 			{
-				string arguments = AppendConstructorDependencies(sb, "\t\t\t\t",
-					constructors.Value.AsArray()[constructorWithDependencies], dependencies, @class.DisplayString);
+				Method constructor = constructors.Value.AsArray()[constructorWithDependencies];
+				string arguments = AppendConstructorDependencies(sb, "\t\t\t\t", constructor, dependencies, @class.DisplayString);
 				sb.Append("\t\t\t\tmockRegistry = new global::Mockolate.Internals.MockRegistry(mockRegistry, new object?[] { ").Append(arguments).Append(", });").AppendLine();
 				sb.Append("\t\t\t\tglobal::Mockolate.Mock.").Append(name).Append(".MockRegistryProvider.Value = mockRegistry;").AppendLine();
 				sb.Append("\t\t\t\tglobal::Mockolate.MockExtensionsFor").Append(name).Append(".MockSetup? setupTarget = null;").AppendLine();
@@ -1127,7 +1127,10 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 				sb.Append("\t\t\t\t\tsetupTarget ??= new(mockRegistry);").AppendLine();
 				sb.Append("\t\t\t\t\tsetup.Invoke(setupTarget);").AppendLine();
 				sb.Append("\t\t\t\t}").AppendLine();
-				sb.Append("\t\t\t\treturn new global::Mockolate.Mock.").Append(name).Append("(mockRegistry, ").Append(arguments).Append(");").AppendLine();
+				sb.Append("\t\t\t\treturn new global::Mockolate.Mock.").Append(name).Append("(mockRegistry, ")
+					.Append(string.Join(", ", constructor.Parameters.Select((parameter, index) =>
+						FormattableString.Invariant($"{GetConstructorModifier(parameter)}d{index + 1}"))))
+					.Append(");").AppendLine();
 			}
 			else
 			{
@@ -1135,12 +1138,10 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			}
 
 			sb.Append("\t\t\t}").AppendLine();
-			int constructorIndex = 0;
 			bool useTryCast = false;
 			bool useTryCastWithDefaultValue = false;
-			foreach (EquatableArray<MethodParameter> constructorParameters in constructors.Value.Select(constructor => constructor.Parameters))
+			foreach ((int constructorIndex, EquatableArray<MethodParameter> constructorParameters) in GetConstructorsInMatchingOrder(constructors.Value))
 			{
-				constructorIndex++;
 				// A ref struct cannot be passed in the object array of constructor parameters.
 				if (constructorParameters.Any(parameter => parameter.Type.IsRefStruct))
 				{
@@ -1183,9 +1184,10 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 				sb.Append("\t\t\t\t\tsetup.Invoke(setupTarget);").AppendLine();
 				sb.Append("\t\t\t\t}").AppendLine();
 				sb.Append("\t\t\t\treturn new global::Mockolate.Mock.").Append(name).Append("(mockRegistry");
-				for (int i = 1; i <= constructorParameters.Count; i++)
+				int argumentIndex = 0;
+				foreach (MethodParameter parameter in constructorParameters)
 				{
-					sb.Append(", ").Append('c').Append(constructorIndex).Append('p').Append(i);
+					sb.Append(", ").Append(GetConstructorModifier(parameter)).Append('c').Append(constructorIndex).Append('p').Append(++argumentIndex);
 				}
 
 				sb.Append(");").AppendLine();
@@ -1661,9 +1663,69 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 	/// <summary>
 	///     The arguments of a constructor whose parameters can all be boxed into an <see langword="object" />.
 	/// </summary>
+	/// <remarks>
+	///     They are recorded after the base constructor ran, so a <see langword="ref" /> or <see langword="out" />
+	///     argument is recorded with the value that the base constructor assigned.
+	/// </remarks>
 	private static bool CanRecordConstructorArguments(Method constructor)
 		=> constructor.Parameters.Count > 0 &&
-		   constructor.Parameters.All(parameter => !parameter.Type.IsRefStruct && parameter.RefKind != RefKind.Out);
+		   constructor.Parameters.All(parameter => !parameter.Type.IsRefStruct);
+
+	/// <summary>
+	///     The modifier with which a constructor of the mock declares the <paramref name="parameter" /> and passes it on
+	///     to the base constructor, and with which the generated code passes a local variable to the mock.
+	/// </summary>
+	/// <remarks>
+	///     A <see langword="ref readonly" /> parameter is declared as <see langword="in" />, which takes the same
+	///     arguments and may have a default value without a warning.
+	/// </remarks>
+	private static string GetConstructorModifier(MethodParameter parameter)
+		=> parameter.RefKind.GetString(replaceRefReadonlyWithIn: true);
+
+	/// <summary>
+	///     The parameters of the <paramref name="constructors" /> with their one-based index, in the order in which the
+	///     generated code matches them with the object array of constructor parameters.
+	/// </summary>
+	/// <remarks>
+	///     The first match wins, in the declared order. Only a constructor that takes every parameter by value moves
+	///     before one that differs from it in nothing but a modifier, because C# prefers it for arguments without
+	///     modifier.
+	/// </remarks>
+	private static List<(int Index, EquatableArray<MethodParameter> Parameters)> GetConstructorsInMatchingOrder(
+		EquatableArray<Method> constructors)
+	{
+		List<(int Index, EquatableArray<MethodParameter> Parameters)> ordered = constructors
+			.Select((constructor, index) => (index + 1, constructor.Parameters))
+			.ToList();
+		for (int i = 1; i < ordered.Count; i++)
+		{
+			(int Index, EquatableArray<MethodParameter> Parameters) current = ordered[i];
+			if (current.Parameters.Any(parameter => parameter.RefKind != RefKind.None))
+			{
+				continue;
+			}
+
+			int twin = ordered.FindIndex(0, i, other => other.Parameters.Select(parameter => parameter.Type.IdentityName)
+				.SequenceEqual(current.Parameters.Select(parameter => parameter.Type.IdentityName)));
+			if (twin >= 0)
+			{
+				ordered.RemoveAt(i);
+				ordered.Insert(twin, current);
+			}
+		}
+
+		return ordered;
+	}
+
+	/// <summary>
+	///     The separator before the <paramref name="parameter" /> in the declaration of a mock constructor, with the
+	///     <c>[UnscopedRef]</c> attribute when a ref struct parameter of the <paramref name="constructor" /> could
+	///     capture the reference.
+	/// </summary>
+	private static string GetConstructorParameterSeparator(Method constructor, MethodParameter parameter)
+		=> parameter.IsUnscopedRef && constructor.Parameters.Any(other => other.Type.IsRefStruct)
+			? ", [global::System.Diagnostics.CodeAnalysis.UnscopedRef] "
+			: ", ";
 
 	/// <summary>
 	///     The names of the generated field that records the arguments of the constructors and of the static field that
@@ -1724,13 +1786,13 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		sb.Append("\t\tpublic ").Append(name).Append("(global::Mockolate.Internals.MockRegistry ").Append(mockRegistry);
 		foreach (MethodParameter parameter in constructor.Parameters)
 		{
-			sb.Append(", ");
+			sb.Append(GetConstructorParameterSeparator(constructor, parameter));
 			if (parameter.IsParams)
 			{
 				sb.Append("params ");
 			}
 
-			sb.Append(parameter.Type.Fullname).Append(' ').Append(parameter.Name);
+			sb.Append(GetConstructorModifier(parameter)).Append(parameter.Type.Fullname).Append(' ').Append(parameter.Name);
 			if (parameter.HasExplicitDefaultValue)
 			{
 				sb.Append(" = ").Append(parameter.ExplicitDefaultValue);
@@ -1747,7 +1809,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 				sb.Append(", ");
 			}
 
-			sb.Append(parameter.Name);
+			sb.Append(GetConstructorModifier(parameter)).Append(parameter.Name);
 		}
 
 		sb.Append(')').AppendLine();
@@ -1832,13 +1894,13 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		sb.Append("\t\tpublic ").Append(name).Append("(global::Mockolate.MockBehavior ").Append(behavior);
 		foreach (MethodParameter parameter in constructor.Parameters)
 		{
-			sb.Append(", ");
+			sb.Append(GetConstructorParameterSeparator(constructor, parameter));
 			if (parameter.IsParams)
 			{
 				sb.Append("params ");
 			}
 
-			sb.Append(parameter.Type.Fullname).Append(' ').Append(parameter.Name);
+			sb.Append(GetConstructorModifier(parameter)).Append(parameter.Type.Fullname).Append(' ').Append(parameter.Name);
 			if (parameter.HasExplicitDefaultValue)
 			{
 				sb.Append(" = ").Append(parameter.ExplicitDefaultValue);
@@ -1849,7 +1911,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		sb.Append("\t\t\t: this(MockolateCreateRegistryFromBehavior(").Append(behavior).Append(')');
 		foreach (MethodParameter parameter in constructor.Parameters)
 		{
-			sb.Append(", ").Append(parameter.Name);
+			sb.Append(", ").Append(GetConstructorModifier(parameter)).Append(parameter.Name);
 		}
 
 		sb.Append(')').AppendLine();
@@ -7735,7 +7797,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			string name = FormattableString.Invariant($"c{constructorIndex + 1}p{++parameterIndex}");
 			sb.Append(indent).Append(parameter.Type.Fullname).Append(' ').Append(name).Append(" = ")
 				.Append(parameter.IsParams ? "[]" : parameter.ExplicitDefaultValue).Append(';').AppendLine();
-			arguments.Append(", ").Append(name);
+			arguments.Append(", ").Append(GetConstructorModifier(parameter)).Append(name);
 		}
 
 		return arguments.ToString();
