@@ -449,6 +449,15 @@ public sealed partial class AutoMockArgumentsTests
 
 	[Test]
 	[AutoMockArguments]
+	public async Task ValueFrom_WithCollectionsOfTheirOwnType_ShouldPassTheCollections(
+		[ValueFrom(nameof(Boxes))] ChocolateBox box, [ValueFrom(nameof(Pralines))] Praline praline)
+	{
+		await That(box.Count()).IsEqualTo(2);
+		await That(((PralineBox)praline).Count()).IsEqualTo(3);
+	}
+
+	[Test]
+	[AutoMockArguments]
 	public async Task ValueProvider_WithCollection_ShouldRunOneTestCaseForEachElement([OneOf(2, 4)] int retries,
 		OptionalArgumentsService sut, IOrderRepository repository)
 	{
@@ -559,6 +568,10 @@ public sealed partial class AutoMockArgumentsTests
 		new() { ProductCode = "Dark", Percentage = 10m, },
 		new() { ProductCode = "Milk", Percentage = 20m, },
 	];
+
+	private static GiftBox Boxes => new(new ChocolateBox(), new ChocolateBox());
+
+	private static PralineBox Pralines => new(new Praline(), new Praline(), new Praline());
 
 	private static string[] Codes => ["Dark", "Milk",];
 

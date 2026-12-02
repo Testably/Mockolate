@@ -122,6 +122,65 @@ public sealed partial class MockDataSourceAnalyzerTests
 	                                      """;
 
 	/// <summary>
+	///     Collections of their own type or of one of their base types or interfaces, like the <c>JToken</c> and
+	///     <c>JArray</c> of Newtonsoft.Json or the <c>JsonNode</c> and <c>JsonArray</c> of System.Text.Json.
+	/// </summary>
+	private const string SelfCollections = """
+	                                       public class Node : IEnumerable<Node>
+	                                       {
+	                                           public IEnumerator<Node> GetEnumerator() => null!;
+	                                           System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => null!;
+	                                       }
+
+	                                       public sealed class NodeArray : Node;
+
+	                                       public sealed class Bundle : Node, IEnumerable<KeyValuePair<string, Node>>
+	                                       {
+	                                           public new IEnumerator<KeyValuePair<string, Node>> GetEnumerator() => null!;
+	                                       }
+
+	                                       public abstract class Value;
+
+	                                       public sealed class ValueArray : Value, IEnumerable<Value?>
+	                                       {
+	                                           public IEnumerator<Value?> GetEnumerator() => null!;
+	                                           System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => null!;
+	                                       }
+
+	                                       public class Entry : List<string>;
+
+	                                       public sealed class EntryList : Entry, IEnumerable<Entry>
+	                                       {
+	                                           public new IEnumerator<Entry> GetEnumerator() => null!;
+	                                       }
+
+	                                       public sealed class Disposables : List<System.IDisposable>, System.IDisposable
+	                                       {
+	                                           public void Dispose() { }
+	                                       }
+
+	                                       public interface IItem : IEnumerable<IItem>;
+
+	                                       public sealed class Folder : IItem
+	                                       {
+	                                           public IEnumerator<IItem> GetEnumerator() => null!;
+	                                           System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => null!;
+	                                       }
+
+	                                       public sealed class Tree<T> : IEnumerable<Tree<T>>
+	                                       {
+	                                           public IEnumerator<Tree<T>> GetEnumerator() => null!;
+	                                           System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => null!;
+	                                       }
+
+	                                       public struct Cell : IEnumerable<Cell>
+	                                       {
+	                                           public IEnumerator<Cell> GetEnumerator() => null!;
+	                                           System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => null!;
+	                                       }
+	                                       """;
+
+	/// <summary>
 	///     Declared in the source, because the referenced Mockolate assembly binds <c>typeof</c> arguments to another
 	///     <c>System.Type</c> in the test compilation.
 	/// </summary>
@@ -1373,6 +1432,186 @@ public sealed partial class MockDataSourceAnalyzerTests
 
 			  {{ValueProviderTypes}}
 			  """
+		);
+
+	[Test]
+	public async Task WhenValueCollectionIsDeclaredAsACollectionOfItsOwnType_ShouldNotBeFlagged() => await Verifier
+		.VerifyAnalyzerAsync(
+			$$"""
+			  #nullable enable
+			  namespace MyCode
+			  {
+			      using System.Collections.Generic;
+			      using Mockolate.Integrations;
+
+			      {{SelfCollections}}
+
+			      public sealed class TypedNodeAttribute : System.Attribute, Mockolate.IParameterValueProvider<Node>
+			      {
+			          public Node ProvideValue(Mockolate.ParameterValueContext context) => new();
+			      }
+
+			      public sealed class TypedNodeArrayAttribute : System.Attribute, Mockolate.IParameterValueProvider<NodeArray>
+			      {
+			          public NodeArray ProvideValue(Mockolate.ParameterValueContext context) => new();
+			      }
+
+			      public sealed class TypedCellAttribute : System.Attribute, Mockolate.IParameterValueProvider<Cell?>
+			      {
+			          public Cell? ProvideValue(Mockolate.ParameterValueContext context) => null;
+			      }
+
+			      [Mockolate.ProvidesValuesFor(typeof(Node), typeof(ValueArray))]
+			      public sealed class NodesAttribute : System.Attribute, Mockolate.IParameterValueProvider
+			      {
+			          public object? ProvideValue(Mockolate.ParameterValueContext context) => null;
+			      }
+
+			      [Mockolate.ProvidesValuesFor(typeof(Tree<>))]
+			      public sealed class TreesAttribute : System.Attribute, Mockolate.IParameterValueProvider
+			      {
+			          public object? ProvideValue(Mockolate.ParameterValueContext context) => null;
+			      }
+
+			      public class Tests
+			      {
+			          [Data]
+			          public void ValueFrom([ValueFrom(nameof(Root))] Node a, [ValueFrom(nameof(Nodes))] Node b,
+			              [ValueFrom(nameof(Values))] Value c, [ValueFrom(nameof(Root))] object d,
+			              [ValueFrom(nameof(Nodes))] IEnumerable<Node> e, [ValueFrom(nameof(Item))] IItem f,
+			              [ValueFrom(nameof(Folder))] IItem g, [ValueFrom(nameof(Numbers))] Tree<int> h,
+			              [ValueFrom(nameof(Numbers))] object i, [ValueFrom(nameof(Cell))] Cell j,
+			              [ValueFrom(nameof(Cell))] System.ValueType k, [ValueFrom(nameof(Values))] Value? l,
+			              [ValueFrom(nameof(Bundle))] object m, [ValueFrom(nameof(Bundle))] KeyValuePair<string, Node> n,
+			              [ValueFrom(nameof(Entries))] Entry o, [ValueFrom(nameof(Disposables))] System.IDisposable p) { }
+
+			          [Data]
+			          public void Provider([TypedNode] Node a, [TypedNode] object b, [TypedNodeArray] Node c,
+			              [TypedNodeArray] IEnumerable<Node> d, [TypedCell] object e, [TypedCell] Cell? f, [Nodes] Node g,
+			              [Nodes] object h, [Nodes] Value i, [Trees] object j, [Trees] System.Collections.IEnumerable k) { }
+
+			          [Data]
+			          public void Generic<T>([ValueFrom(nameof(Root))] T a, [ValueFrom(nameof(Nodes))] IEnumerable<T> b,
+			              [TypedNode] T c, [Nodes] T d, [Trees] T e) { }
+
+			          private static Node Root => new();
+			          private static NodeArray Nodes => new();
+			          private static ValueArray Values => new();
+			          private static IItem Item => new Folder();
+			          private static Folder Folder => new();
+			          private static Tree<int> Numbers => new();
+			          private static Cell Cell => default;
+			          private static Bundle Bundle => new();
+			          private static EntryList Entries => new();
+			          private static Disposables Disposables => new();
+			      }
+
+			      {{DataAttribute}}
+			  }
+
+			  {{Markers}}
+
+			  {{ValueProviderTypes}}
+			  """
+		);
+
+	[Test]
+	public async Task WhenValueCollectionOnlyFitsItsElementsByATypeArgumentOrAsObject_ShouldBeFlagged() => await Verifier
+		.VerifyAnalyzerAsync(
+			$$"""
+			  #nullable enable
+			  namespace MyCode
+			  {
+			      using System.Collections;
+			      using System.Collections.Generic;
+			      using Mockolate.Integrations;
+
+			      {{SelfCollections}}
+
+			      public sealed class Objects : List<object>;
+
+			      public sealed class DynamicList : List<dynamic>;
+
+			      public sealed class RowSet : List<IEnumerable<object>>;
+
+			      public sealed class Batches : List<IEnumerable>;
+
+			      public sealed class Wrapper<T> : List<T>, System.IDisposable
+			      {
+			          public void Dispose() { }
+			      }
+
+			      public interface IVariant<out T> : IEnumerable<IVariant<object>> where T : class;
+
+			      public sealed class TypedListsAsObjectsAttribute : System.Attribute, Mockolate.IParameterValueProvider<List<object>>
+			      {
+			          public List<object> ProvideValue(Mockolate.ParameterValueContext context) => [];
+			      }
+
+			      public sealed class TypedNodeArraysAttribute : System.Attribute, Mockolate.IParameterValueProvider<Node[]>
+			      {
+			          public Node[] ProvideValue(Mockolate.ParameterValueContext context) => [];
+			      }
+
+			      public class Tests
+			      {
+			          [Data]
+			          public void ValueFrom([ValueFrom(nameof(Numbers))] object {|#0:a|},
+			              [ValueFrom(nameof(ObjectList))] object {|#1:b|}, [ValueFrom(nameof(Rows))] object[] {|#2:c|},
+			              [ValueFrom(nameof(Enumerables))] IEnumerable {|#3:d|}, [ValueFrom(nameof(Objects))] object {|#4:e|},
+			              [ValueFrom(nameof(Sequences))] IEnumerable<object> {|#5:f|},
+			              [ValueFrom(nameof(NodeArrays))] object {|#6:g|}, [ValueFrom(nameof(NodeArrays))] IEnumerable<Node> {|#7:h|},
+			              [ValueFrom(nameof(Dynamics))] object {|#8:i|}, [ValueFrom(nameof(RowSets))] IEnumerable<object> {|#11:j|},
+			              [ValueFrom(nameof(Batches))] IEnumerable {|#12:k|},
+			              [ValueFrom(nameof(Wrappers))] System.IDisposable {|#13:l|},
+			              [ValueFrom(nameof(Variants))] object {|#14:m|}) { }
+
+			          [Data]
+			          public void Provider([TypedListsAsObjects] object {|#9:a|}, [TypedNodeArrays] object {|#10:b|}) { }
+
+			          private static int[] Numbers => [];
+			          private static List<object> ObjectList => [];
+			          private static object[][] Rows => [];
+			          private static List<IEnumerable> Enumerables => [];
+			          private static Objects Objects => [];
+			          private static IEnumerable<IEnumerable<object>> Sequences => [];
+			          private static Node[] NodeArrays => [];
+			          private static DynamicList Dynamics => [];
+			          private static RowSet RowSets => [];
+			          private static Batches Batches => [];
+			          private static Wrapper<System.IDisposable> Wrappers => [];
+			          private static IVariant<string> Variants => null!;
+			      }
+
+			      {{DataAttribute}}
+			  }
+
+			  {{Markers}}
+
+			  {{ValueProviderTypes}}
+			  """,
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(0).WithArguments("a", "int[]"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(1)
+				.WithArguments("b", "System.Collections.Generic.List<object>"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(2).WithArguments("c", "object[][]"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(3)
+				.WithArguments("d", "System.Collections.Generic.List<System.Collections.IEnumerable>"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(4).WithArguments("e", "MyCode.Objects"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(5)
+				.WithArguments("f", "System.Collections.Generic.IEnumerable<System.Collections.Generic.IEnumerable<object>>"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(6).WithArguments("g", "MyCode.Node[]"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(7).WithArguments("h", "MyCode.Node[]"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(8)
+				.WithArguments("i", "MyCode.DynamicList"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(9)
+				.WithArguments("a", "System.Collections.Generic.List<object>"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(10).WithArguments("b", "MyCode.Node[]"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(11).WithArguments("j", "MyCode.RowSet"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(12).WithArguments("k", "MyCode.Batches"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(13)
+				.WithArguments("l", "MyCode.Wrapper<System.IDisposable>"),
+			Verifier.Diagnostic(MockDataSourceAnalyzer.AmbiguousValueCollectionRule).WithLocation(14)
+				.WithArguments("m", "MyCode.IVariant<string>")
 		);
 
 	[Test]

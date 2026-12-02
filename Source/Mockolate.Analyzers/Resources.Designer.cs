@@ -771,7 +771,7 @@ namespace Mockolate.Analyzers {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to A [ValueFrom] member or a value provider that returns a collection runs a test case for each element when the parameter cannot take the collection itself. A parameter that could take both the collection and its elements, such as an object parameter or a parameter of a type parameter of a generic test method for an int[], is ambiguous. Declare it as the collection type to take the whole collection in one test case, or as the element type to run a test case for each element. A parameter that can take a string always takes it as a whole..
+        ///   Looks up a localized string similar to A [ValueFrom] member or a value provider that returns a collection runs a test case for each element when the parameter cannot take the collection itself. A parameter that could take both the collection and its elements, such as an object parameter or a parameter of a type parameter of a generic test method for an int[], is ambiguous. Declare it as the collection type to take the whole collection in one test case, or as the element type to run a test case for each element. A parameter that can take a string always takes it as a whole, and so does a parameter that can take a collection that is declared as a collection of its own type or of one of its base types or interfaces..
         /// </summary>
         internal static string Mockolate0016Description {
             get {

@@ -71,6 +71,12 @@ public static class ParameterValueCounter
 	///     The elements of the <paramref name="value" />, or <see langword="null" /> when it is no collection that the
 	///     <paramref name="parameter" /> cannot take.
 	/// </summary>
+	/// <remarks>
+	///     A parameter that can take the value always gets it as a whole. This includes a collection of its own type or
+	///     of one of its base types or interfaces, such as a tree node that enumerates its child nodes, for every parameter
+	///     of that element type or of a base type of it, because it can take the collection too. The Mockolate0016
+	///     analyzer relies on it and does not report such a collection as ambiguous.
+	/// </remarks>
 	public static object?[]? GetElements(object? value, ParameterInfo parameter)
 	{
 		if (value is not IEnumerable collection || parameter.ParameterType.IsInstanceOfType(value))

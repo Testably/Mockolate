@@ -276,7 +276,8 @@ isEnabledByDefault: true,
 	/// <remarks>
 	///     A <see langword="string" /> is always taken as a whole. A parameter that contains a type parameter of the test
 	///     class is not reported, because the runtime decides with the constructed class. An open generic type such as
-	///     <c>List&lt;&gt;</c> has elements of any type.
+	///     <c>List&lt;&gt;</c> has elements of any type. A collection of its own type is always taken as a whole, see
+	///     <see cref="IsCollectionOfItself" />.
 	/// </remarks>
 	private static bool IsAmbiguousCollection(ITypeSymbol type, ITypeSymbol parameterType, Compilation compilation)
 	{
@@ -287,10 +288,40 @@ isEnabledByDefault: true,
 
 		return type.SpecialType != SpecialType.System_String &&
 		       !ContainsTypeParameter(parameterType, TypeParameterKind.Type) &&
+		       !IsCollectionOfItself(type, compilation) &&
 		       (GetElementTypes(type) ?? [compilation.ObjectType,]) is { Length: > 0, } elementTypes &&
 		       MayTake(parameterType, type, compilation) &&
 		       elementTypes.Any(elementType => MayTake(parameterType, elementType, compilation));
 	}
+
+	/// <summary>
+	///     Whether the <paramref name="type" /> is declared as a collection of itself or of one of its base types or
+	///     interfaces, such as a tree node that enumerates its child nodes, or a <c>JsonArray</c>, which is a
+	///     <c>JsonNode</c> and a collection of <c>JsonNode</c>.
+	/// </summary>
+	/// <remarks>
+	///     Such a collection is itself a value of that element type, so there is no other reading to choose: the runtime
+	///     gives a parameter that can take the collection the whole value (<c>AutoMockRow.IsCollection</c> and
+	///     <c>ParameterValueCounter.GetElements</c>). Here the declaration decides, so that a <c>List&lt;object&gt;</c> or
+	///     an <c>object[][]</c>, which only fit their elements through a type argument or the array covariance, stay
+	///     ambiguous. So do a collection of <see langword="object" />, which every type is, and a collection of a
+	///     collection interface that it only implements because it is a collection, such as a class that derives from
+	///     <c>List&lt;IEnumerable&gt;</c>: an interface only counts when it is no collection or a collection of itself. A generic type counts by its definition, so that a collection of another
+	///     constructed type of itself, such as an <c>I&lt;out T&gt; : IEnumerable&lt;I&lt;object&gt;&gt;</c>, stays ambiguous;
+	///     following it would also never end.
+	/// </remarks>
+	private static bool IsCollectionOfItself(ITypeSymbol type, Compilation compilation)
+		=> type.OriginalDefinition is INamedTypeSymbol definition &&
+		   GetElementTypes(definition) is { } elementTypes &&
+		   elementTypes.Any(elementType => elementType.SpecialType != SpecialType.System_Object &&
+		                                   elementType.TypeKind != TypeKind.Dynamic &&
+		                                   IsAssignable(definition, elementType, compilation) &&
+		                                   (SymbolEqualityComparer.Default.Equals(elementType, definition) ||
+		                                    GetBaseTypes(definition).Contains(elementType, SymbolEqualityComparer.Default) ||
+		                                    GetElementTypes(elementType) is { Length: 0, } ||
+		                                    (!SymbolEqualityComparer.Default.Equals(elementType.OriginalDefinition,
+			                                     definition) &&
+		                                     IsCollectionOfItself(elementType, compilation))));
 
 	/// <summary>
 	///     Whether the <paramref name="parameterType" /> may take a value of the <paramref name="type" /> for some type
