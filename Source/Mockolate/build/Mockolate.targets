@@ -1,5 +1,24 @@
 <Project>
 
+	<!-- The compiler reads the visible properties from a generated .editorconfig, in which a ';' or '#' starts a
+	     comment and a value ends at the line break. The ';'-separated lists are therefore passed to the source
+	     generator ','-separated in properties of their own. They are derived in a target, so that they also see a
+	     value from Directory.Build.targets, which is imported after this file. -->
+	<ItemGroup>
+		<CompilerVisibleProperty Include="_MockolateUnionAttributePolyfills"/>
+		<CompilerVisibleProperty Include="_MockolateAutoMockingExcludedNamespaces"/>
+		<CompilerVisibleProperty Include="_MockolateAutoMockingIncludedNamespaces"/>
+	</ItemGroup>
+
+	<Target Name="MockolatePrepareCompilerVisibleLists"
+	        BeforeTargets="GenerateMSBuildEditorConfigFileCore">
+		<PropertyGroup>
+			<_MockolateUnionAttributePolyfills>$([System.Text.RegularExpressions.Regex]::Replace($(MockolateUnionAttributePolyfills), '[;#\s]+', ','))</_MockolateUnionAttributePolyfills>
+			<_MockolateAutoMockingExcludedNamespaces>$([System.Text.RegularExpressions.Regex]::Replace($(MockolateAutoMockingExcludedNamespaces), '[;#\s]+', ','))</_MockolateAutoMockingExcludedNamespaces>
+			<_MockolateAutoMockingIncludedNamespaces>$([System.Text.RegularExpressions.Regex]::Replace($(MockolateAutoMockingIncludedNamespaces), '[;#\s]+', ','))</_MockolateAutoMockingIncludedNamespaces>
+		</PropertyGroup>
+	</Target>
+
 	<!-- Generates the AutoMockArguments attribute for the test frameworks that the project references. The source
 	     generator cannot decide this itself: TUnit only sees an attribute that is emitted before the compilation is
 	     available. Set MockolateTestFrameworkIntegration to false to skip it. The target runs before the compile

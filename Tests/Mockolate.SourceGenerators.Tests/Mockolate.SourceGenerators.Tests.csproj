@@ -30,6 +30,11 @@
 			<_Parameter1>NuGetPackageRoot</_Parameter1>
 			<_Parameter2>$(NuGetPackageRoot)</_Parameter2>
 		</AssemblyAttribute>
+		<!-- MSBuildProject evaluates a project with the build files of the package. -->
+		<AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+			<_Parameter1>MockolateBuildDirectory</_Parameter1>
+			<_Parameter2>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../Source/Mockolate/build'))</_Parameter2>
+		</AssemblyAttribute>
 	</ItemGroup>
 
 	<!-- net10.0 runs the generator in the oldest compiler it must load in, which predates C# 15. -->

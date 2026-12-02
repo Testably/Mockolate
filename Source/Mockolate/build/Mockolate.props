@@ -4,6 +4,9 @@
 	     Set it to true to keep the classic matcher/value overloads even when the project compiles with C# 15. -->
 	<ItemGroup>
 		<CompilerVisibleProperty Include="MockolateDisableUnionParameters"/>
+		<!-- The compiler only sees the first entry of a ';'-separated list, so Mockolate.targets passes the three lists
+		     below to the source generator in properties of their own. The list properties stay visible here for
+		     projects that import this file without the targets. -->
 		<!-- Names the attributes the project already gets from another generator, so Mockolate does not polyfill them:
 		     "false" stands for OverloadResolutionPriorityAttribute, CallerArgumentExpressionAttribute and
 		     ModuleInitializerAttribute (what PolySharp ships); otherwise a ';'-separated list of attribute names
