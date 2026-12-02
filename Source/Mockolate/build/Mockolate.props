@@ -1,6 +1,5 @@
 <Project>
 
-
 	<!-- Lets the Mockolate source generator read the MockolateDisableUnionParameters property of the consuming project.
 	     Set it to true to keep the classic matcher/value overloads even when the project compiles with C# 15. -->
 	<ItemGroup>
