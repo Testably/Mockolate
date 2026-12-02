@@ -27,7 +27,7 @@ internal record Property
 				propertySymbol.Parameters.Select(MethodParameter.From).ToArray());
 		}
 
-		Attributes = propertySymbol.GetAttributes().ToAttributeArray(sourceAssembly);
+		Attributes = propertySymbol.GetAttributes().ToAttributeArray(sourceAssembly, propertySymbol.ContainingType);
 
 		if (alreadyDefinedProperties is not null)
 		{

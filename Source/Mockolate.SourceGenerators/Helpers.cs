@@ -304,24 +304,26 @@ internal static class Helpers
 	///     Conservative visibility test for a type the generator names verbatim (attribute names,
 	///     constructor parameter types, member signatures): every type in the containing chain and
 	///     every composed type (array element, pointed-at type, type argument) must be public, or
-	///     internal/protected internal with access granted. The <see langword="protected" /> half never counts,
-	///     because the surfaces naming the type do not derive from the mocked type.
+	///     internal/protected internal with access granted. The <see langword="protected" /> half only counts
+	///     for a type nested in <paramref name="derivedFrom" /> or its base types, which is given when the type is
+	///     named inside the mock class; the other surfaces naming a type do not derive from the mocked type.
 	/// </summary>
-	public static bool IsAccessibleFrom(ITypeSymbol type, IAssemblySymbol? sourceAssembly)
+	public static bool IsAccessibleFrom(ITypeSymbol type, IAssemblySymbol? sourceAssembly,
+		INamedTypeSymbol? derivedFrom = null)
 	{
 		switch (type)
 		{
 			case IArrayTypeSymbol array:
-				return IsAccessibleFrom(array.ElementType, sourceAssembly);
+				return IsAccessibleFrom(array.ElementType, sourceAssembly, derivedFrom);
 			case IPointerTypeSymbol pointer:
-				return IsAccessibleFrom(pointer.PointedAtType, sourceAssembly);
+				return IsAccessibleFrom(pointer.PointedAtType, sourceAssembly, derivedFrom);
 			case INamedTypeSymbol named:
 				// For `Outer<TArg>.Inner` the arguments sit on the containing type, so
 				// `named.TypeArguments` alone would miss them.
 				for (INamedTypeSymbol? t = named; t is not null; t = t.ContainingType)
 				{
 					if (!IsDeclarationAccessible(t) ||
-					    !t.TypeArguments.All(argument => IsAccessibleFrom(argument, sourceAssembly)))
+					    !t.TypeArguments.All(argument => IsAccessibleFrom(argument, sourceAssembly, derivedFrom)))
 					{
 						return false;
 					}
@@ -336,10 +338,31 @@ internal static class Helpers
 			=> candidate.DeclaredAccessibility switch
 			{
 				Accessibility.Public => true,
-				Accessibility.Internal or Accessibility.ProtectedOrInternal =>
-					sourceAssembly is null || HasInternalAccess(candidate.ContainingAssembly, sourceAssembly),
+				Accessibility.Internal => HasInternalAccessTo(candidate),
+				Accessibility.ProtectedOrInternal => HasInternalAccessTo(candidate) || IsInherited(candidate),
+				Accessibility.Protected => IsInherited(candidate),
+				Accessibility.ProtectedAndInternal => HasInternalAccessTo(candidate) && IsInherited(candidate),
 				_ => false,
 			};
+
+		bool HasInternalAccessTo(INamedTypeSymbol candidate)
+			=> sourceAssembly is null || HasInternalAccess(candidate.ContainingAssembly, sourceAssembly);
+
+		bool IsInherited(INamedTypeSymbol candidate)
+		{
+			for (INamedTypeSymbol? t = derivedFrom; t is not null; t = t.BaseType)
+			{
+				if (IsContainingTypeOf(t, candidate))
+				{
+					return true;
+				}
+			}
+
+			return derivedFrom?.AllInterfaces.Any(@interface => IsContainingTypeOf(@interface, candidate)) == true;
+		}
+
+		static bool IsContainingTypeOf(INamedTypeSymbol type, INamedTypeSymbol candidate)
+			=> SymbolEqualityComparer.Default.Equals(type.OriginalDefinition, candidate.ContainingType?.OriginalDefinition);
 	}
 
 	/// <summary>
@@ -544,14 +567,22 @@ internal static class Helpers
 
 	extension(ImmutableArray<AttributeData> attributes)
 	{
-		public EquatableArray<Attribute>? ToAttributeArray(IAssemblySymbol? sourceAssembly = null)
+		/// <remarks>
+		///     The <paramref name="declaringType" /> is the type that declares the member with the attributes; the mock
+		///     class derives from it, so that the copied attributes can name its <see langword="protected" /> types.
+		/// </remarks>
+		public EquatableArray<Attribute>? ToAttributeArray(IAssemblySymbol? sourceAssembly = null,
+			INamedTypeSymbol? declaringType = null)
 		{
 			// The attribute name is emitted verbatim, so an attribute class invisible to the mock's
 			// assembly would cause CS0122. Drop it instead of emitting uncompilable code.
 			Attribute[] consideredAttributes = attributes
 				.Where(x => x.AttributeClass is not null
 				            && !IsCompilerEmittedAttribute(x.AttributeClass)
-				            && IsAccessibleFrom(x.AttributeClass, sourceAssembly))
+				            && CanBeNamed(x.AttributeClass, null)
+				            && IsCallable(x.AttributeConstructor)
+				            && x.ConstructorArguments.All(CanBeRepeated)
+				            && x.NamedArguments.All(argument => CanBeRepeated(argument.Value)))
 				.Select(attr => new Attribute(attr))
 				.ToArray();
 			if (consideredAttributes.Length > 0)
@@ -560,6 +591,48 @@ internal static class Helpers
 			}
 
 			return null;
+
+			// Without a constructor the mock's assembly can call (e.g. an internal one of another assembly), the
+			// arguments cannot be passed.
+			bool IsCallable(IMethodSymbol? constructor)
+				=> constructor?.DeclaredAccessibility switch
+				{
+					Accessibility.Public => true,
+					Accessibility.Internal or Accessibility.ProtectedOrInternal =>
+						sourceAssembly is null || HasInternalAccess(constructor.ContainingAssembly, sourceAssembly),
+					_ => false,
+				};
+
+			// The arguments are emitted verbatim as well, so the same holds for the types they name.
+			bool CanBeRepeated(TypedConstant argument)
+				=> argument.Kind switch
+				{
+					TypedConstantKind.Error => false,
+					TypedConstantKind.Array => CanBeNamed(argument.Type!, declaringType) &&
+					                           (argument.IsNull || argument.Values.All(CanBeRepeated)),
+					// The type arguments of an unbound generic type such as `List<>` are no types that could be accessible.
+					TypedConstantKind.Type when argument.Value is INamedTypeSymbol type && IsUnboundGenericType(type) =>
+						CanBeNamed(type.OriginalDefinition, declaringType),
+					TypedConstantKind.Type when argument.Value is ITypeSymbol type => CanBeNamed(type, declaringType),
+					TypedConstantKind.Enum => CanBeNamed(argument.Type!, declaringType),
+					_ => true,
+				};
+
+			bool CanBeNamed(ITypeSymbol type, INamedTypeSymbol? derivedFrom)
+				=> !NamesFileLocalType(type) && IsAccessibleFrom(type, sourceAssembly, derivedFrom);
+
+			// A file-local type has no name outside its file.
+			static bool NamesFileLocalType(ITypeSymbol? type)
+				=> type switch
+				{
+					IArrayTypeSymbol array => NamesFileLocalType(array.ElementType),
+					INamedTypeSymbol named => named.IsFileLocal || named.TypeArguments.Any(NamesFileLocalType) ||
+					                          NamesFileLocalType(named.ContainingType),
+					_ => false,
+				};
+
+			static bool IsUnboundGenericType(INamedTypeSymbol? type)
+				=> type is not null && (type.IsUnboundGenericType || IsUnboundGenericType(type.ContainingType));
 
 			// Compiler-emitted attributes describe the shape of the original method body (nullability,
 			// iterator/async state machine types) and MUST NOT be copied onto the generated override.

@@ -9,14 +9,16 @@ internal record Attribute
 		Name = ToName(attributeData.AttributeClass?.ToQualifiedDisplayString(Helpers.TypeDisplayFormat) ?? "");
 		if (attributeData.ConstructorArguments.Length > 0)
 		{
+			IMethodSymbol? constructor = attributeData.AttributeConstructor;
 			Parameters = new EquatableArray<AttributeParameter>(attributeData.ConstructorArguments
-				.Select(arg => new AttributeParameter(arg)).ToArray());
+				.Select((arg, index) => new AttributeParameter(arg,
+					constructor?.Parameters[index].Type.SpecialType == SpecialType.System_Object)).ToArray());
 		}
 
 		if (attributeData.NamedArguments.Length > 0)
 		{
 			NamedArguments = new EquatableArray<(string, AttributeParameter)>(attributeData.NamedArguments
-				.Select(arg => (arg.Key, new AttributeParameter(arg.Value))).ToArray());
+				.Select(arg => (Helpers.EscapeIfKeyword(arg.Key), new AttributeParameter(arg.Value))).ToArray());
 		}
 	}
 

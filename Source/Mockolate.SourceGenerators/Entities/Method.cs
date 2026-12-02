@@ -37,7 +37,7 @@ internal record Method
 		Cref = Helpers.ToMemberCref(methodSymbol.OriginalDefinition, Name);
 		XmlDocReference = Helpers.ToXmlDocReference(Cref, Helpers.ToMemberCref(methodSymbol, Name));
 
-		Attributes = methodSymbol.GetAttributes().ToAttributeArray(sourceAssembly);
+		Attributes = methodSymbol.GetAttributes().ToAttributeArray(sourceAssembly, methodSymbol.ContainingType);
 
 		if (alreadyDefinedMethods is not null)
 		{
