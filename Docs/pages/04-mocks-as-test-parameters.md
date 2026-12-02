@@ -420,6 +420,7 @@ A setting applies to all test cases of the attribute. When it [runs a test case 
 
 ### TUnit
 
+- `[Repeat]` and `[Retry]` give each run new mocks. The details at the end of this page list the limitations of a retry.
 - Like `[Arguments]`, the attribute takes `Skip`, `DisplayName` and `Categories`. In `DisplayName`, `$type` stands for the argument of the parameter `type` and `$arg1` for the first argument.
 
 ### xUnit
@@ -453,6 +454,7 @@ A setting applies to all test cases of the attribute. When it [runs a test case 
 - Set `<MockolateTestFrameworkIntegration>false</MockolateTestFrameworkIntegration>` in the project file to skip the attribute.
 - A constructor parameter of a delegate or abstract class type only gets a mock from a test parameter of that type.
 - With TUnit, a [`[ValueFrom]`](#take-a-value-from-a-member) parameter does not work in a generic test class, because TUnit does not pass the type arguments of the class to the attribute.
+- With TUnit, the arguments of a test case are created only once for all attempts of a `[Retry]`, so Mockolate replaces the values that it created when a further attempt starts. TUnit does not prepare these new values like those of the first attempt: it does not initialize them (`IAsyncInitializer`) before the attempt runs, may not dispose them, and injects no properties into them. A `[Before(Test)]` hook or an event receiver that runs before the attribute still sees the values of the previous attempt in the `TestContext`.
 - When two classes under test depend on each other, only the first of the two test parameters receives the other one; the second gets a new instance or its default value.
 - The given values must have the types of the parameters, e.g. `4` for an `int` and `4L` for a `long`. `[AutoMockArguments(null)]` passes `null` to the first parameter. A single array, e.g. `[AutoMockArguments(new object[] { "Dark", 4 })]` or `[AutoMockArguments(new[] { "Dark", "White" })]`, passes its elements as the values; to pass the array itself, wrap it, e.g. `[AutoMockArguments(new object[] { new[] { "Dark", "White" } })]`.
 - On .NET Framework and .NET Standard, the attribute needs a `ModuleInitializerAttribute`. When the build reports it as missing or declared twice, see [Troubleshooting](13-troubleshooting.md#the-build-fails-because-of-moduleinitializerattribute).
