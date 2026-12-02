@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Net;
@@ -74,6 +75,14 @@ public sealed partial class MockGenerationSnapshotTests
             IAsyncEnumerableDefaultValues sut = IAsyncEnumerableDefaultValues.CreateMock();
             """,
             []),
+        new(
+            "AttributeArguments_CanBeCreated",
+            ["IAttributeArguments.cs",],
+            """
+            IAttributeArguments sut1 = IAttributeArguments.CreateMock();
+            AttributeArgumentsBase sut2 = AttributeArgumentsBase.CreateMock();
+            """,
+            [typeof(DescriptionAttribute), typeof(DefaultValueAttribute),]),
         new(
             "AutoMock_CanBeCreated",
             ["IAutoMockRoot.cs", "Packet.cs",],

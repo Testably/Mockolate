@@ -1305,7 +1305,7 @@ public sealed partial class InterfaceEmissionTests
 		await That(result.Diagnostics).IsEmpty();
 		await That(result.Sources["Mock.IMyService.g.cs"])
 			.Contains(
-				"[global::MyCode.Marker(new global::MyCode.Color[]{(global::MyCode.Color)1}, new global::System.Type[]{typeof(string), typeof(global::MyCode.Payload)}, new object[]{(global::MyCode.Color)1, typeof(int), 5, null}, null)]")
+				"[global::MyCode.Marker(new global::MyCode.Color[]{(global::MyCode.Color)1}, new global::System.Type[]{typeof(string), typeof(global::MyCode.Payload)}, new object[]{(global::MyCode.Color)1, typeof(int), 5, (object)null}, (global::MyCode.Color[])null)]")
 			.Because("array elements need the same enum casts and typeof expressions as single arguments, e.g. `{1}` does not convert to an enum (CS0266)");
 	}
 
@@ -1370,7 +1370,7 @@ public sealed partial class InterfaceEmissionTests
 			             TypeParam = typeof(int),
 			             EnumParam = MyFlagEnum.Value1 | MyFlagEnum.Value2,
 			             ArrayParam = new string[] { "a", "b" },
-			             OptionalIntParam = null
+			             OptionalParam = null
 			         )]
 			         event EventHandler<int>? MyEvent;
 			     }
@@ -1391,7 +1391,7 @@ public sealed partial class InterfaceEmissionTests
 			     [AttributeUsage(AttributeTargets.All)]
 			     public class CustomAttributeWithWrongName : Attribute
 			     {
-			         public CustomAttribute(
+			         public CustomAttributeWithWrongName(
 			             bool boolArg,
 			             byte byteArg,
 			             char charArg,
@@ -1408,7 +1408,7 @@ public sealed partial class InterfaceEmissionTests
 			             Type typeArg,
 			             MyEnum enumArg,
 			             int[] arrayArg,
-			             int? optionalIntArg)
+			             string optionalArg)
 			         {
 			         }
 
@@ -1429,7 +1429,7 @@ public sealed partial class InterfaceEmissionTests
 			         public Type TypeParam { get; set; }
 			         public MyFlagEnum EnumParam { get; set; }
 			         public string[] ArrayParam { get; set; }
-			         public int? OptionalIntParam { get; set; }
+			         public string OptionalParam { get; set; }
 			     }
 			     """, typeof(AllowNullAttribute), typeof(IDataParameter), typeof(LocalizableAttribute),
 				typeof(AttributeUsageAttribute));
@@ -1484,7 +1484,7 @@ public sealed partial class InterfaceEmissionTests
 			.Contains("""
 			          		private global::System.EventHandler<int>? _mockolateEvent_global__MyCode_IMyService_MyEvent;
 			          		/// <inheritdoc cref="global::MyCode.IMyService.MyEvent" />
-			          		[global::MyCode.CustomAttributeWithWrongName(true, (byte)42, 'X', 3.14, 2.71F, 100, 999L, (sbyte)-10, (short)500, "test", 123u, 456uL, (ushort)789, typeof(string), (global::MyCode.MyEnum)2, new int[]{1, 2, 3}, null, BoolParam = false, ByteParam = (byte)99, CharParam = 'Y', DoubleParam = 1.23, FloatParam = 4.56F, IntParam = 200, LongParam = 888L, SByteParam = (sbyte)-5, ShortParam = (short)300, StringParam = "named", UIntParam = 111u, ULongParam = 222uL, UShortParam = (ushort)333, ObjectParam = 42, TypeParam = typeof(int), EnumParam = (global::MyCode.MyFlagEnum)3, ArrayParam = new string[]{"a", "b"}, OptionalIntParam = null)]
+			          		[global::MyCode.CustomAttributeWithWrongName(true, (byte)42, 'X', 3.14D, 2.71F, 100, 999L, (sbyte)-10, (short)500, "test", 123u, 456uL, (ushort)789, typeof(string), (global::MyCode.MyEnum)2, new int[]{1, 2, 3}, (string)null, BoolParam = false, ByteParam = (byte)99, CharParam = 'Y', DoubleParam = 1.23D, FloatParam = 4.56F, IntParam = 200, LongParam = 888L, SByteParam = (sbyte)-5, ShortParam = (short)300, StringParam = "named", UIntParam = 111u, ULongParam = 222uL, UShortParam = (ushort)333, ObjectParam = 42, TypeParam = typeof(int), EnumParam = (global::MyCode.MyFlagEnum)3, ArrayParam = new string[]{"a", "b"}, OptionalParam = (string)null)]
 			          		public event global::System.EventHandler<int>? MyEvent
 			          		{
 			          			add

@@ -21,7 +21,7 @@ internal record Event
 		Cref = Helpers.ToMemberCref(eventSymbol.OriginalDefinition, Name);
 		XmlDocReference = Helpers.ToXmlDocReference(Cref, Helpers.ToMemberCref(eventSymbol, Name));
 		Delegate = new Method(delegateInvokeMethod, alreadyDefinedMethods: null, sourceAssembly);
-		Attributes = eventSymbol.GetAttributes().ToAttributeArray(sourceAssembly);
+		Attributes = eventSymbol.GetAttributes().ToAttributeArray(sourceAssembly, eventSymbol.ContainingType);
 		IsStatic = eventSymbol.IsStatic;
 
 		if (alreadyDefinedEvents is not null)

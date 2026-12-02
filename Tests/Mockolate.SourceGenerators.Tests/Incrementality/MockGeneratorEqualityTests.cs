@@ -1,6 +1,7 @@
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Mockolate.SourceGenerators.Entities;
+using Attribute = Mockolate.SourceGenerators.Entities.Attribute;
 
 namespace Mockolate.SourceGenerators.Tests.Incrementality;
 
@@ -12,6 +13,68 @@ namespace Mockolate.SourceGenerators.Tests.Incrementality;
 /// </summary>
 public sealed partial class MockGeneratorEqualityTests
 {
+	public sealed class AttributeTests
+	{
+		[Test]
+		[Arguments("""[Marker(@"\d+")]""", """[Marker(@"\d")]""")]
+		[Arguments("[Marker(-1)]", "[Marker(-1L)]")]
+		[Arguments("[Marker(1D)]", "[Marker(1F)]")]
+		[Arguments("[Marker(typeof(int))]", "[Marker(typeof(int?))]")]
+		[Arguments("[Marker(new[] { 1, 2, })]", "[Marker(new[] { 1, 3, })]")]
+		[Arguments("[Marker(Named = 1)]", "[Marker(Named = 2)]")]
+		[Arguments("[Marker(Named = 1)]", "[Marker(Other = 1)]")]
+		[Arguments("[Marker(1)]", "[Marker(Named = 1)]")]
+		public async Task Equals_WithDifferingArguments_ShouldBeFalse(string left, string right)
+		{
+			Attribute a = CreateAttribute(left);
+			Attribute b = CreateAttribute(right);
+
+			await That(a.Equals(b)).IsFalse();
+		}
+
+		[Test]
+		[Arguments("""[Marker(@"\d+", Named = "a\nb")]""")]
+		[Arguments("[Marker(new object[] { -1, 'x', double.NaN, typeof(int), DayOfWeek.Monday, null, }, Named = new[] { typeof(string), })]")]
+		public async Task Equals_WithEqualArguments_ShouldBeTrue(string attribute)
+		{
+			Attribute a = CreateAttribute(attribute);
+			Attribute b = CreateAttribute(attribute);
+
+			await That(a.Equals(b)).IsTrue()
+				.Because("the attributes come from different compilations, as in two runs of the incremental generator");
+			await That(a.GetHashCode()).IsEqualTo(b.GetHashCode());
+		}
+
+		private static Attribute CreateAttribute(string attribute)
+		{
+			SyntaxTree tree = CSharpSyntaxTree.ParseText($$"""
+			                                               using System;
+
+			                                               public interface IFoo
+			                                               {
+			                                                   {{attribute}}
+			                                                   void MyMethod();
+			                                               }
+
+			                                               public class MarkerAttribute : Attribute
+			                                               {
+			                                                   public MarkerAttribute() { }
+			                                                   public MarkerAttribute(object value) { }
+			                                                   public object Named { get; set; }
+			                                                   public object Other { get; set; }
+			                                               }
+			                                               """);
+			CSharpCompilation compilation = CSharpCompilation.Create(
+				"TestAssembly",
+				[tree,],
+				[MetadataReference.CreateFromFile(typeof(object).Assembly.Location),],
+				new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
+			AttributeData attributeData = compilation.GetTypeByMetadataName("IFoo")!
+				.GetMembers("MyMethod")[0].GetAttributes()[0];
+			return new Attribute(attributeData);
+		}
+	}
+
 	public sealed class LoggerMockNamesTests
 	{
 		[Test]
