@@ -113,6 +113,23 @@ public sealed partial class MockGenerationSnapshotTests
             [],
             Snapshot: true),
         new(
+            "ByReferenceConstructorParameters_CanBeCreated",
+            ["ByReferenceConstructorParameters.cs",],
+            """
+            int count = 1;
+            RefConstructorParameter sut1 = RefConstructorParameter.CreateMock([IByReferenceConstructorDependency.CreateMock(), count,]);
+            OutConstructorParameter sut2 = OutConstructorParameter.CreateMock([1, null,]);
+            RefReadOnlyConstructorParameter sut3 = RefReadOnlyConstructorParameter.CreateMock([count,]);
+            InConstructorParameter sut4 = InConstructorParameter.CreateMock();
+            OptionalInConstructorParameter sut5 = OptionalInConstructorParameter.CreateMock();
+            RefConstructorParameter sut6 = RefConstructorParameter.CreateMock([IByReferenceConstructorDependency.CreateMock(), count,]).Implementing<IByReferenceConstructorDependency>();
+            OutConstructorParameter sut7 = OutConstructorParameter.CreateMock([1, null,]).Implementing<IByReferenceConstructorDependency>();
+            RefReadOnlyConstructorParameter sut8 = RefReadOnlyConstructorParameter.CreateMock([count,]).Implementing<IByReferenceConstructorDependency>();
+            InConstructorParameter sut9 = InConstructorParameter.CreateMock([count,]).Implementing<IByReferenceConstructorDependency>();
+            OptionalInConstructorParameter sut10 = OptionalInConstructorParameter.CreateMock().Implementing<IByReferenceConstructorDependency>();
+            """,
+            []),
+        new(
             "ClosedGeneric_CanBeCreated",
             ["IClosedGeneric.cs",],
             """

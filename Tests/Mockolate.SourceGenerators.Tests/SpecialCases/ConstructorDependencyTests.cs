@@ -153,6 +153,7 @@ public sealed partial class ConstructorDependencyTests
 		                                       }
 		                                       """);
 
+		await That(result.Diagnostics).IsEmpty();
 		await That(result.Sources["Mock.Svc.g.cs"])
 			.Contains("return new global::Mockolate.Mock.Svc(mockRegistry, d1);");
 	}

@@ -57,6 +57,21 @@ public sealed partial class MockClassEqualityTests
 	}
 
 	[Test]
+	public async Task TwoMockClassesWithConstructorsThatDifferInUnscopedRef_ShouldNotBeEqual()
+	{
+		(Compilation scopedCompilation, INamedTypeSymbol[] scoped) = ParseSymbols(
+			"public class RefBase { public RefBase(out int value) { value = 1; } }", "RefBase");
+		(Compilation unscopedCompilation, INamedTypeSymbol[] unscoped) = ParseSymbols(
+			"public class RefBase { public RefBase([System.Diagnostics.CodeAnalysis.UnscopedRef] out int value) { value = 1; } }", "RefBase");
+
+		MockClass a = new([scoped[0],], scopedCompilation);
+		MockClass b = new([unscoped[0],], unscopedCompilation);
+
+		await That(a.Equals(b)).IsFalse()
+			.Because("the mock constructor repeats the attribute");
+	}
+
+	[Test]
 	public async Task TwoMockClassesWithDifferentConstructorsWithoutArguments_ShouldNotBeEqual()
 	{
 		(Compilation unrelatedCompilation, INamedTypeSymbol[] unrelated) = ParseSymbols(

@@ -28,8 +28,9 @@ internal static partial class MockGeneratorHelpers
 	///     <see langword="null" /> when several share that count.
 	/// </summary>
 	/// <remarks>
-	///     A parameter passed by reference or of a ref struct type cannot be filled from the object array of
-	///     constructor parameters, which the mock also stores.
+	///     A parameter of a ref struct type cannot be filled from the object array of constructor parameters, which the
+	///     mock also stores. A <see langword="ref" />, <see langword="out" /> or <see langword="ref readonly" />
+	///     parameter expects a variable of the caller, so its constructor is not filled either.
 	/// </remarks>
 	internal static int? GetDependencyConstructor(IMethodSymbol[] constructors)
 	{

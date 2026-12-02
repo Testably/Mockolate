@@ -73,6 +73,33 @@ When several constructors qualify, Mockolate follows the C# rules: a parameterle
 
 </details>
 
+<details>
+<summary>Constructors with ref, out, in or ref readonly parameters</summary>
+
+Pass the arguments of `ref`, `out`, `in` and `ref readonly` parameters in the array like any other argument. The array holds copies, so the constructor never changes one of your variables. The argument of an `out` parameter only reserves its position: pass `null` or any value of its type, which the constructor never sees:
+
+```csharp
+public abstract class ChocolateCounter
+{
+    protected ChocolateCounter(ref int stock, out string label)
+    {
+        stock++;
+        label = $"{stock} pieces";
+    }
+
+    public abstract bool Dispense(string type, int amount);
+}
+
+ChocolateCounter counter = ChocolateCounter.CreateMock([41, null]);
+
+await That(counter.Mock.ConstructorArgument<int>("stock")).IsEqualTo(42);
+await That(counter.Mock.ConstructorArgument<string>("label")).IsEqualTo("42 pieces");
+```
+
+`Mock.ConstructorArgument<T>()` returns the value that the constructor assigned to a `ref` or `out` parameter. When two constructors only differ in such a modifier, C# prefers the one that takes the arguments by value for arguments without modifier, and so does `CreateMock`.
+
+</details>
+
 :::note
 
 A class mock overrides the `virtual` and `abstract` members of the class. Non-virtual members cannot be intercepted
@@ -432,7 +459,7 @@ The arguments are filled by the same rules. Pass your own by name, and the other
 
 - A parameter is mockable when its type is an interface outside the global, `System`, `Microsoft` and `Windows` namespaces that the generator can mock without a `CreateMock` call of its own, by the same mockability rules as an auto-mock (see the limitations of [auto-mocking](#auto-mocking)). `ILogger`, `ILogger<T>`, `ILoggerFactory` and `IMemoryCache` are mockable too, because Mockolate has dedicated mocks for [logging](09-special-types/03-logging.md) and the [memory cache](09-special-types/04-memory-cache.md).
 - A class with a constructor that can be called without arguments uses that constructor, so its optional parameters keep their defaults instead of getting mocks.
-- When several constructors share the most parameters, `CreateMock()` fails with a `MockException`; pass the constructor parameters yourself. Constructors with `ref`, `out`, pointer or ref struct parameters and obsolete constructors are not filled.
+- When several constructors share the most parameters, `CreateMock()` fails with a `MockException`; pass the constructor parameters yourself. Constructors with `ref`, `out`, `ref readonly`, pointer or ref struct parameters and obsolete constructors are not filled.
 - A class dependency is not created for you: it needs a [default value](#default-values) or an argument.
 - An interface of the `System`, `Microsoft` or `Windows` namespaces, such as `IServiceProvider`, needs a [default value](#default-values) in `CreateMock()`, while `CreateMock(out ...)` creates a mock for it when the default values provide none.
 - `CreateMock(out ...)` is available for sealed classes and records that your assembly can access, with a single accessible constructor with the most parameters that sets all `required` members. They must not be abstract, generic or nested in a generic type, obsolete, file-local, in the `System`, `Microsoft` or `Windows` namespaces, or have a member named `CreateMock` or inherit one that hides the generated one, and [Mockolate0002](10-analyzers.md#mockolate0002) reports the reason at the call. On a class that can be mocked, use `CreateMock()` and `Mock.ConstructorArgument<T>()`.
