@@ -547,6 +547,11 @@ internal static partial class SourceTemplates
 		                              		///     Whether the <paramref name="member" /> returns a collection of values of the <paramref name="parameter" />
 		                              		///     instead of one value: its type is a collection that the parameter cannot take.
 		                              		/// </summary>
+		                              		/// <remarks>
+		                              		///     A collection of its own type or of one of its base types, such as a tree node that enumerates its child nodes,
+		                              		///     is thereby one value for every parameter of that element type or of a base type of it, which can take the collection too.
+		                              		///     The analyzer relies on it and does not report such a collection as ambiguous.
+		                              		/// </remarks>
 		                              		private static bool IsCollection(global::System.Reflection.ParameterInfo parameter,
 		                              			global::System.Reflection.MemberInfo member)
 		                              		{

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using Mockolate.Exceptions;
 using Mockolate.Integrations;
@@ -561,6 +562,38 @@ public sealed partial class AutoMockRowTests
 	}
 
 	[Test]
+	[Arguments(nameof(FromCollectionOfItsOwnType))]
+	[Arguments(nameof(FromDerivedCollectionOfItsOwnType))]
+	[Arguments(nameof(FromCollectionOfItsBaseType))]
+	[Arguments(nameof(FromCollectionOfItsOwnTypeForObject))]
+	[Arguments(nameof(FromCollectionOfItsOwnTypeDeclaredAsEnumerable))]
+	public async Task GetCases_WithCollectionOfItsOwnType_ShouldReturnOneCase(string methodName)
+	{
+		int[][] cases = AutoMockRow.GetCases(GetParameters(methodName), 0, out int[] counts);
+
+		await That(Format(cases)).IsEqualTo(["0",]);
+		await That(counts).IsEqualTo([0,]).Because("the parameter takes the collection as one value");
+	}
+
+	[Test]
+	[Arguments(nameof(FromCollectionOfItsOwnType), typeof(ChocolateBox))]
+	[Arguments(nameof(FromDerivedCollectionOfItsOwnType), typeof(GiftBox))]
+	[Arguments(nameof(FromCollectionOfItsBaseType), typeof(PralineBox))]
+	[Arguments(nameof(FromCollectionOfItsOwnTypeForObject), typeof(ChocolateBox))]
+	[Arguments(nameof(FromCollectionOfItsOwnTypeDeclaredAsEnumerable), typeof(GiftBox))]
+	[Arguments(nameof(FromProviderOfACollectionOfItsOwnType), typeof(GiftBox))]
+	public async Task GetValueFrom_WithCollectionOfItsOwnType_ShouldReturnTheCollection(string methodName, Type expected)
+	{
+		Func<object?> valueFrom = AutoMockRow.GetValueFrom(GetParameters(methodName)[0], 0, 0)!;
+
+		object? value = valueFrom();
+
+		await That(value?.GetType()).IsEqualTo(expected);
+		await That(((System.Collections.IEnumerable)value!).Cast<object?>().Count()).IsEqualTo(2)
+			.Because("it is the collection and not one of its elements, which are empty");
+	}
+
+	[Test]
 	public async Task GetCases_ShouldCountTheElementsOfEachCollection()
 	{
 		AutoMockRow.GetCases(GetParameters(nameof(FromValuesAndCollection)), 0, out int[] counts);
@@ -593,6 +626,8 @@ public sealed partial class AutoMockRowTests
 	[Arguments(nameof(FromDeclaredOpenGenericProvider), 0)]
 	[Arguments(nameof(FromDeclaredOpenGenericProviderForObject), 0)]
 	[Arguments(nameof(FromGenericProviderParameter), 0)]
+	[Arguments(nameof(FromProviderOfACollectionOfItsOwnType), 0)]
+	[Arguments(nameof(FromDeclaredProviderOfACollectionOfItsOwnType), 0)]
 	public async Task GetCases_WithValueProvider_ShouldCountTheElementsOfTheCollectionItReturns(string methodName,
 		int expected)
 	{
@@ -618,6 +653,7 @@ public sealed partial class AutoMockRowTests
 	[Arguments(nameof(FromTypedProviderWithDeclaredElementType), 2)]
 	[Arguments(nameof(FromTypedObjectProviderNarrowedToInt), 0)]
 	[Arguments(nameof(FromTypedEnumerableProviderWithOpenGenericDeclaration), 2)]
+	[Arguments(nameof(FromTypedProviderOfACollectionOfItsOwnType), 0)]
 	public async Task GetCases_WithCountValues_ShouldUseItsCount(string methodName, int expected)
 	{
 		AutoMockRow.GetCases(GetParameters(methodName), 0, out int[] counts);
@@ -1368,7 +1404,33 @@ public sealed partial class AutoMockRowTests
 	{
 		public int[] ProvideValue(ParameterValueContext context) => [1, 2,];
 	}
+
+	/// <summary>
+	///     Provides a collection of its own type, which the parameter takes, so Mockolate does not call it to count.
+	/// </summary>
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class TypedBoxAttribute : Attribute, IParameterValueProvider<GiftBox>
+	{
+		public GiftBox ProvideValue(ParameterValueContext context) => throw new InvalidOperationException("must not be called");
+	}
 #endif
+
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class BoxAttribute : Attribute, IParameterValueProvider
+	{
+		public object? ProvideValue(ParameterValueContext context) => new GiftBox(new ChocolateBox(), new ChocolateBox());
+	}
+
+	/// <summary>
+	///     Declares that it provides a collection of its own type, which the parameter takes, so Mockolate does not call it
+	///     to count the test cases.
+	/// </summary>
+	[ProvidesValuesFor(typeof(GiftBox))]
+	[AttributeUsage(AttributeTargets.Parameter)]
+	internal sealed class DeclaredBoxAttribute : Attribute, IParameterValueProvider
+	{
+		public object? ProvideValue(ParameterValueContext context) => throw new InvalidOperationException("must not be called");
+	}
 
 	[AttributeUsage(AttributeTargets.Parameter)]
 	internal sealed class ThrowingAttribute : Attribute, IParameterValueProvider
@@ -1408,6 +1470,40 @@ public sealed partial class AutoMockRowTests
 	{
 	}
 
+	private static void FromCollectionOfItsOwnType([ValueFrom(nameof(Boxes))] ChocolateBox box)
+	{
+	}
+
+	private static void FromDerivedCollectionOfItsOwnType([ValueFrom(nameof(GiftBoxes))] ChocolateBox box)
+	{
+	}
+
+	private static void FromCollectionOfItsBaseType([ValueFrom(nameof(Pralines))] Praline praline)
+	{
+	}
+
+	private static void FromCollectionOfItsOwnTypeForObject([ValueFrom(nameof(Boxes))] object box)
+	{
+	}
+
+	private static void FromCollectionOfItsOwnTypeDeclaredAsEnumerable([ValueFrom(nameof(EnumerableBoxes))] ChocolateBox box)
+	{
+	}
+
+	private static void FromProviderOfACollectionOfItsOwnType([Box] ChocolateBox box)
+	{
+	}
+
+	private static void FromDeclaredProviderOfACollectionOfItsOwnType([DeclaredBox] ChocolateBox box)
+	{
+	}
+
+#if NET8_0_OR_GREATER
+	private static void FromTypedProviderOfACollectionOfItsOwnType([TypedBox] ChocolateBox box)
+	{
+	}
+#endif
+
 	private static void FromNewServices([ValueFrom(nameof(NewServices))] IUncreatableService service)
 	{
 	}
@@ -1427,6 +1523,14 @@ public sealed partial class AutoMockRowTests
 	private static int[] Percentages => [1, 3,];
 
 	private static int[] Numbers => [7, 8, 9,];
+
+	private static ChocolateBox Boxes => new(new ChocolateBox(), new ChocolateBox());
+
+	private static GiftBox GiftBoxes => new(new ChocolateBox(), new ChocolateBox());
+
+	private static PralineBox Pralines => new(new Praline(), null);
+
+	private static IEnumerable<ChocolateBox> EnumerableBoxes => GiftBoxes;
 
 	private static object?[] WithNull => [1, null,];
 
