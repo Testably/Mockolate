@@ -22,6 +22,61 @@ public sealed partial class GenericMethodHidingTests
 	}
 
 	[Test]
+	public async Task WithInterface_WhenTypeParametersAreRenamed_ShouldSetUpAndVerifyTheHiddenMethodSeparately()
+	{
+		IGenericMethodRenamedHidingDerived sut = IGenericMethodRenamedHidingDerived.CreateMock();
+		sut.Mock.Setup.Hidden<int>(It.IsAny<int>()).Returns("derived");
+		sut.Mock.As<IGenericMethodRenamedHidingBase>().Setup.Hidden<int>(It.IsAny<int>()).Returns("base");
+
+		string hiding = sut.Hidden(1);
+		string hidden = ((IGenericMethodRenamedHidingBase)sut).Hidden(2);
+
+		await That(hiding).IsEqualTo("derived");
+		await That(hidden).IsEqualTo("base");
+		await That(sut.Mock.Verify.Hidden(1)).Once();
+		await That(sut.Mock.As<IGenericMethodRenamedHidingBase>().Verify.Hidden(2)).Once();
+	}
+
+	[Test]
+	public async Task WithSiblingInterfaces_WhenTypeParametersAreNamedDifferently_ShouldSetUpAndVerifyEachInterfaceSeparately()
+	{
+		IGenericMethodSiblings sut = IGenericMethodSiblings.CreateMock();
+		sut.Mock.Setup.Get<int>().Returns(1);
+		sut.Mock.As<IGenericMethodSiblingB>().Setup.Get<int>().Returns(2);
+		sut.Mock.Setup.Format<int>(It.IsAny<List<int>>()).Returns("a");
+		sut.Mock.As<IGenericMethodSiblingB>().Setup.Format<int>(It.IsAny<List<int>>()).Returns("b");
+
+		int first = ((IGenericMethodSiblingA)sut).Get<int>();
+		int second = ((IGenericMethodSiblingB)sut).Get<int>();
+		string firstFormat = ((IGenericMethodSiblingA)sut).Format(new List<int>());
+		string secondFormat = ((IGenericMethodSiblingB)sut).Format(new List<int>());
+
+		await That(first).IsEqualTo(1);
+		await That(second).IsEqualTo(2);
+		await That(firstFormat).IsEqualTo("a");
+		await That(secondFormat).IsEqualTo("b");
+		await That(sut.Mock.Verify.Get<int>()).Once();
+		await That(sut.Mock.As<IGenericMethodSiblingB>().Verify.Get<int>()).Once();
+		await That(sut.Mock.Verify.Format<int>(It.IsAny<List<int>>())).Once();
+		await That(sut.Mock.As<IGenericMethodSiblingB>().Verify.Format<int>(It.IsAny<List<int>>())).Once();
+	}
+
+	[Test]
+	public async Task NewVirtualMethod_WhenTypeParametersAreRenamed_ShouldMockHidingMethodOnly()
+	{
+		GenericMethodHidingDerived sut = GenericMethodHidingDerived.CreateMock();
+		sut.Mock.Setup.HiddenRenamed<int>(It.IsAny<int>()).Returns("mocked");
+
+		string hiding = sut.HiddenRenamed(1);
+		string hidden = ((GenericMethodHidingBase)sut).HiddenRenamed(2);
+
+		await That(hiding).IsEqualTo("mocked");
+		await That(hidden).IsEqualTo("base")
+			.Because("the hidden base method cannot be overridden by the mock");
+		await That(sut.Mock.Verify.HiddenRenamed<int>(It.IsAny<int>())).Once();
+	}
+
+	[Test]
 	public async Task NewMethod_ShouldNotOverrideHiddenBaseMethod()
 	{
 		GenericMethodHidingDerived sut = GenericMethodHidingDerived.CreateMock();

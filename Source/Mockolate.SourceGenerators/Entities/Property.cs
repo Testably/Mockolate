@@ -31,7 +31,7 @@ internal record Property
 
 		if (alreadyDefinedProperties is not null)
 		{
-			if (alreadyDefinedProperties.Exists(p => string.Equals(p.Name, Name, StringComparison.Ordinal)))
+			if (alreadyDefinedProperties.Exists(HasSameSignature))
 			{
 				ExplicitImplementation = ContainingType;
 			}
@@ -100,6 +100,16 @@ internal record Property
 	internal string GetUniqueNameString()
 		=> $"\"{ContainingType}.{Name}\"";
 
+	/// <summary>
+	///     A property is identified by its name, while indexers share one name and are overloaded by their parameters
+	///     (see <see cref="Method.HasSameSignature(Method, bool)" />).
+	/// </summary>
+	internal bool HasSameSignature(Property other)
+		=> IsIndexer
+			? other.IsIndexer && Method.HaveSameIdentity(IndexerParameters ?? default, xGenericParameters: null,
+				other.IndexerParameters ?? default, yGenericParameters: null, distinguishRefKinds: false)
+			: !other.IsIndexer && string.Equals(Name, other.Name, StringComparison.Ordinal);
+
 	private sealed class PropertyEqualityComparer : IEqualityComparer<Property>
 	{
 		public bool Equals(Property? x, Property? y)
@@ -141,7 +151,8 @@ internal record Property
 
 			if (x.IsIndexer)
 			{
-				return x.IndexerParameters!.Value.Equals(y.IndexerParameters!.Value);
+				return Method.HaveSameIdentity(x.IndexerParameters!.Value, xGenericParameters: null,
+					y.IndexerParameters!.Value, yGenericParameters: null, distinguishRefKinds: true);
 			}
 
 			return x.Name.Equals(y.Name, StringComparison.Ordinal);

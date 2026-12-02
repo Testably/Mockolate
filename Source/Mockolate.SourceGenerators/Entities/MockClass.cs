@@ -393,9 +393,13 @@ internal sealed class MockClass : Class, IEquatable<MockClass>
 
 	private static bool HidesMember(ITypeSymbol hidingType, ISymbol baseMember)
 		=> hidingType.GetMembers(baseMember.Name)
-			.Any(candidate => !SymbolEqualityComparer.Default.Equals(candidate.ContainingType, baseMember.ContainingType) &&
-			                  (SignatureMatches(candidate, baseMember) ||
-			                   (candidate.Kind != baseMember.Kind && IsHidableMember(candidate))));
+			   .Any(candidate => !SymbolEqualityComparer.Default.Equals(candidate.ContainingType, baseMember.ContainingType) &&
+			                     (SignatureMatches(candidate, baseMember, distinguishRefKinds: false) ||
+			                      (candidate.Kind != baseMember.Kind && IsHidableMember(candidate)))) ||
+		   (baseMember is IPropertySymbol { IsIndexer: true, }
+			   ? hidingType.GetMembers(IndexerName).Any(IsHidableMember)
+			   : string.Equals(baseMember.Name, IndexerName, StringComparison.Ordinal) &&
+			     hidingType.GetMembers().Any(candidate => candidate is IPropertySymbol { IsIndexer: true, }));
 
 	private static bool IsHidableMember(ISymbol member)
 		=> member switch

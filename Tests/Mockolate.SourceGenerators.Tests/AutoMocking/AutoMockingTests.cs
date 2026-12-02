@@ -614,6 +614,49 @@ public sealed partial class AutoMockingTests
 	}
 
 	[Test]
+	public async Task InterfacesWithClashingInheritedMembers_ShouldBeMocked()
+	{
+		GeneratorResult result = Run("""
+		                             using System.Collections.Generic;
+
+		                             namespace MyCode
+		                             {
+		                                 public interface IRoot
+		                                 {
+		                                     IRenamedTypeParameters GetRenamedTypeParameters();
+		                                     IRenamedHiding GetRenamedHiding();
+		                                     IRefKinds GetRefKinds();
+		                                     IIndexers GetIndexers();
+		                                     IItems GetItems();
+		                                 }
+
+		                                 public interface IGetA { T Get<T>(); }
+		                                 public interface IGetB { TResult Get<TResult>(); }
+		                                 public interface IRenamedTypeParameters : IGetA, IGetB { }
+		                                 public interface IRenamedHiding : IGetA { new TOther Get<TOther>(); }
+
+		                                 public interface IReadByIn { void Read(in int value); }
+		                                 public interface IReadByRef { void Read(ref int value); }
+		                                 public interface IRefKinds : IReadByIn, IReadByRef { }
+
+		                                 public interface IIndexers : IReadOnlyList<int>, IReadOnlyDictionary<string, int> { }
+
+		                                 public interface IItemProperty { int Item { get; } }
+		                                 public interface IItemIndexer { string this[int index] { get; } }
+		                                 public interface IItems : IItemProperty, IItemIndexer { }
+		                             }
+		                             """, "IRoot");
+
+		await That(result.Diagnostics).IsEmpty();
+		await That(result.Sources)
+			.ContainsKey("Mock.IRenamedTypeParameters.g.cs").And
+			.ContainsKey("Mock.IRenamedHiding.g.cs").And
+			.ContainsKey("Mock.IRefKinds.g.cs").And
+			.ContainsKey("Mock.IIndexers.g.cs").And
+			.ContainsKey("Mock.IItems.g.cs");
+	}
+
+	[Test]
 	public async Task InterfacesWithUnsupportedMemberShapes_ShouldNotBeMocked()
 	{
 		GeneratorResult result = Run("""

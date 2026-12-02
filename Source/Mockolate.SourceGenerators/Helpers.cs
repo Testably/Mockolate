@@ -646,9 +646,11 @@ internal static class Helpers
 					return false;
 				}
 
+				// An indexer name cannot be restated on an override or an explicit implementation (CS0609, CS0415)
+				// and must be the same for all indexers of a type (CS0668), so the mock keeps the default name.
 				return attribute.Name is "NullableContextAttribute" or "NullableAttribute"
 					or "AsyncStateMachineAttribute" or "IteratorStateMachineAttribute"
-					or "AsyncIteratorStateMachineAttribute";
+					or "AsyncIteratorStateMachineAttribute" or "IndexerNameAttribute";
 			}
 		}
 	}
