@@ -51,6 +51,7 @@ A newer language feature can compile for `net10.0` and fail for `net48`; build o
 | `Source/Mockolate.Analyzers*` | `Mockolate.Analyzers.Tests` |
 | Usage examples | `Mockolate.ExampleTests` |
 | `AutoMockArguments` attributes (`SourceTemplates.TestFrameworks*.cs`, `Mockolate.targets`) | the projects in `Tests/Frameworks`, `Mockolate.SourceGenerators.Tests` |
+| Build properties (`Mockolate.props`, `Mockolate.targets`) | `Mockolate.SourceGenerators.Tests` (its `MSBuildProject` helper evaluates a project with the `dotnet` CLI) |
 | `Pipeline/BenchmarkReport.cs` | `Build.Tests` |
 | Generated code or reflection-sensitive library code | also the `AotSmokeTests` target |
 

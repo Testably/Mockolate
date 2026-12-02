@@ -235,6 +235,53 @@ public sealed partial class AutoMockingTests
 	}
 
 	[Test]
+	public async Task ExcludedNamespaces_WithTheListOfTheTargets_ShouldExcludeEveryNamespace()
+	{
+		GeneratorResult result = Generator.Run([
+			"""
+			using Mockolate;
+
+			namespace MyCode
+			{
+			    public class Program
+			    {
+			        public static void Main(string[] args)
+			        {
+			            _ = IRoot.CreateMock();
+			        }
+			    }
+
+			    public interface IRoot
+			    {
+			        Sdk.IClient GetClient();
+			        Other.IService GetService();
+			    }
+			}
+
+			namespace Sdk
+			{
+			    public interface IClient { }
+			}
+
+			namespace Other
+			{
+			    public interface IService { }
+			}
+			""",
+		], [], LanguageVersion.CSharp14, new Dictionary<string, string>
+		{
+			["build_property.MockolateAutoMockingExcludedNamespaces"] = "Sdk",
+			["build_property._MockolateAutoMockingExcludedNamespaces"] = "Sdk,Other",
+		});
+
+		await That(result.Diagnostics).IsEmpty();
+		await That(result.Sources)
+			.DoesNotContainKey("Mock.IClient.g.cs").And
+			.DoesNotContainKey("Mock.IService.g.cs")
+			.Because("the compiler only sees the first entry of the property, and Mockolate.targets passes the complete list");
+	}
+
+	[Test]
 	public async Task IncludedNamespaces_ShouldWinOverExcludedNamespaces()
 	{
 		GeneratorResult result = Generator.Run([

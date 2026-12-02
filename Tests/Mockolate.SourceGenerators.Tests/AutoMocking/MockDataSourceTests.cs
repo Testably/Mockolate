@@ -814,6 +814,10 @@ public sealed partial class MockDataSourceTests
 	[Arguments("false", false)]
 	[Arguments("ModuleInitializer", false)]
 	[Arguments("UnionAttribute", true)]
+	[Arguments("UnionAttribute;ModuleInitializerAttribute", false)]
+	[Arguments("UnionAttribute, ModuleInitializer", false)]
+	[Arguments(",false,", false)]
+	[Arguments("false;UnionAttribute", false)]
 	public async Task ModuleInitializerPolyfill_ShouldFollowTheBuildProperty(string? configured, bool expectPolyfill)
 	{
 		// The attribute in two references is ambiguous, so the compilation lacks it like on .NET Framework.
@@ -857,6 +861,50 @@ public sealed partial class MockDataSourceTests
 
 		await That(result.Sources["MockDataSources.g.cs"].Contains("internal sealed class ModuleInitializerAttribute"))
 			.IsEqualTo(expectPolyfill);
+	}
+
+	[Test]
+	[Arguments("UnionAttribute;ModuleInitializerAttribute", false)]
+	[Arguments("UnionAttribute;CallerArgumentExpressionAttribute", true)]
+	public async Task ModuleInitializerPolyfill_WithMSBuildProperty_ShouldFollowEveryEntry(string configured,
+		bool expectPolyfill)
+	{
+		// The attribute in two references is ambiguous, so the compilation lacks it like on .NET Framework.
+		MetadataReference first = ExternalAssembly.Compile(ModuleInitializerAttributeSource, "First");
+		MetadataReference second = ExternalAssembly.Compile(ModuleInitializerAttributeSource, "Second");
+		Dictionary<string, string> options = MSBuildProject.GetCompilerVisibleProperties($"""
+			<PropertyGroup>
+				<MockolateUnionAttributePolyfills>{configured}</MockolateUnionAttributePolyfills>
+			</PropertyGroup>
+			""");
+		// The compilation references the TUnit of this test project, which must not provide the attribute here.
+		options["build_property.EnableTUnitPolyfills"] = "false";
+
+		GeneratorResult result = Generator.RunWithReferences($$"""
+		                                                       #nullable enable
+		                                                       using MyCode;
+
+		                                                       namespace MyCode
+		                                                       {
+		                                                           public interface IDep { int Get(); }
+
+		                                                           public class Program
+		                                                           {
+		                                                               [Data]
+		                                                               public static object Test(IDep dep) => dep;
+
+		                                                               public static void Main(string[] args)
+		                                                               {
+		                                                               }
+		                                                           }
+		                                                       }
+
+		                                                       {{DataAttribute}}
+		                                                       """, [first, second,], options);
+
+		await That(result.Sources["MockDataSources.g.cs"].Contains("internal sealed class ModuleInitializerAttribute"))
+			.IsEqualTo(expectPolyfill)
+			.Because("the compiler ends a build property at a ';', so every entry of the list must still reach the generator");
 	}
 
 	[Test]
