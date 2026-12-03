@@ -2250,6 +2250,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 17:15:46 2026 \u002B0100",
         "message": "docs: drop the removed Mockolate.AutoMocking.Tests project from the agent workflows (#1236)"
+      },
+      {
+        "sha": "d0ad808b2d02aa02a47ef974946ca04254e43a86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 18:51:17 2026 \u002B0100",
+        "message": "fix: return by reference from non-generic ref-returning methods with a ref struct parameter (#1237)"
       }
     ],
     "labels": [
@@ -2627,7 +2633,8 @@ window.BENCHMARK_DATA = {
       "4cbb676c",
       "f3515b44",
       "11ce67f8",
-      "c4a9bf35"
+      "c4a9bf35",
+      "d0ad808b"
     ],
     "datasets": [
       {
@@ -3008,7 +3015,8 @@ window.BENCHMARK_DATA = {
           203.4636056661606,
           151.94955960909525,
           121.32935205527714,
-          198.66138923168182
+          198.66138923168182,
+          206.0830229441325
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3337,6 +3345,7 @@ window.BENCHMARK_DATA = {
           800,
           800,
           800,
+          808,
           808,
           808,
           808,
@@ -3783,7 +3792,8 @@ window.BENCHMARK_DATA = {
           101921.70385742188,
           61940.692897251676,
           30770.14392559345,
-          102473.47187151227
+          102473.47187151227,
+          103350.16612955728
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4169,6 +4179,7 @@ window.BENCHMARK_DATA = {
           9056,
           9056,
           9055,
+          9056,
           9056
         ],
         "borderColor": "#A052B0",
@@ -4558,7 +4569,8 @@ window.BENCHMARK_DATA = {
           4450.663420457106,
           3280.02394434611,
           2567.0927816118515,
-          4598.215079243978
+          4598.215079243978,
+          4505.604467264811
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -4719,6 +4731,7 @@ window.BENCHMARK_DATA = {
           7896,
           7896,
           7896,
+          7864,
           7864,
           7864,
           7864,
@@ -5333,7 +5346,8 @@ window.BENCHMARK_DATA = {
           4374.667274983724,
           3194.071853129069,
           2742.5668334960938,
-          4401.139717102051
+          4401.139717102051,
+          4444.204093424479
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -5715,6 +5729,7 @@ window.BENCHMARK_DATA = {
           6930,
           6924,
           6919,
+          6930,
           6930,
           6930,
           6930,
@@ -6108,7 +6123,8 @@ window.BENCHMARK_DATA = {
           190.89210673967997,
           154.5037115573883,
           126.20744976997375,
-          196.2365859746933
+          196.2365859746933,
+          203.46855245317732
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -6274,6 +6290,7 @@ window.BENCHMARK_DATA = {
           736,
           736,
           736,
+          616,
           616,
           616,
           616,
@@ -6883,7 +6900,8 @@ window.BENCHMARK_DATA = {
           238.8973507563273,
           194.17864820162455,
           174.92281659444174,
-          251.16055965423584
+          251.16055965423584,
+          268.1926296234131
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -7257,6 +7275,7 @@ window.BENCHMARK_DATA = {
           1352,
           1352,
           1352,
+          1064,
           1064,
           1064,
           1064,
@@ -9533,6 +9552,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 17:15:46 2026 \u002B0100",
         "message": "docs: drop the removed Mockolate.AutoMocking.Tests project from the agent workflows (#1236)"
+      },
+      {
+        "sha": "d0ad808b2d02aa02a47ef974946ca04254e43a86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 18:51:17 2026 \u002B0100",
+        "message": "fix: return by reference from non-generic ref-returning methods with a ref struct parameter (#1237)"
       }
     ],
     "labels": [
@@ -9910,7 +9935,8 @@ window.BENCHMARK_DATA = {
       "4cbb676c",
       "f3515b44",
       "11ce67f8",
-      "c4a9bf35"
+      "c4a9bf35",
+      "d0ad808b"
     ],
     "datasets": [
       {
@@ -10291,7 +10317,8 @@ window.BENCHMARK_DATA = {
           118.1358588218689,
           148.63843104044597,
           171.34162534077961,
-          118.0104333620805
+          118.0104333620805,
+          155.2890185209421
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -10620,6 +10647,7 @@ window.BENCHMARK_DATA = {
           712,
           712,
           712,
+          720,
           720,
           720,
           720,
@@ -11066,7 +11094,8 @@ window.BENCHMARK_DATA = {
           10561.87926374163,
           9892.814872233073,
           15684.155735560826,
-          10365.0451398577
+          10365.0451398577,
+          15066.363741361178
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -11448,6 +11477,7 @@ window.BENCHMARK_DATA = {
           12761,
           12761,
           12760,
+          12761,
           12761,
           12761,
           12761,
@@ -11841,7 +11871,8 @@ window.BENCHMARK_DATA = {
           4000.252378023588,
           4035.0907623291014,
           5805.490193503244,
-          3969.613377707345
+          3969.613377707345,
+          5716.639246114095
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -12002,6 +12033,7 @@ window.BENCHMARK_DATA = {
           9264,
           9264,
           9264,
+          9192,
           9192,
           9192,
           9192,
@@ -12616,7 +12648,8 @@ window.BENCHMARK_DATA = {
           193754.50831821986,
           109010.06300571987,
           225192.13377028244,
-          194631.0638950893
+          194631.0638950893,
+          213327.84908854167
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -13002,7 +13035,8 @@ window.BENCHMARK_DATA = {
           15619,
           15579,
           15618,
-          15619
+          15619,
+          15586
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -13391,7 +13425,8 @@ window.BENCHMARK_DATA = {
           146.31746157010397,
           171.1757528100695,
           194.8176837603251,
-          146.49831829071044
+          146.49831829071044,
+          176.06703874270121
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -13532,6 +13567,7 @@ window.BENCHMARK_DATA = {
           7352,
           7352,
           7352,
+          512,
           512,
           512,
           512,
@@ -14166,7 +14202,8 @@ window.BENCHMARK_DATA = {
           119.54764494529137,
           154.9839048544566,
           196.74574025472006,
-          123.92463917732239
+          123.92463917732239,
+          155.98709324200948
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -14300,6 +14337,7 @@ window.BENCHMARK_DATA = {
           1376,
           1376,
           1376,
+          1392,
           1392,
           1392,
           1392,
@@ -16816,6 +16854,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 17:15:46 2026 \u002B0100",
         "message": "docs: drop the removed Mockolate.AutoMocking.Tests project from the agent workflows (#1236)"
+      },
+      {
+        "sha": "d0ad808b2d02aa02a47ef974946ca04254e43a86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 18:51:17 2026 \u002B0100",
+        "message": "fix: return by reference from non-generic ref-returning methods with a ref struct parameter (#1237)"
       }
     ],
     "labels": [
@@ -17193,7 +17237,8 @@ window.BENCHMARK_DATA = {
       "4cbb676c",
       "f3515b44",
       "11ce67f8",
-      "c4a9bf35"
+      "c4a9bf35",
+      "d0ad808b"
     ],
     "datasets": [
       {
@@ -17574,7 +17619,8 @@ window.BENCHMARK_DATA = {
           383.03486982981366,
           355.12180455525714,
           252.7981130526616,
-          421.7903521855672
+          421.7903521855672,
+          431.7891461451848
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -17903,6 +17949,7 @@ window.BENCHMARK_DATA = {
           1824,
           1824,
           1840,
+          1848,
           1848,
           1848,
           1848,
@@ -18349,7 +18396,8 @@ window.BENCHMARK_DATA = {
           409506.1646484375,
           408671.7162109375,
           140116.25544621394,
-          403419.42124720983
+          403419.42124720983,
+          524906.5270182291
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -18735,7 +18783,8 @@ window.BENCHMARK_DATA = {
           38491,
           38651,
           38598,
-          38650
+          38650,
+          38651
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -19124,7 +19173,8 @@ window.BENCHMARK_DATA = {
           116576.2414289202,
           117889.93345289964,
           35951.999178059894,
-          116829.3739858774
+          116829.3739858774,
+          148069.29917399088
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -19510,7 +19560,8 @@ window.BENCHMARK_DATA = {
           28160,
           28160,
           28107,
-          28160
+          28160,
+          28156
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -19899,7 +19950,8 @@ window.BENCHMARK_DATA = {
           145683.34833984374,
           150289.28028971356,
           47337.65595354353,
-          141603.78647867838
+          141603.78647867838,
+          185148.20731295072
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -20285,6 +20337,7 @@ window.BENCHMARK_DATA = {
           30273,
           30273,
           30275,
+          30273,
           30273
         ],
         "borderColor": "#4A6FA5",
@@ -20674,7 +20727,8 @@ window.BENCHMARK_DATA = {
           292.54667169707164,
           286.9347643534342,
           186.49706405003866,
-          278.5561308860779
+          278.5561308860779,
+          340.98235311508176
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -21060,6 +21114,7 @@ window.BENCHMARK_DATA = {
           1216,
           1216,
           1216,
+          1216,
           1216
         ],
         "borderColor": "#E84393",
@@ -21245,7 +21300,8 @@ window.BENCHMARK_DATA = {
           482.9140129407247,
           414.7700105394636,
           291.47216176986694,
-          392.3828209877014
+          392.3828209877014,
+          492.6333612033299
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -21415,6 +21471,7 @@ window.BENCHMARK_DATA = {
           2208,
           2208,
           2208,
+          1744,
           1744,
           1744,
           1744,
@@ -23691,6 +23748,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 17:15:46 2026 \u002B0100",
         "message": "docs: drop the removed Mockolate.AutoMocking.Tests project from the agent workflows (#1236)"
+      },
+      {
+        "sha": "d0ad808b2d02aa02a47ef974946ca04254e43a86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 18:51:17 2026 \u002B0100",
+        "message": "fix: return by reference from non-generic ref-returning methods with a ref struct parameter (#1237)"
       }
     ],
     "labels": [
@@ -24068,7 +24131,8 @@ window.BENCHMARK_DATA = {
       "4cbb676c",
       "f3515b44",
       "11ce67f8",
-      "c4a9bf35"
+      "c4a9bf35",
+      "d0ad808b"
     ],
     "datasets": [
       {
@@ -24449,7 +24513,8 @@ window.BENCHMARK_DATA = {
           997.1118194873517,
           1034.8771870930989,
           823.4400573094686,
-          1003.9909815470378
+          1003.9909815470378,
+          1242.8358441670737
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -24778,6 +24843,7 @@ window.BENCHMARK_DATA = {
           2760,
           2760,
           2776,
+          2784,
           2784,
           2784,
           2784,
@@ -25224,7 +25290,8 @@ window.BENCHMARK_DATA = {
           416046.5314002404,
           423053.9785853795,
           152747.85421316963,
-          414581.43408203125
+          414581.43408203125,
+          531995.62734375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -25610,7 +25677,8 @@ window.BENCHMARK_DATA = {
           48079,
           48239,
           48200,
-          48239
+          48239,
+          48222
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -25999,7 +26067,8 @@ window.BENCHMARK_DATA = {
           131679.15748814173,
           132476.58927408853,
           43689.010568472055,
-          132678.3744954427
+          132678.3744954427,
+          170713.58203125
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -26385,6 +26454,7 @@ window.BENCHMARK_DATA = {
           41271,
           41271,
           41213,
+          41271,
           41271
         ],
         "borderColor": "#5E2750",
@@ -26774,7 +26844,8 @@ window.BENCHMARK_DATA = {
           164701.26053292412,
           169887.74060058594,
           60515.02411702474,
-          159319.22860281807
+          159319.22860281807,
+          213181.48333333334
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -27160,6 +27231,7 @@ window.BENCHMARK_DATA = {
           49930,
           49930,
           49924,
+          49930,
           49930
         ],
         "borderColor": "#4A6FA5",
@@ -27549,7 +27621,8 @@ window.BENCHMARK_DATA = {
           651.1203730446952,
           689.3063789095197,
           444.81719950267245,
-          676.9811633655003
+          676.9811633655003,
+          859.5492145674569
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -27935,6 +28008,7 @@ window.BENCHMARK_DATA = {
           2296,
           2296,
           2296,
+          2296,
           2296
         ],
         "borderColor": "#E84393",
@@ -28120,7 +28194,8 @@ window.BENCHMARK_DATA = {
           1800.2053713480632,
           1867.2285085042317,
           1444.5978912625994,
-          2046.256782023112
+          2046.256782023112,
+          2313.1279431856597
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -28290,6 +28365,7 @@ window.BENCHMARK_DATA = {
           5248,
           5248,
           5248,
+          4808,
           4808,
           4808,
           4808,
@@ -30566,6 +30642,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 17:15:46 2026 \u002B0100",
         "message": "docs: drop the removed Mockolate.AutoMocking.Tests project from the agent workflows (#1236)"
+      },
+      {
+        "sha": "d0ad808b2d02aa02a47ef974946ca04254e43a86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 18:51:17 2026 \u002B0100",
+        "message": "fix: return by reference from non-generic ref-returning methods with a ref struct parameter (#1237)"
       }
     ],
     "labels": [
@@ -30943,7 +31025,8 @@ window.BENCHMARK_DATA = {
       "4cbb676c",
       "f3515b44",
       "11ce67f8",
-      "c4a9bf35"
+      "c4a9bf35",
+      "d0ad808b"
     ],
     "datasets": [
       {
@@ -31324,7 +31407,8 @@ window.BENCHMARK_DATA = {
           132.13695308367411,
           163.68204249654497,
           135.84978664716084,
-          74.92087829113007
+          74.92087829113007,
+          76.11319690942764
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -31653,6 +31737,7 @@ window.BENCHMARK_DATA = {
           592,
           592,
           592,
+          600,
           600,
           600,
           600,
@@ -32099,7 +32184,8 @@ window.BENCHMARK_DATA = {
           3226.425548553467,
           4445.318766276042,
           4577.320631917318,
-          2427.1735251290456
+          2427.1735251290456,
+          2683.026442391532
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -32460,6 +32546,7 @@ window.BENCHMARK_DATA = {
           6552,
           6552,
           6840,
+          6552,
           6552,
           6552,
           6552,
@@ -32874,7 +32961,8 @@ window.BENCHMARK_DATA = {
           4463.703556823731,
           5976.063813345773,
           5831.526273454939,
-          3127.9341417040146
+          3127.9341417040146,
+          3221.2901107788084
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -33164,6 +33252,7 @@ window.BENCHMARK_DATA = {
           9320,
           9320,
           9320,
+          9816,
           9816,
           9816,
           9816,
@@ -33649,7 +33738,8 @@ window.BENCHMARK_DATA = {
           3059.050654547555,
           4398.359686787923,
           4511.283451625279,
-          2426.425347464425
+          2426.425347464425,
+          2352.7740652901784
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -34034,6 +34124,7 @@ window.BENCHMARK_DATA = {
           7517,
           7509,
           7504,
+          7517,
           7517,
           7517
         ],
@@ -34424,7 +34515,8 @@ window.BENCHMARK_DATA = {
           172.10789947850364,
           205.30798120498656,
           177.06960308551788,
-          110.69263441562653
+          110.69263441562653,
+          110.89540460476509
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -34714,6 +34806,7 @@ window.BENCHMARK_DATA = {
           728,
           728,
           728,
+          808,
           808,
           808,
           808,
@@ -35199,7 +35292,8 @@ window.BENCHMARK_DATA = {
           243.99647620519002,
           308.788544688906,
           245.64309053421022,
-          158.0887281735738
+          158.0887281735738,
+          155.88547676404318
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -35573,6 +35667,7 @@ window.BENCHMARK_DATA = {
           1424,
           1424,
           1424,
+          1088,
           1088,
           1088,
           1088,
@@ -37849,6 +37944,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 17:15:46 2026 \u002B0100",
         "message": "docs: drop the removed Mockolate.AutoMocking.Tests project from the agent workflows (#1236)"
+      },
+      {
+        "sha": "d0ad808b2d02aa02a47ef974946ca04254e43a86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 18:51:17 2026 \u002B0100",
+        "message": "fix: return by reference from non-generic ref-returning methods with a ref struct parameter (#1237)"
       }
     ],
     "labels": [
@@ -38226,7 +38327,8 @@ window.BENCHMARK_DATA = {
       "4cbb676c",
       "f3515b44",
       "11ce67f8",
-      "c4a9bf35"
+      "c4a9bf35",
+      "d0ad808b"
     ],
     "datasets": [
       {
@@ -38607,7 +38709,8 @@ window.BENCHMARK_DATA = {
           311.21187009130205,
           422.40494731494357,
           367.4666559855143,
-          232.9981945514679
+          232.9981945514679,
+          243.55049085617065
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -38936,6 +39039,7 @@ window.BENCHMARK_DATA = {
           1096,
           1096,
           1096,
+          1104,
           1104,
           1104,
           1104,
@@ -39382,7 +39486,8 @@ window.BENCHMARK_DATA = {
           4938.874851226807,
           6444.689081319173,
           6423.063478088379,
-          3650.3932604471843
+          3650.3932604471843,
+          3914.155118560791
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -39743,6 +39848,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10824,
+          10536,
           10536,
           10536,
           10536,
@@ -40157,7 +40263,8 @@ window.BENCHMARK_DATA = {
           6389.344979422433,
           8729.053333827427,
           8918.061971028646,
-          4635.334396362305
+          4635.334396362305,
+          5112.651953633626
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -40543,6 +40650,7 @@ window.BENCHMARK_DATA = {
           12840,
           12840,
           12841,
+          12840,
           12840
         ],
         "borderColor": "#5E2750",
@@ -40932,7 +41040,8 @@ window.BENCHMARK_DATA = {
           5880.451806131999,
           8164.561803181966,
           8358.478470865886,
-          4441.856154886881
+          4441.856154886881,
+          4585.46068409511
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -41316,6 +41425,7 @@ window.BENCHMARK_DATA = {
           15754,
           15754,
           15748,
+          15754,
           15754,
           15754,
           15754
@@ -41707,7 +41817,8 @@ window.BENCHMARK_DATA = {
           338.2214586575826,
           441.9413692792257,
           371.2279553753989,
-          256.34699869155884
+          256.34699869155884,
+          265.3761271794637
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -41997,6 +42108,7 @@ window.BENCHMARK_DATA = {
           1088,
           1088,
           1088,
+          1168,
           1168,
           1168,
           1168,
@@ -42482,7 +42594,8 @@ window.BENCHMARK_DATA = {
           1058.776318613688,
           1489.2205846150716,
           1150.506352742513,
-          790.0234035764422
+          790.0234035764422,
+          833.380633354187
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -42856,6 +42969,7 @@ window.BENCHMARK_DATA = {
           3288,
           3288,
           3288,
+          2952,
           2952,
           2952,
           2952,
@@ -45132,6 +45246,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 17:15:46 2026 \u002B0100",
         "message": "docs: drop the removed Mockolate.AutoMocking.Tests project from the agent workflows (#1236)"
+      },
+      {
+        "sha": "d0ad808b2d02aa02a47ef974946ca04254e43a86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 18:51:17 2026 \u002B0100",
+        "message": "fix: return by reference from non-generic ref-returning methods with a ref struct parameter (#1237)"
       }
     ],
     "labels": [
@@ -45509,7 +45629,8 @@ window.BENCHMARK_DATA = {
       "4cbb676c",
       "f3515b44",
       "11ce67f8",
-      "c4a9bf35"
+      "c4a9bf35",
+      "d0ad808b"
     ],
     "datasets": [
       {
@@ -45890,7 +46011,8 @@ window.BENCHMARK_DATA = {
           254.22181142171223,
           249.35415747960408,
           270.0174951235453,
-          263.37405424118043
+          263.37405424118043,
+          244.0989945616041
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -46219,6 +46341,7 @@ window.BENCHMARK_DATA = {
           920,
           920,
           920,
+          928,
           928,
           928,
           928,
@@ -46665,7 +46788,8 @@ window.BENCHMARK_DATA = {
           7906.940813337053,
           6924.61645304362,
           11155.921334402901,
-          6979.456789456881
+          6979.456789456881,
+          7573.442190317007
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -47051,7 +47175,8 @@ window.BENCHMARK_DATA = {
           10569,
           10568,
           10714,
-          10568
+          10568,
+          10569
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -47440,7 +47565,8 @@ window.BENCHMARK_DATA = {
           5576.2773096720375,
           5173.518827819824,
           7704.702649943034,
-          5333.2615198771155
+          5333.2615198771155,
+          5323.879811423166
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -47814,6 +47940,7 @@ window.BENCHMARK_DATA = {
           11664,
           11664,
           11664,
+          11688,
           11688,
           11688,
           11688,
@@ -48215,7 +48342,8 @@ window.BENCHMARK_DATA = {
           5121.57018661499,
           4849.151321956089,
           8012.519687107631,
-          4935.045727539063
+          4935.045727539063,
+          5281.534459940593
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -48601,7 +48729,8 @@ window.BENCHMARK_DATA = {
           11196,
           11191,
           11196,
-          11191
+          11191,
+          11196
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -48990,7 +49119,8 @@ window.BENCHMARK_DATA = {
           137.58915574734027,
           165.72330261866253,
           161.64799173672995,
-          176.04157090187073
+          176.04157090187073,
+          133.96734809875488
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -49156,6 +49286,7 @@ window.BENCHMARK_DATA = {
           616,
           616,
           616,
+          672,
           672,
           672,
           672,
@@ -49765,7 +49896,8 @@ window.BENCHMARK_DATA = {
           218.7095102628072,
           256.47458839416504,
           252.87500174840292,
-          270.4287617047628
+          270.4287617047628,
+          207.49685969352723
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -50139,6 +50271,7 @@ window.BENCHMARK_DATA = {
           1464,
           1464,
           1464,
+          1096,
           1096,
           1096,
           1096,
@@ -52415,6 +52548,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 17:15:46 2026 \u002B0100",
         "message": "docs: drop the removed Mockolate.AutoMocking.Tests project from the agent workflows (#1236)"
+      },
+      {
+        "sha": "d0ad808b2d02aa02a47ef974946ca04254e43a86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 18:51:17 2026 \u002B0100",
+        "message": "fix: return by reference from non-generic ref-returning methods with a ref struct parameter (#1237)"
       }
     ],
     "labels": [
@@ -52792,7 +52931,8 @@ window.BENCHMARK_DATA = {
       "4cbb676c",
       "f3515b44",
       "11ce67f8",
-      "c4a9bf35"
+      "c4a9bf35",
+      "d0ad808b"
     ],
     "datasets": [
       {
@@ -53173,7 +53313,8 @@ window.BENCHMARK_DATA = {
           495.96785224278767,
           579.3815079371135,
           626.7312516530354,
-          596.8476021106427
+          596.8476021106427,
+          501.10258598327636
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -53502,6 +53643,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1792,
           1792,
           1792,
           1792,
@@ -53948,7 +54090,8 @@ window.BENCHMARK_DATA = {
           12591.95501607259,
           11635.393008422852,
           17870.465809413367,
-          11603.376919086162
+          11603.376919086162,
+          12329.03621826172
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -54334,7 +54477,8 @@ window.BENCHMARK_DATA = {
           18505,
           18504,
           18649,
-          18504
+          18504,
+          18505
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -54723,7 +54867,8 @@ window.BENCHMARK_DATA = {
           12995.821314493814,
           11387.699985758463,
           17349.72052307129,
-          11871.698601277669
+          11871.698601277669,
+          12167.605198160807
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -55109,7 +55254,8 @@ window.BENCHMARK_DATA = {
           21553,
           21552,
           21553,
-          21552
+          21552,
+          21553
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -55498,7 +55644,8 @@ window.BENCHMARK_DATA = {
           13322.006060791016,
           12422.203573608398,
           18759.272430419922,
-          12961.120406087239
+          12961.120406087239,
+          12904.436219351632
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -55884,7 +56031,8 @@ window.BENCHMARK_DATA = {
           30785,
           30780,
           30785,
-          30780
+          30780,
+          30785
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -56273,7 +56421,8 @@ window.BENCHMARK_DATA = {
           247.1201949460166,
           342.3669669151306,
           333.2798412867955,
-          347.88399382999967
+          347.88399382999967,
+          246.60030972162883
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -56439,6 +56588,7 @@ window.BENCHMARK_DATA = {
           904,
           904,
           904,
+          960,
           960,
           960,
           960,
@@ -57048,7 +57198,8 @@ window.BENCHMARK_DATA = {
           1025.1965393066407,
           1158.4947628021241,
           1285.0427017211914,
-          1230.7735733032227
+          1230.7735733032227,
+          992.1769821166993
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -57422,6 +57573,7 @@ window.BENCHMARK_DATA = {
           3600,
           3600,
           3600,
+          3280,
           3280,
           3280,
           3280,
@@ -59698,6 +59850,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 17:15:46 2026 \u002B0100",
         "message": "docs: drop the removed Mockolate.AutoMocking.Tests project from the agent workflows (#1236)"
+      },
+      {
+        "sha": "d0ad808b2d02aa02a47ef974946ca04254e43a86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 18:51:17 2026 \u002B0100",
+        "message": "fix: return by reference from non-generic ref-returning methods with a ref struct parameter (#1237)"
       }
     ],
     "labels": [
@@ -60075,7 +60233,8 @@ window.BENCHMARK_DATA = {
       "4cbb676c",
       "f3515b44",
       "11ce67f8",
-      "c4a9bf35"
+      "c4a9bf35",
+      "d0ad808b"
     ],
     "datasets": [
       {
@@ -60456,7 +60615,8 @@ window.BENCHMARK_DATA = {
           13.138257027818607,
           13.509874066481224,
           10.777256057659786,
-          19.59351844054002
+          19.59351844054002,
+          14.183865230282148
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -60686,6 +60846,7 @@ window.BENCHMARK_DATA = {
           160,
           160,
           160,
+          136,
           136,
           136,
           136,
@@ -61231,7 +61392,8 @@ window.BENCHMARK_DATA = {
           76.03940839426858,
           77.03452939646584,
           62.9789046730314,
-          104.24395519097646
+          104.24395519097646,
+          84.18683958053589
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -61397,6 +61559,7 @@ window.BENCHMARK_DATA = {
           576,
           576,
           576,
+          504,
           504,
           504,
           504,
@@ -62006,7 +62169,8 @@ window.BENCHMARK_DATA = {
           21.51057604757639,
           22.44992569088936,
           18.463330219189327,
-          29.011595794787773
+          29.011595794787773,
+          23.85297109399523
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -62140,6 +62304,7 @@ window.BENCHMARK_DATA = {
           200,
           200,
           200,
+          216,
           216,
           216,
           216,
@@ -62781,7 +62946,8 @@ window.BENCHMARK_DATA = {
           979.8012549082438,
           994.6744392939976,
           794.5103679803701,
-          869.5107250213623
+          869.5107250213623,
+          971.9677696228027
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -62942,6 +63108,7 @@ window.BENCHMARK_DATA = {
           2096,
           2096,
           2096,
+          2088,
           2088,
           2088,
           2088,
@@ -63556,7 +63723,8 @@ window.BENCHMARK_DATA = {
           1403.6034577233452,
           1397.740841039022,
           1148.3534878322057,
-          1200.6757067362466
+          1200.6757067362466,
+          1344.661705153329
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -63717,6 +63885,7 @@ window.BENCHMARK_DATA = {
           5048,
           5048,
           5048,
+          5032,
           5032,
           5032,
           5032,
@@ -64331,7 +64500,8 @@ window.BENCHMARK_DATA = {
           1157.9919102532524,
           1238.2236916859945,
           1017.502947807312,
-          1019.5655518849691
+          1019.5655518849691,
+          1156.5717211405436
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -64717,7 +64887,8 @@ window.BENCHMARK_DATA = {
           2755,
           2755,
           2755,
-          2751
+          2751,
+          2755
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -65883,6 +66054,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 17:15:46 2026 \u002B0100",
         "message": "docs: drop the removed Mockolate.AutoMocking.Tests project from the agent workflows (#1236)"
+      },
+      {
+        "sha": "d0ad808b2d02aa02a47ef974946ca04254e43a86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 18:51:17 2026 \u002B0100",
+        "message": "fix: return by reference from non-generic ref-returning methods with a ref struct parameter (#1237)"
       }
     ],
     "labels": [
@@ -66077,7 +66254,8 @@ window.BENCHMARK_DATA = {
       "4cbb676c",
       "f3515b44",
       "11ce67f8",
-      "c4a9bf35"
+      "c4a9bf35",
+      "d0ad808b"
     ],
     "datasets": [
       {
@@ -66275,7 +66453,8 @@ window.BENCHMARK_DATA = {
           1712.7880593617758,
           2300.9326113382976,
           1735.086374282837,
-          2331.1516688028973
+          2331.1516688028973,
+          1282.687890625
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -66421,6 +66600,7 @@ window.BENCHMARK_DATA = {
           5264,
           5264,
           5264,
+          5296,
           5296,
           5296,
           5296,
@@ -66684,7 +66864,8 @@ window.BENCHMARK_DATA = {
           1746.9743934631347,
           2398.2364280700685,
           2048.265204502986,
-          2451.878320966448
+          2451.878320966448,
+          1493.4588632583618
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -66887,6 +67068,7 @@ window.BENCHMARK_DATA = {
           7384,
           7385,
           7384,
+          7385,
           7385
         ],
         "borderColor": "#E84393",
@@ -67093,7 +67275,8 @@ window.BENCHMARK_DATA = {
           3037.534438578288,
           4223.836396789551,
           3393.55833791097,
-          4563.406386820475
+          4563.406386820475,
+          2565.406271253313
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -67284,6 +67467,7 @@ window.BENCHMARK_DATA = {
           10920,
           10920,
           10920,
+          9864,
           9864,
           9864,
           9864,
@@ -67502,7 +67686,8 @@ window.BENCHMARK_DATA = {
           799019.4611979167,
           1425754.775111607,
           825747.7881510417,
-          1436064.1484375
+          1436064.1484375,
+          706899.0366536458
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -67705,7 +67890,8 @@ window.BENCHMARK_DATA = {
           92607,
           92041,
           92637,
-          93079
+          93079,
+          92160
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -67911,7 +68097,8 @@ window.BENCHMARK_DATA = {
           247057.82352120537,
           318485.3916364397,
           262421.0003138951,
-          317720.6854492187
+          317720.6854492187,
+          226344.47349330358
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -68114,7 +68301,8 @@ window.BENCHMARK_DATA = {
           54356,
           54382,
           54356,
-          54382
+          54382,
+          54378
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -68320,7 +68508,8 @@ window.BENCHMARK_DATA = {
           283034.4024414063,
           360761.7614908854,
           289111.7858072917,
-          360117.5880033053
+          360117.5880033053,
+          266618.1780598958
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -68523,7 +68712,8 @@ window.BENCHMARK_DATA = {
           65660,
           65397,
           65468,
-          65397
+          65397,
+          65399
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -69575,6 +69765,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 17:15:46 2026 \u002B0100",
         "message": "docs: drop the removed Mockolate.AutoMocking.Tests project from the agent workflows (#1236)"
+      },
+      {
+        "sha": "d0ad808b2d02aa02a47ef974946ca04254e43a86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 18:51:17 2026 \u002B0100",
+        "message": "fix: return by reference from non-generic ref-returning methods with a ref struct parameter (#1237)"
       }
     ],
     "labels": [
@@ -69750,7 +69946,8 @@ window.BENCHMARK_DATA = {
       "4cbb676c",
       "f3515b44",
       "11ce67f8",
-      "c4a9bf35"
+      "c4a9bf35",
+      "d0ad808b"
     ],
     "datasets": [
       {
@@ -69929,7 +70126,8 @@ window.BENCHMARK_DATA = {
           21767.516381835936,
           28329.337951660156,
           25296.5006632487,
-          16266.49146118164
+          16266.49146118164,
+          16591.356663295202
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -70056,6 +70254,7 @@ window.BENCHMARK_DATA = {
           56536,
           56536,
           56536,
+          56544,
           56544,
           56544,
           56544,
@@ -70300,7 +70499,8 @@ window.BENCHMARK_DATA = {
           18021.381113688152,
           24724.55021885463,
           21623.922300066268,
-          13844.560423787434
+          13844.560423787434,
+          14148.724669320243
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -70388,6 +70588,7 @@ window.BENCHMARK_DATA = {
           40688,
           40688,
           40688,
+          40768,
           40768,
           40768,
           40768,
@@ -70671,7 +70872,8 @@ window.BENCHMARK_DATA = {
           79583.83208007812,
           115489.30342610677,
           84876.00603027343,
-          65661.1650766226
+          65661.1650766226,
+          65975.75084577288
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -70855,7 +71057,8 @@ window.BENCHMARK_DATA = {
           158241,
           158241,
           158241,
-          158240
+          158240,
+          158241
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -71042,7 +71245,8 @@ window.BENCHMARK_DATA = {
           159957.51705729167,
           192874.606968471,
           189977.622265625,
-          116983.07836914062
+          116983.07836914062,
+          115226.4395345052
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -71226,7 +71430,8 @@ window.BENCHMARK_DATA = {
           423538,
           423559,
           423564,
-          423562
+          423562,
+          423563
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -71413,7 +71618,8 @@ window.BENCHMARK_DATA = {
           186280.3487955729,
           265573.99150390626,
           301264.58248697914,
-          155338.8706542969
+          155338.8706542969,
+          154151.17696126303
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -71597,7 +71803,8 @@ window.BENCHMARK_DATA = {
           378514,
           378534,
           378537,
-          378534
+          378534,
+          378536
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -71784,7 +71991,8 @@ window.BENCHMARK_DATA = {
           307541.36796875,
           409744.4685221354,
           386981.2662109375,
-          234344.56689453125
+          234344.56689453125,
+          223103.76700032552
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -71968,6 +72176,7 @@ window.BENCHMARK_DATA = {
           943883,
           943762,
           943763,
+          943741,
           943741
         ],
         "borderColor": "#4A6FA5",
@@ -73020,6 +73229,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 17:15:46 2026 \u002B0100",
         "message": "docs: drop the removed Mockolate.AutoMocking.Tests project from the agent workflows (#1236)"
+      },
+      {
+        "sha": "d0ad808b2d02aa02a47ef974946ca04254e43a86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 18:51:17 2026 \u002B0100",
+        "message": "fix: return by reference from non-generic ref-returning methods with a ref struct parameter (#1237)"
       }
     ],
     "labels": [
@@ -73195,7 +73410,8 @@ window.BENCHMARK_DATA = {
       "4cbb676c",
       "f3515b44",
       "11ce67f8",
-      "c4a9bf35"
+      "c4a9bf35",
+      "d0ad808b"
     ],
     "datasets": [
       {
@@ -73374,7 +73590,8 @@ window.BENCHMARK_DATA = {
           33729.733904157365,
           38671.57240804037,
           40099.21567382813,
-          39755.08951241629
+          39755.08951241629,
+          33407.4693359375
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -73501,6 +73718,7 @@ window.BENCHMARK_DATA = {
           96824,
           96824,
           96824,
+          96832,
           96832,
           96832,
           96832,
@@ -73745,7 +73963,8 @@ window.BENCHMARK_DATA = {
           13530.493239182691,
           18848.844811575753,
           17082.593255615233,
-          19493.859041341148
+          19493.859041341148,
+          13044.249564034599
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -73929,7 +74148,8 @@ window.BENCHMARK_DATA = {
           32641,
           32640,
           32641,
-          32640
+          32640,
+          32641
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -74116,7 +74336,8 @@ window.BENCHMARK_DATA = {
           78558.38513997397,
           92834.51533203125,
           102827.6584123884,
-          95008.7595296224
+          95008.7595296224,
+          77611.15282389322
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -74288,6 +74509,7 @@ window.BENCHMARK_DATA = {
           218305,
           218305,
           218305,
+          190017,
           190017,
           190017,
           190017,
@@ -74487,7 +74709,8 @@ window.BENCHMARK_DATA = {
           538593.0092075893,
           446464.3573893229,
           717218.5791015625,
-          452414.85419921874
+          452414.85419921874,
+          511219.4764322917
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -74671,7 +74894,8 @@ window.BENCHMARK_DATA = {
           836539,
           836449,
           836685,
-          836449
+          836449,
+          836541
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -74858,7 +75082,8 @@ window.BENCHMARK_DATA = {
           797584.7065104167,
           682354.7933268229,
           1090453.396484375,
-          709623.0720703125
+          709623.0720703125,
+          769286.3998325893
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -75042,7 +75267,8 @@ window.BENCHMARK_DATA = {
           1139725,
           1139645,
           1139728,
-          1139645
+          1139645,
+          1139726
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -75229,7 +75455,8 @@ window.BENCHMARK_DATA = {
           1028650.6962239583,
           880010.1173177083,
           1278557.2565569195,
-          916090.6100911458
+          916090.6100911458,
+          957388.3284179687
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -75413,7 +75640,8 @@ window.BENCHMARK_DATA = {
           2194291,
           2194285,
           2194291,
-          2194285
+          2194285,
+          2194325
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -76465,6 +76693,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 17:15:46 2026 \u002B0100",
         "message": "docs: drop the removed Mockolate.AutoMocking.Tests project from the agent workflows (#1236)"
+      },
+      {
+        "sha": "d0ad808b2d02aa02a47ef974946ca04254e43a86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 18:51:17 2026 \u002B0100",
+        "message": "fix: return by reference from non-generic ref-returning methods with a ref struct parameter (#1237)"
       }
     ],
     "labels": [
@@ -76640,7 +76874,8 @@ window.BENCHMARK_DATA = {
       "4cbb676c",
       "f3515b44",
       "11ce67f8",
-      "c4a9bf35"
+      "c4a9bf35",
+      "d0ad808b"
     ],
     "datasets": [
       {
@@ -76819,7 +77054,8 @@ window.BENCHMARK_DATA = {
           67553.26081542969,
           67237.02975899832,
           63389.181884765625,
-          67360.86511230469
+          67360.86511230469,
+          86259.5520804269
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -77002,6 +77238,7 @@ window.BENCHMARK_DATA = {
           105745,
           105744,
           105744,
+          105745,
           105745,
           105745
         ],
@@ -77190,7 +77427,8 @@ window.BENCHMARK_DATA = {
           42046.4637873723,
           44226.1581233098,
           27695.64148888221,
-          43354.26920979818
+          43354.26920979818,
+          56989.3502319336
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -77369,6 +77607,7 @@ window.BENCHMARK_DATA = {
           121101,
           121101,
           121097,
+          121101,
           121101,
           121101,
           121101,
@@ -77561,7 +77800,8 @@ window.BENCHMARK_DATA = {
           1061801.8346819195,
           1060376.5107421875,
           556397.8447963169,
-          1053871.8826729911
+          1053871.8826729911,
+          1363831.471484375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -77745,7 +77985,8 @@ window.BENCHMARK_DATA = {
           1048324,
           1048486,
           1048427,
-          1048486
+          1048486,
+          1048484
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -77932,7 +78173,8 @@ window.BENCHMARK_DATA = {
           1446529.8408203125,
           1412649.7854166667,
           869481.146344866,
-          1348310.34375
+          1348310.34375,
+          1857373.468470982
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -78116,6 +78358,7 @@ window.BENCHMARK_DATA = {
           1515916,
           1515916,
           1515854,
+          1515916,
           1515916
         ],
         "borderColor": "#5E2750",
@@ -78303,7 +78546,8 @@ window.BENCHMARK_DATA = {
           1303783.116908482,
           1348682.3271484375,
           784528.4328776042,
-          1224420.1770368305
+          1224420.1770368305,
+          1605990.0315504808
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -78487,6 +78731,7 @@ window.BENCHMARK_DATA = {
           2221422,
           2221423,
           2221398,
+          2221424,
           2221424
         ],
         "borderColor": "#4A6FA5",
@@ -78672,7 +78917,8 @@ window.BENCHMARK_DATA = {
           140103.77628580728,
           139812.23068033854,
           114327.90913609097,
-          155253.77216448102
+          155253.77216448102,
+          178603.12400716144
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -78854,6 +79100,7 @@ window.BENCHMARK_DATA = {
           265345,
           265345,
           265344,
+          265345,
           265345
         ],
         "borderColor": "#FF8C00",
@@ -79858,6 +80105,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 17:15:46 2026 \u002B0100",
         "message": "docs: drop the removed Mockolate.AutoMocking.Tests project from the agent workflows (#1236)"
+      },
+      {
+        "sha": "d0ad808b2d02aa02a47ef974946ca04254e43a86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 18:51:17 2026 \u002B0100",
+        "message": "fix: return by reference from non-generic ref-returning methods with a ref struct parameter (#1237)"
       }
     ],
     "labels": [
@@ -80025,7 +80278,8 @@ window.BENCHMARK_DATA = {
       "4cbb676c",
       "f3515b44",
       "11ce67f8",
-      "c4a9bf35"
+      "c4a9bf35",
+      "d0ad808b"
     ],
     "datasets": [
       {
@@ -80196,7 +80450,8 @@ window.BENCHMARK_DATA = {
           262.85473435265675,
           585.4323940912883,
           463.9849274635315,
-          494.722191174825
+          494.722191174825,
+          457.3248731295268
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -80315,6 +80570,7 @@ window.BENCHMARK_DATA = {
           1544,
           1544,
           1560,
+          1568,
           1568,
           1568,
           1568,
@@ -80551,7 +80807,8 @@ window.BENCHMARK_DATA = {
           156.71191138029099,
           222.66203395525613,
           262.76697808045606,
-          270.05727314949036
+          270.05727314949036,
+          288.0295876820882
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -80563,6 +80820,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1088,
           1088,
           1088,
           1088,
@@ -80906,7 +81164,8 @@ window.BENCHMARK_DATA = {
           230.17112512247903,
           300.33493893941244,
           396.4729332923889,
-          397.2028677940369
+          397.2028677940369,
+          393.22433979170665
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -81070,6 +81329,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1392,
           1392,
           1392,
           1392,
@@ -81261,7 +81521,8 @@ window.BENCHMARK_DATA = {
           31960.725341796875,
           71052.9152657645,
           115666.89629255023,
-          116289.83048502605
+          116289.83048502605,
+          116420.38133138021
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -81437,6 +81698,7 @@ window.BENCHMARK_DATA = {
           10143,
           10030,
           10141,
+          10030,
           10030
         ],
         "borderColor": "#A052B0",
@@ -81616,7 +81878,8 @@ window.BENCHMARK_DATA = {
           3810.1198064168293,
           5357.353558858235,
           7885.388348388672,
-          7535.789415799654
+          7535.789415799654,
+          7646.6632364908855
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -81792,6 +82055,7 @@ window.BENCHMARK_DATA = {
           10248,
           10248,
           10416,
+          10248,
           10248
         ],
         "borderColor": "#5E2750",
@@ -81971,7 +82235,8 @@ window.BENCHMARK_DATA = {
           3877.9528500874835,
           5104.052608744303,
           8264.140832519532,
-          7547.971821085612
+          7547.971821085612,
+          7693.781655375163
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -82147,6 +82412,7 @@ window.BENCHMARK_DATA = {
           11853,
           11854,
           11966,
+          11854,
           11854
         ],
         "borderColor": "#4A6FA5",
@@ -83151,6 +83417,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 17:15:46 2026 \u002B0100",
         "message": "docs: drop the removed Mockolate.AutoMocking.Tests project from the agent workflows (#1236)"
+      },
+      {
+        "sha": "d0ad808b2d02aa02a47ef974946ca04254e43a86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 18:51:17 2026 \u002B0100",
+        "message": "fix: return by reference from non-generic ref-returning methods with a ref struct parameter (#1237)"
       }
     ],
     "labels": [
@@ -83318,7 +83590,8 @@ window.BENCHMARK_DATA = {
       "4cbb676c",
       "f3515b44",
       "11ce67f8",
-      "c4a9bf35"
+      "c4a9bf35",
+      "d0ad808b"
     ],
     "datasets": [
       {
@@ -83489,7 +83762,8 @@ window.BENCHMARK_DATA = {
           1061.5226524897985,
           1227.4353806177776,
           1687.2455167134603,
-          1651.4262319711538
+          1651.4262319711538,
+          1582.9712457021078
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -83608,6 +83882,7 @@ window.BENCHMARK_DATA = {
           4016,
           4016,
           4032,
+          4040,
           4040,
           4040,
           4040,
@@ -83844,7 +84119,8 @@ window.BENCHMARK_DATA = {
           644.0272105534872,
           814.6551026026408,
           1036.3372763315836,
-          998.4659620920817
+          998.4659620920817,
+          1007.5255994796753
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -83856,6 +84132,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2960,
           2960,
           2960,
           2960,
@@ -84199,7 +84476,8 @@ window.BENCHMARK_DATA = {
           2039.36609954834,
           2503.3434727008525,
           3459.319362640381,
-          3410.5826263427734
+          3410.5826263427734,
+          3525.246357727051
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -84363,6 +84641,7 @@ window.BENCHMARK_DATA = {
           8600,
           8600,
           8600,
+          8328,
           8328,
           8328,
           8328,
@@ -84554,7 +84833,8 @@ window.BENCHMARK_DATA = {
           39507.54905192057,
           84955.467576247,
           131470.11703055244,
-          130011.87942270133
+          130011.87942270133,
+          131260.53006184896
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -84730,6 +85010,7 @@ window.BENCHMARK_DATA = {
           25226,
           25114,
           25227,
+          25115,
           25115
         ],
         "borderColor": "#A052B0",
@@ -84909,7 +85190,8 @@ window.BENCHMARK_DATA = {
           12246.48273417155,
           15961.467388916015,
           26442.430853271486,
-          24128.624245779854
+          24128.624245779854,
+          23619.917277744837
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -85085,6 +85367,7 @@ window.BENCHMARK_DATA = {
           23481,
           23481,
           25665,
+          23481,
           23481
         ],
         "borderColor": "#5E2750",
@@ -85264,7 +85547,8 @@ window.BENCHMARK_DATA = {
           14957.195276113656,
           20205.71012980143,
           30333.682263183593,
-          29834.328035481773
+          29834.328035481773,
+          28978.507517496746
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -85440,6 +85724,7 @@ window.BENCHMARK_DATA = {
           55216,
           55216,
           55330,
+          55216,
           55216
         ],
         "borderColor": "#4A6FA5",
@@ -86444,6 +86729,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 17:15:46 2026 \u002B0100",
         "message": "docs: drop the removed Mockolate.AutoMocking.Tests project from the agent workflows (#1236)"
+      },
+      {
+        "sha": "d0ad808b2d02aa02a47ef974946ca04254e43a86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 18:51:17 2026 \u002B0100",
+        "message": "fix: return by reference from non-generic ref-returning methods with a ref struct parameter (#1237)"
       }
     ],
     "labels": [
@@ -86611,7 +86902,8 @@ window.BENCHMARK_DATA = {
       "4cbb676c",
       "f3515b44",
       "11ce67f8",
-      "c4a9bf35"
+      "c4a9bf35",
+      "d0ad808b"
     ],
     "datasets": [
       {
@@ -86782,7 +87074,8 @@ window.BENCHMARK_DATA = {
           87066.26124790737,
           98818.18360188803,
           135852.67556966146,
-          131872.44829852766
+          131872.44829852766,
+          124788.83116861978
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -86954,6 +87247,7 @@ window.BENCHMARK_DATA = {
           273320,
           273321,
           273320,
+          273321,
           273321,
           273321,
           273321,
@@ -87137,7 +87431,8 @@ window.BENCHMARK_DATA = {
           54850.65625,
           66136.70467122395,
           85053.3866373698,
-          83276.6853288923
+          83276.6853288923,
+          83190.2864827474
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -87310,6 +87605,7 @@ window.BENCHMARK_DATA = {
           208883,
           208883,
           208881,
+          208883,
           208883,
           208883,
           208883,
@@ -87492,7 +87788,8 @@ window.BENCHMARK_DATA = {
           194521.34599421575,
           249173.33281598773,
           327528.5127278646,
-          323179.3482421875
+          323179.3482421875,
+          326005.4203450521
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -87667,6 +87964,7 @@ window.BENCHMARK_DATA = {
           637530,
           637528,
           637529,
+          637530,
           637530,
           637530
         ],
@@ -87847,7 +88145,8 @@ window.BENCHMARK_DATA = {
           828732.5137369792,
           1190155.371372768,
           1582400.9945963542,
-          1574098.8502604167
+          1574098.8502604167,
+          1556109.7904575893
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -88023,6 +88322,7 @@ window.BENCHMARK_DATA = {
           1692783,
           1692678,
           1692792,
+          1692680,
           1692680
         ],
         "borderColor": "#A052B0",
@@ -88202,7 +88502,8 @@ window.BENCHMARK_DATA = {
           863270.4069661458,
           1246006.8949819712,
           2055764.4790364583,
-          1763099.7621372768
+          1763099.7621372768,
+          1743019.3510044643
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -88378,7 +88679,8 @@ window.BENCHMARK_DATA = {
           1468910,
           1468915,
           1692911,
-          1468916
+          1468916,
+          1468915
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -88557,7 +88859,8 @@ window.BENCHMARK_DATA = {
           1825312.8129557292,
           2449933.1045572916,
           3072181.7276041666,
-          3109876.6127604167
+          3109876.6127604167,
+          2968040.3684895835
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -88733,6 +89036,7 @@ window.BENCHMARK_DATA = {
           4803376,
           4803387,
           4803513,
+          4803387,
           4803387
         ],
         "borderColor": "#4A6FA5",
@@ -89533,6 +89837,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 17:15:46 2026 \u002B0100",
         "message": "docs: drop the removed Mockolate.AutoMocking.Tests project from the agent workflows (#1236)"
+      },
+      {
+        "sha": "d0ad808b2d02aa02a47ef974946ca04254e43a86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 18:51:17 2026 \u002B0100",
+        "message": "fix: return by reference from non-generic ref-returning methods with a ref struct parameter (#1237)"
       }
     ],
     "labels": [
@@ -89666,7 +89976,8 @@ window.BENCHMARK_DATA = {
       "4cbb676c",
       "f3515b44",
       "11ce67f8",
-      "c4a9bf35"
+      "c4a9bf35",
+      "d0ad808b"
     ],
     "datasets": [
       {
@@ -89803,7 +90114,8 @@ window.BENCHMARK_DATA = {
           378.25468794504803,
           296.5458120028178,
           295.1492460568746,
-          218.86837884357996
+          218.86837884357996,
+          336.1892379442851
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -89888,6 +90200,7 @@ window.BENCHMARK_DATA = {
           1024,
           1024,
           1024,
+          1032,
           1032,
           1032,
           1032,
@@ -90090,7 +90403,8 @@ window.BENCHMARK_DATA = {
           465.3059804916382,
           410.3289824485779,
           376.5213637034098,
-          292.31500345865885
+          292.31500345865885,
+          407.2791454975422
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -90102,6 +90416,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1616,
           1616,
           1616,
           1616,
@@ -90377,7 +90692,8 @@ window.BENCHMARK_DATA = {
           674.7629261652629,
           560.9244647979737,
           527.1914009366717,
-          424.15372017451693
+          424.15372017451693,
+          645.0617631276449
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -90507,6 +90823,7 @@ window.BENCHMARK_DATA = {
           2632,
           2632,
           2632,
+          1896,
           1896,
           1896,
           1896,
@@ -90664,7 +90981,8 @@ window.BENCHMARK_DATA = {
           146233.8333984375,
           118090.42724609375,
           117170.75748697917,
-          102339.75814383371
+          102339.75814383371,
+          329692.3064903846
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -90806,7 +91124,8 @@ window.BENCHMARK_DATA = {
           23246,
           23307,
           23307,
-          23313
+          23313,
+          23282
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -90951,7 +91270,8 @@ window.BENCHMARK_DATA = {
           13407.16660635812,
           10773.146563938686,
           10340.743173217774,
-          8297.270141601562
+          8297.270141601562,
+          16264.58862101237
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -91093,7 +91413,8 @@ window.BENCHMARK_DATA = {
           19515,
           19515,
           19515,
-          19553
+          19553,
+          19554
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -91238,7 +91559,8 @@ window.BENCHMARK_DATA = {
           8849.922767130534,
           7030.085361187274,
           6706.096622212728,
-          6252.522278086344
+          6252.522278086344,
+          11674.601745605469
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -91380,6 +91702,7 @@ window.BENCHMARK_DATA = {
           14324,
           14325,
           14325,
+          14332,
           14332
         ],
         "borderColor": "#4A6FA5",
@@ -92180,6 +92503,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 17:15:46 2026 \u002B0100",
         "message": "docs: drop the removed Mockolate.AutoMocking.Tests project from the agent workflows (#1236)"
+      },
+      {
+        "sha": "d0ad808b2d02aa02a47ef974946ca04254e43a86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 18:51:17 2026 \u002B0100",
+        "message": "fix: return by reference from non-generic ref-returning methods with a ref struct parameter (#1237)"
       }
     ],
     "labels": [
@@ -92313,7 +92642,8 @@ window.BENCHMARK_DATA = {
       "4cbb676c",
       "f3515b44",
       "11ce67f8",
-      "c4a9bf35"
+      "c4a9bf35",
+      "d0ad808b"
     ],
     "datasets": [
       {
@@ -92450,7 +92780,8 @@ window.BENCHMARK_DATA = {
           1573.0768027986799,
           1252.7869573739858,
           1239.9787171681721,
-          999.595636514517
+          999.595636514517,
+          1621.8551762898762
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -92535,6 +92866,7 @@ window.BENCHMARK_DATA = {
           3040,
           3040,
           3040,
+          3048,
           3048,
           3048,
           3048,
@@ -92737,7 +93069,8 @@ window.BENCHMARK_DATA = {
           1504.480111948649,
           1243.60168800354,
           1163.1723304161658,
-          955.4058125178019
+          955.4058125178019,
+          1412.9244246164958
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -92749,6 +93082,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          3488,
           3488,
           3488,
           3488,
@@ -93024,7 +93358,8 @@ window.BENCHMARK_DATA = {
           4557.374350327712,
           3369.3250511169435,
           3212.1584037780763,
-          2945.8655578068324
+          2945.8655578068324,
+          4310.4221644083655
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -93154,6 +93489,7 @@ window.BENCHMARK_DATA = {
           9440,
           9440,
           9440,
+          8528,
           8528,
           8528,
           8528,
@@ -93311,7 +93647,8 @@ window.BENCHMARK_DATA = {
           190658.09278971356,
           147060.2393717448,
           145617.95149739584,
-          120573.32832845052
+          120573.32832845052,
+          372080.01197916665
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -93453,7 +93790,8 @@ window.BENCHMARK_DATA = {
           41147,
           41141,
           41139,
-          41152
+          41152,
+          41155
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -93598,7 +93936,8 @@ window.BENCHMARK_DATA = {
           23544.009599958146,
           18606.916863577706,
           17848.156162516276,
-          14215.628077697755
+          14215.628077697755,
+          28777.695630754744
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -93740,7 +94079,8 @@ window.BENCHMARK_DATA = {
           30082,
           30082,
           30082,
-          30095
+          30095,
+          30101
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -93885,7 +94225,8 @@ window.BENCHMARK_DATA = {
           36359.43693033854,
           28527.198358154295,
           26747.161236572265,
-          25019.63820800781
+          25019.63820800781,
+          44522.20026855469
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -94027,6 +94368,7 @@ window.BENCHMARK_DATA = {
           60493,
           60493,
           60493,
+          60496,
           60496
         ],
         "borderColor": "#4A6FA5",
@@ -94827,6 +95169,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 17:15:46 2026 \u002B0100",
         "message": "docs: drop the removed Mockolate.AutoMocking.Tests project from the agent workflows (#1236)"
+      },
+      {
+        "sha": "d0ad808b2d02aa02a47ef974946ca04254e43a86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 18:51:17 2026 \u002B0100",
+        "message": "fix: return by reference from non-generic ref-returning methods with a ref struct parameter (#1237)"
       }
     ],
     "labels": [
@@ -94960,7 +95308,8 @@ window.BENCHMARK_DATA = {
       "4cbb676c",
       "f3515b44",
       "11ce67f8",
-      "c4a9bf35"
+      "c4a9bf35",
+      "d0ad808b"
     ],
     "datasets": [
       {
@@ -95097,7 +95446,8 @@ window.BENCHMARK_DATA = {
           139383.6448035607,
           109968.70224609374,
           108342.3455485026,
-          87544.55891301081
+          87544.55891301081,
+          143453.6058872768
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -95239,6 +95589,7 @@ window.BENCHMARK_DATA = {
           224809,
           224809,
           224808,
+          224809,
           224809
         ],
         "borderColor": "#63A2AC",
@@ -95384,7 +95735,8 @@ window.BENCHMARK_DATA = {
           119878.27771809897,
           96140.91772460938,
           93535.97776692708,
-          73297.14010416667
+          73297.14010416667,
+          111095.32230631511
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -95526,7 +95878,8 @@ window.BENCHMARK_DATA = {
           209409,
           209409,
           209409,
-          209408
+          209408,
+          209409
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -95671,7 +96024,8 @@ window.BENCHMARK_DATA = {
           393541.71714564733,
           289966.2899088542,
           278501.3248572716,
-          249220.2431640625
+          249220.2431640625,
+          374114.95035807294
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -95801,6 +96155,7 @@ window.BENCHMARK_DATA = {
           653538,
           653538,
           653538,
+          569234,
           569234,
           569234,
           569234,
@@ -95958,7 +96313,8 @@ window.BENCHMARK_DATA = {
           3183293.3002604167,
           2461403.9729352677,
           2446322.3415178573,
-          2297100.0322916666
+          2297100.0322916666,
+          4270756.7921875
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -96100,7 +96456,8 @@ window.BENCHMARK_DATA = {
           1936120,
           1936120,
           1936120,
-          1936394
+          1936394,
+          1936429
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -96245,7 +96602,8 @@ window.BENCHMARK_DATA = {
           1018747.7246744792,
           812884.0092773438,
           758668.9897786458,
-          689684.6895228794
+          689684.6895228794,
+          1231776.846905048
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -96387,7 +96745,8 @@ window.BENCHMARK_DATA = {
           1117076,
           1117064,
           1117064,
-          1118990
+          1118990,
+          1119169
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -96532,7 +96891,8 @@ window.BENCHMARK_DATA = {
           3335928.3140625,
           2971879.4762834823,
           2819724.548046875,
-          2513768.7424665177
+          2513768.7424665177,
+          4132779.9265625
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -96674,7 +97034,8 @@ window.BENCHMARK_DATA = {
           5051646,
           5051646,
           5051646,
-          5051802
+          5051802,
+          5052257
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -97474,6 +97835,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 17:15:46 2026 \u002B0100",
         "message": "docs: drop the removed Mockolate.AutoMocking.Tests project from the agent workflows (#1236)"
+      },
+      {
+        "sha": "d0ad808b2d02aa02a47ef974946ca04254e43a86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 18:51:17 2026 \u002B0100",
+        "message": "fix: return by reference from non-generic ref-returning methods with a ref struct parameter (#1237)"
       }
     ],
     "labels": [
@@ -97607,7 +97974,8 @@ window.BENCHMARK_DATA = {
       "4cbb676c",
       "f3515b44",
       "11ce67f8",
-      "c4a9bf35"
+      "c4a9bf35",
+      "d0ad808b"
     ],
     "datasets": [
       {
@@ -97744,7 +98112,8 @@ window.BENCHMARK_DATA = {
           2674.540556081136,
           1919.7110786437988,
           2708.845899309431,
-          3493.723249435425
+          3493.723249435425,
+          3406.921733311244
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -97829,6 +98198,7 @@ window.BENCHMARK_DATA = {
           2288,
           2288,
           2288,
+          2296,
           2296,
           2296,
           2296,
@@ -98031,7 +98401,8 @@ window.BENCHMARK_DATA = {
           2395.0231355520395,
           1792.1329935709634,
           2293.668961745042,
-          3075.5878690572886
+          3075.5878690572886,
+          3012.0994504292808
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -98043,6 +98414,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2288,
           2288,
           2288,
           2288,
@@ -98318,7 +98690,8 @@ window.BENCHMARK_DATA = {
           2700.5438619760366,
           2052.3023349217005,
           2630.0890508379257,
-          3417.5595185416087
+          3417.5595185416087,
+          3427.3680896759033
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -98448,6 +98821,7 @@ window.BENCHMARK_DATA = {
           2912,
           2912,
           2912,
+          2640,
           2640,
           2640,
           2640,
@@ -98605,7 +98979,8 @@ window.BENCHMARK_DATA = {
           9933.321764119466,
           7587.506906636556,
           9992.92391357422,
-          14289.954148512621
+          14289.954148512621,
+          14570.883699689593
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -98741,6 +99116,7 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11049,
+          11048,
           11048,
           11048,
           11048,
@@ -98892,7 +99268,8 @@ window.BENCHMARK_DATA = {
           8538.085246785482,
           6190.553402491978,
           9209.986961873372,
-          12624.280600992839
+          12624.280600992839,
+          12469.124408428486
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -99034,6 +99411,7 @@ window.BENCHMARK_DATA = {
           14633,
           15025,
           14632,
+          14633,
           14633
         ],
         "borderColor": "#5E2750",
@@ -99179,7 +99557,8 @@ window.BENCHMARK_DATA = {
           9014.241594950357,
           6656.377113887242,
           9424.344084603446,
-          13257.857253011067
+          13257.857253011067,
+          13068.03071485247
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -99321,6 +99700,7 @@ window.BENCHMARK_DATA = {
           14620,
           14620,
           14614,
+          14620,
           14620
         ],
         "borderColor": "#4A6FA5",
