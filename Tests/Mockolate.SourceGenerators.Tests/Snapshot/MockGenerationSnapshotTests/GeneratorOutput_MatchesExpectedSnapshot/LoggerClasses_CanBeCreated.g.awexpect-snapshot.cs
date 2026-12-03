@@ -770,7 +770,7 @@ internal static partial class Mock
 		///     Configures how generic methods of the mock of <see cref="global::Mockolate.Tests.GeneratorCoverage.ConcreteLogger">ConcreteLogger</see> respond when invoked with any type argument.
 		/// </summary>
 		/// <remarks>
-		///     Parameters whose type depends on a type argument are matched as <see langword="object" /> against the runtime value. A setup of a specific type argument and a setup for any type argument both apply; the most recently defined matching one wins.
+		///     Parameters whose type depends on a type argument are matched as <see langword="object" /> against the runtime value. A matching setup of a specific type argument wins over a setup for any type argument, whichever was defined first.
 		/// </remarks>
 		IMockGenericSetupForConcreteLogger SetupGeneric { get; }
 
@@ -2238,7 +2238,7 @@ internal static partial class Mock
 		///     Configures how generic methods of the mock of <see cref="global::Mockolate.Tests.GeneratorCoverage.LeafLogger">LeafLogger</see> respond when invoked with any type argument.
 		/// </summary>
 		/// <remarks>
-		///     Parameters whose type depends on a type argument are matched as <see langword="object" /> against the runtime value. A setup of a specific type argument and a setup for any type argument both apply; the most recently defined matching one wins.
+		///     Parameters whose type depends on a type argument are matched as <see langword="object" /> against the runtime value. A matching setup of a specific type argument wins over a setup for any type argument, whichever was defined first.
 		/// </remarks>
 		IMockGenericSetupForLeafLogger SetupGeneric { get; }
 

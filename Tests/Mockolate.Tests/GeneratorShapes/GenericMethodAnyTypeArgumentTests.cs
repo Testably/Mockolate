@@ -271,6 +271,86 @@ public sealed partial class GenericMethodAnyTypeArgumentTests
 	}
 
 	[Test]
+	public async Task SetupGeneric_InTheActiveScenario_ShouldWinOverADefaultSetupOfASpecificTypeArgument()
+	{
+		IGenericMethodAnyTypeArgument sut = IGenericMethodAnyTypeArgument.CreateMock();
+		sut.Mock.Setup.Deserialize<int>(It.IsAny<string>()).Returns(1);
+		sut.Mock.InScenario("s").SetupGeneric.Deserialize(It.IsAny<string>()).Throws<TimeoutException>();
+
+		int beforeTransition = sut.Deserialize<int>("x");
+		sut.Mock.TransitionTo("s");
+
+		void Act() => sut.Deserialize<int>("x");
+
+		await That(beforeTransition).IsEqualTo(1);
+		await That(Act).Throws<TimeoutException>()
+			.Because("the setups of the active scenario win over the default setups");
+	}
+
+	[Test]
+	public async Task SetupGeneric_InTheActiveScenario_ShouldLoseToAScenarioSetupOfASpecificTypeArgument()
+	{
+		IGenericMethodAnyTypeArgument sut = IGenericMethodAnyTypeArgument.CreateMock();
+		sut.Mock.InScenario("s").Setup.Deserialize<int>(It.IsAny<string>()).Returns(2);
+		sut.Mock.InScenario("s").SetupGeneric.Deserialize(It.IsAny<string>()).Throws<TimeoutException>();
+		sut.Mock.TransitionTo("s");
+
+		int result = sut.Deserialize<int>("x");
+
+		void Act() => sut.Deserialize<string>("x");
+
+		await That(result).IsEqualTo(2);
+		await That(Act).Throws<TimeoutException>();
+	}
+
+	[Test]
+	public async Task SetupGeneric_WhenTheActiveScenarioHasNoMatchingSetup_ShouldPreferADefaultSetupOfASpecificTypeArgument()
+	{
+		IGenericMethodAnyTypeArgument sut = IGenericMethodAnyTypeArgument.CreateMock();
+		sut.Mock.Setup.Deserialize<int>(It.IsAny<string>()).Returns(1);
+		sut.Mock.SetupGeneric.Deserialize(It.IsAny<string>()).Throws<TimeoutException>();
+		sut.Mock.InScenario("s").Setup.Deserialize<int>(It.Is("other")).Returns(3);
+		sut.Mock.TransitionTo("s");
+
+		int result = sut.Deserialize<int>("x");
+
+		await That(result).IsEqualTo(1);
+	}
+
+	[Test]
+	public async Task SetupGeneric_WhenTheSetupOfTheSpecificTypeArgumentDoesNotMatch_ShouldApply()
+	{
+		IGenericMethodAnyTypeArgument sut = IGenericMethodAnyTypeArgument.CreateMock();
+		List<string> received = [];
+		sut.Mock.Setup.Deserialize<int>(It.Is("x")).Returns(5);
+		sut.Mock.SetupGeneric.Deserialize(It.IsAny<string>()).Do(json => received.Add(json));
+
+		int matched = sut.Deserialize<int>("x");
+		int other = sut.Deserialize<int>("y");
+
+		await That(matched).IsEqualTo(5);
+		await That(other).IsEqualTo(0);
+		await That(received).IsEqualTo(["y",]);
+	}
+
+	[Test]
+	public async Task SetupGeneric_WithMoreThanFourParameters_ShouldLoseToASetupOfASpecificTypeArgument()
+	{
+		IGenericMethodAnyTypeArgument sut = IGenericMethodAnyTypeArgument.CreateMock();
+		sut.Mock.Setup.Five<string>(It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(),
+			It.IsAny<string>()).Returns(7);
+		sut.Mock.SetupGeneric.Five(It.IsAny<object>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(),
+			It.IsAny<string>()).Throws<TimeoutException>();
+
+		int result = sut.Five("a", 1, 2, 3, "b");
+
+		void Act() => sut.Five(1, 1, 2, 3, "b");
+
+		await That(result).IsEqualTo(7);
+		await That(Act).Throws<TimeoutException>();
+	}
+
+	[Test]
 	public async Task VerifyGeneric_ShouldCountEveryTypeArgument()
 	{
 		IGenericMethodAnyTypeArgument sut = IGenericMethodAnyTypeArgument.CreateMock();

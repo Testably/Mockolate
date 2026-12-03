@@ -540,7 +540,8 @@ internal static partial class SourceTemplates
 	/// <summary>
 	///     Emits the setup lookup of a generic method on <c>SetupGeneric</c>: setups of the closed method and setups for
 	///     any type argument are searched together. A matching setup of the closed method wins over every setup for any
-	///     type argument, and otherwise the latest matching setup for any type argument applies.
+	///     type argument, and otherwise the latest matching setup for any type argument applies. This holds within one
+	///     scope: a matching setup of the active scenario, of either kind, wins over the default setups.
 	/// </summary>
 	/// <remarks>
 	///     A setup for any type argument returns no value, so a later one would otherwise hide the return value of an
@@ -560,6 +561,7 @@ internal static partial class SourceTemplates
 		string typedVar = Helpers.GetUniqueLocalVariableName($"t_{methodSetup}", parameters);
 		string genericVar = Helpers.GetUniqueLocalVariableName($"g_{methodSetup}", parameters);
 		string fallbackVar = Helpers.GetUniqueLocalVariableName($"fallback_{methodSetup}", parameters);
+		string scenarioVar = Helpers.GetUniqueLocalVariableName($"scenario_{methodSetup}", parameters);
 
 		sb.Append(indent).Append(methodSetupType).Append("? ").Append(methodSetup).Append(" = null;").AppendLine();
 		sb.Append(indent).Append(genericSetupType).Append("? ").Append(genericSetup).Append(" = null;").AppendLine();
@@ -587,8 +589,18 @@ internal static partial class SourceTemplates
 		sb.Append(indent).Append('}').AppendLine();
 		sb.Append(indent).Append("else").AppendLine();
 		sb.Append(indent).Append('{').AppendLine();
-		AppendLoop(indent + "\t",
-			$"{mockRegistry}.GetMethodSetups<global::Mockolate.Setup.MethodSetup>({memberIdRef}, {nameVar}, {genericSetupName})");
+		sb.Append(indent).Append("\tif (").Append(mockRegistry)
+			.Append(".GetScenarioMethodSetups<global::Mockolate.Setup.MethodSetup>(").Append(nameVar).Append(", ")
+			.Append(genericSetupName).Append(") is { } ").Append(scenarioVar).Append(')').AppendLine();
+		sb.Append(indent).Append("\t{").AppendLine();
+		AppendLoop(indent + "\t\t", scenarioVar);
+		sb.Append(indent).Append("\t}").AppendLine();
+		sb.Append(indent).Append("\tif (").Append(methodSetup).Append(" is null && ").Append(genericSetup)
+			.Append(" is null)").AppendLine();
+		sb.Append(indent).Append("\t{").AppendLine();
+		AppendLoop(indent + "\t\t",
+			$"{mockRegistry}.GetDefaultMethodSetups<global::Mockolate.Setup.MethodSetup>({memberIdRef}, {nameVar}, {genericSetupName})");
+		sb.Append(indent).Append("\t}").AppendLine();
 		sb.Append(indent).Append('}').AppendLine();
 		sb.Append(indent).Append("if (").Append(methodSetup).Append(" is not null)").AppendLine();
 		sb.Append(indent).Append('{').AppendLine();
