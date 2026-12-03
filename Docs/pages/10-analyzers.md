@@ -47,7 +47,7 @@ This rule prevents you from mocking unsupported types:
 - `CreateMock(out ConstructorArguments arguments)`: the type must be a sealed class or a record that your assembly can access, with a single accessible constructor with the most parameters that sets all `required` members. It must not be abstract, generic or nested in a generic type, obsolete, file-local, in the `System`, `Microsoft` or `Windows` namespaces, or have a member named `CreateMock` or inherit one that hides the generated one.
 - `Implementing<T>()`: the type must be an interface.
 
-It also fires when the type has a member that the mock would have to implement (an abstract member, or an interface member without a default implementation), but for which no implementation compiles: a member your assembly cannot access, for example an `internal abstract` or `private protected abstract` member, or a `{ get; internal set; }` property, on a type from a referenced assembly that does not grant `InternalsVisibleTo`, or a generic method whose type parameter constraints contradict each other once the type is closed, such as `where U : class, T` with `T` as `int`. There is no valid code a mock could emit for such a member, so the type cannot be mocked at all.
+It also fires when the type has a member that the mock would have to implement (an abstract member, or an interface member without a default implementation), but for which no implementation compiles: a member your assembly cannot access, for example an `internal abstract` or `private protected abstract` member, or a `{ get; internal set; }` property, on a type from a referenced assembly that does not grant `InternalsVisibleTo`, a generic method whose type parameter constraints contradict each other once the type is closed, such as `where U : class, T` with `T` as `int`, or a member with a pointer or function pointer type in its signature, such as `int* GetBuffer()`. There is no valid code a mock could emit for such a member, so the type cannot be mocked at all.
 
 <details>
 <summary>When a derived type already implements the inaccessible member</summary>
@@ -82,6 +82,28 @@ override further down that implements the setter makes the type mockable. The mo
 
 </details>
 
+<details>
+<summary>Members with pointer types</summary>
+
+A pointer type can only be used in unsafe code, which your test project may not allow, and it cannot be a type argument of a setup. Mockolate therefore leaves every member alone that uses a pointer or function pointer type in its signature, also as an array element or a type argument (`int*[]`, `List<int*[]>`), and every event whose delegate does:
+
+- A `virtual` class member and an interface member with a default implementation keep their implementation. They get no `Setup` or `Verify` members, and the rest of the type is mocked as usual.
+- An `abstract` member, or an interface member without a default implementation, makes the rule fire, as does a delegate with such a signature.
+- A constructor with a pointer parameter cannot be called through `CreateMock`. The rule fires when every constructor that the mock could call has one.
+- A type with a pointer type as a type argument, such as `IChocolateBuffer<int*[]>`, and an interface that inherits one make the rule fire, because the mock would have to name that type.
+
+```csharp
+public unsafe interface IChocolateBuffer
+{
+    int* GetBuffer();
+}
+
+// ❌ Mockolate0002: Type 'IChocolateBuffer' cannot be mocked: the member 'IChocolateBuffer.GetBuffer()' must be implemented, but its signature uses the type 'int*', and pointer types are not supported
+// IChocolateBuffer buffer = IChocolateBuffer.CreateMock();
+```
+
+</details>
+
 ## Mockolate0003
 
 **A member with a ref struct that Mockolate cannot set up.**
@@ -98,10 +120,11 @@ or later and C# 13 or later. Upgrade the target framework or `<LangVersion>` to 
 
 - A method or delegate that **returns** a custom ref struct, a property of a custom ref struct type, or an indexer
   whose value is a custom ref struct.
+- A method or delegate that returns a ref struct **by reference** (`ref Span<int> GetBuffer()`), which includes `Span<T>` and `ReadOnlySpan<T>`: a ref struct only lives on the stack, so the mock has no place to keep the value that it would return a reference to.
 - A **delegate** with a custom ref struct parameter, or with a `ref readonly Span<T>` / `ref readonly ReadOnlySpan<T>`
   parameter.
 
-`Span<T>` and `ReadOnlySpan<T>` are supported everywhere else, both as parameters and as values.
+`Span<T>` and `ReadOnlySpan<T>` are supported everywhere else, both as parameters and as values returned by value.
 
 <details>
 <summary>Virtual members of class mocks are not reported</summary>

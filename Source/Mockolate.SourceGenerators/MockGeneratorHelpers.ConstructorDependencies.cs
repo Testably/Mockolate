@@ -13,13 +13,15 @@ internal static partial class MockGeneratorHelpers
 	///     Parameter types are named verbatim in <c>MockExtensionsForXXX</c>, which does not derive from the mocked type:
 	///     a type reachable only through inheritance would cause CS0122 there and CS0051 on the generated
 	///     <see langword="public" /> constructor.
+	///     A pointer type can only be named in an unsafe context (see <see cref="Helpers.HasPointerInSignature" />).
 	/// </remarks>
 	internal static IMethodSymbol[] GetMockConstructors(INamedTypeSymbol type, IAssemblySymbol sourceAssembly)
 		=> type.Constructors
 			.Where(constructor => constructor.DeclaredAccessibility is Accessibility.Protected
 				                      or Accessibility.ProtectedOrInternal or Accessibility.Public &&
 			                      constructor.Parameters.All(parameter =>
-				                      Helpers.IsAccessibleFrom(parameter.Type, sourceAssembly)))
+				                      Helpers.IsAccessibleFrom(parameter.Type, sourceAssembly) &&
+				                      !Helpers.UsesPointerType(parameter.Type)))
 			.ToArray();
 
 	/// <summary>

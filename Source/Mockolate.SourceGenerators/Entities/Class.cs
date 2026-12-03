@@ -242,7 +242,11 @@ internal class Class : IEquatable<Class>
 
 		ReservedNames = ComputeReservedNames(type);
 
+		// The mock names the mocked type and every interface it implements, which a pointer type as type argument
+		// only allows in an unsafe context; a base class is only named through the mocked type.
 		HasInaccessibleRequiredMember = ComputeHasInaccessibleRequiredMember(filledProperties) ||
+		                                ((isMockedType || IsInterface) && Helpers.UsesPointerType(type)) ||
+		                                members.Any(IsReabstractionWithPointer) ||
 		                                InheritedTypes.Any(inherited => inherited.HasInaccessibleRequiredMember);
 
 		// The emitters only read the adapters of the mocked type, not of the types it inherits from.
@@ -264,11 +268,19 @@ internal class Class : IEquatable<Class>
 				return false;
 			}
 
-			if (IsAbstractIn(member, mockedType))
+			bool hasPointerInSignature = Helpers.HasPointerInSignature(member);
+			if (IsAbstractIn(member, mockedType) &&
+			    !(hasPointerInSignature && IsImplementedByInterfaceOf(member, mockedType)))
 			{
 				// An abstract member is kept even when it cannot be restated;
 				// `ComputeHasInaccessibleRequiredMember` then rejects the whole type.
 				return true;
+			}
+
+			if (hasPointerInSignature)
+			{
+				// Also for an interface: its default implementation stays in place.
+				return false;
 			}
 
 			if (!Helpers.HasSatisfiableConstraints(member))
@@ -472,8 +484,9 @@ internal class Class : IEquatable<Class>
 
 	/// <summary>
 	///     True when a member the mock is still obliged to implement is invisible to the mock's
-	///     assembly - either the member itself, or a type named in its signature - or has type parameter
-	///     constraints that no implementation can satisfy, leaving no valid code the generator could emit for it.
+	///     assembly - either the member itself, or a type named in its signature - names a pointer type in its
+	///     signature (see <see cref="Helpers.HasPointerInSignature" />) or has type parameter constraints that no
+	///     implementation can satisfy, leaving no valid code the generator could emit for it.
 	/// </summary>
 	/// <remarks>
 	///     Deliberately reads the filtered <see cref="Methods" />/<see cref="Properties" />/
@@ -482,9 +495,10 @@ internal class Class : IEquatable<Class>
 	///     <see cref="FillsInaccessibleBaseSlot" />, and it is no longer the mock's obligation. Judging
 	///     the raw symbols instead would reject types that mock perfectly well.
 	///     <para />
-	///     Mirrored by <c>MockabilityAnalyzer.FindInaccessibleRequiredMember</c>, which reports
+	///     Mirrored by <c>FindInaccessibleRequiredMember</c>, <c>FindRequiredPointerMember</c> and
+	///     <c>FindUnsatisfiableRequiredMethod</c> in the <c>MockabilityAnalyzer</c>, which report
 	///     Mockolate0002 for the same condition so the user gets a diagnostic instead of a silently
-	///     missing mock. Keep both in sync.
+	///     missing mock. Keep them in sync.
 	/// </remarks>
 	private bool ComputeHasInaccessibleRequiredMember(List<Property> filledProperties)
 		=> Methods.Any(method => method is { IsAbstract: true, IsOverridableFromMock: false, }) ||
@@ -548,6 +562,33 @@ internal class Class : IEquatable<Class>
 		List<ISymbol>? overrides = FindOverridesIn(member, mockedType);
 		return overrides is null || overrides.Count == 0 || overrides[0].IsAbstract;
 	}
+
+	/// <summary>
+	///     Whether the <paramref name="mockedType" /> or an interface it inherits implements the interface
+	///     <paramref name="member" /> explicitly, which gives it a default implementation that
+	///     <see cref="IsAbstractIn" /> does not see.
+	/// </summary>
+	private static bool IsImplementedByInterfaceOf(ISymbol member, ITypeSymbol mockedType)
+		=> member.ContainingType.TypeKind == TypeKind.Interface &&
+		   Enumerable.Repeat(mockedType, 1).Concat(mockedType.AllInterfaces)
+			   .SelectMany(@interface => @interface.GetMembers())
+			   .Any(candidate => EnumerateFilledSlots(candidate)
+				   .Any(slot => SymbolEqualityComparer.Default.Equals(slot, member)));
+
+	/// <summary>
+	///     Whether an interface declares a member with a pointer type in its signature abstract again, as in
+	///     <c>abstract int* IFoo.Get();</c>. The mock leaves such a member alone, so nothing would implement it.
+	/// </summary>
+	private static bool IsReabstractionWithPointer(ISymbol member)
+		=> member.IsAbstract &&
+		   member switch
+		   {
+			   IMethodSymbol method => method.ExplicitInterfaceImplementations.Length > 0,
+			   IPropertySymbol property => property.ExplicitInterfaceImplementations.Length > 0,
+			   IEventSymbol @event => @event.ExplicitInterfaceImplementations.Length > 0,
+			   _ => false,
+		   } &&
+		   Helpers.HasPointerInSignature(member);
 
 	/// <summary>
 	///     Whether a more derived <c>abstract override</c> declares the slot of <paramref name="member" /> again, so that

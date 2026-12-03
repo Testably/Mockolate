@@ -456,6 +456,14 @@ isEnabledByDefault: true,
 			return true;
 		}
 
+		// A ref struct returned by reference has no location that the reference could point to, also for a
+		// span. The generator emits a stub that throws and never forwards a by-ref return to the base class.
+		if (method.RefKind != RefKind.None && method.ReturnType.IsRefLikeType)
+		{
+			issue = "methods returning a ref struct by reference are not supported";
+			return true;
+		}
+
 		bool hasRefStructParam = false;
 		foreach (IParameterSymbol p in method.Parameters)
 		{
@@ -681,8 +689,155 @@ isEnabledByDefault: true,
 			return false;
 		}
 
+		if (FindImplementedTypeWithPointer(typeSymbol) is { } typeWithPointer)
+		{
+			reason = SymbolEqualityComparer.Default.Equals(typeWithPointer, typeSymbol)
+				? "it has a pointer type as a type argument, and pointer types are not supported"
+				: $"it inherits the interface '{typeWithPointer.ToDisplayString()}', which has a pointer type as a type argument, and pointer types are not supported";
+			return false;
+		}
+
+		if (FindRequiredPointerMember(typeSymbol) is { } pointerMember)
+		{
+			reason = typeSymbol.TypeKind == TypeKind.Delegate
+				? $"its signature uses the type '{pointerMember.PointerType.ToDisplayString()}', and pointer types are not supported"
+				: $"the member '{pointerMember.Member.ToDisplayString()}' must be implemented, but its signature uses the type '{pointerMember.PointerType.ToDisplayString()}', and pointer types are not supported";
+			return false;
+		}
+
+		if (HasOnlyConstructorsWithPointers(typeSymbol, sourceAssembly))
+		{
+			reason = "every constructor that the mock could call has a parameter of a pointer type, and pointer types are not supported";
+			return false;
+		}
+
 		reason = null;
 		return true;
+	}
+
+	/// <summary>
+	///     The type itself or, for an interface, the first interface it inherits that has a pointer type as a type
+	///     argument, as in <c>IFoo&lt;int*[]&gt;</c>. The mock names these types, which needs an unsafe context.
+	///     Mirrors <c>Class.HasInaccessibleRequiredMember</c> in the source generator.
+	/// </summary>
+	private static ITypeSymbol? FindImplementedTypeWithPointer(ITypeSymbol type)
+	{
+		if (UsesPointerType(type))
+		{
+			return type;
+		}
+
+		return type.TypeKind == TypeKind.Interface ? type.AllInterfaces.FirstOrDefault(UsesPointerType) : null;
+	}
+
+	/// <summary>
+	///     The first member that the mock must implement but whose signature names a pointer type, together with
+	///     that type. For a delegate it is the <c>Invoke</c> method.
+	/// </summary>
+	/// <remarks>
+	///     Mirrors the generator, which leaves such a member alone (<c>Class.ShouldIncludeMember</c>) and emits no
+	///     mock when it would have to implement one (<c>MockGenerator.IsValidMockDeclaration</c>).
+	/// </remarks>
+	private static (ISymbol Member, ITypeSymbol PointerType)? FindRequiredPointerMember(ITypeSymbol type)
+	{
+		if (type is INamedTypeSymbol { TypeKind: TypeKind.Delegate, DelegateInvokeMethod: { } invoke, })
+		{
+			return FindPointerType(invoke) is { } delegatePointerType ? (invoke, delegatePointerType) : null;
+		}
+
+		HashSet<string>? filledSlots = null;
+		foreach (ITypeSymbol implementedType in EnumerateImplementedTypes(type))
+		{
+			foreach (ISymbol member in implementedType.GetMembers())
+			{
+				// An abstract explicit implementation declares a member of an inherited interface abstract again.
+				if (member.IsAbstract &&
+				    member is IMethodSymbol
+				    {
+					    MethodKind: MethodKind.Ordinary or MethodKind.ExplicitInterfaceImplementation,
+				    } or IPropertySymbol or IEventSymbol &&
+				    FindPointerType(member) is { } pointerType &&
+				    !IsFilled(member))
+				{
+					return (member, pointerType);
+				}
+			}
+		}
+
+		return null;
+
+		// An override can implement a single accessor of a property, which leaves the other one to the mock.
+		bool IsFilled(ISymbol member)
+			=> member is IPropertySymbol property
+				? IsFilledAccessor(property.GetMethod) && IsFilledAccessor(property.SetMethod)
+				: IsFilledSlot(member);
+
+		bool IsFilledAccessor(IMethodSymbol? accessor)
+			=> accessor is null || IsFilledSlot(accessor);
+
+		// Only collected for a member with a pointer type, which most types do not have.
+		bool IsFilledSlot(ISymbol slot)
+			=> (filledSlots ??= CollectFilledSlots(type)).Contains(GetSignatureKey(slot));
+	}
+
+	/// <summary>
+	///     The first type in the signature of <paramref name="member" /> that is or composes a pointer or function
+	///     pointer type, or <see langword="null" />. For an event that includes the signature of its delegate.
+	///     Mirrors <c>Helpers.HasPointerInSignature</c> in the source generator; keep both in sync.
+	/// </summary>
+	internal static ITypeSymbol? FindPointerType(ISymbol member)
+		=> member switch
+		{
+			IMethodSymbol method => FirstPointerType([
+				method.ReturnType,
+				..method.Parameters.Select(parameter => parameter.Type),
+				..method.TypeParameters.SelectMany(typeParameter => typeParameter.ConstraintTypes),
+			]),
+			IPropertySymbol property => FirstPointerType([
+				property.Type, ..property.Parameters.Select(parameter => parameter.Type),
+			]),
+			IEventSymbol @event => FirstPointerType([@event.Type,]) ??
+			                       (@event.Type is INamedTypeSymbol { DelegateInvokeMethod: { } invoke, }
+				                       ? FindPointerType(invoke)
+				                       : null),
+			_ => null,
+		};
+
+	private static ITypeSymbol? FirstPointerType(IEnumerable<ITypeSymbol> types)
+		=> types.FirstOrDefault(UsesPointerType);
+
+	/// <summary>
+	///     Mirror of <c>Helpers.UsesPointerType</c> in the source generator.
+	/// </summary>
+	private static bool UsesPointerType(ITypeSymbol type)
+		=> type switch
+		{
+			IPointerTypeSymbol or IFunctionPointerTypeSymbol => true,
+			IArrayTypeSymbol array => UsesPointerType(array.ElementType),
+			INamedTypeSymbol named => named.TypeArguments.Any(UsesPointerType) ||
+			                          (named.ContainingType is { } containingType && UsesPointerType(containingType)),
+			_ => false,
+		};
+
+	/// <summary>
+	///     Whether a class has constructors that a mock could call, but each of them has a parameter of a pointer
+	///     type. Mirrors <c>MockGeneratorHelpers.GetMockConstructors</c> in the source generator, which skips them.
+	/// </summary>
+	private static bool HasOnlyConstructorsWithPointers(ITypeSymbol type, IAssemblySymbol sourceAssembly)
+	{
+		if (type is not INamedTypeSymbol { TypeKind: TypeKind.Class, } named)
+		{
+			return false;
+		}
+
+		IMethodSymbol[] constructors = named.InstanceConstructors
+			.Where(constructor => constructor.DeclaredAccessibility is Accessibility.Protected
+				                      or Accessibility.ProtectedOrInternal or Accessibility.Public &&
+			                      constructor.Parameters.All(parameter =>
+				                      IsTypeAccessibleFrom(parameter.Type, sourceAssembly)))
+			.ToArray();
+		return constructors.Length > 0 &&
+		       constructors.All(constructor => constructor.Parameters.Any(parameter => UsesPointerType(parameter.Type)));
 	}
 
 	private static (IMethodSymbol Method, ITypeParameterSymbol TypeParameter, string First, string Second)?
