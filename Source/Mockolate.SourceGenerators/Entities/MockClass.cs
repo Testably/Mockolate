@@ -6,7 +6,7 @@ namespace Mockolate.SourceGenerators.Entities;
 
 internal sealed class MockClass : Class, IEquatable<MockClass>
 {
-	private int _mockSurfaceHash;
+	private readonly int _mockSurfaceHash;
 	private readonly Dictionary<Event, Event> _eventImplementations;
 	private readonly Dictionary<Method, Method> _methodImplementations;
 	private readonly Dictionary<Property, Property> _propertyImplementations;
@@ -120,7 +120,7 @@ internal sealed class MockClass : Class, IEquatable<MockClass>
 	/// </summary>
 	public EquatableArray<ConstructorDependency>? ConstructorDependencies { get; }
 
-	public EquatableArray<Class> AdditionalImplementations { get; private set; }
+	public EquatableArray<Class> AdditionalImplementations { get; }
 
 	/// <summary>
 	///     Members of the <see cref="AdditionalImplementations" /> (and of their base interfaces) that the
@@ -149,7 +149,7 @@ internal sealed class MockClass : Class, IEquatable<MockClass>
 	///     reachable through <c>.Mock.As&lt;TBase&gt;()</c>. Distinct from
 	///     <see cref="AdditionalImplementations" /> (the user's explicit <c>Implementing&lt;T&gt;()</c>).
 	/// </summary>
-	public EquatableArray<Class> HiddenBaseInterfaces { get; private set; }
+	public EquatableArray<Class> HiddenBaseInterfaces { get; }
 
 	/// <summary>
 	///     MockClass equality is keyed on <see cref="Class.ClassFullName" /> plus a content-derived
@@ -316,12 +316,34 @@ internal sealed class MockClass : Class, IEquatable<MockClass>
 		   HiddenBaseInterfaces.Any(hiddenBaseInterface => hiddenBaseInterface.HasAdapterOf(features));
 
 	/// <inheritdoc />
-	private protected override void RemoveAdaptersOf(MockAdapterFeatures features)
+	private protected override Class CopyWithoutAdapters(MockAdapterFeatures features)
+		=> new MockClass(this, features);
+
+	/// <summary>
+	///     Copies the <paramref name="original" /> without the adapters of the <paramref name="features" />, also in its
+	///     <see cref="AdditionalImplementations" /> and <see cref="HiddenBaseInterfaces" />.
+	/// </summary>
+	private MockClass(MockClass original, MockAdapterFeatures features)
+		: base(original, features)
 	{
-		base.RemoveAdaptersOf(features);
-		AdditionalImplementations = new EquatableArray<Class>(AdditionalImplementations
+		IsAutoMockable = original.IsAutoMockable;
+		FrameworkNamespace = original.FrameworkNamespace;
+		IsDiscovered = original.IsDiscovered;
+		IdentityKey = original.IdentityKey;
+		Delegate = original.Delegate;
+		Constructors = original.Constructors;
+		ConstructorWithoutArguments = original.ConstructorWithoutArguments;
+		ConstructorWithDependencies = original.ConstructorWithDependencies;
+		ConstructorDependencies = original.ConstructorDependencies;
+		ImplementedMethods = original.ImplementedMethods;
+		ImplementedProperties = original.ImplementedProperties;
+		ImplementedEvents = original.ImplementedEvents;
+		_methodImplementations = original._methodImplementations;
+		_propertyImplementations = original._propertyImplementations;
+		_eventImplementations = original._eventImplementations;
+		AdditionalImplementations = new EquatableArray<Class>(original.AdditionalImplementations
 			.Select(implementation => implementation.WithoutAdapters(features)).ToArray());
-		HiddenBaseInterfaces = new EquatableArray<Class>(HiddenBaseInterfaces
+		HiddenBaseInterfaces = new EquatableArray<Class>(original.HiddenBaseInterfaces
 			.Select(hiddenBaseInterface => hiddenBaseInterface.WithoutAdapters(features)).ToArray());
 		_mockSurfaceHash = ComputeMockSurfaceHash();
 	}

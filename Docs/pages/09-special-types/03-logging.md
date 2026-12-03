@@ -215,4 +215,4 @@ To mock `ILogger`, `ILogger<TCategoryName>` and `ILoggerFactory` like any other 
 </PropertyGroup>
 ```
 
-The logging setups and verifications above are then not available: `IsEnabled` returns `false`, `BeginScope` returns `null` and `CreateLogger` of a factory mock returns `null`, unless they are set up. Set up and verify the generic `Log<TState>(…)` method instead. Constructor dependencies of these types still get a mock.
+The logging setups and verifications above are then not available, and these mocks answer like the mocks of any other interface unless they are set up: `IsEnabled` returns `false`, `BeginScope` returns `null`, and `CreateLogger` of a factory mock returns `null`, or a logger mock when `Microsoft.Extensions.Logging` is listed in `MockolateAutoMockingIncludedNamespaces`. Set up and verify the generic `Log<TState>(…)` method instead. Constructor dependencies of these types still get a mock.
