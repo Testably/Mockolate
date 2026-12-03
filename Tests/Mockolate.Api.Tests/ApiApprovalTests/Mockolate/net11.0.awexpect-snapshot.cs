@@ -1060,6 +1060,179 @@ namespace Mockolate.Setup
     {
         Mockolate.Setup.IEventUnsubscriptionSetupCallbackWhenBuilder When(System.Func<int, bool> predicate);
     }
+    public interface IGenericMethodSetup : Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup
+    {
+        Mockolate.Setup.IGenericMethodSetupCallbackBuilder Do(System.Action callback);
+        Mockolate.Setup.IGenericMethodSetupCallbackBuilder Do(System.Action<int> callback);
+        Mockolate.Setup.IGenericMethodSetup DoesNotThrow();
+        Mockolate.Setup.IGenericMethodSetup SkippingBaseClass(bool skipBaseClass = true);
+        Mockolate.Setup.IGenericMethodSetupReturnBuilder Throws(System.Exception exception);
+        Mockolate.Setup.IGenericMethodSetupReturnBuilder Throws(System.Func<System.Exception> callback);
+        Mockolate.Setup.IGenericMethodSetupReturnBuilder Throws<TException>() where TException : System.Exception, new();
+        Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder TransitionTo(string scenario);
+    }
+    public interface IGenericMethodSetup<out T1> : Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup<out T1>, Mockolate.Setup.IVoidMethodSetupWithCallback<out T1>
+    {
+        Mockolate.Setup.IGenericMethodSetupCallbackBuilder<out T1> Do(System.Action callback);
+        Mockolate.Setup.IGenericMethodSetupCallbackBuilder<out T1> Do(System.Action<int, out T1> callback);
+        Mockolate.Setup.IGenericMethodSetupCallbackBuilder<out T1> Do(System.Action<out T1> callback);
+        Mockolate.Setup.IGenericMethodSetup<out T1> DoesNotThrow();
+        Mockolate.Setup.IGenericMethodSetup<out T1> SkippingBaseClass(bool skipBaseClass = true);
+        Mockolate.Setup.IGenericMethodSetupReturnBuilder<out T1> Throws(System.Exception exception);
+        Mockolate.Setup.IGenericMethodSetupReturnBuilder<out T1> Throws(System.Func<System.Exception> callback);
+        Mockolate.Setup.IGenericMethodSetupReturnBuilder<out T1> Throws(System.Func<out T1, System.Exception> callback);
+        Mockolate.Setup.IGenericMethodSetupReturnBuilder<out T1> Throws<TException>() where TException : System.Exception, new();
+        Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder<out T1> TransitionTo(string scenario);
+    }
+    public interface IGenericMethodSetup<out T1, out T2> : Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup<out T1, out T2>, Mockolate.Setup.IVoidMethodSetupWithCallback<out T1, out T2>
+    {
+        Mockolate.Setup.IGenericMethodSetupCallbackBuilder<out T1, out T2> Do(System.Action callback);
+        Mockolate.Setup.IGenericMethodSetupCallbackBuilder<out T1, out T2> Do(System.Action<int, out T1, out T2> callback);
+        Mockolate.Setup.IGenericMethodSetupCallbackBuilder<out T1, out T2> Do(System.Action<out T1, out T2> callback);
+        Mockolate.Setup.IGenericMethodSetup<out T1, out T2> DoesNotThrow();
+        Mockolate.Setup.IGenericMethodSetup<out T1, out T2> SkippingBaseClass(bool skipBaseClass = true);
+        Mockolate.Setup.IGenericMethodSetupReturnBuilder<out T1, out T2> Throws(System.Exception exception);
+        Mockolate.Setup.IGenericMethodSetupReturnBuilder<out T1, out T2> Throws(System.Func<System.Exception> callback);
+        Mockolate.Setup.IGenericMethodSetupReturnBuilder<out T1, out T2> Throws(System.Func<out T1, out T2, System.Exception> callback);
+        Mockolate.Setup.IGenericMethodSetupReturnBuilder<out T1, out T2> Throws<TException>() where TException : System.Exception, new();
+        Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder<out T1, out T2> TransitionTo(string scenario);
+    }
+    public interface IGenericMethodSetup<out T1, out T2, out T3> : Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup<out T1, out T2, out T3>, Mockolate.Setup.IVoidMethodSetupWithCallback<out T1, out T2, out T3>
+    {
+        Mockolate.Setup.IGenericMethodSetupCallbackBuilder<out T1, out T2, out T3> Do(System.Action callback);
+        Mockolate.Setup.IGenericMethodSetupCallbackBuilder<out T1, out T2, out T3> Do(System.Action<int, out T1, out T2, out T3> callback);
+        Mockolate.Setup.IGenericMethodSetupCallbackBuilder<out T1, out T2, out T3> Do(System.Action<out T1, out T2, out T3> callback);
+        Mockolate.Setup.IGenericMethodSetup<out T1, out T2, out T3> DoesNotThrow();
+        Mockolate.Setup.IGenericMethodSetup<out T1, out T2, out T3> SkippingBaseClass(bool skipBaseClass = true);
+        Mockolate.Setup.IGenericMethodSetupReturnBuilder<out T1, out T2, out T3> Throws(System.Exception exception);
+        Mockolate.Setup.IGenericMethodSetupReturnBuilder<out T1, out T2, out T3> Throws(System.Func<System.Exception> callback);
+        Mockolate.Setup.IGenericMethodSetupReturnBuilder<out T1, out T2, out T3> Throws(System.Func<out T1, out T2, out T3, System.Exception> callback);
+        Mockolate.Setup.IGenericMethodSetupReturnBuilder<out T1, out T2, out T3> Throws<TException>() where TException : System.Exception, new();
+        Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder<out T1, out T2, out T3> TransitionTo(string scenario);
+    }
+    public interface IGenericMethodSetup<out T1, out T2, out T3, out T4> : Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup<out T1, out T2, out T3, out T4>, Mockolate.Setup.IVoidMethodSetupWithCallback<out T1, out T2, out T3, out T4>
+    {
+        Mockolate.Setup.IGenericMethodSetupCallbackBuilder<out T1, out T2, out T3, out T4> Do(System.Action callback);
+        Mockolate.Setup.IGenericMethodSetupCallbackBuilder<out T1, out T2, out T3, out T4> Do(System.Action<int, out T1, out T2, out T3, out T4> callback);
+        Mockolate.Setup.IGenericMethodSetupCallbackBuilder<out T1, out T2, out T3, out T4> Do(System.Action<out T1, out T2, out T3, out T4> callback);
+        Mockolate.Setup.IGenericMethodSetup<out T1, out T2, out T3, out T4> DoesNotThrow();
+        Mockolate.Setup.IGenericMethodSetup<out T1, out T2, out T3, out T4> SkippingBaseClass(bool skipBaseClass = true);
+        Mockolate.Setup.IGenericMethodSetupReturnBuilder<out T1, out T2, out T3, out T4> Throws(System.Exception exception);
+        Mockolate.Setup.IGenericMethodSetupReturnBuilder<out T1, out T2, out T3, out T4> Throws(System.Func<System.Exception> callback);
+        Mockolate.Setup.IGenericMethodSetupReturnBuilder<out T1, out T2, out T3, out T4> Throws(System.Func<out T1, out T2, out T3, out T4, System.Exception> callback);
+        Mockolate.Setup.IGenericMethodSetupReturnBuilder<out T1, out T2, out T3, out T4> Throws<TException>() where TException : System.Exception, new();
+        Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder<out T1, out T2, out T3, out T4> TransitionTo(string scenario);
+    }
+    public interface IGenericMethodSetupCallbackBuilder : Mockolate.Setup.IGenericMethodSetup, Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder, Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup, Mockolate.Setup.IVoidMethodSetupCallbackBuilder, Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder, Mockolate.Setup.IVoidMethodSetupParallelCallbackBuilder
+    {
+        Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder InParallel();
+    }
+    public interface IGenericMethodSetupCallbackBuilder<out T1> : Mockolate.Setup.IGenericMethodSetup<out T1>, Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<out T1>, Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder<out T1>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup<out T1>, Mockolate.Setup.IVoidMethodSetupCallbackBuilder<out T1>, Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder<out T1>, Mockolate.Setup.IVoidMethodSetupParallelCallbackBuilder<out T1>, Mockolate.Setup.IVoidMethodSetupWithCallback<out T1>
+    {
+        Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder<out T1> InParallel();
+    }
+    public interface IGenericMethodSetupCallbackBuilder<out T1, out T2> : Mockolate.Setup.IGenericMethodSetup<out T1, out T2>, Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<out T1, out T2>, Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder<out T1, out T2>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup<out T1, out T2>, Mockolate.Setup.IVoidMethodSetupCallbackBuilder<out T1, out T2>, Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder<out T1, out T2>, Mockolate.Setup.IVoidMethodSetupParallelCallbackBuilder<out T1, out T2>, Mockolate.Setup.IVoidMethodSetupWithCallback<out T1, out T2>
+    {
+        Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder<out T1, out T2> InParallel();
+    }
+    public interface IGenericMethodSetupCallbackBuilder<out T1, out T2, out T3> : Mockolate.Setup.IGenericMethodSetup<out T1, out T2, out T3>, Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<out T1, out T2, out T3>, Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder<out T1, out T2, out T3>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup<out T1, out T2, out T3>, Mockolate.Setup.IVoidMethodSetupCallbackBuilder<out T1, out T2, out T3>, Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder<out T1, out T2, out T3>, Mockolate.Setup.IVoidMethodSetupParallelCallbackBuilder<out T1, out T2, out T3>, Mockolate.Setup.IVoidMethodSetupWithCallback<out T1, out T2, out T3>
+    {
+        Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder<out T1, out T2, out T3> InParallel();
+    }
+    public interface IGenericMethodSetupCallbackBuilder<out T1, out T2, out T3, out T4> : Mockolate.Setup.IGenericMethodSetup<out T1, out T2, out T3, out T4>, Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<out T1, out T2, out T3, out T4>, Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder<out T1, out T2, out T3, out T4>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup<out T1, out T2, out T3, out T4>, Mockolate.Setup.IVoidMethodSetupCallbackBuilder<out T1, out T2, out T3, out T4>, Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder<out T1, out T2, out T3, out T4>, Mockolate.Setup.IVoidMethodSetupParallelCallbackBuilder<out T1, out T2, out T3, out T4>, Mockolate.Setup.IVoidMethodSetupWithCallback<out T1, out T2, out T3, out T4>
+    {
+        Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder<out T1, out T2, out T3, out T4> InParallel();
+    }
+    public interface IGenericMethodSetupCallbackWhenBuilder : Mockolate.Setup.IGenericMethodSetup, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup, Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder
+    {
+        Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder For(int times);
+        Mockolate.Setup.IGenericMethodSetup Only(int times);
+    }
+    public interface IGenericMethodSetupCallbackWhenBuilder<out T1> : Mockolate.Setup.IGenericMethodSetup<out T1>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup<out T1>, Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder<out T1>, Mockolate.Setup.IVoidMethodSetupWithCallback<out T1>
+    {
+        Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<out T1> For(int times);
+        Mockolate.Setup.IGenericMethodSetup<out T1> Only(int times);
+    }
+    public interface IGenericMethodSetupCallbackWhenBuilder<out T1, out T2> : Mockolate.Setup.IGenericMethodSetup<out T1, out T2>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup<out T1, out T2>, Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder<out T1, out T2>, Mockolate.Setup.IVoidMethodSetupWithCallback<out T1, out T2>
+    {
+        Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<out T1, out T2> For(int times);
+        Mockolate.Setup.IGenericMethodSetup<out T1, out T2> Only(int times);
+    }
+    public interface IGenericMethodSetupCallbackWhenBuilder<out T1, out T2, out T3> : Mockolate.Setup.IGenericMethodSetup<out T1, out T2, out T3>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup<out T1, out T2, out T3>, Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder<out T1, out T2, out T3>, Mockolate.Setup.IVoidMethodSetupWithCallback<out T1, out T2, out T3>
+    {
+        Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<out T1, out T2, out T3> For(int times);
+        Mockolate.Setup.IGenericMethodSetup<out T1, out T2, out T3> Only(int times);
+    }
+    public interface IGenericMethodSetupCallbackWhenBuilder<out T1, out T2, out T3, out T4> : Mockolate.Setup.IGenericMethodSetup<out T1, out T2, out T3, out T4>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup<out T1, out T2, out T3, out T4>, Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder<out T1, out T2, out T3, out T4>, Mockolate.Setup.IVoidMethodSetupWithCallback<out T1, out T2, out T3, out T4>
+    {
+        Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<out T1, out T2, out T3, out T4> For(int times);
+        Mockolate.Setup.IGenericMethodSetup<out T1, out T2, out T3, out T4> Only(int times);
+    }
+    public interface IGenericMethodSetupParallelCallbackBuilder : Mockolate.Setup.IGenericMethodSetup, Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup, Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder, Mockolate.Setup.IVoidMethodSetupParallelCallbackBuilder
+    {
+        Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder When(System.Func<int, bool> predicate);
+    }
+    public interface IGenericMethodSetupParallelCallbackBuilder<out T1> : Mockolate.Setup.IGenericMethodSetup<out T1>, Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<out T1>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup<out T1>, Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder<out T1>, Mockolate.Setup.IVoidMethodSetupParallelCallbackBuilder<out T1>, Mockolate.Setup.IVoidMethodSetupWithCallback<out T1>
+    {
+        Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<out T1> When(System.Func<int, bool> predicate);
+    }
+    public interface IGenericMethodSetupParallelCallbackBuilder<out T1, out T2> : Mockolate.Setup.IGenericMethodSetup<out T1, out T2>, Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<out T1, out T2>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup<out T1, out T2>, Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder<out T1, out T2>, Mockolate.Setup.IVoidMethodSetupParallelCallbackBuilder<out T1, out T2>, Mockolate.Setup.IVoidMethodSetupWithCallback<out T1, out T2>
+    {
+        Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<out T1, out T2> When(System.Func<int, bool> predicate);
+    }
+    public interface IGenericMethodSetupParallelCallbackBuilder<out T1, out T2, out T3> : Mockolate.Setup.IGenericMethodSetup<out T1, out T2, out T3>, Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<out T1, out T2, out T3>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup<out T1, out T2, out T3>, Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder<out T1, out T2, out T3>, Mockolate.Setup.IVoidMethodSetupParallelCallbackBuilder<out T1, out T2, out T3>, Mockolate.Setup.IVoidMethodSetupWithCallback<out T1, out T2, out T3>
+    {
+        Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<out T1, out T2, out T3> When(System.Func<int, bool> predicate);
+    }
+    public interface IGenericMethodSetupParallelCallbackBuilder<out T1, out T2, out T3, out T4> : Mockolate.Setup.IGenericMethodSetup<out T1, out T2, out T3, out T4>, Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<out T1, out T2, out T3, out T4>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup<out T1, out T2, out T3, out T4>, Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder<out T1, out T2, out T3, out T4>, Mockolate.Setup.IVoidMethodSetupParallelCallbackBuilder<out T1, out T2, out T3, out T4>, Mockolate.Setup.IVoidMethodSetupWithCallback<out T1, out T2, out T3, out T4>
+    {
+        Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<out T1, out T2, out T3, out T4> When(System.Func<int, bool> predicate);
+    }
+    public interface IGenericMethodSetupReturnBuilder : Mockolate.Setup.IGenericMethodSetup, Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup, Mockolate.Setup.IVoidMethodSetupReturnBuilder, Mockolate.Setup.IVoidMethodSetupReturnWhenBuilder
+    {
+        Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder When(System.Func<int, bool> predicate);
+    }
+    public interface IGenericMethodSetupReturnBuilder<out T1> : Mockolate.Setup.IGenericMethodSetup<out T1>, Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<out T1>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup<out T1>, Mockolate.Setup.IVoidMethodSetupReturnBuilder<out T1>, Mockolate.Setup.IVoidMethodSetupReturnWhenBuilder<out T1>, Mockolate.Setup.IVoidMethodSetupWithCallback<out T1>
+    {
+        Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<out T1> When(System.Func<int, bool> predicate);
+    }
+    public interface IGenericMethodSetupReturnBuilder<out T1, out T2> : Mockolate.Setup.IGenericMethodSetup<out T1, out T2>, Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<out T1, out T2>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup<out T1, out T2>, Mockolate.Setup.IVoidMethodSetupReturnBuilder<out T1, out T2>, Mockolate.Setup.IVoidMethodSetupReturnWhenBuilder<out T1, out T2>, Mockolate.Setup.IVoidMethodSetupWithCallback<out T1, out T2>
+    {
+        Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<out T1, out T2> When(System.Func<int, bool> predicate);
+    }
+    public interface IGenericMethodSetupReturnBuilder<out T1, out T2, out T3> : Mockolate.Setup.IGenericMethodSetup<out T1, out T2, out T3>, Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<out T1, out T2, out T3>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup<out T1, out T2, out T3>, Mockolate.Setup.IVoidMethodSetupReturnBuilder<out T1, out T2, out T3>, Mockolate.Setup.IVoidMethodSetupReturnWhenBuilder<out T1, out T2, out T3>, Mockolate.Setup.IVoidMethodSetupWithCallback<out T1, out T2, out T3>
+    {
+        Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<out T1, out T2, out T3> When(System.Func<int, bool> predicate);
+    }
+    public interface IGenericMethodSetupReturnBuilder<out T1, out T2, out T3, out T4> : Mockolate.Setup.IGenericMethodSetup<out T1, out T2, out T3, out T4>, Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<out T1, out T2, out T3, out T4>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup<out T1, out T2, out T3, out T4>, Mockolate.Setup.IVoidMethodSetupReturnBuilder<out T1, out T2, out T3, out T4>, Mockolate.Setup.IVoidMethodSetupReturnWhenBuilder<out T1, out T2, out T3, out T4>, Mockolate.Setup.IVoidMethodSetupWithCallback<out T1, out T2, out T3, out T4>
+    {
+        Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<out T1, out T2, out T3, out T4> When(System.Func<int, bool> predicate);
+    }
+    public interface IGenericMethodSetupReturnWhenBuilder : Mockolate.Setup.IGenericMethodSetup, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup, Mockolate.Setup.IVoidMethodSetupReturnWhenBuilder
+    {
+        Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder For(int times);
+        Mockolate.Setup.IGenericMethodSetup Only(int times);
+    }
+    public interface IGenericMethodSetupReturnWhenBuilder<out T1> : Mockolate.Setup.IGenericMethodSetup<out T1>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup<out T1>, Mockolate.Setup.IVoidMethodSetupReturnWhenBuilder<out T1>, Mockolate.Setup.IVoidMethodSetupWithCallback<out T1>
+    {
+        Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<out T1> For(int times);
+        Mockolate.Setup.IGenericMethodSetup<out T1> Only(int times);
+    }
+    public interface IGenericMethodSetupReturnWhenBuilder<out T1, out T2> : Mockolate.Setup.IGenericMethodSetup<out T1, out T2>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup<out T1, out T2>, Mockolate.Setup.IVoidMethodSetupReturnWhenBuilder<out T1, out T2>, Mockolate.Setup.IVoidMethodSetupWithCallback<out T1, out T2>
+    {
+        Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<out T1, out T2> For(int times);
+        Mockolate.Setup.IGenericMethodSetup<out T1, out T2> Only(int times);
+    }
+    public interface IGenericMethodSetupReturnWhenBuilder<out T1, out T2, out T3> : Mockolate.Setup.IGenericMethodSetup<out T1, out T2, out T3>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup<out T1, out T2, out T3>, Mockolate.Setup.IVoidMethodSetupReturnWhenBuilder<out T1, out T2, out T3>, Mockolate.Setup.IVoidMethodSetupWithCallback<out T1, out T2, out T3>
+    {
+        Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<out T1, out T2, out T3> For(int times);
+        Mockolate.Setup.IGenericMethodSetup<out T1, out T2, out T3> Only(int times);
+    }
+    public interface IGenericMethodSetupReturnWhenBuilder<out T1, out T2, out T3, out T4> : Mockolate.Setup.IGenericMethodSetup<out T1, out T2, out T3, out T4>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVoidMethodSetup<out T1, out T2, out T3, out T4>, Mockolate.Setup.IVoidMethodSetupReturnWhenBuilder<out T1, out T2, out T3, out T4>, Mockolate.Setup.IVoidMethodSetupWithCallback<out T1, out T2, out T3, out T4>
+    {
+        Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<out T1, out T2, out T3, out T4> For(int times);
+        Mockolate.Setup.IGenericMethodSetup<out T1, out T2, out T3, out T4> Only(int times);
+    }
     public interface IIndexerGetterOnlyGetterSetup<TValue, out T1>
     {
         Mockolate.Setup.IIndexerGetterOnlySetupCallbackBuilder<TValue, out T1> Do(System.Action callback);
@@ -2960,7 +3133,7 @@ namespace Mockolate.Setup
             public override bool Matches() { }
             public override string ToString() { }
         }
-        public class WithParameterCollectionForAnyTypeArguments : Mockolate.Setup.VoidMethodSetup.WithParameterCollection, Mockolate.Internals.IGenericMethodSetup, Mockolate.Setup.IVerifiableMethodSetup
+        public class WithParameterCollectionForAnyTypeArguments : Mockolate.Setup.VoidMethodSetup.WithParameterCollection, Mockolate.Internals.IMethodSetupForAnyTypeArguments, Mockolate.Setup.IGenericMethodSetup, Mockolate.Setup.IGenericMethodSetupCallbackBuilder, Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder, Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder, Mockolate.Setup.IGenericMethodSetupReturnBuilder, Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVerifiableMethodSetup, Mockolate.Setup.IVoidMethodSetup, Mockolate.Setup.IVoidMethodSetupCallbackBuilder, Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder, Mockolate.Setup.IVoidMethodSetupParallelCallbackBuilder, Mockolate.Setup.IVoidMethodSetupReturnBuilder, Mockolate.Setup.IVoidMethodSetupReturnWhenBuilder
         {
             public WithParameterCollectionForAnyTypeArguments(Mockolate.Internals.MockRegistry mockRegistry, string name) { }
             protected override bool MatchesInteraction(Mockolate.Interactions.IMethodInteraction interaction) { }
@@ -2987,7 +3160,7 @@ namespace Mockolate.Setup
             public override string ToString() { }
             public override void TriggerCallbacks(T1 parameter1) { }
         }
-        public class WithParameterCollectionForAnyTypeArguments : Mockolate.Setup.VoidMethodSetup<T1>.WithParameterCollection, Mockolate.Internals.IGenericMethodSetup, Mockolate.Setup.IVerifiableMethodSetup
+        public class WithParameterCollectionForAnyTypeArguments : Mockolate.Setup.VoidMethodSetup<T1>.WithParameterCollection, Mockolate.Internals.IMethodSetupForAnyTypeArguments, Mockolate.Setup.IGenericMethodSetup<T1>, Mockolate.Setup.IGenericMethodSetupCallbackBuilder<T1>, Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<T1>, Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder<T1>, Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1>, Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<T1>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVerifiableMethodSetup, Mockolate.Setup.IVoidMethodSetup<T1>, Mockolate.Setup.IVoidMethodSetupCallbackBuilder<T1>, Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder<T1>, Mockolate.Setup.IVoidMethodSetupParallelCallbackBuilder<T1>, Mockolate.Setup.IVoidMethodSetupReturnBuilder<T1>, Mockolate.Setup.IVoidMethodSetupReturnWhenBuilder<T1>, Mockolate.Setup.IVoidMethodSetupWithCallback<T1>
         {
             public WithParameterCollectionForAnyTypeArguments(Mockolate.Internals.MockRegistry mockRegistry, string name, System.Func<Mockolate.Internals.IMethodInvocationParameters, bool>? isCallOf, Mockolate.Parameters.IParameterMatch<T1> parameter1) { }
             protected override bool MatchesInteraction(Mockolate.Interactions.IMethodInteraction interaction) { }
@@ -2998,7 +3171,7 @@ namespace Mockolate.Setup
             public override bool Matches(T1 p1Value) { }
             public override string ToString() { }
         }
-        public class WithParametersForAnyTypeArguments : Mockolate.Setup.VoidMethodSetup<T1>.WithParameters, Mockolate.Internals.IGenericMethodSetup, Mockolate.Setup.IVerifiableMethodSetup
+        public class WithParametersForAnyTypeArguments : Mockolate.Setup.VoidMethodSetup<T1>.WithParameters, Mockolate.Internals.IMethodSetupForAnyTypeArguments, Mockolate.Setup.IGenericMethodSetup<T1>, Mockolate.Setup.IGenericMethodSetupCallbackBuilder<T1>, Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<T1>, Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder<T1>, Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1>, Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<T1>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVerifiableMethodSetup, Mockolate.Setup.IVoidMethodSetup<T1>, Mockolate.Setup.IVoidMethodSetupCallbackBuilder<T1>, Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder<T1>, Mockolate.Setup.IVoidMethodSetupParallelCallbackBuilder<T1>, Mockolate.Setup.IVoidMethodSetupReturnBuilder<T1>, Mockolate.Setup.IVoidMethodSetupReturnWhenBuilder<T1>, Mockolate.Setup.IVoidMethodSetupWithCallback<T1>
         {
             public WithParametersForAnyTypeArguments(Mockolate.Internals.MockRegistry mockRegistry, string name, System.Func<Mockolate.Internals.IMethodInvocationParameters, bool>? isCallOf, Mockolate.Parameters.IParameters parameters, string parameterName1) { }
             protected override bool MatchesInteraction(Mockolate.Interactions.IMethodInteraction interaction) { }
@@ -3026,7 +3199,7 @@ namespace Mockolate.Setup
             public override string ToString() { }
             public override void TriggerCallbacks(T1 parameter1, T2 parameter2) { }
         }
-        public class WithParameterCollectionForAnyTypeArguments : Mockolate.Setup.VoidMethodSetup<T1, T2>.WithParameterCollection, Mockolate.Internals.IGenericMethodSetup, Mockolate.Setup.IVerifiableMethodSetup
+        public class WithParameterCollectionForAnyTypeArguments : Mockolate.Setup.VoidMethodSetup<T1, T2>.WithParameterCollection, Mockolate.Internals.IMethodSetupForAnyTypeArguments, Mockolate.Setup.IGenericMethodSetup<T1, T2>, Mockolate.Setup.IGenericMethodSetupCallbackBuilder<T1, T2>, Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<T1, T2>, Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder<T1, T2>, Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1, T2>, Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<T1, T2>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVerifiableMethodSetup, Mockolate.Setup.IVoidMethodSetup<T1, T2>, Mockolate.Setup.IVoidMethodSetupCallbackBuilder<T1, T2>, Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder<T1, T2>, Mockolate.Setup.IVoidMethodSetupParallelCallbackBuilder<T1, T2>, Mockolate.Setup.IVoidMethodSetupReturnBuilder<T1, T2>, Mockolate.Setup.IVoidMethodSetupReturnWhenBuilder<T1, T2>, Mockolate.Setup.IVoidMethodSetupWithCallback<T1, T2>
         {
             public WithParameterCollectionForAnyTypeArguments(Mockolate.Internals.MockRegistry mockRegistry, string name, System.Func<Mockolate.Internals.IMethodInvocationParameters, bool>? isCallOf, Mockolate.Parameters.IParameterMatch<T1> parameter1, Mockolate.Parameters.IParameterMatch<T2> parameter2) { }
             protected override bool MatchesInteraction(Mockolate.Interactions.IMethodInteraction interaction) { }
@@ -3037,7 +3210,7 @@ namespace Mockolate.Setup
             public override bool Matches(T1 p1Value, T2 p2Value) { }
             public override string ToString() { }
         }
-        public class WithParametersForAnyTypeArguments : Mockolate.Setup.VoidMethodSetup<T1, T2>.WithParameters, Mockolate.Internals.IGenericMethodSetup, Mockolate.Setup.IVerifiableMethodSetup
+        public class WithParametersForAnyTypeArguments : Mockolate.Setup.VoidMethodSetup<T1, T2>.WithParameters, Mockolate.Internals.IMethodSetupForAnyTypeArguments, Mockolate.Setup.IGenericMethodSetup<T1, T2>, Mockolate.Setup.IGenericMethodSetupCallbackBuilder<T1, T2>, Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<T1, T2>, Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder<T1, T2>, Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1, T2>, Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<T1, T2>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVerifiableMethodSetup, Mockolate.Setup.IVoidMethodSetup<T1, T2>, Mockolate.Setup.IVoidMethodSetupCallbackBuilder<T1, T2>, Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder<T1, T2>, Mockolate.Setup.IVoidMethodSetupParallelCallbackBuilder<T1, T2>, Mockolate.Setup.IVoidMethodSetupReturnBuilder<T1, T2>, Mockolate.Setup.IVoidMethodSetupReturnWhenBuilder<T1, T2>, Mockolate.Setup.IVoidMethodSetupWithCallback<T1, T2>
         {
             public WithParametersForAnyTypeArguments(Mockolate.Internals.MockRegistry mockRegistry, string name, System.Func<Mockolate.Internals.IMethodInvocationParameters, bool>? isCallOf, Mockolate.Parameters.IParameters parameters, string parameterName1, string parameterName2) { }
             protected override bool MatchesInteraction(Mockolate.Interactions.IMethodInteraction interaction) { }
@@ -3066,7 +3239,7 @@ namespace Mockolate.Setup
             public override string ToString() { }
             public override void TriggerCallbacks(T1 parameter1, T2 parameter2, T3 parameter3) { }
         }
-        public class WithParameterCollectionForAnyTypeArguments : Mockolate.Setup.VoidMethodSetup<T1, T2, T3>.WithParameterCollection, Mockolate.Internals.IGenericMethodSetup, Mockolate.Setup.IVerifiableMethodSetup
+        public class WithParameterCollectionForAnyTypeArguments : Mockolate.Setup.VoidMethodSetup<T1, T2, T3>.WithParameterCollection, Mockolate.Internals.IMethodSetupForAnyTypeArguments, Mockolate.Setup.IGenericMethodSetup<T1, T2, T3>, Mockolate.Setup.IGenericMethodSetupCallbackBuilder<T1, T2, T3>, Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<T1, T2, T3>, Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder<T1, T2, T3>, Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1, T2, T3>, Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<T1, T2, T3>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVerifiableMethodSetup, Mockolate.Setup.IVoidMethodSetup<T1, T2, T3>, Mockolate.Setup.IVoidMethodSetupCallbackBuilder<T1, T2, T3>, Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder<T1, T2, T3>, Mockolate.Setup.IVoidMethodSetupParallelCallbackBuilder<T1, T2, T3>, Mockolate.Setup.IVoidMethodSetupReturnBuilder<T1, T2, T3>, Mockolate.Setup.IVoidMethodSetupReturnWhenBuilder<T1, T2, T3>, Mockolate.Setup.IVoidMethodSetupWithCallback<T1, T2, T3>
         {
             public WithParameterCollectionForAnyTypeArguments(Mockolate.Internals.MockRegistry mockRegistry, string name, System.Func<Mockolate.Internals.IMethodInvocationParameters, bool>? isCallOf, Mockolate.Parameters.IParameterMatch<T1> parameter1, Mockolate.Parameters.IParameterMatch<T2> parameter2, Mockolate.Parameters.IParameterMatch<T3> parameter3) { }
             protected override bool MatchesInteraction(Mockolate.Interactions.IMethodInteraction interaction) { }
@@ -3077,7 +3250,7 @@ namespace Mockolate.Setup
             public override bool Matches(T1 p1Value, T2 p2Value, T3 p3Value) { }
             public override string ToString() { }
         }
-        public class WithParametersForAnyTypeArguments : Mockolate.Setup.VoidMethodSetup<T1, T2, T3>.WithParameters, Mockolate.Internals.IGenericMethodSetup, Mockolate.Setup.IVerifiableMethodSetup
+        public class WithParametersForAnyTypeArguments : Mockolate.Setup.VoidMethodSetup<T1, T2, T3>.WithParameters, Mockolate.Internals.IMethodSetupForAnyTypeArguments, Mockolate.Setup.IGenericMethodSetup<T1, T2, T3>, Mockolate.Setup.IGenericMethodSetupCallbackBuilder<T1, T2, T3>, Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<T1, T2, T3>, Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder<T1, T2, T3>, Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1, T2, T3>, Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<T1, T2, T3>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVerifiableMethodSetup, Mockolate.Setup.IVoidMethodSetup<T1, T2, T3>, Mockolate.Setup.IVoidMethodSetupCallbackBuilder<T1, T2, T3>, Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder<T1, T2, T3>, Mockolate.Setup.IVoidMethodSetupParallelCallbackBuilder<T1, T2, T3>, Mockolate.Setup.IVoidMethodSetupReturnBuilder<T1, T2, T3>, Mockolate.Setup.IVoidMethodSetupReturnWhenBuilder<T1, T2, T3>, Mockolate.Setup.IVoidMethodSetupWithCallback<T1, T2, T3>
         {
             public WithParametersForAnyTypeArguments(Mockolate.Internals.MockRegistry mockRegistry, string name, System.Func<Mockolate.Internals.IMethodInvocationParameters, bool>? isCallOf, Mockolate.Parameters.IParameters parameters, string parameterName1, string parameterName2, string parameterName3) { }
             protected override bool MatchesInteraction(Mockolate.Interactions.IMethodInteraction interaction) { }
@@ -3107,7 +3280,7 @@ namespace Mockolate.Setup
             public override string ToString() { }
             public override void TriggerCallbacks(T1 parameter1, T2 parameter2, T3 parameter3, T4 parameter4) { }
         }
-        public class WithParameterCollectionForAnyTypeArguments : Mockolate.Setup.VoidMethodSetup<T1, T2, T3, T4>.WithParameterCollection, Mockolate.Internals.IGenericMethodSetup, Mockolate.Setup.IVerifiableMethodSetup
+        public class WithParameterCollectionForAnyTypeArguments : Mockolate.Setup.VoidMethodSetup<T1, T2, T3, T4>.WithParameterCollection, Mockolate.Internals.IMethodSetupForAnyTypeArguments, Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4>, Mockolate.Setup.IGenericMethodSetupCallbackBuilder<T1, T2, T3, T4>, Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<T1, T2, T3, T4>, Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder<T1, T2, T3, T4>, Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1, T2, T3, T4>, Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<T1, T2, T3, T4>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVerifiableMethodSetup, Mockolate.Setup.IVoidMethodSetup<T1, T2, T3, T4>, Mockolate.Setup.IVoidMethodSetupCallbackBuilder<T1, T2, T3, T4>, Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder<T1, T2, T3, T4>, Mockolate.Setup.IVoidMethodSetupParallelCallbackBuilder<T1, T2, T3, T4>, Mockolate.Setup.IVoidMethodSetupReturnBuilder<T1, T2, T3, T4>, Mockolate.Setup.IVoidMethodSetupReturnWhenBuilder<T1, T2, T3, T4>, Mockolate.Setup.IVoidMethodSetupWithCallback<T1, T2, T3, T4>
         {
             public WithParameterCollectionForAnyTypeArguments(Mockolate.Internals.MockRegistry mockRegistry, string name, System.Func<Mockolate.Internals.IMethodInvocationParameters, bool>? isCallOf, Mockolate.Parameters.IParameterMatch<T1> parameter1, Mockolate.Parameters.IParameterMatch<T2> parameter2, Mockolate.Parameters.IParameterMatch<T3> parameter3, Mockolate.Parameters.IParameterMatch<T4> parameter4) { }
             protected override bool MatchesInteraction(Mockolate.Interactions.IMethodInteraction interaction) { }
@@ -3118,7 +3291,7 @@ namespace Mockolate.Setup
             public override bool Matches(T1 p1Value, T2 p2Value, T3 p3Value, T4 p4Value) { }
             public override string ToString() { }
         }
-        public class WithParametersForAnyTypeArguments : Mockolate.Setup.VoidMethodSetup<T1, T2, T3, T4>.WithParameters, Mockolate.Internals.IGenericMethodSetup, Mockolate.Setup.IVerifiableMethodSetup
+        public class WithParametersForAnyTypeArguments : Mockolate.Setup.VoidMethodSetup<T1, T2, T3, T4>.WithParameters, Mockolate.Internals.IMethodSetupForAnyTypeArguments, Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4>, Mockolate.Setup.IGenericMethodSetupCallbackBuilder<T1, T2, T3, T4>, Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<T1, T2, T3, T4>, Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder<T1, T2, T3, T4>, Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1, T2, T3, T4>, Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<T1, T2, T3, T4>, Mockolate.Setup.IMethodSetup, Mockolate.Setup.ISetup, Mockolate.Setup.IVerifiableMethodSetup, Mockolate.Setup.IVoidMethodSetup<T1, T2, T3, T4>, Mockolate.Setup.IVoidMethodSetupCallbackBuilder<T1, T2, T3, T4>, Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder<T1, T2, T3, T4>, Mockolate.Setup.IVoidMethodSetupParallelCallbackBuilder<T1, T2, T3, T4>, Mockolate.Setup.IVoidMethodSetupReturnBuilder<T1, T2, T3, T4>, Mockolate.Setup.IVoidMethodSetupReturnWhenBuilder<T1, T2, T3, T4>, Mockolate.Setup.IVoidMethodSetupWithCallback<T1, T2, T3, T4>
         {
             public WithParametersForAnyTypeArguments(Mockolate.Internals.MockRegistry mockRegistry, string name, System.Func<Mockolate.Internals.IMethodInvocationParameters, bool>? isCallOf, Mockolate.Parameters.IParameters parameters, string parameterName1, string parameterName2, string parameterName3, string parameterName4) { }
             protected override bool MatchesInteraction(Mockolate.Interactions.IMethodInteraction interaction) { }

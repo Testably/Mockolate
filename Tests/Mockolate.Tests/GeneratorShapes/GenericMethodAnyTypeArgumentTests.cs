@@ -276,7 +276,7 @@ public sealed partial class GenericMethodAnyTypeArgumentTests
 	public async Task VerifyGeneric_WithClosedGenericInterface_ShouldNotCountNonGenericMethods()
 	{
 		IGenericMethodAnyTypeArgumentOf<int> sut = IGenericMethodAnyTypeArgumentOf<int>.CreateMock();
-		IVoidMethodSetupWithCallback<object?> setup = sut.Mock.SetupGeneric.Plain(Match.AnyParameters());
+		IGenericMethodSetup<object?> setup = sut.Mock.SetupGeneric.Plain(Match.AnyParameters());
 
 		sut.Other(1);
 		sut.Plain("a");
@@ -317,8 +317,8 @@ public sealed partial class GenericMethodAnyTypeArgumentTests
 	public async Task VerifySetup_ShouldCountCallsOfEveryTypeArgument()
 	{
 		IGenericMethodAnyTypeArgument sut = IGenericMethodAnyTypeArgument.CreateMock();
-		IVoidMethodSetupWithCallback<object?> plain = sut.Mock.SetupGeneric.Plain(It.IsAny<string>());
-		IVoidMethodSetupWithCallback<object?> any = sut.Mock.SetupGeneric.Plain(Match.AnyParameters());
+		IGenericMethodSetup<object?> plain = sut.Mock.SetupGeneric.Plain(It.IsAny<string>());
+		IGenericMethodSetup<object?> any = sut.Mock.SetupGeneric.Plain(Match.AnyParameters());
 
 		sut.Plain("a");
 		sut.Plain<object>("b");
@@ -416,10 +416,48 @@ public sealed partial class GenericMethodAnyTypeArgumentTests
 	}
 
 	[Test]
+	public async Task SetupGeneric_ShouldKeepItsOwnSetupTypeThroughTheBuilders()
+	{
+		IGenericMethodAnyTypeArgument sut = IGenericMethodAnyTypeArgument.CreateMock();
+		List<string> received = [];
+		IGenericMethodSetup<object?> callbacks = sut.Mock.SetupGeneric.Plain(It.IsAny<string>())
+			.Do(() => received.Add("first"))
+			.InParallel()
+			.When(_ => true)
+			.For(2)
+			.Only(2);
+		IGenericMethodSetup<object?> throws = callbacks
+			.Throws<InvalidOperationException>()
+			.When(_ => true)
+			.For(1)
+			.Only(1);
+		IGenericMethodSetup<object?, int, int, int, string> five = sut.Mock.SetupGeneric.Five(
+				It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>())
+			.Do((first, _, _, _, _) => received.Add($"five {first}"))
+			.Only(1)
+			.DoesNotThrow();
+		IGenericMethodSetup none = sut.Mock.SetupGeneric.Create()
+			.Do(count => received.Add($"create {count}"))
+			.When(_ => true)
+			.Only(1);
+
+		void Act() => sut.Plain("a");
+		await That(Act).Throws<InvalidOperationException>();
+		sut.Plain("b");
+		sut.Five("x", 1, 2, 3, "y");
+		sut.Create<object>();
+
+		await That(received).IsEqualTo(["first", "first", "five x", "create 0",]);
+		await That(throws).IsSameAs(callbacks);
+		await That(sut.Mock.VerifySetup(five)).Once();
+		await That(sut.Mock.VerifySetup(none)).Once();
+	}
+
+	[Test]
 	public async Task WithMoreThanFourParameters_ShouldSetUpAndVerifyEveryTypeArgument()
 	{
 		IGenericMethodAnyTypeArgument sut = IGenericMethodAnyTypeArgument.CreateMock();
-		IVoidMethodSetupWithCallback<object?, int, int, int, string> five = sut.Mock.SetupGeneric.Five(
+		IGenericMethodSetup<object?, int, int, int, string> five = sut.Mock.SetupGeneric.Five(
 			It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.Is("x"));
 		five.Throws<InvalidOperationException>();
 		sut.Mock.SetupGeneric.Six(Match.AnyParameters()).Throws<TimeoutException>();
@@ -468,7 +506,7 @@ public sealed partial class GenericMethodAnyTypeArgumentTests
 	public async Task WithOverloadsThatDifferInTheNumberOfTypeParameters_ShouldTellThemApart()
 	{
 		IGenericMethodAnyTypeArgument sut = IGenericMethodAnyTypeArgument.CreateMock();
-		IVoidMethodSetupWithCallback<object?> one = sut.Mock.SetupGeneric.Arity(It.IsAny<object>());
+		IGenericMethodSetup<object?> one = sut.Mock.SetupGeneric.Arity(It.IsAny<object>());
 		IVoidMethodSetupWithCallback<int> two = sut.Mock.SetupGeneric.Arity(It.IsAny<int>());
 
 		sut.Arity<string, string>(5);
@@ -544,7 +582,7 @@ public sealed partial class GenericMethodAnyTypeArgumentTests
 	public async Task WithOverloadsOfAsManyTypeParametersAndParameters_ShouldTellThemApart()
 	{
 		IGenericMethodAnyTypeArgument sut = IGenericMethodAnyTypeArgument.CreateMock();
-		IVoidMethodSetupWithCallback<object?> ofTypeArgument = sut.Mock.SetupGeneric.SameShape(It.IsAny<object>());
+		IGenericMethodSetup<object?> ofTypeArgument = sut.Mock.SetupGeneric.SameShape(It.IsAny<object>());
 		IVoidMethodSetupWithCallback<int> ofInt = sut.Mock.SetupGeneric.SameShape(It.IsAny<int>());
 
 		sut.SameShape<string>(5);
@@ -566,7 +604,7 @@ public sealed partial class GenericMethodAnyTypeArgumentTests
 	public async Task WithOverloadsOfAsManyTypeParametersAndParameters_WhenTheTypeArgumentIsAnonymous_ShouldCountTheCall()
 	{
 		IGenericMethodAnyTypeArgument sut = IGenericMethodAnyTypeArgument.CreateMock();
-		IVoidMethodSetupWithCallback<object?> setup = sut.Mock.SetupGeneric.SameShape(It.IsAny<object>());
+		IGenericMethodSetup<object?> setup = sut.Mock.SetupGeneric.SameShape(It.IsAny<object>());
 
 		sut.SameShape(new { Value = 1, });
 
@@ -634,7 +672,7 @@ public sealed partial class GenericMethodAnyTypeArgumentTests
 	public async Task SetupGeneric_WithOverloadsThatShareItsSignature_ShouldSetUpAndVerifyThemTogether()
 	{
 		IAnyTypeSender sut = IAnyTypeSender.CreateMock();
-		IVoidMethodSetupWithCallback<object?, CancellationToken> setup = sut.Mock.SetupGeneric
+		IGenericMethodSetup<object?, CancellationToken> setup = sut.Mock.SetupGeneric
 			.Send(It.IsAny<IntRequest>(), It.IsAny<CancellationToken>());
 		setup.Throws<TimeoutException>();
 

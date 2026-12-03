@@ -172,6 +172,107 @@ namespace Mockolate.Setup
 	}
 
 	/// <summary>
+	///     Sets up a generic method with 5 parameters returning <see langword="void" /> for any type argument.
+	/// </summary>
+	/// <remarks>
+	///     The dedicated type of the setups of <c>SetupGeneric</c>, so that members only a setup for any type argument
+	///     supports can be added later.
+	/// </remarks>
+	internal interface IGenericMethodSetup<T1, T2, T3, T4, T5> : IVoidMethodSetupWithCallback<T1, T2, T3, T4, T5>
+	{
+		/// <inheritdoc />
+		new IGenericMethodSetup<T1, T2, T3, T4, T5> SkippingBaseClass(bool skipBaseClass = true);
+
+		/// <inheritdoc />
+		new IGenericMethodSetupCallbackBuilder<T1, T2, T3, T4, T5> Do(global::System.Action callback);
+
+		/// <inheritdoc />
+		new IGenericMethodSetupCallbackBuilder<T1, T2, T3, T4, T5> Do(global::System.Action<T1, T2, T3, T4, T5> callback);
+
+		/// <inheritdoc />
+		new IGenericMethodSetupCallbackBuilder<T1, T2, T3, T4, T5> Do(global::System.Action<int, T1, T2, T3, T4, T5> callback);
+
+		/// <inheritdoc />
+		new IGenericMethodSetupParallelCallbackBuilder<T1, T2, T3, T4, T5> TransitionTo(string scenario);
+
+		/// <inheritdoc />
+		new IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5> DoesNotThrow();
+
+		/// <inheritdoc />
+		new IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5> Throws<TException>()
+			where TException : global::System.Exception, new();
+
+		/// <inheritdoc />
+		new IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5> Throws(global::System.Exception exception);
+
+		/// <inheritdoc />
+		new IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5> Throws(global::System.Func<global::System.Exception> callback);
+
+		/// <inheritdoc />
+		new IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5> Throws(global::System.Func<T1, T2, T3, T4, T5, global::System.Exception> callback);
+	}
+
+	/// <summary>
+	///     Sets up a callback for a generic method with 5 parameters returning <see langword="void" /> for any type argument.
+	/// </summary>
+	internal interface IGenericMethodSetupCallbackBuilder<T1, T2, T3, T4, T5>
+		: IGenericMethodSetupParallelCallbackBuilder<T1, T2, T3, T4, T5>, IVoidMethodSetupCallbackBuilder<T1, T2, T3, T4, T5>
+	{
+		/// <inheritdoc />
+		new IGenericMethodSetupParallelCallbackBuilder<T1, T2, T3, T4, T5> InParallel();
+	}
+
+	/// <summary>
+	///     Sets up a parallel callback for a generic method with 5 parameters returning <see langword="void" /> for any type
+	///     argument.
+	/// </summary>
+	internal interface IGenericMethodSetupParallelCallbackBuilder<T1, T2, T3, T4, T5>
+		: IGenericMethodSetupCallbackWhenBuilder<T1, T2, T3, T4, T5>, IVoidMethodSetupParallelCallbackBuilder<T1, T2, T3, T4, T5>
+	{
+		/// <inheritdoc />
+		new IGenericMethodSetupCallbackWhenBuilder<T1, T2, T3, T4, T5> When(global::System.Func<int, bool> predicate);
+	}
+
+	/// <summary>
+	///     Sets up a when callback for a generic method with 5 parameters returning <see langword="void" /> for any type
+	///     argument.
+	/// </summary>
+	internal interface IGenericMethodSetupCallbackWhenBuilder<T1, T2, T3, T4, T5>
+		: IGenericMethodSetup<T1, T2, T3, T4, T5>, IVoidMethodSetupCallbackWhenBuilder<T1, T2, T3, T4, T5>
+	{
+		/// <inheritdoc />
+		new IGenericMethodSetupCallbackWhenBuilder<T1, T2, T3, T4, T5> For(int times);
+
+		/// <inheritdoc />
+		new IGenericMethodSetup<T1, T2, T3, T4, T5> Only(int times);
+	}
+
+	/// <summary>
+	///     Sets up a return callback for a generic method with 5 parameters returning <see langword="void" /> for any type
+	///     argument.
+	/// </summary>
+	internal interface IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5>
+		: IGenericMethodSetupReturnWhenBuilder<T1, T2, T3, T4, T5>, IVoidMethodSetupReturnBuilder<T1, T2, T3, T4, T5>
+	{
+		/// <inheritdoc />
+		new IGenericMethodSetupReturnWhenBuilder<T1, T2, T3, T4, T5> When(global::System.Func<int, bool> predicate);
+	}
+
+	/// <summary>
+	///     Sets up a when return callback for a generic method with 5 parameters returning <see langword="void" /> for any type
+	///     argument.
+	/// </summary>
+	internal interface IGenericMethodSetupReturnWhenBuilder<T1, T2, T3, T4, T5>
+		: IGenericMethodSetup<T1, T2, T3, T4, T5>, IVoidMethodSetupReturnWhenBuilder<T1, T2, T3, T4, T5>
+	{
+		/// <inheritdoc />
+		new IGenericMethodSetupReturnWhenBuilder<T1, T2, T3, T4, T5> For(int times);
+
+		/// <inheritdoc />
+		new IGenericMethodSetup<T1, T2, T3, T4, T5> Only(int times);
+	}
+
+	/// <summary>
 	///     Sets up a method with 5 parameters <typeparamref name="T1" />, <typeparamref name="T2" />, <typeparamref name="T3" />, <typeparamref name="T4" /> and <typeparamref name="T5" /> returning <see langword="void" />.
 	/// </summary>
 	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
@@ -503,7 +604,8 @@ namespace Mockolate.Setup
 		}
 
 		/// <summary>Setup for a generic method with 5 parameters, for any type argument, matching against <see cref="global::Mockolate.Parameters.IParameters">IParameters</see>.</summary>
-		internal class WithParametersForAnyTypeArguments : WithParameters, global::Mockolate.Internals.IGenericMethodSetup
+		internal class WithParametersForAnyTypeArguments : WithParameters, global::Mockolate.Internals.IMethodSetupForAnyTypeArguments,
+			global::Mockolate.Setup.IGenericMethodSetupCallbackBuilder<T1, T2, T3, T4, T5>, global::Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5>
 		{
 			private readonly global::System.Func<global::Mockolate.Internals.IMethodInvocationParameters, bool>? _isCallOf;
 
@@ -523,10 +625,130 @@ namespace Mockolate.Setup
 				   global::Mockolate.Internals.GenericMethodInvocations.TryGetValue(invocation, 3, out T4 p4Value) &&
 				   global::Mockolate.Internals.GenericMethodInvocations.TryGetValue(invocation, 4, out T5 p5Value) &&
 				   Matches(p1Value, p2Value, p3Value, p4Value, p5Value);
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5>.SkippingBaseClass(bool skipBaseClass)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetup<T1, T2, T3, T4, T5>)this).SkippingBaseClass(skipBaseClass);
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupCallbackBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5>.Do(global::System.Action callback)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetup<T1, T2, T3, T4, T5>)this).Do(callback);
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupCallbackBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5>.Do(global::System.Action<T1, T2, T3, T4, T5> callback)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetupWithCallback<T1, T2, T3, T4, T5>)this).Do(callback);
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupCallbackBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5>.Do(global::System.Action<int, T1, T2, T3, T4, T5> callback)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetupWithCallback<T1, T2, T3, T4, T5>)this).Do(callback);
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5>.TransitionTo(string scenario)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetup<T1, T2, T3, T4, T5>)this).TransitionTo(scenario);
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5>.DoesNotThrow()
+			{
+				((global::Mockolate.Setup.IVoidMethodSetup<T1, T2, T3, T4, T5>)this).DoesNotThrow();
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5>.Throws<TException>()
+			{
+				((global::Mockolate.Setup.IVoidMethodSetup<T1, T2, T3, T4, T5>)this).Throws<TException>();
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5>.Throws(global::System.Exception exception)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetup<T1, T2, T3, T4, T5>)this).Throws(exception);
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5>.Throws(global::System.Func<global::System.Exception> callback)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetup<T1, T2, T3, T4, T5>)this).Throws(callback);
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5>.Throws(global::System.Func<T1, T2, T3, T4, T5, global::System.Exception> callback)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetupWithCallback<T1, T2, T3, T4, T5>)this).Throws(callback);
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetupCallbackBuilder<T1, T2, T3, T4, T5>.InParallel()
+			{
+				((global::Mockolate.Setup.IVoidMethodSetupCallbackBuilder<T1, T2, T3, T4, T5>)this).InParallel();
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder<T1, T2, T3, T4, T5>.When(global::System.Func<int, bool> predicate)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetupParallelCallbackBuilder<T1, T2, T3, T4, T5>)this).When(predicate);
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<T1, T2, T3, T4, T5>.For(int times)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder<T1, T2, T3, T4, T5>)this).For(times);
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<T1, T2, T3, T4, T5>.Only(int times)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder<T1, T2, T3, T4, T5>)this).Only(times);
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5>.When(global::System.Func<int, bool> predicate)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetupReturnBuilder<T1, T2, T3, T4, T5>)this).When(predicate);
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<T1, T2, T3, T4, T5>.For(int times)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetupReturnWhenBuilder<T1, T2, T3, T4, T5>)this).For(times);
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<T1, T2, T3, T4, T5>.Only(int times)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetupReturnWhenBuilder<T1, T2, T3, T4, T5>)this).Only(times);
+				return this;
+			}
 		}
 
 		/// <summary>Setup for a generic method with 5 parameters, for any type argument, matching against individual <see cref="global::Mockolate.Parameters.IParameterMatch{T}">IParameterMatch&lt;T&gt;</see>.</summary>
-		internal class WithParameterCollectionForAnyTypeArguments : WithParameterCollection, global::Mockolate.Internals.IGenericMethodSetup
+		internal class WithParameterCollectionForAnyTypeArguments : WithParameterCollection, global::Mockolate.Internals.IMethodSetupForAnyTypeArguments,
+			global::Mockolate.Setup.IGenericMethodSetupCallbackBuilder<T1, T2, T3, T4, T5>, global::Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5>
 		{
 			private readonly global::System.Func<global::Mockolate.Internals.IMethodInvocationParameters, bool>? _isCallOf;
 
@@ -546,6 +768,125 @@ namespace Mockolate.Setup
 				   global::Mockolate.Internals.GenericMethodInvocations.TryGetValue(invocation, 3, out T4 p4Value) &&
 				   global::Mockolate.Internals.GenericMethodInvocations.TryGetValue(invocation, 4, out T5 p5Value) &&
 				   Matches(p1Value, p2Value, p3Value, p4Value, p5Value);
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5>.SkippingBaseClass(bool skipBaseClass)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetup<T1, T2, T3, T4, T5>)this).SkippingBaseClass(skipBaseClass);
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupCallbackBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5>.Do(global::System.Action callback)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetup<T1, T2, T3, T4, T5>)this).Do(callback);
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupCallbackBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5>.Do(global::System.Action<T1, T2, T3, T4, T5> callback)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetupWithCallback<T1, T2, T3, T4, T5>)this).Do(callback);
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupCallbackBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5>.Do(global::System.Action<int, T1, T2, T3, T4, T5> callback)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetupWithCallback<T1, T2, T3, T4, T5>)this).Do(callback);
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5>.TransitionTo(string scenario)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetup<T1, T2, T3, T4, T5>)this).TransitionTo(scenario);
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5>.DoesNotThrow()
+			{
+				((global::Mockolate.Setup.IVoidMethodSetup<T1, T2, T3, T4, T5>)this).DoesNotThrow();
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5>.Throws<TException>()
+			{
+				((global::Mockolate.Setup.IVoidMethodSetup<T1, T2, T3, T4, T5>)this).Throws<TException>();
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5>.Throws(global::System.Exception exception)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetup<T1, T2, T3, T4, T5>)this).Throws(exception);
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5>.Throws(global::System.Func<global::System.Exception> callback)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetup<T1, T2, T3, T4, T5>)this).Throws(callback);
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5>.Throws(global::System.Func<T1, T2, T3, T4, T5, global::System.Exception> callback)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetupWithCallback<T1, T2, T3, T4, T5>)this).Throws(callback);
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetupCallbackBuilder<T1, T2, T3, T4, T5>.InParallel()
+			{
+				((global::Mockolate.Setup.IVoidMethodSetupCallbackBuilder<T1, T2, T3, T4, T5>)this).InParallel();
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetupParallelCallbackBuilder<T1, T2, T3, T4, T5>.When(global::System.Func<int, bool> predicate)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetupParallelCallbackBuilder<T1, T2, T3, T4, T5>)this).When(predicate);
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<T1, T2, T3, T4, T5>.For(int times)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder<T1, T2, T3, T4, T5>)this).For(times);
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<T1, T2, T3, T4, T5>.Only(int times)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder<T1, T2, T3, T4, T5>)this).Only(times);
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5>.When(global::System.Func<int, bool> predicate)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetupReturnBuilder<T1, T2, T3, T4, T5>)this).When(predicate);
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<T1, T2, T3, T4, T5>.For(int times)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetupReturnWhenBuilder<T1, T2, T3, T4, T5>)this).For(times);
+				return this;
+			}
+
+			/// <inheritdoc />
+			global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<T1, T2, T3, T4, T5>.Only(int times)
+			{
+				((global::Mockolate.Setup.IVoidMethodSetupReturnWhenBuilder<T1, T2, T3, T4, T5>)this).Only(times);
+				return this;
+			}
 		}
 
 	}
