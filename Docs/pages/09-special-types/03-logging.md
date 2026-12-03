@@ -1,5 +1,5 @@
 ---
-description: Mock ILogger and ILoggerFactory with Mockolate and set up and verify the log calls by level, message, message template, exception, event id and category.
+description: Mock ILogger and ILoggerFactory with Mockolate and set up and verify the log calls by level, message, message template, exception, event id, category and scope, and the scopes themselves.
 ---
 
 # Logging
@@ -15,7 +15,7 @@ sut.Order("Dark", 0);
 await That(logger.Mock.Verify.LogWarning().WithMessage("There is no Dark chocolate to order")).Once();
 ```
 
-Unlike other members without a setup, `IsEnabled` returns `true`, so logging code that checks `IsEnabled` first (like the code generated for `[LoggerMessage]`) still reaches `Log`. `IsEnabled` and `BeginScope` also answer without a setup on mocks created with `ThrowingWhenNotSetup()`, where a `Log` call without a matching setup still throws. As the logging code makes these calls itself, `VerifyThatAllInteractionsAreVerified()` ignores the calls of `IsEnabled` and `BeginScope`, and on a logger factory the calls of `CreateLogger`.
+Unlike other members without a setup, `IsEnabled` returns `true`, so logging code that checks `IsEnabled` first (like the code generated for `[LoggerMessage]`) still reaches `Log`, and `BeginScope` returns a scope that the mock tracks until it is disposed, see [scopes](#scopes). `IsEnabled` and `BeginScope` also answer without a setup on mocks created with `ThrowingWhenNotSetup()`, where a `Log` call without a matching setup still throws. As the logging code makes these calls itself, `VerifyThatAllInteractionsAreVerified()` ignores the calls of `IsEnabled` and `BeginScope`, and on a logger factory the calls of `CreateLogger`.
 
 <details>
 <summary>Example types used on this page</summary>
@@ -87,6 +87,67 @@ await That(logger.Mock.Verify.LogInformation()
 
 This works for the `LogInformation(…)` extension methods, `LoggerMessage.Define` and `[LoggerMessage]`, which all pass the template and the properties as state.
 
+## Scopes
+
+`BeginScope()` sets up and verifies the calls of `BeginScope` of every state type, so it also works for `BeginScope("Order {OrderId}", 42)` and `LoggerMessage.DefineScope`, whose state type you cannot name in a test. Setups and verifications share the same members:
+
+| Member                                          | Matches the scopes                                                        |
+|-------------------------------------------------|---------------------------------------------------------------------------|
+| `WithMessage("…")`                              | whose formatted state is exactly the text.                                |
+| `WithMessage(It.Matches("Order*"))`             | whose formatted state matches the [matcher](../06-parameter-matching.md). |
+| `WithMessage(It.MatchesTemplate("…"))`          | with the message template, and optionally properties.                     |
+| `WithProperty(name, value)`                     | whose state has the property with the value or matching the matcher.      |
+| `WithCategory("…")` or `WithCategory<T>()`      | of a logger with the category.                                            |
+
+A state has properties when it is a collection of `KeyValuePair<string, object?>`, as the logging providers expect: the state of a message template, or a `Dictionary<string, object?>`.
+
+```csharp
+using (logger.BeginScope("Order {OrderId}", 42))
+using (logger.BeginScope(new Dictionary<string, object?> { ["Tenant"] = "acme" }))
+{
+    sut.Order("Dark", 0);
+}
+
+await That(logger.Mock.Verify.BeginScope()
+    .WithMessage(It.MatchesTemplate("Order {OrderId}").WithProperty("OrderId", 42))).Once();
+await That(logger.Mock.Verify.BeginScope().WithProperty("Tenant", "acme")).Once();
+```
+
+The callbacks of a scope setup receive the formatted state, and `Returns(…)` and `Throws(…)` change what `BeginScope` does:
+
+```csharp
+List<string> scopes = [];
+logger.Mock.Setup.BeginScope().Do(message => scopes.Add(message));
+
+logger.Mock.Setup.BeginScope().WithProperty("Tenant", "blocked")
+    .Throws<InvalidOperationException>();
+```
+
+### Log calls inside a scope
+
+The logging setups and verifications match the log calls by the scopes that were active when they were written:
+
+| Member                                           | Matches the calls                                                                        |
+|--------------------------------------------------|------------------------------------------------------------------------------------------|
+| `WithScope("…")` or `WithScope(It.Matches("…"))` | inside a scope whose formatted state is the text or matches the matcher.                 |
+| `WithScope(It.MatchesTemplate("…"))`             | inside a scope with the message template, and optionally properties.                     |
+| `WithScopeProperty(name, value)`                 | where the innermost active scope with the property has the value or matches the matcher. |
+
+```csharp
+await That(logger.Mock.Verify.LogWarning()
+    .WithMessage("There is no Dark chocolate to order")
+    .WithScopeProperty("Tenant", "acme")
+    .WithScopeProperty("OrderId", It.Satisfies<int>(id => id > 0))).Once();
+```
+
+Scopes nest and flow with `async` calls, and disposing a scope restores the enclosing one. When the mock wraps a logger or calls the base implementation of a mocked class, `BeginScope` returns a tracked scope that also disposes the scope of the wrapped logger or of the base implementation, and a setup that replaces the scope with `Returns(…)` or `Throws(…)` disposes it right away. The loggers of a [logger factory](#logger-factories) share their scopes, as in a real `LoggerFactory`, so a scope opened on one category applies to the log calls of every category.
+
+:::note[Scopes the mock does not track]
+
+When a setup returns a value with `Returns(…)`, `BeginScope` returns that value, and the mock does not track the scope, because it cannot see when the scope ends. A mocked class whose `BeginScope` is non-virtual or sealed, or is implemented explicitly, does not track scopes either: the analyzer reports its `BeginScope()` setups and verifications with [Mockolate0005](../10-analyzers.md#mockolate0005), and they throw a `MockException`.
+
+:::
+
 ## Classes that implement `ILogger`
 
 The mock of a class that implements `ILogger` supports the same setups and verifications when the class implements `Log` with a virtual or abstract method. A virtual `Log`, `IsEnabled` or `BeginScope` calls the base implementation as for any other member, unless the behavior or the setup skips the base class; an abstract `IsEnabled` returns `true`:
@@ -121,7 +182,7 @@ sut.Order("Dark", 0);
 await That(loggerFactory.Mock.Verify.LogWarning().WithCategory<ChocolateShop>()).Once();
 ```
 
-Each logger of the factory has its category name, which `WithCategory(…)` matches; an `ILogger<T>` mock has the category of `T`. A log call that you verify on the factory also counts as verified on its logger for `VerifyThatAllInteractionsAreVerified()`, and the other way round. `ClearAllInteractions()` on the factory also clears the calls of its loggers, but `ClearAllInteractions()` on a logger keeps its calls on the factory.
+`loggerFactory.Mock.Verify.BeginScope()` verifies the [scopes](#scopes) of all loggers of the factory in the same way. Each logger of the factory has its category name, which `WithCategory(…)` matches; an `ILogger<T>` mock has the category of `T`. A log call that you verify on the factory also counts as verified on its logger for `VerifyThatAllInteractionsAreVerified()`, and the other way round. `ClearAllInteractions()` on the factory also clears the calls of its loggers, but `ClearAllInteractions()` on a logger keeps its calls on the factory.
 
 To set up or verify a single logger, also before the code under test creates it, use `GetLogger<TCategoryName>()` or `GetLogger(categoryName)`. `GetLogger<TCategoryName>()` returns an `ILogger<TCategoryName>` that shares the setups and calls of the logger of the category, so you can also pass it to code that expects an `ILogger<TCategoryName>`:
 
@@ -140,6 +201,6 @@ Only `loggerFactory.Mock.GetLogger(…)` returns the logger mock itself. `logger
 <details>
 <summary>Setups of a specific state type</summary>
 
-The generic `Setup.Log<TState>(…)` and `Verify.Log<TState>(…)` remain available and only match calls with the given state type. The logging setups and verifications above match the calls of every state type.
+The generic `Setup.Log<TState>(…)` and `Verify.Log<TState>(…)` remain available and only match calls with the given state type. The logging setups and verifications above match the calls of every state type. In the same way, `Setup.BeginScope<TState>(…)` only matches the scopes with the given state type and `SetupGeneric.BeginScope(…)` the scopes of every state type; when several of these setups and `BeginScope()` setups match, the most recently defined one wins.
 
 </details>

@@ -20,6 +20,7 @@ public sealed partial class LoggingAnalyzerTests
 	                              	public interface ILogger
 	                              	{
 	                              		void Log<TState>(int logLevel, TState state);
+	                              		IDisposable? BeginScope<TState>(TState state) => null;
 	                              	}
 
 	                              	public interface ILoggerFactory
@@ -34,6 +35,8 @@ public sealed partial class LoggingAnalyzerTests
 	                              	{
 	                              		public static object? LogError(this IMockSetup<ILogger> setup) => null;
 	                              		public static object? LogError(this IMockVerify<ILogger> verify) => null;
+	                              		public static object? BeginScope(this IMockSetup<ILogger> setup) => null;
+	                              		public static object? BeginScope(this IMockVerify<ILogger> verify) => null;
 
 	                              		extension<TVerify>(TVerify verify) where TVerify : class, IMockVerify<ILogger>
 	                              		{
@@ -248,6 +251,57 @@ public sealed partial class LoggingAnalyzerTests
 			         			_ = virtualSetup.LogError();
 			         			_ = overridingVerify.LogError();
 			         			_ = interfaceSetup.LogError();
+			         		}
+			         	}
+			         }
+			         """);
+
+	[Test]
+	public async Task WhenClassImplementsBeginScopeWithNonVirtualMethod_ShouldOnlyFlagTheScopeMembers() => await Verifier
+		.VerifyAnalyzerAsync(
+			Prefix + """
+			         namespace MyCode
+			         {
+			         	public class MyLogger : ILogger
+			         	{
+			         		public virtual void Log<TState>(int logLevel, TState state) { }
+			         		public IDisposable? BeginScope<TState>(TState state) => null;
+			         	}
+
+			         	public class MyClass
+			         	{
+			         		public void MyTest(ISetup<MyLogger> setup, IVerify<MyLogger> verify)
+			         		{
+			         			_ = setup.LogError();
+			         			_ = setup.{|#0:BeginScope|}();
+			         			_ = verify.{|#1:BeginScope|}();
+			         		}
+			         	}
+			         }
+			         """,
+			new DiagnosticResult("Mockolate0005", DiagnosticSeverity.Error)
+				.WithLocation(0).WithArguments("MyCode.MyLogger"),
+			new DiagnosticResult("Mockolate0005", DiagnosticSeverity.Error)
+				.WithLocation(1).WithArguments("MyCode.MyLogger"));
+
+	[Test]
+	public async Task WhenClassImplementsBeginScopeWithVirtualMethod_ShouldNotBeFlagged() => await Verifier
+		.VerifyAnalyzerAsync(
+			Prefix + """
+			         namespace MyCode
+			         {
+			         	public class MyLogger : ILogger
+			         	{
+			         		public virtual void Log<TState>(int logLevel, TState state) { }
+			         		public virtual IDisposable? BeginScope<TState>(TState state) => null;
+			         	}
+
+			         	public class MyClass
+			         	{
+			         		public void MyTest(ISetup<MyLogger> setup, IVerify<MyLogger> verify)
+			         		{
+			         			_ = setup.BeginScope();
+			         			_ = verify.BeginScope();
 			         		}
 			         	}
 			         }

@@ -158,7 +158,9 @@ ConsoleLogger logger = ConsoleLogger.CreateMock();
 logger.Mock.Setup.LogError().Throws<InvalidOperationException>();
 ```
 
-Make `Log` virtual, or mock `ILogger` and wrap the class with `Wrapping(…)`. A mock that also implements `ILogger` with `Implementing<ILogger>()` intercepts the calls through that interface: use its logging members through `mock.Mock.As<ILogger>()`. The rule also reports the logging verifications on the mock of a class that implements `ILoggerFactory`, which only mocks of `ILoggerFactory` and interfaces that derive from it support.
+In the same way, the rule reports the `BeginScope()` setups and verifications when `BeginScope` is non-virtual or sealed, or is implemented explicitly.
+
+Make `Log` (and `BeginScope`) virtual, or mock `ILogger` and wrap the class with `Wrapping(…)`. A mock that also implements `ILogger` with `Implementing<ILogger>()` intercepts the calls through that interface: use its logging members through `mock.Mock.As<ILogger>()`. The rule also reports the logging verifications on the mock of a class that implements `ILoggerFactory`, which only mocks of `ILoggerFactory` and interfaces that derive from it support.
 
 ## Mockolate0006
 

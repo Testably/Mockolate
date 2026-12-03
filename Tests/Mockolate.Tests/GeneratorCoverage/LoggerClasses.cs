@@ -56,3 +56,17 @@ public class MiddleLogger : VirtualLoggerBase
 public class LeafLogger : MiddleLogger
 {
 }
+
+public class NonVirtualScopeLogger : ILogger
+{
+	public IDisposable? BeginScope<TState>(TState state) where TState : notnull
+		=> null;
+
+	public virtual bool IsEnabled(LogLevel logLevel)
+		=> true;
+
+	public virtual void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception,
+		Func<TState, Exception?, string> formatter)
+	{
+	}
+}

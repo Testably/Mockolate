@@ -55,9 +55,31 @@ internal static partial class SourceTemplates
 		          namespace Mockolate.Interactions
 		          {
 		          	/// <summary>
+		          	///     A recorded call of <c>ILogger.Log</c> or <c>ILogger.BeginScope</c> with its formatted message.
+		          	/// </summary>
+		          	internal interface ILogEntry : global::Mockolate.Interactions.IMethodInteraction
+		          	{
+		          		/// <summary>
+		          		///     The message of the entry, formatted from its state.
+		          		/// </summary>
+		          		string Message { get; }
+
+		          		/// <summary>
+		          		///     The category of the logger, or <see langword="null" /> when the logger has none.
+		          		/// </summary>
+		          		string? Category { get; }
+
+		          		/// <summary>
+		          		///     The properties of the structured state, with the message template as <c>{OriginalFormat}</c>, or
+		          		///     <see langword="null" /> when the state is not structured.
+		          		/// </summary>
+		          		global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, object?>>? Properties { get; }
+		          	}
+
+		          	/// <summary>
 		          	///     A recorded call of <c>ILogger.Log</c> with its formatted message.
 		          	/// </summary>
-		          	internal interface ILogInvocation : global::Mockolate.Interactions.IMethodInteraction
+		          	internal interface ILogInvocation : ILogEntry
 		          	{
 		          		/// <summary>
 		          		///     The level of the log entry.
@@ -70,25 +92,56 @@ internal static partial class SourceTemplates
 		          		global::Microsoft.Extensions.Logging.EventId EventId { get; }
 
 		          		/// <summary>
-		          		///     The message of the log entry, formatted with the formatter of the call.
-		          		/// </summary>
-		          		string Message { get; }
-
-		          		/// <summary>
 		          		///     The exception of the log entry.
 		          		/// </summary>
 		          		global::System.Exception? Exception { get; }
-
-		          		/// <summary>
-		          		///     The category of the logger, or <see langword="null" /> when the logger has none.
-		          		/// </summary>
-		          		string? Category { get; }
 
 		          		/// <summary>
 		          		///     The structured state of the log entry with the message template and its properties, or
 		          		///     <see langword="null" /> when the state is not structured.
 		          		/// </summary>
 		          		global::System.Collections.Generic.IReadOnlyList<global::System.Collections.Generic.KeyValuePair<string, object?>>? State { get; }
+
+		          		/// <summary>
+		          		///     The innermost scope that was active when the entry was logged, or <see langword="null" /> when none was.
+		          		/// </summary>
+		          		global::Mockolate.MockolateLogging.LogScope? Scope { get; }
+		          	}
+
+		          	/// <summary>
+		          	///     A recorded call of <c>ILogger.BeginScope</c>.
+		          	/// </summary>
+		          	internal interface IScopeInvocation : ILogEntry
+		          	{
+		          	}
+
+		          	/// <summary>
+		          	///     A recorded call of <c>ILogger.BeginScope</c> with the state type <typeparamref name="TState" />.
+		          	/// </summary>
+		          	/// <remarks>
+		          	///     The message is formatted on first access, so a call that no setup or verification inspects is never formatted.
+		          	/// </remarks>
+		          	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+		          	internal sealed class ScopeInvocation<TState> : global::Mockolate.Interactions.MethodInvocation<TState>, IScopeInvocation
+		          	{
+		          		private string? _message;
+
+		          		/// <inheritdoc cref="ScopeInvocation{TState}" />
+		          		public ScopeInvocation(string name, string? category, TState state)
+		          			: base(name, state)
+		          		{
+		          			Category = category;
+		          		}
+
+		          		/// <inheritdoc />
+		          		public string Message => _message ??= Parameter1?.ToString() ?? "";
+
+		          		/// <inheritdoc />
+		          		public string? Category { get; }
+
+		          		/// <inheritdoc />
+		          		global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, object?>>? ILogEntry.Properties
+		          			=> (object?)Parameter1 as global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, object?>>;
 		          	}
 
 		          	/// <summary>
@@ -103,10 +156,11 @@ internal static partial class SourceTemplates
 		          		private string? _message;
 
 		          		/// <inheritdoc cref="LogInvocation{TState}" />
-		          		public LogInvocation(string name, string? category, global::Microsoft.Extensions.Logging.LogLevel logLevel, global::Microsoft.Extensions.Logging.EventId eventId, TState state, global::System.Exception? exception, global::System.Func<TState, global::System.Exception?, string> formatter)
+		          		public LogInvocation(string name, string? category, global::Mockolate.MockolateLogging.LogScope? scope, global::Microsoft.Extensions.Logging.LogLevel logLevel, global::Microsoft.Extensions.Logging.EventId eventId, TState state, global::System.Exception? exception, global::System.Func<TState, global::System.Exception?, string> formatter)
 		          			: base(name, logLevel, eventId, state, exception, formatter)
 		          		{
 		          			Category = category;
+		          			Scope = scope;
 		          		}
 
 		          		/// <inheritdoc />
@@ -125,8 +179,15 @@ internal static partial class SourceTemplates
 		          		public string? Category { get; }
 
 		          		/// <inheritdoc />
+		          		public global::Mockolate.MockolateLogging.LogScope? Scope { get; }
+
+		          		/// <inheritdoc />
 		          		global::System.Collections.Generic.IReadOnlyList<global::System.Collections.Generic.KeyValuePair<string, object?>>? ILogInvocation.State
 		          			=> (object?)Parameter3 as global::System.Collections.Generic.IReadOnlyList<global::System.Collections.Generic.KeyValuePair<string, object?>>;
+
+		          		/// <inheritdoc />
+		          		global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, object?>>? ILogEntry.Properties
+		          			=> (object?)Parameter3 as global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, object?>>;
 
 		          		/// <inheritdoc cref="object.ToString()" />
 		          		public override string ToString()
@@ -137,10 +198,10 @@ internal static partial class SourceTemplates
 		          namespace Mockolate.Parameters
 		          {
 		          	/// <summary>
-		          	///     Matches the message template and the properties of a call of <c>ILogger.Log</c>.
+		          	///     Matches the message template and the properties of a call of <c>ILogger.Log</c> or <c>ILogger.BeginScope</c>.
 		          	/// </summary>
 		          	/// <remarks>
-		          	///     Created by <c>It.MatchesTemplate(…)</c> and passed to <c>WithMessage(…)</c> of a logging setup or verification.
+		          	///     Created by <c>It.MatchesTemplate(…)</c> and passed to <c>WithMessage(…)</c> or <c>WithScope(…)</c> of a logging setup or verification.
 		          	/// </remarks>
 		          	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
 		          	internal sealed class LogTemplateMatch
@@ -161,26 +222,18 @@ internal static partial class SourceTemplates
 		          		///     Additionally requires the property <paramref name="name" /> to equal the <paramref name="value" />.
 		          		/// </summary>
 		          		public LogTemplateMatch WithProperty(string name, object? value)
-		          			=> Add(name, actual => Equals(actual, value), value switch
-		          			{
-		          				null => "null",
-		          				string text => $"\"{text}\"",
-		          				_ => value.ToString(),
-		          			});
+		          			=> Add(name, Is(value), Describe(value));
 
 		          		/// <summary>
 		          		///     Additionally requires the property <paramref name="name" /> to match the <paramref name="value" />.
 		          		/// </summary>
 		          		public LogTemplateMatch WithProperty<T>(string name, global::Mockolate.Parameters.IParameter<T> value)
-		          		{
-		          			global::Mockolate.Parameters.IParameterMatch<T> match = global::Mockolate.CovariantParameterAdapter<T>.Wrap(value);
-		          			return Add(name, actual => actual is T typed ? match.Matches(typed) : actual is null && default(T) is null && match.Matches(default!), value.ToString());
-		          		}
+		          			=> Add(name, Is(value), value.ToString());
 
 		          		/// <summary>
-		          		///     Whether the structured <paramref name="state" /> of a log call has the template and the properties.
+		          		///     Whether the structured <paramref name="state" /> of a log call or scope has the template and the properties.
 		          		/// </summary>
-		          		public bool Matches(global::System.Collections.Generic.IReadOnlyList<global::System.Collections.Generic.KeyValuePair<string, object?>>? state)
+		          		public bool Matches(global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, object?>>? state)
 		          		{
 		          			if (state is null || !TryGetValue(state, OriginalFormat, out object? template) || !string.Equals(template as string, _template, global::System.StringComparison.Ordinal))
 		          			{
@@ -196,6 +249,64 @@ internal static partial class SourceTemplates
 		          			}
 
 		          			return true;
+		          		}
+
+		          		/// <summary>
+		          		///     Whether a property value equals the <paramref name="value" />.
+		          		/// </summary>
+		          		internal static global::System.Func<object?, bool> Is(object? value)
+		          			=> actual => Equals(actual, value);
+
+		          		/// <summary>
+		          		///     Whether a property value matches the <paramref name="value" />.
+		          		/// </summary>
+		          		internal static global::System.Func<object?, bool> Is<T>(global::Mockolate.Parameters.IParameter<T> value)
+		          		{
+		          			global::Mockolate.Parameters.IParameterMatch<T> match = global::Mockolate.CovariantParameterAdapter<T>.Wrap(value);
+		          			return actual => actual is T typed ? match.Matches(typed) : actual is null && default(T) is null && match.Matches(default!);
+		          		}
+
+		          		/// <summary>
+		          		///     The <paramref name="value" /> as it is written in a setup or verification.
+		          		/// </summary>
+		          		internal static string? Describe(object? value)
+		          			=> value switch
+		          			{
+		          				null => "null",
+		          				string text => $"\"{text}\"",
+		          				_ => value.ToString(),
+		          			};
+
+		          		/// <summary>
+		          		///     Gets the property <paramref name="name" /> of the structured <paramref name="state" />.
+		          		/// </summary>
+		          		internal static bool TryGetValue(global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, object?>> state, string name, out object? value)
+		          		{
+		          			if (state is global::System.Collections.Generic.IReadOnlyList<global::System.Collections.Generic.KeyValuePair<string, object?>> list)
+		          			{
+		          				for (int i = 0; i < list.Count; i++)
+		          				{
+		          					if (list[i].Key == name)
+		          					{
+		          						value = list[i].Value;
+		          						return true;
+		          					}
+		          				}
+		          			}
+		          			else
+		          			{
+		          				foreach (global::System.Collections.Generic.KeyValuePair<string, object?> property in state)
+		          				{
+		          					if (property.Key == name)
+		          					{
+		          						value = property.Value;
+		          						return true;
+		          					}
+		          				}
+		          			}
+
+		          			value = null;
+		          			return false;
 		          		}
 
 		          		/// <inheritdoc cref="object.ToString()" />
@@ -216,21 +327,6 @@ internal static partial class SourceTemplates
 		          			}
 
 		          			return this;
-		          		}
-
-		          		private static bool TryGetValue(global::System.Collections.Generic.IReadOnlyList<global::System.Collections.Generic.KeyValuePair<string, object?>> state, string name, out object? value)
-		          		{
-		          			for (int i = 0; i < state.Count; i++)
-		          			{
-		          				if (state[i].Key == name)
-		          				{
-		          					value = state[i].Value;
-		          					return true;
-		          				}
-		          			}
-
-		          			value = null;
-		          			return false;
 		          		}
 		          	}
 		          }
@@ -294,6 +390,75 @@ internal static partial class SourceTemplates
 		          		///     Only matches the calls of a logger with the category of <typeparamref name="TCategoryName" />.
 		          		/// </summary>
 		          		ILogSetup WithCategory<TCategoryName>();
+
+		          		/// <summary>
+		          		///     Only matches the calls inside an active scope whose state formats exactly to the <paramref name="message" />.
+		          		/// </summary>
+		          		ILogSetup WithScope(string message);
+
+		          		/// <summary>
+		          		///     Only matches the calls inside an active scope whose formatted state matches the <paramref name="message" />.
+		          		/// </summary>
+		          		ILogSetup WithScope(global::Mockolate.Parameters.IParameter<string> message);
+
+		          		/// <summary>
+		          		///     Only matches the calls inside an active scope with the message template and properties of <paramref name="template" />, created by <c>It.MatchesTemplate(…)</c>.
+		          		/// </summary>
+		          		ILogSetup WithScope(global::Mockolate.Parameters.LogTemplateMatch template);
+
+		          		/// <summary>
+		          		///     Only matches the calls where the innermost active scope with the property <paramref name="name" /> has the <paramref name="value" />.
+		          		/// </summary>
+		          		ILogSetup WithScopeProperty(string name, object? value);
+
+		          		/// <summary>
+		          		///     Only matches the calls where the innermost active scope with the property <paramref name="name" /> has a value that matches the <paramref name="value" />.
+		          		/// </summary>
+		          		ILogSetup WithScopeProperty<T>(string name, global::Mockolate.Parameters.IParameter<T> value);
+		          	}
+
+		          	/// <summary>
+		          	///     A setup of the calls of <c>ILogger.BeginScope</c>, whatever the state type of the call is.
+		          	/// </summary>
+		          	/// <remarks>
+		          	///     The callbacks receive the formatted state.
+		          	/// </remarks>
+		          	internal interface IScopeSetup : global::Mockolate.Setup.IReturnMethodSetupWithCallback<global::System.IDisposable?, string>
+		          	{
+		          		/// <summary>
+		          		///     Only matches the scopes whose state formats exactly to the <paramref name="message" />.
+		          		/// </summary>
+		          		IScopeSetup WithMessage(string message);
+
+		          		/// <summary>
+		          		///     Only matches the scopes whose formatted state matches the <paramref name="message" />, e.g. <c>It.Matches("Order *")</c>.
+		          		/// </summary>
+		          		IScopeSetup WithMessage(global::Mockolate.Parameters.IParameter<string> message);
+
+		          		/// <summary>
+		          		///     Only matches the scopes with the message template and properties of <paramref name="template" />, created by <c>It.MatchesTemplate(…)</c>.
+		          		/// </summary>
+		          		IScopeSetup WithMessage(global::Mockolate.Parameters.LogTemplateMatch template);
+
+		          		/// <summary>
+		          		///     Only matches the scopes whose state has the property <paramref name="name" /> with the <paramref name="value" />.
+		          		/// </summary>
+		          		IScopeSetup WithProperty(string name, object? value);
+
+		          		/// <summary>
+		          		///     Only matches the scopes whose state has the property <paramref name="name" /> with a value that matches the <paramref name="value" />.
+		          		/// </summary>
+		          		IScopeSetup WithProperty<T>(string name, global::Mockolate.Parameters.IParameter<T> value);
+
+		          		/// <summary>
+		          		///     Only matches the scopes of a logger with the <paramref name="categoryName" />.
+		          		/// </summary>
+		          		IScopeSetup WithCategory(string categoryName);
+
+		          		/// <summary>
+		          		///     Only matches the scopes of a logger with the category of <typeparamref name="TCategoryName" />.
+		          		/// </summary>
+		          		IScopeSetup WithCategory<TCategoryName>();
 		          	}
 		          }
 
@@ -387,9 +552,120 @@ internal static partial class SourceTemplates
 		          			return this;
 		          		}
 
+		          		/// <inheritdoc cref="global::Mockolate.Setup.ILogSetup.WithScope(string)" />
+		          		public LogVerificationResult<TVerify> WithScope(string message)
+		          		{
+		          			_filter.WithScope(message);
+		          			return this;
+		          		}
+
+		          		/// <inheritdoc cref="global::Mockolate.Setup.ILogSetup.WithScope(global::Mockolate.Parameters.IParameter{string})" />
+		          		public LogVerificationResult<TVerify> WithScope(global::Mockolate.Parameters.IParameter<string> message)
+		          		{
+		          			_filter.WithScope(message);
+		          			return this;
+		          		}
+
+		          		/// <inheritdoc cref="global::Mockolate.Setup.ILogSetup.WithScope(global::Mockolate.Parameters.LogTemplateMatch)" />
+		          		public LogVerificationResult<TVerify> WithScope(global::Mockolate.Parameters.LogTemplateMatch template)
+		          		{
+		          			_filter.WithScope(template);
+		          			return this;
+		          		}
+
+		          		/// <inheritdoc cref="global::Mockolate.Setup.ILogSetup.WithScopeProperty(string, object)" />
+		          		public LogVerificationResult<TVerify> WithScopeProperty(string name, object? value)
+		          		{
+		          			_filter.WithScopeProperty(name, value);
+		          			return this;
+		          		}
+
+		          		/// <inheritdoc cref="global::Mockolate.Setup.ILogSetup.WithScopeProperty{T}(string, global::Mockolate.Parameters.IParameter{T})" />
+		          		public LogVerificationResult<TVerify> WithScopeProperty<T>(string name, global::Mockolate.Parameters.IParameter<T> value)
+		          		{
+		          			_filter.WithScopeProperty(name, value);
+		          			return this;
+		          		}
+
 		          		/// <inheritdoc />
 		          		protected override bool Matches(global::Mockolate.Interactions.IInteraction interaction)
 		          			=> interaction is global::Mockolate.Interactions.ILogInvocation log && _filter.Matches(log);
+
+		          		/// <inheritdoc />
+		          		protected override string Describe()
+		          			=> _filter.ToString();
+		          	}
+
+		          	/// <summary>
+		          	///     A verification of the calls of <c>ILogger.BeginScope</c>, whatever the state type of the call is.
+		          	/// </summary>
+		          	/// <remarks>
+		          	///     Narrow it down with the <c>With…</c> members and terminate it with a count assertion.
+		          	/// </remarks>
+		          	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+		          	internal sealed class ScopeVerificationResult<TVerify> : global::Mockolate.Internals.FilteredVerificationResult<TVerify>
+		          	{
+		          		private readonly global::Mockolate.MockolateLogging.ScopeFilter _filter;
+
+		          		/// <inheritdoc cref="ScopeVerificationResult{TVerify}" />
+		          		public ScopeVerificationResult(TVerify verify, global::Mockolate.Internals.MockRegistry mockRegistry, global::Mockolate.MockolateLogging.ScopeFilter filter)
+		          			: base(verify, mockRegistry)
+		          		{
+		          			_filter = filter;
+		          		}
+
+		          		/// <inheritdoc cref="global::Mockolate.Setup.IScopeSetup.WithMessage(string)" />
+		          		public ScopeVerificationResult<TVerify> WithMessage(string message)
+		          		{
+		          			_filter.WithMessage(message);
+		          			return this;
+		          		}
+
+		          		/// <inheritdoc cref="global::Mockolate.Setup.IScopeSetup.WithMessage(global::Mockolate.Parameters.IParameter{string})" />
+		          		public ScopeVerificationResult<TVerify> WithMessage(global::Mockolate.Parameters.IParameter<string> message)
+		          		{
+		          			_filter.WithMessage(message);
+		          			return this;
+		          		}
+
+		          		/// <inheritdoc cref="global::Mockolate.Setup.IScopeSetup.WithMessage(global::Mockolate.Parameters.LogTemplateMatch)" />
+		          		public ScopeVerificationResult<TVerify> WithMessage(global::Mockolate.Parameters.LogTemplateMatch template)
+		          		{
+		          			_filter.WithMessage(template);
+		          			return this;
+		          		}
+
+		          		/// <inheritdoc cref="global::Mockolate.Setup.IScopeSetup.WithProperty(string, object)" />
+		          		public ScopeVerificationResult<TVerify> WithProperty(string name, object? value)
+		          		{
+		          			_filter.WithProperty(name, value);
+		          			return this;
+		          		}
+
+		          		/// <inheritdoc cref="global::Mockolate.Setup.IScopeSetup.WithProperty{T}(string, global::Mockolate.Parameters.IParameter{T})" />
+		          		public ScopeVerificationResult<TVerify> WithProperty<T>(string name, global::Mockolate.Parameters.IParameter<T> value)
+		          		{
+		          			_filter.WithProperty(name, value);
+		          			return this;
+		          		}
+
+		          		/// <inheritdoc cref="global::Mockolate.Setup.IScopeSetup.WithCategory(string)" />
+		          		public ScopeVerificationResult<TVerify> WithCategory(string categoryName)
+		          		{
+		          			_filter.WithCategory(categoryName);
+		          			return this;
+		          		}
+
+		          		/// <inheritdoc cref="global::Mockolate.Setup.IScopeSetup.WithCategory{TCategoryName}()" />
+		          		public ScopeVerificationResult<TVerify> WithCategory<TCategoryName>()
+		          		{
+		          			_filter.WithCategory<TCategoryName>();
+		          			return this;
+		          		}
+
+		          		/// <inheritdoc />
+		          		protected override bool Matches(global::Mockolate.Interactions.IInteraction interaction)
+		          			=> interaction is global::Mockolate.Interactions.IScopeInvocation scope && _filter.Matches(scope);
 
 		          		/// <inheritdoc />
 		          		protected override string Describe()
@@ -409,15 +685,16 @@ internal static partial class SourceTemplates
 		          		private const string LogName = "global::Microsoft.Extensions.Logging.ILogger.Log";
 		          		private static readonly global::System.Runtime.CompilerServices.ConditionalWeakTable<global::Mockolate.Internals.MockRegistry, global::Mockolate.Internals.MockRegistry> s_factoryRegistries = new();
 		          		private static readonly global::System.Runtime.CompilerServices.ConditionalWeakTable<global::Mockolate.Internals.MockRegistry, string> s_categories = new();
+		          		private static readonly global::System.Runtime.CompilerServices.ConditionalWeakTable<global::Mockolate.Internals.MockRegistry, global::System.Threading.AsyncLocal<LogScope?>> s_scopes = new();
 
 		          		/// <inheritdoc cref="MockolateLogging" />
 		          		extension(global::Mockolate.It _)
 		          		{
 		          			/// <summary>
-		          			///     Matches a call of <c>ILogger.Log</c> with the message <paramref name="template" />, e.g. <c>"Order {OrderId} failed"</c>.
+		          			///     Matches a call of <c>ILogger.Log</c> or <c>ILogger.BeginScope</c> with the message <paramref name="template" />, e.g. <c>"Order {OrderId} failed"</c>.
 		          			/// </summary>
 		          			/// <remarks>
-		          			///     Pass it to <c>WithMessage(…)</c> of a logging setup or verification and check the properties with <c>.WithProperty(…)</c>.
+		          			///     Pass it to <c>WithMessage(…)</c> or <c>WithScope(…)</c> of a logging setup or verification and check the properties with <c>.WithProperty(…)</c>.
 		          			/// </remarks>
 		          			/// <param name="template">The message template, compared exactly.</param>
 		          			public static global::Mockolate.Parameters.LogTemplateMatch MatchesTemplate(string template)
@@ -427,11 +704,14 @@ internal static partial class SourceTemplates
 
 		          """);
 		AppendLogEntryExtensions(sb, "(global::Mockolate.Setup.IMockSetup<global::Microsoft.Extensions.Logging.ILogger> setup)",
-			"global::Mockolate.Setup.ILogSetup", "SetupLog(setup, ", "Sets up the calls of <c>ILogger.Log</c>");
+			"global::Mockolate.Setup.ILogSetup", "SetupLog(setup, ", "Sets up the calls of <c>ILogger.Log</c>",
+			"global::Mockolate.Setup.IScopeSetup", "SetupScope(setup, ", "Sets up the calls of <c>ILogger.BeginScope</c>");
 		AppendLogEntryExtensions(sb,
 			"<TVerify>(TVerify verify) where TVerify : class, global::Mockolate.Verify.IMockVerify<global::Microsoft.Extensions.Logging.ILogger>",
 			"global::Mockolate.Verify.LogVerificationResult<TVerify>",
-			"VerifyLog(verify, ", "Verifies the calls of <c>ILogger.Log</c>");
+			"VerifyLog(verify, ", "Verifies the calls of <c>ILogger.Log</c>",
+			"global::Mockolate.Verify.ScopeVerificationResult<TVerify>", "VerifyScope(verify, ",
+			"Verifies the calls of <c>ILogger.BeginScope</c>");
 		sb.Append("""
 		          		/// <summary>
 		          		///     Dispatches a call of <c>ILogger.Log</c>: setups of the state type <typeparamref name="TState" /> and logging
@@ -459,7 +739,8 @@ internal static partial class SourceTemplates
 		          				category = registeredCategory;
 		          			}
 
-		          			global::Mockolate.Interactions.LogInvocation<TState> invocation = new(name, category, logLevel, eventId, state, exception, formatter);
+		          			_ = s_factoryRegistries.TryGetValue(registry, out global::Mockolate.Internals.MockRegistry? factoryRegistry);
+		          			global::Mockolate.Interactions.LogInvocation<TState> invocation = new(name, category, GetCurrentScope(factoryRegistry ?? registry), logLevel, eventId, state, exception, formatter);
 		          			global::Mockolate.Setup.MethodSetup? setup = null;
 		          			if (string.IsNullOrEmpty(registry.Scenario))
 		          			{
@@ -486,10 +767,7 @@ internal static partial class SourceTemplates
 		          			global::Mockolate.Setup.VoidMethodSetup<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>>? methodSetup = setup as global::Mockolate.Setup.VoidMethodSetup<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>>;
 		          			LogSetup? logSetup = setup as LogSetup;
 		          			registry.RegisterInteraction(invocation);
-		          			if (s_factoryRegistries.TryGetValue(registry, out global::Mockolate.Internals.MockRegistry? factoryRegistry))
-		          			{
-		          				factoryRegistry.RegisterInteraction(invocation);
-		          			}
+		          			factoryRegistry?.RegisterInteraction(invocation);
 
 		          			bool hasWrappedResult = false;
 		          			try
@@ -545,6 +823,143 @@ internal static partial class SourceTemplates
 		          		}
 
 		          		/// <summary>
+		          		///     Dispatches a call of <c>ILogger.BeginScope</c>: typed setups of the state type, setups for any type argument and
+		          		///     scope setups all apply, the latest matching one wins.
+		          		/// </summary>
+		          		/// <remarks>
+		          		///     Unless a setup returns a value, the returned scope is tracked until it is disposed, so that the log calls
+		          		///     inside it can be matched by their scopes. It disposes the result of a wrapped logger or of the base
+		          		///     implementation as well.
+		          		/// </remarks>
+		          		/// <param name="registry">The registry of the mock.</param>
+		          		/// <param name="memberId">The member id of <c>BeginScope</c> in the mock.</param>
+		          		/// <param name="scopeName">The name of <c>BeginScope</c> in the mock without its type arguments, under which the typed setups and verifications of the mock address it.</param>
+		          		/// <param name="category">The category of the logger, or <see langword="null" /> to use the one of a logger of a factory.</param>
+		          		/// <param name="state">The state of the scope.</param>
+		          		/// <param name="callBase">Calls the base implementation, or <see langword="null" /> when there is none.</param>
+		          		public static global::System.IDisposable? DispatchScope<TState>(global::Mockolate.Internals.MockRegistry registry, int memberId, string scopeName, string? category, TState state, global::System.Func<global::System.IDisposable?>? callBase = null)
+		          		{
+		          			string name = $"{scopeName}<{typeof(TState)}>";
+		          			string anyTypeName = scopeName + "<>";
+		          			if (category is null && s_categories.TryGetValue(registry, out string? registeredCategory))
+		          			{
+		          				category = registeredCategory;
+		          			}
+
+		          			global::Mockolate.Interactions.ScopeInvocation<TState> invocation = new(name, category, state);
+		          			global::Mockolate.Setup.MethodSetup? setup = null;
+		          			if (string.IsNullOrEmpty(registry.Scenario))
+		          			{
+		          				global::Mockolate.Setup.MethodSetup[]? snapshot = registry.GetMethodSetupSnapshot(memberId);
+		          				if (snapshot is not null)
+		          				{
+		          					for (int i = snapshot.Length - 1; i >= 0; i--)
+		          					{
+		          						if (IsMatchingSetup(snapshot[i]))
+		          						{
+		          							setup = snapshot[i];
+		          							break;
+		          						}
+		          					}
+		          				}
+
+		          				setup ??= FindSetup(registry.GetFallbackMethodSetups<global::Mockolate.Setup.MethodSetup>(memberId, name, anyTypeName));
+		          			}
+		          			else
+		          			{
+		          				setup = FindSetup(registry.GetMethodSetups<global::Mockolate.Setup.MethodSetup>(memberId, name, anyTypeName));
+		          			}
+
+		          			ScopeSetup? scopeSetup = setup as ScopeSetup;
+		          			global::Mockolate.Setup.ReturnMethodSetup<global::System.IDisposable?, TState>? methodSetup = scopeSetup is null ? setup as global::Mockolate.Setup.ReturnMethodSetup<global::System.IDisposable?, TState> : null;
+		          			global::Mockolate.Setup.VoidMethodSetup<object?>? anyTypeSetup = setup as global::Mockolate.Setup.VoidMethodSetup<object?>;
+		          			_ = s_factoryRegistries.TryGetValue(registry, out global::Mockolate.Internals.MockRegistry? factoryRegistry);
+		          			registry.RegisterInteraction(invocation);
+		          			factoryRegistry?.RegisterInteraction(invocation);
+
+		          			global::System.IDisposable? wrappedResult = null;
+		          			global::System.IDisposable? returnValue = null;
+		          			bool hasReturnValue = false;
+		          			// The scope of a wrapped logger or of the base implementation is disposed when a setup replaces it or throws, so that it does not stay open.
+		          			try
+		          			{
+		          				try
+		          				{
+		          					bool hasWrappedResult = false;
+		          					if (registry.Wraps is global::Microsoft.Extensions.Logging.ILogger wraps)
+		          					{
+		          						wrappedResult = wraps.BeginScope<TState>(state);
+		          						hasWrappedResult = true;
+		          					}
+
+		          					if (callBase is not null && !hasWrappedResult &&
+		          					    !(methodSetup?.SkipBaseClass(registry.Behavior) ?? anyTypeSetup?.SkipBaseClass(registry.Behavior) ?? scopeSetup?.SkipBaseClass(registry.Behavior) ?? registry.Behavior.SkipBaseClass))
+		          					{
+		          						wrappedResult = callBase();
+		          					}
+		          				}
+		          				finally
+		          				{
+		          					methodSetup?.TriggerCallbacks(state);
+		          					anyTypeSetup?.TriggerCallbacks(state);
+		          					scopeSetup?.TriggerCallbacks(invocation.Message);
+		          				}
+
+		          				if (methodSetup?.HasReturnCallbacks == true)
+		          				{
+		          					hasReturnValue = methodSetup.TryGetReturnValue(state, out returnValue);
+		          				}
+		          				else if (scopeSetup?.HasReturnCallbacks == true)
+		          				{
+		          					hasReturnValue = scopeSetup.TryGetReturnValue(invocation.Message, out returnValue);
+		          				}
+		          			}
+		          			catch
+		          			{
+		          				wrappedResult?.Dispose();
+		          				throw;
+		          			}
+
+		          			if (hasReturnValue)
+		          			{
+		          				wrappedResult?.Dispose();
+		          				return returnValue;
+		          			}
+
+		          			global::System.Threading.AsyncLocal<LogScope?> current = s_scopes.GetValue(factoryRegistry ?? registry, static _ => new global::System.Threading.AsyncLocal<LogScope?>());
+		          			LogScope scope = new(state, current, wrappedResult);
+		          			current.Value = scope;
+		          			return scope;
+
+		          			// Typed setups of the state type, setups for any type argument and scope setups are searched together, so the latest matching one wins.
+		          			// A scope setup is checked first, as it is a typed setup of the state type string as well.
+		          			bool IsMatchingSetup(global::Mockolate.Setup.MethodSetup candidate)
+		          				=> candidate switch
+		          				{
+		          					ScopeSetup scopeCandidate => scopeCandidate.MatchesScope(invocation),
+		          					global::Mockolate.Setup.ReturnMethodSetup<global::System.IDisposable?, TState> typedSetup => typedSetup.Name == name && typedSetup.Matches(state),
+		          					global::Mockolate.Setup.VoidMethodSetup<object?> anyTypeCandidate => anyTypeCandidate.Name == anyTypeName && anyTypeCandidate.Matches(state),
+		          					_ => false,
+		          				};
+
+		          			global::Mockolate.Setup.MethodSetup? FindSetup(global::System.Collections.Generic.IEnumerable<global::Mockolate.Setup.MethodSetup>? setups)
+		          			{
+		          				if (setups is not null)
+		          				{
+		          					foreach (global::Mockolate.Setup.MethodSetup candidate in setups)
+		          					{
+		          						if (IsMatchingSetup(candidate))
+		          						{
+		          							return candidate;
+		          						}
+		          					}
+		          				}
+
+		          				return null;
+		          			}
+		          		}
+
+		          		/// <summary>
 		          		///     Answers <c>ILogger.IsEnabled</c> without a setup: every level is enabled, so that logging code that checks
 		          		///     <c>IsEnabled</c> first still reaches <c>Log</c>.
 		          		/// </summary>
@@ -567,6 +982,42 @@ internal static partial class SourceTemplates
 		          		internal static global::Mockolate.Verify.LogVerificationResult<TVerify> VerifyLog<TVerify>(TVerify verify, global::Microsoft.Extensions.Logging.LogLevel? logLevel, string entry)
 		          			where TVerify : class
 		          			=> new(verify, GetAccess(verify).MockRegistry, new LogFilter(logLevel, entry));
+
+		          		private static global::Mockolate.Setup.IScopeSetup SetupScope(object setup, string entry)
+		          		{
+		          			global::Mockolate.Internals.IMockAdapterAccess access = GetAccess(setup);
+		          			int memberId = access.GetMemberId("BeginScope");
+		          			if (memberId < 0)
+		          			{
+		          				throw CannotInterceptScopes(setup);
+		          			}
+
+		          			ScopeSetup methodSetup = new(access.MockRegistry, access.GetMemberName("BeginScope") + ">", new ScopeFilter(entry));
+		          			access.MockRegistry.SetupMethod(memberId, access.Scenario, methodSetup);
+		          			return methodSetup;
+		          		}
+
+		          		internal static global::Mockolate.Verify.ScopeVerificationResult<TVerify> VerifyScope<TVerify>(TVerify verify, string entry)
+		          			where TVerify : class
+		          		{
+		          			global::Mockolate.Internals.IMockAdapterAccess access = GetAccess(verify);
+		          			if (access.GetMemberId("BeginScope") < 0)
+		          			{
+		          				throw CannotInterceptScopes(verify);
+		          			}
+
+		          			return new(verify, access.MockRegistry, new ScopeFilter(entry));
+		          		}
+
+		          		internal static global::Mockolate.Verify.ScopeVerificationResult<TVerify> VerifyFactoryScope<TVerify>(TVerify verify, string entry)
+		          			where TVerify : class
+		          			=> new(verify, GetAccess(verify).MockRegistry, new ScopeFilter(entry));
+
+		          		private static global::Mockolate.Exceptions.MockException CannotInterceptScopes(object mock)
+		          			=> new($"The scope setups and verifications do not support '{mock}', because it cannot intercept 'BeginScope'.");
+
+		          		private static LogScope? GetCurrentScope(global::Mockolate.Internals.MockRegistry owner)
+		          			=> s_scopes.TryGetValue(owner, out global::System.Threading.AsyncLocal<LogScope?>? current) ? current.Value : null;
 
 		          """);
 		if (hasLoggerFactory)
@@ -706,41 +1157,175 @@ internal static partial class SourceTemplates
 		          		}
 
 		          		/// <summary>
-		          		///     The conditions of a logging setup or verification, shared by both.
+		          		///     A scope of a logger mock, tracked from <c>BeginScope</c> until it is disposed.
 		          		/// </summary>
-		          		internal sealed class LogFilter
+		          		/// <remarks>
+		          		///     Disposing it restores the enclosing scope, as <c>LoggerExternalScopeProvider</c> does, and then disposes the
+		          		///     scope of a wrapped logger or of the base implementation.
+		          		/// </remarks>
+		          		internal sealed class LogScope : global::System.IDisposable
 		          		{
-		          			private readonly global::Microsoft.Extensions.Logging.LogLevel? _logLevel;
-		          			private readonly global::System.Text.StringBuilder _description = new();
-		          			private global::System.Func<global::Mockolate.Interactions.ILogInvocation, bool>[] _conditions = [];
-		          			private volatile bool _orHigher;
+		          			private readonly global::System.Threading.AsyncLocal<LogScope?> _current;
+		          			private readonly global::System.IDisposable? _inner;
+		          			private string? _message;
+		          			private int _isDisposed;
 
-		          			public LogFilter(global::Microsoft.Extensions.Logging.LogLevel? logLevel, string entry)
+		          			public LogScope(object? state, global::System.Threading.AsyncLocal<LogScope?> current, global::System.IDisposable? inner)
 		          			{
-		          				_logLevel = logLevel;
-		          				_description.Append(entry);
+		          				State = state;
+		          				Parent = current.Value;
+		          				_current = current;
+		          				_inner = inner;
 		          			}
 
-		          			public void OrHigher()
+		          			/// <summary>
+		          			///     The state of the scope.
+		          			/// </summary>
+		          			public object? State { get; }
+
+		          			/// <summary>
+		          			///     The enclosing scope, or <see langword="null" /> for an outermost scope.
+		          			/// </summary>
+		          			public LogScope? Parent { get; }
+
+		          			/// <summary>
+		          			///     The formatted state of the scope.
+		          			/// </summary>
+		          			public string Message => _message ??= State?.ToString() ?? "";
+
+		          			/// <summary>
+		          			///     The properties of the structured state, or <see langword="null" /> when the state is not structured.
+		          			/// </summary>
+		          			public global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, object?>>? Properties
+		          				=> State as global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, object?>>;
+
+		          			/// <inheritdoc />
+		          			public void Dispose()
 		          			{
-		          				lock (_description)
+		          				if (global::System.Threading.Interlocked.Exchange(ref _isDisposed, 1) == 0)
 		          				{
-		          					_orHigher = true;
-		          					_description.Append(".OrHigher()");
+		          					_current.Value = Parent;
+		          					_inner?.Dispose();
 		          				}
 		          			}
 
+		          			/// <inheritdoc cref="object.ToString()" />
+		          			public override string ToString()
+		          				=> Message;
+		          		}
+
+		          		/// <summary>
+		          		///     The conditions of a logging setup or verification, shared by both.
+		          		/// </summary>
+		          		internal abstract class EntryFilter<TEntry>
+		          			where TEntry : global::Mockolate.Interactions.ILogEntry
+		          		{
+		          			private readonly global::System.Text.StringBuilder _description = new();
+		          			private global::System.Func<TEntry, bool>[] _conditions = [];
+
+		          			protected EntryFilter(string entry)
+		          			{
+		          				_description.Append(entry);
+		          			}
+
 		          			public void WithMessage(string message)
-		          				=> Add(log => string.Equals(log.Message, message, global::System.StringComparison.Ordinal), $".WithMessage(\"{message}\")");
+		          				=> Add(entry => string.Equals(entry.Message, message, global::System.StringComparison.Ordinal), $".WithMessage(\"{message}\")");
 
 		          			public void WithMessage(global::Mockolate.Parameters.IParameter<string> message)
 		          			{
 		          				global::Mockolate.Parameters.IParameterMatch<string> match = global::Mockolate.CovariantParameterAdapter<string>.Wrap(message);
-		          				Add(log => match.Matches(log.Message), $".WithMessage({message})");
+		          				Add(entry => match.Matches(entry.Message), $".WithMessage({message})");
 		          			}
 
 		          			public void WithMessage(global::Mockolate.Parameters.LogTemplateMatch template)
-		          				=> Add(log => template.Matches(log.State), $".WithMessage({template})");
+		          				=> Add(entry => template.Matches(entry.Properties), $".WithMessage({template})");
+
+		          			public void WithCategory(string categoryName)
+		          				=> Add(entry => string.Equals(entry.Category, categoryName, global::System.StringComparison.Ordinal), $".WithCategory(\"{categoryName}\")");
+
+		          			public void WithCategory<TCategoryName>()
+		          				=> Add(entry => string.Equals(entry.Category, CategoryName<TCategoryName>.Value, global::System.StringComparison.Ordinal), $".WithCategory<{typeof(TCategoryName).Name}>()");
+
+		          			public virtual bool Matches(TEntry entry)
+		          			{
+		          				foreach (global::System.Func<TEntry, bool> condition in global::System.Threading.Volatile.Read(ref _conditions))
+		          				{
+		          					if (!condition(entry))
+		          					{
+		          						return false;
+		          					}
+		          				}
+
+		          				return true;
+		          			}
+
+		          			public override string ToString()
+		          			{
+		          				lock (_description)
+		          				{
+		          					return _description.ToString();
+		          				}
+		          			}
+
+		          			protected void Add(global::System.Func<TEntry, bool> condition, string description)
+		          			{
+		          				lock (_description)
+		          				{
+		          					global::System.Threading.Volatile.Write(ref _conditions, [.. _conditions, condition,]);
+		          					_description.Append(description);
+		          				}
+		          			}
+
+		          			protected void Append(string description)
+		          			{
+		          				lock (_description)
+		          				{
+		          					_description.Append(description);
+		          				}
+		          			}
+		          		}
+
+		          		/// <summary>
+		          		///     The conditions of a scope setup or verification, shared by both.
+		          		/// </summary>
+		          		internal sealed class ScopeFilter : EntryFilter<global::Mockolate.Interactions.IScopeInvocation>
+		          		{
+		          			public ScopeFilter(string entry)
+		          				: base(entry)
+		          			{
+		          			}
+
+		          			public void WithProperty(string name, object? value)
+		          				=> AddProperty(name, global::Mockolate.Parameters.LogTemplateMatch.Is(value), global::Mockolate.Parameters.LogTemplateMatch.Describe(value));
+
+		          			public void WithProperty<T>(string name, global::Mockolate.Parameters.IParameter<T> value)
+		          				=> AddProperty(name, global::Mockolate.Parameters.LogTemplateMatch.Is(value), value.ToString());
+
+		          			private void AddProperty(string name, global::System.Func<object?, bool> matches, string? description)
+		          				=> Add(scope => scope.Properties is { } properties &&
+		          				                global::Mockolate.Parameters.LogTemplateMatch.TryGetValue(properties, name, out object? actual) && matches(actual),
+		          					$".WithProperty(\"{name}\", {description})");
+		          		}
+
+		          		/// <summary>
+		          		///     The conditions of a logging setup or verification of <c>ILogger.Log</c>, shared by both.
+		          		/// </summary>
+		          		internal sealed class LogFilter : EntryFilter<global::Mockolate.Interactions.ILogInvocation>
+		          		{
+		          			private readonly global::Microsoft.Extensions.Logging.LogLevel? _logLevel;
+		          			private volatile bool _orHigher;
+
+		          			public LogFilter(global::Microsoft.Extensions.Logging.LogLevel? logLevel, string entry)
+		          				: base(entry)
+		          			{
+		          				_logLevel = logLevel;
+		          			}
+
+		          			public void OrHigher()
+		          			{
+		          				_orHigher = true;
+		          				Append(".OrHigher()");
+		          			}
 
 		          			public void WithException(global::Mockolate.Parameters.IParameter<global::System.Exception?> exception)
 		          			{
@@ -760,45 +1345,52 @@ internal static partial class SourceTemplates
 		          				Add(log => match.Matches(log.EventId), $".WithEventId({eventId})");
 		          			}
 
-		          			public void WithCategory(string categoryName)
-		          				=> Add(log => string.Equals(log.Category, categoryName, global::System.StringComparison.Ordinal), $".WithCategory(\"{categoryName}\")");
+		          			public void WithScope(string message)
+		          				=> Add(log => HasScope(log.Scope, scope => string.Equals(scope.Message, message, global::System.StringComparison.Ordinal)), $".WithScope(\"{message}\")");
 
-		          			public void WithCategory<TCategoryName>()
-		          				=> Add(log => string.Equals(log.Category, CategoryName<TCategoryName>.Value, global::System.StringComparison.Ordinal), $".WithCategory<{typeof(TCategoryName).Name}>()");
-
-		          			public bool Matches(global::Mockolate.Interactions.ILogInvocation log)
+		          			public void WithScope(global::Mockolate.Parameters.IParameter<string> message)
 		          			{
-		          				if (_logLevel is { } logLevel && (_orHigher ? log.LogLevel < logLevel : log.LogLevel != logLevel))
-		          				{
-		          					return false;
-		          				}
+		          				global::Mockolate.Parameters.IParameterMatch<string> match = global::Mockolate.CovariantParameterAdapter<string>.Wrap(message);
+		          				Add(log => HasScope(log.Scope, scope => match.Matches(scope.Message)), $".WithScope({message})");
+		          			}
 
-		          				foreach (global::System.Func<global::Mockolate.Interactions.ILogInvocation, bool> condition in global::System.Threading.Volatile.Read(ref _conditions))
+		          			public void WithScope(global::Mockolate.Parameters.LogTemplateMatch template)
+		          				=> Add(log => HasScope(log.Scope, scope => template.Matches(scope.Properties)), $".WithScope({template})");
+
+		          			public void WithScopeProperty(string name, object? value)
+		          				=> AddScopeProperty(name, global::Mockolate.Parameters.LogTemplateMatch.Is(value), global::Mockolate.Parameters.LogTemplateMatch.Describe(value));
+
+		          			public void WithScopeProperty<T>(string name, global::Mockolate.Parameters.IParameter<T> value)
+		          				=> AddScopeProperty(name, global::Mockolate.Parameters.LogTemplateMatch.Is(value), value.ToString());
+
+		          			public override bool Matches(global::Mockolate.Interactions.ILogInvocation log)
+		          				=> (_logLevel is not { } logLevel || (_orHigher ? log.LogLevel >= logLevel : log.LogLevel == logLevel)) && base.Matches(log);
+
+		          			private void AddScopeProperty(string name, global::System.Func<object?, bool> matches, string? description)
+		          				=> Add(log =>
 		          				{
-		          					if (!condition(log))
+		          					for (LogScope? scope = log.Scope; scope is not null; scope = scope.Parent)
 		          					{
-		          						return false;
+		          						if (scope.Properties is { } properties && global::Mockolate.Parameters.LogTemplateMatch.TryGetValue(properties, name, out object? actual))
+		          						{
+		          							return matches(actual);
+		          						}
+		          					}
+
+		          					return false;
+		          				}, $".WithScopeProperty(\"{name}\", {description})");
+
+		          			private static bool HasScope(LogScope? scope, global::System.Func<LogScope, bool> predicate)
+		          			{
+		          				for (; scope is not null; scope = scope.Parent)
+		          				{
+		          					if (predicate(scope))
+		          					{
+		          						return true;
 		          					}
 		          				}
 
-		          				return true;
-		          			}
-
-		          			public override string ToString()
-		          			{
-		          				lock (_description)
-		          				{
-		          					return _description.ToString();
-		          				}
-		          			}
-
-		          			private void Add(global::System.Func<global::Mockolate.Interactions.ILogInvocation, bool> condition, string description)
-		          			{
-		          				lock (_description)
-		          				{
-		          					global::System.Threading.Volatile.Write(ref _conditions, [.. _conditions, condition,]);
-		          					_description.Append(description);
-		          				}
+		          				return false;
 		          			}
 		          		}
 
@@ -879,12 +1471,105 @@ internal static partial class SourceTemplates
 		          				return this;
 		          			}
 
+		          			global::Mockolate.Setup.ILogSetup global::Mockolate.Setup.ILogSetup.WithScope(string message)
+		          			{
+		          				_filter.WithScope(message);
+		          				return this;
+		          			}
+
+		          			global::Mockolate.Setup.ILogSetup global::Mockolate.Setup.ILogSetup.WithScope(global::Mockolate.Parameters.IParameter<string> message)
+		          			{
+		          				_filter.WithScope(message);
+		          				return this;
+		          			}
+
+		          			global::Mockolate.Setup.ILogSetup global::Mockolate.Setup.ILogSetup.WithScope(global::Mockolate.Parameters.LogTemplateMatch template)
+		          			{
+		          				_filter.WithScope(template);
+		          				return this;
+		          			}
+
+		          			global::Mockolate.Setup.ILogSetup global::Mockolate.Setup.ILogSetup.WithScopeProperty(string name, object? value)
+		          			{
+		          				_filter.WithScopeProperty(name, value);
+		          				return this;
+		          			}
+
+		          			global::Mockolate.Setup.ILogSetup global::Mockolate.Setup.ILogSetup.WithScopeProperty<T>(string name, global::Mockolate.Parameters.IParameter<T> value)
+		          			{
+		          				_filter.WithScopeProperty(name, value);
+		          				return this;
+		          			}
+
 		          			/// <inheritdoc cref="object.ToString()" />
 		          			public override string ToString()
 		          				=> _filter.ToString();
 
 		          			protected override bool MatchesInteraction(global::Mockolate.Interactions.IMethodInteraction interaction)
 		          				=> interaction is global::Mockolate.Interactions.ILogInvocation log && _filter.Matches(log);
+		          		}
+
+		          		private sealed class ScopeSetup : global::Mockolate.Setup.ReturnMethodSetup<global::System.IDisposable?, string>.WithParameterCollection, global::Mockolate.Internals.IGenericMethodSetup, global::Mockolate.Setup.IScopeSetup
+		          		{
+		          			private readonly ScopeFilter _filter;
+
+		          			public ScopeSetup(global::Mockolate.Internals.MockRegistry mockRegistry, string name, ScopeFilter filter)
+		          				: base(mockRegistry, name, global::Mockolate.CovariantParameterAdapter<string>.Wrap(global::Mockolate.It.IsAny<string>()))
+		          			{
+		          				_filter = filter;
+		          			}
+
+		          			public bool MatchesScope(global::Mockolate.Interactions.IScopeInvocation scope)
+		          				=> _filter.Matches(scope);
+
+		          			global::Mockolate.Setup.IScopeSetup global::Mockolate.Setup.IScopeSetup.WithMessage(string message)
+		          			{
+		          				_filter.WithMessage(message);
+		          				return this;
+		          			}
+
+		          			global::Mockolate.Setup.IScopeSetup global::Mockolate.Setup.IScopeSetup.WithMessage(global::Mockolate.Parameters.IParameter<string> message)
+		          			{
+		          				_filter.WithMessage(message);
+		          				return this;
+		          			}
+
+		          			global::Mockolate.Setup.IScopeSetup global::Mockolate.Setup.IScopeSetup.WithMessage(global::Mockolate.Parameters.LogTemplateMatch template)
+		          			{
+		          				_filter.WithMessage(template);
+		          				return this;
+		          			}
+
+		          			global::Mockolate.Setup.IScopeSetup global::Mockolate.Setup.IScopeSetup.WithProperty(string name, object? value)
+		          			{
+		          				_filter.WithProperty(name, value);
+		          				return this;
+		          			}
+
+		          			global::Mockolate.Setup.IScopeSetup global::Mockolate.Setup.IScopeSetup.WithProperty<T>(string name, global::Mockolate.Parameters.IParameter<T> value)
+		          			{
+		          				_filter.WithProperty(name, value);
+		          				return this;
+		          			}
+
+		          			global::Mockolate.Setup.IScopeSetup global::Mockolate.Setup.IScopeSetup.WithCategory(string categoryName)
+		          			{
+		          				_filter.WithCategory(categoryName);
+		          				return this;
+		          			}
+
+		          			global::Mockolate.Setup.IScopeSetup global::Mockolate.Setup.IScopeSetup.WithCategory<TCategoryName>()
+		          			{
+		          				_filter.WithCategory<TCategoryName>();
+		          				return this;
+		          			}
+
+		          			/// <inheritdoc cref="object.ToString()" />
+		          			public override string ToString()
+		          				=> _filter.ToString();
+
+		          			protected override bool MatchesInteraction(global::Mockolate.Interactions.IMethodInteraction interaction)
+		          				=> interaction is global::Mockolate.Interactions.IScopeInvocation scope && _filter.Matches(scope);
 		          		}
 		          	}
 
@@ -908,7 +1593,9 @@ internal static partial class SourceTemplates
 				"<TVerify>(TVerify verify) where TVerify : class, global::Mockolate.Verify.IMockVerify<global::Microsoft.Extensions.Logging.ILoggerFactory>",
 				"global::Mockolate.Verify.LogVerificationResult<TVerify>",
 				"global::Mockolate.MockolateLogging.VerifyLog(verify, ",
-				"Verifies the calls of <c>ILogger.Log</c> on all loggers that the factory created");
+				"Verifies the calls of <c>ILogger.Log</c> on all loggers that the factory created",
+				"global::Mockolate.Verify.ScopeVerificationResult<TVerify>", "global::Mockolate.MockolateLogging.VerifyFactoryScope(verify, ",
+				"Verifies the calls of <c>ILogger.BeginScope</c> on all loggers that the factory created");
 			sb.Append("\t}").AppendLine();
 		}
 
@@ -921,12 +1608,19 @@ internal static partial class SourceTemplates
 		return sb.ToString();
 	}
 
+#pragma warning disable S107 // Methods should not have too many parameters
 	private static void AppendLogEntryExtensions(StringBuilder sb, string receiver, string returnType, string call,
-		string summary)
+		string summary, string scopeReturnType, string scopeCall, string scopeSummary)
+#pragma warning restore S107
 	{
 		sb.Append("\t\t/// <inheritdoc cref=\"MockolateLogging\" />").AppendLine();
 		sb.Append("\t\textension").Append(receiver).AppendLine();
 		sb.Append("\t\t{").AppendLine();
+		sb.AppendXmlSummary($"{scopeSummary} of any state type.", "\t\t\t");
+		sb.AppendXmlRemarks("Narrow it down with <c>WithMessage(…)</c>, <c>WithProperty(…)</c> and <c>WithCategory(…)</c>.", "\t\t\t");
+		sb.Append("\t\t\tpublic ").Append(scopeReturnType).Append(" BeginScope()").AppendLine();
+		sb.Append("\t\t\t\t=> ").Append(scopeCall).Append("\"BeginScope()\");").AppendLine();
+		sb.AppendLine();
 		AppendLogEntry(sb, returnType, "Log", "", $"{call}null, \"Log()\")", $"{summary} on any level.", hasLogLevel: false);
 		AppendLogEntry(sb, returnType, "Log", "global::Microsoft.Extensions.Logging.LogLevel logLevel",
 			$"{call}logLevel, \"Log(\" + logLevel + \")\")", $"{summary} on the <paramref name=\"logLevel\" />.", hasLogLevel: true);
@@ -945,7 +1639,7 @@ internal static partial class SourceTemplates
 		string summary, bool hasLogLevel)
 	{
 		sb.AppendXmlSummary(summary, "\t\t\t");
-		sb.AppendXmlRemarks("Narrow it down with <c>OrHigher()</c>, <c>WithMessage(…)</c>, <c>WithException(…)</c>, <c>WithEventId(…)</c> and <c>WithCategory(…)</c>.", "\t\t\t");
+		sb.AppendXmlRemarks("Narrow it down with <c>OrHigher()</c>, <c>WithMessage(…)</c>, <c>WithException(…)</c>, <c>WithEventId(…)</c>, <c>WithCategory(…)</c> and <c>WithScope…(…)</c>.", "\t\t\t");
 		if (hasLogLevel)
 		{
 			sb.AppendXmlParam("logLevel", "The level of the calls.", "\t\t\t");

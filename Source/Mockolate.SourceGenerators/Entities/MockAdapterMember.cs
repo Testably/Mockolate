@@ -6,7 +6,7 @@ namespace Mockolate.SourceGenerators.Entities;
 /// <param name="Name">The name of the member, without type parameters.</param>
 /// <param name="Kind">How the adapter changes the member.</param>
 /// <param name="Hook">
-///     The hook method. For an intercepted member it is required and called with the registry, the member id, the
+///     The hook method. For an intercepted or dispatched member it is required and called with the registry, the member id, the
 ///     recorded name, the context, the arguments and, when there is a base implementation, a callback of it. For an
 ///     <see cref="MockAdapterMemberKind.AnsweredWithoutSetup" /> member it is optional and called with the registry and
 ///     the arguments (with their ref kinds): when no setup returns a value, or for a <see langword="void" /> member on every call

@@ -15,7 +15,8 @@ namespace Mockolate.Analyzers;
 ///     The logging members extend <c>IMockSetup&lt;ILogger&gt;</c>, <c>IMockVerify&lt;ILogger&gt;</c> and
 ///     <c>IMockVerify&lt;ILoggerFactory&gt;</c>, which are covariant, so they also apply to the mock of a class that
 ///     implements one of these interfaces. A logger class only supports them when it can override <c>ILogger.Log</c>,
-///     and a logger factory class does not support them.
+///     and the scope members when it can override <c>ILogger.BeginScope</c> as well. A logger factory class does not
+///     support them.
 /// </remarks>
 [DiagnosticAnalyzer(LanguageNames.CSharp)]
 public class LoggingAnalyzer : DiagnosticAnalyzer
@@ -51,7 +52,8 @@ isEnabledByDefault: true,
 		    context.SemanticModel.GetSymbolInfo(invocation, context.CancellationToken).Symbol is not IMethodSymbol method ||
 		    GetLoggingClass(method) is not { } loggingClass ||
 		    context.SemanticModel.GetTypeInfo(memberAccess.Expression, context.CancellationToken).Type is not { } receiverType ||
-		    GetUnsupportedClass(receiverType, string.Equals(loggingClass, "MockolateLoggerFactoryLogging", StringComparison.Ordinal)) is not { } unsupportedClass)
+		    GetUnsupportedClass(receiverType, string.Equals(loggingClass, "MockolateLoggerFactoryLogging", StringComparison.Ordinal),
+			    string.Equals(method.Name, "BeginScope", StringComparison.Ordinal)) is not { } unsupportedClass)
 		{
 			return;
 		}
@@ -84,9 +86,10 @@ isEnabledByDefault: true,
 	/// </summary>
 	/// <remarks>
 	///     A logger factory is only supported as an interface. A logger class is supported when it can override
-	///     <c>ILogger.Log</c>.
+	///     <c>ILogger.Log</c>, and for the scope members also <c>ILogger.BeginScope</c>.
 	/// </remarks>
-	private static INamedTypeSymbol? GetUnsupportedClass(ITypeSymbol receiverType, bool isFactoryMember)
+	private static INamedTypeSymbol? GetUnsupportedClass(ITypeSymbol receiverType, bool isFactoryMember,
+		bool isScopeMember)
 	{
 		foreach (INamedTypeSymbol facade in new[] { receiverType, }.Concat(receiverType.AllInterfaces)
 			         .OfType<INamedTypeSymbol>())
@@ -95,7 +98,7 @@ isEnabledByDefault: true,
 			    facade.ContainingNamespace is { Name: "Setup" or "Verify", } facadeNamespace &&
 			    AnalyzerHelpers.IsMockolateNamespace(facadeNamespace.ContainingNamespace) &&
 			    facade.TypeArguments[0] is INamedTypeSymbol { TypeKind: TypeKind.Class, } mockedClass &&
-			    IsUnsupported(mockedClass, isFactoryMember))
+			    IsUnsupported(mockedClass, isFactoryMember, isScopeMember))
 			{
 				return mockedClass;
 			}
@@ -104,7 +107,7 @@ isEnabledByDefault: true,
 		return null;
 	}
 
-	private static bool IsUnsupported(INamedTypeSymbol mockedClass, bool isFactoryMember)
+	private static bool IsUnsupported(INamedTypeSymbol mockedClass, bool isFactoryMember, bool isScopeMember)
 	{
 		if (isFactoryMember)
 		{
@@ -112,13 +115,23 @@ isEnabledByDefault: true,
 		}
 
 		if (mockedClass.AllInterfaces.FirstOrDefault(@interface => IsLoggingInterface(@interface, "ILogger")) is not
-		    { } logger ||
-		    logger.GetMembers("Log").OfType<IMethodSymbol>().FirstOrDefault() is not { } log)
+		    { } logger)
 		{
 			return false;
 		}
 
-		return mockedClass.FindImplementationForInterfaceMember(log) is not IMethodSymbol implementation ||
+		return CannotOverride(mockedClass, logger, "Log") ||
+		       (isScopeMember && CannotOverride(mockedClass, logger, "BeginScope"));
+	}
+
+	private static bool CannotOverride(INamedTypeSymbol mockedClass, INamedTypeSymbol logger, string memberName)
+	{
+		if (logger.GetMembers(memberName).OfType<IMethodSymbol>().FirstOrDefault() is not { } member)
+		{
+			return false;
+		}
+
+		return mockedClass.FindImplementationForInterfaceMember(member) is not IMethodSymbol implementation ||
 		       GetMostDerivedOverride(mockedClass, implementation) is not
 		       {
 			       MethodKind: MethodKind.Ordinary, IsSealed: false,

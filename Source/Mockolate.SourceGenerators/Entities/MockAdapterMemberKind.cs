@@ -11,6 +11,15 @@ internal enum MockAdapterMemberKind
 	Intercepted,
 
 	/// <summary>
+	///     The hook replaces the body of the member and also dispatches the setups for any type argument, so they stay
+	///     available on <c>SetupGeneric</c>.
+	/// </summary>
+	/// <remarks>
+	///     Unlike for an <see cref="Intercepted" /> member, a class whose mock cannot override the member is still adapted.
+	/// </remarks>
+	Dispatched,
+
+	/// <summary>
 	///     The member answers without a setup, also on a mock that throws when no setup matches.
 	/// </summary>
 	/// <remarks>

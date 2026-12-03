@@ -1,5 +1,6 @@
 using System.Text;
 using Mockolate.SourceGenerators.Entities;
+using Type = Mockolate.SourceGenerators.Entities.Type;
 
 namespace Mockolate.SourceGenerators.Sources;
 
@@ -43,6 +44,7 @@ internal static partial class SourceTemplates
 			}
 
 			names ??= [];
+			names.AddRange(@class.Adapters.SelectMany(binding => binding.Adapter.ForwardedIgnoredNames));
 			foreach (Method method in @class.AllMethods())
 			{
 				if (FindAdapterMember(@class, method) is { Member: { IsIgnoredByVerifyAll: true, } member, })
@@ -150,13 +152,13 @@ internal static partial class SourceTemplates
 	///     describes.
 	/// </summary>
 	/// <remarks>
-	///     Only <see langword="void" /> members with by-value parameters are supported, as no adapter intercepts other members yet.
+	///     Only members with by-value parameters are supported, as no adapter intercepts other members yet.
 	/// </remarks>
 	private static void AppendAdapterInterception(StringBuilder sb, Method method, MockAdapterBinding binding,
 		MockAdapterMember member, string mockRegistry, string memberId, bool callsBase)
 	{
 		string arguments = string.Join(", ", method.Parameters.Select(p => p.Name));
-		sb.Append("\t\t\t").Append(binding.Adapter.HookClass).Append('.').Append(member.Hook).Append('(')
+		sb.Append("\t\t\t").Append(method.ReturnType == Type.Void ? "" : "return ").Append(binding.Adapter.HookClass).Append('.').Append(member.Hook).Append('(')
 			.Append(mockRegistry).Append(", ").Append(memberId).Append(", \"").Append(method.ContainingType).Append('.')
 			.Append(member.Name).Append("\", ").Append(binding.Context ?? "null").Append(", ").Append(arguments);
 		if (callsBase)
