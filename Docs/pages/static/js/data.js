@@ -2226,6 +2226,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 07:07:06 2026 \u002B0100",
         "message": "fix: create new mocks for each retry of a TUnit test (#1228)"
+      },
+      {
+        "sha": "4cbb676c9ca0718c8899cbfe429316d53b16fc86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 08:35:40 2026 \u002B0100",
+        "message": "refactor: fix Sonar issues in the attribute serialization (#1234)"
       }
     ],
     "labels": [
@@ -2599,7 +2605,8 @@ window.BENCHMARK_DATA = {
       "6369bcf5",
       "42d8a206",
       "e4413d2b",
-      "055b7678"
+      "055b7678",
+      "4cbb676c"
     ],
     "datasets": [
       {
@@ -2976,7 +2983,8 @@ window.BENCHMARK_DATA = {
           151.21654842581069,
           179.77383635594293,
           244.56546851566858,
-          122.22787477419926
+          122.22787477419926,
+          203.4636056661606
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3305,6 +3313,7 @@ window.BENCHMARK_DATA = {
           800,
           800,
           800,
+          808,
           808,
           808,
           808,
@@ -3743,7 +3752,8 @@ window.BENCHMARK_DATA = {
           60182.492084209734,
           39523.397151692705,
           76333.38427734375,
-          30720.600695800782
+          30720.600695800782,
+          101921.70385742188
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4125,7 +4135,8 @@ window.BENCHMARK_DATA = {
           9056,
           9033,
           9050,
-          9167
+          9167,
+          9056
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4510,7 +4521,8 @@ window.BENCHMARK_DATA = {
           3350.973979949951,
           3368.933662668864,
           4579.551482137044,
-          2384.3446942647297
+          2384.3446942647297,
+          4450.663420457106
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -4671,6 +4683,7 @@ window.BENCHMARK_DATA = {
           7896,
           7896,
           7896,
+          7864,
           7864,
           7864,
           7864,
@@ -5277,7 +5290,8 @@ window.BENCHMARK_DATA = {
           3247.7514165242515,
           2889.7835426330566,
           4619.109363010952,
-          2373.6215831211634
+          2373.6215831211634,
+          4374.667274983724
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -5659,6 +5673,7 @@ window.BENCHMARK_DATA = {
           6930,
           6924,
           6919,
+          6930,
           6930
         ],
         "borderColor": "#4A6FA5",
@@ -6044,7 +6059,8 @@ window.BENCHMARK_DATA = {
           150.15909608772822,
           188.09831109046937,
           228.93544576849257,
-          127.82557838303703
+          127.82557838303703,
+          190.89210673967997
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -6210,6 +6226,7 @@ window.BENCHMARK_DATA = {
           736,
           736,
           736,
+          616,
           616,
           616,
           616,
@@ -6811,7 +6828,8 @@ window.BENCHMARK_DATA = {
           193.3802803039551,
           241.2763126293818,
           318.00809650421144,
-          166.6470124721527
+          166.6470124721527,
+          238.8973507563273
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -7185,6 +7203,7 @@ window.BENCHMARK_DATA = {
           1352,
           1352,
           1352,
+          1064,
           1064,
           1064,
           1064,
@@ -9433,6 +9452,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 07:07:06 2026 \u002B0100",
         "message": "fix: create new mocks for each retry of a TUnit test (#1228)"
+      },
+      {
+        "sha": "4cbb676c9ca0718c8899cbfe429316d53b16fc86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 08:35:40 2026 \u002B0100",
+        "message": "refactor: fix Sonar issues in the attribute serialization (#1234)"
       }
     ],
     "labels": [
@@ -9806,7 +9831,8 @@ window.BENCHMARK_DATA = {
       "6369bcf5",
       "42d8a206",
       "e4413d2b",
-      "055b7678"
+      "055b7678",
+      "4cbb676c"
     ],
     "datasets": [
       {
@@ -10183,7 +10209,8 @@ window.BENCHMARK_DATA = {
           117.9435283954327,
           151.8740864753723,
           100.16174290730403,
-          164.62362677256266
+          164.62362677256266,
+          118.1358588218689
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -10512,6 +10539,7 @@ window.BENCHMARK_DATA = {
           712,
           712,
           712,
+          720,
           720,
           720,
           720,
@@ -10950,7 +10978,8 @@ window.BENCHMARK_DATA = {
           10473.801879882812,
           15024.630718524639,
           7816.011195882162,
-          12192.14669095553
+          12192.14669095553,
+          10561.87926374163
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -11332,6 +11361,7 @@ window.BENCHMARK_DATA = {
           12761,
           12761,
           12760,
+          12761,
           12761
         ],
         "borderColor": "#A052B0",
@@ -11717,7 +11747,8 @@ window.BENCHMARK_DATA = {
           4109.4626797267365,
           5820.304858907064,
           3092.2535886764526,
-          4979.91153553554
+          4979.91153553554,
+          4000.252378023588
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -11878,6 +11909,7 @@ window.BENCHMARK_DATA = {
           9264,
           9264,
           9264,
+          9192,
           9192,
           9192,
           9192,
@@ -12484,7 +12516,8 @@ window.BENCHMARK_DATA = {
           196561.5013078962,
           226315.03720327525,
           116038.9103655134,
-          151916.72576032366
+          151916.72576032366,
+          193754.50831821986
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -12866,7 +12899,8 @@ window.BENCHMARK_DATA = {
           15619,
           15618,
           15619,
-          15579
+          15579,
+          15619
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -13251,7 +13285,8 @@ window.BENCHMARK_DATA = {
           144.73928184509276,
           179.68792095184327,
           120.6471870797021,
-          196.4322157927922
+          196.4322157927922,
+          146.31746157010397
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -13392,6 +13427,7 @@ window.BENCHMARK_DATA = {
           7352,
           7352,
           7352,
+          512,
           512,
           512,
           512,
@@ -14018,7 +14054,8 @@ window.BENCHMARK_DATA = {
           120.90585807653574,
           154.46825772921244,
           111.20262405872344,
-          194.7962886435645
+          194.7962886435645,
+          119.54764494529137
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -14152,6 +14189,7 @@ window.BENCHMARK_DATA = {
           1376,
           1376,
           1376,
+          1392,
           1392,
           1392,
           1392,
@@ -16640,6 +16678,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 07:07:06 2026 \u002B0100",
         "message": "fix: create new mocks for each retry of a TUnit test (#1228)"
+      },
+      {
+        "sha": "4cbb676c9ca0718c8899cbfe429316d53b16fc86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 08:35:40 2026 \u002B0100",
+        "message": "refactor: fix Sonar issues in the attribute serialization (#1234)"
       }
     ],
     "labels": [
@@ -17013,7 +17057,8 @@ window.BENCHMARK_DATA = {
       "6369bcf5",
       "42d8a206",
       "e4413d2b",
-      "055b7678"
+      "055b7678",
+      "4cbb676c"
     ],
     "datasets": [
       {
@@ -17390,7 +17435,8 @@ window.BENCHMARK_DATA = {
           502.6973201751709,
           426.0478321824755,
           483.3666658401489,
-          445.5054128964742
+          445.5054128964742,
+          383.03486982981366
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -17719,6 +17765,7 @@ window.BENCHMARK_DATA = {
           1824,
           1824,
           1840,
+          1848,
           1848,
           1848,
           1848,
@@ -18157,7 +18204,8 @@ window.BENCHMARK_DATA = {
           517553.9962239583,
           208376.8408203125,
           528381.849609375,
-          531260.3175223215
+          531260.3175223215,
+          409506.1646484375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -18539,7 +18587,8 @@ window.BENCHMARK_DATA = {
           38491,
           38268,
           38602,
-          38770
+          38770,
+          38491
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -18924,7 +18973,8 @@ window.BENCHMARK_DATA = {
           205735.53357747395,
           67788.38848470052,
           212116.8752766927,
-          209022.89630533854
+          209022.89630533854,
+          116576.2414289202
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -19306,7 +19356,8 @@ window.BENCHMARK_DATA = {
           28100,
           28142,
           28100,
-          28156
+          28156,
+          28160
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -19691,7 +19742,8 @@ window.BENCHMARK_DATA = {
           238351.9438288762,
           75849.89626464844,
           247295.47133091517,
-          242809.17236328125
+          242809.17236328125,
+          145683.34833984374
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -20073,7 +20125,8 @@ window.BENCHMARK_DATA = {
           30273,
           30247,
           30595,
-          30259
+          30259,
+          30273
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -20458,7 +20511,8 @@ window.BENCHMARK_DATA = {
           311.6134089742388,
           291.14703969955445,
           337.4946927388509,
-          312.4884550412496
+          312.4884550412496,
+          292.54667169707164
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -20840,6 +20894,7 @@ window.BENCHMARK_DATA = {
           1216,
           1216,
           1216,
+          1216,
           1216
         ],
         "borderColor": "#E84393",
@@ -21021,7 +21076,8 @@ window.BENCHMARK_DATA = {
           475.6269070307414,
           461.2147539456685,
           538.443063990275,
-          496.57478319803874
+          496.57478319803874,
+          482.9140129407247
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -21191,6 +21247,7 @@ window.BENCHMARK_DATA = {
           2208,
           2208,
           2208,
+          1744,
           1744,
           1744,
           1744,
@@ -23439,6 +23496,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 07:07:06 2026 \u002B0100",
         "message": "fix: create new mocks for each retry of a TUnit test (#1228)"
+      },
+      {
+        "sha": "4cbb676c9ca0718c8899cbfe429316d53b16fc86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 08:35:40 2026 \u002B0100",
+        "message": "refactor: fix Sonar issues in the attribute serialization (#1234)"
       }
     ],
     "labels": [
@@ -23812,7 +23875,8 @@ window.BENCHMARK_DATA = {
       "6369bcf5",
       "42d8a206",
       "e4413d2b",
-      "055b7678"
+      "055b7678",
+      "4cbb676c"
     ],
     "datasets": [
       {
@@ -24189,7 +24253,8 @@ window.BENCHMARK_DATA = {
           1198.8011295318604,
           1331.6194498697917,
           1317.5051510674614,
-          1255.7077359517416
+          1255.7077359517416,
+          997.1118194873517
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -24518,6 +24583,7 @@ window.BENCHMARK_DATA = {
           2760,
           2760,
           2776,
+          2784,
           2784,
           2784,
           2784,
@@ -24956,7 +25022,8 @@ window.BENCHMARK_DATA = {
           519666.1992885045,
           237432.33935546875,
           536836.1032366072,
-          534321.4372907366
+          534321.4372907366,
+          416046.5314002404
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -25338,7 +25405,8 @@ window.BENCHMARK_DATA = {
           48063,
           46957,
           48174,
-          48342
+          48342,
+          48079
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -25723,7 +25791,8 @@ window.BENCHMARK_DATA = {
           220156.477734375,
           87465.19107491629,
           231366.0619954427,
-          223554.0175955636
+          223554.0175955636,
+          131679.15748814173
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -26105,6 +26174,7 @@ window.BENCHMARK_DATA = {
           41215,
           41769,
           41215,
+          41271,
           41271
         ],
         "borderColor": "#5E2750",
@@ -26490,7 +26560,8 @@ window.BENCHMARK_DATA = {
           258557.30140904017,
           93573.05703299386,
           273346.70071614586,
-          264928.75041316106
+          264928.75041316106,
+          164701.26053292412
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -26872,7 +26943,8 @@ window.BENCHMARK_DATA = {
           49926,
           49922,
           50262,
-          49926
+          49926,
+          49930
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -27257,7 +27329,8 @@ window.BENCHMARK_DATA = {
           752.8074892044067,
           682.2518813451131,
           851.1660377502442,
-          790.2481848643376
+          790.2481848643376,
+          651.1203730446952
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -27639,6 +27712,7 @@ window.BENCHMARK_DATA = {
           2296,
           2296,
           2296,
+          2296,
           2296
         ],
         "borderColor": "#E84393",
@@ -27820,7 +27894,8 @@ window.BENCHMARK_DATA = {
           2239.865421840123,
           2029.209484354655,
           2388.2282168070474,
-          2365.4738189697264
+          2365.4738189697264,
+          1800.2053713480632
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -27990,6 +28065,7 @@ window.BENCHMARK_DATA = {
           5248,
           5248,
           5248,
+          4808,
           4808,
           4808,
           4808,
@@ -30238,6 +30314,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 07:07:06 2026 \u002B0100",
         "message": "fix: create new mocks for each retry of a TUnit test (#1228)"
+      },
+      {
+        "sha": "4cbb676c9ca0718c8899cbfe429316d53b16fc86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 08:35:40 2026 \u002B0100",
+        "message": "refactor: fix Sonar issues in the attribute serialization (#1234)"
       }
     ],
     "labels": [
@@ -30611,7 +30693,8 @@ window.BENCHMARK_DATA = {
       "6369bcf5",
       "42d8a206",
       "e4413d2b",
-      "055b7678"
+      "055b7678",
+      "4cbb676c"
     ],
     "datasets": [
       {
@@ -30988,7 +31071,8 @@ window.BENCHMARK_DATA = {
           170.76316356658936,
           161.24852385520936,
           141.04172922770184,
-          97.4996470451355
+          97.4996470451355,
+          132.13695308367411
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -31317,6 +31401,7 @@ window.BENCHMARK_DATA = {
           592,
           592,
           592,
+          600,
           600,
           600,
           600,
@@ -31755,7 +31840,8 @@ window.BENCHMARK_DATA = {
           4262.756168619791,
           4384.4689798990885,
           4628.112428937639,
-          3081.6339170015776
+          3081.6339170015776,
+          3226.425548553467
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -32116,6 +32202,7 @@ window.BENCHMARK_DATA = {
           6552,
           6552,
           6840,
+          6552,
           6552,
           6552,
           6552,
@@ -32522,7 +32609,8 @@ window.BENCHMARK_DATA = {
           5596.918839518229,
           6053.932721964518,
           5941.787945048014,
-          3876.314744567871
+          3876.314744567871,
+          4463.703556823731
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -32812,6 +32900,7 @@ window.BENCHMARK_DATA = {
           9320,
           9320,
           9320,
+          9816,
           9816,
           9816,
           9816,
@@ -33289,7 +33378,8 @@ window.BENCHMARK_DATA = {
           3737.093018751878,
           4288.648639424642,
           4654.633867536272,
-          3012.9196365356447
+          3012.9196365356447,
+          3059.050654547555
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -33671,7 +33761,8 @@ window.BENCHMARK_DATA = {
           7509,
           7504,
           7517,
-          7517
+          7517,
+          7509
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -34056,7 +34147,8 @@ window.BENCHMARK_DATA = {
           224.24820510546365,
           196.37539275487265,
           188.4588306903839,
-          140.3509695370992
+          140.3509695370992,
+          172.10789947850364
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -34346,6 +34438,7 @@ window.BENCHMARK_DATA = {
           728,
           728,
           728,
+          808,
           808,
           808,
           808,
@@ -34823,7 +34916,8 @@ window.BENCHMARK_DATA = {
           317.4370747293745,
           290.61972174277673,
           267.5443071683248,
-          203.91568044026693
+          203.91568044026693,
+          243.99647620519002
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -35197,6 +35291,7 @@ window.BENCHMARK_DATA = {
           1424,
           1424,
           1424,
+          1088,
           1088,
           1088,
           1088,
@@ -37445,6 +37540,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 07:07:06 2026 \u002B0100",
         "message": "fix: create new mocks for each retry of a TUnit test (#1228)"
+      },
+      {
+        "sha": "4cbb676c9ca0718c8899cbfe429316d53b16fc86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 08:35:40 2026 \u002B0100",
+        "message": "refactor: fix Sonar issues in the attribute serialization (#1234)"
       }
     ],
     "labels": [
@@ -37818,7 +37919,8 @@ window.BENCHMARK_DATA = {
       "6369bcf5",
       "42d8a206",
       "e4413d2b",
-      "055b7678"
+      "055b7678",
+      "4cbb676c"
     ],
     "datasets": [
       {
@@ -38195,7 +38297,8 @@ window.BENCHMARK_DATA = {
           416.54945182800293,
           404.5606513977051,
           370.8015499432882,
-          302.92226229395186
+          302.92226229395186,
+          311.21187009130205
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -38524,6 +38627,7 @@ window.BENCHMARK_DATA = {
           1096,
           1096,
           1096,
+          1104,
           1104,
           1104,
           1104,
@@ -38962,7 +39066,8 @@ window.BENCHMARK_DATA = {
           6302.159188842774,
           6367.778909301758,
           6529.721567789714,
-          4435.046024068197
+          4435.046024068197,
+          4938.874851226807
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -39323,6 +39428,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10824,
+          10536,
           10536,
           10536,
           10536,
@@ -39729,7 +39835,8 @@ window.BENCHMARK_DATA = {
           8141.405128479004,
           8752.36433614095,
           8592.233217366536,
-          5645.810631888254
+          5645.810631888254,
+          6389.344979422433
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -40111,6 +40218,7 @@ window.BENCHMARK_DATA = {
           12840,
           12840,
           12841,
+          12840,
           12840
         ],
         "borderColor": "#5E2750",
@@ -40496,7 +40604,8 @@ window.BENCHMARK_DATA = {
           7337.858043125698,
           7781.398593139648,
           8300.348276774088,
-          5447.60979625157
+          5447.60979625157,
+          5880.451806131999
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -40878,7 +40987,8 @@ window.BENCHMARK_DATA = {
           15748,
           15754,
           15754,
-          15754
+          15754,
+          15748
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -41263,7 +41373,8 @@ window.BENCHMARK_DATA = {
           435.4397723491375,
           410.01844663619994,
           368.4162341117859,
-          317.58827939033506
+          317.58827939033506,
+          338.2214586575826
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -41553,6 +41664,7 @@ window.BENCHMARK_DATA = {
           1088,
           1088,
           1088,
+          1168,
           1168,
           1168,
           1168,
@@ -42030,7 +42142,8 @@ window.BENCHMARK_DATA = {
           1363.6638032473052,
           1320.9098889668783,
           1240.2460434253398,
-          958.7183919270833
+          958.7183919270833,
+          1058.776318613688
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -42404,6 +42517,7 @@ window.BENCHMARK_DATA = {
           3288,
           3288,
           3288,
+          2952,
           2952,
           2952,
           2952,
@@ -44652,6 +44766,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 07:07:06 2026 \u002B0100",
         "message": "fix: create new mocks for each retry of a TUnit test (#1228)"
+      },
+      {
+        "sha": "4cbb676c9ca0718c8899cbfe429316d53b16fc86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 08:35:40 2026 \u002B0100",
+        "message": "refactor: fix Sonar issues in the attribute serialization (#1234)"
       }
     ],
     "labels": [
@@ -45025,7 +45145,8 @@ window.BENCHMARK_DATA = {
       "6369bcf5",
       "42d8a206",
       "e4413d2b",
-      "055b7678"
+      "055b7678",
+      "4cbb676c"
     ],
     "datasets": [
       {
@@ -45402,7 +45523,8 @@ window.BENCHMARK_DATA = {
           327.733681678772,
           241.8824994087219,
           166.1714628537496,
-          213.67982314427692
+          213.67982314427692,
+          254.22181142171223
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -45731,6 +45853,7 @@ window.BENCHMARK_DATA = {
           920,
           920,
           920,
+          928,
           928,
           928,
           928,
@@ -46169,7 +46292,8 @@ window.BENCHMARK_DATA = {
           8681.465876261393,
           6877.62455531529,
           5292.319909667969,
-          8004.763488769531
+          8004.763488769531,
+          7906.940813337053
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -46551,7 +46675,8 @@ window.BENCHMARK_DATA = {
           10569,
           10456,
           10568,
-          10457
+          10457,
+          10569
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -46936,7 +47061,8 @@ window.BENCHMARK_DATA = {
           6552.605518047626,
           4990.196822102865,
           3853.395812479655,
-          5928.199997493199
+          5928.199997493199,
+          5576.2773096720375
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -47310,6 +47436,7 @@ window.BENCHMARK_DATA = {
           11664,
           11664,
           11664,
+          11688,
           11688,
           11688,
           11688,
@@ -47703,7 +47830,8 @@ window.BENCHMARK_DATA = {
           6024.301494852702,
           4777.485505167643,
           3932.422259521484,
-          5937.270820617676
+          5937.270820617676,
+          5121.57018661499
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -48084,6 +48212,7 @@ window.BENCHMARK_DATA = {
           11196,
           11191,
           11191,
+          11196,
           11196,
           11196
         ],
@@ -48470,7 +48599,8 @@ window.BENCHMARK_DATA = {
           214.77559016432082,
           165.12628666559854,
           109.8627694930349,
-          142.78357674280804
+          142.78357674280804,
+          137.58915574734027
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -48636,6 +48766,7 @@ window.BENCHMARK_DATA = {
           616,
           616,
           616,
+          672,
           672,
           672,
           672,
@@ -49237,7 +49368,8 @@ window.BENCHMARK_DATA = {
           331.0606073992593,
           251.17057371139526,
           161.4939236799876,
-          232.1415649096171
+          232.1415649096171,
+          218.7095102628072
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -49611,6 +49743,7 @@ window.BENCHMARK_DATA = {
           1464,
           1464,
           1464,
+          1096,
           1096,
           1096,
           1096,
@@ -51859,6 +51992,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 07:07:06 2026 \u002B0100",
         "message": "fix: create new mocks for each retry of a TUnit test (#1228)"
+      },
+      {
+        "sha": "4cbb676c9ca0718c8899cbfe429316d53b16fc86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 08:35:40 2026 \u002B0100",
+        "message": "refactor: fix Sonar issues in the attribute serialization (#1234)"
       }
     ],
     "labels": [
@@ -52232,7 +52371,8 @@ window.BENCHMARK_DATA = {
       "6369bcf5",
       "42d8a206",
       "e4413d2b",
-      "055b7678"
+      "055b7678",
+      "4cbb676c"
     ],
     "datasets": [
       {
@@ -52609,7 +52749,8 @@ window.BENCHMARK_DATA = {
           757.8965817178998,
           573.0135429382324,
           436.447932211558,
-          512.2758455276489
+          512.2758455276489,
+          495.96785224278767
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -52938,6 +53079,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1792,
           1792,
           1792,
           1792,
@@ -53376,7 +53518,8 @@ window.BENCHMARK_DATA = {
           14636.159976414272,
           11595.296662394207,
           9321.584741210938,
-          12598.19063274677
+          12598.19063274677,
+          12591.95501607259
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -53758,7 +53901,8 @@ window.BENCHMARK_DATA = {
           18504,
           17384,
           18505,
-          17385
+          17385,
+          18505
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -54143,7 +54287,8 @@ window.BENCHMARK_DATA = {
           14844.430673871722,
           11976.377875191825,
           8579.764811706544,
-          12896.46535542806
+          12896.46535542806,
+          12995.821314493814
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -54524,6 +54669,7 @@ window.BENCHMARK_DATA = {
           21553,
           21552,
           21552,
+          21553,
           21553,
           21553
         ],
@@ -54910,7 +55056,8 @@ window.BENCHMARK_DATA = {
           15853.589381626674,
           12649.289689127605,
           8732.865600585938,
-          13636.322268676759
+          13636.322268676759,
+          13322.006060791016
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -55291,6 +55438,7 @@ window.BENCHMARK_DATA = {
           30785,
           30785,
           30780,
+          30785,
           30785,
           30785
         ],
@@ -55677,7 +55825,8 @@ window.BENCHMARK_DATA = {
           446.3182762690953,
           334.4166566212972,
           281.7953109741211,
-          259.6878249645233
+          259.6878249645233,
+          247.1201949460166
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -55843,6 +55992,7 @@ window.BENCHMARK_DATA = {
           904,
           904,
           904,
+          960,
           960,
           960,
           960,
@@ -56444,7 +56594,8 @@ window.BENCHMARK_DATA = {
           1515.2548002878825,
           1176.6466267903645,
           960.5248577935355,
-          1064.192325455802
+          1064.192325455802,
+          1025.1965393066407
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -56818,6 +56969,7 @@ window.BENCHMARK_DATA = {
           3600,
           3600,
           3600,
+          3280,
           3280,
           3280,
           3280,
@@ -59066,6 +59218,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 07:07:06 2026 \u002B0100",
         "message": "fix: create new mocks for each retry of a TUnit test (#1228)"
+      },
+      {
+        "sha": "4cbb676c9ca0718c8899cbfe429316d53b16fc86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 08:35:40 2026 \u002B0100",
+        "message": "refactor: fix Sonar issues in the attribute serialization (#1234)"
       }
     ],
     "labels": [
@@ -59439,7 +59597,8 @@ window.BENCHMARK_DATA = {
       "6369bcf5",
       "42d8a206",
       "e4413d2b",
-      "055b7678"
+      "055b7678",
+      "4cbb676c"
     ],
     "datasets": [
       {
@@ -59816,7 +59975,8 @@ window.BENCHMARK_DATA = {
           20.55876760184765,
           14.939507732788721,
           15.694801580905914,
-          10.507387549749442
+          10.507387549749442,
+          13.138257027818607
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -60046,6 +60206,7 @@ window.BENCHMARK_DATA = {
           160,
           160,
           160,
+          136,
           136,
           136,
           136,
@@ -60583,7 +60744,8 @@ window.BENCHMARK_DATA = {
           96.98854228624931,
           78.09609652360281,
           76.94712858994802,
-          59.35966459512711
+          59.35966459512711,
+          76.03940839426858
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -60749,6 +60911,7 @@ window.BENCHMARK_DATA = {
           576,
           576,
           576,
+          504,
           504,
           504,
           504,
@@ -61350,7 +61513,8 @@ window.BENCHMARK_DATA = {
           28.794850224256514,
           27.68051910797755,
           23.83398259182771,
-          18.30135712424914
+          18.30135712424914,
+          21.51057604757639
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -61484,6 +61648,7 @@ window.BENCHMARK_DATA = {
           200,
           200,
           200,
+          216,
           216,
           216,
           216,
@@ -62117,7 +62282,8 @@ window.BENCHMARK_DATA = {
           1259.3604647772652,
           874.7649248123168,
           829.3394400051662,
-          783.3468382517497
+          783.3468382517497,
+          979.8012549082438
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -62278,6 +62444,7 @@ window.BENCHMARK_DATA = {
           2096,
           2096,
           2096,
+          2088,
           2088,
           2088,
           2088,
@@ -62884,7 +63051,8 @@ window.BENCHMARK_DATA = {
           1712.9007269995552,
           1311.6458039964948,
           1087.380742586576,
-          1070.537947845459
+          1070.537947845459,
+          1403.6034577233452
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -63045,6 +63213,7 @@ window.BENCHMARK_DATA = {
           5048,
           5048,
           5048,
+          5032,
           5032,
           5032,
           5032,
@@ -63651,7 +63820,8 @@ window.BENCHMARK_DATA = {
           1504.7163112346943,
           1016.9650810241699,
           990.355459359976,
-          884.5054801940918
+          884.5054801940918,
+          1157.9919102532524
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -64033,6 +64203,7 @@ window.BENCHMARK_DATA = {
           2755,
           2751,
           2750,
+          2755,
           2755
         ],
         "borderColor": "#4A6FA5",
@@ -65175,6 +65346,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 07:07:06 2026 \u002B0100",
         "message": "fix: create new mocks for each retry of a TUnit test (#1228)"
+      },
+      {
+        "sha": "4cbb676c9ca0718c8899cbfe429316d53b16fc86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 08:35:40 2026 \u002B0100",
+        "message": "refactor: fix Sonar issues in the attribute serialization (#1234)"
       }
     ],
     "labels": [
@@ -65365,7 +65542,8 @@ window.BENCHMARK_DATA = {
       "6369bcf5",
       "42d8a206",
       "e4413d2b",
-      "055b7678"
+      "055b7678",
+      "4cbb676c"
     ],
     "datasets": [
       {
@@ -65559,7 +65737,8 @@ window.BENCHMARK_DATA = {
           2217.524178641183,
           2294.3070279634917,
           1706.7652274540492,
-          2341.6761932373047
+          2341.6761932373047,
+          1712.7880593617758
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -65705,6 +65884,7 @@ window.BENCHMARK_DATA = {
           5264,
           5264,
           5264,
+          5296,
           5296,
           5296,
           5296,
@@ -65960,7 +66140,8 @@ window.BENCHMARK_DATA = {
           2323.476495361328,
           2539.244841648982,
           1881.1541502634684,
-          2280.1880402198203
+          2280.1880402198203,
+          1746.9743934631347
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -66159,7 +66340,8 @@ window.BENCHMARK_DATA = {
           7385,
           7385,
           7385,
-          7385
+          7385,
+          7384
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -66361,7 +66543,8 @@ window.BENCHMARK_DATA = {
           4351.016368865967,
           4558.230642046247,
           3185.397174835205,
-          4169.377756391253
+          4169.377756391253,
+          3037.534438578288
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -66552,6 +66735,7 @@ window.BENCHMARK_DATA = {
           10920,
           10920,
           10920,
+          9864,
           9864,
           9864,
           9864,
@@ -66762,7 +66946,8 @@ window.BENCHMARK_DATA = {
           1397804.6625,
           1437346.4086538462,
           1050384.8779947916,
-          1403935.0372596155
+          1403935.0372596155,
+          799019.4611979167
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -66961,7 +67146,8 @@ window.BENCHMARK_DATA = {
           92333,
           92255,
           93234,
-          92134
+          92134,
+          92607
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -67163,7 +67349,8 @@ window.BENCHMARK_DATA = {
           310214.26412760414,
           321459.36982421874,
           271131.78154296876,
-          308120.2296223958
+          308120.2296223958,
+          247057.82352120537
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -67362,7 +67549,8 @@ window.BENCHMARK_DATA = {
           54382,
           54382,
           54382,
-          54382
+          54382,
+          54356
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -67564,7 +67752,8 @@ window.BENCHMARK_DATA = {
           355248.83977864584,
           361593.3376813616,
           306332.5253580729,
-          353493.53857421875
+          353493.53857421875,
+          283034.4024414063
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -67763,7 +67952,8 @@ window.BENCHMARK_DATA = {
           65479,
           65641,
           65481,
-          65398
+          65398,
+          65660
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -68791,6 +68981,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 07:07:06 2026 \u002B0100",
         "message": "fix: create new mocks for each retry of a TUnit test (#1228)"
+      },
+      {
+        "sha": "4cbb676c9ca0718c8899cbfe429316d53b16fc86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 08:35:40 2026 \u002B0100",
+        "message": "refactor: fix Sonar issues in the attribute serialization (#1234)"
       }
     ],
     "labels": [
@@ -68962,7 +69158,8 @@ window.BENCHMARK_DATA = {
       "6369bcf5",
       "42d8a206",
       "e4413d2b",
-      "055b7678"
+      "055b7678",
+      "4cbb676c"
     ],
     "datasets": [
       {
@@ -69137,7 +69334,8 @@ window.BENCHMARK_DATA = {
           28672.083382161458,
           26890.938960484094,
           25411.10902608236,
-          20118.40092976888
+          20118.40092976888,
+          21767.516381835936
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -69264,6 +69462,7 @@ window.BENCHMARK_DATA = {
           56536,
           56536,
           56536,
+          56544,
           56544,
           56544,
           56544,
@@ -69500,7 +69699,8 @@ window.BENCHMARK_DATA = {
           23591.087304251534,
           23810.790549723308,
           21786.13326619466,
-          17061.837955181414
+          17061.837955181414,
+          18021.381113688152
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -69588,6 +69788,7 @@ window.BENCHMARK_DATA = {
           40688,
           40688,
           40688,
+          40768,
           40768,
           40768,
           40768,
@@ -69863,7 +70064,8 @@ window.BENCHMARK_DATA = {
           105329.65468052456,
           100584.2787516276,
           83094.77881266276,
-          78723.85810546875
+          78723.85810546875,
+          79583.83208007812
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -70035,6 +70237,7 @@ window.BENCHMARK_DATA = {
           178353,
           178353,
           178353,
+          158241,
           158241,
           158241,
           158241,
@@ -70226,7 +70429,8 @@ window.BENCHMARK_DATA = {
           194952.9458984375,
           191199.07361653645,
           188060.19803059896,
-          138921.8853190104
+          138921.8853190104,
+          159957.51705729167
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -70406,7 +70610,8 @@ window.BENCHMARK_DATA = {
           423539,
           423559,
           423564,
-          423564
+          423564,
+          423538
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -70589,7 +70794,8 @@ window.BENCHMARK_DATA = {
           240899.72708834134,
           272001.8172526042,
           249434.73375651042,
-          188465.67838541666
+          188465.67838541666,
+          186280.3487955729
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -70769,7 +70975,8 @@ window.BENCHMARK_DATA = {
           378514,
           378534,
           378537,
-          378536
+          378536,
+          378514
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -70952,7 +71159,8 @@ window.BENCHMARK_DATA = {
           383888.8145926339,
           395252.39482421876,
           388836.91826171876,
-          275735.721891276
+          275735.721891276,
+          307541.36796875
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -71132,7 +71340,8 @@ window.BENCHMARK_DATA = {
           943883,
           943763,
           943763,
-          943722
+          943722,
+          943883
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -72160,6 +72369,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 07:07:06 2026 \u002B0100",
         "message": "fix: create new mocks for each retry of a TUnit test (#1228)"
+      },
+      {
+        "sha": "4cbb676c9ca0718c8899cbfe429316d53b16fc86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 08:35:40 2026 \u002B0100",
+        "message": "refactor: fix Sonar issues in the attribute serialization (#1234)"
       }
     ],
     "labels": [
@@ -72331,7 +72546,8 @@ window.BENCHMARK_DATA = {
       "6369bcf5",
       "42d8a206",
       "e4413d2b",
-      "055b7678"
+      "055b7678",
+      "4cbb676c"
     ],
     "datasets": [
       {
@@ -72506,7 +72722,8 @@ window.BENCHMARK_DATA = {
           50448.37395301232,
           39071.76200358073,
           27509.13337504069,
-          34074.36200358073
+          34074.36200358073,
+          33729.733904157365
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -72633,6 +72850,7 @@ window.BENCHMARK_DATA = {
           96824,
           96824,
           96824,
+          96832,
           96832,
           96832,
           96832,
@@ -72869,7 +73087,8 @@ window.BENCHMARK_DATA = {
           26259.221549479167,
           18729.23360188802,
           14912.35234451294,
-          13096.211952209473
+          13096.211952209473,
+          13530.493239182691
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -73048,6 +73267,7 @@ window.BENCHMARK_DATA = {
           32641,
           32640,
           32640,
+          32641,
           32641,
           32641
         ],
@@ -73232,7 +73452,8 @@ window.BENCHMARK_DATA = {
           122178.70089285714,
           94391.32571176383,
           74627.78408203126,
-          78849.46175130208
+          78849.46175130208,
+          78558.38513997397
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -73404,6 +73625,7 @@ window.BENCHMARK_DATA = {
           218305,
           218305,
           218305,
+          190017,
           190017,
           190017,
           190017,
@@ -73595,7 +73817,8 @@ window.BENCHMARK_DATA = {
           569515.3426339285,
           437512.2907877604,
           368567.4638346354,
-          551955.0643554687
+          551955.0643554687,
+          538593.0092075893
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -73775,7 +73998,8 @@ window.BENCHMARK_DATA = {
           836452,
           724445,
           836538,
-          724510
+          724510,
+          836539
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -73958,7 +74182,8 @@ window.BENCHMARK_DATA = {
           880420.6849190848,
           745773.9841796875,
           595288.3118722098,
-          849770.7573567708
+          849770.7573567708,
+          797584.7065104167
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -74138,7 +74363,8 @@ window.BENCHMARK_DATA = {
           1139645,
           1139645,
           1139722,
-          1139724
+          1139724,
+          1139725
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -74321,7 +74547,8 @@ window.BENCHMARK_DATA = {
           1077702.8276742788,
           891993.2035435268,
           674347.3508649553,
-          1072100.3813802083
+          1072100.3813802083,
+          1028650.6962239583
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -74501,6 +74728,7 @@ window.BENCHMARK_DATA = {
           2194291,
           2194284,
           2194325,
+          2194291,
           2194291
         ],
         "borderColor": "#4A6FA5",
@@ -75529,6 +75757,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 07:07:06 2026 \u002B0100",
         "message": "fix: create new mocks for each retry of a TUnit test (#1228)"
+      },
+      {
+        "sha": "4cbb676c9ca0718c8899cbfe429316d53b16fc86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 08:35:40 2026 \u002B0100",
+        "message": "refactor: fix Sonar issues in the attribute serialization (#1234)"
       }
     ],
     "labels": [
@@ -75700,7 +75934,8 @@ window.BENCHMARK_DATA = {
       "6369bcf5",
       "42d8a206",
       "e4413d2b",
-      "055b7678"
+      "055b7678",
+      "4cbb676c"
     ],
     "datasets": [
       {
@@ -75875,7 +76110,8 @@ window.BENCHMARK_DATA = {
           79902.73916190011,
           98012.35628255208,
           86140.18288748605,
-          82962.09750976562
+          82962.09750976562,
+          67553.26081542969
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -76055,7 +76291,8 @@ window.BENCHMARK_DATA = {
           105745,
           105745,
           105745,
-          105745
+          105745,
+          105744
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -76238,7 +76475,8 @@ window.BENCHMARK_DATA = {
           48481.14186314174,
           42190.76316731771,
           53428.248474121094,
-          49792.804478236605
+          49792.804478236605,
+          42046.4637873723
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -76417,6 +76655,7 @@ window.BENCHMARK_DATA = {
           121101,
           121101,
           121097,
+          121101,
           121101,
           121101
         ],
@@ -76601,7 +76840,8 @@ window.BENCHMARK_DATA = {
           1312014.841517857,
           850803.836328125,
           1365215.8576822917,
-          1373037.120703125
+          1373037.120703125,
+          1061801.8346819195
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -76781,7 +77021,8 @@ window.BENCHMARK_DATA = {
           1048326,
           936196,
           1048438,
-          1048606
+          1048606,
+          1048324
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -76964,7 +77205,8 @@ window.BENCHMARK_DATA = {
           1748936.6771484376,
           1324652.6013020833,
           1880445.3600911458,
-          1768179.744140625
+          1768179.744140625,
+          1446529.8408203125
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -77144,6 +77386,7 @@ window.BENCHMARK_DATA = {
           1515860,
           1571719,
           1515860,
+          1515916,
           1515916
         ],
         "borderColor": "#5E2750",
@@ -77327,7 +77570,8 @@ window.BENCHMARK_DATA = {
           1620829.7190104167,
           1101015.1279947916,
           1813269.516796875,
-          1636774.1648995536
+          1636774.1648995536,
+          1303783.116908482
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -77507,7 +77751,8 @@ window.BENCHMARK_DATA = {
           2221384,
           2221357,
           2221720,
-          2221384
+          2221384,
+          2221422
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -77688,7 +77933,8 @@ window.BENCHMARK_DATA = {
           171499.95295061384,
           153411.63668619792,
           179663.6832624163,
-          175750.248046875
+          175750.248046875,
+          140103.77628580728
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -77858,6 +78104,7 @@ window.BENCHMARK_DATA = {
           299545,
           299545,
           299545,
+          265345,
           265345,
           265345,
           265345,
@@ -78846,6 +79093,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 07:07:06 2026 \u002B0100",
         "message": "fix: create new mocks for each retry of a TUnit test (#1228)"
+      },
+      {
+        "sha": "4cbb676c9ca0718c8899cbfe429316d53b16fc86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 08:35:40 2026 \u002B0100",
+        "message": "refactor: fix Sonar issues in the attribute serialization (#1234)"
       }
     ],
     "labels": [
@@ -79009,7 +79262,8 @@ window.BENCHMARK_DATA = {
       "6369bcf5",
       "42d8a206",
       "e4413d2b",
-      "055b7678"
+      "055b7678",
+      "4cbb676c"
     ],
     "datasets": [
       {
@@ -79176,7 +79430,8 @@ window.BENCHMARK_DATA = {
           503.5837806065877,
           333.8793518066406,
           339.90725736618043,
-          507.1904888788859
+          507.1904888788859,
+          262.85473435265675
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -79295,6 +79550,7 @@ window.BENCHMARK_DATA = {
           1544,
           1544,
           1560,
+          1568,
           1568,
           1568,
           1568,
@@ -79523,7 +79779,8 @@ window.BENCHMARK_DATA = {
           212.80556924526508,
           217.72530357654279,
           248.55952089173454,
-          287.27330881754557
+          287.27330881754557,
+          156.71191138029099
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -79535,6 +79792,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1088,
           1088,
           1088,
           1088,
@@ -79870,7 +80128,8 @@ window.BENCHMARK_DATA = {
           315.6936955769857,
           294.48232620103016,
           303.35470175743103,
-          423.7505235331399
+          423.7505235331399,
+          230.17112512247903
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -80034,6 +80293,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1392,
           1392,
           1392,
           1392,
@@ -80217,7 +80477,8 @@ window.BENCHMARK_DATA = {
           70942.39015415737,
           70826.67771559495,
           69473.60605093148,
-          46488.86469726563
+          46488.86469726563,
+          31960.725341796875
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -80389,7 +80650,8 @@ window.BENCHMARK_DATA = {
           10030,
           10030,
           10030,
-          10009
+          10009,
+          10143
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -80564,7 +80826,8 @@ window.BENCHMARK_DATA = {
           5628.953064982096,
           5489.7949956258135,
           5551.270375569661,
-          6887.893253580729
+          6887.893253580729,
+          3810.1198064168293
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -80728,6 +80991,7 @@ window.BENCHMARK_DATA = {
           10416,
           10248,
           10416,
+          10248,
           10248,
           10248,
           10248,
@@ -80911,7 +81175,8 @@ window.BENCHMARK_DATA = {
           5411.925844632662,
           5060.9129802997295,
           5392.173826090495,
-          6032.9654123942055
+          6032.9654123942055,
+          3877.9528500874835
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -81083,7 +81348,8 @@ window.BENCHMARK_DATA = {
           11854,
           11854,
           11854,
-          11848
+          11848,
+          11853
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -82063,6 +82329,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 07:07:06 2026 \u002B0100",
         "message": "fix: create new mocks for each retry of a TUnit test (#1228)"
+      },
+      {
+        "sha": "4cbb676c9ca0718c8899cbfe429316d53b16fc86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 08:35:40 2026 \u002B0100",
+        "message": "refactor: fix Sonar issues in the attribute serialization (#1234)"
       }
     ],
     "labels": [
@@ -82226,7 +82498,8 @@ window.BENCHMARK_DATA = {
       "6369bcf5",
       "42d8a206",
       "e4413d2b",
-      "055b7678"
+      "055b7678",
+      "4cbb676c"
     ],
     "datasets": [
       {
@@ -82393,7 +82666,8 @@ window.BENCHMARK_DATA = {
           1343.3624214172364,
           1273.0832689830236,
           1305.587065916795,
-          1814.5257870810372
+          1814.5257870810372,
+          1061.5226524897985
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -82512,6 +82786,7 @@ window.BENCHMARK_DATA = {
           4016,
           4016,
           4032,
+          4040,
           4040,
           4040,
           4040,
@@ -82740,7 +83015,8 @@ window.BENCHMARK_DATA = {
           833.6101319449289,
           843.6561297734578,
           860.3669713338217,
-          1110.6648408449614
+          1110.6648408449614,
+          644.0272105534872
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -82752,6 +83028,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2960,
           2960,
           2960,
           2960,
@@ -83087,7 +83364,8 @@ window.BENCHMARK_DATA = {
           2699.388594818115,
           2712.446680959066,
           2614.6942578633625,
-          3623.7675879342214
+          3623.7675879342214,
+          2039.36609954834
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -83251,6 +83529,7 @@ window.BENCHMARK_DATA = {
           8600,
           8600,
           8600,
+          8328,
           8328,
           8328,
           8328,
@@ -83434,7 +83713,8 @@ window.BENCHMARK_DATA = {
           82318.45043945312,
           83608.42802211216,
           81721.7365966797,
-          65333.805149623324
+          65333.805149623324,
+          39507.54905192057
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -83606,7 +83886,8 @@ window.BENCHMARK_DATA = {
           25114,
           25114,
           25114,
-          25109
+          25109,
+          25226
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -83781,7 +84062,8 @@ window.BENCHMARK_DATA = {
           16884.86592219426,
           17575.81988089425,
           16971.263317401594,
-          19789.72732979911
+          19789.72732979911,
+          12246.48273417155
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -83953,7 +84235,8 @@ window.BENCHMARK_DATA = {
           23481,
           23481,
           23481,
-          23480
+          23480,
+          23481
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -84128,7 +84411,8 @@ window.BENCHMARK_DATA = {
           19871.795996529716,
           20791.919317626955,
           20481.481994628906,
-          25772.309372965494
+          25772.309372965494,
+          14957.195276113656
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -84300,7 +84584,8 @@ window.BENCHMARK_DATA = {
           55216,
           55216,
           55216,
-          55213
+          55213,
+          55216
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -85280,6 +85565,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 07:07:06 2026 \u002B0100",
         "message": "fix: create new mocks for each retry of a TUnit test (#1228)"
+      },
+      {
+        "sha": "4cbb676c9ca0718c8899cbfe429316d53b16fc86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 08:35:40 2026 \u002B0100",
+        "message": "refactor: fix Sonar issues in the attribute serialization (#1234)"
       }
     ],
     "labels": [
@@ -85443,7 +85734,8 @@ window.BENCHMARK_DATA = {
       "6369bcf5",
       "42d8a206",
       "e4413d2b",
-      "055b7678"
+      "055b7678",
+      "4cbb676c"
     ],
     "datasets": [
       {
@@ -85610,7 +85902,8 @@ window.BENCHMARK_DATA = {
           100130.46146937778,
           99218.07606724331,
           98161.07257952009,
-          147352.56103515625
+          147352.56103515625,
+          87066.26124790737
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -85782,6 +86075,7 @@ window.BENCHMARK_DATA = {
           273320,
           273321,
           273320,
+          273321,
           273321
         ],
         "borderColor": "#63A2AC",
@@ -85957,7 +86251,8 @@ window.BENCHMARK_DATA = {
           67078.16264648437,
           68043.80885532925,
           66694.53450833834,
-          93053.08423723493
+          93053.08423723493,
+          54850.65625
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -86129,7 +86424,8 @@ window.BENCHMARK_DATA = {
           208883,
           208883,
           208883,
-          208881
+          208881,
+          208883
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -86304,7 +86600,8 @@ window.BENCHMARK_DATA = {
           246074.79700520833,
           249304.77805989582,
           235216.67973632814,
-          325741.1285807292
+          325741.1285807292,
+          194521.34599421575
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -86476,7 +86773,8 @@ window.BENCHMARK_DATA = {
           637530,
           637530,
           637529,
-          637530
+          637530,
+          637528
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -86651,7 +86949,8 @@ window.BENCHMARK_DATA = {
           1171838.1258370536,
           1201207.1909505208,
           1162181.166015625,
-          1255213.5044270833
+          1255213.5044270833,
+          828732.5137369792
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -86823,7 +87122,8 @@ window.BENCHMARK_DATA = {
           1692680,
           1692680,
           1692680,
-          1692567
+          1692567,
+          1692783
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -86998,7 +87298,8 @@ window.BENCHMARK_DATA = {
           1243276.2333233173,
           1328452.195033482,
           1275624.7889229911,
-          1327175.4190848214
+          1327175.4190848214,
+          863270.4069661458
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -87170,7 +87471,8 @@ window.BENCHMARK_DATA = {
           1468916,
           1468909,
           1468911,
-          1468807
+          1468807,
+          1468910
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -87345,7 +87647,8 @@ window.BENCHMARK_DATA = {
           2218323.909895833,
           2302942.384635417,
           2298400.726822917,
-          2342741.380598958
+          2342741.380598958,
+          1825312.8129557292
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -87517,7 +87820,8 @@ window.BENCHMARK_DATA = {
           4803387,
           4803385,
           4803385,
-          4803191
+          4803191,
+          4803376
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -88293,6 +88597,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 07:07:06 2026 \u002B0100",
         "message": "fix: create new mocks for each retry of a TUnit test (#1228)"
+      },
+      {
+        "sha": "4cbb676c9ca0718c8899cbfe429316d53b16fc86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 08:35:40 2026 \u002B0100",
+        "message": "refactor: fix Sonar issues in the attribute serialization (#1234)"
       }
     ],
     "labels": [
@@ -88422,7 +88732,8 @@ window.BENCHMARK_DATA = {
       "6369bcf5",
       "42d8a206",
       "e4413d2b",
-      "055b7678"
+      "055b7678",
+      "4cbb676c"
     ],
     "datasets": [
       {
@@ -88555,7 +88866,8 @@ window.BENCHMARK_DATA = {
           369.2618346850077,
           393.3070599238078,
           268.3202493531363,
-          723.6827328999838
+          723.6827328999838,
+          378.25468794504803
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -88640,6 +88952,7 @@ window.BENCHMARK_DATA = {
           1024,
           1024,
           1024,
+          1032,
           1032,
           1032,
           1032,
@@ -88834,7 +89147,8 @@ window.BENCHMARK_DATA = {
           451.5835218747457,
           482.6490112304688,
           388.22909250259397,
-          410.7132960387639
+          410.7132960387639,
+          465.3059804916382
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -88846,6 +89160,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1616,
           1616,
           1616,
           1616,
@@ -89113,7 +89428,8 @@ window.BENCHMARK_DATA = {
           660.4446146011353,
           713.5463638305664,
           501.2139914376395,
-          612.1161876042684
+          612.1161876042684,
+          674.7629261652629
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -89243,6 +89559,7 @@ window.BENCHMARK_DATA = {
           2632,
           2632,
           2632,
+          1896,
           1896,
           1896,
           1896,
@@ -89392,7 +89709,8 @@ window.BENCHMARK_DATA = {
           330349.45013020834,
           253802.91901506696,
           206070.01852213542,
-          332151.9099469866
+          332151.9099469866,
+          146233.8333984375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -89530,7 +89848,8 @@ window.BENCHMARK_DATA = {
           23282,
           23285,
           23302,
-          23282
+          23282,
+          23246
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -89671,7 +89990,8 @@ window.BENCHMARK_DATA = {
           16284.530104573567,
           15319.110871378582,
           11097.321058000836,
-          15842.625677490234
+          15842.625677490234,
+          13407.16660635812
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -89809,7 +90129,8 @@ window.BENCHMARK_DATA = {
           19554,
           19515,
           19553,
-          19554
+          19554,
+          19515
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -89950,7 +90271,8 @@ window.BENCHMARK_DATA = {
           11819.733932495117,
           11420.284284464518,
           7877.641522921049,
-          11277.883057657878
+          11277.883057657878,
+          8849.922767130534
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -90088,7 +90410,8 @@ window.BENCHMARK_DATA = {
           14332,
           14320,
           14332,
-          14332
+          14332,
+          14324
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -90864,6 +91187,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 07:07:06 2026 \u002B0100",
         "message": "fix: create new mocks for each retry of a TUnit test (#1228)"
+      },
+      {
+        "sha": "4cbb676c9ca0718c8899cbfe429316d53b16fc86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 08:35:40 2026 \u002B0100",
+        "message": "refactor: fix Sonar issues in the attribute serialization (#1234)"
       }
     ],
     "labels": [
@@ -90993,7 +91322,8 @@ window.BENCHMARK_DATA = {
       "6369bcf5",
       "42d8a206",
       "e4413d2b",
-      "055b7678"
+      "055b7678",
+      "4cbb676c"
     ],
     "datasets": [
       {
@@ -91126,7 +91456,8 @@ window.BENCHMARK_DATA = {
           1614.2330707822528,
           1674.4031156393198,
           1219.637893131801,
-          1610.662606048584
+          1610.662606048584,
+          1573.0768027986799
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -91211,6 +91542,7 @@ window.BENCHMARK_DATA = {
           3040,
           3040,
           3040,
+          3048,
           3048,
           3048,
           3048,
@@ -91405,7 +91737,8 @@ window.BENCHMARK_DATA = {
           1517.8848282950264,
           1621.1602546146937,
           1228.9309225815994,
-          1413.8176616668702
+          1413.8176616668702,
+          1504.480111948649
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -91417,6 +91750,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          3488,
           3488,
           3488,
           3488,
@@ -91684,7 +92018,8 @@ window.BENCHMARK_DATA = {
           4448.046684773763,
           4589.126036580404,
           3213.7244426182338,
-          4128.779781341553
+          4128.779781341553,
+          4557.374350327712
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -91814,6 +92149,7 @@ window.BENCHMARK_DATA = {
           9440,
           9440,
           9440,
+          8528,
           8528,
           8528,
           8528,
@@ -91963,7 +92299,8 @@ window.BENCHMARK_DATA = {
           372747.39716045675,
           298327.55123465403,
           241041.21838378906,
-          373897.76506696426
+          373897.76506696426,
+          190658.09278971356
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -92101,7 +92438,8 @@ window.BENCHMARK_DATA = {
           41155,
           41145,
           41153,
-          41155
+          41155,
+          41147
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -92242,7 +92580,8 @@ window.BENCHMARK_DATA = {
           28553.150512695312,
           27642.7207805927,
           19532.316200764973,
-          29453.1585550944
+          29453.1585550944,
+          23544.009599958146
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -92380,7 +92719,8 @@ window.BENCHMARK_DATA = {
           30101,
           30085,
           30101,
-          30101
+          30101,
+          30082
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -92521,7 +92861,8 @@ window.BENCHMARK_DATA = {
           44640.51811000279,
           42379.52797444662,
           31158.03213936942,
-          43744.212878417966
+          43744.212878417966,
+          36359.43693033854
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -92659,7 +93000,8 @@ window.BENCHMARK_DATA = {
           60496,
           60497,
           60496,
-          60496
+          60496,
+          60493
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -93435,6 +93777,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 07:07:06 2026 \u002B0100",
         "message": "fix: create new mocks for each retry of a TUnit test (#1228)"
+      },
+      {
+        "sha": "4cbb676c9ca0718c8899cbfe429316d53b16fc86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 08:35:40 2026 \u002B0100",
+        "message": "refactor: fix Sonar issues in the attribute serialization (#1234)"
       }
     ],
     "labels": [
@@ -93564,7 +93912,8 @@ window.BENCHMARK_DATA = {
       "6369bcf5",
       "42d8a206",
       "e4413d2b",
-      "055b7678"
+      "055b7678",
+      "4cbb676c"
     ],
     "datasets": [
       {
@@ -93697,7 +94046,8 @@ window.BENCHMARK_DATA = {
           139245.7618408203,
           145060.12086704798,
           107762.57609340122,
-          146166.65794270832
+          146166.65794270832,
+          139383.6448035607
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -93818,6 +94168,7 @@ window.BENCHMARK_DATA = {
           224809,
           224809,
           224808,
+          224809,
           224809,
           224809,
           224809,
@@ -93976,7 +94327,8 @@ window.BENCHMARK_DATA = {
           117957.82229178293,
           124396.66486467634,
           92667.5556553432,
-          112329.03465169271
+          112329.03465169271,
+          119878.27771809897
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -94110,6 +94462,7 @@ window.BENCHMARK_DATA = {
           209409,
           209409,
           209408,
+          209409,
           209409,
           209409,
           209409,
@@ -94255,7 +94608,8 @@ window.BENCHMARK_DATA = {
           375088.8045479911,
           392836.1395182292,
           275705.11993815104,
-          357650.3575345553
+          357650.3575345553,
+          393541.71714564733
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -94385,6 +94739,7 @@ window.BENCHMARK_DATA = {
           653538,
           653538,
           653538,
+          569234,
           569234,
           569234,
           569234,
@@ -94534,7 +94889,8 @@ window.BENCHMARK_DATA = {
           4285198.16640625,
           3942025.398177083,
           3245198.9501302084,
-          4351941.078125
+          4351941.078125,
+          3183293.3002604167
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -94672,7 +95028,8 @@ window.BENCHMARK_DATA = {
           1936429,
           1936310,
           1936403,
-          1936429
+          1936429,
+          1936120
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -94813,7 +95170,8 @@ window.BENCHMARK_DATA = {
           1223405.05859375,
           1287278.2102213542,
           969911.391015625,
-          1393782.2211216518
+          1393782.2211216518,
+          1018747.7246744792
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -94951,7 +95309,8 @@ window.BENCHMARK_DATA = {
           1119153,
           1118257,
           1119153,
-          1119153
+          1119153,
+          1117076
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -95092,7 +95451,8 @@ window.BENCHMARK_DATA = {
           4309886.2734375,
           4223261.708333333,
           3272648.747295673,
-          4183538.4135416667
+          4183538.4135416667,
+          3335928.3140625
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -95230,7 +95590,8 @@ window.BENCHMARK_DATA = {
           5051944,
           5051967,
           5052246,
-          5051944
+          5051944,
+          5051646
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -96006,6 +96367,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 07:07:06 2026 \u002B0100",
         "message": "fix: create new mocks for each retry of a TUnit test (#1228)"
+      },
+      {
+        "sha": "4cbb676c9ca0718c8899cbfe429316d53b16fc86",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 3 08:35:40 2026 \u002B0100",
+        "message": "refactor: fix Sonar issues in the attribute serialization (#1234)"
       }
     ],
     "labels": [
@@ -96135,7 +96502,8 @@ window.BENCHMARK_DATA = {
       "6369bcf5",
       "42d8a206",
       "e4413d2b",
-      "055b7678"
+      "055b7678",
+      "4cbb676c"
     ],
     "datasets": [
       {
@@ -96268,7 +96636,8 @@ window.BENCHMARK_DATA = {
           3498.6524696350098,
           1834.1846803518442,
           1800.9571343739829,
-          3408.4124076843264
+          3408.4124076843264,
+          2674.540556081136
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -96353,6 +96722,7 @@ window.BENCHMARK_DATA = {
           2288,
           2288,
           2288,
+          2296,
           2296,
           2296,
           2296,
@@ -96547,7 +96917,8 @@ window.BENCHMARK_DATA = {
           3138.716081765982,
           1699.9771437327067,
           1661.379470316569,
-          3167.0444473266602
+          3167.0444473266602,
+          2395.0231355520395
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -96559,6 +96930,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2288,
           2288,
           2288,
           2288,
@@ -96826,7 +97198,8 @@ window.BENCHMARK_DATA = {
           3522.8570693969727,
           1944.954113153311,
           1860.0520395914714,
-          3399.2213009425573
+          3399.2213009425573,
+          2700.5438619760366
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -96956,6 +97329,7 @@ window.BENCHMARK_DATA = {
           2912,
           2912,
           2912,
+          2640,
           2640,
           2640,
           2640,
@@ -97105,7 +97479,8 @@ window.BENCHMARK_DATA = {
           15186.033878871373,
           7232.346578979492,
           6593.53369140625,
-          14324.427894592285
+          14324.427894592285,
+          9933.321764119466
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -97241,6 +97616,7 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11049,
+          11048,
           11048,
           11048,
           11048
@@ -97384,7 +97760,8 @@ window.BENCHMARK_DATA = {
           13201.915625435966,
           5951.773620060512,
           5526.715407738318,
-          13155.30426940918
+          13155.30426940918,
+          8538.085246785482
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -97517,6 +97894,7 @@ window.BENCHMARK_DATA = {
           14632,
           14632,
           15025,
+          14633,
           14633,
           14633,
           14633,
@@ -97663,7 +98041,8 @@ window.BENCHMARK_DATA = {
           14282.457549031575,
           6452.041932932536,
           6066.716812133789,
-          13596.87074984037
+          13596.87074984037,
+          9014.241594950357
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -97795,6 +98174,7 @@ window.BENCHMARK_DATA = {
           14608,
           14614,
           14614,
+          14620,
           14620,
           14620,
           14620,
