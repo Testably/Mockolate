@@ -192,6 +192,8 @@ internal static partial class SourceTemplates
 		internal string GetMethodIdentifier(Method method)
 			=> _declarations[MethodIds[_aliases.Resolve(method)]];
 
+		internal bool HasIdentifier(string identifier) => _declarations.Contains(identifier);
+
 		internal string GetPropertyGetIdentifier(Property property)
 			=> _declarations[PropertyGetIds[_aliases.Resolve(property)]];
 
