@@ -246,6 +246,12 @@ internal static partial class SourceTemplates
 				=> string.Equals(parameterTypes[i], "object?", StringComparison.Ordinal) ? $"(object?){parameter.Name}" : parameter.Name)));
 	}
 
+	/// <remarks>
+	///     A parameter whose type depends on a type argument takes a non-generic <c>IParameter</c>, so that it accepts a
+	///     matcher of any type, e.g. <c>It.IsAny&lt;int&gt;()</c>, or <see langword="null" />, independent of the other
+	///     parameters, and an overload that pins a type argument can still be added. The other parameters take a matcher
+	///     of their type.
+	/// </remarks>
 	private static void AppendGenericFacadeParameters(StringBuilder sb, Method method, string[] parameterTypes)
 	{
 		int index = 0;
@@ -256,57 +262,23 @@ internal static partial class SourceTemplates
 				sb.Append(", ");
 			}
 
-			sb.Append("global::Mockolate.Parameters.IParameter<").Append(parameterTypes[index++]).Append(">? ")
-				.Append(parameter.Name);
-		}
-	}
-
-	/// <summary>
-	///     The types of the parameters of the generic overload of a facade method, which takes a matcher of any type, e.g.
-	///     <c>It.IsAny&lt;int&gt;()</c>, for each parameter that depends on a type argument; <see langword="null" /> when
-	///     no parameter depends on one.
-	/// </summary>
-	private static (string[] ParameterTypes, string TypeParameters)? GetGenericMatcherOverload(Method method,
-		string[] parameterTypes)
-	{
-		MethodParameter[] parameters = method.Parameters.AsArray();
-		List<int> indices = Enumerable.Range(0, parameters.Length)
-			.Where(index => method.UsesTypeParameter(parameters[index].Type))
-			.ToList();
-		if (indices.Count == 0)
-		{
-			return null;
-		}
-
-		HashSet<string> usedNames = new(parameters.Select(parameter => parameter.Name.TrimStart('@')));
-		string[] names = indices
-			.Select(index => parameters[index].Name.TrimStart('@'))
-			.Select(name =>
+			if (method.UsesTypeParameter(parameter.Type))
 			{
-				string candidate = "T" + char.ToUpperInvariant(name[0]) + name.Substring(1);
-				string unique = candidate;
-				for (int suffix = 1; !usedNames.Add(unique); suffix++)
-				{
-					unique = candidate + suffix.ToString(CultureInfo.InvariantCulture);
-				}
+				sb.Append("global::Mockolate.Parameters.IParameter? ").Append(parameter.Name);
+			}
+			else
+			{
+				sb.Append("global::Mockolate.Parameters.IParameter<").Append(parameterTypes[index]).Append(">? ")
+					.Append(parameter.Name);
+			}
 
-				return unique;
-			})
-			.ToArray();
-
-		string[] types = (string[])parameterTypes.Clone();
-		for (int i = 0; i < indices.Count; i++)
-		{
-			types[indices[i]] = names[i];
+			index++;
 		}
-
-		return (types, string.Join(", ", names));
 	}
 
-	private static string GetGenericParameterMatch(Method method, MethodParameter parameter, string parameterType,
-		bool isMatcherOverload)
-		=> isMatcherOverload && method.UsesTypeParameter(parameter.Type)
-			? $"new global::Mockolate.CovariantParameterAdapter<object?>((global::Mockolate.Parameters.IParameter?){parameter.Name} ?? global::Mockolate.Internals.Matchers.IsNull<object?>())"
+	private static string GetGenericParameterMatch(Method method, MethodParameter parameter, string parameterType)
+		=> method.UsesTypeParameter(parameter.Type)
+			? $"new global::Mockolate.CovariantParameterAdapter<object?>({parameter.Name} ?? global::Mockolate.Internals.Matchers.IsNull<object?>())"
 			: $"global::Mockolate.CovariantParameterAdapter<{parameterType}>.Wrap({parameter.Name} ?? global::Mockolate.Internals.Matchers.IsNull<{parameterType}>())";
 
 	private static string GetGenericParameterNames(Method method)
@@ -361,16 +333,6 @@ internal static partial class SourceTemplates
 			AppendGenericFacadeParameters(sb, method, parameterTypes);
 			sb.Append(");").AppendLine();
 			sb.AppendLine();
-			if (GetGenericMatcherOverload(method, parameterTypes) is (string[] matcherTypes, string typeParameters))
-			{
-				sb.AppendXmlSummary(methodSummary);
-				AppendGenericMatcherPriority(sb, methods, method, hasOverloadResolutionPriority);
-				sb.Append("\t\t").Append(setupInterface).Append(' ').Append(GetGenericFacadeName(method)).Append('<')
-					.Append(typeParameters).Append(">(");
-				AppendGenericFacadeParameters(sb, method, matcherTypes);
-				sb.Append(");").AppendLine();
-				sb.AppendLine();
-			}
 		}
 
 		sb.Append("\t}").AppendLine();
@@ -402,24 +364,15 @@ internal static partial class SourceTemplates
 				AppendRegisterGenericSetup(sb, mockRegistryName, memberIdRefs, "methodSetup", scenario);
 			}
 
-			AppendSetup(parameterTypes, genericTypeParameters: null);
-			if (GetGenericMatcherOverload(method, parameterTypes) is (string[] matcherTypes, string typeParameters))
-			{
-				AppendSetup(matcherTypes, typeParameters);
-			}
+			AppendSetup();
 
-			void AppendSetup(string[] signatureTypes, string? genericTypeParameters)
+			void AppendSetup()
 			{
 				sb.Append("\t\t/// <inheritdoc />").AppendLine();
 				sb.Append("\t\t").Append(setupInterface).Append(' ').Append(facadeName).Append('.')
 					.Append(GetGenericFacadeName(method));
-				if (genericTypeParameters is not null)
-				{
-					sb.Append('<').Append(genericTypeParameters).Append('>');
-				}
-
 				sb.Append('(');
-				AppendGenericFacadeParameters(sb, method, signatureTypes);
+				AppendGenericFacadeParameters(sb, method, parameterTypes);
 				sb.Append(')').AppendLine();
 				sb.Append("\t\t{").AppendLine();
 				sb.Append("\t\t\tvar ").Append(methodSetup).Append(" = new ").Append(setupType)
@@ -433,8 +386,7 @@ internal static partial class SourceTemplates
 				int index = 0;
 				foreach (MethodParameter parameter in method.Parameters)
 				{
-					sb.Append(", ").Append(GetGenericParameterMatch(method, parameter, parameterTypes[index++],
-						genericTypeParameters is not null));
+					sb.Append(", ").Append(GetGenericParameterMatch(method, parameter, parameterTypes[index++]));
 				}
 
 				sb.Append(");").AppendLine();
@@ -513,16 +465,6 @@ internal static partial class SourceTemplates
 			AppendGenericFacadeParameters(sb, method, parameterTypes);
 			sb.Append(");").AppendLine();
 			sb.AppendLine();
-			if (GetGenericMatcherOverload(method, parameterTypes) is (string[] matcherTypes, string typeParameters))
-			{
-				sb.AppendXmlSummary(methodSummary);
-				AppendGenericMatcherPriority(sb, methods, method, hasOverloadResolutionPriority);
-				sb.Append("\t\tglobal::Mockolate.Verify.VerificationResult<").Append(resultName).Append("> ")
-					.Append(GetGenericFacadeName(method)).Append('<').Append(typeParameters).Append(">(");
-				AppendGenericFacadeParameters(sb, method, matcherTypes);
-				sb.Append(");").AppendLine();
-				sb.AppendLine();
-			}
 		}
 
 		sb.Append("\t}").AppendLine();
@@ -550,24 +492,15 @@ internal static partial class SourceTemplates
 				sb.AppendLine();
 			}
 
-			AppendVerify(parameterTypes, genericTypeParameters: null);
-			if (GetGenericMatcherOverload(method, parameterTypes) is (string[] matcherTypes, string typeParameters))
-			{
-				AppendVerify(matcherTypes, typeParameters);
-			}
+			AppendVerify();
 
-			void AppendVerify(string[] signatureTypes, string? genericTypeParameters)
+			void AppendVerify()
 			{
 				sb.Append("\t\t/// <inheritdoc />").AppendLine();
 				sb.Append("\t\tglobal::Mockolate.Verify.VerificationResult<").Append(resultName).Append("> ")
 					.Append(facadeName).Append('.').Append(GetGenericFacadeName(method));
-				if (genericTypeParameters is not null)
-				{
-					sb.Append('<').Append(genericTypeParameters).Append('>');
-				}
-
 				sb.Append('(');
-				AppendGenericFacadeParameters(sb, method, signatureTypes);
+				AppendGenericFacadeParameters(sb, method, parameterTypes);
 				sb.Append(')').AppendLine();
 				sb.Append("\t\t{").AppendLine();
 				StringBuilder predicate = new();
@@ -577,8 +510,7 @@ internal static partial class SourceTemplates
 					string match = Helpers.GetUniqueLocalVariableName(FormattableString.Invariant($"match{index + 1}"), method.Parameters);
 					sb.Append("\t\t\tglobal::Mockolate.Parameters.IParameterMatch<").Append(parameterTypes[index])
 						.Append("> ").Append(match).Append(" = ")
-						.Append(GetGenericParameterMatch(method, parameter, parameterTypes[index],
-							genericTypeParameters is not null))
+						.Append(GetGenericParameterMatch(method, parameter, parameterTypes[index]))
 						.Append(';').AppendLine();
 					if (index > 0)
 					{

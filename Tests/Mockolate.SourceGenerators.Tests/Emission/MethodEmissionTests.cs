@@ -235,7 +235,7 @@ public sealed partial class MethodEmissionTests
 
 		await That(result.Diagnostics).IsEmpty();
 		await That(result.Sources["Mock.IMyService.g.cs"])
-			.Contains("IVoidMethodSetupWithCallback<object?> Shared(global::Mockolate.Parameters.IParameter<object?>? value);")
+			.Contains("IVoidMethodSetupWithCallback<object?> Shared(global::Mockolate.Parameters.IParameter? value);")
 			.Exactly(1).And
 			.DoesNotContain(" Renamed(global::")
 			.Because("a named parameter match could not tell which name applies");
@@ -271,11 +271,11 @@ public sealed partial class MethodEmissionTests
 		await That(result.Diagnostics).IsEmpty()
 			.Because("nullable annotations of reference types do not tell signatures apart");
 		await That(result.Sources["Mock.IMyService.g.cs"])
-			.Contains("IVoidMethodSetupWithCallback<object?, global::System.Collections.Generic.List<string?>> Annotated(global::Mockolate.Parameters.IParameter<object?>? value")
+			.Contains("IVoidMethodSetupWithCallback<object?, global::System.Collections.Generic.List<string?>> Annotated(global::Mockolate.Parameters.IParameter? value")
 			.Exactly(1).And
-			.Contains("IVoidMethodSetupWithCallback<object?, global::System.Collections.Generic.List<int?>> Nested(global::Mockolate.Parameters.IParameter<object?>? value")
+			.Contains("IVoidMethodSetupWithCallback<object?, global::System.Collections.Generic.List<int?>> Nested(global::Mockolate.Parameters.IParameter? value")
 			.Exactly(1).And
-			.Contains("IVoidMethodSetupWithCallback<object?, global::System.Collections.Generic.List<int>> Nested(global::Mockolate.Parameters.IParameter<object?>? value")
+			.Contains("IVoidMethodSetupWithCallback<object?, global::System.Collections.Generic.List<int>> Nested(global::Mockolate.Parameters.IParameter? value")
 			.Exactly(1)
 			.Because("a nullable value type is another type");
 	}

@@ -507,6 +507,25 @@ public sealed partial class GenericMethodAnyTypeArgumentTests
 	}
 
 	[Test]
+	public async Task WithSeveralTypeDependentParameters_ShouldTakeMatchersOfDifferentTypesAndNull()
+	{
+		IGenericMethodAnyTypeArgument sut = IGenericMethodAnyTypeArgument.CreateMock();
+		List<string> received = [];
+		sut.Mock.SetupGeneric.Pair(It.IsAny<int>(), null).Do(() => received.Add("int and null"));
+		sut.Mock.SetupGeneric.Pair(It.IsAny<string>(), It.IsAny<long>()).Do(() => received.Add("string and long"));
+
+		sut.Pair<int, string?>(1, null);
+		sut.Pair(1, "a");
+		sut.Pair("a", 2L);
+		sut.Pair("a", 2);
+
+		await That(received).IsEqualTo(["int and null", "string and long",]);
+		await That(sut.Mock.VerifyGeneric.Pair(It.IsAny<int>(), null)).Once();
+		await That(sut.Mock.VerifyGeneric.Pair(It.IsAny<string>(), It.IsAny<int>())).Once();
+		await That(sut.Mock.VerifyGeneric.Pair(null, null)).Never();
+	}
+
+	[Test]
 	public async Task WithOverloadsThatDifferInANullableValueType_ShouldTellThemApart()
 	{
 		IGenericMethodAnyTypeArgument sut = IGenericMethodAnyTypeArgument.CreateMock();
