@@ -362,4 +362,65 @@ public sealed partial class LoggerFactoryTests
 		await That(logger.Mock.Verify.LogError()).Never();
 		await That(factory.Mock.Verify.CreateLogger(It.IsAny<string>())).Never();
 	}
+
+	[Test]
+	public async Task VerifyBeginScope_ShouldCountTheScopesOfAllLoggers()
+	{
+		ILoggerFactory factory = ILoggerFactory.CreateMock();
+
+		factory.CreateLogger("Orders").BeginScope("Order {OrderId}", 42)?.Dispose();
+		factory.CreateLogger<LoggerFactoryTests>().BeginScope("other")?.Dispose();
+
+		await That(factory.Mock.Verify.BeginScope()).Twice();
+		await That(factory.Mock.Verify.BeginScope().WithCategory("Orders").WithProperty("OrderId", 42)).Once();
+		await That(factory.Mock.Verify.BeginScope().WithCategory<LoggerFactoryTests>()).Once();
+	}
+
+	[Test]
+	public async Task WithScope_ShouldShareTheScopesOfAllLoggers()
+	{
+		ILoggerFactory factory = ILoggerFactory.CreateMock();
+		ILogger orders = factory.CreateLogger("Orders");
+		ILogger payments = factory.CreateLogger("Payments");
+
+		using (orders.BeginScope("Order {OrderId}", 42))
+		{
+			payments.LogError("failed");
+		}
+
+		await That(factory.Mock.Verify.LogError().WithCategory("Payments").WithScopeProperty("OrderId", 42)).Once()
+			.Because("as in a LoggerFactory, the loggers of one factory share their scopes");
+	}
+
+	[Test]
+	public async Task WithScope_ShouldNotShareTheScopesOfOtherFactories()
+	{
+		ILoggerFactory factory = ILoggerFactory.CreateMock();
+		ILoggerFactory otherFactory = ILoggerFactory.CreateMock();
+
+		using (otherFactory.CreateLogger("Orders").BeginScope("other"))
+		{
+			factory.CreateLogger("Orders").LogError("failed");
+		}
+
+		await That(factory.Mock.Verify.LogError().WithScope("other")).Never();
+	}
+
+	[Test]
+	public async Task VerifyThatAllInteractionsAreVerified_ShouldIgnoreTheCallsOfBeginScope()
+	{
+		ILoggerFactory factory = ILoggerFactory.CreateMock();
+		ILogger logger = factory.CreateLogger("Orders");
+		using (logger.BeginScope("scope"))
+		{
+			logger.LogError("failed");
+		}
+
+		bool before = factory.Mock.VerifyThatAllInteractionsAreVerified();
+		await That(factory.Mock.Verify.LogError()).Once();
+		bool after = factory.Mock.VerifyThatAllInteractionsAreVerified();
+
+		await That(before).IsFalse();
+		await That(after).IsTrue();
+	}
 }

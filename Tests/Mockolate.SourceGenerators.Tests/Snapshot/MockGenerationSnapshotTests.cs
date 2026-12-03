@@ -377,6 +377,7 @@ public sealed partial class MockGenerationSnapshotTests
             """
             ConcreteLogger sut1 = ConcreteLogger.CreateMock();
             LeafLogger sut2 = LeafLogger.CreateMock();
+            NonVirtualScopeLogger sut3 = NonVirtualScopeLogger.CreateMock();
             """,
             [typeof(ILogger),],
             Snapshot: true),

@@ -19,6 +19,10 @@ namespace Mockolate.SourceGenerators.Entities;
 ///     its type argument as <c>{0}</c>. The intercepting hooks receive the expression as context, or
 ///     <see langword="null" /> when the mocked type does not implement the generic variant.
 /// </param>
+/// <param name="ForwardedIgnoredNames">
+///     The recorded names of the calls of other mocks that the hooks also record on the mock, and that
+///     <c>VerifyThatAllInteractionsAreVerified</c> ignores.
+/// </param>
 internal sealed record MockAdapter(
 	string TargetNamespace,
 	string TargetMetadataName,
@@ -27,14 +31,15 @@ internal sealed record MockAdapter(
 	EquatableArray<MockAdapterMember> Members,
 	string? ClearHook,
 	EquatableArray<string> MockedReturnTypesOf,
-	(string MetadataName, string Expression)? Context = null)
+	(string MetadataName, string Expression)? Context = null,
+	EquatableArray<string> ForwardedIgnoredNames = default)
 {
 	internal static MockAdapter Logger { get; } = new(
 		"Microsoft.Extensions.Logging", "ILogger", MockAdapterClasses.WithInterceptedMembers, "global::Mockolate.MockolateLogging",
 		new EquatableArray<MockAdapterMember>([
 			new MockAdapterMember("Log", MockAdapterMemberKind.Intercepted, "DispatchLog", IsIgnoredByVerifyAll: false),
 			new MockAdapterMember("IsEnabled", MockAdapterMemberKind.AnsweredWithoutSetup, "IsEnabled", IsIgnoredByVerifyAll: true),
-			new MockAdapterMember("BeginScope", MockAdapterMemberKind.AnsweredWithoutSetup, Hook: null, IsIgnoredByVerifyAll: true),
+			new MockAdapterMember("BeginScope", MockAdapterMemberKind.Dispatched, "DispatchScope", IsIgnoredByVerifyAll: true),
 		]),
 ClearHook: null, new EquatableArray<string>([]),
 		("ILogger`1", "global::Mockolate.MockolateLogging.CategoryName<{0}>.Value"));
@@ -44,7 +49,8 @@ ClearHook: null, new EquatableArray<string>([]),
 		new EquatableArray<MockAdapterMember>([
 			new MockAdapterMember("CreateLogger", MockAdapterMemberKind.AnsweredWithoutSetup, "CreateLogger", IsIgnoredByVerifyAll: true),
 		]),
-		"ClearFactoryInteractions", new EquatableArray<string>(["CreateLogger",]));
+		"ClearFactoryInteractions", new EquatableArray<string>(["CreateLogger",]),
+		ForwardedIgnoredNames: new EquatableArray<string>(["global::Microsoft.Extensions.Logging.ILogger.BeginScope<",]));
 
 	internal static MockAdapter MemoryCache { get; } = new(
 		"Microsoft.Extensions.Caching.Memory", "IMemoryCache", MockAdapterClasses.WithAbstractMembers, "global::Mockolate.MockolateCaching",

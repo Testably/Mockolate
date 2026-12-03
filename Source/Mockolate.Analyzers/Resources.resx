@@ -164,7 +164,7 @@
 		<value>Mocked types must use a single spelling</value>
 	</data>
 	<data name="Mockolate0005Description" xml:space="preserve">
-		<value>The logging setups and verifications intercept the calls of ILogger.Log, so the mock of a class that implements ILogger only supports them when the class implements Log with a virtual or abstract method. The logging verifications of a logger factory are only supported on mocks of ILoggerFactory and interfaces that derive from it.</value>
+		<value>The logging setups and verifications intercept the calls of ILogger.Log, so the mock of a class that implements ILogger only supports them when the class implements Log with a virtual or abstract method. The scope setups and verifications also intercept ILogger.BeginScope, so they also need a virtual or abstract BeginScope. The logging verifications of a logger factory are only supported on mocks of ILoggerFactory and interfaces that derive from it.</value>
 	</data>
 	<data name="Mockolate0005MessageFormat" xml:space="preserve">
 		<value>The logging setups and verifications are not supported on the mock of class '{0}', because it cannot intercept the log calls</value>

@@ -1,10 +1,12 @@
 #pragma warning disable CA1873 // Avoid potentially expensive logging
 using System.Collections.Generic;
+using System.Threading;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging;
 using Mockolate.Exceptions;
 using Mockolate.Setup;
 using Mockolate.Tests.GeneratorCoverage;
+using Mockolate.Verify;
 
 namespace Mockolate.Tests.Logging;
 
@@ -254,6 +256,123 @@ public sealed partial class LoggerClassTests
 	}
 
 	[Test]
+	public async Task VirtualLogger_ShouldCallTheBaseBeginScopeAndTrackTheScope()
+	{
+		RecordingLogger logger = RecordingLogger.CreateMock();
+
+		using (logger.BeginScope("Order {OrderId}", 42))
+		{
+			logger.LogError("failed");
+		}
+
+		await That(logger.Scopes).IsEqualTo(["Order 42",]);
+		await That(logger.DisposedScopes).IsEqualTo(1);
+		await That(logger.Mock.Verify.BeginScope().WithProperty("OrderId", 42)).Once();
+		await That(logger.Mock.Verify.LogError().WithScopeProperty("OrderId", 42)).Once();
+	}
+
+	[Test]
+	public async Task VirtualLogger_WithScopeSetupSkippingBaseClass_ShouldNotCallTheBaseBeginScope()
+	{
+		RecordingLogger logger = RecordingLogger.CreateMock();
+		logger.Mock.Setup.BeginScope().SkippingBaseClass();
+
+		using (logger.BeginScope("scope"))
+		{
+			logger.LogError("failed");
+		}
+
+		await That(logger.Scopes).IsEmpty();
+		await That(logger.Mock.Verify.LogError().WithScope("scope")).Once();
+	}
+
+	[Test]
+	public async Task VirtualLogger_WithGenericScopeSetupSkippingBaseClass_ShouldNotCallTheBaseBeginScope()
+	{
+		RecordingLogger logger = RecordingLogger.CreateMock();
+		logger.Mock.SetupGeneric.BeginScope(It.IsAny<object?>()).SkippingBaseClass();
+
+		logger.BeginScope("scope")?.Dispose();
+
+		await That(logger.Scopes).IsEmpty();
+	}
+
+	[Test]
+	public async Task VirtualLogger_WithScopeSetupReturningAValue_ShouldDisposeTheScopeOfTheBaseBeginScope()
+	{
+		RecordingLogger logger = RecordingLogger.CreateMock();
+		using CancellationTokenSource scope = new();
+		logger.Mock.Setup.BeginScope().Returns(scope);
+
+		IDisposable? result = logger.BeginScope("scope");
+
+		await That(result).IsSameAs(scope);
+		await That(logger.Scopes).IsEqualTo(["scope",]);
+		await That(logger.DisposedScopes).IsEqualTo(1)
+			.Because("the setup replaces the scope of the base implementation, which must not stay open");
+	}
+
+	[Test]
+	public async Task AbstractLogger_ShouldSupportScopeSetupsAndVerifications()
+	{
+		List<string> scopes = [];
+		AbstractLogger logger = AbstractLogger.CreateMock();
+		logger.Mock.Setup.BeginScope().Do(message => scopes.Add(message));
+
+		using (logger.BeginScope("Order {OrderId}", 42))
+		{
+			logger.LogError("failed");
+		}
+
+		await That(scopes).IsEqualTo(["Order 42",]);
+		await That(logger.Mock.Verify.BeginScope().WithMessage("Order 42")).Once();
+		await That(logger.Mock.Verify.LogError().WithScope("Order 42")).Once();
+	}
+
+	[Test]
+	public async Task ClassWithNonVirtualBeginScope_ShouldStillSupportLoggingSetupsAndVerifications()
+	{
+		int calls = 0;
+		NonVirtualScopeLogger logger = NonVirtualScopeLogger.CreateMock();
+		logger.Mock.Setup.LogError().Do(() => calls++);
+
+		using (logger.BeginScope("scope"))
+		{
+			logger.LogError("failed");
+		}
+
+		await That(calls).IsEqualTo(1);
+		await That(logger.Mock.Verify.LogError().WithMessage("failed")).Once();
+		await That(logger.Mock.Verify.LogError().WithScope("scope")).Never()
+			.Because("the mock cannot intercept the non-virtual BeginScope");
+	}
+
+	[Test]
+	public async Task ClassWithNonVirtualBeginScope_ShouldThrowForScopeSetups()
+	{
+		NonVirtualScopeLogger logger = NonVirtualScopeLogger.CreateMock();
+
+		void Act()
+			=> ((IMockSetup<ILogger>)logger.Mock.Setup).BeginScope();
+
+		await That(Act).Throws<MockException>()
+			.WithMessage("The scope setups and verifications do not support '*', because it cannot intercept 'BeginScope'.").AsWildcard();
+	}
+
+	[Test]
+	public async Task ClassWithNonVirtualBeginScope_ShouldThrowForScopeVerifications()
+	{
+		NonVirtualScopeLogger logger = NonVirtualScopeLogger.CreateMock();
+
+		void Act()
+			=> ((IMockVerify<ILogger>)logger.Mock.Verify).BeginScope();
+
+		await That(Act).Throws<MockException>()
+			.WithMessage("The scope setups and verifications do not support '*', because it cannot intercept 'BeginScope'.").AsWildcard()
+			.Because("a verification would never find the scopes that the mock cannot intercept");
+	}
+
+	[Test]
 	public async Task ClassWithNonVirtualLogAndCacheMembers_ShouldThrowForLoggingSetups()
 	{
 		LoggingMemoryCacheBase cache = LoggingMemoryCacheBase.CreateMock();
@@ -312,8 +431,15 @@ public sealed partial class LoggerClassTests
 	{
 		public List<string> Messages { get; } = [];
 
+		public List<string> Scopes { get; } = [];
+
+		public int DisposedScopes { get; private set; }
+
 		public virtual IDisposable? BeginScope<TState>(TState state) where TState : notnull
-			=> null;
+		{
+			Scopes.Add(state.ToString()!);
+			return new Scope(this);
+		}
 
 		public virtual bool IsEnabled(LogLevel logLevel)
 			=> logLevel >= LogLevel.Information;
@@ -321,6 +447,12 @@ public sealed partial class LoggerClassTests
 		public virtual void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception,
 			Func<TState, Exception?, string> formatter)
 			=> Messages.Add(formatter(state, exception));
+
+		private sealed class Scope(RecordingLogger logger) : IDisposable
+		{
+			public void Dispose()
+				=> logger.DisposedScopes++;
+		}
 	}
 
 	public abstract class LoggingMemoryCacheBase : ILogger, IMemoryCache

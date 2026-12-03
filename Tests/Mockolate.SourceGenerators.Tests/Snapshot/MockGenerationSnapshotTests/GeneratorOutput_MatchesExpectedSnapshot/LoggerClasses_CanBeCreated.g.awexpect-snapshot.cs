@@ -154,90 +154,7 @@ internal static partial class Mock
 		public override global::System.IDisposable? BeginScope<TState>(TState state)
 			where TState : default
 		{
-			global::Mockolate.Setup.ReturnMethodSetup<global::System.IDisposable?, TState>? methodSetup = null;
-			global::Mockolate.Setup.VoidMethodSetup<object?>? genericMethodSetup = null;
-			string name_methodSetup = $"global::Mockolate.Tests.GeneratorCoverage.AbstractLoggerBase.BeginScope<{typeof(TState)}>";
-			if (string.IsNullOrEmpty(this.MockRegistry.Scenario))
-			{
-				global::Mockolate.Setup.MethodSetup[]? snapshot_methodSetup = this.MockRegistry.GetMethodSetupSnapshot(global::Mockolate.Mock.ConcreteLogger.MemberId_BeginScope_TState_);
-				if (snapshot_methodSetup is not null)
-				{
-					for (int i_methodSetup = snapshot_methodSetup.Length - 1; i_methodSetup >= 0; i_methodSetup--)
-					{
-						if (snapshot_methodSetup[i_methodSetup] is global::Mockolate.Setup.ReturnMethodSetup<global::System.IDisposable?, TState> t_methodSetup && t_methodSetup.Name == name_methodSetup && t_methodSetup.Matches(state))
-						{
-							methodSetup = t_methodSetup;
-							break;
-						}
-						if (snapshot_methodSetup[i_methodSetup] is global::Mockolate.Setup.VoidMethodSetup<object?> g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.AbstractLoggerBase.BeginScope<>" && g_methodSetup.Matches((object?)state))
-						{
-							genericMethodSetup = g_methodSetup;
-							break;
-						}
-					}
-				}
-				if (methodSetup is null && genericMethodSetup is null && this.MockRegistry.GetFallbackMethodSetups<global::Mockolate.Setup.MethodSetup>(global::Mockolate.Mock.ConcreteLogger.MemberId_BeginScope_TState_, name_methodSetup, "global::Mockolate.Tests.GeneratorCoverage.AbstractLoggerBase.BeginScope<>") is { } fallback_methodSetup)
-				{
-					foreach (global::Mockolate.Setup.MethodSetup s_methodSetup in fallback_methodSetup)
-					{
-						if (s_methodSetup is global::Mockolate.Setup.ReturnMethodSetup<global::System.IDisposable?, TState> t_methodSetup && t_methodSetup.Name == name_methodSetup && t_methodSetup.Matches(state))
-						{
-							methodSetup = t_methodSetup;
-							break;
-						}
-						if (s_methodSetup is global::Mockolate.Setup.VoidMethodSetup<object?> g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.AbstractLoggerBase.BeginScope<>" && g_methodSetup.Matches((object?)state))
-						{
-							genericMethodSetup = g_methodSetup;
-							break;
-						}
-					}
-				}
-			}
-			else
-			{
-				foreach (global::Mockolate.Setup.MethodSetup s_methodSetup in this.MockRegistry.GetMethodSetups<global::Mockolate.Setup.MethodSetup>(global::Mockolate.Mock.ConcreteLogger.MemberId_BeginScope_TState_, name_methodSetup, "global::Mockolate.Tests.GeneratorCoverage.AbstractLoggerBase.BeginScope<>"))
-				{
-					if (s_methodSetup is global::Mockolate.Setup.ReturnMethodSetup<global::System.IDisposable?, TState> t_methodSetup && t_methodSetup.Name == name_methodSetup && t_methodSetup.Matches(state))
-					{
-						methodSetup = t_methodSetup;
-						break;
-					}
-					if (s_methodSetup is global::Mockolate.Setup.VoidMethodSetup<object?> g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.AbstractLoggerBase.BeginScope<>" && g_methodSetup.Matches((object?)state))
-					{
-						genericMethodSetup = g_methodSetup;
-						break;
-					}
-				}
-			}
-			bool hasWrappedResult = false;
-			global::System.IDisposable? wrappedResult = default!;
-			if (this.MockRegistry.Behavior.SkipInteractionRecording == false)
-			{
-				this.MockRegistry.RegisterInteraction(new global::Mockolate.Interactions.MethodInvocation<TState>($"global::Mockolate.Tests.GeneratorCoverage.AbstractLoggerBase.BeginScope<{typeof(TState)}>", state));
-			}
-			try
-			{
-				if (this.MockRegistry.Wraps is global::Mockolate.Tests.GeneratorCoverage.ConcreteLogger wraps)
-				{
-					wrappedResult = wraps.BeginScope<TState>(state);
-					hasWrappedResult = true;
-				}
-				if (!(methodSetup?.SkipBaseClass(this.MockRegistry.Behavior) ?? genericMethodSetup?.SkipBaseClass(this.MockRegistry.Behavior) ?? this.MockRegistry.Behavior.SkipBaseClass) && !hasWrappedResult)
-				{
-					wrappedResult = base.BeginScope<TState>(state);
-					hasWrappedResult = true;
-				}
-			}
-			finally
-			{
-				methodSetup?.TriggerCallbacks(state);
-				genericMethodSetup?.TriggerCallbacks((object?)state);
-			}
-			if (methodSetup?.HasReturnCallbacks != true && hasWrappedResult)
-			{
-				return wrappedResult;
-			}
-			return methodSetup?.TryGetReturnValue(state, out var returnValue) == true ? returnValue : (this.MockRegistry.Behavior.DefaultValue.Probe<global::System.IDisposable?>() switch { global::Mockolate.Internals.DefaultValueSource.None => default(global::System.IDisposable?)!, global::Mockolate.Internals.DefaultValueSource.WithoutArguments => this.MockRegistry.Behavior.DefaultValue.Generate(default(global::System.IDisposable?)!), _ => this.MockRegistry.Behavior.DefaultValue.Generate(default(global::System.IDisposable?)!, state) });
+			return global::Mockolate.MockolateLogging.DispatchScope(this.MockRegistry, global::Mockolate.Mock.ConcreteLogger.MemberId_BeginScope_TState_, "global::Mockolate.Tests.GeneratorCoverage.AbstractLoggerBase.BeginScope", null, state, () => base.BeginScope<TState>(state));
 		}
 
 		/// <inheritdoc cref="global::Mockolate.Tests.GeneratorCoverage.AbstractLoggerBase.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel)" />
@@ -1747,90 +1664,7 @@ internal static partial class Mock
 		public override global::System.IDisposable? BeginScope<TState>(TState state)
 			where TState : default
 		{
-			global::Mockolate.Setup.ReturnMethodSetup<global::System.IDisposable?, TState>? methodSetup = null;
-			global::Mockolate.Setup.VoidMethodSetup<object?>? genericMethodSetup = null;
-			string name_methodSetup = $"global::Mockolate.Tests.GeneratorCoverage.VirtualLoggerBase.BeginScope<{typeof(TState)}>";
-			if (string.IsNullOrEmpty(this.MockRegistry.Scenario))
-			{
-				global::Mockolate.Setup.MethodSetup[]? snapshot_methodSetup = this.MockRegistry.GetMethodSetupSnapshot(global::Mockolate.Mock.LeafLogger.MemberId_BeginScope_TState_);
-				if (snapshot_methodSetup is not null)
-				{
-					for (int i_methodSetup = snapshot_methodSetup.Length - 1; i_methodSetup >= 0; i_methodSetup--)
-					{
-						if (snapshot_methodSetup[i_methodSetup] is global::Mockolate.Setup.ReturnMethodSetup<global::System.IDisposable?, TState> t_methodSetup && t_methodSetup.Name == name_methodSetup && t_methodSetup.Matches(state))
-						{
-							methodSetup = t_methodSetup;
-							break;
-						}
-						if (snapshot_methodSetup[i_methodSetup] is global::Mockolate.Setup.VoidMethodSetup<object?> g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.VirtualLoggerBase.BeginScope<>" && g_methodSetup.Matches((object?)state))
-						{
-							genericMethodSetup = g_methodSetup;
-							break;
-						}
-					}
-				}
-				if (methodSetup is null && genericMethodSetup is null && this.MockRegistry.GetFallbackMethodSetups<global::Mockolate.Setup.MethodSetup>(global::Mockolate.Mock.LeafLogger.MemberId_BeginScope_TState_, name_methodSetup, "global::Mockolate.Tests.GeneratorCoverage.VirtualLoggerBase.BeginScope<>") is { } fallback_methodSetup)
-				{
-					foreach (global::Mockolate.Setup.MethodSetup s_methodSetup in fallback_methodSetup)
-					{
-						if (s_methodSetup is global::Mockolate.Setup.ReturnMethodSetup<global::System.IDisposable?, TState> t_methodSetup && t_methodSetup.Name == name_methodSetup && t_methodSetup.Matches(state))
-						{
-							methodSetup = t_methodSetup;
-							break;
-						}
-						if (s_methodSetup is global::Mockolate.Setup.VoidMethodSetup<object?> g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.VirtualLoggerBase.BeginScope<>" && g_methodSetup.Matches((object?)state))
-						{
-							genericMethodSetup = g_methodSetup;
-							break;
-						}
-					}
-				}
-			}
-			else
-			{
-				foreach (global::Mockolate.Setup.MethodSetup s_methodSetup in this.MockRegistry.GetMethodSetups<global::Mockolate.Setup.MethodSetup>(global::Mockolate.Mock.LeafLogger.MemberId_BeginScope_TState_, name_methodSetup, "global::Mockolate.Tests.GeneratorCoverage.VirtualLoggerBase.BeginScope<>"))
-				{
-					if (s_methodSetup is global::Mockolate.Setup.ReturnMethodSetup<global::System.IDisposable?, TState> t_methodSetup && t_methodSetup.Name == name_methodSetup && t_methodSetup.Matches(state))
-					{
-						methodSetup = t_methodSetup;
-						break;
-					}
-					if (s_methodSetup is global::Mockolate.Setup.VoidMethodSetup<object?> g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.VirtualLoggerBase.BeginScope<>" && g_methodSetup.Matches((object?)state))
-					{
-						genericMethodSetup = g_methodSetup;
-						break;
-					}
-				}
-			}
-			bool hasWrappedResult = false;
-			global::System.IDisposable? wrappedResult = default!;
-			if (this.MockRegistry.Behavior.SkipInteractionRecording == false)
-			{
-				this.MockRegistry.RegisterInteraction(new global::Mockolate.Interactions.MethodInvocation<TState>($"global::Mockolate.Tests.GeneratorCoverage.VirtualLoggerBase.BeginScope<{typeof(TState)}>", state));
-			}
-			try
-			{
-				if (this.MockRegistry.Wraps is global::Mockolate.Tests.GeneratorCoverage.LeafLogger wraps)
-				{
-					wrappedResult = wraps.BeginScope<TState>(state);
-					hasWrappedResult = true;
-				}
-				if (!(methodSetup?.SkipBaseClass(this.MockRegistry.Behavior) ?? genericMethodSetup?.SkipBaseClass(this.MockRegistry.Behavior) ?? this.MockRegistry.Behavior.SkipBaseClass) && !hasWrappedResult)
-				{
-					wrappedResult = base.BeginScope<TState>(state);
-					hasWrappedResult = true;
-				}
-			}
-			finally
-			{
-				methodSetup?.TriggerCallbacks(state);
-				genericMethodSetup?.TriggerCallbacks((object?)state);
-			}
-			if (methodSetup?.HasReturnCallbacks != true && hasWrappedResult)
-			{
-				return wrappedResult;
-			}
-			return methodSetup?.TryGetReturnValue(state, out var returnValue) == true ? returnValue : (this.MockRegistry.Behavior.DefaultValue.Probe<global::System.IDisposable?>() switch { global::Mockolate.Internals.DefaultValueSource.None => default(global::System.IDisposable?)!, global::Mockolate.Internals.DefaultValueSource.WithoutArguments => this.MockRegistry.Behavior.DefaultValue.Generate(default(global::System.IDisposable?)!), _ => this.MockRegistry.Behavior.DefaultValue.Generate(default(global::System.IDisposable?)!, state) });
+			return global::Mockolate.MockolateLogging.DispatchScope(this.MockRegistry, global::Mockolate.Mock.LeafLogger.MemberId_BeginScope_TState_, "global::Mockolate.Tests.GeneratorCoverage.VirtualLoggerBase.BeginScope", global::Mockolate.MockolateLogging.CategoryName<global::Mockolate.Tests.GeneratorCoverage.VirtualLoggerBase>.Value, state, () => base.BeginScope<TState>(state));
 		}
 
 		/// <inheritdoc cref="global::Mockolate.Tests.GeneratorCoverage.VirtualLoggerBase.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel)" />
@@ -3179,6 +3013,1086 @@ internal static partial class MockExtensionsForLeafLogger
 		}
 
 		#endregion IMockSetupForLeafLogger
+	}
+}
+
+#nullable disable annotations
+
+// Mock.NonVirtualScopeLogger.g.cs
+//----------------------
+// <auto-generated>
+//     This code was generated by the Mockolate source generator.
+//
+//     Changes to this file may cause incorrect behavior and
+//     will be lost if the code is regenerated!
+// </auto-generated>
+//----------------------
+
+#nullable enable annotations
+namespace Mockolate;
+
+internal static partial class Mock
+{
+	/// <summary>
+	///     A mock implementation for <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see>.
+	/// </summary>
+	[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+	internal class NonVirtualScopeLogger :
+		global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger, IMockForNonVirtualScopeLogger, IMockSetupForNonVirtualScopeLogger, IMockVerifyForNonVirtualScopeLogger,
+		global::Mockolate.IMock, global::Mockolate.Internals.IMockAdapterAccess
+	{
+		internal const int MemberId_IsEnabled = 0;
+		internal const int MemberId_Log_TState_ = 1;
+		internal const int MemberCount = 2;
+
+		/// <summary>
+		///     Creates a <see cref="global::Mockolate.Internals.MockInteractions">MockInteractions</see> sized to <see cref="MemberCount">MemberCount</see> for use as the mock's interaction store.
+		/// </summary>
+		internal static global::Mockolate.Internals.MockInteractions CreateInteractions(global::Mockolate.MockBehavior behavior)
+			=> new global::Mockolate.Internals.MockInteractions(MemberCount, behavior.SkipInteractionRecording);
+
+		/// <summary>
+		///     Builds a <see cref="global::Mockolate.Internals.MockRegistry">MockRegistry</see> backed by a <see cref="global::Mockolate.Internals.MockInteractions">MockInteractions</see> for the members of the mock, from <paramref name="behavior" />.
+		/// </summary>
+		private static global::Mockolate.Internals.MockRegistry MockolateCreateRegistryFromBehavior(global::Mockolate.MockBehavior behavior)
+		{
+			behavior = global::Mockolate.Internals.AutoMocks.UseFactory(behavior, null);
+			global::Mockolate.Internals.MockRegistry registry = new global::Mockolate.Internals.MockRegistry(behavior, MemberCount);
+			MockRegistryProvider.Value = registry;
+			return registry;
+		}
+
+		/// <inheritdoc />
+		[global::System.Diagnostics.DebuggerBrowsable(global::System.Diagnostics.DebuggerBrowsableState.Never)]
+		global::Mockolate.Internals.MockRegistry global::Mockolate.IMock.MockRegistry => this.MockRegistry;
+		private global::Mockolate.Internals.MockRegistry MockRegistry
+		{
+			get => field ?? MockRegistryProvider.Value;
+			set;
+		}
+		[global::System.Diagnostics.DebuggerBrowsable(global::System.Diagnostics.DebuggerBrowsableState.Never)]
+		internal static readonly global::System.Threading.AsyncLocal<global::Mockolate.Internals.MockRegistry> MockRegistryProvider = new global::System.Threading.AsyncLocal<global::Mockolate.Internals.MockRegistry>();
+
+
+		/// <inheritdoc />
+		[global::System.Diagnostics.DebuggerBrowsable(global::System.Diagnostics.DebuggerBrowsableState.Never)]
+		IMockSetupForNonVirtualScopeLogger IMockForNonVirtualScopeLogger.Setup
+			=> this;
+		/// <inheritdoc />
+		IMockInScenarioForNonVirtualScopeLogger IMockForNonVirtualScopeLogger.InScenario(string scenario)
+			=> new MockInScenarioForNonVirtualScopeLogger(this.MockRegistry, scenario);
+
+		/// <inheritdoc />
+		IMockForNonVirtualScopeLogger IMockForNonVirtualScopeLogger.InScenario(string scenario, global::System.Action<IMockInScenarioForNonVirtualScopeLogger> setup)
+		{
+			setup.Invoke(new MockInScenarioForNonVirtualScopeLogger(this.MockRegistry, scenario));
+			return this;
+		}
+
+		/// <inheritdoc />
+		IMockForNonVirtualScopeLogger IMockForNonVirtualScopeLogger.TransitionTo(string scenario)
+		{
+			this.MockRegistry.TransitionTo(scenario);
+			return this;
+		}
+		/// <inheritdoc />
+		[global::System.Diagnostics.DebuggerBrowsable(global::System.Diagnostics.DebuggerBrowsableState.Never)]
+		IMockVerifyForNonVirtualScopeLogger IMockForNonVirtualScopeLogger.Verify
+			=> this;
+		/// <inheritdoc />
+		global::Mockolate.Verify.VerificationResult<IMockVerifyForNonVirtualScopeLogger> IMockForNonVirtualScopeLogger.VerifySetup(global::Mockolate.Setup.IMethodSetup setup)
+			=> this.MockRegistry.Method<IMockVerifyForNonVirtualScopeLogger>(this, setup);
+		/// <inheritdoc />
+		bool IMockForNonVirtualScopeLogger.VerifyThatAllInteractionsAreVerified()
+			=> this.MockRegistry.AreAllInteractionsVerified("global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled");
+		/// <inheritdoc />
+		bool IMockForNonVirtualScopeLogger.VerifyThatAllSetupsAreUsed()
+			=> this.MockRegistry.GetUnusedSetups(this.MockRegistry.Interactions).Count == 0;
+		/// <inheritdoc />
+		void IMockForNonVirtualScopeLogger.ClearAllInteractions()
+			=> this.MockRegistry.ClearAllInteractions();
+		/// <inheritdoc />
+		global::Mockolate.Monitor.MockMonitor<IMockVerifyForNonVirtualScopeLogger> IMockForNonVirtualScopeLogger.Monitor()
+			=> new global::Mockolate.Monitor.MockMonitor<IMockVerifyForNonVirtualScopeLogger>(this.MockRegistry.Interactions, interactions => new VerifyMonitorNonVirtualScopeLogger(new global::Mockolate.Internals.MockRegistry(this.MockRegistry, interactions)));
+		/// <inheritdoc />
+		global::System.IDisposable IMockForNonVirtualScopeLogger.TrackCallOrder(global::Mockolate.IMock other, params global::Mockolate.IMock[] more)
+			=> this.MockRegistry.TrackCallOrder(this, other, more);
+
+		/// <inheritdoc />
+		string global::Mockolate.IMock.ToString()
+			=> "Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger mock";
+
+		/// <inheritdoc />
+		global::Mockolate.Internals.MockRegistry global::Mockolate.Internals.IMockAdapterAccess.MockRegistry => this.MockRegistry;
+		/// <inheritdoc />
+		string global::Mockolate.Internals.IMockAdapterAccess.Scenario => "";
+		/// <inheritdoc />
+		int global::Mockolate.Internals.IMockAdapterAccess.GetMemberId(string memberName)
+			=> memberName switch
+			{
+				"IsEnabled" => global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_IsEnabled,
+				"Log" => global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_Log_TState_,
+				_ => -1,
+			};
+		/// <inheritdoc />
+		string global::Mockolate.Internals.IMockAdapterAccess.GetMemberName(string memberName)
+			=> memberName switch
+			{
+				"IsEnabled" => "global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled",
+				"Log" => "global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log<",
+				_ => "",
+			};
+
+		/// <inheritdoc cref="NonVirtualScopeLogger" />
+		public NonVirtualScopeLogger(global::Mockolate.Internals.MockRegistry mockRegistry)
+			: base()
+		{
+			this.MockRegistry = mockRegistry;
+		}
+
+		/// <inheritdoc cref="NonVirtualScopeLogger" />
+		public NonVirtualScopeLogger(global::Mockolate.MockBehavior behavior)
+			: this(MockolateCreateRegistryFromBehavior(behavior))
+		{
+		}
+
+		#region Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger
+
+		/// <inheritdoc cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel)" />
+		public override bool IsEnabled(global::Microsoft.Extensions.Logging.LogLevel logLevel)
+		{
+			global::Mockolate.Setup.ReturnMethodSetup<bool, global::Microsoft.Extensions.Logging.LogLevel>? methodSetup = null;
+			if (string.IsNullOrEmpty(this.MockRegistry.Scenario))
+			{
+				global::Mockolate.Setup.MethodSetup[]? snapshot_methodSetup = this.MockRegistry.GetMethodSetupSnapshot(global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_IsEnabled);
+				if (snapshot_methodSetup is not null)
+				{
+					for (int i_methodSetup = snapshot_methodSetup.Length - 1; i_methodSetup >= 0; i_methodSetup--)
+					{
+						if (snapshot_methodSetup[i_methodSetup] is global::Mockolate.Setup.ReturnMethodSetup<bool, global::Microsoft.Extensions.Logging.LogLevel> s_methodSetup && s_methodSetup.Matches(logLevel))
+						{
+							methodSetup = s_methodSetup;
+							break;
+						}
+					}
+				}
+				if (methodSetup is null && this.MockRegistry.GetFallbackMethodSetups<global::Mockolate.Setup.ReturnMethodSetup<bool, global::Microsoft.Extensions.Logging.LogLevel>>(global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_IsEnabled, "global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled") is { } fallback_methodSetup)
+				{
+					foreach (global::Mockolate.Setup.ReturnMethodSetup<bool, global::Microsoft.Extensions.Logging.LogLevel> s_methodSetup in fallback_methodSetup)
+					{
+						if (s_methodSetup.Matches(logLevel))
+						{
+							methodSetup = s_methodSetup;
+							break;
+						}
+					}
+				}
+			}
+			else
+			{
+				foreach (global::Mockolate.Setup.ReturnMethodSetup<bool, global::Microsoft.Extensions.Logging.LogLevel> s_methodSetup in this.MockRegistry.GetMethodSetups<global::Mockolate.Setup.ReturnMethodSetup<bool, global::Microsoft.Extensions.Logging.LogLevel>>("global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled"))
+				{
+					if (s_methodSetup.Matches(logLevel))
+					{
+						methodSetup = s_methodSetup;
+						break;
+					}
+				}
+			}
+			bool hasWrappedResult = false;
+			bool wrappedResult = default!;
+			if (this.MockRegistry.Behavior.SkipInteractionRecording == false)
+			{
+				global::Mockolate.Internals.MethodRecords<global::Microsoft.Extensions.Logging.LogLevel>.Append((global::Mockolate.Internals.MockInteractions)this.MockRegistry.Interactions, global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_IsEnabled, "global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled", logLevel);
+			}
+			try
+			{
+				if (this.MockRegistry.Wraps is global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger wraps)
+				{
+					wrappedResult = wraps.IsEnabled(logLevel);
+					hasWrappedResult = true;
+				}
+				if (!(methodSetup?.SkipBaseClass(this.MockRegistry.Behavior) ?? this.MockRegistry.Behavior.SkipBaseClass) && !hasWrappedResult)
+				{
+					wrappedResult = base.IsEnabled(logLevel);
+					hasWrappedResult = true;
+				}
+			}
+			finally
+			{
+				methodSetup?.TriggerCallbacks(logLevel);
+			}
+			if (methodSetup?.HasReturnCallbacks != true && hasWrappedResult)
+			{
+				return wrappedResult;
+			}
+			return methodSetup?.TryGetReturnValue(logLevel, out var returnValue) == true ? returnValue : global::Mockolate.MockolateLogging.IsEnabled(this.MockRegistry, logLevel);
+		}
+
+		/// <inheritdoc cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log{TState}(global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception, global::System.Func{TState, global::System.Exception, string})" />
+		public override void Log<TState>(global::Microsoft.Extensions.Logging.LogLevel logLevel, global::Microsoft.Extensions.Logging.EventId eventId, TState state, global::System.Exception? exception, global::System.Func<TState, global::System.Exception?, string> formatter)
+			where TState : default
+		{
+			global::Mockolate.MockolateLogging.DispatchLog(this.MockRegistry, global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_Log_TState_, "global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log", null, logLevel, eventId, state, exception, formatter, () => base.Log<TState>(logLevel, eventId, state, exception, formatter));
+		}
+
+		#endregion Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger
+
+		#region IMockSetupForNonVirtualScopeLogger
+
+		/// <inheritdoc />
+		global::Mockolate.Setup.IReturnMethodSetupWithCallback<bool, global::Microsoft.Extensions.Logging.LogLevel> global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger.IsEnabled(global::Mockolate.Parameters.IParameters parameters)
+		{
+			var methodSetup = new global::Mockolate.Setup.ReturnMethodSetup<bool, global::Microsoft.Extensions.Logging.LogLevel>.WithParameters(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled", parameters, "logLevel");
+			this.MockRegistry.SetupMethod(global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_IsEnabled, methodSetup);
+			return methodSetup;
+		}
+
+		/// <inheritdoc />
+		global::Mockolate.Setup.IReturnMethodSetupWithCallback<bool, global::Microsoft.Extensions.Logging.LogLevel> global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger.IsEnabled(global::Mockolate.Parameters.IParameter<global::Microsoft.Extensions.Logging.LogLevel>? logLevel)
+		{
+			var methodSetup = new global::Mockolate.Setup.ReturnMethodSetup<bool, global::Microsoft.Extensions.Logging.LogLevel>.WithParameterCollection(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled", global::Mockolate.CovariantParameterAdapter<global::Microsoft.Extensions.Logging.LogLevel>.Wrap(logLevel ?? global::Mockolate.Internals.Matchers.IsNull<global::Microsoft.Extensions.Logging.LogLevel>()));
+			this.MockRegistry.SetupMethod(global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_IsEnabled, methodSetup);
+			return methodSetup;
+		}
+
+		/// <inheritdoc />
+		global::Mockolate.Setup.IReturnMethodSetupParameterIgnorer<bool, global::Microsoft.Extensions.Logging.LogLevel> global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel logLevel)
+		{
+			var methodSetup = new global::Mockolate.Setup.ReturnMethodSetup<bool, global::Microsoft.Extensions.Logging.LogLevel>.WithLiteralValues(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled", logLevel);
+			this.MockRegistry.SetupMethod(global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_IsEnabled, methodSetup);
+			return methodSetup;
+		}
+
+		/// <inheritdoc />
+		global::Mockolate.Setup.IVoidMethodSetupWithCallback<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>> global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger.Log<TState>(global::Mockolate.Parameters.IParameters parameters)
+			where TState : default
+		{
+			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>>.WithParameters(this.MockRegistry, $"global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log<{typeof(TState)}>", parameters, "logLevel", "eventId", "state", "exception", "formatter");
+			this.MockRegistry.SetupMethod(global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_Log_TState_, methodSetup);
+			return methodSetup;
+		}
+
+		/// <inheritdoc />
+		global::Mockolate.Setup.IVoidMethodSetupWithCallback<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>> global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger.Log<TState>(global::Mockolate.Parameters.IParameter<global::Microsoft.Extensions.Logging.LogLevel>? logLevel, global::Mockolate.Parameters.IParameter<global::Microsoft.Extensions.Logging.EventId>? eventId, global::Mockolate.Parameters.IParameter<TState>? state, global::Mockolate.Parameters.IParameter<global::System.Exception?>? exception, global::Mockolate.Parameters.IParameter<global::System.Func<TState, global::System.Exception?, string>>? formatter)
+			where TState : default
+		{
+			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>>.WithParameterCollection(this.MockRegistry, $"global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log<{typeof(TState)}>", global::Mockolate.CovariantParameterAdapter<global::Microsoft.Extensions.Logging.LogLevel>.Wrap(logLevel ?? global::Mockolate.Internals.Matchers.IsNull<global::Microsoft.Extensions.Logging.LogLevel>()), global::Mockolate.CovariantParameterAdapter<global::Microsoft.Extensions.Logging.EventId>.Wrap(eventId ?? global::Mockolate.Internals.Matchers.IsNull<global::Microsoft.Extensions.Logging.EventId>()), global::Mockolate.CovariantParameterAdapter<TState>.Wrap(state ?? global::Mockolate.Internals.Matchers.IsNull<TState>()), global::Mockolate.CovariantParameterAdapter<global::System.Exception?>.Wrap(exception ?? global::Mockolate.Internals.Matchers.IsNull<global::System.Exception?>()), global::Mockolate.CovariantParameterAdapter<global::System.Func<TState, global::System.Exception?, string>>.Wrap(formatter ?? global::Mockolate.Internals.Matchers.IsNull<global::System.Func<TState, global::System.Exception?, string>>()));
+			this.MockRegistry.SetupMethod(global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_Log_TState_, methodSetup);
+			return methodSetup;
+		}
+
+		/// <inheritdoc />
+		global::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>> global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger.Log<TState>(global::Microsoft.Extensions.Logging.LogLevel logLevel, global::Microsoft.Extensions.Logging.EventId eventId, TState state, global::System.Exception? exception, global::System.Func<TState, global::System.Exception?, string> formatter)
+			where TState : default
+		{
+			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>>.WithParameterCollection(this.MockRegistry, $"global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log<{typeof(TState)}>", (global::Mockolate.Parameters.IParameterMatch<global::Microsoft.Extensions.Logging.LogLevel>)global::Mockolate.Internals.Matchers.IsValue<global::Microsoft.Extensions.Logging.LogLevel>(logLevel), (global::Mockolate.Parameters.IParameterMatch<global::Microsoft.Extensions.Logging.EventId>)global::Mockolate.Internals.Matchers.IsValue<global::Microsoft.Extensions.Logging.EventId>(eventId), global::Mockolate.Internals.Matchers.IsValueOrMatcher<TState>(state), (global::Mockolate.Parameters.IParameterMatch<global::System.Exception?>)global::Mockolate.Internals.Matchers.IsValue<global::System.Exception?>(exception), (global::Mockolate.Parameters.IParameterMatch<global::System.Func<TState, global::System.Exception?, string>>)global::Mockolate.Internals.Matchers.IsValue<global::System.Func<TState, global::System.Exception?, string>>(formatter));
+			this.MockRegistry.SetupMethod(global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_Log_TState_, methodSetup);
+			return methodSetup;
+		}
+
+		/// <inheritdoc />
+		global::Mockolate.Setup.IVoidMethodSetupWithCallback<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>> global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger.Log<TState>(global::Microsoft.Extensions.Logging.LogLevel logLevel, global::Microsoft.Extensions.Logging.EventId eventId, global::Mockolate.Parameters.IParameter<TState>? state, global::System.Exception? exception, global::System.Func<TState, global::System.Exception?, string> formatter)
+			where TState : default
+		{
+			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>>.WithParameterCollection(this.MockRegistry, $"global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log<{typeof(TState)}>", (global::Mockolate.Parameters.IParameterMatch<global::Microsoft.Extensions.Logging.LogLevel>)global::Mockolate.Internals.Matchers.IsValue<global::Microsoft.Extensions.Logging.LogLevel>(logLevel), (global::Mockolate.Parameters.IParameterMatch<global::Microsoft.Extensions.Logging.EventId>)global::Mockolate.Internals.Matchers.IsValue<global::Microsoft.Extensions.Logging.EventId>(eventId), global::Mockolate.CovariantParameterAdapter<TState>.Wrap(state ?? global::Mockolate.Internals.Matchers.IsNull<TState>()), (global::Mockolate.Parameters.IParameterMatch<global::System.Exception?>)global::Mockolate.Internals.Matchers.IsValue<global::System.Exception?>(exception), (global::Mockolate.Parameters.IParameterMatch<global::System.Func<TState, global::System.Exception?, string>>)global::Mockolate.Internals.Matchers.IsValue<global::System.Func<TState, global::System.Exception?, string>>(formatter));
+			this.MockRegistry.SetupMethod(global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_Log_TState_, methodSetup);
+			return methodSetup;
+		}
+
+		#endregion IMockSetupForNonVirtualScopeLogger
+
+		#region IMockVerifyForNonVirtualScopeLogger
+
+		/// <inheritdoc />
+		global::Mockolate.Verify.VerificationResult<IMockVerifyForNonVirtualScopeLogger> IMockVerifyForNonVirtualScopeLogger.IsEnabled(global::Mockolate.Parameters.IParameters parameters)
+			=> this.MockRegistry.VerifyMethod<IMockVerifyForNonVirtualScopeLogger, global::Mockolate.Interactions.MethodInvocation<global::Microsoft.Extensions.Logging.LogLevel>>(this, global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_IsEnabled, "global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled", __i => parameters switch
+				{
+					global::Mockolate.Parameters.IParametersMatch m => m.Matches([__i.Parameter1]),
+					global::Mockolate.Parameters.INamedParametersMatch m => m.Matches([("logLevel", __i.Parameter1)]),
+					_ => true
+				}, () => $"IsEnabled({parameters})");
+		/// <inheritdoc />
+		global::Mockolate.Verify.VerificationResult<IMockVerifyForNonVirtualScopeLogger> IMockVerifyForNonVirtualScopeLogger.IsEnabled(global::Mockolate.Parameters.IParameter<global::Microsoft.Extensions.Logging.LogLevel>? logLevel)
+			=> this.MockRegistry.VerifyMethod<IMockVerifyForNonVirtualScopeLogger, global::Microsoft.Extensions.Logging.LogLevel>(this, global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_IsEnabled, "global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled", logLevel is null ? (global::Mockolate.Parameters.IParameterMatch<global::Microsoft.Extensions.Logging.LogLevel>)global::Mockolate.It.Is<global::Microsoft.Extensions.Logging.LogLevel>(default!) : global::Mockolate.CovariantParameterAdapter<global::Microsoft.Extensions.Logging.LogLevel>.Wrap(logLevel), logLevel, static (logLevel) => $"IsEnabled({(global::Mockolate.Internals.ValueFormatter.Format((object?)logLevel))})");
+		/// <inheritdoc />
+		global::Mockolate.Verify.VerificationResult<IMockVerifyForNonVirtualScopeLogger>.IgnoreParameters IMockVerifyForNonVirtualScopeLogger.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel logLevel)
+			=> this.MockRegistry.VerifyMethod<IMockVerifyForNonVirtualScopeLogger, global::Microsoft.Extensions.Logging.LogLevel>(this, global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_IsEnabled, "global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled", logLevel, static (logLevel) => $"IsEnabled({(global::Mockolate.Internals.ValueFormatter.Format((object?)logLevel))})");
+		/// <inheritdoc />
+		global::Mockolate.Verify.VerificationResult<IMockVerifyForNonVirtualScopeLogger> IMockVerifyForNonVirtualScopeLogger.Log<TState>(global::Mockolate.Parameters.IParameters parameters)
+			where TState : default
+			=> this.MockRegistry.VerifyMethod<IMockVerifyForNonVirtualScopeLogger, global::Mockolate.Interactions.MethodInvocation<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>>>(this, -1, $"global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log<{typeof(TState)}>", __i => parameters switch
+				{
+					global::Mockolate.Parameters.IParametersMatch m => m.Matches([__i.Parameter1, __i.Parameter2, __i.Parameter3, __i.Parameter4, __i.Parameter5]),
+					global::Mockolate.Parameters.INamedParametersMatch m => m.Matches([("logLevel", __i.Parameter1), ("eventId", __i.Parameter2), ("state", __i.Parameter3), ("exception", __i.Parameter4), ("formatter", __i.Parameter5)]),
+					_ => true
+				}, () => $"Log<TState>({parameters})");
+		/// <inheritdoc />
+		global::Mockolate.Verify.VerificationResult<IMockVerifyForNonVirtualScopeLogger> IMockVerifyForNonVirtualScopeLogger.Log<TState>(global::Mockolate.Parameters.IParameter<global::Microsoft.Extensions.Logging.LogLevel>? logLevel, global::Mockolate.Parameters.IParameter<global::Microsoft.Extensions.Logging.EventId>? eventId, global::Mockolate.Parameters.IParameter<TState>? state, global::Mockolate.Parameters.IParameter<global::System.Exception?>? exception, global::Mockolate.Parameters.IParameter<global::System.Func<TState, global::System.Exception?, string>>? formatter)
+			where TState : default
+			=> this.MockRegistry.VerifyMethod<IMockVerifyForNonVirtualScopeLogger, global::Mockolate.Interactions.MethodInvocation<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>>>(this, -1, $"global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log<{typeof(TState)}>", __i => 
+				(logLevel is not null ? global::Mockolate.CovariantParameterAdapter<global::Microsoft.Extensions.Logging.LogLevel>.Wrap(logLevel).Matches(__i.Parameter1) : global::System.Collections.Generic.EqualityComparer<global::Microsoft.Extensions.Logging.LogLevel>.Default.Equals(__i.Parameter1, default(global::Microsoft.Extensions.Logging.LogLevel))) && 
+				(eventId is not null ? global::Mockolate.CovariantParameterAdapter<global::Microsoft.Extensions.Logging.EventId>.Wrap(eventId).Matches(__i.Parameter2) : global::System.Collections.Generic.EqualityComparer<global::Microsoft.Extensions.Logging.EventId>.Default.Equals(__i.Parameter2, default(global::Microsoft.Extensions.Logging.EventId))) && 
+				(state is not null ? global::Mockolate.CovariantParameterAdapter<TState>.Wrap(state).Matches(__i.Parameter3) : global::System.Collections.Generic.EqualityComparer<TState>.Default.Equals(__i.Parameter3, default(TState))) && 
+				(exception is not null ? global::Mockolate.CovariantParameterAdapter<global::System.Exception?>.Wrap(exception).Matches(__i.Parameter4) : global::System.Collections.Generic.EqualityComparer<global::System.Exception?>.Default.Equals(__i.Parameter4, default(global::System.Exception?))) && 
+				(formatter is not null ? global::Mockolate.CovariantParameterAdapter<global::System.Func<TState, global::System.Exception?, string>>.Wrap(formatter).Matches(__i.Parameter5) : global::System.Collections.Generic.EqualityComparer<global::System.Func<TState, global::System.Exception?, string>>.Default.Equals(__i.Parameter5, default(global::System.Func<TState, global::System.Exception?, string>))), () => $"Log<TState>({(global::Mockolate.Internals.ValueFormatter.Format((object?)logLevel))}, {(global::Mockolate.Internals.ValueFormatter.Format((object?)eventId))}, {(global::Mockolate.Internals.ValueFormatter.Format((object?)state))}, {(global::Mockolate.Internals.ValueFormatter.Format((object?)exception))}, {(global::Mockolate.Internals.ValueFormatter.Format((object?)formatter))})");
+		/// <inheritdoc />
+		global::Mockolate.Verify.VerificationResult<IMockVerifyForNonVirtualScopeLogger>.IgnoreParameters IMockVerifyForNonVirtualScopeLogger.Log<TState>(global::Microsoft.Extensions.Logging.LogLevel logLevel, global::Microsoft.Extensions.Logging.EventId eventId, TState state, global::System.Exception? exception, global::System.Func<TState, global::System.Exception?, string> formatter)
+			where TState : default
+		{
+			global::Mockolate.Parameters.IParameterMatch<TState>? __match3 = global::Mockolate.Internals.Matchers.AsMatcher<TState>(state);
+			return this.MockRegistry.VerifyMethod<IMockVerifyForNonVirtualScopeLogger, global::Mockolate.Interactions.MethodInvocation<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>>>(this, -1, $"global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log<{typeof(TState)}>", __i => 
+				(global::System.Collections.Generic.EqualityComparer<global::Microsoft.Extensions.Logging.LogLevel>.Default.Equals(logLevel, __i.Parameter1)) && 
+				(global::System.Collections.Generic.EqualityComparer<global::Microsoft.Extensions.Logging.EventId>.Default.Equals(eventId, __i.Parameter2)) && 
+				(__match3?.Matches(__i.Parameter3) ?? global::System.Collections.Generic.EqualityComparer<TState>.Default.Equals(state, __i.Parameter3)) && 
+				(global::System.Collections.Generic.EqualityComparer<global::System.Exception?>.Default.Equals(exception, __i.Parameter4)) && 
+				(global::System.Collections.Generic.EqualityComparer<global::System.Func<TState, global::System.Exception?, string>>.Default.Equals(formatter, __i.Parameter5)), () => $"Log<TState>({(global::Mockolate.Internals.ValueFormatter.Format((object?)logLevel))}, {(global::Mockolate.Internals.ValueFormatter.Format((object?)eventId))}, {(global::Mockolate.Internals.ValueFormatter.Format((object?)state))}, {(global::Mockolate.Internals.ValueFormatter.Format((object?)exception))}, {(global::Mockolate.Internals.ValueFormatter.Format((object?)formatter))})");
+		}
+		/// <inheritdoc />
+		global::Mockolate.Verify.VerificationResult<IMockVerifyForNonVirtualScopeLogger> IMockVerifyForNonVirtualScopeLogger.Log<TState>(global::Microsoft.Extensions.Logging.LogLevel logLevel, global::Microsoft.Extensions.Logging.EventId eventId, global::Mockolate.Parameters.IParameter<TState>? state, global::System.Exception? exception, global::System.Func<TState, global::System.Exception?, string> formatter)
+			where TState : default
+			=> this.MockRegistry.VerifyMethod<IMockVerifyForNonVirtualScopeLogger, global::Mockolate.Interactions.MethodInvocation<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>>>(this, -1, $"global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log<{typeof(TState)}>", __i => 
+				(global::System.Collections.Generic.EqualityComparer<global::Microsoft.Extensions.Logging.LogLevel>.Default.Equals(logLevel, __i.Parameter1)) && 
+				(global::System.Collections.Generic.EqualityComparer<global::Microsoft.Extensions.Logging.EventId>.Default.Equals(eventId, __i.Parameter2)) && 
+				(state is not null ? global::Mockolate.CovariantParameterAdapter<TState>.Wrap(state).Matches(__i.Parameter3) : global::System.Collections.Generic.EqualityComparer<TState>.Default.Equals(__i.Parameter3, default(TState))) && 
+				(global::System.Collections.Generic.EqualityComparer<global::System.Exception?>.Default.Equals(exception, __i.Parameter4)) && 
+				(global::System.Collections.Generic.EqualityComparer<global::System.Func<TState, global::System.Exception?, string>>.Default.Equals(formatter, __i.Parameter5)), () => $"Log<TState>({(global::Mockolate.Internals.ValueFormatter.Format((object?)logLevel))}, {(global::Mockolate.Internals.ValueFormatter.Format((object?)eventId))}, {(global::Mockolate.Internals.ValueFormatter.Format((object?)state))}, {(global::Mockolate.Internals.ValueFormatter.Format((object?)exception))}, {(global::Mockolate.Internals.ValueFormatter.Format((object?)formatter))})");
+		#endregion IMockVerifyForNonVirtualScopeLogger
+	}
+
+	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+	private sealed class VerifyMonitorNonVirtualScopeLogger(global::Mockolate.Internals.MockRegistry mockRegistry) : global::Mockolate.Mock.IMockVerifyForNonVirtualScopeLogger, global::Mockolate.Internals.IMockAdapterAccess
+	{
+		private global::Mockolate.Internals.MockRegistry MockRegistry { get; } = mockRegistry;
+
+		/// <inheritdoc />
+		global::Mockolate.Internals.MockRegistry global::Mockolate.Internals.IMockAdapterAccess.MockRegistry => this.MockRegistry;
+		/// <inheritdoc />
+		string global::Mockolate.Internals.IMockAdapterAccess.Scenario => "";
+		/// <inheritdoc />
+		int global::Mockolate.Internals.IMockAdapterAccess.GetMemberId(string memberName)
+			=> memberName switch
+			{
+				"IsEnabled" => global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_IsEnabled,
+				"Log" => global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_Log_TState_,
+				_ => -1,
+			};
+		/// <inheritdoc />
+		string global::Mockolate.Internals.IMockAdapterAccess.GetMemberName(string memberName)
+			=> memberName switch
+			{
+				"IsEnabled" => "global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled",
+				"Log" => "global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log<",
+				_ => "",
+			};
+
+		#region IMockVerifyForNonVirtualScopeLogger
+
+		/// <inheritdoc />
+		global::Mockolate.Verify.VerificationResult<IMockVerifyForNonVirtualScopeLogger> IMockVerifyForNonVirtualScopeLogger.IsEnabled(global::Mockolate.Parameters.IParameters parameters)
+			=> this.MockRegistry.VerifyMethod<IMockVerifyForNonVirtualScopeLogger, global::Mockolate.Interactions.MethodInvocation<global::Microsoft.Extensions.Logging.LogLevel>>(this, global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_IsEnabled, "global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled", __i => parameters switch
+				{
+					global::Mockolate.Parameters.IParametersMatch m => m.Matches([__i.Parameter1]),
+					global::Mockolate.Parameters.INamedParametersMatch m => m.Matches([("logLevel", __i.Parameter1)]),
+					_ => true
+				}, () => $"IsEnabled({parameters})");
+		/// <inheritdoc />
+		global::Mockolate.Verify.VerificationResult<IMockVerifyForNonVirtualScopeLogger> IMockVerifyForNonVirtualScopeLogger.IsEnabled(global::Mockolate.Parameters.IParameter<global::Microsoft.Extensions.Logging.LogLevel>? logLevel)
+			=> this.MockRegistry.VerifyMethod<IMockVerifyForNonVirtualScopeLogger, global::Microsoft.Extensions.Logging.LogLevel>(this, global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_IsEnabled, "global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled", logLevel is null ? (global::Mockolate.Parameters.IParameterMatch<global::Microsoft.Extensions.Logging.LogLevel>)global::Mockolate.It.Is<global::Microsoft.Extensions.Logging.LogLevel>(default!) : global::Mockolate.CovariantParameterAdapter<global::Microsoft.Extensions.Logging.LogLevel>.Wrap(logLevel), logLevel, static (logLevel) => $"IsEnabled({(global::Mockolate.Internals.ValueFormatter.Format((object?)logLevel))})");
+		/// <inheritdoc />
+		global::Mockolate.Verify.VerificationResult<IMockVerifyForNonVirtualScopeLogger>.IgnoreParameters IMockVerifyForNonVirtualScopeLogger.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel logLevel)
+			=> this.MockRegistry.VerifyMethod<IMockVerifyForNonVirtualScopeLogger, global::Microsoft.Extensions.Logging.LogLevel>(this, global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_IsEnabled, "global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled", logLevel, static (logLevel) => $"IsEnabled({(global::Mockolate.Internals.ValueFormatter.Format((object?)logLevel))})");
+		/// <inheritdoc />
+		global::Mockolate.Verify.VerificationResult<IMockVerifyForNonVirtualScopeLogger> IMockVerifyForNonVirtualScopeLogger.Log<TState>(global::Mockolate.Parameters.IParameters parameters)
+			where TState : default
+			=> this.MockRegistry.VerifyMethod<IMockVerifyForNonVirtualScopeLogger, global::Mockolate.Interactions.MethodInvocation<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>>>(this, -1, $"global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log<{typeof(TState)}>", __i => parameters switch
+				{
+					global::Mockolate.Parameters.IParametersMatch m => m.Matches([__i.Parameter1, __i.Parameter2, __i.Parameter3, __i.Parameter4, __i.Parameter5]),
+					global::Mockolate.Parameters.INamedParametersMatch m => m.Matches([("logLevel", __i.Parameter1), ("eventId", __i.Parameter2), ("state", __i.Parameter3), ("exception", __i.Parameter4), ("formatter", __i.Parameter5)]),
+					_ => true
+				}, () => $"Log<TState>({parameters})");
+		/// <inheritdoc />
+		global::Mockolate.Verify.VerificationResult<IMockVerifyForNonVirtualScopeLogger> IMockVerifyForNonVirtualScopeLogger.Log<TState>(global::Mockolate.Parameters.IParameter<global::Microsoft.Extensions.Logging.LogLevel>? logLevel, global::Mockolate.Parameters.IParameter<global::Microsoft.Extensions.Logging.EventId>? eventId, global::Mockolate.Parameters.IParameter<TState>? state, global::Mockolate.Parameters.IParameter<global::System.Exception?>? exception, global::Mockolate.Parameters.IParameter<global::System.Func<TState, global::System.Exception?, string>>? formatter)
+			where TState : default
+			=> this.MockRegistry.VerifyMethod<IMockVerifyForNonVirtualScopeLogger, global::Mockolate.Interactions.MethodInvocation<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>>>(this, -1, $"global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log<{typeof(TState)}>", __i => 
+				(logLevel is not null ? global::Mockolate.CovariantParameterAdapter<global::Microsoft.Extensions.Logging.LogLevel>.Wrap(logLevel).Matches(__i.Parameter1) : global::System.Collections.Generic.EqualityComparer<global::Microsoft.Extensions.Logging.LogLevel>.Default.Equals(__i.Parameter1, default(global::Microsoft.Extensions.Logging.LogLevel))) && 
+				(eventId is not null ? global::Mockolate.CovariantParameterAdapter<global::Microsoft.Extensions.Logging.EventId>.Wrap(eventId).Matches(__i.Parameter2) : global::System.Collections.Generic.EqualityComparer<global::Microsoft.Extensions.Logging.EventId>.Default.Equals(__i.Parameter2, default(global::Microsoft.Extensions.Logging.EventId))) && 
+				(state is not null ? global::Mockolate.CovariantParameterAdapter<TState>.Wrap(state).Matches(__i.Parameter3) : global::System.Collections.Generic.EqualityComparer<TState>.Default.Equals(__i.Parameter3, default(TState))) && 
+				(exception is not null ? global::Mockolate.CovariantParameterAdapter<global::System.Exception?>.Wrap(exception).Matches(__i.Parameter4) : global::System.Collections.Generic.EqualityComparer<global::System.Exception?>.Default.Equals(__i.Parameter4, default(global::System.Exception?))) && 
+				(formatter is not null ? global::Mockolate.CovariantParameterAdapter<global::System.Func<TState, global::System.Exception?, string>>.Wrap(formatter).Matches(__i.Parameter5) : global::System.Collections.Generic.EqualityComparer<global::System.Func<TState, global::System.Exception?, string>>.Default.Equals(__i.Parameter5, default(global::System.Func<TState, global::System.Exception?, string>))), () => $"Log<TState>({(global::Mockolate.Internals.ValueFormatter.Format((object?)logLevel))}, {(global::Mockolate.Internals.ValueFormatter.Format((object?)eventId))}, {(global::Mockolate.Internals.ValueFormatter.Format((object?)state))}, {(global::Mockolate.Internals.ValueFormatter.Format((object?)exception))}, {(global::Mockolate.Internals.ValueFormatter.Format((object?)formatter))})");
+		/// <inheritdoc />
+		global::Mockolate.Verify.VerificationResult<IMockVerifyForNonVirtualScopeLogger>.IgnoreParameters IMockVerifyForNonVirtualScopeLogger.Log<TState>(global::Microsoft.Extensions.Logging.LogLevel logLevel, global::Microsoft.Extensions.Logging.EventId eventId, TState state, global::System.Exception? exception, global::System.Func<TState, global::System.Exception?, string> formatter)
+			where TState : default
+		{
+			global::Mockolate.Parameters.IParameterMatch<TState>? __match3 = global::Mockolate.Internals.Matchers.AsMatcher<TState>(state);
+			return this.MockRegistry.VerifyMethod<IMockVerifyForNonVirtualScopeLogger, global::Mockolate.Interactions.MethodInvocation<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>>>(this, -1, $"global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log<{typeof(TState)}>", __i => 
+				(global::System.Collections.Generic.EqualityComparer<global::Microsoft.Extensions.Logging.LogLevel>.Default.Equals(logLevel, __i.Parameter1)) && 
+				(global::System.Collections.Generic.EqualityComparer<global::Microsoft.Extensions.Logging.EventId>.Default.Equals(eventId, __i.Parameter2)) && 
+				(__match3?.Matches(__i.Parameter3) ?? global::System.Collections.Generic.EqualityComparer<TState>.Default.Equals(state, __i.Parameter3)) && 
+				(global::System.Collections.Generic.EqualityComparer<global::System.Exception?>.Default.Equals(exception, __i.Parameter4)) && 
+				(global::System.Collections.Generic.EqualityComparer<global::System.Func<TState, global::System.Exception?, string>>.Default.Equals(formatter, __i.Parameter5)), () => $"Log<TState>({(global::Mockolate.Internals.ValueFormatter.Format((object?)logLevel))}, {(global::Mockolate.Internals.ValueFormatter.Format((object?)eventId))}, {(global::Mockolate.Internals.ValueFormatter.Format((object?)state))}, {(global::Mockolate.Internals.ValueFormatter.Format((object?)exception))}, {(global::Mockolate.Internals.ValueFormatter.Format((object?)formatter))})");
+		}
+		/// <inheritdoc />
+		global::Mockolate.Verify.VerificationResult<IMockVerifyForNonVirtualScopeLogger> IMockVerifyForNonVirtualScopeLogger.Log<TState>(global::Microsoft.Extensions.Logging.LogLevel logLevel, global::Microsoft.Extensions.Logging.EventId eventId, global::Mockolate.Parameters.IParameter<TState>? state, global::System.Exception? exception, global::System.Func<TState, global::System.Exception?, string> formatter)
+			where TState : default
+			=> this.MockRegistry.VerifyMethod<IMockVerifyForNonVirtualScopeLogger, global::Mockolate.Interactions.MethodInvocation<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>>>(this, -1, $"global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log<{typeof(TState)}>", __i => 
+				(global::System.Collections.Generic.EqualityComparer<global::Microsoft.Extensions.Logging.LogLevel>.Default.Equals(logLevel, __i.Parameter1)) && 
+				(global::System.Collections.Generic.EqualityComparer<global::Microsoft.Extensions.Logging.EventId>.Default.Equals(eventId, __i.Parameter2)) && 
+				(state is not null ? global::Mockolate.CovariantParameterAdapter<TState>.Wrap(state).Matches(__i.Parameter3) : global::System.Collections.Generic.EqualityComparer<TState>.Default.Equals(__i.Parameter3, default(TState))) && 
+				(global::System.Collections.Generic.EqualityComparer<global::System.Exception?>.Default.Equals(exception, __i.Parameter4)) && 
+				(global::System.Collections.Generic.EqualityComparer<global::System.Func<TState, global::System.Exception?, string>>.Default.Equals(formatter, __i.Parameter5)), () => $"Log<TState>({(global::Mockolate.Internals.ValueFormatter.Format((object?)logLevel))}, {(global::Mockolate.Internals.ValueFormatter.Format((object?)eventId))}, {(global::Mockolate.Internals.ValueFormatter.Format((object?)state))}, {(global::Mockolate.Internals.ValueFormatter.Format((object?)exception))}, {(global::Mockolate.Internals.ValueFormatter.Format((object?)formatter))})");
+		#endregion IMockVerifyForNonVirtualScopeLogger
+	}
+
+	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+	private sealed class MockInScenarioForNonVirtualScopeLogger : global::Mockolate.Mock.IMockInScenarioForNonVirtualScopeLogger, global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger, global::Mockolate.Internals.IMockAdapterAccess
+	{
+		private global::Mockolate.Internals.MockRegistry MockRegistry { get; }
+		private string _scenarioName;
+
+		public MockInScenarioForNonVirtualScopeLogger(global::Mockolate.Internals.MockRegistry mockRegistry, string scenario)
+		{
+			this.MockRegistry = mockRegistry;
+			_scenarioName = scenario;
+		}
+
+		/// <inheritdoc />
+		global::Mockolate.Internals.MockRegistry global::Mockolate.Internals.IMockAdapterAccess.MockRegistry => this.MockRegistry;
+		/// <inheritdoc />
+		string global::Mockolate.Internals.IMockAdapterAccess.Scenario => this._scenarioName;
+		/// <inheritdoc />
+		int global::Mockolate.Internals.IMockAdapterAccess.GetMemberId(string memberName)
+			=> memberName switch
+			{
+				"IsEnabled" => global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_IsEnabled,
+				"Log" => global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_Log_TState_,
+				_ => -1,
+			};
+		/// <inheritdoc />
+		string global::Mockolate.Internals.IMockAdapterAccess.GetMemberName(string memberName)
+			=> memberName switch
+			{
+				"IsEnabled" => "global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled",
+				"Log" => "global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log<",
+				_ => "",
+			};
+
+		/// <inheritdoc />
+		global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger global::Mockolate.Mock.IMockInScenarioForNonVirtualScopeLogger.Setup
+			=> this;
+
+		#region IMockSetupForNonVirtualScopeLogger
+
+		/// <inheritdoc />
+		global::Mockolate.Setup.IReturnMethodSetupWithCallback<bool, global::Microsoft.Extensions.Logging.LogLevel> global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger.IsEnabled(global::Mockolate.Parameters.IParameters parameters)
+		{
+			var methodSetup = new global::Mockolate.Setup.ReturnMethodSetup<bool, global::Microsoft.Extensions.Logging.LogLevel>.WithParameters(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled", parameters, "logLevel");
+			this.MockRegistry.SetupMethod(global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_IsEnabled, this._scenarioName, methodSetup);
+			return methodSetup;
+		}
+
+		/// <inheritdoc />
+		global::Mockolate.Setup.IReturnMethodSetupWithCallback<bool, global::Microsoft.Extensions.Logging.LogLevel> global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger.IsEnabled(global::Mockolate.Parameters.IParameter<global::Microsoft.Extensions.Logging.LogLevel>? logLevel)
+		{
+			var methodSetup = new global::Mockolate.Setup.ReturnMethodSetup<bool, global::Microsoft.Extensions.Logging.LogLevel>.WithParameterCollection(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled", global::Mockolate.CovariantParameterAdapter<global::Microsoft.Extensions.Logging.LogLevel>.Wrap(logLevel ?? global::Mockolate.Internals.Matchers.IsNull<global::Microsoft.Extensions.Logging.LogLevel>()));
+			this.MockRegistry.SetupMethod(global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_IsEnabled, this._scenarioName, methodSetup);
+			return methodSetup;
+		}
+
+		/// <inheritdoc />
+		global::Mockolate.Setup.IReturnMethodSetupParameterIgnorer<bool, global::Microsoft.Extensions.Logging.LogLevel> global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel logLevel)
+		{
+			var methodSetup = new global::Mockolate.Setup.ReturnMethodSetup<bool, global::Microsoft.Extensions.Logging.LogLevel>.WithLiteralValues(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled", logLevel);
+			this.MockRegistry.SetupMethod(global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_IsEnabled, this._scenarioName, methodSetup);
+			return methodSetup;
+		}
+
+		/// <inheritdoc />
+		global::Mockolate.Setup.IVoidMethodSetupWithCallback<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>> global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger.Log<TState>(global::Mockolate.Parameters.IParameters parameters)
+			where TState : default
+		{
+			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>>.WithParameters(this.MockRegistry, $"global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log<{typeof(TState)}>", parameters, "logLevel", "eventId", "state", "exception", "formatter");
+			this.MockRegistry.SetupMethod(global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_Log_TState_, this._scenarioName, methodSetup);
+			return methodSetup;
+		}
+
+		/// <inheritdoc />
+		global::Mockolate.Setup.IVoidMethodSetupWithCallback<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>> global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger.Log<TState>(global::Mockolate.Parameters.IParameter<global::Microsoft.Extensions.Logging.LogLevel>? logLevel, global::Mockolate.Parameters.IParameter<global::Microsoft.Extensions.Logging.EventId>? eventId, global::Mockolate.Parameters.IParameter<TState>? state, global::Mockolate.Parameters.IParameter<global::System.Exception?>? exception, global::Mockolate.Parameters.IParameter<global::System.Func<TState, global::System.Exception?, string>>? formatter)
+			where TState : default
+		{
+			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>>.WithParameterCollection(this.MockRegistry, $"global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log<{typeof(TState)}>", global::Mockolate.CovariantParameterAdapter<global::Microsoft.Extensions.Logging.LogLevel>.Wrap(logLevel ?? global::Mockolate.Internals.Matchers.IsNull<global::Microsoft.Extensions.Logging.LogLevel>()), global::Mockolate.CovariantParameterAdapter<global::Microsoft.Extensions.Logging.EventId>.Wrap(eventId ?? global::Mockolate.Internals.Matchers.IsNull<global::Microsoft.Extensions.Logging.EventId>()), global::Mockolate.CovariantParameterAdapter<TState>.Wrap(state ?? global::Mockolate.Internals.Matchers.IsNull<TState>()), global::Mockolate.CovariantParameterAdapter<global::System.Exception?>.Wrap(exception ?? global::Mockolate.Internals.Matchers.IsNull<global::System.Exception?>()), global::Mockolate.CovariantParameterAdapter<global::System.Func<TState, global::System.Exception?, string>>.Wrap(formatter ?? global::Mockolate.Internals.Matchers.IsNull<global::System.Func<TState, global::System.Exception?, string>>()));
+			this.MockRegistry.SetupMethod(global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_Log_TState_, this._scenarioName, methodSetup);
+			return methodSetup;
+		}
+
+		/// <inheritdoc />
+		global::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>> global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger.Log<TState>(global::Microsoft.Extensions.Logging.LogLevel logLevel, global::Microsoft.Extensions.Logging.EventId eventId, TState state, global::System.Exception? exception, global::System.Func<TState, global::System.Exception?, string> formatter)
+			where TState : default
+		{
+			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>>.WithParameterCollection(this.MockRegistry, $"global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log<{typeof(TState)}>", (global::Mockolate.Parameters.IParameterMatch<global::Microsoft.Extensions.Logging.LogLevel>)global::Mockolate.Internals.Matchers.IsValue<global::Microsoft.Extensions.Logging.LogLevel>(logLevel), (global::Mockolate.Parameters.IParameterMatch<global::Microsoft.Extensions.Logging.EventId>)global::Mockolate.Internals.Matchers.IsValue<global::Microsoft.Extensions.Logging.EventId>(eventId), global::Mockolate.Internals.Matchers.IsValueOrMatcher<TState>(state), (global::Mockolate.Parameters.IParameterMatch<global::System.Exception?>)global::Mockolate.Internals.Matchers.IsValue<global::System.Exception?>(exception), (global::Mockolate.Parameters.IParameterMatch<global::System.Func<TState, global::System.Exception?, string>>)global::Mockolate.Internals.Matchers.IsValue<global::System.Func<TState, global::System.Exception?, string>>(formatter));
+			this.MockRegistry.SetupMethod(global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_Log_TState_, this._scenarioName, methodSetup);
+			return methodSetup;
+		}
+
+		/// <inheritdoc />
+		global::Mockolate.Setup.IVoidMethodSetupWithCallback<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>> global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger.Log<TState>(global::Microsoft.Extensions.Logging.LogLevel logLevel, global::Microsoft.Extensions.Logging.EventId eventId, global::Mockolate.Parameters.IParameter<TState>? state, global::System.Exception? exception, global::System.Func<TState, global::System.Exception?, string> formatter)
+			where TState : default
+		{
+			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>>.WithParameterCollection(this.MockRegistry, $"global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log<{typeof(TState)}>", (global::Mockolate.Parameters.IParameterMatch<global::Microsoft.Extensions.Logging.LogLevel>)global::Mockolate.Internals.Matchers.IsValue<global::Microsoft.Extensions.Logging.LogLevel>(logLevel), (global::Mockolate.Parameters.IParameterMatch<global::Microsoft.Extensions.Logging.EventId>)global::Mockolate.Internals.Matchers.IsValue<global::Microsoft.Extensions.Logging.EventId>(eventId), global::Mockolate.CovariantParameterAdapter<TState>.Wrap(state ?? global::Mockolate.Internals.Matchers.IsNull<TState>()), (global::Mockolate.Parameters.IParameterMatch<global::System.Exception?>)global::Mockolate.Internals.Matchers.IsValue<global::System.Exception?>(exception), (global::Mockolate.Parameters.IParameterMatch<global::System.Func<TState, global::System.Exception?, string>>)global::Mockolate.Internals.Matchers.IsValue<global::System.Func<TState, global::System.Exception?, string>>(formatter));
+			this.MockRegistry.SetupMethod(global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_Log_TState_, this._scenarioName, methodSetup);
+			return methodSetup;
+		}
+
+		#endregion IMockSetupForNonVirtualScopeLogger
+	}
+
+	/// <summary>
+	///     The Mockolate accessor for a mock of <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see>, reached through <c>.Mock</c> on the mocked instance.
+	/// </summary>
+	/// <remarks>
+	///     Groups every operation that acts on the mock rather than on the mocked subject: setups, verifications, event raising, scenarios and monitoring.
+	/// </remarks>
+	internal interface IMockForNonVirtualScopeLogger : global::Mockolate.IMock
+	{
+		/// <summary>
+		///     Configures how members of the mock of <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see> respond when invoked.
+		/// </summary>
+		/// <remarks>
+		///     Each mocked member is available as a strongly-typed entry on this surface. Chain <c>Returns</c>, <c>ReturnsAsync</c>, <c>Throws</c>, <c>ThrowsAsync</c> or <c>Do</c> to control the response; chain <c>InitializeWith</c>/<c>Register</c> to initialize properties and indexers; chain multiple returns/throws to define a sequence; use <c>.For(n)</c>, <c>.Only(n)</c>, <c>.Forever()</c>, <c>.When(predicate)</c> to control when a callback runs.<br />
+		///     When two setups overlap, the most recently defined one wins.
+		/// </remarks>
+		IMockSetupForNonVirtualScopeLogger Setup { get; }
+
+		/// <summary>
+		///     Opens a named scenario scope on the mock of <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see> so that additional setups can be registered for that scenario.
+		/// </summary>
+		/// <remarks>
+		///     Scenarios let you define per-state behavior. Setups registered inside the returned <c>IMockInScenarioFor...</c> scope only apply while the mock's current scenario matches <paramref name="scenario" />; switch scenarios with <see cref="TransitionTo">TransitionTo</see>.
+		/// </remarks>
+		/// <param name="scenario">Name of the scenario to enter. Any non-null string acts as a key; the mock starts in an unnamed default scenario.</param>
+		/// <returns>A scoped accessor whose <c>Setup</c> (and <c>SetupProtected</c>, where applicable) register scenario-specific setups.</returns>
+		IMockInScenarioForNonVirtualScopeLogger InScenario(string scenario);
+
+		/// <summary>
+		///     Opens a named scenario scope on the mock of <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see> and immediately invokes <paramref name="setup" /> to register scenario-specific setups.
+		/// </summary>
+		/// <remarks>
+		///     Equivalent to <c>InScenario(scenario)</c> followed by the setup callback, but returns the original <c>IMockFor...</c> accessor so it chains nicely at mock-creation time.
+		/// </remarks>
+		/// <param name="scenario">Name of the scenario to enter.</param>
+		/// <param name="setup">Callback that receives the scenario-scoped setup surface and registers scenario-specific setups.</param>
+		/// <returns>This accessor, to allow chaining.</returns>
+		IMockForNonVirtualScopeLogger InScenario(string scenario, global::System.Action<IMockInScenarioForNonVirtualScopeLogger> setup);
+
+		/// <summary>
+		///     Switches the active scenario of the mock of <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see> to <paramref name="scenario" />.
+		/// </summary>
+		/// <remarks>
+		///     After the transition, setups registered via <see cref="InScenario(string)">InScenario(string)</see> under that scenario take effect. Scenarios that have no matching setup for a given member fall back to the default (un-scoped) setups.
+		/// </remarks>
+		/// <param name="scenario">Name of the scenario to transition to.</param>
+		/// <returns>This accessor, to allow chaining.</returns>
+		IMockForNonVirtualScopeLogger TransitionTo(string scenario);
+
+		/// <summary>
+		///     Asserts how often, and in which order, members of the mock of <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see> were invoked.
+		/// </summary>
+		/// <remarks>
+		///     Each call to a member here returns a <c>VerificationResult</c> that you terminate with a count assertion: <c>Never()</c>, <c>Once()</c>, <c>Twice()</c>, <c>Exactly(n)</c>, <c>AtLeast(n)</c>/<c>AtLeastOnce()</c>/<c>AtLeastTwice()</c>, <c>AtMost(n)</c>/<c>AtMostOnce()</c>/<c>AtMostTwice()</c>, <c>Between(min, max)</c> or <c>Times(predicate)</c>.<br />
+		///     Use <c>Within(TimeSpan)</c> / <c>WithCancellation(CancellationToken)</c> before the terminator to wait for expected interactions that happen on background threads.<br />
+		///     Chain <c>Then(...)</c> to assert an ordered sequence of calls. A failing assertion throws a <see cref="global::Mockolate.Exceptions.MockVerificationException">MockVerificationException</see>.
+		/// </remarks>
+		IMockVerifyForNonVirtualScopeLogger Verify { get; }
+
+		/// <summary>
+		///     Verifies how often a specific method setup was matched by actual invocations.
+		/// </summary>
+		/// <remarks>
+		///     Useful when you want to verify &quot;this <em>particular</em> setup was hit N times&quot; without re-stating the matchers. Chain the usual count terminators (<c>Once()</c>, <c>AtLeastOnce()</c>, <c>Exactly(n)</c>, ...) on the returned result.
+		/// </remarks>
+		/// <param name="setup">The setup previously registered through <see cref="Setup">Setup</see> (typically returned from a <c>Returns(...)</c>/<c>Throws(...)</c> call).</param>
+		/// <returns>A <c>VerificationResult</c> that counts invocations matching the given setup.</returns>
+		global::Mockolate.Verify.VerificationResult<IMockVerifyForNonVirtualScopeLogger> VerifySetup(global::Mockolate.Setup.IMethodSetup setup);
+
+		/// <summary>
+		///     Checks whether every recorded interaction on this mock has been observed by at least one <c>Verify</c> call.
+		/// </summary>
+		/// <remarks>
+		///     Useful in test teardown to catch unexpected interactions (&quot;strict verification&quot;): if any recorded call has never been matched by a verification, the method returns <see langword="false" />.
+		/// </remarks>
+		/// <returns><see langword="true" /> if every recorded interaction was verified at least once; otherwise <see langword="false" />.</returns>
+		bool VerifyThatAllInteractionsAreVerified();
+
+		/// <summary>
+		///     Checks whether every registered setup on this mock was matched by at least one actual invocation.
+		/// </summary>
+		/// <remarks>
+		///     Useful to catch unused setups that silently rot as the test subject evolves.
+		/// </remarks>
+		/// <returns><see langword="true" /> if every registered setup was used at least once; otherwise <see langword="false" />.</returns>
+		bool VerifyThatAllSetupsAreUsed();
+
+		/// <summary>
+		///     Removes every recorded interaction from this mock while keeping all registered setups intact.
+		/// </summary>
+		/// <remarks>
+		///     Handy when a single test exercises multiple logical phases and you only want to verify the interactions of the latest phase.
+		/// </remarks>
+		void ClearAllInteractions();
+
+		/// <summary>
+		///     Creates a monitor whose <c>Verify</c> surface is scoped to interactions produced between <c>monitor.Run()</c> and the disposal of its <see cref="global::System.IDisposable">IDisposable</see> scope.
+		/// </summary>
+		/// <remarks>
+		///     The underlying mock keeps recording all interactions as usual - only the monitor's <c>Verify</c> view is scoped. Useful to verify only the interactions produced by a specific block of test code without resetting the mock.
+		/// </remarks>
+		/// <returns>A <see cref="global::Mockolate.Monitor.MockMonitor{T}">MockMonitor&lt;T&gt;</see> that exposes <c>Verify</c> over the monitored interactions and a <c>Run()</c> method that opens the recording scope.</returns>
+		global::Mockolate.Monitor.MockMonitor<IMockVerifyForNonVirtualScopeLogger> Monitor();
+
+		/// <summary>
+		///     Tracks the order of the calls across this mock and the <paramref name="other" /> mocks until the returned scope is disposed, so that <c>Then</c> can verify the order of calls on different mocks.
+		/// </summary>
+		/// <remarks>
+		///     Only the calls while the scope is not disposed are compared, e.g. <c>using (sut.Mock.TrackCallOrder(other.Mock)) { ... }</c>.
+		/// </remarks>
+		/// <param name="other">The <c>Mock</c> property of another mock.</param>
+		/// <param name="more">The <c>Mock</c> properties of further mocks.</param>
+		/// <returns>A scope that ends the tracking when it is disposed.</returns>
+		/// <exception cref="global::Mockolate.Exceptions.MockException">The call order of one of the mocks cannot be tracked or is already tracked.</exception>
+		global::System.IDisposable TrackCallOrder(global::Mockolate.IMock other, params global::Mockolate.IMock[] more);
+	}
+
+	/// <summary>
+	///     Scoped access to setups for a scenario on the mock of <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see>.
+	/// </summary>
+	internal interface IMockInScenarioForNonVirtualScopeLogger
+	{
+		/// <summary>
+		///     Set up the mock of <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see> within the scenario scope.
+		/// </summary>
+		IMockSetupForNonVirtualScopeLogger Setup { get; }
+	}
+
+	/// <summary>
+	///     Set up the mock of <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see>.
+	/// </summary>
+	internal interface IMockSetupForNonVirtualScopeLogger : global::Mockolate.Setup.IMockSetup<global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger>
+	{
+		/// <summary>
+		///     Setup for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel)">IsEnabled(LogLevel)</see> with the given <paramref name="parameters" />.
+		/// </summary>
+		/// <remarks>
+		///     This overload configures the setup via a custom <see cref="global::Mockolate.Match">Match</see> predicate (for example <see cref="global::Mockolate.Match.AnyParameters()">AnyParameters()</see> or <see cref="global::Mockolate.Match.Parameters(global::System.Func{object?[], bool}, string)">Parameters(Func&lt;object?[], bool&gt;, string)</see>) rather than per-parameter matchers.
+		/// </remarks>
+		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(int.MaxValue - 1)]
+		global::Mockolate.Setup.IReturnMethodSetupWithCallback<bool, global::Microsoft.Extensions.Logging.LogLevel> IsEnabled(global::Mockolate.Parameters.IParameters parameters);
+
+		/// <summary>
+		///     Setup for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel)">IsEnabled(LogLevel)</see> with the given <paramref name="logLevel"/>.
+		/// </summary>
+		/// <remarks>
+		///     This overload takes <see cref="global::Mockolate.It">It</see> argument matchers (e.g. <c>It.IsAny&lt;T&gt;()</c>, <c>It.Is&lt;T&gt;(value)</c>) for every parameter.
+		/// </remarks>
+		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+		global::Mockolate.Setup.IReturnMethodSetupWithCallback<bool, global::Microsoft.Extensions.Logging.LogLevel> IsEnabled(global::Mockolate.Parameters.IParameter<global::Microsoft.Extensions.Logging.LogLevel>? logLevel);
+
+		/// <summary>
+		///     Setup for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel)">IsEnabled(LogLevel)</see> with the given <paramref name="logLevel"/>.
+		/// </summary>
+		/// <remarks>
+		///     This overload accepts direct values for every parameter; each is treated as <c>It.Is&lt;T&gt;(value)</c>.
+		/// </remarks>
+		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(int.MaxValue)]
+		global::Mockolate.Setup.IReturnMethodSetupParameterIgnorer<bool, global::Microsoft.Extensions.Logging.LogLevel> IsEnabled(global::Microsoft.Extensions.Logging.LogLevel logLevel);
+
+		/// <summary>
+		///     Setup for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log{TState}(global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception, global::System.Func{TState, global::System.Exception, string})">Log&lt;TState&gt;(LogLevel, EventId, TState, Exception, Func&lt;TState, Exception, string&gt;)</see> with the given <paramref name="parameters" />.
+		/// </summary>
+		/// <remarks>
+		///     This overload configures the setup via a custom <see cref="global::Mockolate.Match">Match</see> predicate (for example <see cref="global::Mockolate.Match.AnyParameters()">AnyParameters()</see> or <see cref="global::Mockolate.Match.Parameters(global::System.Func{object?[], bool}, string)">Parameters(Func&lt;object?[], bool&gt;, string)</see>) rather than per-parameter matchers.
+		/// </remarks>
+		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(int.MaxValue - 1)]
+		global::Mockolate.Setup.IVoidMethodSetupWithCallback<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>> Log<TState>(global::Mockolate.Parameters.IParameters parameters);
+
+		/// <summary>
+		///     Setup for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log{TState}(global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception, global::System.Func{TState, global::System.Exception, string})">Log&lt;TState&gt;(LogLevel, EventId, TState, Exception, Func&lt;TState, Exception, string&gt;)</see> with the given <paramref name="logLevel"/>, <paramref name="eventId"/>, <paramref name="state"/>, <paramref name="exception"/>, <paramref name="formatter"/>.
+		/// </summary>
+		/// <remarks>
+		///     This overload takes <see cref="global::Mockolate.It">It</see> argument matchers (e.g. <c>It.IsAny&lt;T&gt;()</c>, <c>It.Is&lt;T&gt;(value)</c>) for every parameter.
+		/// </remarks>
+		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(5)]
+		global::Mockolate.Setup.IVoidMethodSetupWithCallback<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>> Log<TState>(global::Mockolate.Parameters.IParameter<global::Microsoft.Extensions.Logging.LogLevel>? logLevel, global::Mockolate.Parameters.IParameter<global::Microsoft.Extensions.Logging.EventId>? eventId, global::Mockolate.Parameters.IParameter<TState>? state, global::Mockolate.Parameters.IParameter<global::System.Exception?>? exception, global::Mockolate.Parameters.IParameter<global::System.Func<TState, global::System.Exception?, string>>? formatter);
+
+		/// <summary>
+		///     Setup for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log{TState}(global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception, global::System.Func{TState, global::System.Exception, string})">Log&lt;TState&gt;(LogLevel, EventId, TState, Exception, Func&lt;TState, Exception, string&gt;)</see> with the given <paramref name="logLevel"/>, <paramref name="eventId"/>, <paramref name="state"/>, <paramref name="exception"/>, <paramref name="formatter"/>.
+		/// </summary>
+		/// <remarks>
+		///     This overload accepts direct values for every parameter; each is treated as <c>It.Is&lt;T&gt;(value)</c>.
+		/// </remarks>
+		global::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>> Log<TState>(global::Microsoft.Extensions.Logging.LogLevel logLevel, global::Microsoft.Extensions.Logging.EventId eventId, TState state, global::System.Exception? exception, global::System.Func<TState, global::System.Exception?, string> formatter);
+
+		/// <summary>
+		///     Setup for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log{TState}(global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception, global::System.Func{TState, global::System.Exception, string})">Log&lt;TState&gt;(LogLevel, EventId, TState, Exception, Func&lt;TState, Exception, string&gt;)</see> with the given <paramref name="logLevel"/>, <paramref name="eventId"/>, <paramref name="state"/>, <paramref name="exception"/>, <paramref name="formatter"/>.
+		/// </summary>
+		/// <remarks>
+		///     This overload accepts a direct value for <paramref name="logLevel" />, <paramref name="eventId" />, <paramref name="exception" />, <paramref name="formatter" /> (equivalent to <c>It.Is&lt;T&gt;(value)</c>) and an <see cref="global::Mockolate.It">It</see> matcher for <paramref name="state" />.
+		/// </remarks>
+		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+		global::Mockolate.Setup.IVoidMethodSetupWithCallback<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>> Log<TState>(global::Microsoft.Extensions.Logging.LogLevel logLevel, global::Microsoft.Extensions.Logging.EventId eventId, global::Mockolate.Parameters.IParameter<TState>? state, global::System.Exception? exception, global::System.Func<TState, global::System.Exception?, string> formatter);
+
+	}
+
+	/// <summary>
+	///     Verify interactions with the mock of <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see>.
+	/// </summary>
+	internal interface IMockVerifyForNonVirtualScopeLogger : global::Mockolate.Verify.IMockVerify<global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger>
+	{
+		/// <summary>
+		///     Verify invocations for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel)">IsEnabled(LogLevel)</see> with the given <paramref name="parameters"/>.
+		/// </summary>
+		/// <remarks>
+		///     This overload matches invocations via a custom <see cref="global::Mockolate.Match">Match</see> predicate (for example <see cref="global::Mockolate.Match.AnyParameters()">AnyParameters()</see> or <see cref="global::Mockolate.Match.Parameters(global::System.Func{object?[], bool}, string)">Parameters(Func&lt;object?[], bool&gt;, string)</see>) rather than per-parameter matchers.
+		/// </remarks>
+		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(int.MaxValue - 1)]
+		global::Mockolate.Verify.VerificationResult<IMockVerifyForNonVirtualScopeLogger> IsEnabled(global::Mockolate.Parameters.IParameters parameters);
+
+		/// <summary>
+		///     Verify invocations for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel)">IsEnabled(LogLevel)</see> with the given <paramref name="logLevel"/>.
+		/// </summary>
+		/// <remarks>
+		///     This overload takes <see cref="global::Mockolate.It">It</see> argument matchers (e.g. <c>It.IsAny&lt;T&gt;()</c>, <c>It.Is&lt;T&gt;(value)</c>) for every parameter.
+		/// </remarks>
+		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+		global::Mockolate.Verify.VerificationResult<IMockVerifyForNonVirtualScopeLogger> IsEnabled(global::Mockolate.Parameters.IParameter<global::Microsoft.Extensions.Logging.LogLevel>? logLevel);
+
+		/// <summary>
+		///     Verify invocations for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel)">IsEnabled(LogLevel)</see> with the given <paramref name="logLevel"/>.
+		/// </summary>
+		/// <remarks>
+		///     This overload accepts direct values for every parameter and returns a <see cref="global::Mockolate.Verify.VerificationResult{TVerify}.IgnoreParameters">VerificationResult&lt;TVerify&gt;.IgnoreParameters</see> whose <see cref="global::Mockolate.Verify.VerificationResult{TVerify}.IgnoreParameters.AnyParameters()">VerificationResult&lt;TVerify&gt;.AnyParameters()</see> drops per-parameter matching entirely.
+		/// </remarks>
+		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(int.MaxValue)]
+		global::Mockolate.Verify.VerificationResult<IMockVerifyForNonVirtualScopeLogger>.IgnoreParameters IsEnabled(global::Microsoft.Extensions.Logging.LogLevel logLevel);
+
+		/// <summary>
+		///     Verify invocations for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log{TState}(global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception, global::System.Func{TState, global::System.Exception, string})">Log&lt;TState&gt;(LogLevel, EventId, TState, Exception, Func&lt;TState, Exception, string&gt;)</see> with the given <paramref name="parameters"/>.
+		/// </summary>
+		/// <remarks>
+		///     This overload matches invocations via a custom <see cref="global::Mockolate.Match">Match</see> predicate (for example <see cref="global::Mockolate.Match.AnyParameters()">AnyParameters()</see> or <see cref="global::Mockolate.Match.Parameters(global::System.Func{object?[], bool}, string)">Parameters(Func&lt;object?[], bool&gt;, string)</see>) rather than per-parameter matchers.
+		/// </remarks>
+		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(int.MaxValue - 1)]
+		global::Mockolate.Verify.VerificationResult<IMockVerifyForNonVirtualScopeLogger> Log<TState>(global::Mockolate.Parameters.IParameters parameters);
+
+		/// <summary>
+		///     Verify invocations for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log{TState}(global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception, global::System.Func{TState, global::System.Exception, string})">Log&lt;TState&gt;(LogLevel, EventId, TState, Exception, Func&lt;TState, Exception, string&gt;)</see> with the given <paramref name="logLevel"/>, <paramref name="eventId"/>, <paramref name="state"/>, <paramref name="exception"/>, <paramref name="formatter"/>.
+		/// </summary>
+		/// <remarks>
+		///     This overload takes <see cref="global::Mockolate.It">It</see> argument matchers (e.g. <c>It.IsAny&lt;T&gt;()</c>, <c>It.Is&lt;T&gt;(value)</c>) for every parameter.
+		/// </remarks>
+		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(5)]
+		global::Mockolate.Verify.VerificationResult<IMockVerifyForNonVirtualScopeLogger> Log<TState>(global::Mockolate.Parameters.IParameter<global::Microsoft.Extensions.Logging.LogLevel>? logLevel, global::Mockolate.Parameters.IParameter<global::Microsoft.Extensions.Logging.EventId>? eventId, global::Mockolate.Parameters.IParameter<TState>? state, global::Mockolate.Parameters.IParameter<global::System.Exception?>? exception, global::Mockolate.Parameters.IParameter<global::System.Func<TState, global::System.Exception?, string>>? formatter);
+
+		/// <summary>
+		///     Verify invocations for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log{TState}(global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception, global::System.Func{TState, global::System.Exception, string})">Log&lt;TState&gt;(LogLevel, EventId, TState, Exception, Func&lt;TState, Exception, string&gt;)</see> with the given <paramref name="logLevel"/>, <paramref name="eventId"/>, <paramref name="state"/>, <paramref name="exception"/>, <paramref name="formatter"/>.
+		/// </summary>
+		/// <remarks>
+		///     This overload accepts direct values for every parameter and returns a <see cref="global::Mockolate.Verify.VerificationResult{TVerify}.IgnoreParameters">VerificationResult&lt;TVerify&gt;.IgnoreParameters</see> whose <see cref="global::Mockolate.Verify.VerificationResult{TVerify}.IgnoreParameters.AnyParameters()">VerificationResult&lt;TVerify&gt;.AnyParameters()</see> drops per-parameter matching entirely.
+		/// </remarks>
+		global::Mockolate.Verify.VerificationResult<IMockVerifyForNonVirtualScopeLogger>.IgnoreParameters Log<TState>(global::Microsoft.Extensions.Logging.LogLevel logLevel, global::Microsoft.Extensions.Logging.EventId eventId, TState state, global::System.Exception? exception, global::System.Func<TState, global::System.Exception?, string> formatter);
+
+		/// <summary>
+		///     Verify invocations for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log{TState}(global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception, global::System.Func{TState, global::System.Exception, string})">Log&lt;TState&gt;(LogLevel, EventId, TState, Exception, Func&lt;TState, Exception, string&gt;)</see> with the given <paramref name="logLevel"/>, <paramref name="eventId"/>, <paramref name="state"/>, <paramref name="exception"/>, <paramref name="formatter"/>.
+		/// </summary>
+		/// <remarks>
+		///     This overload accepts a direct value for <paramref name="logLevel" />, <paramref name="eventId" />, <paramref name="exception" />, <paramref name="formatter" /> (equivalent to <c>It.Is&lt;T&gt;(value)</c>) and an <see cref="global::Mockolate.It">It</see> matcher for <paramref name="state" />.
+		/// </remarks>
+		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+		global::Mockolate.Verify.VerificationResult<IMockVerifyForNonVirtualScopeLogger> Log<TState>(global::Microsoft.Extensions.Logging.LogLevel logLevel, global::Microsoft.Extensions.Logging.EventId eventId, global::Mockolate.Parameters.IParameter<TState>? state, global::System.Exception? exception, global::System.Func<TState, global::System.Exception?, string> formatter);
+
+	}
+}
+/// <summary>
+///     Mock extensions for <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see>.
+/// </summary>
+[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+internal static partial class MockExtensionsForNonVirtualScopeLogger
+{
+	/// <inheritdoc cref="MockExtensionsForNonVirtualScopeLogger" />
+	extension(global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger mock)
+	{
+		/// <summary>
+		///     Gets the mock accessor for <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see> - the entry point for configuring setups, verifying interactions and raising events.
+		/// </summary>
+		/// <remarks>
+		///     The accessor is the bridge between the strongly-typed instance of <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see> returned by <c>CreateMock(...)</c> and the underlying mock registry where setups and recorded interactions live.<br />
+		///     Through it you can:<br />
+		///     <list type="bullet"><br />
+		///       <item><description><c>Setup</c> - configure how members respond when invoked (<c>Returns</c>, <c>Throws</c>, <c>Do</c>, <c>InitializeWith</c>, ...).</description></item><br />
+		///       <item><description><c>Verify</c> - assert how often (and in which order) members were invoked.</description></item><br />
+		///       <item><description><c>InScenario</c> / <c>TransitionTo</c> - scope setups and behavior to a named scenario and switch between scenarios.</description></item><br />
+		///       <item><description><c>Monitor</c>, <c>TrackCallOrder</c>, <c>ClearAllInteractions</c>, <c>VerifyThatAllInteractionsAreVerified</c>, <c>VerifyThatAllSetupsAreUsed</c> - manage recorded interactions.</description></item><br />
+		///       <item><description><c>VerifySetup</c> - verify how often a specific setup matched.</description></item><br />
+		///     </list>
+		/// </remarks>
+		/// <exception cref="global::Mockolate.Exceptions.MockException">The instance is not a Mockolate-generated mock of <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see>.</exception>
+		public global::Mockolate.Mock.IMockForNonVirtualScopeLogger Mock
+		{
+			get
+			{
+				if (mock is global::Mockolate.Mock.IMockForNonVirtualScopeLogger mockInterface)
+				{
+					return mockInterface;
+				}
+				throw new global::Mockolate.Exceptions.MockException("The subject is no mock.");
+			}
+		}
+
+		/// <summary>
+		///     Creates a new mock of <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see> with the default <see cref="global::Mockolate.MockBehavior">MockBehavior</see>.
+		/// </summary>
+		/// <remarks>
+		///     The returned instance is a strongly-typed mock generated at compile time - it implements <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see> and exposes the Mockolate surface through <c>.Mock</c>:<br />
+		///     <list type="bullet"><br />
+		///       <item><description><c>.Mock.Setup</c> configures how members respond (<c>Returns</c>, <c>Throws</c>, <c>Do</c>, <c>InitializeWith</c>, sequences, callbacks).</description></item><br />
+		///       <item><description><c>.Mock.Verify</c> asserts how often and in which order members were invoked.</description></item><br />
+		///     </list><br />
+		///     With the default behavior, un-configured members return <c>default</c> values (empty collections / strings, completed tasks, <see langword="null" /> otherwise) and base-class implementations are invoked for class mocks. Use one of the overloads that accepts a <see cref="global::Mockolate.MockBehavior">MockBehavior</see> to customize this (for example to make un-configured calls throw or to skip the base class).<br />
+		///     Overloads allow you to additionally pass constructor parameters (for class mocks), apply an initial <c>setup</c> callback before the instance is returned, or combine both.
+		/// </remarks>
+		/// <returns>A new mock instance of <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see>.</returns>
+		public static global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger CreateMock()
+			=> CreateMock(null, null, (object?[]?)null);
+
+		/// <summary>
+		///     Creates a new mock of <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see> with the default <see cref="global::Mockolate.MockBehavior">MockBehavior</see>, applying the given <paramref name="setup" /> immediately.
+		/// </summary>
+		/// <remarks>
+		///     The provided <paramref name="setup" /> is immediately applied to the mock. Use this overload when you want setups to cover virtual interactions triggered inside the constructor.
+		/// </remarks>
+		/// <param name="setup">Callback that receives the mock's setup surface and registers initial setups before the mock is returned.</param>
+		/// <returns>A new mock instance of <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see>.</returns>
+		public static global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger CreateMock(global::System.Action<global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger> setup)
+			=> CreateMock(null, setup, (object?[]?)null);
+
+		/// <summary>
+		///     Creates a new mock of <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see> with the given <paramref name="mockBehavior" />.
+		/// </summary>
+		/// <param name="mockBehavior">Controls how the mock responds when members are invoked without a matching setup; see <see cref="global::Mockolate.MockBehavior">MockBehavior</see>.</param>
+		/// <returns>A new mock instance of <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see>.</returns>
+		public static global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger CreateMock(global::Mockolate.MockBehavior mockBehavior)
+			=> CreateMock(mockBehavior, null, (object?[]?)null);
+
+		/// <summary>
+		///     Creates a new mock of <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see> with the given <paramref name="mockBehavior" />, applying the given <paramref name="setup" /> immediately.
+		/// </summary>
+		/// <remarks>
+		///     The provided <paramref name="setup" /> is immediately applied to the mock. Use this overload when you want setups to cover virtual interactions triggered inside the constructor.
+		/// </remarks>
+		/// <param name="mockBehavior">Controls how the mock responds when members are invoked without a matching setup; see <see cref="global::Mockolate.MockBehavior">MockBehavior</see>.</param>
+		/// <param name="setup">Callback that receives the mock's setup surface and registers initial setups before the mock is returned.</param>
+		/// <returns>A new mock instance of <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see>.</returns>
+		public static global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger CreateMock(global::Mockolate.MockBehavior mockBehavior, global::System.Action<global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger> setup)
+			=> CreateMock(mockBehavior, setup, (object?[]?)null);
+
+		/// <summary>
+		///     Creates a new mock of <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see> using the given <paramref name="mockBehavior" />, applying the given <paramref name="setup" /> immediately, using the given <paramref name="constructorParameters" />.
+		/// </summary>
+		/// <remarks>
+		///     The provided <paramref name="setup" /> is immediately applied to the mock. Use this overload when you want setups to cover virtual interactions triggered inside the constructor.
+		/// </remarks>
+		/// <param name="mockBehavior">Controls how the mock responds when members are invoked without a matching setup, or <see langword="null" /> for <c>MockBehavior.Default</c>.</param>
+		/// <param name="setup">Callback that receives the mock's setup surface and registers initial setups before the mock is returned, or <see langword="null" /> to skip.</param>
+		/// <param name="constructorParameters">Values forwarded to a matching base-class constructor, or <see langword="null" /> to use a constructor that can be called without arguments.</param>
+		/// <returns>A new mock instance of <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see>.</returns>
+		private static global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger CreateMock(global::Mockolate.MockBehavior? mockBehavior, global::System.Action<global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger>? setup, object?[]? constructorParameters)
+		{
+			if (mockBehavior is not null)
+			{
+				IMockBehaviorAccess mockBehaviorAccess = (global::Mockolate.IMockBehaviorAccess)mockBehavior;
+				if (mockBehaviorAccess.TryGet<global::System.Action<global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger>?>(out var additionalSetup))
+				{
+					if (setup is null)
+					{
+						setup = additionalSetup;
+					}
+					else
+					{
+						var originalSetup = setup;
+						setup = s => { additionalSetup.Invoke(s); originalSetup.Invoke(s); };
+					}
+				}
+				if (constructorParameters is null && mockBehaviorAccess.TryGetConstructorParameters<global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger>(out object?[]? parameters))
+				{
+					constructorParameters = parameters;
+				}
+			}
+
+			mockBehavior ??= global::Mockolate.MockBehavior.Default;
+			mockBehavior = global::Mockolate.Internals.AutoMocks.UseFactory(mockBehavior, null);
+			global::Mockolate.Internals.MockRegistry mockRegistry = new global::Mockolate.Internals.MockRegistry(mockBehavior, global::Mockolate.Mock.NonVirtualScopeLogger.MemberCount, constructorParameters);
+			return CreateMockInstance(mockRegistry, constructorParameters, setup);
+		}
+
+		private static global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger CreateMockInstance(global::Mockolate.Internals.MockRegistry mockRegistry, object?[]? constructorParameters, global::System.Action<global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger>? setup)
+		{
+			if (constructorParameters is null || constructorParameters.Length == 0)
+			{
+				global::Mockolate.Mock.NonVirtualScopeLogger.MockRegistryProvider.Value = mockRegistry;
+				global::Mockolate.MockExtensionsForNonVirtualScopeLogger.MockSetup? setupTarget = null;
+				if (setup is not null)
+				{
+					setupTarget ??= new(mockRegistry);
+					setup.Invoke(setupTarget);
+				}
+				return new global::Mockolate.Mock.NonVirtualScopeLogger(mockRegistry);
+			}
+			else if (constructorParameters.Length == 0)
+			{
+				global::Mockolate.Mock.NonVirtualScopeLogger.MockRegistryProvider.Value = mockRegistry;
+				global::Mockolate.MockExtensionsForNonVirtualScopeLogger.MockSetup? setupTarget = null;
+				if (setup is not null)
+				{
+					setupTarget ??= new(mockRegistry);
+					setup.Invoke(setupTarget);
+				}
+				return new global::Mockolate.Mock.NonVirtualScopeLogger(mockRegistry);
+			}
+			else
+			{
+				throw new global::Mockolate.Exceptions.MockException($"Could not find any constructor for 'Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger' that matches the {constructorParameters.Length} given parameters ({string.Join(", ", constructorParameters)}).");
+			}
+		}
+		/// <summary>
+		///     Creates a mock that wraps the given <paramref name="instance" />.
+		/// </summary>
+		/// <remarks>
+		///     Public members on the mock forward to <paramref name="instance" /> unless overridden by a setup; protected members still go through the base-class implementation. All forwarded interactions are recorded and can be verified the same as on a plain mock.
+		/// </remarks>
+		/// <param name="instance">The real object whose calls should be forwarded. Must not be <see langword="null" />.</param>
+		/// <returns>A new mock of <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see> that delegates to <paramref name="instance" />.</returns>
+		public global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger Wrapping(global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger instance)
+		{
+			if (mock is global::Mockolate.IMock mockInterface)
+			{
+				global::Mockolate.Internals.MockRegistry wrappingRegistry = new global::Mockolate.Internals.MockRegistry(mockInterface.MockRegistry, instance);
+				wrappingRegistry = new global::Mockolate.Internals.MockRegistry(wrappingRegistry, global::Mockolate.Mock.NonVirtualScopeLogger.CreateInteractions(wrappingRegistry.Behavior));
+				return CreateMockInstance(wrappingRegistry, mockInterface.MockRegistry.ConstructorParameters, null);
+			}
+			throw new global::Mockolate.Exceptions.MockException("The subject is no mock.");
+		}
+
+	}
+
+	/// <inheritdoc cref="MockExtensionsForNonVirtualScopeLogger" />
+	extension(global::Mockolate.MockBehavior behavior)
+	{
+		/// <summary>
+		///     Initializes mocks of type <typeparamref name="T" /> with the given <paramref name="setup" />.
+		/// </summary>
+		/// <remarks>
+		///     The <paramref name="setup" /> is applied to the mock before the constructor is executed. Calling <c>Initialize</c> again overlays additional setups on top of any previously registered ones.
+		/// </remarks>
+		/// <typeparam name="T">The mockable type derived from <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see> that this setup should apply to.</typeparam>
+		/// <param name="setup">Callback invoked when a new mock of <typeparamref name="T" /> is created.</param>
+		/// <returns>A new <see cref="global::Mockolate.MockBehavior">MockBehavior</see> with the registered initializer. The original instance is unchanged.</returns>
+		public global::Mockolate.MockBehavior Initialize<T>(global::System.Action<global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger> setup)
+			where T : global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger
+		{
+			var behaviorAccess = (global::Mockolate.IMockBehaviorAccess)behavior;
+			return behaviorAccess.Set(setup);
+		}
+	}
+
+	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+	internal sealed class MockSetup(global::Mockolate.Internals.MockRegistry mockRegistry) : global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger, global::Mockolate.Internals.IMockAdapterAccess
+	{
+		private global::Mockolate.Internals.MockRegistry MockRegistry { get; } = mockRegistry;
+
+		/// <inheritdoc />
+		global::Mockolate.Internals.MockRegistry global::Mockolate.Internals.IMockAdapterAccess.MockRegistry => this.MockRegistry;
+		/// <inheritdoc />
+		string global::Mockolate.Internals.IMockAdapterAccess.Scenario => "";
+		/// <inheritdoc />
+		int global::Mockolate.Internals.IMockAdapterAccess.GetMemberId(string memberName)
+			=> memberName switch
+			{
+				"IsEnabled" => global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_IsEnabled,
+				"Log" => global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_Log_TState_,
+				_ => -1,
+			};
+		/// <inheritdoc />
+		string global::Mockolate.Internals.IMockAdapterAccess.GetMemberName(string memberName)
+			=> memberName switch
+			{
+				"IsEnabled" => "global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled",
+				"Log" => "global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log<",
+				_ => "",
+			};
+
+		#region IMockSetupForNonVirtualScopeLogger
+
+		/// <inheritdoc />
+		global::Mockolate.Setup.IReturnMethodSetupWithCallback<bool, global::Microsoft.Extensions.Logging.LogLevel> global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger.IsEnabled(global::Mockolate.Parameters.IParameters parameters)
+		{
+			var methodSetup = new global::Mockolate.Setup.ReturnMethodSetup<bool, global::Microsoft.Extensions.Logging.LogLevel>.WithParameters(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled", parameters, "logLevel");
+			this.MockRegistry.SetupMethod(global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_IsEnabled, methodSetup);
+			return methodSetup;
+		}
+
+		/// <inheritdoc />
+		global::Mockolate.Setup.IReturnMethodSetupWithCallback<bool, global::Microsoft.Extensions.Logging.LogLevel> global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger.IsEnabled(global::Mockolate.Parameters.IParameter<global::Microsoft.Extensions.Logging.LogLevel>? logLevel)
+		{
+			var methodSetup = new global::Mockolate.Setup.ReturnMethodSetup<bool, global::Microsoft.Extensions.Logging.LogLevel>.WithParameterCollection(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled", global::Mockolate.CovariantParameterAdapter<global::Microsoft.Extensions.Logging.LogLevel>.Wrap(logLevel ?? global::Mockolate.Internals.Matchers.IsNull<global::Microsoft.Extensions.Logging.LogLevel>()));
+			this.MockRegistry.SetupMethod(global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_IsEnabled, methodSetup);
+			return methodSetup;
+		}
+
+		/// <inheritdoc />
+		global::Mockolate.Setup.IReturnMethodSetupParameterIgnorer<bool, global::Microsoft.Extensions.Logging.LogLevel> global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel logLevel)
+		{
+			var methodSetup = new global::Mockolate.Setup.ReturnMethodSetup<bool, global::Microsoft.Extensions.Logging.LogLevel>.WithLiteralValues(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.IsEnabled", logLevel);
+			this.MockRegistry.SetupMethod(global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_IsEnabled, methodSetup);
+			return methodSetup;
+		}
+
+		/// <inheritdoc />
+		global::Mockolate.Setup.IVoidMethodSetupWithCallback<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>> global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger.Log<TState>(global::Mockolate.Parameters.IParameters parameters)
+			where TState : default
+		{
+			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>>.WithParameters(this.MockRegistry, $"global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log<{typeof(TState)}>", parameters, "logLevel", "eventId", "state", "exception", "formatter");
+			this.MockRegistry.SetupMethod(global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_Log_TState_, methodSetup);
+			return methodSetup;
+		}
+
+		/// <inheritdoc />
+		global::Mockolate.Setup.IVoidMethodSetupWithCallback<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>> global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger.Log<TState>(global::Mockolate.Parameters.IParameter<global::Microsoft.Extensions.Logging.LogLevel>? logLevel, global::Mockolate.Parameters.IParameter<global::Microsoft.Extensions.Logging.EventId>? eventId, global::Mockolate.Parameters.IParameter<TState>? state, global::Mockolate.Parameters.IParameter<global::System.Exception?>? exception, global::Mockolate.Parameters.IParameter<global::System.Func<TState, global::System.Exception?, string>>? formatter)
+			where TState : default
+		{
+			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>>.WithParameterCollection(this.MockRegistry, $"global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log<{typeof(TState)}>", global::Mockolate.CovariantParameterAdapter<global::Microsoft.Extensions.Logging.LogLevel>.Wrap(logLevel ?? global::Mockolate.Internals.Matchers.IsNull<global::Microsoft.Extensions.Logging.LogLevel>()), global::Mockolate.CovariantParameterAdapter<global::Microsoft.Extensions.Logging.EventId>.Wrap(eventId ?? global::Mockolate.Internals.Matchers.IsNull<global::Microsoft.Extensions.Logging.EventId>()), global::Mockolate.CovariantParameterAdapter<TState>.Wrap(state ?? global::Mockolate.Internals.Matchers.IsNull<TState>()), global::Mockolate.CovariantParameterAdapter<global::System.Exception?>.Wrap(exception ?? global::Mockolate.Internals.Matchers.IsNull<global::System.Exception?>()), global::Mockolate.CovariantParameterAdapter<global::System.Func<TState, global::System.Exception?, string>>.Wrap(formatter ?? global::Mockolate.Internals.Matchers.IsNull<global::System.Func<TState, global::System.Exception?, string>>()));
+			this.MockRegistry.SetupMethod(global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_Log_TState_, methodSetup);
+			return methodSetup;
+		}
+
+		/// <inheritdoc />
+		global::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>> global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger.Log<TState>(global::Microsoft.Extensions.Logging.LogLevel logLevel, global::Microsoft.Extensions.Logging.EventId eventId, TState state, global::System.Exception? exception, global::System.Func<TState, global::System.Exception?, string> formatter)
+			where TState : default
+		{
+			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>>.WithParameterCollection(this.MockRegistry, $"global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log<{typeof(TState)}>", (global::Mockolate.Parameters.IParameterMatch<global::Microsoft.Extensions.Logging.LogLevel>)global::Mockolate.Internals.Matchers.IsValue<global::Microsoft.Extensions.Logging.LogLevel>(logLevel), (global::Mockolate.Parameters.IParameterMatch<global::Microsoft.Extensions.Logging.EventId>)global::Mockolate.Internals.Matchers.IsValue<global::Microsoft.Extensions.Logging.EventId>(eventId), global::Mockolate.Internals.Matchers.IsValueOrMatcher<TState>(state), (global::Mockolate.Parameters.IParameterMatch<global::System.Exception?>)global::Mockolate.Internals.Matchers.IsValue<global::System.Exception?>(exception), (global::Mockolate.Parameters.IParameterMatch<global::System.Func<TState, global::System.Exception?, string>>)global::Mockolate.Internals.Matchers.IsValue<global::System.Func<TState, global::System.Exception?, string>>(formatter));
+			this.MockRegistry.SetupMethod(global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_Log_TState_, methodSetup);
+			return methodSetup;
+		}
+
+		/// <inheritdoc />
+		global::Mockolate.Setup.IVoidMethodSetupWithCallback<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>> global::Mockolate.Mock.IMockSetupForNonVirtualScopeLogger.Log<TState>(global::Microsoft.Extensions.Logging.LogLevel logLevel, global::Microsoft.Extensions.Logging.EventId eventId, global::Mockolate.Parameters.IParameter<TState>? state, global::System.Exception? exception, global::System.Func<TState, global::System.Exception?, string> formatter)
+			where TState : default
+		{
+			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>>.WithParameterCollection(this.MockRegistry, $"global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger.Log<{typeof(TState)}>", (global::Mockolate.Parameters.IParameterMatch<global::Microsoft.Extensions.Logging.LogLevel>)global::Mockolate.Internals.Matchers.IsValue<global::Microsoft.Extensions.Logging.LogLevel>(logLevel), (global::Mockolate.Parameters.IParameterMatch<global::Microsoft.Extensions.Logging.EventId>)global::Mockolate.Internals.Matchers.IsValue<global::Microsoft.Extensions.Logging.EventId>(eventId), global::Mockolate.CovariantParameterAdapter<TState>.Wrap(state ?? global::Mockolate.Internals.Matchers.IsNull<TState>()), (global::Mockolate.Parameters.IParameterMatch<global::System.Exception?>)global::Mockolate.Internals.Matchers.IsValue<global::System.Exception?>(exception), (global::Mockolate.Parameters.IParameterMatch<global::System.Func<TState, global::System.Exception?, string>>)global::Mockolate.Internals.Matchers.IsValue<global::System.Func<TState, global::System.Exception?, string>>(formatter));
+			this.MockRegistry.SetupMethod(global::Mockolate.Mock.NonVirtualScopeLogger.MemberId_Log_TState_, methodSetup);
+			return methodSetup;
+		}
+
+		#endregion IMockSetupForNonVirtualScopeLogger
 	}
 }
 

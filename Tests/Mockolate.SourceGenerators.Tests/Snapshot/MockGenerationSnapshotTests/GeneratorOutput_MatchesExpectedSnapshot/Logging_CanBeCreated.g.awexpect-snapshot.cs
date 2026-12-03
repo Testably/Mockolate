@@ -222,85 +222,7 @@ internal static partial class Mock
 		public global::System.IDisposable? BeginScope<TState>(TState state)
 			where TState : notnull
 		{
-			global::Mockolate.Setup.ReturnMethodSetup<global::System.IDisposable?, TState>? methodSetup = null;
-			global::Mockolate.Setup.VoidMethodSetup<object?>? genericMethodSetup = null;
-			string name_methodSetup = $"global::Microsoft.Extensions.Logging.ILogger.BeginScope<{typeof(TState)}>";
-			if (string.IsNullOrEmpty(this.MockRegistry.Scenario))
-			{
-				global::Mockolate.Setup.MethodSetup[]? snapshot_methodSetup = this.MockRegistry.GetMethodSetupSnapshot(global::Mockolate.Mock.ILogger.MemberId_BeginScope_TState_);
-				if (snapshot_methodSetup is not null)
-				{
-					for (int i_methodSetup = snapshot_methodSetup.Length - 1; i_methodSetup >= 0; i_methodSetup--)
-					{
-						if (snapshot_methodSetup[i_methodSetup] is global::Mockolate.Setup.ReturnMethodSetup<global::System.IDisposable?, TState> t_methodSetup && t_methodSetup.Name == name_methodSetup && t_methodSetup.Matches(state))
-						{
-							methodSetup = t_methodSetup;
-							break;
-						}
-						if (snapshot_methodSetup[i_methodSetup] is global::Mockolate.Setup.VoidMethodSetup<object?> g_methodSetup && g_methodSetup.Name == "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>" && g_methodSetup.Matches((object?)state))
-						{
-							genericMethodSetup = g_methodSetup;
-							break;
-						}
-					}
-				}
-				if (methodSetup is null && genericMethodSetup is null && this.MockRegistry.GetFallbackMethodSetups<global::Mockolate.Setup.MethodSetup>(global::Mockolate.Mock.ILogger.MemberId_BeginScope_TState_, name_methodSetup, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>") is { } fallback_methodSetup)
-				{
-					foreach (global::Mockolate.Setup.MethodSetup s_methodSetup in fallback_methodSetup)
-					{
-						if (s_methodSetup is global::Mockolate.Setup.ReturnMethodSetup<global::System.IDisposable?, TState> t_methodSetup && t_methodSetup.Name == name_methodSetup && t_methodSetup.Matches(state))
-						{
-							methodSetup = t_methodSetup;
-							break;
-						}
-						if (s_methodSetup is global::Mockolate.Setup.VoidMethodSetup<object?> g_methodSetup && g_methodSetup.Name == "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>" && g_methodSetup.Matches((object?)state))
-						{
-							genericMethodSetup = g_methodSetup;
-							break;
-						}
-					}
-				}
-			}
-			else
-			{
-				foreach (global::Mockolate.Setup.MethodSetup s_methodSetup in this.MockRegistry.GetMethodSetups<global::Mockolate.Setup.MethodSetup>(global::Mockolate.Mock.ILogger.MemberId_BeginScope_TState_, name_methodSetup, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>"))
-				{
-					if (s_methodSetup is global::Mockolate.Setup.ReturnMethodSetup<global::System.IDisposable?, TState> t_methodSetup && t_methodSetup.Name == name_methodSetup && t_methodSetup.Matches(state))
-					{
-						methodSetup = t_methodSetup;
-						break;
-					}
-					if (s_methodSetup is global::Mockolate.Setup.VoidMethodSetup<object?> g_methodSetup && g_methodSetup.Name == "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>" && g_methodSetup.Matches((object?)state))
-					{
-						genericMethodSetup = g_methodSetup;
-						break;
-					}
-				}
-			}
-			bool hasWrappedResult = false;
-			global::System.IDisposable? wrappedResult = default!;
-			if (this.MockRegistry.Behavior.SkipInteractionRecording == false)
-			{
-				this.MockRegistry.RegisterInteraction(new global::Mockolate.Interactions.MethodInvocation<TState>($"global::Microsoft.Extensions.Logging.ILogger.BeginScope<{typeof(TState)}>", state));
-			}
-			try
-			{
-				if (this.MockRegistry.Wraps is global::Microsoft.Extensions.Logging.ILogger wraps)
-				{
-					wrappedResult = wraps.BeginScope<TState>(state);
-					hasWrappedResult = true;
-				}
-			}
-			finally
-			{
-				methodSetup?.TriggerCallbacks(state);
-				genericMethodSetup?.TriggerCallbacks((object?)state);
-			}
-			if (methodSetup?.HasReturnCallbacks != true && hasWrappedResult)
-			{
-				return wrappedResult;
-			}
-			return methodSetup?.TryGetReturnValue(state, out var returnValue) == true ? returnValue : (this.MockRegistry.Behavior.DefaultValue.Probe<global::System.IDisposable?>() switch { global::Mockolate.Internals.DefaultValueSource.None => default(global::System.IDisposable?)!, global::Mockolate.Internals.DefaultValueSource.WithoutArguments => this.MockRegistry.Behavior.DefaultValue.Generate(default(global::System.IDisposable?)!), _ => this.MockRegistry.Behavior.DefaultValue.Generate(default(global::System.IDisposable?)!, state) });
+			return global::Mockolate.MockolateLogging.DispatchScope(this.MockRegistry, global::Mockolate.Mock.ILogger.MemberId_BeginScope_TState_, "global::Microsoft.Extensions.Logging.ILogger.BeginScope", null, state);
 		}
 
 		#endregion Microsoft.Extensions.Logging.ILogger
@@ -1501,7 +1423,7 @@ internal static partial class Mock
 			=> this.MockRegistry.Method<IMockVerifyForILoggerFactory>(this, setup);
 		/// <inheritdoc />
 		bool IMockForILoggerFactory.VerifyThatAllInteractionsAreVerified()
-			=> this.MockRegistry.AreAllInteractionsVerified("global::Microsoft.Extensions.Logging.ILoggerFactory.CreateLogger");
+			=> this.MockRegistry.AreAllInteractionsVerified("global::Microsoft.Extensions.Logging.ILogger.BeginScope<", "global::Microsoft.Extensions.Logging.ILoggerFactory.CreateLogger");
 		/// <inheritdoc />
 		bool IMockForILoggerFactory.VerifyThatAllSetupsAreUsed()
 			=> this.MockRegistry.GetUnusedSetups(this.MockRegistry.Interactions).Count == 0;
@@ -2683,85 +2605,7 @@ internal static partial class Mock
 		public global::System.IDisposable? BeginScope<TState>(TState state)
 			where TState : notnull
 		{
-			global::Mockolate.Setup.ReturnMethodSetup<global::System.IDisposable?, TState>? methodSetup = null;
-			global::Mockolate.Setup.VoidMethodSetup<object?>? genericMethodSetup = null;
-			string name_methodSetup = $"global::Microsoft.Extensions.Logging.ILogger.BeginScope<{typeof(TState)}>";
-			if (string.IsNullOrEmpty(this.MockRegistry.Scenario))
-			{
-				global::Mockolate.Setup.MethodSetup[]? snapshot_methodSetup = this.MockRegistry.GetMethodSetupSnapshot(global::Mockolate.Mock.ILogger_Program.MemberId_BeginScope_TState_);
-				if (snapshot_methodSetup is not null)
-				{
-					for (int i_methodSetup = snapshot_methodSetup.Length - 1; i_methodSetup >= 0; i_methodSetup--)
-					{
-						if (snapshot_methodSetup[i_methodSetup] is global::Mockolate.Setup.ReturnMethodSetup<global::System.IDisposable?, TState> t_methodSetup && t_methodSetup.Name == name_methodSetup && t_methodSetup.Matches(state))
-						{
-							methodSetup = t_methodSetup;
-							break;
-						}
-						if (snapshot_methodSetup[i_methodSetup] is global::Mockolate.Setup.VoidMethodSetup<object?> g_methodSetup && g_methodSetup.Name == "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>" && g_methodSetup.Matches((object?)state))
-						{
-							genericMethodSetup = g_methodSetup;
-							break;
-						}
-					}
-				}
-				if (methodSetup is null && genericMethodSetup is null && this.MockRegistry.GetFallbackMethodSetups<global::Mockolate.Setup.MethodSetup>(global::Mockolate.Mock.ILogger_Program.MemberId_BeginScope_TState_, name_methodSetup, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>") is { } fallback_methodSetup)
-				{
-					foreach (global::Mockolate.Setup.MethodSetup s_methodSetup in fallback_methodSetup)
-					{
-						if (s_methodSetup is global::Mockolate.Setup.ReturnMethodSetup<global::System.IDisposable?, TState> t_methodSetup && t_methodSetup.Name == name_methodSetup && t_methodSetup.Matches(state))
-						{
-							methodSetup = t_methodSetup;
-							break;
-						}
-						if (s_methodSetup is global::Mockolate.Setup.VoidMethodSetup<object?> g_methodSetup && g_methodSetup.Name == "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>" && g_methodSetup.Matches((object?)state))
-						{
-							genericMethodSetup = g_methodSetup;
-							break;
-						}
-					}
-				}
-			}
-			else
-			{
-				foreach (global::Mockolate.Setup.MethodSetup s_methodSetup in this.MockRegistry.GetMethodSetups<global::Mockolate.Setup.MethodSetup>(global::Mockolate.Mock.ILogger_Program.MemberId_BeginScope_TState_, name_methodSetup, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>"))
-				{
-					if (s_methodSetup is global::Mockolate.Setup.ReturnMethodSetup<global::System.IDisposable?, TState> t_methodSetup && t_methodSetup.Name == name_methodSetup && t_methodSetup.Matches(state))
-					{
-						methodSetup = t_methodSetup;
-						break;
-					}
-					if (s_methodSetup is global::Mockolate.Setup.VoidMethodSetup<object?> g_methodSetup && g_methodSetup.Name == "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>" && g_methodSetup.Matches((object?)state))
-					{
-						genericMethodSetup = g_methodSetup;
-						break;
-					}
-				}
-			}
-			bool hasWrappedResult = false;
-			global::System.IDisposable? wrappedResult = default!;
-			if (this.MockRegistry.Behavior.SkipInteractionRecording == false)
-			{
-				this.MockRegistry.RegisterInteraction(new global::Mockolate.Interactions.MethodInvocation<TState>($"global::Microsoft.Extensions.Logging.ILogger.BeginScope<{typeof(TState)}>", state));
-			}
-			try
-			{
-				if (this.MockRegistry.Wraps is global::Microsoft.Extensions.Logging.ILogger wraps)
-				{
-					wrappedResult = wraps.BeginScope<TState>(state);
-					hasWrappedResult = true;
-				}
-			}
-			finally
-			{
-				methodSetup?.TriggerCallbacks(state);
-				genericMethodSetup?.TriggerCallbacks((object?)state);
-			}
-			if (methodSetup?.HasReturnCallbacks != true && hasWrappedResult)
-			{
-				return wrappedResult;
-			}
-			return methodSetup?.TryGetReturnValue(state, out var returnValue) == true ? returnValue : (this.MockRegistry.Behavior.DefaultValue.Probe<global::System.IDisposable?>() switch { global::Mockolate.Internals.DefaultValueSource.None => default(global::System.IDisposable?)!, global::Mockolate.Internals.DefaultValueSource.WithoutArguments => this.MockRegistry.Behavior.DefaultValue.Generate(default(global::System.IDisposable?)!), _ => this.MockRegistry.Behavior.DefaultValue.Generate(default(global::System.IDisposable?)!, state) });
+			return global::Mockolate.MockolateLogging.DispatchScope(this.MockRegistry, global::Mockolate.Mock.ILogger_Program.MemberId_BeginScope_TState_, "global::Microsoft.Extensions.Logging.ILogger.BeginScope", global::Mockolate.MockolateLogging.CategoryName<global::Mockolate.SourceGenerators.Tests.SnapshotDriver.Program>.Value, state);
 		}
 
 		#endregion Microsoft.Extensions.Logging.ILogger<Mockolate.SourceGenerators.Tests.SnapshotDriver.Program>

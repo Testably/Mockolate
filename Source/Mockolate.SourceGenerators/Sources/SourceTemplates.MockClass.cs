@@ -2935,7 +2935,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		sb.AppendLine("\t\t{");
 
 		(MockAdapterBinding Binding, MockAdapterMember Member)? adapterMember = FindAdapterMember(@class, method);
-		if (adapterMember is { Member.Kind: MockAdapterMemberKind.Intercepted, } interceptedMember)
+		if (adapterMember is { Member.Kind: MockAdapterMemberKind.Intercepted or MockAdapterMemberKind.Dispatched, } interceptedMember)
 		{
 			AppendAdapterInterception(sb, method, interceptedMember.Binding, interceptedMember.Member, mockRegistry,
 				memberIdPrefix + memberIds.GetMethodIdentifier(method), !isClassInterface && !method.IsAbstract);
