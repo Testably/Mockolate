@@ -655,6 +655,29 @@ public sealed partial class MockTests
 		}
 
 		[Test]
+		public async Task GenericRefReturns_CanBeCreated()
+		{
+			IGenericRefReturns sut1 = IGenericRefReturns.CreateMock();
+			IGenericRefReturns<int> sut2 = IGenericRefReturns<int>.CreateMock();
+			GenericRefReturnsBase sut3 = GenericRefReturnsBase.CreateMock();
+			GenericRefReturnsBase<string> sut4 = GenericRefReturnsBase<string>.CreateMock();
+			IGenericRefReturnsSibling sut5 = IGenericRefReturnsSibling.CreateMock().Implementing<IGenericRefReturns>();
+			GenericRefReturnsBase sut6 = GenericRefReturnsBase.CreateMock().Implementing<IGenericRefReturns>();
+			IStaticGenericRefReturns sut7 = IStaticGenericRefReturns.CreateMock();
+			IGenericRefReturnsWithRefStructParameter sut8 = IGenericRefReturnsWithRefStructParameter.CreateMock();
+			await That(sut1).IsNotNull();
+			await That(sut2).IsNotNull();
+			await That(sut3).IsNotNull();
+			await That(sut4).IsNotNull();
+			await That(sut5).IsNotNull();
+			await That(sut6).IsNotNull();
+			// Casts to object instead of `await That(sut7)` because CS8920 forbids interfaces
+			// with unimplemented static abstract members as generic type arguments.
+			await That((object)sut7).IsNotNull();
+			await That(sut8).IsNotNull();
+		}
+
+		[Test]
 		public async Task HttpClient_CanBeCreated()
 		{
 			HttpClient sut = HttpClient.CreateMock();

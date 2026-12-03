@@ -216,7 +216,7 @@ internal record Method
 
 	private static bool IsIdentifierChar(char c) => char.IsLetterOrDigit(c) || c == '_';
 
-	private string NameWithoutTypeParameters
+	internal string NameWithoutTypeParameters
 		=> GenericParameters is null ? Name : Name.Substring(0, Name.IndexOf('<'));
 
 	/// <summary>

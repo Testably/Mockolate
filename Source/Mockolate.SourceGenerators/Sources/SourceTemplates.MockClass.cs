@@ -1992,7 +1992,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			{
 				AppendMockSubject_ImplementClass_AddMethod(sb, method, mockRegistryName, className,
 					mockClass is not null,
-					@class.IsInterface, @class, memberIds, memberIdPrefix, autoMocking, useTypedRecords);
+					@class.IsInterface, @class, mockClass ?? @class, memberIds, memberIdPrefix, autoMocking, useTypedRecords);
 				sb.AppendLine();
 			}
 		}
@@ -2799,7 +2799,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 #pragma warning disable S107 // Methods should not have too many parameters
 	private static void AppendMockSubject_ImplementClass_AddMethod(StringBuilder sb, Method method,
 		string mockRegistryName, string className,
-		bool explicitInterfaceImplementation, bool isClassInterface, Class @class,
+		bool explicitInterfaceImplementation, bool isClassInterface, Class @class, Class nameScope,
 		MemberIdTable memberIds, string memberIdPrefix, AutoMockingOptions? autoMocking, bool useTypedRecords = true)
 #pragma warning restore S107
 	{
@@ -2818,11 +2818,22 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		bool hasRefReturnStorage = (method.IsRefReturn || method.IsRefReadonlyReturn) &&
 		                           !method.ReturnType.NeedsRefStructPipeline() &&
 		                           !method.HasUnsupportedAllowsRefStructTypeParameter;
-		string refReturnStorageField = hasRefReturnStorage
+		// A field of the mock class cannot name a type parameter of the method (CS0246), so such a return
+		// type gets a nested class that is generic in the stored type instead.
+		bool hasGenericRefReturnStorage = hasRefReturnStorage && method.UsesTypeParameter(method.ReturnType);
+		string refReturnStorageField = hasRefReturnStorage && !hasGenericRefReturnStorage
 			? "_refReturnStorage_" + new string((method.ContainingType + "_" + method.Name)
 				.Select(c => char.IsLetterOrDigit(c) ? c : '_').ToArray())
 			: "";
-		if (hasRefReturnStorage)
+		string genericRefReturnStorageSet = "";
+		if (hasGenericRefReturnStorage)
+		{
+			string storageClass = GetUniqueRefReturnStorageName(nameScope, memberIds, method);
+			AppendGenericRefReturnStorage(sb, storageClass, method.IsStatic);
+			genericRefReturnStorageSet = "return ref " + storageClass + "<" + method.ReturnType.Fullname + ">.Set(" +
+			                             (method.IsStatic ? "" : "this, ");
+		}
+		else if (hasRefReturnStorage)
 		{
 			sb.Append("\t\tprivate ").Append(method.ReturnType.Fullname).Append(' ')
 				.Append(refReturnStorageField).Append(';').AppendLine();
@@ -2963,7 +2974,9 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		if (method.Parameters.Any(p => p.NeedsRefStructPipeline()))
 		{
 			AppendMockSubject_ImplementClass_AddRefStructMethodBody(sb, method, mockRegistry,
-				memberIdPrefix + memberIds.GetMethodIdentifier(method), autoMocking);
+				memberIdPrefix + memberIds.GetMethodIdentifier(method), autoMocking,
+				hasGenericRefReturnStorage ? genericRefReturnStorageSet : "return ",
+				hasGenericRefReturnStorage ? ")" : "");
 			sb.AppendLine("\t\t}");
 			return;
 		}
@@ -3314,7 +3327,12 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			sb.Append("\t\t\tif (").Append(methodSetup).Append("?.HasReturnCallbacks != true && ")
 				.Append(hasWrappedResult).Append(')').AppendLine();
 			sb.Append("\t\t\t{").AppendLine();
-			if (isRefReturn)
+			if (hasGenericRefReturnStorage)
+			{
+				sb.Append("\t\t\t\t").Append(genericRefReturnStorageSet).Append(wrappedResult).Append(");")
+					.AppendLine();
+			}
+			else if (isRefReturn)
 			{
 				sb.Append("\t\t\t\tthis.").Append(refReturnStorageField).Append(" = ")
 					.Append(wrappedResult).Append(';').AppendLine();
@@ -3332,7 +3350,12 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			}
 
 			sb.Append("\t\t\t}").AppendLine();
-			if (isRefReturn)
+			if (hasGenericRefReturnStorage)
+			{
+				sb.Append("\t\t\t").Append(genericRefReturnStorageSet).Append(methodSetup)
+					.Append("?.TryGetReturnValue(");
+			}
+			else if (isRefReturn)
 			{
 				sb.Append("\t\t\tthis.").Append(refReturnStorageField).Append(" = ")
 					.Append(methodSetup).Append("?.TryGetReturnValue(");
@@ -3378,14 +3401,82 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 					MethodAutoMock(autoMocking, mockRegistry, memberIdRef));
 			}
 
-			sb.Append(';').AppendLine();
-			if (isRefReturn)
+			sb.Append(hasGenericRefReturnStorage ? ");" : ";").AppendLine();
+			if (isRefReturn && !hasGenericRefReturnStorage)
 			{
 				sb.Append("\t\t\treturn ref this.").Append(refReturnStorageField).Append(';').AppendLine();
 			}
 		}
 
 		sb.AppendLine("\t\t}");
+	}
+
+	/// <remarks>
+	///     <paramref name="nameScope" /> is the class whose members the mock class declares under their own names: an
+	///     additional interface is implemented explicitly, so its storage shares the scope of the mocked class. A
+	///     generic method clashes with the storage as well (CS0102), which <c>HasReservedName</c> does not see, because
+	///     it compares the name of a method with its type parameters. A renamed storage must not take the name that
+	///     the storage of another method starts from either, which is the identifier of that method.
+	/// </remarks>
+	private static string GetUniqueRefReturnStorageName(Class nameScope, MemberIdTable memberIds, Method method)
+	{
+		const string prefix = "RefReturnStorage_";
+		string identifier = memberIds.GetMethodIdentifier(method).Substring("MemberId_".Length);
+		string candidate = identifier;
+		int index = 0;
+		while (nameScope.HasReservedName(prefix + candidate) ||
+		       nameScope.AllMethods().Any(m
+			       => string.Equals(m.NameWithoutTypeParameters, prefix + candidate, StringComparison.Ordinal)) ||
+		       (index > 0 && memberIds.HasIdentifier("MemberId_" + candidate)))
+		{
+			candidate = FormattableString.Invariant($"{identifier}_{++index}");
+		}
+
+		return prefix + candidate;
+	}
+
+	/// <summary>
+	///     Emits the location that a method returns a reference to when its return type uses one of its own type
+	///     parameters: a nested class that is generic in the stored type, so that every type argument gets its own
+	///     location.
+	/// </summary>
+	/// <remarks>
+	///     An instance method keeps one location per mock instance, like the field of a non-generic method does, in a
+	///     <c>ConditionalWeakTable</c> that is keyed by the mock and does not keep it alive. A static method has no
+	///     instance to key by and keeps one location per thread.
+	/// </remarks>
+	private static void AppendGenericRefReturnStorage(StringBuilder sb, string className, bool isStatic)
+	{
+		sb.Append("\t\tprivate static class ").Append(className).Append("<TValue>").AppendLine();
+		sb.Append("\t\t{").AppendLine();
+		if (isStatic)
+		{
+			sb.Append("\t\t\t[global::System.ThreadStatic]").AppendLine();
+			sb.Append("\t\t\tprivate static TValue Value;").AppendLine();
+			sb.AppendLine();
+			sb.Append("\t\t\tinternal static ref TValue Set(TValue value)").AppendLine();
+			sb.Append("\t\t\t{").AppendLine();
+			sb.Append("\t\t\t\tValue = value;").AppendLine();
+			sb.Append("\t\t\t\treturn ref Value;").AppendLine();
+			sb.Append("\t\t\t}").AppendLine();
+		}
+		else
+		{
+			const string box = "global::System.Runtime.CompilerServices.StrongBox<TValue>";
+			sb.Append("\t\t\tprivate static readonly global::System.Runtime.CompilerServices.ConditionalWeakTable<object, ")
+				.Append(box).Append("> Boxes = new();").AppendLine();
+			sb.AppendLine();
+			sb.Append("\t\t\tinternal static ref TValue Set(object mock, TValue value)").AppendLine();
+			sb.Append("\t\t\t{").AppendLine();
+			sb.Append("\t\t\t\t").Append(box).Append(" box = Boxes.GetValue(mock, static _ => new ").Append(box)
+				.Append("());").AppendLine();
+			sb.Append("\t\t\t\tbox.Value = value;").AppendLine();
+			sb.Append("\t\t\t\treturn ref box.Value;").AppendLine();
+			sb.Append("\t\t\t}").AppendLine();
+		}
+
+		sb.Append("\t\t}").AppendLine();
+		sb.AppendLine();
 	}
 
 	/// <summary>
@@ -3418,9 +3509,14 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 	///         caller stubs it out first, so it degrades on every target instead of hitting the
 	///         <c>#error</c> above. Analyzer-level diagnostics live in <c>MockabilityAnalyzer</c>.
 	///     </para>
+	///     <para>
+	///         <paramref name="returnPrefix" /> and <paramref name="returnSuffix" /> enclose every returned value, so
+	///         that a method returning by reference can route the value through its storage.
+	///     </para>
 	/// </remarks>
 	private static void AppendMockSubject_ImplementClass_AddRefStructMethodBody(
-		StringBuilder sb, Method method, string mockRegistry, string memberIdRef, AutoMockingOptions? autoMocking)
+		StringBuilder sb, Method method, string mockRegistry, string memberIdRef, AutoMockingOptions? autoMocking,
+		string returnPrefix, string returnSuffix)
 	{
 		sb.Append("#if NET9_0_OR_GREATER").AppendLine();
 
@@ -3514,8 +3610,8 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			string comma = method.Parameters.Count > 0 ? ", " : "";
 			sb.Append("\t\t\t\tif (").Append(setupVar).Append(".HasReturnValue)").AppendLine();
 			sb.Append("\t\t\t\t{").AppendLine();
-			sb.Append("\t\t\t\t\treturn ").Append(setupVar).Append(".Invoke(").Append(paramNames).Append(comma)
-				.Append("() => default!);").AppendLine();
+			sb.Append("\t\t\t\t\t").Append(returnPrefix).Append(setupVar).Append(".Invoke(").Append(paramNames)
+				.Append(comma).Append("() => default!)").Append(returnSuffix).Append(';').AppendLine();
 			sb.Append("\t\t\t\t}").AppendLine();
 			sb.AppendLine();
 			sb.Append("\t\t\t\t").Append(setupVar).Append(".Invoke(").Append(paramNames).Append(comma)
@@ -3543,10 +3639,10 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			// the behavior doesn't throw. Either way, surface the framework default for this return
 			// type — matches the non-ref-struct pipeline's behavior when there is no wrapped base
 			// and no configured return.
-			sb.Append("\t\t\treturn ")
+			sb.Append("\t\t\t").Append(returnPrefix)
 				.AppendDefaultValueGeneratorFor(method.ReturnType, $"{mockRegistry}.Behavior.DefaultValue",
 					autoMock: MethodAutoMock(autoMocking, mockRegistry, memberIdRef))
-				.Append(';').AppendLine();
+				.Append(returnSuffix).Append(';').AppendLine();
 		}
 
 		sb.Append("#else").AppendLine();

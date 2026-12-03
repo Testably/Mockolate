@@ -311,6 +311,20 @@ public sealed partial class MockGenerationSnapshotTests
             """,
             []),
         new(
+            "GenericRefReturns_CanBeCreated",
+            ["GenericRefReturns.cs", "Packet.cs",],
+            """
+            IGenericRefReturns sut1 = IGenericRefReturns.CreateMock();
+            IGenericRefReturns<int> sut2 = IGenericRefReturns<int>.CreateMock();
+            GenericRefReturnsBase sut3 = GenericRefReturnsBase.CreateMock();
+            GenericRefReturnsBase<string> sut4 = GenericRefReturnsBase<string>.CreateMock();
+            IGenericRefReturnsSibling sut5 = IGenericRefReturnsSibling.CreateMock().Implementing<IGenericRefReturns>();
+            GenericRefReturnsBase sut6 = GenericRefReturnsBase.CreateMock().Implementing<IGenericRefReturns>();
+            IStaticGenericRefReturns sut7 = IStaticGenericRefReturns.CreateMock();
+            IGenericRefReturnsWithRefStructParameter sut8 = IGenericRefReturnsWithRefStructParameter.CreateMock();
+            """,
+            []),
+        new(
             "HttpClient_CanBeCreated",
             [],
             """
