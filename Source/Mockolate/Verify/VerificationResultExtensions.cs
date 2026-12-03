@@ -85,7 +85,7 @@ public static class VerificationResultExtensions
 		catch (MockVerificationTimeoutException timeoutException)
 		{
 			throw new MockVerificationException(
-				$"Expected that mock {result.Expectation} {qualifier} {times.ToTimes()}, but {timeoutException.Message}.");
+				$"Expected that mock {result.Expectation} {qualifier} {times.ToTimes()}, but {timeoutException.Message}.", timeoutException);
 		}
 	}
 
@@ -171,7 +171,7 @@ public static class VerificationResultExtensions
 			catch (MockVerificationTimeoutException timeoutException)
 			{
 				throw new MockVerificationException(
-					FormattableString.Invariant($"Expected that mock {result.Expectation} between {minimum} and {maximum} times, but {timeoutException.Message}."));
+					FormattableString.Invariant($"Expected that mock {result.Expectation} between {minimum} and {maximum} times, but {timeoutException.Message}."), timeoutException);
 			}
 		}
 
@@ -226,7 +226,7 @@ public static class VerificationResultExtensions
 			catch (MockVerificationTimeoutException timeoutException)
 			{
 				throw new MockVerificationException(
-					$"Expected that mock {0.ToTimes()} {result.Expectation}, but {timeoutException.Message}.");
+					$"Expected that mock {0.ToTimes()} {result.Expectation}, but {timeoutException.Message}.", timeoutException);
 			}
 		}
 
@@ -286,7 +286,7 @@ public static class VerificationResultExtensions
 			catch (MockVerificationTimeoutException timeoutException)
 			{
 				throw new MockVerificationException(
-					$"Expected that mock {result.Expectation} according to the predicate {doNotPopulateThisValue}, but {timeoutException.Message}.");
+					$"Expected that mock {result.Expectation} according to the predicate {doNotPopulateThisValue}, but {timeoutException.Message}.", timeoutException);
 			}
 		}
 
