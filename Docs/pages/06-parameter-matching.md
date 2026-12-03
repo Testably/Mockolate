@@ -197,7 +197,7 @@ await That(serializer.Mock.VerifyGeneric.Write(It.IsAny<int>())).Once();
 await That(serializer.Mock.VerifyGeneric.Write(Match.AnyParameters())).Twice();
 ```
 
-A setup for any type argument is an `IGenericMethodSetup<…>` and returns no value: use it to throw or to run a callback, and set up the specific type argument to return a value. When a setup for a specific type argument and a setup for any type argument both match a call, the most recently defined one wins. Its callbacks receive the values of these parameters as `object`.
+A setup for any type argument is an `IGenericMethodSetup<…>` and returns no value: use it to throw or to run a callback, and set up the specific type argument to return a value. When a setup for a specific type argument and a setup for any type argument both match a call, the setup for the specific type argument wins, whichever was defined first. Among several setups for any type argument, the most recently defined one wins. Its callbacks receive the values of these parameters as `object`.
 
 `SetupProtectedGeneric` and `VerifyProtectedGeneric` do the same for the protected generic methods of a class mock. `InScenario(...)` offers `SetupGeneric` for a scenario, and a monitor from `Monitor()` offers `VerifyGeneric` for the monitored calls.
 

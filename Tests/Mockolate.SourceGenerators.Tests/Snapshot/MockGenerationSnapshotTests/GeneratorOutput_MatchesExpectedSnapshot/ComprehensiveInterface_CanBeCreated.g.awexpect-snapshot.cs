@@ -1890,14 +1890,13 @@ internal static partial class Mock
 							methodSetup = t_methodSetup;
 							break;
 						}
-						if (snapshot_methodSetup[i_methodSetup] is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G1<>" && g_methodSetup.Matches())
+						if (genericMethodSetup is null && snapshot_methodSetup[i_methodSetup] is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G1<>" && g_methodSetup.Matches())
 						{
 							genericMethodSetup = g_methodSetup;
-							break;
 						}
 					}
 				}
-				if (methodSetup is null && genericMethodSetup is null && this.MockRegistry.GetFallbackMethodSetups<global::Mockolate.Setup.MethodSetup>(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G1_T_, name_methodSetup, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G1<>") is { } fallback_methodSetup)
+				if (methodSetup is null && this.MockRegistry.GetFallbackMethodSetups<global::Mockolate.Setup.MethodSetup>(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G1_T_, name_methodSetup, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G1<>") is { } fallback_methodSetup)
 				{
 					foreach (global::Mockolate.Setup.MethodSetup s_methodSetup in fallback_methodSetup)
 					{
@@ -1906,10 +1905,9 @@ internal static partial class Mock
 							methodSetup = t_methodSetup;
 							break;
 						}
-						if (s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G1<>" && g_methodSetup.Matches())
+						if (genericMethodSetup is null && s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G1<>" && g_methodSetup.Matches())
 						{
 							genericMethodSetup = g_methodSetup;
-							break;
 						}
 					}
 				}
@@ -1923,12 +1921,15 @@ internal static partial class Mock
 						methodSetup = t_methodSetup;
 						break;
 					}
-					if (s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G1<>" && g_methodSetup.Matches())
+					if (genericMethodSetup is null && s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G1<>" && g_methodSetup.Matches())
 					{
 						genericMethodSetup = g_methodSetup;
-						break;
 					}
 				}
+			}
+			if (methodSetup is not null)
+			{
+				genericMethodSetup = null;
 			}
 			bool hasWrappedResult = false;
 			T wrappedResult = default!;
@@ -1979,14 +1980,13 @@ internal static partial class Mock
 							methodSetup = t_methodSetup;
 							break;
 						}
-						if (snapshot_methodSetup[i_methodSetup] is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G2<>" && g_methodSetup.Matches())
+						if (genericMethodSetup is null && snapshot_methodSetup[i_methodSetup] is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G2<>" && g_methodSetup.Matches())
 						{
 							genericMethodSetup = g_methodSetup;
-							break;
 						}
 					}
 				}
-				if (methodSetup is null && genericMethodSetup is null && this.MockRegistry.GetFallbackMethodSetups<global::Mockolate.Setup.MethodSetup>(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G2_T_, name_methodSetup, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G2<>") is { } fallback_methodSetup)
+				if (methodSetup is null && this.MockRegistry.GetFallbackMethodSetups<global::Mockolate.Setup.MethodSetup>(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G2_T_, name_methodSetup, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G2<>") is { } fallback_methodSetup)
 				{
 					foreach (global::Mockolate.Setup.MethodSetup s_methodSetup in fallback_methodSetup)
 					{
@@ -1995,10 +1995,9 @@ internal static partial class Mock
 							methodSetup = t_methodSetup;
 							break;
 						}
-						if (s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G2<>" && g_methodSetup.Matches())
+						if (genericMethodSetup is null && s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G2<>" && g_methodSetup.Matches())
 						{
 							genericMethodSetup = g_methodSetup;
-							break;
 						}
 					}
 				}
@@ -2012,12 +2011,15 @@ internal static partial class Mock
 						methodSetup = t_methodSetup;
 						break;
 					}
-					if (s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G2<>" && g_methodSetup.Matches())
+					if (genericMethodSetup is null && s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G2<>" && g_methodSetup.Matches())
 					{
 						genericMethodSetup = g_methodSetup;
-						break;
 					}
 				}
+			}
+			if (methodSetup is not null)
+			{
+				genericMethodSetup = null;
 			}
 			bool hasWrappedResult = false;
 			T wrappedResult = default!;
@@ -2068,14 +2070,13 @@ internal static partial class Mock
 							methodSetup = t_methodSetup;
 							break;
 						}
-						if (snapshot_methodSetup[i_methodSetup] is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G3<>" && g_methodSetup.Matches())
+						if (genericMethodSetup is null && snapshot_methodSetup[i_methodSetup] is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G3<>" && g_methodSetup.Matches())
 						{
 							genericMethodSetup = g_methodSetup;
-							break;
 						}
 					}
 				}
-				if (methodSetup is null && genericMethodSetup is null && this.MockRegistry.GetFallbackMethodSetups<global::Mockolate.Setup.MethodSetup>(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G3_T_, name_methodSetup, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G3<>") is { } fallback_methodSetup)
+				if (methodSetup is null && this.MockRegistry.GetFallbackMethodSetups<global::Mockolate.Setup.MethodSetup>(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G3_T_, name_methodSetup, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G3<>") is { } fallback_methodSetup)
 				{
 					foreach (global::Mockolate.Setup.MethodSetup s_methodSetup in fallback_methodSetup)
 					{
@@ -2084,10 +2085,9 @@ internal static partial class Mock
 							methodSetup = t_methodSetup;
 							break;
 						}
-						if (s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G3<>" && g_methodSetup.Matches())
+						if (genericMethodSetup is null && s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G3<>" && g_methodSetup.Matches())
 						{
 							genericMethodSetup = g_methodSetup;
-							break;
 						}
 					}
 				}
@@ -2101,12 +2101,15 @@ internal static partial class Mock
 						methodSetup = t_methodSetup;
 						break;
 					}
-					if (s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G3<>" && g_methodSetup.Matches())
+					if (genericMethodSetup is null && s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G3<>" && g_methodSetup.Matches())
 					{
 						genericMethodSetup = g_methodSetup;
-						break;
 					}
 				}
+			}
+			if (methodSetup is not null)
+			{
+				genericMethodSetup = null;
 			}
 			bool hasWrappedResult = false;
 			T wrappedResult = default!;
@@ -2157,14 +2160,13 @@ internal static partial class Mock
 							methodSetup = t_methodSetup;
 							break;
 						}
-						if (snapshot_methodSetup[i_methodSetup] is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G4<>" && g_methodSetup.Matches())
+						if (genericMethodSetup is null && snapshot_methodSetup[i_methodSetup] is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G4<>" && g_methodSetup.Matches())
 						{
 							genericMethodSetup = g_methodSetup;
-							break;
 						}
 					}
 				}
-				if (methodSetup is null && genericMethodSetup is null && this.MockRegistry.GetFallbackMethodSetups<global::Mockolate.Setup.MethodSetup>(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G4_T_, name_methodSetup, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G4<>") is { } fallback_methodSetup)
+				if (methodSetup is null && this.MockRegistry.GetFallbackMethodSetups<global::Mockolate.Setup.MethodSetup>(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G4_T_, name_methodSetup, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G4<>") is { } fallback_methodSetup)
 				{
 					foreach (global::Mockolate.Setup.MethodSetup s_methodSetup in fallback_methodSetup)
 					{
@@ -2173,10 +2175,9 @@ internal static partial class Mock
 							methodSetup = t_methodSetup;
 							break;
 						}
-						if (s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G4<>" && g_methodSetup.Matches())
+						if (genericMethodSetup is null && s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G4<>" && g_methodSetup.Matches())
 						{
 							genericMethodSetup = g_methodSetup;
-							break;
 						}
 					}
 				}
@@ -2190,12 +2191,15 @@ internal static partial class Mock
 						methodSetup = t_methodSetup;
 						break;
 					}
-					if (s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G4<>" && g_methodSetup.Matches())
+					if (genericMethodSetup is null && s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G4<>" && g_methodSetup.Matches())
 					{
 						genericMethodSetup = g_methodSetup;
-						break;
 					}
 				}
+			}
+			if (methodSetup is not null)
+			{
+				genericMethodSetup = null;
 			}
 			bool hasWrappedResult = false;
 			T wrappedResult = default!;
@@ -2246,14 +2250,13 @@ internal static partial class Mock
 							methodSetup = t_methodSetup;
 							break;
 						}
-						if (snapshot_methodSetup[i_methodSetup] is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G5<>" && g_methodSetup.Matches())
+						if (genericMethodSetup is null && snapshot_methodSetup[i_methodSetup] is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G5<>" && g_methodSetup.Matches())
 						{
 							genericMethodSetup = g_methodSetup;
-							break;
 						}
 					}
 				}
-				if (methodSetup is null && genericMethodSetup is null && this.MockRegistry.GetFallbackMethodSetups<global::Mockolate.Setup.MethodSetup>(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G5_T_, name_methodSetup, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G5<>") is { } fallback_methodSetup)
+				if (methodSetup is null && this.MockRegistry.GetFallbackMethodSetups<global::Mockolate.Setup.MethodSetup>(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G5_T_, name_methodSetup, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G5<>") is { } fallback_methodSetup)
 				{
 					foreach (global::Mockolate.Setup.MethodSetup s_methodSetup in fallback_methodSetup)
 					{
@@ -2262,10 +2265,9 @@ internal static partial class Mock
 							methodSetup = t_methodSetup;
 							break;
 						}
-						if (s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G5<>" && g_methodSetup.Matches())
+						if (genericMethodSetup is null && s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G5<>" && g_methodSetup.Matches())
 						{
 							genericMethodSetup = g_methodSetup;
-							break;
 						}
 					}
 				}
@@ -2279,12 +2281,15 @@ internal static partial class Mock
 						methodSetup = t_methodSetup;
 						break;
 					}
-					if (s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G5<>" && g_methodSetup.Matches())
+					if (genericMethodSetup is null && s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G5<>" && g_methodSetup.Matches())
 					{
 						genericMethodSetup = g_methodSetup;
-						break;
 					}
 				}
+			}
+			if (methodSetup is not null)
+			{
+				genericMethodSetup = null;
 			}
 			bool hasWrappedResult = false;
 			T wrappedResult = default!;
@@ -2335,14 +2340,13 @@ internal static partial class Mock
 							methodSetup = t_methodSetup;
 							break;
 						}
-						if (snapshot_methodSetup[i_methodSetup] is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G6<>" && g_methodSetup.Matches())
+						if (genericMethodSetup is null && snapshot_methodSetup[i_methodSetup] is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G6<>" && g_methodSetup.Matches())
 						{
 							genericMethodSetup = g_methodSetup;
-							break;
 						}
 					}
 				}
-				if (methodSetup is null && genericMethodSetup is null && this.MockRegistry.GetFallbackMethodSetups<global::Mockolate.Setup.MethodSetup>(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G6_T_, name_methodSetup, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G6<>") is { } fallback_methodSetup)
+				if (methodSetup is null && this.MockRegistry.GetFallbackMethodSetups<global::Mockolate.Setup.MethodSetup>(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G6_T_, name_methodSetup, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G6<>") is { } fallback_methodSetup)
 				{
 					foreach (global::Mockolate.Setup.MethodSetup s_methodSetup in fallback_methodSetup)
 					{
@@ -2351,10 +2355,9 @@ internal static partial class Mock
 							methodSetup = t_methodSetup;
 							break;
 						}
-						if (s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G6<>" && g_methodSetup.Matches())
+						if (genericMethodSetup is null && s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G6<>" && g_methodSetup.Matches())
 						{
 							genericMethodSetup = g_methodSetup;
-							break;
 						}
 					}
 				}
@@ -2368,12 +2371,15 @@ internal static partial class Mock
 						methodSetup = t_methodSetup;
 						break;
 					}
-					if (s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G6<>" && g_methodSetup.Matches())
+					if (genericMethodSetup is null && s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G6<>" && g_methodSetup.Matches())
 					{
 						genericMethodSetup = g_methodSetup;
-						break;
 					}
 				}
+			}
+			if (methodSetup is not null)
+			{
+				genericMethodSetup = null;
 			}
 			bool hasWrappedResult = false;
 			T wrappedResult = default!;
@@ -2424,14 +2430,13 @@ internal static partial class Mock
 							methodSetup = t_methodSetup;
 							break;
 						}
-						if (snapshot_methodSetup[i_methodSetup] is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G7<>" && g_methodSetup.Matches())
+						if (genericMethodSetup is null && snapshot_methodSetup[i_methodSetup] is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G7<>" && g_methodSetup.Matches())
 						{
 							genericMethodSetup = g_methodSetup;
-							break;
 						}
 					}
 				}
-				if (methodSetup is null && genericMethodSetup is null && this.MockRegistry.GetFallbackMethodSetups<global::Mockolate.Setup.MethodSetup>(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G7_T_, name_methodSetup, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G7<>") is { } fallback_methodSetup)
+				if (methodSetup is null && this.MockRegistry.GetFallbackMethodSetups<global::Mockolate.Setup.MethodSetup>(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G7_T_, name_methodSetup, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G7<>") is { } fallback_methodSetup)
 				{
 					foreach (global::Mockolate.Setup.MethodSetup s_methodSetup in fallback_methodSetup)
 					{
@@ -2440,10 +2445,9 @@ internal static partial class Mock
 							methodSetup = t_methodSetup;
 							break;
 						}
-						if (s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G7<>" && g_methodSetup.Matches())
+						if (genericMethodSetup is null && s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G7<>" && g_methodSetup.Matches())
 						{
 							genericMethodSetup = g_methodSetup;
-							break;
 						}
 					}
 				}
@@ -2457,12 +2461,15 @@ internal static partial class Mock
 						methodSetup = t_methodSetup;
 						break;
 					}
-					if (s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G7<>" && g_methodSetup.Matches())
+					if (genericMethodSetup is null && s_methodSetup is global::Mockolate.Setup.VoidMethodSetup g_methodSetup && g_methodSetup.Name == "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G7<>" && g_methodSetup.Matches())
 					{
 						genericMethodSetup = g_methodSetup;
-						break;
 					}
 				}
+			}
+			if (methodSetup is not null)
+			{
+				genericMethodSetup = null;
 			}
 			bool hasWrappedResult = false;
 			T? wrappedResult = default!;
@@ -5755,7 +5762,7 @@ internal static partial class Mock
 		///     Configures how generic methods of the mock of <see cref="global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface">IComprehensiveInterface</see> respond when invoked with any type argument.
 		/// </summary>
 		/// <remarks>
-		///     Parameters whose type depends on a type argument are matched as <see langword="object" /> against the runtime value. A setup of a specific type argument and a setup for any type argument both apply; the most recently defined matching one wins.
+		///     Parameters whose type depends on a type argument are matched as <see langword="object" /> against the runtime value. A matching setup of a specific type argument wins over a setup for any type argument, whichever was defined first.
 		/// </remarks>
 		IMockGenericSetupForIComprehensiveInterface SetupGeneric { get; }
 

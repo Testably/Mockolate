@@ -166,7 +166,7 @@ public sealed partial class GenericMethodAnyTypeArgumentTests
 	}
 
 	[Test]
-	public async Task SetupGeneric_WhenDefinedLater_ShouldWinOverASetupOfASpecificTypeArgument()
+	public async Task SetupGeneric_WhenDefinedLater_ShouldNotWinOverASetupOfASpecificTypeArgument()
 	{
 		IGenericMethodAnyTypeArgument sut = IGenericMethodAnyTypeArgument.CreateMock();
 		List<string> received = [];
@@ -176,9 +176,41 @@ public sealed partial class GenericMethodAnyTypeArgumentTests
 
 		sut.Plain("a");
 		sut.Plain(1);
+		sut.Plain(2.5);
 
-		await That(received).IsEqualTo(["any", "latest specific",])
-			.Because("setups of a specific type argument and for any type argument are searched together");
+		await That(received).IsEqualTo(["specific", "latest specific",])
+			.Because("a matching setup of the type argument wins over a setup for any type argument");
+	}
+
+	[Test]
+	public async Task SetupGeneric_WhenDefinedLater_ShouldKeepTheReturnValueOfASetupOfASpecificTypeArgument()
+	{
+		IGenericMethodAnyTypeArgument sut = IGenericMethodAnyTypeArgument.CreateMock();
+		List<string> received = [];
+		sut.Mock.Setup.Deserialize<string>(It.IsAny<string>()).Returns("dark");
+		sut.Mock.SetupGeneric.Deserialize(It.IsAny<string>()).Do(() => received.Add("any"));
+
+		string result = sut.Deserialize<string>("{}");
+		int other = sut.Deserialize<int>("{}");
+
+		await That(result).IsEqualTo("dark");
+		await That(other).IsEqualTo(0);
+		await That(received).IsEqualTo(["any",])
+			.Because("only the call without a setup of its type argument uses the setup for any type argument");
+	}
+
+	[Test]
+	public async Task SetupGeneric_WhenSeveralMatch_ShouldLetTheLatestWin()
+	{
+		IGenericMethodAnyTypeArgument sut = IGenericMethodAnyTypeArgument.CreateMock();
+		List<string> received = [];
+		sut.Mock.SetupGeneric.Plain(It.IsAny<string>()).Do(() => received.Add("first"));
+		sut.Mock.SetupGeneric.Plain(It.IsAny<string>()).Do(() => received.Add("second"));
+		sut.Mock.Setup.Plain(It.IsAny<int>()).Do(() => received.Add("specific"));
+
+		sut.Plain("a");
+
+		await That(received).IsEqualTo(["second",]);
 	}
 
 	[Test]
@@ -776,7 +808,7 @@ public sealed partial class GenericMethodAnyTypeArgumentTests
 	}
 
 	[Test]
-	public async Task SetupGeneric_WithOverloadsThatShareItsSignature_WhenDefinedLater_ShouldWinOverASetupOfEachOverload()
+	public async Task SetupGeneric_WithOverloadsThatShareItsSignature_WhenDefinedLater_ShouldNotWinOverASetupOfEachOverload()
 	{
 		IGenericMethodAnyTypeArgument sut = IGenericMethodAnyTypeArgument.CreateMock();
 		List<string> received = [];
@@ -787,8 +819,8 @@ public sealed partial class GenericMethodAnyTypeArgumentTests
 		sut.Overloaded<int>(1);
 		sut.Overloaded<int>((object)"a");
 
-		await That(received).IsEqualTo(["any", "any",])
-			.Because("the latest matching setup wins, for every overload that shares the signature on the facade");
+		await That(received).IsEqualTo(["specific of the first", "specific of the second",])
+			.Because("a setup of the type argument wins over a setup for any type argument, for every overload that shares the signature on the facade");
 	}
 
 	[Test]
