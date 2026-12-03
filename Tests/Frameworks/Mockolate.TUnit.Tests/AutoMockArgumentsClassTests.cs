@@ -1,3 +1,5 @@
+using System.Collections.Concurrent;
+using System.Linq;
 using Mockolate.Integrations.TUnit;
 using Mockolate.Frameworks.TestHelpers.Domain;
 
@@ -66,4 +68,42 @@ public sealed partial class AutoMockArgumentsClassTests
 
 		await That(repository.Mock.Verify.Find(1)).Once();
 	}
+
+	[Test]
+	[AutoMockArguments]
+	[Retry(2)]
+	public async Task WithRetry_ShouldGetNewMocksForEveryAttempt(IOrderRepository repository)
+	{
+		repository.Find(1);
+		RetriedRepositories.Add(repository);
+		if (RetriedRepositories.Count < 3)
+		{
+			throw new InvalidOperationException("The first two attempts fail.");
+		}
+
+		await That(RetriedRepositories.Distinct().Count()).IsEqualTo(3);
+		await That(repository.Mock.Verify.Find(1)).Once();
+	}
+
+	[Test]
+	[AutoMockArguments("Dark", 4)]
+	[Retry(1)]
+	public async Task WithRetry_ShouldKeepTheGivenArgumentsAndShareTheNewMocks(string type, long amount,
+		SealedOrderService sut, IOrderRepository repository, [ValueFrom(nameof(Percentages))] int percentage)
+	{
+		if (RetriedPercentages.TryAdd(percentage, sut))
+		{
+			throw new InvalidOperationException("The first attempt fails.");
+		}
+
+		await That(type).IsEqualTo("Dark");
+		await That(amount).IsEqualTo(4L);
+		await That(sut).IsNotSameAs(RetriedPercentages[percentage]);
+		await That(sut.Repository).IsSameAs(repository);
+	}
+
+	private static readonly ConcurrentDictionary<int, SealedOrderService> RetriedPercentages = new();
+	private static readonly ConcurrentBag<IOrderRepository> RetriedRepositories = [];
+
+	private static int[] Percentages => [1, 3,];
 }
