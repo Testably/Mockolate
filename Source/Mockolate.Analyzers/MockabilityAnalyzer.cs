@@ -689,30 +689,36 @@ isEnabledByDefault: true,
 			return false;
 		}
 
+		reason = FindPointerReason(typeSymbol, sourceAssembly);
+		return reason is null;
+	}
+
+	/// <summary>
+	///     Why the mock of <paramref name="typeSymbol" /> would have to name a pointer type, or
+	///     <see langword="null" /> when it does not.
+	/// </summary>
+	private static string? FindPointerReason(ITypeSymbol typeSymbol, IAssemblySymbol sourceAssembly)
+	{
 		if (FindImplementedTypeWithPointer(typeSymbol) is { } typeWithPointer)
 		{
-			reason = SymbolEqualityComparer.Default.Equals(typeWithPointer, typeSymbol)
+			return SymbolEqualityComparer.Default.Equals(typeWithPointer, typeSymbol)
 				? "it has a pointer type as a type argument, and pointer types are not supported"
 				: $"it inherits the interface '{typeWithPointer.ToDisplayString()}', which has a pointer type as a type argument, and pointer types are not supported";
-			return false;
 		}
 
 		if (FindRequiredPointerMember(typeSymbol) is { } pointerMember)
 		{
-			reason = typeSymbol.TypeKind == TypeKind.Delegate
+			return typeSymbol.TypeKind == TypeKind.Delegate
 				? $"its signature uses the type '{pointerMember.PointerType.ToDisplayString()}', and pointer types are not supported"
 				: $"the member '{pointerMember.Member.ToDisplayString()}' must be implemented, but its signature uses the type '{pointerMember.PointerType.ToDisplayString()}', and pointer types are not supported";
-			return false;
 		}
 
 		if (HasOnlyConstructorsWithPointers(typeSymbol, sourceAssembly))
 		{
-			reason = "every constructor that the mock could call has a parameter of a pointer type, and pointer types are not supported";
-			return false;
+			return "every constructor that the mock could call has a parameter of a pointer type, and pointer types are not supported";
 		}
 
-		reason = null;
-		return true;
+		return null;
 	}
 
 	/// <summary>
@@ -746,25 +752,25 @@ isEnabledByDefault: true,
 		}
 
 		HashSet<string>? filledSlots = null;
-		foreach (ITypeSymbol implementedType in EnumerateImplementedTypes(type))
+		foreach (ISymbol member in EnumerateImplementedTypes(type).SelectMany(implementedType => implementedType.GetMembers()))
 		{
-			foreach (ISymbol member in implementedType.GetMembers())
+			if (IsAbstractMember(member) &&
+			    FindPointerType(member) is { } pointerType &&
+			    !IsFilled(member))
 			{
-				// An abstract explicit implementation declares a member of an inherited interface abstract again.
-				if (member.IsAbstract &&
-				    member is IMethodSymbol
-				    {
-					    MethodKind: MethodKind.Ordinary or MethodKind.ExplicitInterfaceImplementation,
-				    } or IPropertySymbol or IEventSymbol &&
-				    FindPointerType(member) is { } pointerType &&
-				    !IsFilled(member))
-				{
-					return (member, pointerType);
-				}
+				return (member, pointerType);
 			}
 		}
 
 		return null;
+
+		// An abstract explicit implementation declares a member of an inherited interface abstract again.
+		static bool IsAbstractMember(ISymbol member)
+			=> member.IsAbstract &&
+			   member is IMethodSymbol
+			   {
+				   MethodKind: MethodKind.Ordinary or MethodKind.ExplicitInterfaceImplementation,
+			   } or IPropertySymbol or IEventSymbol;
 
 		// An override can implement a single accessor of a property, which leaves the other one to the mock.
 		bool IsFilled(ISymbol member)
