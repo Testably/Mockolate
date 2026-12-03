@@ -56,7 +56,20 @@ internal static partial class SourceTemplates
 		sb.AppendLine();
 		sb.AppendXmlSummary("Returns the actual delegate with the mock as target.");
 		sb.Append("\t\tpublic ").Append(@class.ClassFullName).Append(" Object => new(Invoke);").AppendLine();
-		sb.Append("\t\tprivate ").Append(delegateMethod.ReturnType == Type.Void ? "void" : delegateMethod.ReturnType.Fullname).Append(" Invoke(")
+		// A ref return needs a location that outlives the call, like the ref returns of a mocked method.
+		if (HasRefReturnStorage(delegateMethod))
+		{
+			sb.Append("\t\tprivate ").Append(delegateMethod.ReturnType.Fullname).Append(' ').Append(RefReturnStorageField).Append(';').AppendLine();
+		}
+
+		string returnRefPrefix = (delegateMethod.IsRefReturn, delegateMethod.IsRefReadonlyReturn) switch
+		{
+			(true, _) => "ref ",
+			(false, true) => "ref readonly ",
+			(_, _) => "",
+		};
+		sb.Append("\t\tprivate ").Append(returnRefPrefix)
+			.Append(delegateMethod.ReturnType == Type.Void ? "void" : delegateMethod.ReturnType.Fullname).Append(" Invoke(")
 			.Append(string.Join(", ", delegateMethod.Parameters.Select(p => $"{p.RefKind.GetString()}{p.Type.Fullname} {p.Name}"))).Append(')').AppendLine();
 		sb.Append("\t\t{").AppendLine();
 		AppendMockDelegateInvokeBody(sb, delegateMethod, mockRegistryName, memberIds, memberIdPrefix, autoMocking);
@@ -673,8 +686,10 @@ internal static partial class SourceTemplates
 
 		if (delegateMethod.ReturnType != Type.Void)
 		{
+			bool hasRefReturnStorage = HasRefReturnStorage(delegateMethod);
 			string returnValue = Helpers.GetUniqueLocalVariableName("returnValue", delegateMethod.Parameters);
-			sb.Append("\t\t\treturn ").Append(methodSetup).Append("?.TryGetReturnValue(");
+			sb.Append("\t\t\t").Append(hasRefReturnStorage ? $"this.{RefReturnStorageField} = " : "return ")
+				.Append(methodSetup).Append("?.TryGetReturnValue(");
 			if (delegateMethod.Parameters.Count > 0)
 			{
 				sb.Append(string.Join(", ", delegateMethod.Parameters.Select(p => p.ToNameOrWrapper()))).Append(", ");
@@ -684,6 +699,21 @@ internal static partial class SourceTemplates
 				.AppendDefaultValueGeneratorFor(delegateMethod.ReturnType, $"this.{mockRegistryName}.Behavior.DefaultValue",
 					autoMock: MethodAutoMock(autoMocking, $"this.{mockRegistryName}", memberIdRef))
 				.Append(';').AppendLine();
+			if (hasRefReturnStorage)
+			{
+				sb.Append("\t\t\treturn ref this.").Append(RefReturnStorageField).Append(';').AppendLine();
+			}
 		}
 	}
+
+	private const string RefReturnStorageField = "_refReturnStorage";
+
+	/// <remarks>
+	///     The shapes that degrade to a <see cref="NotSupportedException" /> stub never touch the storage, and a field
+	///     of a non-span ref-struct type does not compile (CS8345).
+	/// </remarks>
+	private static bool HasRefReturnStorage(Method delegateMethod)
+		=> (delegateMethod.IsRefReturn || delegateMethod.IsRefReadonlyReturn) &&
+		   !delegateMethod.ReturnType.NeedsRefStructPipeline() &&
+		   !delegateMethod.IsDelegateWithUnsupportedRefStructParameter;
 }

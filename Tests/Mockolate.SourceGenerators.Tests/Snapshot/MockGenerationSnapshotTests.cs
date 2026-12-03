@@ -94,6 +94,17 @@ public sealed partial class MockGenerationSnapshotTests
             AutoMocking: true,
             Snapshot: true),
         new(
+            "AutoMockMemberClashes_CanBeCreated",
+            [
+                "IAutoMockMemberClashes.cs", "GenericMethodHiding.cs", "IMembersDifferingInRefKind.cs",
+                "IIndexerOverloads.cs", "IMembersNamedLikeIndexer.cs",
+            ],
+            """
+            IAutoMockMemberClashes sut = IAutoMockMemberClashes.CreateMock();
+            """,
+            [],
+            AutoMocking: true),
+        new(
             "AutoMockTuples_CanBeCreated",
             ["IAutoMockTuples.cs",],
             """
@@ -280,6 +291,8 @@ public sealed partial class MockGenerationSnapshotTests
             GenericMethodHidingDerived sut1 = GenericMethodHidingDerived.CreateMock();
             GenericMethodHidingDerived<int> sut2 = GenericMethodHidingDerived<int>.CreateMock();
             IGenericMethodHidingDerived sut3 = IGenericMethodHidingDerived.CreateMock();
+            IGenericMethodRenamedHidingDerived sut4 = IGenericMethodRenamedHidingDerived.CreateMock();
+            IGenericMethodSiblings sut5 = IGenericMethodSiblings.CreateMock();
             """,
             []),
         new(
@@ -305,6 +318,27 @@ public sealed partial class MockGenerationSnapshotTests
             """,
             [typeof(HttpClient), typeof(HttpStatusCode),],
             Snapshot: true),
+        new(
+            "IndexerOverloads_CanBeCreated",
+            ["IIndexerOverloads.cs",],
+            """
+            IIndexerOverloads sut1 = IIndexerOverloads.CreateMock();
+            IIndexerSiblings sut2 = IIndexerSiblings.CreateMock();
+            IndexerOverloadsDerived sut3 = IndexerOverloadsDerived.CreateMock();
+            AbstractIndexerOverloadsDerived sut4 = AbstractIndexerOverloadsDerived.CreateMock();
+            """,
+            []),
+        new(
+            "IndexerOverloads_CanBeCreated_Unions",
+            ["IIndexerOverloads.cs",],
+            """
+            IIndexerOverloads sut1 = IIndexerOverloads.CreateMock();
+            IIndexerSiblings sut2 = IIndexerSiblings.CreateMock();
+            IndexerOverloadsDerived sut3 = IndexerOverloadsDerived.CreateMock();
+            AbstractIndexerOverloadsDerived sut4 = AbstractIndexerOverloadsDerived.CreateMock();
+            """,
+            [],
+            UnionMode: true),
         new(
             "KeywordEdgeCases_CanBeCreated",
             ["IKeywordEdgeCases.cs",],
@@ -378,6 +412,25 @@ public sealed partial class MockGenerationSnapshotTests
             [],
             UnionMode: true),
         new(
+            "MembersDifferingInRefKind_CanBeCreated",
+            ["IMembersDifferingInRefKind.cs",],
+            """
+            IMembersDifferingInRefKind sut1 = IMembersDifferingInRefKind.CreateMock();
+            IReadByRefAndInherited sut2 = IReadByRefAndInherited.CreateMock();
+            MembersDifferingInRefKindDerived sut3 = MembersDifferingInRefKindDerived.CreateMock();
+            """,
+            []),
+        new(
+            "MembersDifferingInRefKind_CanBeCreated_Unions",
+            ["IMembersDifferingInRefKind.cs",],
+            """
+            IMembersDifferingInRefKind sut1 = IMembersDifferingInRefKind.CreateMock();
+            IReadByRefAndInherited sut2 = IReadByRefAndInherited.CreateMock();
+            MembersDifferingInRefKindDerived sut3 = MembersDifferingInRefKindDerived.CreateMock();
+            """,
+            [],
+            UnionMode: true),
+        new(
             "MembersHidingOtherKind_CanBeCreated",
             [
                 "IMembersHidingOtherKind.cs", "IMembersHiddenByOtherKind.cs", "IMembersOfOtherKindSibling.cs",
@@ -399,6 +452,29 @@ public sealed partial class MockGenerationSnapshotTests
             IMembersHidingOtherKind sut1 = IMembersHidingOtherKind.CreateMock();
             MembersHidingOtherKindBase sut2 = MembersHidingOtherKindBase.CreateMock();
             IMembersOfOtherKindSiblings sut3 = IMembersOfOtherKindSiblings.CreateMock();
+            """,
+            [],
+            UnionMode: true),
+        new(
+            "MembersNamedLikeIndexer_CanBeCreated",
+            ["IMembersNamedLikeIndexer.cs",],
+            """
+            IPropertyNamedLikeIndexer sut1 = IPropertyNamedLikeIndexer.CreateMock();
+            IMethodNamedLikeIndexer sut2 = IMethodNamedLikeIndexer.CreateMock();
+            IEventNamedLikeIndexer sut3 = IEventNamedLikeIndexer.CreateMock();
+            IPropertyNamedLikeInheritedIndexer sut4 = IPropertyNamedLikeInheritedIndexer.CreateMock();
+            PropertyNamedLikeIndexerDerived sut5 = PropertyNamedLikeIndexerDerived.CreateMock();
+            """,
+            []),
+        new(
+            "MembersNamedLikeIndexer_CanBeCreated_Unions",
+            ["IMembersNamedLikeIndexer.cs",],
+            """
+            IPropertyNamedLikeIndexer sut1 = IPropertyNamedLikeIndexer.CreateMock();
+            IMethodNamedLikeIndexer sut2 = IMethodNamedLikeIndexer.CreateMock();
+            IEventNamedLikeIndexer sut3 = IEventNamedLikeIndexer.CreateMock();
+            IPropertyNamedLikeInheritedIndexer sut4 = IPropertyNamedLikeInheritedIndexer.CreateMock();
+            PropertyNamedLikeIndexerDerived sut5 = PropertyNamedLikeIndexerDerived.CreateMock();
             """,
             [],
             UnionMode: true),
@@ -486,6 +562,23 @@ public sealed partial class MockGenerationSnapshotTests
             ParamsArrayDelegate sut4 = ParamsArrayDelegate.CreateMock();
             """,
             []),
+        new(
+            "RefReturnDelegates_CanBeCreated",
+            ["RefReturnDelegates.cs",],
+            """
+            RefReturnDelegate sut1 = RefReturnDelegate.CreateMock();
+            RefReadonlyReturnDelegate sut2 = RefReadonlyReturnDelegate.CreateMock();
+            """,
+            []),
+        new(
+            "RefReturnDelegates_CanBeCreated_Unions",
+            ["RefReturnDelegates.cs",],
+            """
+            RefReturnDelegate sut1 = RefReturnDelegate.CreateMock();
+            RefReadonlyReturnDelegate sut2 = RefReadonlyReturnDelegate.CreateMock();
+            """,
+            [],
+            UnionMode: true),
         new(
             "RefStructConsumer_CanBeCreated",
             ["IRefStructConsumer.cs", "Packet.cs",],

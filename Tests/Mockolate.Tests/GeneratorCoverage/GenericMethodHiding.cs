@@ -7,6 +7,7 @@ public class GenericMethodHidingBase
 	public virtual string HiddenNested<T>(System.Collections.Generic.List<T> values) => "base";
 	public virtual string Arity<T>(int value) => "base";
 	public virtual string Array<T>(T[] values) => "base";
+	public virtual string HiddenRenamed<T>(T value) => "base";
 }
 
 /// <summary>
@@ -23,6 +24,7 @@ public class GenericMethodHidingDerived : GenericMethodHidingBase
 	public new virtual string HiddenNested<T>(System.Collections.Generic.List<T> values) => "derived";
 	public virtual string Arity<T1, T2>(int value) => "derived";
 	public virtual string Array<T>(T value) => "derived";
+	public new virtual string HiddenRenamed<TOther>(TOther value) => "derived";
 }
 
 public class GenericMethodHidingBase<TItem>
@@ -51,4 +53,38 @@ public interface IGenericMethodHidingBase
 public interface IGenericMethodHidingDerived : IGenericMethodHidingBase
 {
 	new string Hidden<T>(T value);
+}
+
+public interface IGenericMethodRenamedHidingBase
+{
+	string Hidden<T>(T value);
+}
+
+/// <summary>
+///     Hides a generic method of its base interface and names the type parameter differently, which does not change the
+///     signature.
+/// </summary>
+public interface IGenericMethodRenamedHidingDerived : IGenericMethodRenamedHidingBase
+{
+	new string Hidden<TOther>(TOther value);
+}
+
+public interface IGenericMethodSiblingA
+{
+	T Get<T>();
+	string Format<T>(System.Collections.Generic.List<T> values);
+}
+
+public interface IGenericMethodSiblingB
+{
+	TResult Get<TResult>();
+	string Format<TItem>(System.Collections.Generic.List<TItem> items);
+}
+
+/// <summary>
+///     Inherits the same generic methods from two interfaces that name the type parameters differently, so the methods
+///     of the second interface must be implemented explicitly.
+/// </summary>
+public interface IGenericMethodSiblings : IGenericMethodSiblingA, IGenericMethodSiblingB
+{
 }

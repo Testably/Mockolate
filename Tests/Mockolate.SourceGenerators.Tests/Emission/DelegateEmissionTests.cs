@@ -50,6 +50,39 @@ public sealed partial class DelegateEmissionTests
 	}
 
 	[Test]
+	[Arguments("ref")]
+	[Arguments("ref readonly")]
+	public async Task WithRefReturn_ShouldReturnAReferenceToAStorageField(string refKind)
+	{
+		GeneratorResult result = Generator
+			.Run($$"""
+			       using System;
+			       using Mockolate;
+
+			       namespace MyCode;
+
+			       public class Program
+			       {
+			           public static void Main(string[] args)
+			           {
+			               DoSomething sut = DoSomething.CreateMock();
+			               sut.Mock.Setup(It.IsAny<int>(), It.IsRef<string>(_ => true), It.IsOut(() => 2L)).Returns(1);
+			               _ = sut.Mock.Verify(It.IsAny<int>(), It.IsRef<string>(), It.IsOut<long>());
+			           }
+
+			           public delegate {{refKind}} int DoSomething(in int x, ref string y, out long z);
+			       }
+			       """);
+
+		await That(result.Diagnostics).IsEmpty();
+		await That(result.Sources).ContainsKey("Mock.Program_DoSomething.g.cs").WhoseValue
+			.Contains("private int _refReturnStorage;").And
+			.Contains($"private {refKind} int Invoke(in int x, ref string y, out long z)").And
+			.Contains("this._refReturnStorage = methodSetup?.TryGetReturnValue(x, y, z, out var returnValue) == true ? returnValue : ").And
+			.Contains("return ref this._refReturnStorage;");
+	}
+
+	[Test]
 	public async Task WithSpanOrReadOnlySpanReturnType_ShouldWrapTheReturnValueInTheSetup()
 	{
 		GeneratorResult result = Generator

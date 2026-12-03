@@ -55,6 +55,29 @@ public sealed partial class MethodEqualityComparerTests
 	}
 
 	[Test]
+	[Arguments("public void Foo<T>(T x) {}", "public void Foo<U>(U y) {}", true)]
+	[Arguments("public T Foo<T>() => default!;", "public U Foo<U>() => default!;", true)]
+	[Arguments("public void Foo<T1, T2>(System.Collections.Generic.Dictionary<T1, T2[]> x) {}", "public void Foo<TKey, TValue>(System.Collections.Generic.Dictionary<TKey, TValue[]> x) {}", true)]
+	[Arguments("public void Foo<T1, T2>(T1 x) {}", "public void Foo<T1, T2>(T2 x) {}", false)]
+	[Arguments("public void Foo<T>(T x) {}", "public void Foo<T, U>(T x) {}", false)]
+	[Arguments("public void Foo<T>(T x) {}", "public void Foo(int x) {}", false)]
+	[Arguments("public void Foo<T>(T x) {}", "public void Foo<U>(T x) {}", false)]
+	[Arguments("public void Foo(string x) {}", "public void Foo(string? y) {}", true)]
+	[Arguments("public void Foo(ref int x) {}", "public void Foo(in int x) {}", false)]
+	public async Task WhenMethodsHaveTheSameName_ShouldCompareTypeParametersByPosition(string leftMethod, string rightMethod, bool expected)
+	{
+		IEqualityComparer<Method> comparer = Method.ContainingTypeIndependentEqualityComparer;
+		Method left = CreateMethod($"public class T {{ }} public class C {{ {leftMethod} }}", "Foo");
+		Method right = CreateMethod($"public class T {{ }} public class C {{ {rightMethod} }}", "Foo");
+
+		bool result = comparer.Equals(left, right);
+
+		await That(result).IsEqualTo(expected);
+		await That(comparer.GetHashCode(left)).IsEqualTo(comparer.GetHashCode(right))
+			.Because("the hash code must not depend on the names of the type parameters");
+	}
+
+	[Test]
 	public async Task WhenRightMethodIsNull_ShouldReturnFalse()
 	{
 		IEqualityComparer<Method> comparer = Method.ContainingTypeIndependentEqualityComparer;

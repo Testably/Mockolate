@@ -279,6 +279,30 @@ public sealed partial class AutoMockingTests
 	}
 
 	[Test]
+	public async Task InterfacesWithClashingInheritedMembers_ShouldReturnConfigurableMocks()
+	{
+		IAutoMockMemberClashes sut = IAutoMockMemberClashes.CreateMock();
+		sut.GenericMethodSiblings.Mock.As<IGenericMethodSiblingB>().Setup.Get<int>().Returns(1);
+		sut.GenericMethodRenamedHiding.Mock.As<IGenericMethodRenamedHidingBase>().Setup.Hidden<int>(It.IsAny<int>()).Returns("hidden");
+		sut.MembersDifferingInRefKind.Mock.As<IReadByRef>().Setup.Read(It.IsRef<int>(_ => true)).Returns("ref");
+		sut.IndexerOverloads.Mock.Setup[It.IsAny<string>()].Returns(2);
+		sut.PropertyNamedLikeIndexer.Mock.As<IItemIndexer>().Setup[It.IsAny<int>()].Returns("indexed");
+		int value = 0;
+
+		int generic = ((IGenericMethodSiblingB)sut.GenericMethodSiblings).Get<int>();
+		string hidden = ((IGenericMethodRenamedHidingBase)sut.GenericMethodRenamedHiding).Hidden(1);
+		string byRef = ((IReadByRef)sut.MembersDifferingInRefKind).Read(ref value);
+		int byKey = sut.IndexerOverloads["key"];
+		string indexed = sut.PropertyNamedLikeIndexer[1];
+
+		await That(generic).IsEqualTo(1);
+		await That(hidden).IsEqualTo("hidden");
+		await That(byRef).IsEqualTo("ref");
+		await That(byKey).IsEqualTo(2);
+		await That(indexed).IsEqualTo("indexed");
+	}
+
+	[Test]
 	public async Task Method_ShouldRecordInteractionsOnTheAutoMock()
 	{
 		IAutoMockRoot sut = IAutoMockRoot.CreateMock();

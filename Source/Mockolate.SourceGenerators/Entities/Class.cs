@@ -8,6 +8,11 @@ namespace Mockolate.SourceGenerators.Entities;
 [DebuggerDisplay("{DisplayString}")]
 internal class Class : IEquatable<Class>
 {
+	/// <summary>
+	///     The name under which the mock declares every indexer, so that a member with this name clashes with it (CS0102).
+	/// </summary>
+	internal const string IndexerName = "Item";
+
 	private readonly int _surfaceHash;
 	private List<Event>? _allEvents;
 	private List<Method>? _allMethods;
@@ -128,7 +133,10 @@ internal class Class : IEquatable<Class>
 								method = method with { ExplicitImplementation = method.ContainingType, };
 							}
 
-							methodIncludes.Add(method);
+							if (CanBeDeclaredInMock(method.ExplicitImplementation))
+							{
+								methodIncludes.Add(method);
+							}
 						}
 
 						if (methodSymbol.IsSealed || HidesBaseOverridable(methodSymbol, type))
@@ -148,13 +156,17 @@ internal class Class : IEquatable<Class>
 							{
 								IsAbstract = IsAbstractIn(propertySymbol, mockedType),
 							};
-							if (!property.IsIndexer &&
-							    IsNameTakenByOtherKind(property.Name, alreadyDefinedMethods, properties: null, alreadyDefinedEvents))
+							if (IsNameTakenByOtherKind(property.IsIndexer ? IndexerName : property.Name, alreadyDefinedMethods,
+								    alreadyDefinedProperties?.FindAll(other => other.IsIndexer != property.IsIndexer),
+								    alreadyDefinedEvents))
 							{
 								property = property with { ExplicitImplementation = property.ContainingType, };
 							}
 
-							propertyIncludes.Add(property);
+							if (CanBeDeclaredInMock(property.ExplicitImplementation))
+							{
+								propertyIncludes.Add(property);
+							}
 						}
 
 						if (propertySymbol.IsSealed || HidesBaseOverridable(propertySymbol, type))
@@ -185,7 +197,10 @@ internal class Class : IEquatable<Class>
 								@event = @event with { ExplicitImplementation = @event.ContainingType, };
 							}
 
-							eventIncludes.Add(@event);
+							if (CanBeDeclaredInMock(@event.ExplicitImplementation))
+							{
+								eventIncludes.Add(@event);
+							}
 						}
 
 						if (eventSymbol.IsSealed || HidesBaseOverridable(eventSymbol, type))
@@ -236,6 +251,11 @@ internal class Class : IEquatable<Class>
 			: []);
 
 		_surfaceHash = ComputeSurfaceHash();
+
+		// A class member that clashes with a member of a more derived class cannot be implemented explicitly, so the
+		// mock can only override the more derived one.
+		bool CanBeDeclaredInMock(string? explicitImplementation)
+			=> IsInterface || explicitImplementation is null;
 
 		bool ShouldIncludeMember(ISymbol member)
 		{
@@ -839,7 +859,7 @@ internal class Class : IEquatable<Class>
 	{
 		string plainName = WithoutTypeParameters(name);
 		return methods?.Exists(method => string.Equals(WithoutTypeParameters(method.Name), plainName, StringComparison.Ordinal)) == true ||
-		       properties?.Exists(property => string.Equals(property.Name, plainName, StringComparison.Ordinal)) == true ||
+		       properties?.Exists(property => string.Equals(property.IsIndexer ? IndexerName : property.Name, plainName, StringComparison.Ordinal)) == true ||
 		       events?.Exists(@event => string.Equals(@event.Name, plainName, StringComparison.Ordinal)) == true;
 
 		static string WithoutTypeParameters(string memberName)
@@ -849,17 +869,23 @@ internal class Class : IEquatable<Class>
 		}
 	}
 
-	private protected static bool SignatureMatches(ISymbol a, ISymbol b)
+	/// <remarks>
+	///     A class can override members that differ only in which of <see langword="ref" />, <see langword="in" /> and
+	///     <see langword="out" /> a parameter uses, as long as it overrides only one of them, while an interface mock
+	///     must implement both and can declare only one of them implicitly (CS0663).
+	/// </remarks>
+	private protected static bool SignatureMatches(ISymbol a, ISymbol b, bool distinguishRefKinds = true)
 		=> (a, b) switch
 		{
 			(IMethodSymbol ma, IMethodSymbol mb) => ma.TypeParameters.Length == mb.TypeParameters.Length &&
-			                                        ParametersMatch(ma.Parameters, Helpers.GetParametersInTermsOf(mb, ma)),
-			(IPropertySymbol pa, IPropertySymbol pb) => ParametersMatch(pa.Parameters, pb.Parameters),
+			                                        ParametersMatch(ma.Parameters, Helpers.GetParametersInTermsOf(mb, ma), distinguishRefKinds),
+			(IPropertySymbol pa, IPropertySymbol pb) => ParametersMatch(pa.Parameters, pb.Parameters, distinguishRefKinds),
 			(IEventSymbol, IEventSymbol) => true,
 			_ => false,
 		};
 
-	private static bool ParametersMatch(ImmutableArray<IParameterSymbol> a, ImmutableArray<IParameterSymbol> b)
+	private static bool ParametersMatch(ImmutableArray<IParameterSymbol> a, ImmutableArray<IParameterSymbol> b,
+		bool distinguishRefKinds)
 	{
 		if (a.Length != b.Length)
 		{
@@ -868,7 +894,10 @@ internal class Class : IEquatable<Class>
 
 		for (int i = 0; i < a.Length; i++)
 		{
-			if (a[i].RefKind != b[i].RefKind ||
+			bool sameRefKind = distinguishRefKinds
+				? a[i].RefKind == b[i].RefKind
+				: a[i].RefKind == RefKind.None == (b[i].RefKind == RefKind.None);
+			if (!sameRefKind ||
 			    !Helpers.IsSameEmittedType(a[i].Type, b[i].Type))
 			{
 				return false;

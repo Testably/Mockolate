@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Globalization;
 using Microsoft.CodeAnalysis;
 
 namespace Mockolate.SourceGenerators.Entities;
@@ -41,10 +42,7 @@ internal record Method
 
 		if (alreadyDefinedMethods is not null)
 		{
-			if (alreadyDefinedMethods.Exists(m =>
-				    string.Equals(m.Name, Name, StringComparison.Ordinal) &&
-				    m.Parameters.Count == Parameters.Count &&
-				    m.Parameters.Zip(Parameters, HaveSameIdentity).All(same => same)))
+			if (alreadyDefinedMethods.Exists(m => m.HasSameSignature(this, distinguishRefKinds: false)))
 			{
 				ExplicitImplementation = ContainingType;
 			}
@@ -218,12 +216,89 @@ internal record Method
 
 	private static bool IsIdentifierChar(char c) => char.IsLetterOrDigit(c) || c == '_';
 
+	private string NameWithoutTypeParameters
+		=> GenericParameters is null ? Name : Name.Substring(0, Name.IndexOf('<'));
+
 	/// <summary>
-	///     C# signatures ignore parameter names and nullable reference annotations, so two members that differ only there
-	///     cannot both be implemented implicitly.
+	///     C# signatures ignore parameter names, the names of the type parameters and nullable reference annotations, so
+	///     two members that differ only there cannot both be implemented implicitly. The same holds for members that
+	///     differ only in which of <see langword="ref" />, <see langword="in" /> and <see langword="out" /> a parameter
+	///     uses (CS0663), although they are different members: <paramref name="distinguishRefKinds" /> tells them apart.
 	/// </summary>
-	private static bool HaveSameIdentity(MethodParameter x, MethodParameter y)
-		=> x.RefKind == y.RefKind && string.Equals(x.Type.IdentityName, y.Type.IdentityName, StringComparison.Ordinal);
+	internal bool HasSameSignature(Method other, bool distinguishRefKinds)
+		=> string.Equals(NameWithoutTypeParameters, other.NameWithoutTypeParameters, StringComparison.Ordinal) &&
+		   (GenericParameters?.Count ?? 0) == (other.GenericParameters?.Count ?? 0) &&
+		   HaveSameIdentity(Parameters, GenericParameters, other.Parameters, other.GenericParameters, distinguishRefKinds);
+
+	/// <inheritdoc cref="HasSameSignature(Method, bool)" />
+	internal static bool HaveSameIdentity(
+		EquatableArray<MethodParameter> x, EquatableArray<GenericParameter>? xGenericParameters,
+		EquatableArray<MethodParameter> y, EquatableArray<GenericParameter>? yGenericParameters,
+		bool distinguishRefKinds)
+	{
+		if (x.Count != y.Count)
+		{
+			return false;
+		}
+
+		MethodParameter[] xParameters = x.AsArray();
+		MethodParameter[] yParameters = y.AsArray();
+		for (int i = 0; i < xParameters.Length; i++)
+		{
+			bool sameRefKind = distinguishRefKinds
+				? xParameters[i].RefKind == yParameters[i].RefKind
+				: xParameters[i].RefKind == RefKind.None == (yParameters[i].RefKind == RefKind.None);
+			if (!sameRefKind ||
+			    !string.Equals(GetIdentityName(xParameters[i], xGenericParameters),
+				    GetIdentityName(yParameters[i], yGenericParameters), StringComparison.Ordinal))
+			{
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	/// <summary>
+	///     The identity of the parameter type with the type parameters of the method replaced by their position.
+	/// </summary>
+	private static string GetIdentityName(MethodParameter parameter, EquatableArray<GenericParameter>? genericParameters)
+	{
+		string identityName = parameter.Type.IdentityName;
+		if (genericParameters is null)
+		{
+			return identityName;
+		}
+
+		GenericParameter[] typeParameters = genericParameters.Value.AsArray();
+		for (int position = 0; position < typeParameters.Length; position++)
+		{
+			identityName = ReplaceTypeParameter(identityName, typeParameters[position].Name, "!" + position.ToString(CultureInfo.InvariantCulture));
+		}
+
+		return identityName;
+	}
+
+	private static string ReplaceTypeParameter(string typeName, string name, string replacement)
+	{
+		int index = 0;
+		while ((index = typeName.IndexOf(name, index, StringComparison.Ordinal)) >= 0)
+		{
+			int end = index + name.Length;
+			// A type that is named like the type parameter is qualified, at least with global::.
+			bool isTypeParameter = (index == 0 || !(IsIdentifierChar(typeName[index - 1]) || typeName[index - 1] is '.' or ':')) &&
+			                       (end == typeName.Length || !(IsIdentifierChar(typeName[end]) || typeName[end] == ':'));
+			if (isTypeParameter)
+			{
+				typeName = typeName.Substring(0, index) + replacement + typeName.Substring(end);
+				end = index + replacement.Length;
+			}
+
+			index = end;
+		}
+
+		return typeName;
+	}
 
 	public bool IsToString()
 		=> string.Equals(Name, "ToString", StringComparison.Ordinal) &&Parameters.Count == 0 && CanOverrideObjectMember(SpecialType.System_String);
@@ -270,59 +345,8 @@ internal record Method
 	private sealed class ContainingTypeIndependentMethodEqualityComparer : IEqualityComparer<Method>
 	{
 		public bool Equals(Method? x, Method? y)
-		{
-			if (x is null && y is null)
-			{
-				return true;
-			}
+			=> x is null ? y is null : y is not null && x.HasSameSignature(y, distinguishRefKinds: true);
 
-			if (x is null || y is null)
-			{
-				return false;
-			}
-
-			if (!x.Name.Equals(y.Name, StringComparison.Ordinal) || x.Parameters.Count != y.Parameters.Count)
-			{
-				return false;
-			}
-
-			// Compare parameters ignoring nullability annotations
-			MethodParameter[] xParams = x.Parameters.AsArray();
-			MethodParameter[] yParams = y.Parameters.AsArray();
-
-			for (int i = 0; i < xParams.Length; i++)
-			{
-				MethodParameter xParam = xParams[i];
-				MethodParameter yParam = yParams[i];
-
-				if (xParam.RefKind != yParam.RefKind)
-				{
-					return false;
-				}
-
-				// Normalize type names by removing nullable annotation
-				string xTypeName = xParam.Type.Fullname;
-				string yTypeName = yParam.Type.Fullname;
-
-				if (xTypeName.EndsWith("?", StringComparison.Ordinal))
-				{
-					xTypeName = xTypeName.Substring(0, xTypeName.Length - 1);
-				}
-
-				if (yTypeName.EndsWith("?", StringComparison.Ordinal))
-				{
-					yTypeName = yTypeName.Substring(0, yTypeName.Length - 1);
-				}
-
-				if (!xTypeName.Equals(yTypeName, StringComparison.Ordinal))
-				{
-					return false;
-				}
-			}
-
-			return true;
-		}
-
-		public int GetHashCode(Method obj) => StringComparer.Ordinal.GetHashCode(obj.Name);
+		public int GetHashCode(Method obj) => StringComparer.Ordinal.GetHashCode(obj.NameWithoutTypeParameters);
 	}
 }
