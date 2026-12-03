@@ -90,6 +90,34 @@ internal static partial class SourceTemplates
 			            				=> setup.Only(1);
 			            		}
 			            """)).AppendLine();
+			if (item.Item2)
+			{
+				sb.Append(FormattableString.Invariant($$"""
+				            		/// <summary>
+				            		///     Extensions for the callback setup of a generic method with {{item.Item1}} parameters for any type argument.
+				            		/// </summary>
+				            		extension<{{genericParameters}}>(global::Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<{{genericParameters}}> setup)
+				            		{
+				            			/// <summary>
+				            			///     Executes the callback only once.
+				            			/// </summary>
+				            			public global::Mockolate.Setup.IGenericMethodSetup<{{genericParameters}}> OnlyOnce()
+				            				=> setup.Only(1);
+				            		}
+
+				            		/// <summary>
+				            		///     Extensions for the setup of a generic method with {{item.Item1}} parameters for any type argument.
+				            		/// </summary>
+				            		extension<{{genericParameters}}>(global::Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<{{genericParameters}}> setup)
+				            		{
+				            			/// <summary>
+				            			///     Throws only once.
+				            			/// </summary>
+				            			public global::Mockolate.Setup.IGenericMethodSetup<{{genericParameters}}> OnlyOnce()
+				            				=> setup.Only(1);
+				            		}
+				            """)).AppendLine();
+			}
 		}
 
 		sb.Append("""

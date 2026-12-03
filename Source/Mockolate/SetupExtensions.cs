@@ -1082,5 +1082,165 @@ public static class SetupExtensions
 		public IVoidMethodSetup<T1, T2, T3, T4> OnlyOnce()
 			=> setup.Only(1);
 	}
+
+	/// <summary>
+	///     Extensions for the setup of a generic method without parameters for any type argument.
+	/// </summary>
+	extension(IGenericMethodSetupReturnWhenBuilder setup)
+	{
+		/// <summary>
+		///     Deactivates the preceding <c>Throws(...)</c> entry after a single invocation,
+		///     so subsequent invocations fall through to the next sequence entry (or to the mock's default behaviour).
+		/// </summary>
+		/// <remarks>
+		///     Equivalent to <c>.Only(1)</c>. Keeps the setup for any type argument.
+		/// </remarks>
+		public IGenericMethodSetup OnlyOnce()
+			=> setup.Only(1);
+	}
+
+	/// <summary>
+	///     Extensions for the callback setup of a generic method without parameters for any type argument.
+	/// </summary>
+	extension(IGenericMethodSetupCallbackWhenBuilder setup)
+	{
+		/// <summary>
+		///     Deactivates the preceding <c>Do(...)</c> callback after a single invocation, so subsequent invocations
+		///     fall through to the next callback in the sequence (or are skipped).
+		/// </summary>
+		/// <remarks>
+		///     Equivalent to <c>.Only(1)</c>. Keeps the setup for any type argument.
+		/// </remarks>
+		public IGenericMethodSetup OnlyOnce()
+			=> setup.Only(1);
+	}
+
+	/// <summary>
+	///     Extensions for the setup of a generic method with one parameter for any type argument.
+	/// </summary>
+	extension<T1>(IGenericMethodSetupReturnWhenBuilder<T1> setup)
+	{
+		/// <summary>
+		///     Deactivates the preceding <c>Throws(...)</c> entry after a single invocation,
+		///     so subsequent invocations fall through to the next sequence entry (or to the mock's default behaviour).
+		/// </summary>
+		/// <remarks>
+		///     Equivalent to <c>.Only(1)</c>. Keeps the setup for any type argument.
+		/// </remarks>
+		public IGenericMethodSetup<T1> OnlyOnce()
+			=> setup.Only(1);
+	}
+
+	/// <summary>
+	///     Extensions for the callback setup of a generic method with one parameter for any type argument.
+	/// </summary>
+	extension<T1>(IGenericMethodSetupCallbackWhenBuilder<T1> setup)
+	{
+		/// <summary>
+		///     Deactivates the preceding <c>Do(...)</c> callback after a single invocation, so subsequent invocations
+		///     fall through to the next callback in the sequence (or are skipped).
+		/// </summary>
+		/// <remarks>
+		///     Equivalent to <c>.Only(1)</c>. Keeps the setup for any type argument.
+		/// </remarks>
+		public IGenericMethodSetup<T1> OnlyOnce()
+			=> setup.Only(1);
+	}
+
+	/// <summary>
+	///     Extensions for the setup of a generic method with two parameters for any type argument.
+	/// </summary>
+	extension<T1, T2>(IGenericMethodSetupReturnWhenBuilder<T1, T2> setup)
+	{
+		/// <summary>
+		///     Deactivates the preceding <c>Throws(...)</c> entry after a single invocation,
+		///     so subsequent invocations fall through to the next sequence entry (or to the mock's default behaviour).
+		/// </summary>
+		/// <remarks>
+		///     Equivalent to <c>.Only(1)</c>. Keeps the setup for any type argument.
+		/// </remarks>
+		public IGenericMethodSetup<T1, T2> OnlyOnce()
+			=> setup.Only(1);
+	}
+
+	/// <summary>
+	///     Extensions for the callback setup of a generic method with two parameters for any type argument.
+	/// </summary>
+	extension<T1, T2>(IGenericMethodSetupCallbackWhenBuilder<T1, T2> setup)
+	{
+		/// <summary>
+		///     Deactivates the preceding <c>Do(...)</c> callback after a single invocation, so subsequent invocations
+		///     fall through to the next callback in the sequence (or are skipped).
+		/// </summary>
+		/// <remarks>
+		///     Equivalent to <c>.Only(1)</c>. Keeps the setup for any type argument.
+		/// </remarks>
+		public IGenericMethodSetup<T1, T2> OnlyOnce()
+			=> setup.Only(1);
+	}
+
+	/// <summary>
+	///     Extensions for the setup of a generic method with three parameters for any type argument.
+	/// </summary>
+	extension<T1, T2, T3>(IGenericMethodSetupReturnWhenBuilder<T1, T2, T3> setup)
+	{
+		/// <summary>
+		///     Deactivates the preceding <c>Throws(...)</c> entry after a single invocation,
+		///     so subsequent invocations fall through to the next sequence entry (or to the mock's default behaviour).
+		/// </summary>
+		/// <remarks>
+		///     Equivalent to <c>.Only(1)</c>. Keeps the setup for any type argument.
+		/// </remarks>
+		public IGenericMethodSetup<T1, T2, T3> OnlyOnce()
+			=> setup.Only(1);
+	}
+
+	/// <summary>
+	///     Extensions for the callback setup of a generic method with three parameters for any type argument.
+	/// </summary>
+	extension<T1, T2, T3>(IGenericMethodSetupCallbackWhenBuilder<T1, T2, T3> setup)
+	{
+		/// <summary>
+		///     Deactivates the preceding <c>Do(...)</c> callback after a single invocation, so subsequent invocations
+		///     fall through to the next callback in the sequence (or are skipped).
+		/// </summary>
+		/// <remarks>
+		///     Equivalent to <c>.Only(1)</c>. Keeps the setup for any type argument.
+		/// </remarks>
+		public IGenericMethodSetup<T1, T2, T3> OnlyOnce()
+			=> setup.Only(1);
+	}
+
+	/// <summary>
+	///     Extensions for the setup of a generic method with four parameters for any type argument.
+	/// </summary>
+	extension<T1, T2, T3, T4>(IGenericMethodSetupReturnWhenBuilder<T1, T2, T3, T4> setup)
+	{
+		/// <summary>
+		///     Deactivates the preceding <c>Throws(...)</c> entry after a single invocation,
+		///     so subsequent invocations fall through to the next sequence entry (or to the mock's default behaviour).
+		/// </summary>
+		/// <remarks>
+		///     Equivalent to <c>.Only(1)</c>. Keeps the setup for any type argument.
+		/// </remarks>
+		public IGenericMethodSetup<T1, T2, T3, T4> OnlyOnce()
+			=> setup.Only(1);
+	}
+
+	/// <summary>
+	///     Extensions for the callback setup of a generic method with four parameters for any type argument.
+	/// </summary>
+	extension<T1, T2, T3, T4>(IGenericMethodSetupCallbackWhenBuilder<T1, T2, T3, T4> setup)
+	{
+		/// <summary>
+		///     Deactivates the preceding <c>Do(...)</c> callback after a single invocation, so subsequent invocations
+		///     fall through to the next callback in the sequence (or are skipped).
+		/// </summary>
+		/// <remarks>
+		///     Equivalent to <c>.Only(1)</c>. Keeps the setup for any type argument.
+		/// </remarks>
+		public IGenericMethodSetup<T1, T2, T3, T4> OnlyOnce()
+			=> setup.Only(1);
+	}
 }
 #pragma warning restore MA0038 // Make method static (deprecated, use CA1822 instead)

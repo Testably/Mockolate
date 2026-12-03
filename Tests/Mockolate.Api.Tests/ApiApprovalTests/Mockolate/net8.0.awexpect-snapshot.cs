@@ -410,6 +410,46 @@ namespace Mockolate
             public void Forever() { }
             public Mockolate.Setup.IEventSetup OnlyOnce() { }
         }
+        extension(Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder setup)
+        {
+            public Mockolate.Setup.IGenericMethodSetup OnlyOnce() { }
+        }
+        extension<T1, T2, T3, T4>(Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<T1, T2, T3, T4> setup)
+        {
+            public Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4> OnlyOnce() { }
+        }
+        extension<T1, T2, T3>(Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<T1, T2, T3> setup)
+        {
+            public Mockolate.Setup.IGenericMethodSetup<T1, T2, T3> OnlyOnce() { }
+        }
+        extension<T1, T2>(Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<T1, T2> setup)
+        {
+            public Mockolate.Setup.IGenericMethodSetup<T1, T2> OnlyOnce() { }
+        }
+        extension<T1>(Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<T1> setup)
+        {
+            public Mockolate.Setup.IGenericMethodSetup<T1> OnlyOnce() { }
+        }
+        extension(Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder setup)
+        {
+            public Mockolate.Setup.IGenericMethodSetup OnlyOnce() { }
+        }
+        extension<T1, T2, T3, T4>(Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<T1, T2, T3, T4> setup)
+        {
+            public Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4> OnlyOnce() { }
+        }
+        extension<T1, T2, T3>(Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<T1, T2, T3> setup)
+        {
+            public Mockolate.Setup.IGenericMethodSetup<T1, T2, T3> OnlyOnce() { }
+        }
+        extension<T1, T2>(Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<T1, T2> setup)
+        {
+            public Mockolate.Setup.IGenericMethodSetup<T1, T2> OnlyOnce() { }
+        }
+        extension<T1>(Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<T1> setup)
+        {
+            public Mockolate.Setup.IGenericMethodSetup<T1> OnlyOnce() { }
+        }
         extension<TValue, T1, T2, T3, T4>(Mockolate.Setup.IIndexerGetterOnlySetupCallbackWhenBuilder<TValue, T1, T2, T3, T4> setup)
         {
             public Mockolate.Setup.IIndexerGetterOnlySetup<TValue, T1, T2, T3, T4> OnlyOnce() { }

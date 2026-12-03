@@ -3,11 +3,13 @@ using System;
 namespace Mockolate.Setup;
 
 /// <summary>
-///     Sets up a generic method without parameters returning <see langword="void" /> for any type argument.
+///     Sets up a generic method without parameters for any type argument.
 /// </summary>
 /// <remarks>
 ///     The dedicated type of the setups of <c>SetupGeneric</c>, so that members only a setup for any type argument
 ///     supports can be added later.
+///     It serves generic methods with and without a return value alike, because a setup for any type argument
+///     returns no value.
 /// </remarks>
 public interface IGenericMethodSetup : IVoidMethodSetup
 {
@@ -38,7 +40,7 @@ public interface IGenericMethodSetup : IVoidMethodSetup
 }
 
 /// <summary>
-///     Sets up a callback for a generic method without parameters returning <see langword="void" /> for any type argument.
+///     Sets up a callback for a generic method without parameters for any type argument.
 /// </summary>
 public interface IGenericMethodSetupCallbackBuilder
 	: IGenericMethodSetupParallelCallbackBuilder, IVoidMethodSetupCallbackBuilder
@@ -48,7 +50,7 @@ public interface IGenericMethodSetupCallbackBuilder
 }
 
 /// <summary>
-///     Sets up a parallel callback for a generic method without parameters returning <see langword="void" /> for any type
+///     Sets up a parallel callback for a generic method without parameters for any type
 ///     argument.
 /// </summary>
 public interface IGenericMethodSetupParallelCallbackBuilder
@@ -59,7 +61,7 @@ public interface IGenericMethodSetupParallelCallbackBuilder
 }
 
 /// <summary>
-///     Sets up a when callback for a generic method without parameters returning <see langword="void" /> for any type
+///     Sets up a when callback for a generic method without parameters for any type
 ///     argument.
 /// </summary>
 public interface IGenericMethodSetupCallbackWhenBuilder
@@ -73,7 +75,7 @@ public interface IGenericMethodSetupCallbackWhenBuilder
 }
 
 /// <summary>
-///     Sets up a return callback for a generic method without parameters returning <see langword="void" /> for any type
+///     Sets up a return callback for a generic method without parameters for any type
 ///     argument.
 /// </summary>
 public interface IGenericMethodSetupReturnBuilder
@@ -84,7 +86,7 @@ public interface IGenericMethodSetupReturnBuilder
 }
 
 /// <summary>
-///     Sets up a when return callback for a generic method without parameters returning <see langword="void" /> for any type
+///     Sets up a when return callback for a generic method without parameters for any type
 ///     argument.
 /// </summary>
 public interface IGenericMethodSetupReturnWhenBuilder
@@ -98,11 +100,13 @@ public interface IGenericMethodSetupReturnWhenBuilder
 }
 
 /// <summary>
-///     Sets up a generic method with one parameter returning <see langword="void" /> for any type argument.
+///     Sets up a generic method with one parameter for any type argument.
 /// </summary>
 /// <remarks>
 ///     The dedicated type of the setups of <c>SetupGeneric</c>, so that members only a setup for any type argument
 ///     supports can be added later.
+///     It serves generic methods with and without a return value alike, because a setup for any type argument
+///     returns no value.
 /// </remarks>
 public interface IGenericMethodSetup<out T1> : IVoidMethodSetupWithCallback<T1>
 {
@@ -139,7 +143,7 @@ public interface IGenericMethodSetup<out T1> : IVoidMethodSetupWithCallback<T1>
 }
 
 /// <summary>
-///     Sets up a callback for a generic method with one parameter returning <see langword="void" /> for any type argument.
+///     Sets up a callback for a generic method with one parameter for any type argument.
 /// </summary>
 public interface IGenericMethodSetupCallbackBuilder<out T1>
 	: IGenericMethodSetupParallelCallbackBuilder<T1>, IVoidMethodSetupCallbackBuilder<T1>
@@ -149,7 +153,7 @@ public interface IGenericMethodSetupCallbackBuilder<out T1>
 }
 
 /// <summary>
-///     Sets up a parallel callback for a generic method with one parameter returning <see langword="void" /> for any type
+///     Sets up a parallel callback for a generic method with one parameter for any type
 ///     argument.
 /// </summary>
 public interface IGenericMethodSetupParallelCallbackBuilder<out T1>
@@ -160,7 +164,7 @@ public interface IGenericMethodSetupParallelCallbackBuilder<out T1>
 }
 
 /// <summary>
-///     Sets up a when callback for a generic method with one parameter returning <see langword="void" /> for any type
+///     Sets up a when callback for a generic method with one parameter for any type
 ///     argument.
 /// </summary>
 public interface IGenericMethodSetupCallbackWhenBuilder<out T1>
@@ -174,7 +178,7 @@ public interface IGenericMethodSetupCallbackWhenBuilder<out T1>
 }
 
 /// <summary>
-///     Sets up a return callback for a generic method with one parameter returning <see langword="void" /> for any type
+///     Sets up a return callback for a generic method with one parameter for any type
 ///     argument.
 /// </summary>
 public interface IGenericMethodSetupReturnBuilder<out T1>
@@ -185,7 +189,7 @@ public interface IGenericMethodSetupReturnBuilder<out T1>
 }
 
 /// <summary>
-///     Sets up a when return callback for a generic method with one parameter returning <see langword="void" /> for any type
+///     Sets up a when return callback for a generic method with one parameter for any type
 ///     argument.
 /// </summary>
 public interface IGenericMethodSetupReturnWhenBuilder<out T1>
@@ -199,11 +203,13 @@ public interface IGenericMethodSetupReturnWhenBuilder<out T1>
 }
 
 /// <summary>
-///     Sets up a generic method with two parameters returning <see langword="void" /> for any type argument.
+///     Sets up a generic method with two parameters for any type argument.
 /// </summary>
 /// <remarks>
 ///     The dedicated type of the setups of <c>SetupGeneric</c>, so that members only a setup for any type argument
 ///     supports can be added later.
+///     It serves generic methods with and without a return value alike, because a setup for any type argument
+///     returns no value.
 /// </remarks>
 public interface IGenericMethodSetup<out T1, out T2> : IVoidMethodSetupWithCallback<T1, T2>
 {
@@ -240,7 +246,7 @@ public interface IGenericMethodSetup<out T1, out T2> : IVoidMethodSetupWithCallb
 }
 
 /// <summary>
-///     Sets up a callback for a generic method with two parameters returning <see langword="void" /> for any type argument.
+///     Sets up a callback for a generic method with two parameters for any type argument.
 /// </summary>
 public interface IGenericMethodSetupCallbackBuilder<out T1, out T2>
 	: IGenericMethodSetupParallelCallbackBuilder<T1, T2>, IVoidMethodSetupCallbackBuilder<T1, T2>
@@ -250,7 +256,7 @@ public interface IGenericMethodSetupCallbackBuilder<out T1, out T2>
 }
 
 /// <summary>
-///     Sets up a parallel callback for a generic method with two parameters returning <see langword="void" /> for any type
+///     Sets up a parallel callback for a generic method with two parameters for any type
 ///     argument.
 /// </summary>
 public interface IGenericMethodSetupParallelCallbackBuilder<out T1, out T2>
@@ -261,7 +267,7 @@ public interface IGenericMethodSetupParallelCallbackBuilder<out T1, out T2>
 }
 
 /// <summary>
-///     Sets up a when callback for a generic method with two parameters returning <see langword="void" /> for any type
+///     Sets up a when callback for a generic method with two parameters for any type
 ///     argument.
 /// </summary>
 public interface IGenericMethodSetupCallbackWhenBuilder<out T1, out T2>
@@ -275,7 +281,7 @@ public interface IGenericMethodSetupCallbackWhenBuilder<out T1, out T2>
 }
 
 /// <summary>
-///     Sets up a return callback for a generic method with two parameters returning <see langword="void" /> for any type
+///     Sets up a return callback for a generic method with two parameters for any type
 ///     argument.
 /// </summary>
 public interface IGenericMethodSetupReturnBuilder<out T1, out T2>
@@ -286,7 +292,7 @@ public interface IGenericMethodSetupReturnBuilder<out T1, out T2>
 }
 
 /// <summary>
-///     Sets up a when return callback for a generic method with two parameters returning <see langword="void" /> for any type
+///     Sets up a when return callback for a generic method with two parameters for any type
 ///     argument.
 /// </summary>
 public interface IGenericMethodSetupReturnWhenBuilder<out T1, out T2>
@@ -300,11 +306,13 @@ public interface IGenericMethodSetupReturnWhenBuilder<out T1, out T2>
 }
 
 /// <summary>
-///     Sets up a generic method with three parameters returning <see langword="void" /> for any type argument.
+///     Sets up a generic method with three parameters for any type argument.
 /// </summary>
 /// <remarks>
 ///     The dedicated type of the setups of <c>SetupGeneric</c>, so that members only a setup for any type argument
 ///     supports can be added later.
+///     It serves generic methods with and without a return value alike, because a setup for any type argument
+///     returns no value.
 /// </remarks>
 public interface IGenericMethodSetup<out T1, out T2, out T3> : IVoidMethodSetupWithCallback<T1, T2, T3>
 {
@@ -341,7 +349,7 @@ public interface IGenericMethodSetup<out T1, out T2, out T3> : IVoidMethodSetupW
 }
 
 /// <summary>
-///     Sets up a callback for a generic method with three parameters returning <see langword="void" /> for any type argument.
+///     Sets up a callback for a generic method with three parameters for any type argument.
 /// </summary>
 public interface IGenericMethodSetupCallbackBuilder<out T1, out T2, out T3>
 	: IGenericMethodSetupParallelCallbackBuilder<T1, T2, T3>, IVoidMethodSetupCallbackBuilder<T1, T2, T3>
@@ -351,7 +359,7 @@ public interface IGenericMethodSetupCallbackBuilder<out T1, out T2, out T3>
 }
 
 /// <summary>
-///     Sets up a parallel callback for a generic method with three parameters returning <see langword="void" /> for any type
+///     Sets up a parallel callback for a generic method with three parameters for any type
 ///     argument.
 /// </summary>
 public interface IGenericMethodSetupParallelCallbackBuilder<out T1, out T2, out T3>
@@ -362,7 +370,7 @@ public interface IGenericMethodSetupParallelCallbackBuilder<out T1, out T2, out 
 }
 
 /// <summary>
-///     Sets up a when callback for a generic method with three parameters returning <see langword="void" /> for any type
+///     Sets up a when callback for a generic method with three parameters for any type
 ///     argument.
 /// </summary>
 public interface IGenericMethodSetupCallbackWhenBuilder<out T1, out T2, out T3>
@@ -376,7 +384,7 @@ public interface IGenericMethodSetupCallbackWhenBuilder<out T1, out T2, out T3>
 }
 
 /// <summary>
-///     Sets up a return callback for a generic method with three parameters returning <see langword="void" /> for any type
+///     Sets up a return callback for a generic method with three parameters for any type
 ///     argument.
 /// </summary>
 public interface IGenericMethodSetupReturnBuilder<out T1, out T2, out T3>
@@ -387,7 +395,7 @@ public interface IGenericMethodSetupReturnBuilder<out T1, out T2, out T3>
 }
 
 /// <summary>
-///     Sets up a when return callback for a generic method with three parameters returning <see langword="void" /> for any type
+///     Sets up a when return callback for a generic method with three parameters for any type
 ///     argument.
 /// </summary>
 public interface IGenericMethodSetupReturnWhenBuilder<out T1, out T2, out T3>
@@ -401,11 +409,13 @@ public interface IGenericMethodSetupReturnWhenBuilder<out T1, out T2, out T3>
 }
 
 /// <summary>
-///     Sets up a generic method with four parameters returning <see langword="void" /> for any type argument.
+///     Sets up a generic method with four parameters for any type argument.
 /// </summary>
 /// <remarks>
 ///     The dedicated type of the setups of <c>SetupGeneric</c>, so that members only a setup for any type argument
 ///     supports can be added later.
+///     It serves generic methods with and without a return value alike, because a setup for any type argument
+///     returns no value.
 /// </remarks>
 public interface IGenericMethodSetup<out T1, out T2, out T3, out T4> : IVoidMethodSetupWithCallback<T1, T2, T3, T4>
 {
@@ -442,7 +452,7 @@ public interface IGenericMethodSetup<out T1, out T2, out T3, out T4> : IVoidMeth
 }
 
 /// <summary>
-///     Sets up a callback for a generic method with four parameters returning <see langword="void" /> for any type argument.
+///     Sets up a callback for a generic method with four parameters for any type argument.
 /// </summary>
 public interface IGenericMethodSetupCallbackBuilder<out T1, out T2, out T3, out T4>
 	: IGenericMethodSetupParallelCallbackBuilder<T1, T2, T3, T4>, IVoidMethodSetupCallbackBuilder<T1, T2, T3, T4>
@@ -452,7 +462,7 @@ public interface IGenericMethodSetupCallbackBuilder<out T1, out T2, out T3, out 
 }
 
 /// <summary>
-///     Sets up a parallel callback for a generic method with four parameters returning <see langword="void" /> for any type
+///     Sets up a parallel callback for a generic method with four parameters for any type
 ///     argument.
 /// </summary>
 public interface IGenericMethodSetupParallelCallbackBuilder<out T1, out T2, out T3, out T4>
@@ -463,7 +473,7 @@ public interface IGenericMethodSetupParallelCallbackBuilder<out T1, out T2, out 
 }
 
 /// <summary>
-///     Sets up a when callback for a generic method with four parameters returning <see langword="void" /> for any type
+///     Sets up a when callback for a generic method with four parameters for any type
 ///     argument.
 /// </summary>
 public interface IGenericMethodSetupCallbackWhenBuilder<out T1, out T2, out T3, out T4>
@@ -477,7 +487,7 @@ public interface IGenericMethodSetupCallbackWhenBuilder<out T1, out T2, out T3, 
 }
 
 /// <summary>
-///     Sets up a return callback for a generic method with four parameters returning <see langword="void" /> for any type
+///     Sets up a return callback for a generic method with four parameters for any type
 ///     argument.
 /// </summary>
 public interface IGenericMethodSetupReturnBuilder<out T1, out T2, out T3, out T4>
@@ -488,7 +498,7 @@ public interface IGenericMethodSetupReturnBuilder<out T1, out T2, out T3, out T4
 }
 
 /// <summary>
-///     Sets up a when return callback for a generic method with four parameters returning <see langword="void" /> for any type
+///     Sets up a when return callback for a generic method with four parameters for any type
 ///     argument.
 /// </summary>
 public interface IGenericMethodSetupReturnWhenBuilder<out T1, out T2, out T3, out T4>

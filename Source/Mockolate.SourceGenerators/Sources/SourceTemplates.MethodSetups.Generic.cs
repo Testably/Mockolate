@@ -27,11 +27,13 @@ internal static partial class SourceTemplates
 
 	private const string GenericMethodSetupInterfacesTemplate = """
 			/// <summary>
-			///     Sets up a generic method with 5 parameters returning <see langword="void" /> for any type argument.
+			///     Sets up a generic method with 5 parameters for any type argument.
 			/// </summary>
 			/// <remarks>
 			///     The dedicated type of the setups of <c>SetupGeneric</c>, so that members only a setup for any type argument
 			///     supports can be added later.
+			///     It serves generic methods with and without a return value alike, because a setup for any type argument
+			///     returns no value.
 			/// </remarks>
 			internal interface IGenericMethodSetup<T1, T2, T3, T4, T5> : IVoidMethodSetupWithCallback<T1, T2, T3, T4, T5>
 			{
@@ -51,7 +53,7 @@ internal static partial class SourceTemplates
 				new IGenericMethodSetupParallelCallbackBuilder<T1, T2, T3, T4, T5> TransitionTo(string scenario);
 
 				/// <inheritdoc />
-				new IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5> DoesNotThrow();
+				new IGenericMethodSetup<T1, T2, T3, T4, T5> DoesNotThrow();
 
 				/// <inheritdoc />
 				new IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5> Throws<TException>()
@@ -68,7 +70,7 @@ internal static partial class SourceTemplates
 			}
 
 			/// <summary>
-			///     Sets up a callback for a generic method with 5 parameters returning <see langword="void" /> for any type argument.
+			///     Sets up a callback for a generic method with 5 parameters for any type argument.
 			/// </summary>
 			internal interface IGenericMethodSetupCallbackBuilder<T1, T2, T3, T4, T5>
 				: IGenericMethodSetupParallelCallbackBuilder<T1, T2, T3, T4, T5>, IVoidMethodSetupCallbackBuilder<T1, T2, T3, T4, T5>
@@ -78,7 +80,7 @@ internal static partial class SourceTemplates
 			}
 
 			/// <summary>
-			///     Sets up a parallel callback for a generic method with 5 parameters returning <see langword="void" /> for any type
+			///     Sets up a parallel callback for a generic method with 5 parameters for any type
 			///     argument.
 			/// </summary>
 			internal interface IGenericMethodSetupParallelCallbackBuilder<T1, T2, T3, T4, T5>
@@ -89,7 +91,7 @@ internal static partial class SourceTemplates
 			}
 
 			/// <summary>
-			///     Sets up a when callback for a generic method with 5 parameters returning <see langword="void" /> for any type
+			///     Sets up a when callback for a generic method with 5 parameters for any type
 			///     argument.
 			/// </summary>
 			internal interface IGenericMethodSetupCallbackWhenBuilder<T1, T2, T3, T4, T5>
@@ -103,7 +105,7 @@ internal static partial class SourceTemplates
 			}
 
 			/// <summary>
-			///     Sets up a return callback for a generic method with 5 parameters returning <see langword="void" /> for any type
+			///     Sets up a return callback for a generic method with 5 parameters for any type
 			///     argument.
 			/// </summary>
 			internal interface IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5>
@@ -114,7 +116,7 @@ internal static partial class SourceTemplates
 			}
 
 			/// <summary>
-			///     Sets up a when return callback for a generic method with 5 parameters returning <see langword="void" /> for any type
+			///     Sets up a when return callback for a generic method with 5 parameters for any type
 			///     argument.
 			/// </summary>
 			internal interface IGenericMethodSetupReturnWhenBuilder<T1, T2, T3, T4, T5>
@@ -165,7 +167,7 @@ internal static partial class SourceTemplates
 					}
 
 					/// <inheritdoc />
-					global::Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5>.DoesNotThrow()
+					global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5>.DoesNotThrow()
 					{
 						((global::Mockolate.Setup.IVoidMethodSetup<T1, T2, T3, T4, T5>)this).DoesNotThrow();
 						return this;

@@ -416,6 +416,48 @@ public sealed partial class GenericMethodAnyTypeArgumentTests
 	}
 
 	[Test]
+	public async Task SetupGeneric_OnlyOnce_ShouldKeepItsOwnSetupType()
+	{
+		IGenericMethodAnyTypeArgument sut = IGenericMethodAnyTypeArgument.CreateMock();
+		List<string> received = [];
+		IGenericMethodSetup<object?> throws = sut.Mock.SetupGeneric.Plain(It.IsAny<string>())
+			.Throws<InvalidOperationException>()
+			.OnlyOnce();
+		IGenericMethodSetup<object?> callbacks = sut.Mock.SetupGeneric.Plain(It.IsAny<int>())
+			.Do(() => received.Add("plain"))
+			.When(_ => true)
+			.OnlyOnce();
+		IGenericMethodSetup none = sut.Mock.SetupGeneric.Create()
+			.Do(() => received.Add("create"))
+			.OnlyOnce();
+		IGenericMethodSetup<object?, object?, object?, object?, object?, object?> six = sut.Mock.SetupGeneric.Six(
+				It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>())
+			.Do(() => received.Add("six"))
+			.OnlyOnce();
+		IGenericMethodSetup<object?, object?, object?, object?, object?, object?> sixThrows = sut.Mock.SetupGeneric.Six(
+				It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(),
+				It.IsAny<string>())
+			.Throws<InvalidOperationException>()
+			.OnlyOnce();
+
+		void Act() => sut.Plain("a");
+		void ActSix() => sut.Six("a", "a", "a", "a", "a", "a");
+		await That(Act).Throws<InvalidOperationException>();
+		await That(Act).DoesNotThrow();
+		await That(ActSix).Throws<InvalidOperationException>();
+		await That(ActSix).DoesNotThrow();
+		sut.Plain(1);
+		sut.Plain(2);
+		sut.Create<object>();
+		sut.Create<object>();
+		sut.Six(1, 1, 1, 1, 1, 1);
+		sut.Six(1, 1, 1, 1, 1, 1);
+
+		await That(received).IsEqualTo(["plain", "create", "six",]);
+		await That(new object[] { throws, callbacks, none, six, sixThrows, }).All().AreNotNull();
+	}
+
+	[Test]
 	public async Task SetupGeneric_ShouldKeepItsOwnSetupTypeThroughTheBuilders()
 	{
 		IGenericMethodAnyTypeArgument sut = IGenericMethodAnyTypeArgument.CreateMock();

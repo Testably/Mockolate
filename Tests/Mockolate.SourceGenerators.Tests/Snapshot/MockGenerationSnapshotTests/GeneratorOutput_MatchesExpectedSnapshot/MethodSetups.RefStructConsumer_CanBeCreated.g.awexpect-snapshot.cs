@@ -720,11 +720,13 @@ namespace Mockolate.Setup
 	}
 
 	/// <summary>
-	///     Sets up a generic method with 5 parameters returning <see langword="void" /> for any type argument.
+	///     Sets up a generic method with 5 parameters for any type argument.
 	/// </summary>
 	/// <remarks>
 	///     The dedicated type of the setups of <c>SetupGeneric</c>, so that members only a setup for any type argument
 	///     supports can be added later.
+	///     It serves generic methods with and without a return value alike, because a setup for any type argument
+	///     returns no value.
 	/// </remarks>
 	internal interface IGenericMethodSetup<T1, T2, T3, T4, T5> : IVoidMethodSetupWithCallback<T1, T2, T3, T4, T5>
 	{
@@ -744,7 +746,7 @@ namespace Mockolate.Setup
 		new IGenericMethodSetupParallelCallbackBuilder<T1, T2, T3, T4, T5> TransitionTo(string scenario);
 
 		/// <inheritdoc />
-		new IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5> DoesNotThrow();
+		new IGenericMethodSetup<T1, T2, T3, T4, T5> DoesNotThrow();
 
 		/// <inheritdoc />
 		new IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5> Throws<TException>()
@@ -761,7 +763,7 @@ namespace Mockolate.Setup
 	}
 
 	/// <summary>
-	///     Sets up a callback for a generic method with 5 parameters returning <see langword="void" /> for any type argument.
+	///     Sets up a callback for a generic method with 5 parameters for any type argument.
 	/// </summary>
 	internal interface IGenericMethodSetupCallbackBuilder<T1, T2, T3, T4, T5>
 		: IGenericMethodSetupParallelCallbackBuilder<T1, T2, T3, T4, T5>, IVoidMethodSetupCallbackBuilder<T1, T2, T3, T4, T5>
@@ -771,7 +773,7 @@ namespace Mockolate.Setup
 	}
 
 	/// <summary>
-	///     Sets up a parallel callback for a generic method with 5 parameters returning <see langword="void" /> for any type
+	///     Sets up a parallel callback for a generic method with 5 parameters for any type
 	///     argument.
 	/// </summary>
 	internal interface IGenericMethodSetupParallelCallbackBuilder<T1, T2, T3, T4, T5>
@@ -782,7 +784,7 @@ namespace Mockolate.Setup
 	}
 
 	/// <summary>
-	///     Sets up a when callback for a generic method with 5 parameters returning <see langword="void" /> for any type
+	///     Sets up a when callback for a generic method with 5 parameters for any type
 	///     argument.
 	/// </summary>
 	internal interface IGenericMethodSetupCallbackWhenBuilder<T1, T2, T3, T4, T5>
@@ -796,7 +798,7 @@ namespace Mockolate.Setup
 	}
 
 	/// <summary>
-	///     Sets up a return callback for a generic method with 5 parameters returning <see langword="void" /> for any type
+	///     Sets up a return callback for a generic method with 5 parameters for any type
 	///     argument.
 	/// </summary>
 	internal interface IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5>
@@ -807,7 +809,7 @@ namespace Mockolate.Setup
 	}
 
 	/// <summary>
-	///     Sets up a when return callback for a generic method with 5 parameters returning <see langword="void" /> for any type
+	///     Sets up a when return callback for a generic method with 5 parameters for any type
 	///     argument.
 	/// </summary>
 	internal interface IGenericMethodSetupReturnWhenBuilder<T1, T2, T3, T4, T5>
@@ -1210,7 +1212,7 @@ namespace Mockolate.Setup
 			}
 
 			/// <inheritdoc />
-			global::Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5>.DoesNotThrow()
+			global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5>.DoesNotThrow()
 			{
 				((global::Mockolate.Setup.IVoidMethodSetup<T1, T2, T3, T4, T5>)this).DoesNotThrow();
 				return this;
@@ -1353,7 +1355,7 @@ namespace Mockolate.Setup
 			}
 
 			/// <inheritdoc />
-			global::Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5>.DoesNotThrow()
+			global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5>.DoesNotThrow()
 			{
 				((global::Mockolate.Setup.IVoidMethodSetup<T1, T2, T3, T4, T5>)this).DoesNotThrow();
 				return this;
@@ -1506,6 +1508,29 @@ namespace Mockolate
 			///     Uses the return value only once.
 			/// </summary>
 			public global::Mockolate.Setup.IVoidMethodSetup<T1, T2, T3, T4, T5> OnlyOnce()
+				=> setup.Only(1);
+		}
+		/// <summary>
+		///     Extensions for the callback setup of a generic method with 5 parameters for any type argument.
+		/// </summary>
+		extension<T1, T2, T3, T4, T5>(global::Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<T1, T2, T3, T4, T5> setup)
+		{
+			/// <summary>
+			///     Executes the callback only once.
+			/// </summary>
+			public global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5> OnlyOnce()
+				=> setup.Only(1);
+		}
+
+		/// <summary>
+		///     Extensions for the setup of a generic method with 5 parameters for any type argument.
+		/// </summary>
+		extension<T1, T2, T3, T4, T5>(global::Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<T1, T2, T3, T4, T5> setup)
+		{
+			/// <summary>
+			///     Throws only once.
+			/// </summary>
+			public global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5> OnlyOnce()
 				=> setup.Only(1);
 		}
 	}
