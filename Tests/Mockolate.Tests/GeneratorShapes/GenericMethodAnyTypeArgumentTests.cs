@@ -606,6 +606,36 @@ public sealed partial class GenericMethodAnyTypeArgumentTests
 	}
 
 	[Test]
+	public async Task WithAMatcherOfADerivedType_ShouldBindToTheOverloadWhoseParameterDependsOnATypeArgument()
+	{
+		IGenericMethodAnyTypeArgument sut = IGenericMethodAnyTypeArgument.CreateMock();
+		List<string> received = [];
+		sut.Mock.SetupGeneric.Described(It.IsAny<ArgumentException>()).Do(() => received.Add("state"));
+		sut.Mock.SetupGeneric.Described(It.IsAny<Exception>()).Do(() => received.Add("error"));
+
+		sut.Described(new ArgumentException("a"));
+		sut.Described<int>(new ArgumentException("b"));
+
+		await That(received).IsEqualTo(["state", "error",]);
+		await That(sut.Mock.VerifyGeneric.Described(It.IsAny<ArgumentException>())).Once();
+		await That(sut.Mock.VerifyGeneric.Described(It.IsAny<Exception>())).Once();
+	}
+
+	[Test]
+	public async Task WithAMatcherOfAnImplementingType_ShouldBindToTheOverloadWhoseParameterDependsOnATypeArgument()
+	{
+		IGenericMethodAnyTypeArgument sut = IGenericMethodAnyTypeArgument.CreateMock();
+		int count = 0;
+		sut.Mock.SetupGeneric.Listed(It.IsAny<List<int>>()).Do(() => count++);
+
+		sut.Listed(new List<int> { 1, });
+		sut.Listed<string>(new List<int> { 1, });
+
+		await That(count).IsEqualTo(1);
+		await That(sut.Mock.VerifyGeneric.Listed(It.IsAny<List<int>>())).Once();
+	}
+
+	[Test]
 	public async Task WithOverloadsThatDifferInANullableValueType_ShouldTellThemApart()
 	{
 		IGenericMethodAnyTypeArgument sut = IGenericMethodAnyTypeArgument.CreateMock();

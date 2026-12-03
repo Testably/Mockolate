@@ -249,10 +249,12 @@ internal static partial class SourceTemplates
 	/// <remarks>
 	///     A parameter whose type depends on a type argument takes a non-generic <c>IParameter</c>, so that it accepts a
 	///     matcher of any type, e.g. <c>It.IsAny&lt;int&gt;()</c>, or <see langword="null" />, independent of the other
-	///     parameters, and an overload that pins a type argument can still be added. The other parameters take a matcher
-	///     of their type.
+	///     parameters. The other parameters take a matcher of their type. With <paramref name="matcherTypes" />, every
+	///     parameter takes a matcher of the given type, which is a type parameter of the overload for a parameter that
+	///     depends on a type argument.
 	/// </remarks>
-	private static void AppendGenericFacadeParameters(StringBuilder sb, Method method, string[] parameterTypes)
+	private static void AppendGenericFacadeParameters(StringBuilder sb, Method method, string[] parameterTypes,
+		string[]? matcherTypes = null)
 	{
 		int index = 0;
 		foreach (MethodParameter parameter in method.Parameters)
@@ -262,23 +264,75 @@ internal static partial class SourceTemplates
 				sb.Append(", ");
 			}
 
-			if (method.UsesTypeParameter(parameter.Type))
+			if (matcherTypes is null && method.UsesTypeParameter(parameter.Type))
 			{
 				sb.Append("global::Mockolate.Parameters.IParameter? ").Append(parameter.Name);
 			}
 			else
 			{
-				sb.Append("global::Mockolate.Parameters.IParameter<").Append(parameterTypes[index]).Append(">? ")
-					.Append(parameter.Name);
+				sb.Append("global::Mockolate.Parameters.IParameter<").Append((matcherTypes ?? parameterTypes)[index])
+					.Append(">? ").Append(parameter.Name);
 			}
 
 			index++;
 		}
 	}
 
-	private static string GetGenericParameterMatch(Method method, MethodParameter parameter, string parameterType)
+	/// <summary>
+	///     The type parameters of the overload of a facade method that takes a matcher of the exact type, e.g.
+	///     <c>It.IsAny&lt;ArgumentException&gt;()</c>, for each parameter that depends on a type argument, and the types of
+	///     its matchers; <see langword="null" /> when no parameter depends on a type argument.
+	/// </summary>
+	/// <remarks>
+	///     Without it, a matcher whose type converts to the parameter of another overload, e.g. <c>IParameter&lt;Exception&gt;</c>
+	///     of <c>Log&lt;T&gt;(Exception error)</c>, would bind to that overload instead of <c>Log&lt;T&gt;(T state)</c>,
+	///     because its conversion is better than the one to the non-generic <c>IParameter</c>. A <see langword="null" />
+	///     literal cannot infer a type parameter, so it still binds to the overload that takes the non-generic
+	///     <c>IParameter</c>.
+	/// </remarks>
+	private static (string[] MatcherTypes, string TypeParameters)? GetGenericMatcherOverload(Method method,
+		string[] parameterTypes)
+	{
+		MethodParameter[] parameters = method.Parameters.AsArray();
+		List<int> indices = Enumerable.Range(0, parameters.Length)
+			.Where(index => method.UsesTypeParameter(parameters[index].Type))
+			.ToList();
+		if (indices.Count == 0)
+		{
+			return null;
+		}
+
+		HashSet<string> usedNames = new(parameters.Select(parameter => parameter.Name.TrimStart('@')));
+		string[] names = indices
+			.Select(index => parameters[index].Name.TrimStart('@'))
+			.Select(name =>
+			{
+				string candidate = "T" + char.ToUpperInvariant(name[0]) + name.Substring(1);
+				string unique = candidate;
+				for (int suffix = 1; !usedNames.Add(unique); suffix++)
+				{
+					unique = candidate + suffix.ToString(CultureInfo.InvariantCulture);
+				}
+
+				return unique;
+			})
+			.ToArray();
+
+		string[] types = (string[])parameterTypes.Clone();
+		for (int i = 0; i < indices.Count; i++)
+		{
+			types[indices[i]] = names[i];
+		}
+
+		return (types, string.Join(", ", names));
+	}
+
+	private static string GetGenericParameterMatch(Method method, MethodParameter parameter, string parameterType,
+		bool isMatcherOverload)
 		=> method.UsesTypeParameter(parameter.Type)
-			? $"new global::Mockolate.CovariantParameterAdapter<object?>({parameter.Name} ?? global::Mockolate.Internals.Matchers.IsNull<object?>())"
+			? isMatcherOverload
+				? $"new global::Mockolate.CovariantParameterAdapter<object?>((global::Mockolate.Parameters.IParameter?){parameter.Name} ?? global::Mockolate.Internals.Matchers.IsNull<object?>())"
+				: $"new global::Mockolate.CovariantParameterAdapter<object?>({parameter.Name} ?? global::Mockolate.Internals.Matchers.IsNull<object?>())"
 			: $"global::Mockolate.CovariantParameterAdapter<{parameterType}>.Wrap({parameter.Name} ?? global::Mockolate.Internals.Matchers.IsNull<{parameterType}>())";
 
 	private static string GetGenericParameterNames(Method method)
@@ -293,7 +347,7 @@ internal static partial class SourceTemplates
 		   methods.Where(other => string.Equals(GetGenericFacadeName(other.Method), GetGenericFacadeName(method), StringComparison.Ordinal)).Take(2).Count() == 1;
 
 	/// <summary>
-	///     Lets a <see langword="null" /> literal for the only parameter choose the overloads that take a matcher, where
+	///     Lets a <see langword="null" /> literal for the only parameter choose the overload that takes a matcher, where
 	///     it matches a <see langword="null" /> argument, over the one that takes <c>IParameters</c>.
 	/// </summary>
 	private static void AppendGenericMatcherPriority(StringBuilder sb,
@@ -333,6 +387,16 @@ internal static partial class SourceTemplates
 			AppendGenericFacadeParameters(sb, method, parameterTypes);
 			sb.Append(");").AppendLine();
 			sb.AppendLine();
+			if (GetGenericMatcherOverload(method, parameterTypes) is (string[] matcherTypes, string typeParameters))
+			{
+				sb.AppendXmlSummary(methodSummary);
+				AppendGenericMatcherPriority(sb, methods, method, hasOverloadResolutionPriority);
+				sb.Append("\t\t").Append(setupInterface).Append(' ').Append(GetGenericFacadeName(method)).Append('<')
+					.Append(typeParameters).Append(">(");
+				AppendGenericFacadeParameters(sb, method, parameterTypes, matcherTypes);
+				sb.Append(");").AppendLine();
+				sb.AppendLine();
+			}
 		}
 
 		sb.Append("\t}").AppendLine();
@@ -364,15 +428,24 @@ internal static partial class SourceTemplates
 				AppendRegisterGenericSetup(sb, mockRegistryName, memberIdRefs, "methodSetup", scenario);
 			}
 
-			AppendSetup();
+			AppendSetup(null, null);
+			if (GetGenericMatcherOverload(method, parameterTypes) is (string[] matcherTypes, string typeParameters))
+			{
+				AppendSetup(matcherTypes, typeParameters);
+			}
 
-			void AppendSetup()
+			void AppendSetup(string[]? matcherTypes, string? typeParameters)
 			{
 				sb.Append("\t\t/// <inheritdoc />").AppendLine();
 				sb.Append("\t\t").Append(setupInterface).Append(' ').Append(facadeName).Append('.')
 					.Append(GetGenericFacadeName(method));
+				if (typeParameters is not null)
+				{
+					sb.Append('<').Append(typeParameters).Append('>');
+				}
+
 				sb.Append('(');
-				AppendGenericFacadeParameters(sb, method, parameterTypes);
+				AppendGenericFacadeParameters(sb, method, parameterTypes, matcherTypes);
 				sb.Append(')').AppendLine();
 				sb.Append("\t\t{").AppendLine();
 				sb.Append("\t\t\tvar ").Append(methodSetup).Append(" = new ").Append(setupType)
@@ -386,7 +459,8 @@ internal static partial class SourceTemplates
 				int index = 0;
 				foreach (MethodParameter parameter in method.Parameters)
 				{
-					sb.Append(", ").Append(GetGenericParameterMatch(method, parameter, parameterTypes[index++]));
+					sb.Append(", ").Append(GetGenericParameterMatch(method, parameter, parameterTypes[index++],
+						matcherTypes is not null));
 				}
 
 				sb.Append(");").AppendLine();
@@ -465,6 +539,16 @@ internal static partial class SourceTemplates
 			AppendGenericFacadeParameters(sb, method, parameterTypes);
 			sb.Append(");").AppendLine();
 			sb.AppendLine();
+			if (GetGenericMatcherOverload(method, parameterTypes) is (string[] matcherTypes, string typeParameters))
+			{
+				sb.AppendXmlSummary(methodSummary);
+				AppendGenericMatcherPriority(sb, methods, method, hasOverloadResolutionPriority);
+				sb.Append("\t\tglobal::Mockolate.Verify.VerificationResult<").Append(resultName).Append("> ")
+					.Append(GetGenericFacadeName(method)).Append('<').Append(typeParameters).Append(">(");
+				AppendGenericFacadeParameters(sb, method, parameterTypes, matcherTypes);
+				sb.Append(");").AppendLine();
+				sb.AppendLine();
+			}
 		}
 
 		sb.Append("\t}").AppendLine();
@@ -492,15 +576,24 @@ internal static partial class SourceTemplates
 				sb.AppendLine();
 			}
 
-			AppendVerify();
+			AppendVerify(null, null);
+			if (GetGenericMatcherOverload(method, parameterTypes) is (string[] matcherTypes, string typeParameters))
+			{
+				AppendVerify(matcherTypes, typeParameters);
+			}
 
-			void AppendVerify()
+			void AppendVerify(string[]? matcherTypes, string? typeParameters)
 			{
 				sb.Append("\t\t/// <inheritdoc />").AppendLine();
 				sb.Append("\t\tglobal::Mockolate.Verify.VerificationResult<").Append(resultName).Append("> ")
 					.Append(facadeName).Append('.').Append(GetGenericFacadeName(method));
+				if (typeParameters is not null)
+				{
+					sb.Append('<').Append(typeParameters).Append('>');
+				}
+
 				sb.Append('(');
-				AppendGenericFacadeParameters(sb, method, parameterTypes);
+				AppendGenericFacadeParameters(sb, method, parameterTypes, matcherTypes);
 				sb.Append(')').AppendLine();
 				sb.Append("\t\t{").AppendLine();
 				StringBuilder predicate = new();
@@ -510,7 +603,8 @@ internal static partial class SourceTemplates
 					string match = Helpers.GetUniqueLocalVariableName(FormattableString.Invariant($"match{index + 1}"), method.Parameters);
 					sb.Append("\t\t\tglobal::Mockolate.Parameters.IParameterMatch<").Append(parameterTypes[index])
 						.Append("> ").Append(match).Append(" = ")
-						.Append(GetGenericParameterMatch(method, parameter, parameterTypes[index]))
+						.Append(GetGenericParameterMatch(method, parameter, parameterTypes[index],
+							matcherTypes is not null))
 						.Append(';').AppendLine();
 					if (index > 0)
 					{
