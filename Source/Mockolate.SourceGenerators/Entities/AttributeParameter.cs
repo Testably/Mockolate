@@ -12,9 +12,18 @@ internal record AttributeParameter
 	/// </remarks>
 	public AttributeParameter(TypedConstant value, bool isObjectParameter = false)
 	{
-		Value = isObjectParameter
-			? $"(object){(value.IsNull ? "null" : Serialize(value))}"
-			: Serialize(value);
+		if (!isObjectParameter)
+		{
+			Value = Serialize(value);
+		}
+		else if (value.IsNull)
+		{
+			Value = "(object)null";
+		}
+		else
+		{
+			Value = $"(object){Serialize(value)}";
+		}
 	}
 
 	public string Value { get; }
@@ -103,7 +112,7 @@ internal record AttributeParameter
 		string literal = value.ToString("G15", CultureInfo.InvariantCulture);
 		for (int precision = 16; !HasValue(literal); precision++)
 		{
-			literal = value.ToString("G" + precision, CultureInfo.InvariantCulture);
+			literal = value.ToString("G" + precision.ToString(CultureInfo.InvariantCulture), CultureInfo.InvariantCulture);
 		}
 
 		return literal;
@@ -124,7 +133,7 @@ internal record AttributeParameter
 		string literal = value.ToString("G7", CultureInfo.InvariantCulture);
 		for (int precision = 8; !HasValue(literal); precision++)
 		{
-			literal = value.ToString("G" + precision, CultureInfo.InvariantCulture);
+			literal = value.ToString("G" + precision.ToString(CultureInfo.InvariantCulture), CultureInfo.InvariantCulture);
 		}
 
 		return literal;
