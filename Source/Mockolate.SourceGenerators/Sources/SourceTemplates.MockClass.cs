@@ -2973,10 +2973,22 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		// be captured in a closure, so we emit a synchronous, stack-bound match/invoke loop.
 		if (method.Parameters.Any(p => p.NeedsRefStructPipeline()))
 		{
+			string? returnedField = hasRefReturnStorage && !hasGenericRefReturnStorage
+				? "this." + refReturnStorageField
+				: null;
+			string returnPrefix = "return ";
+			if (hasGenericRefReturnStorage)
+			{
+				returnPrefix = genericRefReturnStorageSet;
+			}
+			else if (returnedField is not null)
+			{
+				returnPrefix = returnedField + " = ";
+			}
+
 			AppendMockSubject_ImplementClass_AddRefStructMethodBody(sb, method, mockRegistry,
 				memberIdPrefix + memberIds.GetMethodIdentifier(method), autoMocking,
-				hasGenericRefReturnStorage ? genericRefReturnStorageSet : "return ",
-				hasGenericRefReturnStorage ? ")" : "");
+				new RefStructReturn(returnPrefix, hasGenericRefReturnStorage ? ")" : "", returnedField));
 			sb.AppendLine("\t\t}");
 			return;
 		}
@@ -3510,14 +3522,17 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 	///         <c>#error</c> above. Analyzer-level diagnostics live in <c>MockabilityAnalyzer</c>.
 	///     </para>
 	///     <para>
-	///         <paramref name="returnPrefix" /> and <paramref name="returnSuffix" /> enclose every returned value, so
-	///         that a method returning by reference can route the value through its storage.
+	///         The <see cref="RefStructReturn.Prefix" /> and <see cref="RefStructReturn.Suffix" /> of
+	///         <paramref name="returned" /> enclose every returned value, so that a method returning by reference can
+	///         route the value through its storage. When they only assign the value,
+	///         <see cref="RefStructReturn.Storage" /> is the location to return a reference to afterwards.
 	///     </para>
 	/// </remarks>
 	private static void AppendMockSubject_ImplementClass_AddRefStructMethodBody(
 		StringBuilder sb, Method method, string mockRegistry, string memberIdRef, AutoMockingOptions? autoMocking,
-		string returnPrefix, string returnSuffix)
+		RefStructReturn returned)
 	{
+		(string returnPrefix, string returnSuffix, string? returnedStorage) = returned;
 		sb.Append("#if NET9_0_OR_GREATER").AppendLine();
 
 		string typeParams = string.Join(", ", method.Parameters.Select(p => p.Type.Fullname));
@@ -3612,6 +3627,11 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			sb.Append("\t\t\t\t{").AppendLine();
 			sb.Append("\t\t\t\t\t").Append(returnPrefix).Append(setupVar).Append(".Invoke(").Append(paramNames)
 				.Append(comma).Append("() => default!)").Append(returnSuffix).Append(';').AppendLine();
+			if (returnedStorage is not null)
+			{
+				sb.Append("\t\t\t\t\treturn ref ").Append(returnedStorage).Append(';').AppendLine();
+			}
+
 			sb.Append("\t\t\t\t}").AppendLine();
 			sb.AppendLine();
 			sb.Append("\t\t\t\t").Append(setupVar).Append(".Invoke(").Append(paramNames).Append(comma)
@@ -3643,6 +3663,10 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 				.AppendDefaultValueGeneratorFor(method.ReturnType, $"{mockRegistry}.Behavior.DefaultValue",
 					autoMock: MethodAutoMock(autoMocking, mockRegistry, memberIdRef))
 				.Append(returnSuffix).Append(';').AppendLine();
+			if (returnedStorage is not null)
+			{
+				sb.Append("\t\t\treturn ref ").Append(returnedStorage).Append(';').AppendLine();
+			}
 		}
 
 		sb.Append("#else").AppendLine();
@@ -3652,6 +3676,12 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		sb.Append("\t\t\tthrow new global::System.NotSupportedException();").AppendLine();
 		sb.Append("#endif").AppendLine();
 	}
+
+	/// <summary>
+	///     How the ref-struct pipeline returns a value: <see cref="Prefix" /> and <see cref="Suffix" /> enclose it,
+	///     and a non-<see langword="null" /> <see cref="Storage" /> is returned by reference afterwards.
+	/// </summary>
+	private readonly record struct RefStructReturn(string Prefix, string Suffix, string? Storage);
 
 	/// <summary>
 	///     Emits the body of an indexer getter whose key list contains at least one ref-struct

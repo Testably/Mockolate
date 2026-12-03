@@ -474,6 +474,31 @@ public sealed partial class GenericRefReturnTests
 			return (first, afterWrite, unmatched, text, sut.Peek<int>(new Packet(1)));
 		}
 	}
+
+	[Test]
+	public async Task WithRefStructParameter_WhenTheMethodIsNotGeneric_ShouldReturnAReferenceToTheStoredValue()
+	{
+		IGenericRefReturnsWithRefStructParameter sut = IGenericRefReturnsWithRefStructParameter.CreateMock();
+		sut.Mock.Setup.GetCount(It.IsRefStruct<Packet>(packet => packet.Id == 1)).Returns(1);
+		sut.Mock.Setup.PeekName(It.IsAnyRefStruct<Packet>()).Returns("foo");
+
+		(int first, int afterWrite, int unmatched, string name) = Act(sut);
+
+		await That(first).IsEqualTo(1);
+		await That(afterWrite).IsEqualTo(42).Because("both references point at the same location");
+		await That(unmatched).IsEqualTo(0);
+		await That(name).IsEqualTo("foo");
+
+		static (int, int, int, string) Act(IGenericRefReturnsWithRefStructParameter sut)
+		{
+			ref int firstReference = ref sut.GetCount(new Packet(1));
+			int first = firstReference;
+			sut.GetCount(new Packet(1)) = 42;
+			int afterWrite = firstReference;
+			int unmatched = sut.GetCount(new Packet(2));
+			return (first, afterWrite, unmatched, sut.PeekName(new Packet(1)));
+		}
+	}
 #endif
 
 	private sealed class WrappedSibling : IGenericRefReturnsSibling
