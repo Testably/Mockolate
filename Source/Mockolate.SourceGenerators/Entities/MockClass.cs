@@ -6,7 +6,7 @@ namespace Mockolate.SourceGenerators.Entities;
 
 internal sealed class MockClass : Class, IEquatable<MockClass>
 {
-	private readonly int _mockSurfaceHash;
+	private int _mockSurfaceHash;
 	private readonly Dictionary<Event, Event> _eventImplementations;
 	private readonly Dictionary<Method, Method> _methodImplementations;
 	private readonly Dictionary<Property, Property> _propertyImplementations;
@@ -120,7 +120,7 @@ internal sealed class MockClass : Class, IEquatable<MockClass>
 	/// </summary>
 	public EquatableArray<ConstructorDependency>? ConstructorDependencies { get; }
 
-	public EquatableArray<Class> AdditionalImplementations { get; }
+	public EquatableArray<Class> AdditionalImplementations { get; private set; }
 
 	/// <summary>
 	///     Members of the <see cref="AdditionalImplementations" /> (and of their base interfaces) that the
@@ -149,7 +149,7 @@ internal sealed class MockClass : Class, IEquatable<MockClass>
 	///     reachable through <c>.Mock.As&lt;TBase&gt;()</c>. Distinct from
 	///     <see cref="AdditionalImplementations" /> (the user's explicit <c>Implementing&lt;T&gt;()</c>).
 	/// </summary>
-	public EquatableArray<Class> HiddenBaseInterfaces { get; }
+	public EquatableArray<Class> HiddenBaseInterfaces { get; private set; }
 
 	/// <summary>
 	///     MockClass equality is keyed on <see cref="Class.ClassFullName" /> plus a content-derived
@@ -307,6 +307,23 @@ internal sealed class MockClass : Class, IEquatable<MockClass>
 		{
 			yield return baseInterface;
 		}
+	}
+
+	/// <inheritdoc />
+	internal override bool HasAdapterOf(MockAdapterFeatures features)
+		=> base.HasAdapterOf(features) ||
+		   AdditionalImplementations.Any(implementation => implementation.HasAdapterOf(features)) ||
+		   HiddenBaseInterfaces.Any(hiddenBaseInterface => hiddenBaseInterface.HasAdapterOf(features));
+
+	/// <inheritdoc />
+	private protected override void RemoveAdaptersOf(MockAdapterFeatures features)
+	{
+		base.RemoveAdaptersOf(features);
+		AdditionalImplementations = new EquatableArray<Class>(AdditionalImplementations
+			.Select(implementation => implementation.WithoutAdapters(features)).ToArray());
+		HiddenBaseInterfaces = new EquatableArray<Class>(HiddenBaseInterfaces
+			.Select(hiddenBaseInterface => hiddenBaseInterface.WithoutAdapters(features)).ToArray());
+		_mockSurfaceHash = ComputeMockSurfaceHash();
 	}
 
 	public IEnumerable<Class> AllImplementations()

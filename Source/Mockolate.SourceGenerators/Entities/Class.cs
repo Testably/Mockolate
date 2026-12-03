@@ -13,7 +13,7 @@ internal class Class : IEquatable<Class>
 	/// </summary>
 	internal const string IndexerName = "Item";
 
-	private readonly int _surfaceHash;
+	private int _surfaceHash;
 	private List<Event>? _allEvents;
 	private List<Method>? _allMethods;
 	private List<Property>? _allProperties;
@@ -410,7 +410,43 @@ internal class Class : IEquatable<Class>
 	/// <summary>
 	///     The adapters of the interfaces that the type is or implements.
 	/// </summary>
-	public EquatableArray<MockAdapterBinding> Adapters { get; }
+	public EquatableArray<MockAdapterBinding> Adapters { get; private set; }
+
+	/// <summary>
+	///     This type without the adapters of the <paramref name="disabledFeatures" />, so that its mock is generated like
+	///     the mock of any other type.
+	/// </summary>
+	/// <remarks>
+	///     Returns this instance when it has no such adapter, so that nothing changes without a disabled feature.
+	/// </remarks>
+	internal Class WithoutAdapters(MockAdapterFeatures disabledFeatures)
+	{
+		if (disabledFeatures == MockAdapterFeatures.None || !HasAdapterOf(disabledFeatures))
+		{
+			return this;
+		}
+
+		Class clone = (Class)MemberwiseClone();
+		clone.RemoveAdaptersOf(disabledFeatures);
+		return clone;
+	}
+
+	/// <summary>
+	///     Whether this type has an adapter of one of the <paramref name="features" />.
+	/// </summary>
+	internal virtual bool HasAdapterOf(MockAdapterFeatures features)
+		=> Adapters.Any(binding => (binding.Adapter.Feature & features) != MockAdapterFeatures.None);
+
+	/// <summary>
+	///     Removes the adapters of the <paramref name="features" /> from a copy made by <see cref="WithoutAdapters" />.
+	/// </summary>
+	private protected virtual void RemoveAdaptersOf(MockAdapterFeatures features)
+	{
+		Adapters = new EquatableArray<MockAdapterBinding>(Adapters
+			.Where(binding => (binding.Adapter.Feature & features) == MockAdapterFeatures.None)
+			.ToArray());
+		_surfaceHash = ComputeSurfaceHash();
+	}
 
 	public bool HasRequiredMembers { get; }
 	public bool HasInaccessibleRequiredMember { get; }

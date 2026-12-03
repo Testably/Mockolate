@@ -22,6 +22,12 @@
 		<!-- A ';'-separated list of namespaces whose interfaces (also in nested namespaces) are auto-mocked although
 		     they lie in an excluded namespace or in the System, Microsoft or Windows namespaces. -->
 		<CompilerVisibleProperty Include="MockolateAutoMockingIncludedNamespaces"/>
+		<!-- Set it to true to mock ILogger, ILogger<T> and ILoggerFactory like any other interface, without the
+		     dedicated logger mocks that record the log entries and create a logger per category. -->
+		<CompilerVisibleProperty Include="MockolateDisableLoggingSupport"/>
+		<!-- Set it to true to mock IMemoryCache like any other interface, without the dedicated cache mock that stores
+		     the entries. -->
+		<CompilerVisibleProperty Include="MockolateDisableMemoryCacheSupport"/>
 	</ItemGroup>
 
 	<PropertyGroup>
