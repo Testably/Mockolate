@@ -2988,7 +2988,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 
 			AppendMockSubject_ImplementClass_AddRefStructMethodBody(sb, method, mockRegistry,
 				memberIdPrefix + memberIds.GetMethodIdentifier(method), autoMocking,
-				returnPrefix, hasGenericRefReturnStorage ? ")" : "", returnedField);
+				new RefStructReturn(returnPrefix, hasGenericRefReturnStorage ? ")" : "", returnedField));
 			sb.AppendLine("\t\t}");
 			return;
 		}
@@ -3522,15 +3522,17 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 	///         <c>#error</c> above. Analyzer-level diagnostics live in <c>MockabilityAnalyzer</c>.
 	///     </para>
 	///     <para>
-	///         <paramref name="returnPrefix" /> and <paramref name="returnSuffix" /> enclose every returned value, so
-	///         that a method returning by reference can route the value through its storage. When they only assign
-	///         the value, <paramref name="returnedStorage" /> is the location to return a reference to afterwards.
+	///         The <see cref="RefStructReturn.Prefix" /> and <see cref="RefStructReturn.Suffix" /> of
+	///         <paramref name="returned" /> enclose every returned value, so that a method returning by reference can
+	///         route the value through its storage. When they only assign the value,
+	///         <see cref="RefStructReturn.Storage" /> is the location to return a reference to afterwards.
 	///     </para>
 	/// </remarks>
 	private static void AppendMockSubject_ImplementClass_AddRefStructMethodBody(
 		StringBuilder sb, Method method, string mockRegistry, string memberIdRef, AutoMockingOptions? autoMocking,
-		string returnPrefix, string returnSuffix, string? returnedStorage)
+		RefStructReturn returned)
 	{
+		(string returnPrefix, string returnSuffix, string? returnedStorage) = returned;
 		sb.Append("#if NET9_0_OR_GREATER").AppendLine();
 
 		string typeParams = string.Join(", ", method.Parameters.Select(p => p.Type.Fullname));
@@ -3674,6 +3676,12 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		sb.Append("\t\t\tthrow new global::System.NotSupportedException();").AppendLine();
 		sb.Append("#endif").AppendLine();
 	}
+
+	/// <summary>
+	///     How the ref-struct pipeline returns a value: <see cref="Prefix" /> and <see cref="Suffix" /> enclose it,
+	///     and a non-<see langword="null" /> <see cref="Storage" /> is returned by reference afterwards.
+	/// </summary>
+	private readonly record struct RefStructReturn(string Prefix, string Suffix, string? Storage);
 
 	/// <summary>
 	///     Emits the body of an indexer getter whose key list contains at least one ref-struct
