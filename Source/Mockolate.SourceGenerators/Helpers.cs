@@ -579,7 +579,7 @@ internal static class Helpers
 			Attribute[] consideredAttributes = attributes
 				.Where(x => x.AttributeClass is not null
 				            && !IsCompilerEmittedAttribute(x.AttributeClass)
-				            && CanBeNamed(x.AttributeClass, null)
+				            && CanBeNamed(x.AttributeClass, derivedFrom: null)
 				            && IsCallable(x.AttributeConstructor)
 				            && x.ConstructorArguments.All(CanBeRepeated)
 				            && x.NamedArguments.All(argument => CanBeRepeated(argument.Value)))
