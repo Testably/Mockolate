@@ -94,5 +94,7 @@ public interface IGenericRefReturnsWithRefStructParameter
 {
 	ref T Get<T>(Packet packet);
 	ref readonly T Peek<T>(Packet packet);
+	ref int GetCount(Packet packet);
+	ref readonly string PeekName(Packet packet);
 }
 #endif

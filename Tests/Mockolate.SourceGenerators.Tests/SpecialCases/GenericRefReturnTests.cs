@@ -318,6 +318,44 @@ public sealed partial class GenericRefReturnTests
 	}
 
 	[Test]
+	[Arguments("IFoo", "public interface IFoo", "ref int Get(Packet packet);", "ref readonly string Peek(Packet packet);")]
+	[Arguments("Foo", "public abstract class Foo", "public abstract ref int Get(Packet packet);", "protected abstract ref readonly string Peek(Packet packet);")]
+	public async Task WithRefStructParameter_WhenTheMethodIsNotGeneric_ShouldReturnAReferenceToTheField(
+		string name, string declaration, string get, string peek)
+	{
+		GeneratorResult result = Generator.Run([
+			$$"""
+			  #nullable enable
+			  using Mockolate;
+
+			  namespace MyCode;
+
+			  public class Program
+			  {
+			      public static void Main(string[] args)
+			      {
+			          _ = {{name}}.CreateMock();
+			      }
+			  }
+
+			  public readonly ref struct Packet;
+
+			  {{declaration}}
+			  {
+			      {{get}}
+			      {{peek}}
+			  }
+			  """,
+		], DocumentationMode.Parse, ["NET9_0_OR_GREATER",]);
+
+		await That(result.Diagnostics).IsEmpty();
+		await That(result.Sources).ContainsKey($"Mock.{name}.g.cs").WhoseValue
+			.Contains($"this._refReturnStorage_global__MyCode_{name}_Get = setup.Invoke(packet, () => default!);").And
+			.Contains($"return ref this._refReturnStorage_global__MyCode_{name}_Get;").And
+			.Contains($"return ref this._refReturnStorage_global__MyCode_{name}_Peek;");
+	}
+
+	[Test]
 	public async Task WithStaticAbstractMethod_ShouldStoreTheValuePerThread()
 	{
 		GeneratorResult result = Generator.Run("""
