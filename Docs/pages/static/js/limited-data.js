@@ -2,12 +2,6 @@ window.BENCHMARK_DATA = {
   "Callback": {
     "commits": [
       {
-        "sha": "9f3969eb62aa2c690158cd958130a0f73bd5408b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 10:26:29 2026 \u002B0100",
-        "message": "feat: enable auto-mocking by default (#1181)"
-      },
-      {
         "sha": "74861298c15bb8ed7403f215702f7aa6305935bf",
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 10:48:44 2026 \u002B0100",
@@ -300,10 +294,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 15:15:49 2026 \u002B0100",
         "message": "fix: keep the built-in auto-mocking namespaces when the included namespaces are set (#1255)"
+      },
+      {
+        "sha": "97d07233cedea43fb6b6053a88fbf406ced340b2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 15:25:20 2026 \u002B0100",
+        "message": "fix: combine repeated \u0060MockBehavior.Initialize\u003CT\u003E\u0060 calls (#1258)"
       }
     ],
     "labels": [
-      "9f3969eb",
       "74861298",
       "fce95625",
       "d7537aea",
@@ -352,14 +351,14 @@ window.BENCHMARK_DATA = {
       "5ced4c12",
       "44038df0",
       "9bd2bb4d",
-      "54934f75"
+      "54934f75",
+      "97d07233"
     ],
     "datasets": [
       {
         "label": "Mockolate time",
         "unit": "ns",
         "data": [
-          178.1662383556366,
           225.81949014663695,
           157.22774055798848,
           204.184326283137,
@@ -408,7 +407,8 @@ window.BENCHMARK_DATA = {
           250.64585937772478,
           220.89238326890128,
           156.35857475598652,
-          115.97192589441936
+          115.97192589441936,
+          160.72561591466268
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -484,7 +484,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq time",
         "unit": "ns",
         "data": [
-          36472.8564860026,
           106502.76759440104,
           60828.510329026445,
           78296.72903878348,
@@ -533,7 +532,8 @@ window.BENCHMARK_DATA = {
           47163.60542515346,
           105545.76110026041,
           61852.88029785156,
-          28891.29373779297
+          28891.29373779297,
+          61288.199487304686
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -545,7 +545,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq memory",
         "unit": "b",
         "data": [
-          9046,
           9056,
           9055,
           9056,
@@ -594,7 +593,8 @@ window.BENCHMARK_DATA = {
           9033,
           9056,
           9056,
-          9055
+          9055,
+          9056
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -609,7 +609,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute time",
         "unit": "ns",
         "data": [
-          3252.712336730957,
           4902.057484944661,
           3500.1839731852215,
           4113.299025472005,
@@ -658,7 +657,8 @@ window.BENCHMARK_DATA = {
           4236.518802097866,
           4751.174647194998,
           3344.47648702349,
-          2172.5634602137975
+          2172.5634602137975,
+          3612.458304595947
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -734,7 +734,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy time",
         "unit": "ns",
         "data": [
-          2996.3309092203776,
           5145.36749619704,
           3460.0421005249023,
           3987.4911773681642,
@@ -783,7 +782,8 @@ window.BENCHMARK_DATA = {
           3853.4488530476888,
           4550.9382645743235,
           3424.341917310442,
-          2157.9249041239423
+          2157.9249041239423,
+          3575.45575932094
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -795,7 +795,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy memory",
         "unit": "b",
         "data": [
-          6924,
           6930,
           6930,
           6930,
@@ -842,6 +841,7 @@ window.BENCHMARK_DATA = {
           6930,
           6919,
           6924,
+          6930,
           6930,
           6930,
           6930
@@ -859,7 +859,6 @@ window.BENCHMARK_DATA = {
         "label": "Imposter time",
         "unit": "ns",
         "data": [
-          182.9660208861033,
           212.5280583222707,
           157.25245485305786,
           198.01519353049142,
@@ -908,7 +907,8 @@ window.BENCHMARK_DATA = {
           247.59545135498047,
           206.0417590379715,
           157.37317965711867,
-          117.71074689351596
+          117.71074689351596,
+          165.50116453851973
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -984,7 +984,6 @@ window.BENCHMARK_DATA = {
         "label": "TUnitMocks time",
         "unit": "ns",
         "data": [
-          329.90440467425753,
           364.1736344337463,
           290.5998655954997,
           329.9362715312413,
@@ -1033,7 +1032,8 @@ window.BENCHMARK_DATA = {
           340.3867372512817,
           256.9302002466642,
           197.2968590259552,
-          157.21012154647283
+          157.21012154647283,
+          209.96414289474487
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -1065,7 +1065,7 @@ window.BENCHMARK_DATA = {
           1352,
           1352,
           1352,
-          1352,
+          1064,
           1064,
           1064,
           1064,
@@ -1109,12 +1109,6 @@ window.BENCHMARK_DATA = {
   },
   "Event": {
     "commits": [
-      {
-        "sha": "9f3969eb62aa2c690158cd958130a0f73bd5408b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 10:26:29 2026 \u002B0100",
-        "message": "feat: enable auto-mocking by default (#1181)"
-      },
       {
         "sha": "74861298c15bb8ed7403f215702f7aa6305935bf",
         "author": "Valentin Breu\u00DF",
@@ -1408,10 +1402,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 15:15:49 2026 \u002B0100",
         "message": "fix: keep the built-in auto-mocking namespaces when the included namespaces are set (#1255)"
+      },
+      {
+        "sha": "97d07233cedea43fb6b6053a88fbf406ced340b2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 15:25:20 2026 \u002B0100",
+        "message": "fix: combine repeated \u0060MockBehavior.Initialize\u003CT\u003E\u0060 calls (#1258)"
       }
     ],
     "labels": [
-      "9f3969eb",
       "74861298",
       "fce95625",
       "d7537aea",
@@ -1460,14 +1459,14 @@ window.BENCHMARK_DATA = {
       "5ced4c12",
       "44038df0",
       "9bd2bb4d",
-      "54934f75"
+      "54934f75",
+      "97d07233"
     ],
     "datasets": [
       {
         "label": "Mockolate time",
         "unit": "ns",
         "data": [
-          193.10656307293817,
           150.91154650052388,
           81.80613686641057,
           93.90793987909953,
@@ -1516,7 +1515,8 @@ window.BENCHMARK_DATA = {
           117.17146231333415,
           157.485671043396,
           162.94418015480042,
-          168.59041357040405
+          168.59041357040405,
+          164.1725544452667
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1592,7 +1592,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq time",
         "unit": "ns",
         "data": [
-          13036.242994035993,
           15007.17542375837,
           7158.447019136869,
           7747.28407723563,
@@ -1641,7 +1640,8 @@ window.BENCHMARK_DATA = {
           10396.386511230468,
           14612.3466796875,
           15301.211256760816,
-          13826.824430025541
+          13826.824430025541,
+          13866.557691301618
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1653,7 +1653,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq memory",
         "unit": "b",
         "data": [
-          12761,
           12761,
           12760,
           12760,
@@ -1702,6 +1701,7 @@ window.BENCHMARK_DATA = {
           12985,
           12761,
           12761,
+          12761,
           12761
         ],
         "borderColor": "#A052B0",
@@ -1717,7 +1717,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute time",
         "unit": "ns",
         "data": [
-          5220.129792433519,
           5516.221857706706,
           2652.961133956909,
           3135.6581139197715,
@@ -1766,7 +1765,8 @@ window.BENCHMARK_DATA = {
           4224.293036905924,
           5647.2443923950195,
           5637.650455729166,
-          5556.489079284668
+          5556.489079284668,
+          5457.290180206299
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -1842,7 +1842,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy time",
         "unit": "ns",
         "data": [
-          155420.10717773438,
           224617.8094075521,
           108885.35905761718,
           114891.78770228794,
@@ -1891,7 +1890,8 @@ window.BENCHMARK_DATA = {
           196267.38984375,
           220832.20246233259,
           225953.1958984375,
-          236932.6355794271
+          236932.6355794271,
+          238427.4693359375
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -1903,7 +1903,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy memory",
         "unit": "b",
         "data": [
-          15579,
           15618,
           15743,
           15739,
@@ -1952,6 +1951,7 @@ window.BENCHMARK_DATA = {
           15619,
           15618,
           15618,
+          15586,
           15586
         ],
         "borderColor": "#4A6FA5",
@@ -1967,7 +1967,6 @@ window.BENCHMARK_DATA = {
         "label": "Imposter time",
         "unit": "ns",
         "data": [
-          215.3840527534485,
           167.01834801265173,
           100.06187433855874,
           112.86482866605122,
@@ -2016,7 +2015,8 @@ window.BENCHMARK_DATA = {
           144.8985227425893,
           176.50479230880737,
           174.31649394035338,
-          194.2539247549497
+          194.2539247549497,
+          186.9224580015455
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -2092,7 +2092,6 @@ window.BENCHMARK_DATA = {
         "label": "TUnitMocks time",
         "unit": "ns",
         "data": [
-          245.21536441949698,
           159.05035780157363,
           92.37809644540151,
           93.10174888372421,
@@ -2141,7 +2140,8 @@ window.BENCHMARK_DATA = {
           124.40402216570718,
           164.45547607966833,
           164.90892276763915,
-          168.33509044987815
+          168.33509044987815,
+          160.48227909633093
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -2218,12 +2218,6 @@ window.BENCHMARK_DATA = {
   "Indexer (N=1)": {
     "commits": [
       {
-        "sha": "9f3969eb62aa2c690158cd958130a0f73bd5408b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 10:26:29 2026 \u002B0100",
-        "message": "feat: enable auto-mocking by default (#1181)"
-      },
-      {
         "sha": "74861298c15bb8ed7403f215702f7aa6305935bf",
         "author": "Valentin Breu\u00DF",
         "date": "Sat Nov 28 10:48:44 2026 \u002B0100",
@@ -2516,10 +2510,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 15:15:49 2026 \u002B0100",
         "message": "fix: keep the built-in auto-mocking namespaces when the included namespaces are set (#1255)"
+      },
+      {
+        "sha": "97d07233cedea43fb6b6053a88fbf406ced340b2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 15:25:20 2026 \u002B0100",
+        "message": "fix: combine repeated \u0060MockBehavior.Initialize\u003CT\u003E\u0060 calls (#1258)"
       }
     ],
     "labels": [
-      "9f3969eb",
       "74861298",
       "fce95625",
       "d7537aea",
@@ -2568,14 +2567,14 @@ window.BENCHMARK_DATA = {
       "5ced4c12",
       "44038df0",
       "9bd2bb4d",
-      "54934f75"
+      "54934f75",
+      "97d07233"
     ],
     "datasets": [
       {
         "label": "Mockolate time",
         "unit": "ns",
         "data": [
-          477.77283414204913,
           377.57938718795776,
           350.0152541478475,
           351.6605198542277,
@@ -2624,7 +2623,8 @@ window.BENCHMARK_DATA = {
           499.45451838175455,
           383.82276926721846,
           492.6164799372355,
-          439.69476910999845
+          439.69476910999845,
+          498.8819776262556
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2700,7 +2700,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq time",
         "unit": "ns",
         "data": [
-          535042.0934244791,
           411944.666922433,
           408699.4378255208,
           412742.70657552086,
@@ -2749,7 +2748,8 @@ window.BENCHMARK_DATA = {
           528573.5920572917,
           407128.8347516741,
           522330.303125,
-          525586.2186848958
+          525586.2186848958,
+          526693.3248697916
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2761,7 +2761,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq memory",
         "unit": "b",
         "data": [
-          38523,
           38650,
           38651,
           38491,
@@ -2810,7 +2809,8 @@ window.BENCHMARK_DATA = {
           38794,
           38874,
           38379,
-          38651
+          38651,
+          38491
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2825,7 +2825,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute time",
         "unit": "ns",
         "data": [
-          209923.19501604352,
           112376.80622558594,
           113287.41826171875,
           117179.984568278,
@@ -2874,7 +2873,8 @@ window.BENCHMARK_DATA = {
           213663.1784016927,
           111507.6917630709,
           206307.34182942708,
-          206496.84733072916
+          206496.84733072916,
+          208721.11846051898
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -2886,7 +2886,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute memory",
         "unit": "b",
         "data": [
-          28100,
           28104,
           28160,
           28160,
@@ -2935,6 +2934,7 @@ window.BENCHMARK_DATA = {
           28100,
           28104,
           28156,
+          28100,
           28100
         ],
         "borderColor": "#5E2750",
@@ -2950,7 +2950,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy time",
         "unit": "ns",
         "data": [
-          247252.0123639788,
           142127.89155273436,
           143947.65237630208,
           148433.68686523437,
@@ -2999,7 +2998,8 @@ window.BENCHMARK_DATA = {
           247705.13181966144,
           142908.47150065104,
           245316.06635742186,
-          241041.4045735677
+          241041.4045735677,
+          246936.8250325521
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -3011,7 +3011,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy memory",
         "unit": "b",
         "data": [
-          30273,
           30273,
           30273,
           30273,
@@ -3060,6 +3059,7 @@ window.BENCHMARK_DATA = {
           30273,
           30273,
           30273,
+          30273,
           30273
         ],
         "borderColor": "#4A6FA5",
@@ -3075,7 +3075,6 @@ window.BENCHMARK_DATA = {
         "label": "Imposter time",
         "unit": "ns",
         "data": [
-          329.38097190856934,
           282.4842408384596,
           263.687989455003,
           274.15863609313965,
@@ -3124,7 +3123,8 @@ window.BENCHMARK_DATA = {
           335.60457232793175,
           275.93568049944366,
           351.20733137130736,
-          306.9131100858961
+          306.9131100858961,
+          312.5416177113851
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -3200,7 +3200,6 @@ window.BENCHMARK_DATA = {
         "label": "TUnitMocks time",
         "unit": "ns",
         "data": [
-          675.317295891898,
           551.4999819535476,
           475.2547447340829,
           512.7072502136231,
@@ -3249,7 +3248,8 @@ window.BENCHMARK_DATA = {
           529.2358922958374,
           392.3118267399924,
           511.9446263631185,
-          488.5422996520996
+          488.5422996520996,
+          517.3010501225789
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -3281,7 +3281,7 @@ window.BENCHMARK_DATA = {
           2208,
           2208,
           2208,
-          2208,
+          1744,
           1744,
           1744,
           1744,
@@ -3325,12 +3325,6 @@ window.BENCHMARK_DATA = {
   },
   "Indexer (N=10)": {
     "commits": [
-      {
-        "sha": "9f3969eb62aa2c690158cd958130a0f73bd5408b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 10:26:29 2026 \u002B0100",
-        "message": "feat: enable auto-mocking by default (#1181)"
-      },
       {
         "sha": "74861298c15bb8ed7403f215702f7aa6305935bf",
         "author": "Valentin Breu\u00DF",
@@ -3624,10 +3618,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 15:15:49 2026 \u002B0100",
         "message": "fix: keep the built-in auto-mocking namespaces when the included namespaces are set (#1255)"
+      },
+      {
+        "sha": "97d07233cedea43fb6b6053a88fbf406ced340b2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 15:25:20 2026 \u002B0100",
+        "message": "fix: combine repeated \u0060MockBehavior.Initialize\u003CT\u003E\u0060 calls (#1258)"
       }
     ],
     "labels": [
-      "9f3969eb",
       "74861298",
       "fce95625",
       "d7537aea",
@@ -3676,14 +3675,14 @@ window.BENCHMARK_DATA = {
       "5ced4c12",
       "44038df0",
       "9bd2bb4d",
-      "54934f75"
+      "54934f75",
+      "97d07233"
     ],
     "datasets": [
       {
         "label": "Mockolate time",
         "unit": "ns",
         "data": [
-          1184.9217483813945,
           1004.2339237758091,
           954.3656926836286,
           978.2712574005127,
@@ -3732,7 +3731,8 @@ window.BENCHMARK_DATA = {
           1289.1294480641684,
           965.6690262158712,
           1256.3452523549397,
-          1282.4067809765156
+          1282.4067809765156,
+          1200.475215657552
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3808,7 +3808,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq time",
         "unit": "ns",
         "data": [
-          531793.53671875,
           423151.83869280136,
           414732.011328125,
           421349.67131159856,
@@ -3857,7 +3856,8 @@ window.BENCHMARK_DATA = {
           540629.6522786458,
           418859.7811802455,
           529702.9634765625,
-          537335.398297991
+          537335.398297991,
+          536610.836077009
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3869,7 +3869,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq memory",
         "unit": "b",
         "data": [
-          47088,
           48239,
           48239,
           48079,
@@ -3918,7 +3917,8 @@ window.BENCHMARK_DATA = {
           48366,
           48462,
           46945,
-          48222
+          48222,
+          48063
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3933,7 +3933,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute time",
         "unit": "ns",
         "data": [
-          226180.3264811198,
           127710.59967912946,
           128100.88709435097,
           131229.99061802455,
@@ -3982,7 +3981,8 @@ window.BENCHMARK_DATA = {
           230928.0723795573,
           130127.13044621394,
           223951.98948160806,
-          223629.19694010416
+          223629.19694010416,
+          223167.7230794271
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -3994,7 +3994,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute memory",
         "unit": "b",
         "data": [
-          41215,
           41215,
           41271,
           41271,
@@ -4043,6 +4042,7 @@ window.BENCHMARK_DATA = {
           41215,
           41215,
           41271,
+          41215,
           41215
         ],
         "borderColor": "#5E2750",
@@ -4058,7 +4058,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy time",
         "unit": "ns",
         "data": [
-          262493.9197184245,
           160486.18675013952,
           160673.73813883463,
           166302.2644856771,
@@ -4107,7 +4106,8 @@ window.BENCHMARK_DATA = {
           274722.45099748886,
           161271.94988141741,
           263324.19601004466,
-          266480.4462890625
+          266480.4462890625,
+          268391.82405598956
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -4119,7 +4119,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy memory",
         "unit": "b",
         "data": [
-          49926,
           49930,
           49930,
           49930,
@@ -4168,6 +4167,7 @@ window.BENCHMARK_DATA = {
           49926,
           49930,
           49926,
+          49926,
           49926
         ],
         "borderColor": "#4A6FA5",
@@ -4183,7 +4183,6 @@ window.BENCHMARK_DATA = {
         "label": "Imposter time",
         "unit": "ns",
         "data": [
-          756.3017109553019,
           675.8600261551993,
           646.6097403844198,
           668.4925874710083,
@@ -4232,7 +4231,8 @@ window.BENCHMARK_DATA = {
           855.5692397435506,
           657.3469343185425,
           820.1741933186848,
-          828.6293078740438
+          828.6293078740438,
+          784.9288250605265
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -4308,7 +4308,6 @@ window.BENCHMARK_DATA = {
         "label": "TUnitMocks time",
         "unit": "ns",
         "data": [
-          2406.7639107337363,
           1883.9733506611415,
           1792.6822320393153,
           1792.2382676051213,
@@ -4357,7 +4356,8 @@ window.BENCHMARK_DATA = {
           2413.9691802978514,
           1843.229168955485,
           2265.582460784912,
-          2331.3596972147625
+          2331.3596972147625,
+          2285.508385213216
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -4389,7 +4389,7 @@ window.BENCHMARK_DATA = {
           5248,
           5248,
           5248,
-          5248,
+          4808,
           4808,
           4808,
           4808,
@@ -4433,12 +4433,6 @@ window.BENCHMARK_DATA = {
   },
   "Method (N=1)": {
     "commits": [
-      {
-        "sha": "9f3969eb62aa2c690158cd958130a0f73bd5408b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 10:26:29 2026 \u002B0100",
-        "message": "feat: enable auto-mocking by default (#1181)"
-      },
       {
         "sha": "74861298c15bb8ed7403f215702f7aa6305935bf",
         "author": "Valentin Breu\u00DF",
@@ -4732,10 +4726,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 15:15:49 2026 \u002B0100",
         "message": "fix: keep the built-in auto-mocking namespaces when the included namespaces are set (#1255)"
+      },
+      {
+        "sha": "97d07233cedea43fb6b6053a88fbf406ced340b2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 15:25:20 2026 \u002B0100",
+        "message": "fix: combine repeated \u0060MockBehavior.Initialize\u003CT\u003E\u0060 calls (#1258)"
       }
     ],
     "labels": [
-      "9f3969eb",
       "74861298",
       "fce95625",
       "d7537aea",
@@ -4784,14 +4783,14 @@ window.BENCHMARK_DATA = {
       "5ced4c12",
       "44038df0",
       "9bd2bb4d",
-      "54934f75"
+      "54934f75",
+      "97d07233"
     ],
     "datasets": [
       {
         "label": "Mockolate time",
         "unit": "ns",
         "data": [
-          137.0447153409322,
           124.14116472464342,
           174.73953005245752,
           132.50314712524414,
@@ -4840,7 +4839,8 @@ window.BENCHMARK_DATA = {
           75.03043907029289,
           176.06819549628668,
           147.89997882843016,
-          109.2313638607661
+          109.2313638607661,
+          135.498249402413
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -4916,7 +4916,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq time",
         "unit": "ns",
         "data": [
-          4562.892254169171,
           3861.862272135417,
           4158.004834856306,
           4377.888505045573,
@@ -4965,7 +4964,8 @@ window.BENCHMARK_DATA = {
           2421.247435433524,
           4175.342865535191,
           4375.594199625651,
-          3342.9999178372896
+          3342.9999178372896,
+          4521.642848714193
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4983,8 +4983,8 @@ window.BENCHMARK_DATA = {
           6552,
           6552,
           6552,
-          6552,
           6840,
+          6552,
           6552,
           6552,
           6552,
@@ -5041,7 +5041,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute time",
         "unit": "ns",
         "data": [
-          6074.352148946126,
           5055.313628641764,
           5628.371189880371,
           5679.474686758859,
@@ -5090,7 +5089,8 @@ window.BENCHMARK_DATA = {
           2931.2261744181314,
           5661.691080729167,
           5668.026795959473,
-          4270.040842692058
+          4270.040842692058,
+          5842.4394126305215
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5166,7 +5166,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy time",
         "unit": "ns",
         "data": [
-          4657.487271118164,
           3453.6165994008384,
           3846.4051352909632,
           4510.149712153843,
@@ -5215,7 +5214,8 @@ window.BENCHMARK_DATA = {
           2435.4429149627686,
           3852.384182269757,
           4264.452278137207,
-          3291.728559176127
+          3291.728559176127,
+          4693.802097066244
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -5227,7 +5227,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy memory",
         "unit": "b",
         "data": [
-          7517,
           7517,
           7509,
           7517,
@@ -5276,6 +5275,7 @@ window.BENCHMARK_DATA = {
           7517,
           7510,
           7517,
+          7517,
           7517
         ],
         "borderColor": "#4A6FA5",
@@ -5291,7 +5291,6 @@ window.BENCHMARK_DATA = {
         "label": "Imposter time",
         "unit": "ns",
         "data": [
-          187.06210136413574,
           169.18906361262003,
           226.91289259837225,
           177.40534791579614,
@@ -5340,7 +5339,8 @@ window.BENCHMARK_DATA = {
           110.74837548732758,
           226.06648042996724,
           196.67197170624365,
-          151.53058210441046
+          151.53058210441046,
+          170.933891415596
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -5416,7 +5416,6 @@ window.BENCHMARK_DATA = {
         "label": "TUnitMocks time",
         "unit": "ns",
         "data": [
-          354.58616508756364,
           279.6205040216446,
           413.33622605460033,
           333.4492571194967,
@@ -5465,7 +5464,8 @@ window.BENCHMARK_DATA = {
           157.49649267196656,
           325.4662894884745,
           242.72975611686707,
-          189.72601190635137
+          189.72601190635137,
+          248.38057735988073
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -5497,7 +5497,7 @@ window.BENCHMARK_DATA = {
           1424,
           1424,
           1424,
-          1424,
+          1088,
           1088,
           1088,
           1088,
@@ -5541,12 +5541,6 @@ window.BENCHMARK_DATA = {
   },
   "Method (N=10)": {
     "commits": [
-      {
-        "sha": "9f3969eb62aa2c690158cd958130a0f73bd5408b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 10:26:29 2026 \u002B0100",
-        "message": "feat: enable auto-mocking by default (#1181)"
-      },
       {
         "sha": "74861298c15bb8ed7403f215702f7aa6305935bf",
         "author": "Valentin Breu\u00DF",
@@ -5840,10 +5834,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 15:15:49 2026 \u002B0100",
         "message": "fix: keep the built-in auto-mocking namespaces when the included namespaces are set (#1255)"
+      },
+      {
+        "sha": "97d07233cedea43fb6b6053a88fbf406ced340b2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 15:25:20 2026 \u002B0100",
+        "message": "fix: combine repeated \u0060MockBehavior.Initialize\u003CT\u003E\u0060 calls (#1258)"
       }
     ],
     "labels": [
-      "9f3969eb",
       "74861298",
       "fce95625",
       "d7537aea",
@@ -5892,14 +5891,14 @@ window.BENCHMARK_DATA = {
       "5ced4c12",
       "44038df0",
       "9bd2bb4d",
-      "54934f75"
+      "54934f75",
+      "97d07233"
     ],
     "datasets": [
       {
         "label": "Mockolate time",
         "unit": "ns",
         "data": [
-          372.1959457397461,
           289.90776678232044,
           416.5229105608804,
           357.89022019704186,
@@ -5948,7 +5947,8 @@ window.BENCHMARK_DATA = {
           231.86071098767795,
           420.537206808726,
           369.0494554042816,
-          289.9114306994847
+          289.9114306994847,
+          344.08072856494357
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -6024,7 +6024,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq time",
         "unit": "ns",
         "data": [
-          6564.503002166748,
           5288.115701402937,
           6249.296418253581,
           6261.349933079311,
@@ -6073,7 +6072,8 @@ window.BENCHMARK_DATA = {
           3515.921816962106,
           6350.209085083008,
           6221.880699157715,
-          4767.3979700724285
+          4767.3979700724285,
+          6473.295110849233
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -6091,8 +6091,8 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10536,
-          10536,
           10824,
+          10536,
           10536,
           10536,
           10536,
@@ -6149,7 +6149,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute time",
         "unit": "ns",
         "data": [
-          8992.081424419697,
           7155.565630086263,
           8151.1743240356445,
           9036.71819632394,
@@ -6198,7 +6197,8 @@ window.BENCHMARK_DATA = {
           4331.8347905476885,
           8044.045482090542,
           8112.100266520182,
-          6282.123311723982
+          6282.123311723982,
+          8410.697712824895
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -6211,7 +6211,6 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           12841,
-          12841,
           12840,
           12841,
           12840,
@@ -6259,7 +6258,8 @@ window.BENCHMARK_DATA = {
           12840,
           12840,
           12841,
-          12840
+          12840,
+          12841
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -6274,7 +6274,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy time",
         "unit": "ns",
         "data": [
-          8456.334618123372,
           6746.460541280111,
           7401.169243367513,
           8109.689970833914,
@@ -6323,7 +6322,8 @@ window.BENCHMARK_DATA = {
           4343.946932656424,
           7525.617059834798,
           7835.291088867188,
-          5976.7710632324215
+          5976.7710632324215,
+          8277.954000854492
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -6336,7 +6336,6 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           15754,
-          15754,
           15748,
           15754,
           15754,
@@ -6383,6 +6382,7 @@ window.BENCHMARK_DATA = {
           15754,
           15754,
           15748,
+          15754,
           15754,
           15754
         ],
@@ -6399,7 +6399,6 @@ window.BENCHMARK_DATA = {
         "label": "Imposter time",
         "unit": "ns",
         "data": [
-          383.70865491231285,
           330.45340693791707,
           440.64463294347127,
           370.8417999267578,
@@ -6448,7 +6447,8 @@ window.BENCHMARK_DATA = {
           253.24151757558187,
           437.94062932332355,
           395.1318080266317,
-          293.0370628674825
+          293.0370628674825,
+          358.9749436378479
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -6524,7 +6524,6 @@ window.BENCHMARK_DATA = {
         "label": "TUnitMocks time",
         "unit": "ns",
         "data": [
-          1162.0909023284912,
           1003.0434430440267,
           1388.798342704773,
           1145.8728159586587,
@@ -6573,7 +6572,8 @@ window.BENCHMARK_DATA = {
           771.9937919207981,
           1373.6259315197285,
           1171.4133626302084,
-          901.6887155941555
+          901.6887155941555,
+          1096.32460492452
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -6605,7 +6605,7 @@ window.BENCHMARK_DATA = {
           3288,
           3288,
           3288,
-          3288,
+          2952,
           2952,
           2952,
           2952,
@@ -6649,12 +6649,6 @@ window.BENCHMARK_DATA = {
   },
   "Property (N=1)": {
     "commits": [
-      {
-        "sha": "9f3969eb62aa2c690158cd958130a0f73bd5408b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 10:26:29 2026 \u002B0100",
-        "message": "feat: enable auto-mocking by default (#1181)"
-      },
       {
         "sha": "74861298c15bb8ed7403f215702f7aa6305935bf",
         "author": "Valentin Breu\u00DF",
@@ -6948,10 +6942,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 15:15:49 2026 \u002B0100",
         "message": "fix: keep the built-in auto-mocking namespaces when the included namespaces are set (#1255)"
+      },
+      {
+        "sha": "97d07233cedea43fb6b6053a88fbf406ced340b2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 15:25:20 2026 \u002B0100",
+        "message": "fix: combine repeated \u0060MockBehavior.Initialize\u003CT\u003E\u0060 calls (#1258)"
       }
     ],
     "labels": [
-      "9f3969eb",
       "74861298",
       "fce95625",
       "d7537aea",
@@ -7000,14 +6999,14 @@ window.BENCHMARK_DATA = {
       "5ced4c12",
       "44038df0",
       "9bd2bb4d",
-      "54934f75"
+      "54934f75",
+      "97d07233"
     ],
     "datasets": [
       {
         "label": "Mockolate time",
         "unit": "ns",
         "data": [
-          171.6566355228424,
           214.3048418521881,
           203.08082167307535,
           195.28214509146554,
@@ -7056,7 +7055,8 @@ window.BENCHMARK_DATA = {
           240.87791637011938,
           197.43276352882384,
           305.839188507625,
-          197.92663933436077
+          197.92663933436077,
+          159.45644330978394
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -7132,7 +7132,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq time",
         "unit": "ns",
         "data": [
-          5534.019883219401,
           6145.7380610874725,
           8026.112583705357,
           7951.67255859375,
@@ -7181,7 +7180,8 @@ window.BENCHMARK_DATA = {
           10356.163525390624,
           5967.931322370257,
           10179.735120500836,
-          7605.070037841797
+          7605.070037841797,
+          5215.353717041015
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7193,7 +7193,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq memory",
         "unit": "b",
         "data": [
-          10568,
           10568,
           10569,
           10457,
@@ -7242,7 +7241,8 @@ window.BENCHMARK_DATA = {
           10569,
           10568,
           10569,
-          10569
+          10569,
+          10568
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -7257,7 +7257,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute time",
         "unit": "ns",
         "data": [
-          3997.224012647356,
           4536.072131347656,
           5724.386421203613,
           5612.53873647054,
@@ -7306,7 +7305,8 @@ window.BENCHMARK_DATA = {
           7274.9222905085635,
           4135.524785868327,
           7286.460882459368,
-          5256.018400065104
+          5256.018400065104,
+          3623.661476135254
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -7318,7 +7318,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute memory",
         "unit": "b",
         "data": [
-          11664,
           11664,
           11664,
           11664,
@@ -7339,6 +7338,7 @@ window.BENCHMARK_DATA = {
           11664,
           11664,
           11664,
+          11688,
           11688,
           11688,
           11688,
@@ -7382,7 +7382,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy time",
         "unit": "ns",
         "data": [
-          4168.63468006679,
           3938.6225708007814,
           5951.003653462728,
           5700.848380025228,
@@ -7431,7 +7430,8 @@ window.BENCHMARK_DATA = {
           7633.38224995931,
           4377.278662363688,
           7539.263452148438,
-          5332.9662811279295
+          5332.9662811279295,
+          4066.5834953308104
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -7443,7 +7443,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy memory",
         "unit": "b",
         "data": [
-          11276,
           11191,
           11196,
           11196,
@@ -7492,6 +7491,7 @@ window.BENCHMARK_DATA = {
           11196,
           11196,
           11204,
+          11196,
           11196
         ],
         "borderColor": "#4A6FA5",
@@ -7507,7 +7507,6 @@ window.BENCHMARK_DATA = {
         "label": "Imposter time",
         "unit": "ns",
         "data": [
-          114.83537484804789,
           135.31836241942185,
           142.93770248095194,
           136.25492335955303,
@@ -7556,7 +7555,8 @@ window.BENCHMARK_DATA = {
           154.20336958340235,
           127.55988279410771,
           197.42162987164087,
-          135.17137043292706
+          135.17137043292706,
+          104.88707212607066
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -7632,7 +7632,6 @@ window.BENCHMARK_DATA = {
         "label": "TUnitMocks time",
         "unit": "ns",
         "data": [
-          233.12486520180335,
           279.7395710547765,
           324.6317431131999,
           312.7015602429708,
@@ -7681,7 +7680,8 @@ window.BENCHMARK_DATA = {
           243.51338911056519,
           184.95685261090597,
           289.32769934336346,
-          205.84468243803298
+          205.84468243803298,
+          157.20858778953553
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -7713,7 +7713,7 @@ window.BENCHMARK_DATA = {
           1464,
           1464,
           1464,
-          1464,
+          1096,
           1096,
           1096,
           1096,
@@ -7757,12 +7757,6 @@ window.BENCHMARK_DATA = {
   },
   "Property (N=10)": {
     "commits": [
-      {
-        "sha": "9f3969eb62aa2c690158cd958130a0f73bd5408b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 10:26:29 2026 \u002B0100",
-        "message": "feat: enable auto-mocking by default (#1181)"
-      },
       {
         "sha": "74861298c15bb8ed7403f215702f7aa6305935bf",
         "author": "Valentin Breu\u00DF",
@@ -8056,10 +8050,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 15:15:49 2026 \u002B0100",
         "message": "fix: keep the built-in auto-mocking namespaces when the included namespaces are set (#1255)"
+      },
+      {
+        "sha": "97d07233cedea43fb6b6053a88fbf406ced340b2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 15:25:20 2026 \u002B0100",
+        "message": "fix: combine repeated \u0060MockBehavior.Initialize\u003CT\u003E\u0060 calls (#1258)"
       }
     ],
     "labels": [
-      "9f3969eb",
       "74861298",
       "fce95625",
       "d7537aea",
@@ -8108,14 +8107,14 @@ window.BENCHMARK_DATA = {
       "5ced4c12",
       "44038df0",
       "9bd2bb4d",
-      "54934f75"
+      "54934f75",
+      "97d07233"
     ],
     "datasets": [
       {
         "label": "Mockolate time",
         "unit": "ns",
         "data": [
-          450.74004459381104,
           499.8962738672892,
           530.4454834120614,
           523.2651961644491,
@@ -8164,7 +8163,8 @@ window.BENCHMARK_DATA = {
           585.9528261184693,
           485.4644524029323,
           724.2561142994807,
-          506.8415456771851
+          506.8415456771851,
+          418.9687967618307
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -8240,7 +8240,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq time",
         "unit": "ns",
         "data": [
-          9037.024132792156,
           10986.277711995443,
           13109.918095906576,
           12614.716343470982,
@@ -8289,7 +8288,8 @@ window.BENCHMARK_DATA = {
           16842.45276489258,
           10017.950100708007,
           16439.538955688477,
-          12271.897715641902
+          12271.897715641902,
+          9011.881623488207
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -8301,7 +8301,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq memory",
         "unit": "b",
         "data": [
-          18505,
           18504,
           18505,
           17385,
@@ -8350,6 +8349,7 @@ window.BENCHMARK_DATA = {
           18505,
           18505,
           18505,
+          18505,
           18505
         ],
         "borderColor": "#A052B0",
@@ -8365,7 +8365,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute time",
         "unit": "ns",
         "data": [
-          9046.411626543317,
           10855.647264920748,
           13329.184471717248,
           12512.510855102539,
@@ -8414,7 +8413,8 @@ window.BENCHMARK_DATA = {
           16617.203395589193,
           10240.55258433024,
           16705.89066205706,
-          12338.892426554363
+          12338.892426554363,
+          8697.0418712071
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -8426,7 +8426,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute memory",
         "unit": "b",
         "data": [
-          21529,
           21528,
           21529,
           21529,
@@ -8471,6 +8470,7 @@ window.BENCHMARK_DATA = {
           21553,
           21553,
           21552,
+          21553,
           21553,
           21553,
           21553,
@@ -8490,7 +8490,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy time",
         "unit": "ns",
         "data": [
-          9453.379381452289,
           10756.889130728585,
           13163.603818453275,
           13561.845472208659,
@@ -8539,7 +8538,8 @@ window.BENCHMARK_DATA = {
           18480.6894132174,
           10597.775749715169,
           18058.06060573033,
-          12685.808447701591
+          12685.808447701591,
+          9651.350864955357
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -8551,7 +8551,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy memory",
         "unit": "b",
         "data": [
-          30866,
           30780,
           30785,
           30785,
@@ -8600,6 +8599,7 @@ window.BENCHMARK_DATA = {
           30785,
           30785,
           30783,
+          30785,
           30785
         ],
         "borderColor": "#4A6FA5",
@@ -8615,7 +8615,6 @@ window.BENCHMARK_DATA = {
         "label": "Imposter time",
         "unit": "ns",
         "data": [
-          272.26126851354326,
           299.05764554341636,
           272.57358433405557,
           259.42519626617434,
@@ -8664,7 +8663,8 @@ window.BENCHMARK_DATA = {
           305.7722302436829,
           293.17024224599203,
           409.0473931312561,
-          255.81446800231933
+          255.81446800231933,
+          255.44874203999836
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -8740,7 +8740,6 @@ window.BENCHMARK_DATA = {
         "label": "TUnitMocks time",
         "unit": "ns",
         "data": [
-          887.267290183476,
           1043.4511354886567,
           1112.0747221433198,
           1043.5629830678304,
@@ -8789,7 +8788,8 @@ window.BENCHMARK_DATA = {
           1212.6149782034067,
           989.3126234327044,
           1430.8956155043381,
-          998.578187306722
+          998.578187306722,
+          863.3606256484985
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -8821,7 +8821,7 @@ window.BENCHMARK_DATA = {
           3600,
           3600,
           3600,
-          3600,
+          3280,
           3280,
           3280,
           3280,
@@ -8865,12 +8865,6 @@ window.BENCHMARK_DATA = {
   },
   "CreateMock": {
     "commits": [
-      {
-        "sha": "9f3969eb62aa2c690158cd958130a0f73bd5408b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 10:26:29 2026 \u002B0100",
-        "message": "feat: enable auto-mocking by default (#1181)"
-      },
       {
         "sha": "74861298c15bb8ed7403f215702f7aa6305935bf",
         "author": "Valentin Breu\u00DF",
@@ -9164,10 +9158,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 15:15:49 2026 \u002B0100",
         "message": "fix: keep the built-in auto-mocking namespaces when the included namespaces are set (#1255)"
+      },
+      {
+        "sha": "97d07233cedea43fb6b6053a88fbf406ced340b2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 15:25:20 2026 \u002B0100",
+        "message": "fix: combine repeated \u0060MockBehavior.Initialize\u003CT\u003E\u0060 calls (#1258)"
       }
     ],
     "labels": [
-      "9f3969eb",
       "74861298",
       "fce95625",
       "d7537aea",
@@ -9216,14 +9215,14 @@ window.BENCHMARK_DATA = {
       "5ced4c12",
       "44038df0",
       "9bd2bb4d",
-      "54934f75"
+      "54934f75",
+      "97d07233"
     ],
     "datasets": [
       {
         "label": "Mockolate time",
         "unit": "ns",
         "data": [
-          17.174026278654733,
           17.962436866760253,
           14.544275009206363,
           14.477196011940638,
@@ -9272,7 +9271,8 @@ window.BENCHMARK_DATA = {
           17.897454100847245,
           19.755434358119963,
           16.074004313775472,
-          13.756508109824997
+          13.756508109824997,
+          24.36278850691659
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -9348,7 +9348,6 @@ window.BENCHMARK_DATA = {
         "label": "Imposter time",
         "unit": "ns",
         "data": [
-          87.9492661635081,
           87.4814442594846,
           76.71019448836644,
           83.43227789231709,
@@ -9397,7 +9396,8 @@ window.BENCHMARK_DATA = {
           103.08391270270714,
           100.63520228862762,
           78.87686902681986,
-          83.66578705310822
+          83.66578705310822,
+          123.31686833699544
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -9473,7 +9473,6 @@ window.BENCHMARK_DATA = {
         "label": "TUnitMocks time",
         "unit": "ns",
         "data": [
-          27.154342150688173,
           28.485548575719196,
           22.488760010401407,
           22.36563333471616,
@@ -9522,7 +9521,8 @@ window.BENCHMARK_DATA = {
           29.15922565643604,
           30.013953409024648,
           26.417909197012584,
-          24.230887181483784
+          24.230887181483784,
+          40.489736195121495
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -9598,7 +9598,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq time",
         "unit": "ns",
         "data": [
-          1293.2852667295015,
           1233.1858780200664,
           1002.7122853597006,
           947.9589632670085,
@@ -9647,7 +9646,8 @@ window.BENCHMARK_DATA = {
           1322.8574609120687,
           1290.8689553397041,
           855.450965499878,
-          922.196401323591
+          922.196401323591,
+          1160.1455271402995
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -9723,7 +9723,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute time",
         "unit": "ns",
         "data": [
-          1940.9178282419841,
           1942.9719721476238,
           1435.211591720581,
           1361.8679748535155,
@@ -9772,7 +9771,8 @@ window.BENCHMARK_DATA = {
           1878.9059917743389,
           1873.0549036661785,
           1148.6736216911902,
-          1247.7160514831544
+          1247.7160514831544,
+          1750.8546090807233
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -9848,7 +9848,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy time",
         "unit": "ns",
         "data": [
-          1647.9643131256103,
           1604.229714457194,
           1250.376727294922,
           1152.5624145507813,
@@ -9897,7 +9896,8 @@ window.BENCHMARK_DATA = {
           1649.6428844451905,
           1581.2106444040935,
           976.85869140625,
-          1014.6720083872477
+          1014.6720083872477,
+          1426.5134913126628
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -9909,7 +9909,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy memory",
         "unit": "b",
         "data": [
-          2755,
           2755,
           2755,
           2755,
@@ -9958,6 +9957,7 @@ window.BENCHMARK_DATA = {
           2755,
           2755,
           2751,
+          2751,
           2751
         ],
         "borderColor": "#4A6FA5",
@@ -9973,12 +9973,6 @@ window.BENCHMARK_DATA = {
   },
   "Complete": {
     "commits": [
-      {
-        "sha": "9f3969eb62aa2c690158cd958130a0f73bd5408b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 10:26:29 2026 \u002B0100",
-        "message": "feat: enable auto-mocking by default (#1181)"
-      },
       {
         "sha": "74861298c15bb8ed7403f215702f7aa6305935bf",
         "author": "Valentin Breu\u00DF",
@@ -10272,10 +10266,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 15:15:49 2026 \u002B0100",
         "message": "fix: keep the built-in auto-mocking namespaces when the included namespaces are set (#1255)"
+      },
+      {
+        "sha": "97d07233cedea43fb6b6053a88fbf406ced340b2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 15:25:20 2026 \u002B0100",
+        "message": "fix: combine repeated \u0060MockBehavior.Initialize\u003CT\u003E\u0060 calls (#1258)"
       }
     ],
     "labels": [
-      "9f3969eb",
       "74861298",
       "fce95625",
       "d7537aea",
@@ -10324,14 +10323,14 @@ window.BENCHMARK_DATA = {
       "5ced4c12",
       "44038df0",
       "9bd2bb4d",
-      "54934f75"
+      "54934f75",
+      "97d07233"
     ],
     "datasets": [
       {
         "label": "Mockolate time",
         "unit": "ns",
         "data": [
-          2369.2511825561523,
           1822.3645894186836,
           2077.3238665262857,
           1759.7024625142415,
@@ -10380,7 +10379,8 @@ window.BENCHMARK_DATA = {
           1299.5800894419351,
           1868.6433877944946,
           2269.6272369384765,
-          2327.7779507954915
+          2327.7779507954915,
+          2410.4016796992373
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -10456,7 +10456,6 @@ window.BENCHMARK_DATA = {
         "label": "Imposter time",
         "unit": "ns",
         "data": [
-          2377.887937927246,
           1883.5035921732585,
           2257.3071105957033,
           2008.4608016967773,
@@ -10505,7 +10504,8 @@ window.BENCHMARK_DATA = {
           1431.1040434156146,
           2219.5639366149903,
           2394.355036871774,
-          2433.317142232259
+          2433.317142232259,
+          2479.821650950114
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -10517,7 +10517,6 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
-          7385,
           7384,
           7385,
           7385,
@@ -10563,6 +10562,7 @@ window.BENCHMARK_DATA = {
           7384,
           7384,
           7384,
+          7385,
           7385,
           7385,
           7385,
@@ -10581,7 +10581,6 @@ window.BENCHMARK_DATA = {
         "label": "TUnitMocks time",
         "unit": "ns",
         "data": [
-          4530.806747690836,
           3378.0788378397624,
           4116.69939549764,
           3332.72922744751,
@@ -10630,7 +10629,8 @@ window.BENCHMARK_DATA = {
           2468.502464734591,
           3530.430226839506,
           4402.1025400797525,
-          4393.863859303792
+          4393.863859303792,
+          4587.127908325196
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -10662,7 +10662,7 @@ window.BENCHMARK_DATA = {
           10920,
           10920,
           10920,
-          10920,
+          9864,
           9864,
           9864,
           9864,
@@ -10706,7 +10706,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq time",
         "unit": "ns",
         "data": [
-          1455149.0747395833,
           922780.8110677083,
           1204811.6225260417,
           1025474.4276041667,
@@ -10755,7 +10754,8 @@ window.BENCHMARK_DATA = {
           716011.3981119791,
           1032873.9229266827,
           1428326.2356770833,
-          1432101.4614583333
+          1432101.4614583333,
+          1418146.3175223214
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -10767,7 +10767,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq memory",
         "unit": "b",
         "data": [
-          91929,
           92291,
           92453,
           92603,
@@ -10816,7 +10815,8 @@ window.BENCHMARK_DATA = {
           92363,
           92164,
           92996,
-          92363
+          92363,
+          92337
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -10831,7 +10831,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute time",
         "unit": "ns",
         "data": [
-          318175.0070452009,
           292519.8965169271,
           320762.3381184896,
           270183.7551967076,
@@ -10880,7 +10879,8 @@ window.BENCHMARK_DATA = {
           224344.61346028646,
           272857.3856026786,
           313627.81233723956,
-          311893.5828125
+          311893.5828125,
+          315116.4951171875
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -10892,7 +10892,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute memory",
         "unit": "b",
         "data": [
-          54382,
           54355,
           54998,
           54382,
@@ -10941,6 +10940,7 @@ window.BENCHMARK_DATA = {
           54379,
           54382,
           54382,
+          54382,
           54382
         ],
         "borderColor": "#5E2750",
@@ -10956,7 +10956,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy time",
         "unit": "ns",
         "data": [
-          372414.8493815104,
           330945.61575520836,
           361112.15836588544,
           308032.02122395835,
@@ -11005,7 +11004,8 @@ window.BENCHMARK_DATA = {
           269937.97776442306,
           311356.8021809896,
           356429.4483398438,
-          357167.41350446426
+          357167.41350446426,
+          358939.599609375
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -11017,7 +11017,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy memory",
         "unit": "b",
         "data": [
-          65399,
           65389,
           65519,
           65398,
@@ -11066,7 +11065,8 @@ window.BENCHMARK_DATA = {
           65398,
           65398,
           65397,
-          65519
+          65519,
+          65959
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -11081,12 +11081,6 @@ window.BENCHMARK_DATA = {
   },
   "Method (N=1000)": {
     "commits": [
-      {
-        "sha": "9f3969eb62aa2c690158cd958130a0f73bd5408b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 10:26:29 2026 \u002B0100",
-        "message": "feat: enable auto-mocking by default (#1181)"
-      },
       {
         "sha": "74861298c15bb8ed7403f215702f7aa6305935bf",
         "author": "Valentin Breu\u00DF",
@@ -11380,10 +11374,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 15:15:49 2026 \u002B0100",
         "message": "fix: keep the built-in auto-mocking namespaces when the included namespaces are set (#1255)"
+      },
+      {
+        "sha": "97d07233cedea43fb6b6053a88fbf406ced340b2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 15:25:20 2026 \u002B0100",
+        "message": "fix: combine repeated \u0060MockBehavior.Initialize\u003CT\u003E\u0060 calls (#1258)"
       }
     ],
     "labels": [
-      "9f3969eb",
       "74861298",
       "fce95625",
       "d7537aea",
@@ -11432,14 +11431,14 @@ window.BENCHMARK_DATA = {
       "5ced4c12",
       "44038df0",
       "9bd2bb4d",
-      "54934f75"
+      "54934f75",
+      "97d07233"
     ],
     "datasets": [
       {
         "label": "Mockolate time",
         "unit": "ns",
         "data": [
-          26255.978897094727,
           21003.176639811198,
           29013.63284708659,
           25345.072195870536,
@@ -11488,7 +11487,8 @@ window.BENCHMARK_DATA = {
           15518.270770733174,
           29154.532340494792,
           26534.194434029716,
-          20248.753457205636
+          20248.753457205636,
+          24443.37898841271
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -11564,7 +11564,6 @@ window.BENCHMARK_DATA = {
         "label": "Imposter time",
         "unit": "ns",
         "data": [
-          22353.11651611328,
           19125.352787272135,
           23990.986690266927,
           21759.922564697266,
@@ -11613,7 +11612,8 @@ window.BENCHMARK_DATA = {
           13380.216071495643,
           23961.26363881429,
           23914.12406616211,
-          17831.203972952706
+          17831.203972952706,
+          21307.7202735314
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -11689,7 +11689,6 @@ window.BENCHMARK_DATA = {
         "label": "TUnitMocks time",
         "unit": "ns",
         "data": [
-          80023.86983235677,
           69209.61330566407,
           103108.7358586238,
           78368.11068289621,
@@ -11738,7 +11737,8 @@ window.BENCHMARK_DATA = {
           60984.286904471264,
           106028.98376464844,
           87812.68725585938,
-          69526.39743276742
+          69526.39743276742,
+          78320.08827427456
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -11755,7 +11755,6 @@ window.BENCHMARK_DATA = {
           178353,
           178353,
           178353,
-          178353,
           178352,
           178353,
           178352,
@@ -11797,6 +11796,7 @@ window.BENCHMARK_DATA = {
           158241,
           158241,
           158240,
+          158241,
           158241,
           158241,
           158241
@@ -11814,7 +11814,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq time",
         "unit": "ns",
         "data": [
-          194438.59598214287,
           168420.13191731772,
           195977.99601236978,
           185584.2566731771,
@@ -11863,7 +11862,8 @@ window.BENCHMARK_DATA = {
           107368.89723714192,
           198507.8959263393,
           201269.4249674479,
-          151344.53474308894
+          151344.53474308894,
+          182507.92141927083
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -11875,7 +11875,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq memory",
         "unit": "b",
         "data": [
-          423564,
           423564,
           423539,
           423564,
@@ -11924,7 +11923,8 @@ window.BENCHMARK_DATA = {
           423563,
           423539,
           423564,
-          423563
+          423563,
+          423564
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -11939,7 +11939,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute time",
         "unit": "ns",
         "data": [
-          275176.56614583335,
           239678.74558803014,
           247693.92317708334,
           292104.68896484375,
@@ -11988,7 +11987,8 @@ window.BENCHMARK_DATA = {
           141215.46071370444,
           238068.57459309895,
           275203.809773763,
-          207782.86349283854
+          207782.86349283854,
+          264655.64892578125
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -12000,7 +12000,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute memory",
         "unit": "b",
         "data": [
-          378537,
           378537,
           378516,
           378539,
@@ -12049,7 +12048,8 @@ window.BENCHMARK_DATA = {
           378536,
           378514,
           378537,
-          378535
+          378535,
+          378537
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -12064,7 +12064,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy time",
         "unit": "ns",
         "data": [
-          394464.7662876674,
           307217.98798076925,
           380177.5879281851,
           378516.26422991074,
@@ -12113,7 +12112,8 @@ window.BENCHMARK_DATA = {
           211319.0708705357,
           391370.90869140625,
           409080.58056640625,
-          314041.13814871653
+          314041.13814871653,
+          384704.3662516276
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -12125,7 +12125,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy memory",
         "unit": "b",
         "data": [
-          943763,
           943722,
           943882,
           943763,
@@ -12174,7 +12173,8 @@ window.BENCHMARK_DATA = {
           943740,
           943883,
           943760,
-          943722
+          943722,
+          943763
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -12189,12 +12189,6 @@ window.BENCHMARK_DATA = {
   },
   "Property (N=1000)": {
     "commits": [
-      {
-        "sha": "9f3969eb62aa2c690158cd958130a0f73bd5408b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 10:26:29 2026 \u002B0100",
-        "message": "feat: enable auto-mocking by default (#1181)"
-      },
       {
         "sha": "74861298c15bb8ed7403f215702f7aa6305935bf",
         "author": "Valentin Breu\u00DF",
@@ -12488,10 +12482,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 15:15:49 2026 \u002B0100",
         "message": "fix: keep the built-in auto-mocking namespaces when the included namespaces are set (#1255)"
+      },
+      {
+        "sha": "97d07233cedea43fb6b6053a88fbf406ced340b2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 15:25:20 2026 \u002B0100",
+        "message": "fix: combine repeated \u0060MockBehavior.Initialize\u003CT\u003E\u0060 calls (#1258)"
       }
     ],
     "labels": [
-      "9f3969eb",
       "74861298",
       "fce95625",
       "d7537aea",
@@ -12540,14 +12539,14 @@ window.BENCHMARK_DATA = {
       "5ced4c12",
       "44038df0",
       "9bd2bb4d",
-      "54934f75"
+      "54934f75",
+      "97d07233"
     ],
     "datasets": [
       {
         "label": "Mockolate time",
         "unit": "ns",
         "data": [
-          29784.78575337728,
           34935.756150309244,
           32527.587677001953,
           33443.259049479166,
@@ -12596,7 +12595,8 @@ window.BENCHMARK_DATA = {
           38792.24407552083,
           30061.859662737166,
           49803.494921875,
-          33154.94305855887
+          33154.94305855887,
+          27913.362184651694
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -12672,7 +12672,6 @@ window.BENCHMARK_DATA = {
         "label": "Imposter time",
         "unit": "ns",
         "data": [
-          16218.915677751813,
           17089.288647460937,
           13116.888629368374,
           13306.932859148297,
@@ -12721,7 +12720,8 @@ window.BENCHMARK_DATA = {
           16050.052309163411,
           16417.62199519231,
           24008.718511962892,
-          13495.644101969401
+          13495.644101969401,
+          14807.947965181791
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -12733,7 +12733,6 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
-          32641,
           32640,
           32641,
           32641,
@@ -12778,6 +12777,7 @@ window.BENCHMARK_DATA = {
           32641,
           32641,
           32640,
+          32641,
           32641,
           32641,
           32641,
@@ -12797,7 +12797,6 @@ window.BENCHMARK_DATA = {
         "label": "TUnitMocks time",
         "unit": "ns",
         "data": [
-          75639.12698567708,
           86622.14016927083,
           75657.47853440505,
           76027.15936686198,
@@ -12846,7 +12845,8 @@ window.BENCHMARK_DATA = {
           98019.01628417968,
           78639.15024507963,
           122684.74027506511,
-          77688.97357647236
+          77688.97357647236,
+          71120.71899414062
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -12858,7 +12858,6 @@ window.BENCHMARK_DATA = {
         "label": "TUnitMocks memory",
         "unit": "b",
         "data": [
-          218305,
           218305,
           218305,
           218305,
@@ -12907,6 +12906,7 @@ window.BENCHMARK_DATA = {
           190017,
           190017,
           190017,
+          190017,
           190017
         ],
         "borderColor": "#FF8C00",
@@ -12922,7 +12922,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq time",
         "unit": "ns",
         "data": [
-          405275.9579752604,
           392443.2664888822,
           522167.39483173075,
           495169.72408854164,
@@ -12971,7 +12970,8 @@ window.BENCHMARK_DATA = {
           657729.3903459822,
           391458.46489257814,
           677947.951139323,
-          524417.7703776042
+          524417.7703776042,
+          355995.0362374442
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -12983,7 +12983,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq memory",
         "unit": "b",
         "data": [
-          836536,
           836449,
           836539,
           724510,
@@ -13032,7 +13031,8 @@ window.BENCHMARK_DATA = {
           836541,
           836536,
           836505,
-          836541
+          836541,
+          836538
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -13047,7 +13047,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute time",
         "unit": "ns",
         "data": [
-          628125.2927433894,
           619487.6341145834,
           836906.9464192708,
           793808.2896158855,
@@ -13096,7 +13095,8 @@ window.BENCHMARK_DATA = {
           992459.353125,
           631907.7918619792,
           1025297.855859375,
-          809123.4910016741
+          809123.4910016741,
+          520405.1383463542
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -13108,7 +13108,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute memory",
         "unit": "b",
         "data": [
-          1139698,
           1139621,
           1139700,
           1139701,
@@ -13157,7 +13156,8 @@ window.BENCHMARK_DATA = {
           1139727,
           1139725,
           1139717,
-          1139726
+          1139726,
+          1139721
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -13172,7 +13172,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy time",
         "unit": "ns",
         "data": [
-          685150.5620442708,
           721244.850016276,
           1014444.5159505209,
           1017170.1244419643,
@@ -13221,7 +13220,8 @@ window.BENCHMARK_DATA = {
           1251718.9457310268,
           706765.6902204241,
           1308147.923549107,
-          925066.5746694711
+          925066.5746694711,
+          672668.6446010044
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -13233,7 +13233,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy memory",
         "unit": "b",
         "data": [
-          2194403,
           2194285,
           2194291,
           2194325,
@@ -13282,7 +13281,8 @@ window.BENCHMARK_DATA = {
           2194291,
           2194322,
           2194291,
-          2194325
+          2194325,
+          2194324
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -13297,12 +13297,6 @@ window.BENCHMARK_DATA = {
   },
   "Indexer (N=1000)": {
     "commits": [
-      {
-        "sha": "9f3969eb62aa2c690158cd958130a0f73bd5408b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 10:26:29 2026 \u002B0100",
-        "message": "feat: enable auto-mocking by default (#1181)"
-      },
       {
         "sha": "74861298c15bb8ed7403f215702f7aa6305935bf",
         "author": "Valentin Breu\u00DF",
@@ -13596,10 +13590,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 15:15:49 2026 \u002B0100",
         "message": "fix: keep the built-in auto-mocking namespaces when the included namespaces are set (#1255)"
+      },
+      {
+        "sha": "97d07233cedea43fb6b6053a88fbf406ced340b2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 15:25:20 2026 \u002B0100",
+        "message": "fix: combine repeated \u0060MockBehavior.Initialize\u003CT\u003E\u0060 calls (#1258)"
       }
     ],
     "labels": [
-      "9f3969eb",
       "74861298",
       "fce95625",
       "d7537aea",
@@ -13648,14 +13647,14 @@ window.BENCHMARK_DATA = {
       "5ced4c12",
       "44038df0",
       "9bd2bb4d",
-      "54934f75"
+      "54934f75",
+      "97d07233"
     ],
     "datasets": [
       {
         "label": "Mockolate time",
         "unit": "ns",
         "data": [
-          80451.81107875278,
           66283.955078125,
           66713.5283578726,
           67037.8599947416,
@@ -13704,7 +13703,8 @@ window.BENCHMARK_DATA = {
           83210.68062046597,
           68302.29503522601,
           81051.30630057199,
-          81634.32702636719
+          81634.32702636719,
+          78701.61028645834
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -13718,7 +13718,6 @@ window.BENCHMARK_DATA = {
         "data": [
           105745,
           105745,
-          105745,
           105744,
           105745,
           105745,
@@ -13748,6 +13747,7 @@ window.BENCHMARK_DATA = {
           105745,
           105744,
           105744,
+          105745,
           105745,
           105745,
           105745,
@@ -13780,7 +13780,6 @@ window.BENCHMARK_DATA = {
         "label": "Imposter time",
         "unit": "ns",
         "data": [
-          48894.648603166854,
           41362.643201555526,
           40404.966857910156,
           42065.50985483023,
@@ -13829,7 +13828,8 @@ window.BENCHMARK_DATA = {
           55890.36443277995,
           44510.394287109375,
           54253.17597743443,
-          51533.60607503255
+          51533.60607503255,
+          50236.93184407552
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -13845,7 +13845,6 @@ window.BENCHMARK_DATA = {
           121101,
           121101,
           121101,
-          121101,
           121097,
           121101,
           121101,
@@ -13869,6 +13868,7 @@ window.BENCHMARK_DATA = {
           121101,
           121101,
           121097,
+          121101,
           121101,
           121101,
           121101,
@@ -13905,7 +13905,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq time",
         "unit": "ns",
         "data": [
-          1303288.3960336538,
           1040800.6883370535,
           1015506.2501302083,
           1085761.3177083333,
@@ -13954,7 +13953,8 @@ window.BENCHMARK_DATA = {
           1378142.0313802084,
           1071333.1921223958,
           1300779.6484375,
-          1366022.21015625
+          1366022.21015625,
+          1403744.3051432292
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -13966,7 +13966,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq memory",
         "unit": "b",
         "data": [
-          936449,
           1048486,
           1048486,
           1048325,
@@ -14015,7 +14014,8 @@ window.BENCHMARK_DATA = {
           1048630,
           1048710,
           936305,
-          1048486
+          1048486,
+          1048326
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -14030,7 +14030,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute time",
         "unit": "ns",
         "data": [
-          1842492.8239583333,
           1330809.494986979,
           1347476.8303385417,
           1414521.4479166667,
@@ -14079,7 +14078,8 @@ window.BENCHMARK_DATA = {
           1947432.3877604166,
           1406545.6666917067,
           1821698.092075893,
-          1835509.6669921875
+          1835509.6669921875,
+          1782552.40234375
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -14091,7 +14091,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute memory",
         "unit": "b",
         "data": [
-          1515860,
           1515860,
           1515916,
           1515916,
@@ -14140,6 +14139,7 @@ window.BENCHMARK_DATA = {
           1515871,
           1515860,
           1515916,
+          1515860,
           1515860
         ],
         "borderColor": "#5E2750",
@@ -14155,7 +14155,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy time",
         "unit": "ns",
         "data": [
-          1628960.2042410714,
           1203511.88046875,
           1184810.1496930805,
           1309559.5394810268,
@@ -14204,7 +14203,8 @@ window.BENCHMARK_DATA = {
           1760875.5378255208,
           1268714.4602864583,
           1760417.2317708333,
-          1731113.9469651442
+          1731113.9469651442,
+          1726539.0289713542
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -14216,7 +14216,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy memory",
         "unit": "b",
         "data": [
-          2221384,
           2221423,
           2221423,
           2221424,
@@ -14265,6 +14264,7 @@ window.BENCHMARK_DATA = {
           2221384,
           2221423,
           2221384,
+          2221384,
           2221384
         ],
         "borderColor": "#4A6FA5",
@@ -14280,7 +14280,6 @@ window.BENCHMARK_DATA = {
         "label": "TUnitMocks time",
         "unit": "ns",
         "data": [
-          175102.82890973773,
           133371.02998046874,
           137502.90717424665,
           133014.33503069196,
@@ -14329,7 +14328,8 @@ window.BENCHMARK_DATA = {
           179886.10621861048,
           141243.57789713543,
           168850.1390625,
-          172774.5024977464
+          172774.5024977464,
+          172239.19526367186
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -14361,7 +14361,6 @@ window.BENCHMARK_DATA = {
           299545,
           299545,
           299545,
-          299545,
           265345,
           265345,
           265345,
@@ -14386,6 +14385,7 @@ window.BENCHMARK_DATA = {
           265345,
           265345,
           265344,
+          265345,
           265345,
           265345,
           265345,
@@ -14405,12 +14405,6 @@ window.BENCHMARK_DATA = {
   },
   "Unconfigured (N=1)": {
     "commits": [
-      {
-        "sha": "9f3969eb62aa2c690158cd958130a0f73bd5408b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 10:26:29 2026 \u002B0100",
-        "message": "feat: enable auto-mocking by default (#1181)"
-      },
       {
         "sha": "74861298c15bb8ed7403f215702f7aa6305935bf",
         "author": "Valentin Breu\u00DF",
@@ -14704,10 +14698,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 15:15:49 2026 \u002B0100",
         "message": "fix: keep the built-in auto-mocking namespaces when the included namespaces are set (#1255)"
+      },
+      {
+        "sha": "97d07233cedea43fb6b6053a88fbf406ced340b2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 15:25:20 2026 \u002B0100",
+        "message": "fix: combine repeated \u0060MockBehavior.Initialize\u003CT\u003E\u0060 calls (#1258)"
       }
     ],
     "labels": [
-      "9f3969eb",
       "74861298",
       "fce95625",
       "d7537aea",
@@ -14756,14 +14755,14 @@ window.BENCHMARK_DATA = {
       "5ced4c12",
       "44038df0",
       "9bd2bb4d",
-      "54934f75"
+      "54934f75",
+      "97d07233"
     ],
     "datasets": [
       {
         "label": "Mockolate time",
         "unit": "ns",
         "data": [
-          432.4709904534476,
           400.6005885442098,
           330.228181997935,
           440.72866713205974,
@@ -14812,7 +14811,8 @@ window.BENCHMARK_DATA = {
           342.9575514426598,
           501.60125269208635,
           343.49197737375897,
-          387.2319450378418
+          387.2319450378418,
+          338.2422478015606
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -14888,7 +14888,6 @@ window.BENCHMARK_DATA = {
         "label": "Imposter time",
         "unit": "ns",
         "data": [
-          251.95477011998494,
           239.6887253352574,
           210.42576818806785,
           285.82578605016073,
@@ -14937,7 +14936,8 @@ window.BENCHMARK_DATA = {
           214.2519307613373,
           278.95670740944996,
           229.7737531344096,
-          221.9833301305771
+          221.9833301305771,
+          217.4900587797165
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -15013,7 +15013,6 @@ window.BENCHMARK_DATA = {
         "label": "TUnitMocks time",
         "unit": "ns",
         "data": [
-          479.0873411382948,
           437.3525138268104,
           439.28882223765055,
           495.7706871032715,
@@ -15062,7 +15061,8 @@ window.BENCHMARK_DATA = {
           296.3438824244908,
           393.5912239074707,
           313.7399919509888,
-          324.4981816291809
+          324.4981816291809,
+          300.0087199608485
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -15094,7 +15094,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
-          1784,
+          1392,
           1392,
           1392,
           1392,
@@ -15138,7 +15138,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq time",
         "unit": "ns",
         "data": [
-          113817.58824869791,
           36845.56299767127,
           69681.69831194196,
           37080.76067645733,
@@ -15187,7 +15186,8 @@ window.BENCHMARK_DATA = {
           69960.29153878348,
           113870.31874302456,
           70399.13832310268,
-          35656.26694161551
+          35656.26694161551,
+          70113.79208608773
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -15199,7 +15199,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq memory",
         "unit": "b",
         "data": [
-          10030,
           10009,
           10030,
           10009,
@@ -15248,7 +15247,8 @@ window.BENCHMARK_DATA = {
           10030,
           10030,
           10030,
-          10009
+          10009,
+          10173
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -15263,7 +15263,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute time",
         "unit": "ns",
         "data": [
-          7532.352806091309,
           5270.332358296712,
           5255.272340502058,
           5675.779349772135,
@@ -15312,7 +15311,8 @@ window.BENCHMARK_DATA = {
           5239.363775400015,
           7996.878354899089,
           5386.197914632162,
-          5450.81485748291
+          5450.81485748291,
+          5464.234004974365
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -15332,7 +15332,6 @@ window.BENCHMARK_DATA = {
           10248,
           10248,
           10248,
-          10248,
           10416,
           10248,
           10248,
@@ -15368,6 +15367,7 @@ window.BENCHMARK_DATA = {
           10248,
           10248,
           10416,
+          10248,
           10248,
           10248,
           10248,
@@ -15388,7 +15388,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy time",
         "unit": "ns",
         "data": [
-          7312.5826075236,
           4786.295641581218,
           4995.461152212961,
           5127.4884913126625,
@@ -15437,7 +15436,8 @@ window.BENCHMARK_DATA = {
           4934.68613243103,
           7723.996307373047,
           5336.216515096029,
-          4702.581474812826
+          4702.581474812826,
+          5271.1308451334635
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -15449,7 +15449,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy memory",
         "unit": "b",
         "data": [
-          11854,
           11848,
           11854,
           11848,
@@ -15498,7 +15497,8 @@ window.BENCHMARK_DATA = {
           11854,
           11854,
           11854,
-          11848
+          11848,
+          11854
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -15513,12 +15513,6 @@ window.BENCHMARK_DATA = {
   },
   "Unconfigured (N=10)": {
     "commits": [
-      {
-        "sha": "9f3969eb62aa2c690158cd958130a0f73bd5408b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 10:26:29 2026 \u002B0100",
-        "message": "feat: enable auto-mocking by default (#1181)"
-      },
       {
         "sha": "74861298c15bb8ed7403f215702f7aa6305935bf",
         "author": "Valentin Breu\u00DF",
@@ -15812,10 +15806,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 15:15:49 2026 \u002B0100",
         "message": "fix: keep the built-in auto-mocking namespaces when the included namespaces are set (#1255)"
+      },
+      {
+        "sha": "97d07233cedea43fb6b6053a88fbf406ced340b2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 15:25:20 2026 \u002B0100",
+        "message": "fix: combine repeated \u0060MockBehavior.Initialize\u003CT\u003E\u0060 calls (#1258)"
       }
     ],
     "labels": [
-      "9f3969eb",
       "74861298",
       "fce95625",
       "d7537aea",
@@ -15864,14 +15863,14 @@ window.BENCHMARK_DATA = {
       "5ced4c12",
       "44038df0",
       "9bd2bb4d",
-      "54934f75"
+      "54934f75",
+      "97d07233"
     ],
     "datasets": [
       {
         "label": "Mockolate time",
         "unit": "ns",
         "data": [
-          1531.0293430600848,
           1421.6831957499187,
           1223.6609050750733,
           1520.7966093699138,
@@ -15920,7 +15919,8 @@ window.BENCHMARK_DATA = {
           1243.9314677374703,
           1623.6941612243652,
           1292.1466503779093,
-          1394.4932092030842
+          1394.4932092030842,
+          1250.0087743123372
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -15996,7 +15996,6 @@ window.BENCHMARK_DATA = {
         "label": "Imposter time",
         "unit": "ns",
         "data": [
-          939.7881310780843,
           877.4999104817708,
           783.629981654031,
           938.8536539713542,
@@ -16045,7 +16044,8 @@ window.BENCHMARK_DATA = {
           794.0803897721427,
           967.0030750274658,
           853.2350068410237,
-          837.7595553716023
+          837.7595553716023,
+          803.0324390411376
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -16121,7 +16121,6 @@ window.BENCHMARK_DATA = {
         "label": "TUnitMocks time",
         "unit": "ns",
         "data": [
-          3016.510075632731,
           2852.0077763875324,
           2379.318259312556,
           3047.5892707824705,
@@ -16170,7 +16169,8 @@ window.BENCHMARK_DATA = {
           2685.3231060321514,
           3343.3252634684245,
           2696.086722056071,
-          2640.1009419759116
+          2640.1009419759116,
+          2642.942282040914
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -16202,7 +16202,7 @@ window.BENCHMARK_DATA = {
           8600,
           8600,
           8600,
-          8600,
+          8328,
           8328,
           8328,
           8328,
@@ -16246,7 +16246,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq time",
         "unit": "ns",
         "data": [
-          128583.28011067708,
           52169.30924886068,
           81400.41131591797,
           54049.49567522322,
@@ -16295,7 +16294,8 @@ window.BENCHMARK_DATA = {
           81827.55775553385,
           129203.15779622395,
           83832.53022112165,
-          51094.399509974886
+          51094.399509974886,
+          82319.09378487723
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -16307,7 +16307,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq memory",
         "unit": "b",
         "data": [
-          25115,
           25108,
           25114,
           25108,
@@ -16356,7 +16355,8 @@ window.BENCHMARK_DATA = {
           25114,
           25115,
           25114,
-          25108
+          25108,
+          25258
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -16371,7 +16371,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute time",
         "unit": "ns",
         "data": [
-          23356.99835611979,
           15068.798927815755,
           16466.20357337365,
           15730.521188589242,
@@ -16420,7 +16419,8 @@ window.BENCHMARK_DATA = {
           15926.918902587891,
           25542.043518066406,
           17366.287752278648,
-          14496.790536063058
+          14496.790536063058,
+          17283.567215983072
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -16432,7 +16432,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute memory",
         "unit": "b",
         "data": [
-          23481,
           23480,
           23481,
           23480,
@@ -16481,7 +16480,8 @@ window.BENCHMARK_DATA = {
           23481,
           25497,
           23481,
-          23480
+          23480,
+          23481
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -16496,7 +16496,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy time",
         "unit": "ns",
         "data": [
-          27137.279796055383,
           18592.033767700195,
           19386.391111101424,
           21710.91930135091,
@@ -16545,7 +16544,8 @@ window.BENCHMARK_DATA = {
           19535.833696637834,
           27775.07677968343,
           22054.896429879325,
-          18138.08744376046
+          18138.08744376046,
+          20182.42479764498
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -16557,7 +16557,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy memory",
         "unit": "b",
         "data": [
-          55216,
           55213,
           55216,
           55213,
@@ -16606,7 +16605,8 @@ window.BENCHMARK_DATA = {
           55216,
           55216,
           55216,
-          55213
+          55213,
+          55216
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -16621,12 +16621,6 @@ window.BENCHMARK_DATA = {
   },
   "Unconfigured (N=1000)": {
     "commits": [
-      {
-        "sha": "9f3969eb62aa2c690158cd958130a0f73bd5408b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 10:26:29 2026 \u002B0100",
-        "message": "feat: enable auto-mocking by default (#1181)"
-      },
       {
         "sha": "74861298c15bb8ed7403f215702f7aa6305935bf",
         "author": "Valentin Breu\u00DF",
@@ -16920,10 +16914,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 15:15:49 2026 \u002B0100",
         "message": "fix: keep the built-in auto-mocking namespaces when the included namespaces are set (#1255)"
+      },
+      {
+        "sha": "97d07233cedea43fb6b6053a88fbf406ced340b2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 15:25:20 2026 \u002B0100",
+        "message": "fix: combine repeated \u0060MockBehavior.Initialize\u003CT\u003E\u0060 calls (#1258)"
       }
     ],
     "labels": [
-      "9f3969eb",
       "74861298",
       "fce95625",
       "d7537aea",
@@ -16972,14 +16971,14 @@ window.BENCHMARK_DATA = {
       "5ced4c12",
       "44038df0",
       "9bd2bb4d",
-      "54934f75"
+      "54934f75",
+      "97d07233"
     ],
     "datasets": [
       {
         "label": "Mockolate time",
         "unit": "ns",
         "data": [
-          121667.74758676383,
           113176.34285191128,
           96641.0470296224,
           121406.6884765625,
@@ -17028,7 +17027,8 @@ window.BENCHMARK_DATA = {
           97609.89688546317,
           122855.05207707331,
           100842.47284342448,
-          106084.83623395648
+          106084.83623395648,
+          97889.65588378906
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -17057,7 +17057,6 @@ window.BENCHMARK_DATA = {
           273321,
           273321,
           273321,
-          273321,
           273320,
           273320,
           273321,
@@ -17069,6 +17068,7 @@ window.BENCHMARK_DATA = {
           273320,
           273321,
           273320,
+          273321,
           273321,
           273321,
           273321,
@@ -17104,7 +17104,6 @@ window.BENCHMARK_DATA = {
         "label": "Imposter time",
         "unit": "ns",
         "data": [
-          78601.93987630209,
           68992.35771484375,
           64350.764868164064,
           77382.91875,
@@ -17153,7 +17152,8 @@ window.BENCHMARK_DATA = {
           65830.79465157645,
           78681.0799235026,
           73121.04381510416,
-          67940.11433105469
+          67940.11433105469,
+          66492.05366210938
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -17165,7 +17165,6 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
-          208883,
           208881,
           208883,
           208881,
@@ -17214,7 +17213,8 @@ window.BENCHMARK_DATA = {
           208883,
           208883,
           208883,
-          208881
+          208881,
+          208883
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -17229,7 +17229,6 @@ window.BENCHMARK_DATA = {
         "label": "TUnitMocks time",
         "unit": "ns",
         "data": [
-          570063.6490885416,
           243545.71303710938,
           224706.10346679686,
           273009.8287109375,
@@ -17278,7 +17277,8 @@ window.BENCHMARK_DATA = {
           263806.75,
           307493.4302734375,
           253659.61878255208,
-          232775.16580636162
+          232775.16580636162,
+          242313.1728690011
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -17290,7 +17290,6 @@ window.BENCHMARK_DATA = {
         "label": "TUnitMocks memory",
         "unit": "b",
         "data": [
-          707725,
           707721,
           707721,
           707722,
@@ -17339,7 +17338,8 @@ window.BENCHMARK_DATA = {
           637530,
           637530,
           637530,
-          637530
+          637530,
+          637529
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -17354,7 +17354,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq time",
         "unit": "ns",
         "data": [
-          1514214.7961774555,
           970414.0102864583,
           1159014.856640625,
           1038447.193359375,
@@ -17403,7 +17402,8 @@ window.BENCHMARK_DATA = {
           1188270.0891276042,
           1573501.1796875,
           1249714.8174479166,
-          959692.2740885416
+          959692.2740885416,
+          1178952.11328125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -17415,7 +17415,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq memory",
         "unit": "b",
         "data": [
-          1692678,
           1692560,
           1692675,
           1692567,
@@ -17464,7 +17463,8 @@ window.BENCHMARK_DATA = {
           1692680,
           1692680,
           1692672,
-          1692567
+          1692567,
+          1692824
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -17479,7 +17479,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute time",
         "unit": "ns",
         "data": [
-          1703187.5724051339,
           983792.4572916667,
           1267084.97265625,
           1079600.1944754464,
@@ -17528,7 +17527,8 @@ window.BENCHMARK_DATA = {
           1189048.8688802083,
           1881006.000751202,
           1337611.5958333334,
-          1125297.1549479167
+          1125297.1549479167,
+          1345508.24296875
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -17540,7 +17540,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute memory",
         "unit": "b",
         "data": [
-          1468916,
           1468807,
           1468915,
           1468807,
@@ -17589,7 +17588,8 @@ window.BENCHMARK_DATA = {
           1468913,
           1692727,
           1468914,
-          1468807
+          1468807,
+          1468915
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -17604,7 +17604,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy time",
         "unit": "ns",
         "data": [
-          2734631.4424479166,
           1851129.2313802084,
           2096403.6828125,
           2369302.197135417,
@@ -17653,7 +17652,8 @@ window.BENCHMARK_DATA = {
           2174279.6786458334,
           2912754.4135416667,
           2335051.96875,
-          2093352.02890625
+          2093352.02890625,
+          2203415.853125
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -17665,7 +17665,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy memory",
         "unit": "b",
         "data": [
-          4803387,
           4803180,
           4803387,
           4803187,
@@ -17714,7 +17713,8 @@ window.BENCHMARK_DATA = {
           4803387,
           4803387,
           4803377,
-          4803191
+          4803191,
+          4803384
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -17729,12 +17729,6 @@ window.BENCHMARK_DATA = {
   },
   "Async (N=1)": {
     "commits": [
-      {
-        "sha": "9f3969eb62aa2c690158cd958130a0f73bd5408b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 10:26:29 2026 \u002B0100",
-        "message": "feat: enable auto-mocking by default (#1181)"
-      },
       {
         "sha": "74861298c15bb8ed7403f215702f7aa6305935bf",
         "author": "Valentin Breu\u00DF",
@@ -18028,10 +18022,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 15:15:49 2026 \u002B0100",
         "message": "fix: keep the built-in auto-mocking namespaces when the included namespaces are set (#1255)"
+      },
+      {
+        "sha": "97d07233cedea43fb6b6053a88fbf406ced340b2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 15:25:20 2026 \u002B0100",
+        "message": "fix: combine repeated \u0060MockBehavior.Initialize\u003CT\u003E\u0060 calls (#1258)"
       }
     ],
     "labels": [
-      "9f3969eb",
       "74861298",
       "fce95625",
       "d7537aea",
@@ -18080,14 +18079,14 @@ window.BENCHMARK_DATA = {
       "5ced4c12",
       "44038df0",
       "9bd2bb4d",
-      "54934f75"
+      "54934f75",
+      "97d07233"
     ],
     "datasets": [
       {
         "label": "Mockolate time",
         "unit": "ns",
         "data": [
-          266.5744208017985,
           280.5313134988149,
           243.20984623982355,
           319.45909150441486,
@@ -18136,7 +18135,8 @@ window.BENCHMARK_DATA = {
           378.4413247426351,
           308.60062414805094,
           280.45960966746014,
-          377.07543630599974
+          377.07543630599974,
+          176.90367914835613
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -18212,7 +18212,6 @@ window.BENCHMARK_DATA = {
         "label": "Imposter time",
         "unit": "ns",
         "data": [
-          338.0708923706642,
           405.5304377760206,
           339.1447861353556,
           405.8816846211751,
@@ -18261,7 +18260,8 @@ window.BENCHMARK_DATA = {
           505.39745095570885,
           391.2517778532846,
           357.2755623817444,
-          496.3867378968459
+          496.3867378968459,
+          252.41249106725056
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -18337,7 +18337,6 @@ window.BENCHMARK_DATA = {
         "label": "TUnitMocks time",
         "unit": "ns",
         "data": [
-          642.1213952473232,
           734.2058249155681,
           623.9696495691935,
           804.9013333687416,
@@ -18386,7 +18385,8 @@ window.BENCHMARK_DATA = {
           702.4195707184928,
           556.519418557485,
           495.3093359629313,
-          695.8369172641209
+          695.8369172641209,
+          364.3934200922648
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -18418,7 +18418,7 @@ window.BENCHMARK_DATA = {
           2632,
           2632,
           2632,
-          2632,
+          1896,
           1896,
           1896,
           1896,
@@ -18462,7 +18462,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq time",
         "unit": "ns",
         "data": [
-          205381.94712611608,
           204424.1109049479,
           204529.548828125,
           330617.9102376302,
@@ -18511,7 +18510,8 @@ window.BENCHMARK_DATA = {
           142474.87245396205,
           117293.04321289062,
           220109.5092122396,
-          140474.61499023438
+          140474.61499023438,
+          94525.75142415364
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -18523,7 +18523,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq memory",
         "unit": "b",
         "data": [
-          23302,
           23302,
           23302,
           23282,
@@ -18572,7 +18571,8 @@ window.BENCHMARK_DATA = {
           23358,
           23307,
           23526,
-          23390
+          23390,
+          23313
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -18587,7 +18587,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute time",
         "unit": "ns",
         "data": [
-          11247.45825398763,
           11529.139251708984,
           10899.400809151786,
           16180.034958902996,
@@ -18636,7 +18635,8 @@ window.BENCHMARK_DATA = {
           13493.8029491718,
           10712.173217773438,
           11603.19506225586,
-          13464.691884722028
+          13464.691884722028,
+          7588.659018380301
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -18648,7 +18648,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute memory",
         "unit": "b",
         "data": [
-          19553,
           19553,
           19553,
           19742,
@@ -18697,7 +18696,8 @@ window.BENCHMARK_DATA = {
           19515,
           19515,
           19741,
-          19515
+          19515,
+          19853
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -18712,7 +18712,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy time",
         "unit": "ns",
         "data": [
-          7870.523303440639,
           8070.902549235026,
           7739.406083170573,
           11325.31421101888,
@@ -18761,7 +18760,8 @@ window.BENCHMARK_DATA = {
           8904.785763331822,
           6740.109778340658,
           7745.114501953125,
-          8705.350001743862
+          8705.350001743862,
+          5268.715725199381
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -18773,7 +18773,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy memory",
         "unit": "b",
         "data": [
-          14332,
           14332,
           14332,
           14332,
@@ -18822,7 +18821,8 @@ window.BENCHMARK_DATA = {
           14324,
           14325,
           14332,
-          14324
+          14324,
+          14332
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -18837,12 +18837,6 @@ window.BENCHMARK_DATA = {
   },
   "Async (N=10)": {
     "commits": [
-      {
-        "sha": "9f3969eb62aa2c690158cd958130a0f73bd5408b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 10:26:29 2026 \u002B0100",
-        "message": "feat: enable auto-mocking by default (#1181)"
-      },
       {
         "sha": "74861298c15bb8ed7403f215702f7aa6305935bf",
         "author": "Valentin Breu\u00DF",
@@ -19136,10 +19130,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 15:15:49 2026 \u002B0100",
         "message": "fix: keep the built-in auto-mocking namespaces when the included namespaces are set (#1255)"
+      },
+      {
+        "sha": "97d07233cedea43fb6b6053a88fbf406ced340b2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 15:25:20 2026 \u002B0100",
+        "message": "fix: combine repeated \u0060MockBehavior.Initialize\u003CT\u003E\u0060 calls (#1258)"
       }
     ],
     "labels": [
-      "9f3969eb",
       "74861298",
       "fce95625",
       "d7537aea",
@@ -19188,14 +19187,14 @@ window.BENCHMARK_DATA = {
       "5ced4c12",
       "44038df0",
       "9bd2bb4d",
-      "54934f75"
+      "54934f75",
+      "97d07233"
     ],
     "datasets": [
       {
         "label": "Mockolate time",
         "unit": "ns",
         "data": [
-          1240.0800476074219,
           1273.918275197347,
           1194.0978382655553,
           1533.5947184244792,
@@ -19244,7 +19243,8 @@ window.BENCHMARK_DATA = {
           1600.551956312997,
           1236.7240865071615,
           1249.5643816630045,
-          1585.7420113881428
+          1585.7420113881428,
+          891.010432096628
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -19320,7 +19320,6 @@ window.BENCHMARK_DATA = {
         "label": "Imposter time",
         "unit": "ns",
         "data": [
-          1157.38456930433,
           1234.6268269675118,
           1123.9837703704834,
           1396.7444624219622,
@@ -19369,7 +19368,8 @@ window.BENCHMARK_DATA = {
           1553.4312032063801,
           1126.1911245492788,
           1174.4583886464436,
-          1538.1547955733079
+          1538.1547955733079,
+          854.1510641733805
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -19445,7 +19445,6 @@ window.BENCHMARK_DATA = {
         "label": "TUnitMocks time",
         "unit": "ns",
         "data": [
-          3412.760576793126,
           3730.313722229004,
           3376.042037691389,
           4098.031973702567,
@@ -19494,7 +19493,8 @@ window.BENCHMARK_DATA = {
           4354.77657623291,
           3286.861033630371,
           3705.0675725301107,
-          4403.826605478923
+          4403.826605478923,
+          2417.5656611124673
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -19526,7 +19526,7 @@ window.BENCHMARK_DATA = {
           9440,
           9440,
           9440,
-          9440,
+          8528,
           8528,
           8528,
           8528,
@@ -19570,7 +19570,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq time",
         "unit": "ns",
         "data": [
-          240569.0895345052,
           241692.81920572917,
           237086.18004557292,
           367245.5663085937,
@@ -19619,7 +19618,8 @@ window.BENCHMARK_DATA = {
           187453.4550606864,
           144728.53986002604,
           242442.255405971,
-          186323.28499930244
+          186323.28499930244,
+          111850.80497233073
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -19631,7 +19631,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq memory",
         "unit": "b",
         "data": [
-          41153,
           41153,
           41153,
           41155,
@@ -19680,7 +19679,8 @@ window.BENCHMARK_DATA = {
           41259,
           41139,
           41377,
-          41291
+          41291,
+          41152
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -19695,7 +19695,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute time",
         "unit": "ns",
         "data": [
-          20808.343178885323,
           19645.606565348306,
           19740.452837262834,
           29686.363845825195,
@@ -19744,7 +19743,8 @@ window.BENCHMARK_DATA = {
           23292.366768973214,
           17819.902071439305,
           21908.163545880998,
-          23983.45871625628
+          23983.45871625628,
+          14592.051245117187
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -19756,7 +19756,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute memory",
         "unit": "b",
         "data": [
-          30101,
           30101,
           30101,
           32328,
@@ -19805,7 +19804,8 @@ window.BENCHMARK_DATA = {
           30082,
           30082,
           32328,
-          30082
+          30082,
+          31439
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -19820,7 +19820,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy time",
         "unit": "ns",
         "data": [
-          32314.387625558036,
           32452.20506998698,
           29790.481478177586,
           43216.08602469308,
@@ -19869,7 +19868,8 @@ window.BENCHMARK_DATA = {
           36815.363065279445,
           26858.406349690755,
           31673.135502115885,
-          35757.84776814779
+          35757.84776814779,
+          21834.116518147788
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -19881,7 +19881,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy memory",
         "unit": "b",
         "data": [
-          60496,
           60496,
           60496,
           60496,
@@ -19930,7 +19929,8 @@ window.BENCHMARK_DATA = {
           60493,
           60493,
           60496,
-          60493
+          60493,
+          60496
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -19945,12 +19945,6 @@ window.BENCHMARK_DATA = {
   },
   "Async (N=1000)": {
     "commits": [
-      {
-        "sha": "9f3969eb62aa2c690158cd958130a0f73bd5408b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 10:26:29 2026 \u002B0100",
-        "message": "feat: enable auto-mocking by default (#1181)"
-      },
       {
         "sha": "74861298c15bb8ed7403f215702f7aa6305935bf",
         "author": "Valentin Breu\u00DF",
@@ -20244,10 +20238,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 15:15:49 2026 \u002B0100",
         "message": "fix: keep the built-in auto-mocking namespaces when the included namespaces are set (#1255)"
+      },
+      {
+        "sha": "97d07233cedea43fb6b6053a88fbf406ced340b2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 15:25:20 2026 \u002B0100",
+        "message": "fix: combine repeated \u0060MockBehavior.Initialize\u003CT\u003E\u0060 calls (#1258)"
       }
     ],
     "labels": [
-      "9f3969eb",
       "74861298",
       "fce95625",
       "d7537aea",
@@ -20296,14 +20295,14 @@ window.BENCHMARK_DATA = {
       "5ced4c12",
       "44038df0",
       "9bd2bb4d",
-      "54934f75"
+      "54934f75",
+      "97d07233"
     ],
     "datasets": [
       {
         "label": "Mockolate time",
         "unit": "ns",
         "data": [
-          128801.03676757813,
           110101.3972249349,
           107590.20430501302,
           132037.89934895834,
@@ -20352,7 +20351,8 @@ window.BENCHMARK_DATA = {
           141130.63505859376,
           106055.90675455729,
           107976.58895670573,
-          139063.45205453725
+          139063.45205453725,
+          79308.4091796875
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -20364,7 +20364,6 @@ window.BENCHMARK_DATA = {
         "label": "Mockolate memory",
         "unit": "b",
         "data": [
-          224809,
           224808,
           224809,
           224809,
@@ -20397,6 +20396,7 @@ window.BENCHMARK_DATA = {
           224809,
           224809,
           224808,
+          224809,
           224809,
           224809,
           224809,
@@ -20428,7 +20428,6 @@ window.BENCHMARK_DATA = {
         "label": "Imposter time",
         "unit": "ns",
         "data": [
-          107926.3125813802,
           95442.20406087239,
           88322.79466145833,
           109335.01416015625,
@@ -20477,7 +20476,8 @@ window.BENCHMARK_DATA = {
           120670.73866373698,
           92221.09261067708,
           92588.21700032552,
-          119578.31272536058
+          119578.31272536058,
+          68414.57692871094
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -20489,7 +20489,6 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
-          209409,
           209408,
           209409,
           209409,
@@ -20538,6 +20537,7 @@ window.BENCHMARK_DATA = {
           209409,
           209409,
           209408,
+          209409,
           209409
         ],
         "borderColor": "#E84393",
@@ -20553,7 +20553,6 @@ window.BENCHMARK_DATA = {
         "label": "TUnitMocks time",
         "unit": "ns",
         "data": [
-          291984.912109375,
           313961.61139322916,
           296751.0657552083,
           349892.3185471755,
@@ -20602,7 +20601,8 @@ window.BENCHMARK_DATA = {
           377703.0087890625,
           288211.03922526044,
           311504.0423177083,
-          375098.01875
+          375098.01875,
+          215640.94943033854
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -20614,7 +20614,6 @@ window.BENCHMARK_DATA = {
         "label": "TUnitMocks memory",
         "unit": "b",
         "data": [
-          653538,
           653538,
           653538,
           653538,
@@ -20663,7 +20662,8 @@ window.BENCHMARK_DATA = {
           569234,
           569234,
           569234,
-          569234
+          569234,
+          569233
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -20678,7 +20678,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq time",
         "unit": "ns",
         "data": [
-          3198452.0987723214,
           3163946.3953683036,
           3197645.706770833,
           4125214.6063701925,
@@ -20727,7 +20726,8 @@ window.BENCHMARK_DATA = {
           3179491.660481771,
           2471524.7901141825,
           3176567.2963541667,
-          3096174.0393415177
+          3096174.0393415177,
+          2130043.521875
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -20739,7 +20739,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq memory",
         "unit": "b",
         "data": [
-          1936403,
           1936410,
           1936410,
           1936429,
@@ -20788,7 +20787,8 @@ window.BENCHMARK_DATA = {
           1936232,
           1936120,
           1936630,
-          1936264
+          1936264,
+          1936405
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -20803,7 +20803,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute time",
         "unit": "ns",
         "data": [
-          960766.5395833333,
           894718.0883463542,
           900014.420061384,
           1405488.2665364584,
@@ -20852,7 +20851,8 @@ window.BENCHMARK_DATA = {
           986660.889453125,
           785336.2113932292,
           1082019.2407552083,
-          1039705.6666165865
+          1039705.6666165865,
+          732070.7533365885
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -20864,7 +20864,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute memory",
         "unit": "b",
         "data": [
-          1119052,
           1119114,
           1119115,
           1343692,
@@ -20913,7 +20912,8 @@ window.BENCHMARK_DATA = {
           1117075,
           1117064,
           1343692,
-          1117076
+          1117076,
+          1231592
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -20928,7 +20928,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy time",
         "unit": "ns",
         "data": [
-          3101200.9891183036,
           3032233.1984375,
           3096770.9908854165,
           4007966.8213541666,
@@ -20977,7 +20976,8 @@ window.BENCHMARK_DATA = {
           3542403.57890625,
           2940564.208203125,
           3102193.35625,
-          3393041.2817708333
+          3393041.2817708333,
+          2235012.90234375
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -20989,7 +20989,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy memory",
         "unit": "b",
         "data": [
-          5051806,
           5051810,
           5051810,
           5052257,
@@ -21038,7 +21037,8 @@ window.BENCHMARK_DATA = {
           5051646,
           5051646,
           5051804,
-          5051645
+          5051645,
+          5051808
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -21053,12 +21053,6 @@ window.BENCHMARK_DATA = {
   },
   "Sequence": {
     "commits": [
-      {
-        "sha": "9f3969eb62aa2c690158cd958130a0f73bd5408b",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sat Nov 28 10:26:29 2026 \u002B0100",
-        "message": "feat: enable auto-mocking by default (#1181)"
-      },
       {
         "sha": "74861298c15bb8ed7403f215702f7aa6305935bf",
         "author": "Valentin Breu\u00DF",
@@ -21352,10 +21346,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 15:15:49 2026 \u002B0100",
         "message": "fix: keep the built-in auto-mocking namespaces when the included namespaces are set (#1255)"
+      },
+      {
+        "sha": "97d07233cedea43fb6b6053a88fbf406ced340b2",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 15:25:20 2026 \u002B0100",
+        "message": "fix: combine repeated \u0060MockBehavior.Initialize\u003CT\u003E\u0060 calls (#1258)"
       }
     ],
     "labels": [
-      "9f3969eb",
       "74861298",
       "fce95625",
       "d7537aea",
@@ -21404,14 +21403,14 @@ window.BENCHMARK_DATA = {
       "5ced4c12",
       "44038df0",
       "9bd2bb4d",
-      "54934f75"
+      "54934f75",
+      "97d07233"
     ],
     "datasets": [
       {
         "label": "Mockolate time",
         "unit": "ns",
         "data": [
-          2739.3354031699046,
           2775.4213368552073,
           3344.7128046475923,
           2734.090578519381,
@@ -21460,7 +21459,8 @@ window.BENCHMARK_DATA = {
           3464.19478225708,
           3496.8148068019323,
           3746.6444646199543,
-          3476.875760738666
+          3476.875760738666,
+          1966.5011152539935
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -21536,7 +21536,6 @@ window.BENCHMARK_DATA = {
         "label": "Imposter time",
         "unit": "ns",
         "data": [
-          2201.4083788735525,
           2345.31245803833,
           3058.2184953053793,
           2466.7073983412524,
@@ -21585,7 +21584,8 @@ window.BENCHMARK_DATA = {
           3145.2652285257977,
           3254.99800153879,
           3129.5762731111968,
-          3121.8862184377817
+          3121.8862184377817,
+          1829.0206172943115
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -21661,7 +21661,6 @@ window.BENCHMARK_DATA = {
         "label": "TUnitMocks time",
         "unit": "ns",
         "data": [
-          2690.8053972880048,
           2757.0661308288572,
           3525.7715270996096,
           2906.7561880258413,
@@ -21710,7 +21709,8 @@ window.BENCHMARK_DATA = {
           3571.9331390380858,
           3545.314667020525,
           3592.8965705871583,
-          3670.9055885314942
+          3670.9055885314942,
+          1990.7276761372884
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -21742,7 +21742,7 @@ window.BENCHMARK_DATA = {
           2912,
           2912,
           2912,
-          2912,
+          2640,
           2640,
           2640,
           2640,
@@ -21786,7 +21786,6 @@ window.BENCHMARK_DATA = {
         "label": "Moq time",
         "unit": "ns",
         "data": [
-          9583.760178629558,
           10083.61986694336,
           14690.284166463216,
           10273.704707554409,
@@ -21835,7 +21834,8 @@ window.BENCHMARK_DATA = {
           14394.991840907505,
           14530.858499145508,
           13021.563331604004,
-          14479.411386108399
+          14479.411386108399,
+          7598.255724225725
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -21872,7 +21872,6 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11048,
-          11048,
           11049,
           11048,
           11048,
@@ -21883,6 +21882,7 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11049,
+          11048,
           11048,
           11048,
           11048,
@@ -21911,7 +21911,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute time",
         "unit": "ns",
         "data": [
-          8724.479136657716,
           9025.305594811072,
           12118.441037859235,
           9179.391792297363,
@@ -21960,7 +21959,8 @@ window.BENCHMARK_DATA = {
           13066.47154017857,
           12809.140910557338,
           11759.686647542318,
-          12567.52140221229
+          12567.52140221229,
+          6424.965014321463
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -21972,7 +21972,6 @@ window.BENCHMARK_DATA = {
         "label": "NSubstitute memory",
         "unit": "b",
         "data": [
-          14632,
           14632,
           14633,
           14633,
@@ -22021,7 +22020,8 @@ window.BENCHMARK_DATA = {
           14633,
           15025,
           14632,
-          14632
+          14632,
+          14633
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -22036,7 +22036,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy time",
         "unit": "ns",
         "data": [
-          8992.822021484375,
           9327.104123942057,
           12861.268006388347,
           9574.303680928548,
@@ -22085,7 +22084,8 @@ window.BENCHMARK_DATA = {
           13402.788432820638,
           13556.20629272461,
           12073.128945486886,
-          13518.856652832032
+          13518.856652832032,
+          6950.478100912912
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -22097,7 +22097,6 @@ window.BENCHMARK_DATA = {
         "label": "FakeItEasy memory",
         "unit": "b",
         "data": [
-          14614,
           14614,
           14620,
           14620,
@@ -22146,7 +22145,8 @@ window.BENCHMARK_DATA = {
           14620,
           14620,
           14614,
-          14608
+          14608,
+          14620
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
