@@ -332,6 +332,78 @@ public sealed partial class ConstructorDependencyTests
 	}
 
 	[Test]
+	public async Task CreateMock_WithInternalConstructor_ShouldFillIt()
+	{
+		ConstructorDependencyInternal sut = ConstructorDependencyInternal.CreateMock();
+
+		await That(sut.Dependency).IsSameAs(sut.Mock.ConstructorArgument<IConstructorDependency>());
+	}
+
+	[Test]
+	public async Task CreateMock_WithPrivateConstructorWithMoreParameters_ShouldFillTheAccessibleOne()
+	{
+		ConstructorDependencyPrivate sut = ConstructorDependencyPrivate.CreateMock();
+
+		await That(sut.Dependency).IsSameAs(sut.Mock.ConstructorArgument<IConstructorDependency>());
+		await That(sut.Other).IsNull();
+	}
+
+	[Test]
+	public async Task CreateMock_WithActivatorUtilitiesConstructor_ShouldFillIt()
+	{
+		ConstructorDependencyActivatorUtilities sut = ConstructorDependencyActivatorUtilities.CreateMock();
+
+		await That(sut.Dependency).IsSameAs(sut.Mock.ConstructorArgument<IConstructorDependency>());
+		await That(sut.Other).IsNull();
+	}
+
+	[Test]
+	public async Task CreateMock_WithActivatorUtilitiesConstructorAndParameterlessConstructor_ShouldFillTheMarkedOne()
+	{
+		ConstructorDependencyActivatorUtilitiesOverParameterless sut =
+			ConstructorDependencyActivatorUtilitiesOverParameterless.CreateMock();
+
+		await That(sut.Dependency).IsNotNull();
+		await That(sut.Dependency).IsSameAs(sut.Mock.ConstructorArgument<IConstructorDependency>());
+	}
+
+	[Test]
+	public async Task Implementing_WithActivatorUtilitiesConstructorAfterAMatchingConstructor_ShouldCallTheMarkedOneAgain()
+	{
+		ConstructorDependencyActivatorUtilitiesAfterObject sut =
+			ConstructorDependencyActivatorUtilitiesAfterObject.CreateMock();
+
+		ConstructorDependencyActivatorUtilitiesAfterObject extended = ConstructorDependencyActivatorUtilitiesAfterObject
+			.CreateMock().Implementing<IConstructorOtherDependency>();
+
+		await That(sut.Kind).IsEqualTo("marked");
+		await That(extended.Kind).IsEqualTo("marked");
+	}
+
+	[Test]
+	public async Task Implementing_WithActivatorUtilitiesConstructorAfterAnOptionalConstructor_ShouldCallTheMarkedOneAgain()
+	{
+		ConstructorDependencyActivatorUtilitiesAfterOptional sut =
+			ConstructorDependencyActivatorUtilitiesAfterOptional.CreateMock();
+
+		ConstructorDependencyActivatorUtilitiesAfterOptional extended = ConstructorDependencyActivatorUtilitiesAfterOptional
+			.CreateMock().Implementing<IConstructorOtherDependency>();
+
+		await That(sut.Kind).IsEqualTo("marked");
+		await That(extended.Kind).IsEqualTo("marked");
+	}
+
+	[Test]
+	public async Task CreateMock_WithOutParameterAndActivatorUtilitiesConstructor_ShouldCallIt()
+	{
+		ConstructorDependencySealedActivatorUtilities sut =
+			ConstructorDependencySealedActivatorUtilities.CreateMock(out ConstructorArguments arguments);
+
+		await That(sut.Other).IsSameAs(arguments.Get<IConstructorOtherDependency>());
+		await That(sut.Dependency).IsNull();
+	}
+
+	[Test]
 	public async Task CreateMock_WithAbstractClass_ShouldFillTheConstructor()
 	{
 		ConstructorDependencyAbstract sut = ConstructorDependencyAbstract.CreateMock();

@@ -1,5 +1,6 @@
 using System.Linq;
 using Microsoft.CodeAnalysis;
+using Mockolate.SourceGenerators.Internals;
 
 namespace Mockolate.Analyzers;
 
@@ -61,33 +62,31 @@ internal static class ConstructorRules
 	}
 
 	private static string? GetConstructorReason(INamedTypeSymbol type, Compilation compilation)
-	{
-		IMethodSymbol[] constructors = GetUsableConstructors(type, compilation);
-		return constructors.Length == 0 ||
-		       (constructors.Length > 1 && constructors[0].Parameters.Length == constructors[1].Parameters.Length)
-			? "type has no single accessible constructor with the most parameters that Mockolate can call"
+		=> GetCreationConstructor(type, compilation) is null
+			? "type has no single accessible constructor with the most parameters or marked with [ActivatorUtilitiesConstructor] that Mockolate can call"
 			: null;
-	}
 
 	/// <summary>
-	///     Mirror of <c>GetSutConstructor</c> in the generator: the constructors that the generated code can call, with
-	///     the most parameters first.
+	///     Mirror of <c>GetSutConstructor</c> in the generator: the constructor that the generated code calls with
+	///     <see langword="new" />, or <see langword="null" /> when there is none.
 	/// </summary>
-	internal static IMethodSymbol[] GetUsableConstructors(INamedTypeSymbol type, Compilation compilation)
+	internal static IMethodSymbol? GetCreationConstructor(INamedTypeSymbol type, Compilation compilation)
 	{
 		bool hasRequiredMembers = HasRequiredMembers(type);
-		return type.InstanceConstructors
+		IMethodSymbol[] candidates = type.InstanceConstructors
 			.Where(constructor => !constructor.IsVararg &&
 			                      !HasUsageDiagnostic(constructor) &&
 			                      (!hasRequiredMembers || HasSetsRequiredMembers(constructor)) &&
-			                      compilation.IsSymbolAccessibleWithin(constructor, compilation.Assembly) &&
+			                      MockConstructorSelector.IsCallableFromCreation(constructor, compilation) &&
 			                      constructor.Parameters.All(parameter =>
 				                      parameter.RefKind is RefKind.None or RefKind.In &&
 				                      !parameter.Type.IsRefLikeType &&
 				                      !UsesUnusableType(parameter.Type) &&
 				                      IsAccessible(parameter.Type, compilation.Assembly)))
-			.OrderByDescending(constructor => constructor.Parameters.Length)
 			.ToArray();
+		return MockConstructorSelector.FindDependencyConstructor(candidates, _ => true) is { } index
+			? candidates[index]
+			: null;
 	}
 
 	/// <summary>

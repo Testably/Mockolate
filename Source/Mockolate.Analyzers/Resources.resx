@@ -268,7 +268,7 @@
 		<comment>Completes Mockolate0010MessageFormat.</comment>
 	</data>
 	<data name="Mockolate0010ParameterlessConstructorReason" xml:space="preserve">
-		<value>its mock needs an accessible constructor that can be called without arguments, or a single one with the most parameters, which CreateMock() fills</value>
+		<value>its mock needs an accessible constructor marked with [ActivatorUtilitiesConstructor], one that can be called without arguments, or a single one with the most parameters, which CreateMock() fills</value>
 		<comment>Completes Mockolate0010MessageFormat.</comment>
 	</data>
 	<data name="Mockolate0010GenericClassReason" xml:space="preserve">
@@ -276,7 +276,7 @@
 		<comment>Completes Mockolate0010MessageFormat.</comment>
 	</data>
 	<data name="Mockolate0010ConstructorReason" xml:space="preserve">
-		<value>it has no single accessible constructor with the most parameters that Mockolate can call</value>
+		<value>it has no single accessible constructor with the most parameters or marked with [ActivatorUtilitiesConstructor] that Mockolate can call</value>
 		<comment>Completes Mockolate0010MessageFormat.</comment>
 	</data>
 	<data name="Mockolate0010TypeArgumentReason" xml:space="preserve">

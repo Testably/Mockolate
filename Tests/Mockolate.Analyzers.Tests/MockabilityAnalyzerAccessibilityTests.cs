@@ -252,6 +252,56 @@ public sealed partial class MockabilityAnalyzerAccessibilityTests
 			ImplementingMockCreation,
 			ExternalType("interface", "internal void MyMember();", internalsVisibleToTestProject: true));
 
+	[Test]
+	[Arguments("internal", true, false)]
+	[Arguments("internal", false, true)]
+	[Arguments("protected internal", true, false)]
+	[Arguments("protected internal", false, true)]
+	[Arguments("private protected", true, true)]
+	[Arguments("private", true, true)]
+	public async Task WhenSealedClassOfReferencedAssemblyHasOnlyANonPublicConstructor_ShouldFollowInternalsVisibleTo(
+		string accessibility, bool internalsVisibleToTestProject, bool isFlagged)
+	{
+		string internalsVisibleTo = internalsVisibleToTestProject
+			? """[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("TestProject")]"""
+			: "";
+		string modifier = accessibility.Contains("protected") ? "" : "sealed ";
+		await Verifier.VerifyAnalyzerWithReferencedProjectAsync(
+			"""
+			using Mockolate;
+
+			namespace MyNamespace
+			{
+				public class MyClass
+				{
+					public void MyTest()
+					{
+						_ = {|#0:Ext.MyExternalType|}.CreateMock(out ConstructorArguments arguments);
+					}
+				}
+			}
+			""",
+			$$"""
+			  {{internalsVisibleTo}}
+			  namespace Ext
+			  {
+			  	public {{modifier}}record MyExternalType
+			  	{
+			  		{{accessibility}} MyExternalType(int value) { }
+			  	}
+			  }
+			  """,
+			isFlagged
+				?
+				[
+					Verifier.Diagnostic(Rules.MockabilityRule)
+						.WithLocation(0)
+						.WithArguments("Ext.MyExternalType",
+							"type has no single accessible constructor with the most parameters or marked with [ActivatorUtilitiesConstructor] that Mockolate can call"),
+				]
+				: []);
+	}
+
 	private const string MockCreation = """
 	                                    namespace Mockolate
 	                                    {

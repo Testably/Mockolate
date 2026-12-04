@@ -495,6 +495,59 @@ public sealed partial class MockabilityAnalyzerTests
 			  """);
 
 	[Test]
+	[Arguments("""
+	           public sealed class MyType
+	           {
+	               public MyType(int value) { }
+	               [Microsoft.Extensions.DependencyInjection.ActivatorUtilitiesConstructor]
+	               public MyType(string text) { }
+	           }
+	           """)]
+	[Arguments("""
+	           public sealed class MyType
+	           {
+	               internal MyType(int value) { }
+	           }
+	           """)]
+	public async Task WhenCreatingSealedClassWithAConstructorTheGeneratorSelects_ShouldNotBeFlagged(string declaration)
+		=> await Verifier.VerifyAnalyzerAsync(
+			$$"""
+			  using Mockolate;
+
+			  namespace Microsoft.Extensions.DependencyInjection
+			  {
+			  	[System.AttributeUsage(System.AttributeTargets.Constructor)]
+			  	public sealed class ActivatorUtilitiesConstructorAttribute : System.Attribute { }
+			  }
+
+			  namespace MyNamespace
+			  {
+			  	{{declaration}}
+
+			  	public class Tests
+			  	{
+			  		public void Test()
+			  		{
+			  			_ = MyType.CreateMock(out ConstructorArguments arguments);
+			  		}
+			  	}
+			  }
+
+			  namespace Mockolate
+			  {
+			  	public static class MockExtensions
+			  	{
+			  		extension(MyNamespace.MyType)
+			  		{
+			  			public static MyNamespace.MyType CreateMock(out ConstructorArguments arguments)
+			  				=> throw new System.NotImplementedException();
+			  		}
+			  	}
+			  }
+			  """
+		);
+
+	[Test]
 	public async Task WhenCreatingSealedClassWithOutParameter_ShouldNotBeFlagged() => await Verifier
 		.VerifyAnalyzerAsync(
 			"""
@@ -601,9 +654,11 @@ public sealed partial class MockabilityAnalyzerTests
 	[Arguments("public delegate int Creator(out int x); public class Base { public static Creator? CreateMock; } public sealed class MyType(int value) : Base;",
 		"MyType", "MyNamespace.MyType", "type has a member named CreateMock, which would hide the generated extension")]
 	[Arguments("public sealed class MyType { public MyType(int value) { } public MyType(string text) { } }", "MyType",
-		"MyNamespace.MyType", "type has no single accessible constructor with the most parameters that Mockolate can call")]
+		"MyNamespace.MyType", "type has no single accessible constructor with the most parameters or marked with [ActivatorUtilitiesConstructor] that Mockolate can call")]
+	[Arguments("public sealed class MyType { public MyType(int value) { } private MyType(int value, int other) { } public MyType(string text) { } }", "MyType",
+		"MyNamespace.MyType", "type has no single accessible constructor with the most parameters or marked with [ActivatorUtilitiesConstructor] that Mockolate can call")]
 	[Arguments("public sealed class MyType(int value) { public required int Other { get; init; } }", "MyType",
-		"MyNamespace.MyType", "type has no single accessible constructor with the most parameters that Mockolate can call")]
+		"MyNamespace.MyType", "type has no single accessible constructor with the most parameters or marked with [ActivatorUtilitiesConstructor] that Mockolate can call")]
 	public async Task WhenCreatingSealedClassThatCannotBeCreated_ShouldBeFlagged(string declaration, string? receiver,
 		string typeName, string reason) => await Verifier
 		.VerifyAnalyzerAsync(

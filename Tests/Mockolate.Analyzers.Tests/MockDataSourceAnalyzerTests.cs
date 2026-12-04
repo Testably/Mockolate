@@ -288,7 +288,7 @@ public sealed partial class MockDataSourceAnalyzerTests
 				.WithArguments("d", "MyCode.Generic<int>", "it is a generic class"),
 			Verifier.Diagnostic(MockDataSourceAnalyzer.UnsupportedParameterRule).WithLocation(4)
 				.WithArguments("e", "MyCode.Ambiguous",
-					"it has no single accessible constructor with the most parameters that Mockolate can call"),
+					"it has no single accessible constructor with the most parameters or marked with [ActivatorUtilitiesConstructor] that Mockolate can call"),
 			Verifier.Diagnostic(MockDataSourceAnalyzer.UnsupportedParameterRule).WithLocation(5)
 				.WithArguments("f", "MyCode.Tests<TClass>.Hidden", "it is not accessible from the generated code"),
 			Verifier.Diagnostic(MockDataSourceAnalyzer.UnsupportedParameterRule).WithLocation(6)
@@ -470,14 +470,103 @@ public sealed partial class MockDataSourceAnalyzerTests
 			  }
 			  """,
 			Verifier.Diagnostic(MockDataSourceAnalyzer.UnsupportedParameterRule).WithLocation(0)
-				.WithArguments("t", "MyCode.WithTie", "its mock needs an accessible constructor that can be called without arguments, or a single one with the most parameters, which CreateMock() fills"),
+				.WithArguments("t", "MyCode.WithTie", "its mock needs an accessible constructor marked with [ActivatorUtilitiesConstructor], one that can be called without arguments, or a single one with the most parameters, which CreateMock() fills"),
 			Verifier.Diagnostic(MockDataSourceAnalyzer.UnsupportedParameterRule).WithLocation(1)
-				.WithArguments("b", "MyCode.WithPrivate", "its mock needs an accessible constructor that can be called without arguments, or a single one with the most parameters, which CreateMock() fills"),
+				.WithArguments("b", "MyCode.WithPrivate", "its mock needs an accessible constructor marked with [ActivatorUtilitiesConstructor], one that can be called without arguments, or a single one with the most parameters, which CreateMock() fills"),
 			Verifier.Diagnostic(MockDataSourceAnalyzer.UnsupportedParameterRule).WithLocation(2)
 				.WithArguments("d", "MyCode.IStatic", "it has static abstract members"),
 			Verifier.Diagnostic(MockDataSourceAnalyzer.UnsupportedParameterRule).WithLocation(3)
 				.WithArguments("e", "MyCode.IOld", "it is obsolete or experimental")
 		);
+
+	[Test]
+	public async Task WhenMockedTypeHasAConstructorTheGeneratorSelects_ShouldNotBeFlagged() => await Verifier
+		.VerifyAnalyzerAsync(
+			$$"""
+			  namespace Microsoft.Extensions.DependencyInjection
+			  {
+			      [System.AttributeUsage(System.AttributeTargets.Constructor)]
+			      public sealed class ActivatorUtilitiesConstructorAttribute : System.Attribute { }
+			  }
+
+			  namespace MyCode
+			  {
+			      public abstract class WithMarkedTie
+			      {
+			          protected WithMarkedTie(int value) { }
+			          [Microsoft.Extensions.DependencyInjection.ActivatorUtilitiesConstructor]
+			          protected WithMarkedTie(string text) { }
+			      }
+			      public abstract class WithInternal { internal WithInternal(int value) { } }
+			      public abstract class WithPrivateProtected { private protected WithPrivateProtected(int value) { } }
+			      public abstract class WithObsoleteMarked
+			      {
+			          protected WithObsoleteMarked() { }
+			          [System.Obsolete("old")]
+			          [Microsoft.Extensions.DependencyInjection.ActivatorUtilitiesConstructor]
+			          protected WithObsoleteMarked(int value = 1) { }
+			      }
+			      public class SealedLike
+			      {
+			          public SealedLike(int value) { }
+			          [Microsoft.Extensions.DependencyInjection.ActivatorUtilitiesConstructor]
+			          public SealedLike(string text) { }
+			      }
+
+			      public class Tests
+			      {
+			          [Data]
+			          public void Test(WithMarkedTie a, WithInternal b, WithPrivateProtected c, SealedLike d,
+			              WithObsoleteMarked e) { }
+			      }
+
+			      {{DataAttribute}}
+			  }
+			  """
+		);
+
+	[Test]
+	[Arguments("internal", true, false)]
+	[Arguments("internal", false, true)]
+	[Arguments("private protected", true, false)]
+	[Arguments("private protected", false, true)]
+	[Arguments("private", true, true)]
+	public async Task WhenMockedTypeOfReferencedAssemblyHasOnlyANonPublicConstructor_ShouldFollowInternalsVisibleTo(
+		string accessibility, bool internalsVisibleToTestProject, bool isFlagged)
+	{
+		string internalsVisibleTo = internalsVisibleToTestProject
+			? """[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("TestProject")]"""
+			: "";
+		await Verifier.VerifyAnalyzerWithReferencedProjectAsync(
+			$$"""
+			  namespace MyCode
+			  {
+			      public class Tests
+			      {
+			          [Data]
+			          public void Test(Ext.WithConstructor {|#0:a|}) { }
+			      }
+
+			      {{DataAttribute}}
+			  }
+			  """,
+			$$"""
+			  {{internalsVisibleTo}}
+			  namespace Ext
+			  {
+			      public interface IDep { int Get(); }
+			      public abstract class WithConstructor { {{accessibility}} WithConstructor(IDep dep) { } }
+			  }
+			  """,
+			isFlagged
+				?
+				[
+					Verifier.Diagnostic(MockDataSourceAnalyzer.UnsupportedParameterRule).WithLocation(0)
+						.WithArguments("a", "Ext.WithConstructor",
+							"its mock needs an accessible constructor marked with [ActivatorUtilitiesConstructor], one that can be called without arguments, or a single one with the most parameters, which CreateMock() fills"),
+				]
+				: []);
+	}
 
 	[Test]
 	public async Task WhenAttributeIsOnPartialMethodOrPrimaryConstructor_ShouldBeFlaggedOnce() => await Verifier
@@ -541,7 +630,7 @@ public sealed partial class MockDataSourceAnalyzerTests
 			      public class Tests
 			      {
 			          [Data]
-			          public void Test(WithInternal {|#0:a|}, WithOptional b, RefCallback {|#1:c|}, IRefProperty {|#2:d|},
+			          public void Test(WithInternal a, WithOptional b, RefCallback {|#1:c|}, IRefProperty {|#2:d|},
 			              IRefStruct {|#3:e|}, ICreateMock {|#4:f|}, InheritsHiding {|#5:g|}, InheritsField h,
 			              InheritsDelegate {|#6:i|}, InheritsEvent {|#7:j|}) { }
 			      }
@@ -549,8 +638,6 @@ public sealed partial class MockDataSourceAnalyzerTests
 			      {{DataAttribute}}
 			  }
 			  """,
-			Verifier.Diagnostic(MockDataSourceAnalyzer.UnsupportedParameterRule).WithLocation(0)
-				.WithArguments("a", "MyCode.WithInternal", "its mock needs an accessible constructor that can be called without arguments, or a single one with the most parameters, which CreateMock() fills"),
 			Verifier.Diagnostic(MockDataSourceAnalyzer.UnsupportedParameterRule).WithLocation(1)
 				.WithArguments("c", "MyCode.RefCallback", "its mock cannot implement the member 'MyCode.RefCallback.Invoke(ref int)'"),
 			Verifier.Diagnostic(MockDataSourceAnalyzer.UnsupportedParameterRule).WithLocation(2)
@@ -674,7 +761,7 @@ public sealed partial class MockDataSourceAnalyzerTests
 			  }
 			  """,
 			Verifier.Diagnostic(MockDataSourceAnalyzer.UnsupportedParameterRule).WithLocation(0)
-				.WithArguments("a", "MyCode.SelectsObsolete", "its mock needs an accessible constructor that can be called without arguments, or a single one with the most parameters, which CreateMock() fills")
+				.WithArguments("a", "MyCode.SelectsObsolete", "its mock needs an accessible constructor marked with [ActivatorUtilitiesConstructor], one that can be called without arguments, or a single one with the most parameters, which CreateMock() fills")
 		);
 
 	[Test]

@@ -1023,13 +1023,14 @@ public sealed partial class MockDataSourceTests
 
 		                                         namespace MyCode
 		                                         {
+		                                             public abstract class WithPrivate { private WithPrivate() { } }
 		                                             public abstract class WithInternal { internal WithInternal() { } }
 		                                             public abstract class WithOptional { protected WithOptional(int value = 1) { } }
 
 		                                             public class Tests
 		                                             {
 		                                                 [Data]
-		                                                 public void Test(WithInternal a, WithOptional b) { }
+		                                                 public void Test(WithPrivate a, WithInternal b, WithOptional c) { }
 		                                             }
 
 		                                             public class Program
@@ -1046,8 +1047,9 @@ public sealed partial class MockDataSourceTests
 		await That(result.Diagnostics).IsEmpty();
 		await That(result.Sources["MockDataSources.g.cs"])
 			.Contains("return global::MyCode.WithOptional.CreateMock(").And
-			.Contains("out global::MyCode.WithInternal createdValue").And
-			.DoesNotContain("global::MyCode.WithInternal.CreateMock");
+			.Contains("return global::MyCode.WithInternal.CreateMock(").And
+			.Contains("out global::MyCode.WithPrivate createdValue").And
+			.DoesNotContain("global::MyCode.WithPrivate.CreateMock");
 	}
 
 	[Test]

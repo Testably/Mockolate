@@ -1155,7 +1155,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			sb.Append("\t\t\t}").AppendLine();
 			bool useTryCast = false;
 			bool useTryCastWithDefaultValue = false;
-			foreach ((int constructorIndex, EquatableArray<MethodParameter> constructorParameters) in GetConstructorsInMatchingOrder(constructors.Value))
+			foreach ((int constructorIndex, EquatableArray<MethodParameter> constructorParameters) in GetConstructorsInMatchingOrder(@class, constructors.Value))
 			{
 				// A ref struct cannot be passed in the object array of constructor parameters.
 				if (constructorParameters.Any(parameter => parameter.Type.IsRefStruct))
@@ -1705,10 +1705,14 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 	/// <remarks>
 	///     The first match wins, in the declared order. Only a constructor that takes every parameter by value moves
 	///     before one that differs from it in nothing but a modifier, because C# prefers it for arguments without
-	///     modifier.
+	///     modifier. The constructor that <c>CreateMock()</c> fills with dependencies comes first, so that a mock
+	///     recreated from the filled arguments, e.g. by <c>Implementing&lt;T&gt;()</c>, calls it again, also when it is
+	///     marked with <c>[ActivatorUtilitiesConstructor]</c> and an earlier constructor accepts the same arguments.
+	///     Without the attribute, only a constructor that is not filled, e.g. an obsolete one, can also take its number of
+	///     arguments.
 	/// </remarks>
 	private static List<(int Index, EquatableArray<MethodParameter> Parameters)> GetConstructorsInMatchingOrder(
-		EquatableArray<Method> constructors)
+		Class @class, EquatableArray<Method> constructors)
 	{
 		List<(int Index, EquatableArray<MethodParameter> Parameters)> ordered = constructors
 			.Select((constructor, index) => (index + 1, constructor.Parameters))
@@ -1728,6 +1732,14 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 				ordered.RemoveAt(i);
 				ordered.Insert(twin, current);
 			}
+		}
+
+		if (@class is MockClass { ConstructorWithDependencies: { } withDependencies, })
+		{
+			int position = ordered.FindIndex(entry => entry.Index == withDependencies + 1);
+			(int Index, EquatableArray<MethodParameter> Parameters) filled = ordered[position];
+			ordered.RemoveAt(position);
+			ordered.Insert(0, filled);
 		}
 
 		return ordered;

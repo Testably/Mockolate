@@ -7,7 +7,8 @@ namespace Mockolate.SourceGenerators;
 internal static partial class MockGeneratorHelpers
 {
 	/// <summary>
-	///     The constructors of the class <paramref name="type" /> that a mock can call.
+	///     The constructors of the class <paramref name="type" /> that a mock can call (see
+	///     <see cref="MockConstructorSelector.IsCallableFromMock" />).
 	/// </summary>
 	/// <remarks>
 	///     Parameter types are named verbatim in <c>MockExtensionsForXXX</c>, which does not derive from the mocked type:
@@ -16,55 +17,35 @@ internal static partial class MockGeneratorHelpers
 	///     A pointer type can only be named in an unsafe context (see <see cref="Helpers.HasPointerInSignature" />).
 	/// </remarks>
 	internal static IMethodSymbol[] GetMockConstructors(INamedTypeSymbol type, IAssemblySymbol sourceAssembly)
-		=> type.Constructors
-			.Where(constructor => constructor.DeclaredAccessibility is Accessibility.Protected
-				                      or Accessibility.ProtectedOrInternal or Accessibility.Public &&
+		=> type.InstanceConstructors
+			.Where(constructor => MockConstructorSelector.IsCallableFromMock(constructor, sourceAssembly) &&
 			                      constructor.Parameters.All(parameter =>
 				                      Helpers.IsAccessibleFrom(parameter.Type, sourceAssembly) &&
 				                      !Helpers.UsesPointerType(parameter.Type)))
 			.ToArray();
 
 	/// <summary>
-	///     The index in <paramref name="constructors" /> of the constructor that <c>CreateMock()</c> fills with
-	///     dependencies, when no constructor can be called without arguments: the one with the most parameters, or
-	///     <see langword="null" /> when several share that count.
+	///     Selects the constructor of the class mock that <c>CreateMock()</c> calls without arguments or fills with
+	///     dependencies (see <see cref="MockConstructorSelector.SelectMockConstructor" />).
+	/// </summary>
+	internal static (int? WithoutArguments, int? WithDependencies) SelectMockConstructor(IMethodSymbol[] constructors,
+		Compilation compilation)
+		=> MockConstructorSelector.SelectMockConstructor(constructors, compilation, CanFillDependencies,
+			HasUsageDiagnostic);
+
+	/// <summary>
+	///     Whether <c>CreateMock()</c> can fill the parameters of the <paramref name="constructor" /> with dependencies.
 	/// </summary>
 	/// <remarks>
 	///     A parameter of a ref struct type cannot be filled from the object array of constructor parameters, which the
 	///     mock also stores. A <see langword="ref" />, <see langword="out" /> or <see langword="ref readonly" />
 	///     parameter expects a variable of the caller, so its constructor is not filled either.
 	/// </remarks>
-	internal static int? GetDependencyConstructor(IMethodSymbol[] constructors)
-	{
-		int? result = null;
-		int count = 0;
-		bool isTied = false;
-		for (int index = 0; index < constructors.Length; index++)
-		{
-			IMethodSymbol constructor = constructors[index];
-			if (constructor.Parameters.Length == 0 ||
-			    HasUsageDiagnostic(constructor) ||
-			    constructor.Parameters.Any(parameter => parameter.RefKind is not (RefKind.None or RefKind.In) ||
-			                                            parameter.Type.IsRefLikeType ||
-			                                            parameter.Type is IPointerTypeSymbol or IFunctionPointerTypeSymbol))
-			{
-				continue;
-			}
-
-			if (constructor.Parameters.Length > count)
-			{
-				result = index;
-				count = constructor.Parameters.Length;
-				isTied = false;
-			}
-			else if (constructor.Parameters.Length == count)
-			{
-				isTied = true;
-			}
-		}
-
-		return isTied ? null : result;
-	}
+	private static bool CanFillDependencies(IMethodSymbol constructor)
+		=> !HasUsageDiagnostic(constructor) &&
+		   constructor.Parameters.All(parameter => parameter.RefKind is RefKind.None or RefKind.In &&
+		                                           !parameter.Type.IsRefLikeType &&
+		                                           parameter.Type is not (IPointerTypeSymbol or IFunctionPointerTypeSymbol));
 
 	/// <summary>
 	///     How <c>CreateMock()</c> fills each parameter of the <paramref name="constructor" />.
@@ -98,9 +79,7 @@ internal static partial class MockGeneratorHelpers
 		}
 
 		IMethodSymbol[] constructors = GetMockConstructors(namedType, compilation.Assembly);
-		if (constructors.Any(constructor => constructor.Parameters.All(parameter =>
-			    parameter.HasExplicitDefaultValue || parameter.IsParams)) ||
-		    GetDependencyConstructor(constructors) is not { } index)
+		if (SelectMockConstructor(constructors, compilation).WithDependencies is not { } index)
 		{
 			return [];
 		}
@@ -184,8 +163,10 @@ internal static partial class MockGeneratorHelpers
 		                                  string.Equals(type.ContainingNamespace.ToDisplayString(), adapter.TargetNamespace, StringComparison.Ordinal));
 
 	/// <summary>
-	///     The accessible constructor with the most parameters that the generated code can call without warnings, or
-	///     <see langword="null" /> when several share that count.
+	///     The constructor that the generated code calls with <see langword="new" />: among those it can call without
+	///     warnings, the only one marked with <c>[ActivatorUtilitiesConstructor]</c>, or else the one with the most
+	///     parameters, or <see langword="null" /> when several share that count (see
+	///     <see cref="MockConstructorSelector.FindDependencyConstructor" />).
 	/// </summary>
 	/// <remarks>
 	///     A constructor that leaves <see langword="required" /> members unset cannot be called (CS9035), and parameters of
@@ -198,20 +179,16 @@ internal static partial class MockGeneratorHelpers
 			.Where(constructor => !constructor.IsVararg &&
 			                      !HasUsageDiagnostic(constructor) &&
 			                      (!hasRequiredMembers || HasSetsRequiredMembers(constructor)) &&
-			                      compilation.IsSymbolAccessibleWithin(constructor, compilation.Assembly) &&
+			                      MockConstructorSelector.IsCallableFromCreation(constructor, compilation) &&
 			                      constructor.Parameters.All(parameter =>
 				                      parameter.RefKind is RefKind.None or RefKind.In &&
 				                      !parameter.Type.IsRefLikeType &&
 				                      !UsesUnusableType(parameter.Type) &&
 				                      Helpers.IsAccessibleFrom(parameter.Type, compilation.Assembly)))
-			.OrderByDescending(constructor => constructor.Parameters.Length)
 			.ToArray();
-		return candidates.Length switch
-		{
-			0 => null,
-			1 => candidates[0],
-			_ => candidates[0].Parameters.Length == candidates[1].Parameters.Length ? null : candidates[0],
-		};
+		return MockConstructorSelector.FindDependencyConstructor(candidates, _ => true) is { } index
+			? candidates[index]
+			: null;
 	}
 
 	private static bool HasRequiredMembers(INamedTypeSymbol type)
