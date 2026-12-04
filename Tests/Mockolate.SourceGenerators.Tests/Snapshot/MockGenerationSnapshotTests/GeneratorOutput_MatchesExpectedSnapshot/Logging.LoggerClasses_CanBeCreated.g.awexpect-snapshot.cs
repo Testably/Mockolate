@@ -17,7 +17,7 @@ namespace Mockolate.Interactions
 	internal interface ILogEntry : global::Mockolate.Interactions.IMethodInteraction
 	{
 		/// <summary>
-		///     The message of the entry, formatted from its state.
+		///     The message of the entry, formatted from its state when the call was made.
 		/// </summary>
 		string Message { get; }
 
@@ -27,8 +27,9 @@ namespace Mockolate.Interactions
 		string? Category { get; }
 
 		/// <summary>
-		///     The properties of the structured state, with the message template as <c>{OriginalFormat}</c>, or
-		///     <see langword="null" /> when the state is not structured.
+		///     The properties of the structured state, with the message template as <c>{OriginalFormat}</c>, as they were
+		///     when the call was made, or <see langword="null" /> when the state is not structured. It is a snapshot that must
+		///     not be modified.
 		/// </summary>
 		global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, object?>>? Properties { get; }
 	}
@@ -54,8 +55,9 @@ namespace Mockolate.Interactions
 		global::System.Exception? Exception { get; }
 
 		/// <summary>
-		///     The structured state of the log entry with the message template and its properties, or
-		///     <see langword="null" /> when the state is not structured.
+		///     The structured state of the log entry with the message template and its properties, as it was when the
+		///     call was made, or <see langword="null" /> when the state is not structured. It is a snapshot that must not be
+		///     modified.
 		/// </summary>
 		global::System.Collections.Generic.IReadOnlyList<global::System.Collections.Generic.KeyValuePair<string, object?>>? State { get; }
 
@@ -76,41 +78,64 @@ namespace Mockolate.Interactions
 	///     A recorded call of <c>ILogger.BeginScope</c> with the state type <typeparamref name="TState" />.
 	/// </summary>
 	/// <remarks>
-	///     The message is formatted on first access, so a call that no setup or verification inspects is never formatted.
+	///     The state is formatted with <c>ToString()</c> and its properties are copied when <c>BeginScope</c> is called, so
+	///     that later changes of the state do not change what the logging setups and verifications see. When
+	///     <c>ToString()</c> throws, the message names the exception instead, see
+	///     <see cref="global::Mockolate.MockolateLogging.FormatFailure">FormatFailure</see>.
 	/// </remarks>
 	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
 	internal sealed class ScopeInvocation<TState> : global::Mockolate.Interactions.MethodInvocation<TState>, IScopeInvocation
 	{
-		private string? _message;
-
 		/// <inheritdoc cref="ScopeInvocation{TState}" />
 		public ScopeInvocation(string name, string? category, TState state)
 			: base(name, global::Mockolate.Internals.TypeArguments.Of<TState>(), state)
 		{
 			Category = category;
+			Properties = global::Mockolate.MockolateLogging.CaptureProperties(state);
+			try
+			{
+				Message = state?.ToString() ?? "";
+			}
+			catch (global::System.Exception formatException)
+			{
+				Message = global::Mockolate.MockolateLogging.FormatFailure("ToString()", formatException);
+			}
 		}
 
 		/// <inheritdoc />
-		public string Message => _message ??= Parameter1?.ToString() ?? "";
+		public string Message { get; }
 
 		/// <inheritdoc />
 		public string? Category { get; }
 
+		/// <summary>
+		///     The properties of the structured state as they were when the scope began, or <see langword="null" /> when the
+		///     state is not structured or could not be enumerated. It is a snapshot that must not be modified.
+		/// </summary>
+		internal global::System.Collections.Generic.KeyValuePair<string, object?>[]? Properties { get; }
+
 		/// <inheritdoc />
 		global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, object?>>? ILogEntry.Properties
-			=> (object?)Parameter1 as global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, object?>>;
+			=> Properties;
+
+		/// <inheritdoc cref="object.ToString()" />
+		public override string ToString()
+			=> $"invoke method {(global::Mockolate.Internals.ValueFormatter.FormatMethodName(Name))}({((object?)Parameter1 switch { null => "null", string => $"\"{Message}\"", _ => Message, })})";
 	}
 
 	/// <summary>
 	///     A recorded call of <c>ILogger.Log</c> with the state type <typeparamref name="TState" />.
 	/// </summary>
 	/// <remarks>
-	///     The message is formatted on first access, so a call that no setup or verification inspects is never formatted.
+	///     The mock calls the formatter once, when the call is made, and the properties of a structured state are
+	///     copied, so that later changes of the state do not change what the logging setups and verifications see.
+	///     When the formatter throws, the message names the exception instead, see
+	///     <see cref="global::Mockolate.MockolateLogging.FormatFailure">FormatFailure</see>.
 	/// </remarks>
 	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
 	internal sealed class LogInvocation<TState> : global::Mockolate.Interactions.MethodInvocation<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>>, ILogInvocation
 	{
-		private string? _message;
+		private readonly global::System.Collections.Generic.KeyValuePair<string, object?>[]? _properties;
 
 		/// <inheritdoc cref="LogInvocation{TState}" />
 		public LogInvocation(string name, string? category, global::Mockolate.MockolateLogging.LogScope? scope, global::Microsoft.Extensions.Logging.LogLevel logLevel, global::Microsoft.Extensions.Logging.EventId eventId, TState state, global::System.Exception? exception, global::System.Func<TState, global::System.Exception?, string> formatter)
@@ -118,6 +143,16 @@ namespace Mockolate.Interactions
 		{
 			Category = category;
 			Scope = scope;
+			_properties = global::Mockolate.MockolateLogging.CaptureProperties(state);
+			try
+			{
+				// A missing formatter is tolerated like a missing message: the state formats itself.
+				Message = (formatter is null ? state?.ToString() : formatter(state, exception)) ?? "";
+			}
+			catch (global::System.Exception formatException)
+			{
+				Message = global::Mockolate.MockolateLogging.FormatFailure(formatter is null ? "ToString()" : "formatter", formatException);
+			}
 		}
 
 		/// <inheritdoc />
@@ -127,7 +162,7 @@ namespace Mockolate.Interactions
 		global::Microsoft.Extensions.Logging.EventId ILogInvocation.EventId => Parameter2;
 
 		/// <inheritdoc />
-		public string Message => _message ??= Parameter5(Parameter3, Parameter4);
+		public string Message { get; }
 
 		/// <inheritdoc />
 		global::System.Exception? ILogInvocation.Exception => Parameter4;
@@ -140,11 +175,11 @@ namespace Mockolate.Interactions
 
 		/// <inheritdoc />
 		global::System.Collections.Generic.IReadOnlyList<global::System.Collections.Generic.KeyValuePair<string, object?>>? ILogInvocation.State
-			=> (object?)Parameter3 as global::System.Collections.Generic.IReadOnlyList<global::System.Collections.Generic.KeyValuePair<string, object?>>;
+			=> _properties;
 
 		/// <inheritdoc />
 		global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, object?>>? ILogEntry.Properties
-			=> (object?)Parameter3 as global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, object?>>;
+			=> _properties;
 
 		/// <inheritdoc cref="object.ToString()" />
 		public override string ToString()
@@ -1046,7 +1081,7 @@ namespace Mockolate
 			}
 
 			global::System.Threading.AsyncLocal<LogScope?> current = s_scopes.GetValue(factoryRegistry ?? registry, static _ => new global::System.Threading.AsyncLocal<LogScope?>());
-			LogScope scope = new(state, current, wrappedResult);
+			LogScope scope = new(state, invocation.Message, invocation.Properties, current, wrappedResult);
 			current.Value = scope;
 			return scope;
 
@@ -1137,6 +1172,68 @@ namespace Mockolate
 
 		private static LogScope? GetCurrentScope(global::Mockolate.Internals.MockRegistry owner)
 			=> s_scopes.TryGetValue(owner, out global::System.Threading.AsyncLocal<LogScope?>? current) ? current.Value : null;
+
+		/// <summary>
+		///     Copies the properties of a structured <paramref name="state" />, so that they keep the values they had when
+		///     the call was made, or returns <see langword="null" /> when the state is not structured.
+		/// </summary>
+		/// <remarks>
+		///     Only the key/value pairs are copied: a value that is a mutable object is the same object afterwards. A state
+		///     that is only an <c>IEnumerable</c> is enumerated once for the copy. When the enumeration throws, the state
+		///     counts as not structured.
+		/// </remarks>
+		internal static global::System.Collections.Generic.KeyValuePair<string, object?>[]? CaptureProperties<TState>(TState state)
+		{
+			try
+			{
+				return CopyProperties(state);
+			}
+			catch (global::System.Exception)
+			{
+				return null;
+			}
+		}
+
+		/// <summary>
+		///     The message of a log call or scope whose state could not be formatted: <c>&lt;formatter threw FormatException: …&gt;</c>
+		///     or <c>&lt;ToString() threw FormatException: …&gt;</c>.
+		/// </summary>
+		internal static string FormatFailure(string source, global::System.Exception exception)
+		{
+			string message;
+			try
+			{
+				message = exception.Message;
+			}
+			catch (global::System.Exception)
+			{
+				return $"<{source} threw {exception.GetType().Name}>";
+			}
+
+			return $"<{source} threw {exception.GetType().Name}: {message}>";
+		}
+
+		private static global::System.Collections.Generic.KeyValuePair<string, object?>[]? CopyProperties<TState>(TState state)
+		{
+			if (state is global::System.Collections.Generic.IReadOnlyList<global::System.Collections.Generic.KeyValuePair<string, object?>> list)
+			{
+				int count = list.Count;
+				if (count == 0)
+				{
+					return [];
+				}
+
+				global::System.Collections.Generic.KeyValuePair<string, object?>[] properties = new global::System.Collections.Generic.KeyValuePair<string, object?>[count];
+				for (int i = 0; i < count; i++)
+				{
+					properties[i] = list[i];
+				}
+
+				return properties;
+			}
+
+			return state is global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, object?>> enumerable ? [.. enumerable,] : null;
+		}
 		/// <summary>
 		///     The category name that <c>Logger&lt;TCategoryName&gt;</c> requests from its factory.
 		/// </summary>
@@ -1185,20 +1282,25 @@ namespace Mockolate
 		{
 			private readonly global::System.Threading.AsyncLocal<LogScope?> _current;
 			private readonly global::System.IDisposable? _inner;
-			private string? _message;
 			private int _isDisposed;
 
-			public LogScope(object? state, global::System.Threading.AsyncLocal<LogScope?> current, global::System.IDisposable? inner)
+			public LogScope(object? state, string message, global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, object?>>? properties, global::System.Threading.AsyncLocal<LogScope?> current, global::System.IDisposable? inner)
 			{
 				State = state;
+				Message = message;
+				Properties = properties;
 				Parent = current.Value;
 				_current = current;
 				_inner = inner;
 			}
 
 			/// <summary>
-			///     The state of the scope.
+			///     The state of the scope, as passed to <c>BeginScope</c>.
 			/// </summary>
+			/// <remarks>
+			///     This is the state object itself, so it reflects changes made after <c>BeginScope</c>; the
+			///     <see cref="Message">Message</see> and the <see cref="Properties">Properties</see> keep the values from the start of the scope.
+			/// </remarks>
 			public object? State { get; }
 
 			/// <summary>
@@ -1207,15 +1309,15 @@ namespace Mockolate
 			public LogScope? Parent { get; }
 
 			/// <summary>
-			///     The formatted state of the scope.
+			///     The formatted state of the scope, as it was when the scope began.
 			/// </summary>
-			public string Message => _message ??= State?.ToString() ?? "";
+			public string Message { get; }
 
 			/// <summary>
-			///     The properties of the structured state, or <see langword="null" /> when the state is not structured.
+			///     The properties of the structured state, as they were when the scope began, or <see langword="null" /> when
+			///     the state is not structured. It is a snapshot that must not be modified.
 			/// </summary>
-			public global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, object?>>? Properties
-				=> State as global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, object?>>;
+			public global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, object?>>? Properties { get; }
 
 			/// <inheritdoc />
 			public void Dispose()

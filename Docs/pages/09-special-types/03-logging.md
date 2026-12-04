@@ -87,6 +87,15 @@ await That(logger.Mock.Verify.LogInformation()
 
 This works for the `LogInformation(…)` extension methods, `LoggerMessage.Define` and `[LoggerMessage]`, which all pass the template and the properties as state.
 
+### When the message is formatted
+
+The mock formats each `Log` call when it is made: the mock itself calls the formatter once and copies the properties of the state, such as the message template and its values. The logging setups and verifications on this page use this copy, so changing the arguments or the state after the call does not change what they see, and the formatter never runs later or on another thread. Only the key/value pairs are copied: a property value that is a mutable object is still the same object. A state that is only an `IEnumerable<KeyValuePair<string, object?>>` is enumerated once for the copy, before a wrapped logger receives it.
+
+- The mock records and formats every `Log` call, whatever `IsEnabled` answers, and does not call `IsEnabled` itself.
+- When the formatter throws, the mock itself does not throw. It records the call with a message that names the exception, such as `<formatter threw FormatException: Input string was not in a correct format.>`, and setups and callbacks still see the call. When the state cannot be enumerated, the call has no properties.
+- A wrapped logger or the base implementation of a mocked class receives the original state and formatter, and may call the formatter again. When it lets the exception of the formatter escape, `Log` throws that exception, as the real logger would; the call is recorded all the same.
+- The setups and verifications of a specific state type, `Setup.Log<TState>(…)` and `Verify.Log<TState>(…)`, match the state object itself, as for any other method, so they see changes made after the call.
+
 ## Scopes
 
 `BeginScope()` sets up and verifies the calls of `BeginScope` of every state type, so it also works for `BeginScope("Order {OrderId}", 42)` and `LoggerMessage.DefineScope`, whose state type you cannot name in a test. Setups and verifications share the same members:
@@ -99,7 +108,7 @@ This works for the `LogInformation(…)` extension methods, `LoggerMessage.Defin
 | `WithProperty(name, value)`                     | whose state has the property with the value or matching the matcher.      |
 | `WithCategory("…")` or `WithCategory<T>()`      | of a logger with the category.                                            |
 
-A state has properties when it is a collection of `KeyValuePair<string, object?>`, as the logging providers expect: the state of a message template, or a `Dictionary<string, object?>`.
+A state has properties when it is a collection of `KeyValuePair<string, object?>`, as the logging providers expect: the state of a message template, or a `Dictionary<string, object?>`. As for `Log`, `BeginScope` formats the state with `ToString()` and copies its properties once, when it is called, so a scope keeps the message and the properties it began with, also for the log calls inside it. When `ToString()` throws, the scope gets a message that names the exception, such as `<ToString() threw FormatException: …>`; a wrapped logger or the base implementation that formats the state itself can still throw.
 
 ```csharp
 using (logger.BeginScope("Order {OrderId}", 42))
