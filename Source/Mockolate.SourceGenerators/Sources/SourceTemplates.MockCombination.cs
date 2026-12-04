@@ -40,7 +40,7 @@ internal static partial class SourceTemplates
 		bool hasProtectedMembers = !@class.IsInterface &&
 		                           (@class.AllMethods().Any(method => method.IsProtected)
 		                            || @class.AllProperties().Any(property => property.IsProtected));
-		string mockRegistryName = @class.GetUniqueName("MockRegistry", "MockolateMockRegistry");
+		string mockRegistryName = GetMockRegistryName(@class);
 		Class[] allMemberClasses = new Class[1 + additionalInterfaces.Length];
 		allMemberClasses[0] = @class;
 		for (int memberClassIndex = 0; memberClassIndex < additionalInterfaces.Length; memberClassIndex++)
@@ -166,7 +166,7 @@ internal static partial class SourceTemplates
 		if (hasAnyStaticMembers || hasAnyStaticEvents)
 		{
 			sb.Append("\t\t[global::System.Diagnostics.DebuggerBrowsable(global::System.Diagnostics.DebuggerBrowsableState.Never)]").AppendLine();
-			sb.Append("\t\tinternal static readonly global::System.Threading.AsyncLocal<global::Mockolate.Internals.MockRegistry> MockRegistryProvider = new global::System.Threading.AsyncLocal<global::Mockolate.Internals.MockRegistry>();").AppendLine();
+			sb.Append("\t\tinternal static readonly global::System.Threading.AsyncLocal<global::Mockolate.Internals.MockRegistry> ").Append(mockRegistryName).Append("Provider = new global::System.Threading.AsyncLocal<global::Mockolate.Internals.MockRegistry>();").AppendLine();
 		}
 
 		string? constructorArgumentsName = HasConstructorArguments(@class, constructors)
@@ -177,7 +177,7 @@ internal static partial class SourceTemplates
 
 		string[]? adapterIgnoredNames = GetAdapterIgnoredNames(allMemberClasses);
 		string? adapterClearHook = GetAdapterClearHook(allMemberClasses);
-		ImplementMockForInterface(sb, mockRegistryName, name, hasEvents, hasProtectedMembers, hasProtectedEvents, hasStaticMembers, hasStaticEvents, adapterIgnoredNames, adapterClearHook, constructorArgumentsName, @class.DisplayString, HasGenericFacadeMethods(@class, MemberType.Public), HasGenericFacadeMethods(@class, MemberType.Protected));
+		ImplementMockForInterface(sb, mockRegistryName, name, hasEvents, hasProtectedMembers, hasProtectedEvents, hasStaticMembers, hasStaticEvents, adapterIgnoredNames, adapterClearHook, constructorArgumentsName, @class.DisplayString, HasGenericFacadeMethods(@class, MemberType.Public), HasGenericFacadeMethods(@class, MemberType.Protected), GetProtectedSetupName(@class));
 		foreach ((string additionalInterfaceName, Class additionalInterface) in additionalInterfaces)
 		{
 			ImplementMockForInterface(sb, mockRegistryName, additionalInterfaceName,
@@ -220,7 +220,7 @@ hasProtectedEvents: false /* Interfaces cannot have protected events */,
 			sb.Append("\t\t\tthis.").Append(mockRegistryName).Append(" = mockRegistry;").AppendLine();
 			if (hasAnyStaticMembers || hasAnyStaticEvents)
 			{
-				sb.Append("\t\t\tMockRegistryProvider.Value = mockRegistry;").AppendLine();
+				sb.Append("\t\t\t").Append(mockRegistryName).Append("Provider.Value = mockRegistry;").AppendLine();
 			}
 
 			sb.Append("\t\t}").AppendLine();
@@ -304,7 +304,7 @@ hasProtectedEvents: false /* Interfaces cannot have protected events */,
 			sb.Append("\t\t#region IMockRaiseOn").Append(name).AppendLine();
 			sb.AppendLine();
 			
-			ImplementRaiseInterface(sb, @class, mockRegistryName, $"IMockRaiseOn{name}", MemberType.Public);
+			ImplementRaiseInterface(sb, @class, mockRegistryName, $"IMockRaiseOn{name}", MemberType.Public, memberIds, memberIdPrefix);
 			
 			sb.Append("\t\t#endregion IMockRaiseOn").Append(name).AppendLine();
 		}
@@ -315,7 +315,7 @@ hasProtectedEvents: false /* Interfaces cannot have protected events */,
 			sb.Append("\t\t#region IMockProtectedRaiseOn").Append(name).AppendLine();
 			sb.AppendLine();
 			
-			ImplementRaiseInterface(sb, @class, mockRegistryName, $"IMockProtectedRaiseOn{name}", MemberType.Protected);
+			ImplementRaiseInterface(sb, @class, mockRegistryName, $"IMockProtectedRaiseOn{name}", MemberType.Protected, memberIds, memberIdPrefix);
 			
 			sb.Append("\t\t#endregion IMockProtectedRaiseOn").Append(name).AppendLine();
 		}
@@ -326,7 +326,7 @@ hasProtectedEvents: false /* Interfaces cannot have protected events */,
 			sb.Append("\t\t#region IMockStaticRaiseOn").Append(name).AppendLine();
 			sb.AppendLine();
 			
-			ImplementRaiseInterface(sb, @class, mockRegistryName, $"IMockStaticRaiseOn{name}", MemberType.Static);
+			ImplementRaiseInterface(sb, @class, mockRegistryName, $"IMockStaticRaiseOn{name}", MemberType.Static, memberIds, memberIdPrefix);
 			
 			sb.Append("\t\t#endregion IMockStaticRaiseOn").Append(name).AppendLine();
 		}
@@ -339,7 +339,7 @@ hasProtectedEvents: false /* Interfaces cannot have protected events */,
 				sb.Append("\t\t#region IMockRaiseOn").Append(item.Name).AppendLine();
 				sb.AppendLine();
 				
-				ImplementRaiseInterface(sb, item.Class, mockRegistryName, $"IMockRaiseOn{item.Name}", MemberType.Public);
+				ImplementRaiseInterface(sb, item.Class, mockRegistryName, $"IMockRaiseOn{item.Name}", MemberType.Public, memberIds, memberIdPrefix);
 				
 				sb.Append("\t\t#endregion IMockRaiseOn").Append(item.Name).AppendLine();
 			}
@@ -350,7 +350,7 @@ hasProtectedEvents: false /* Interfaces cannot have protected events */,
 				sb.Append("\t\t#region IMockStaticRaiseOn").Append(item.Name).AppendLine();
 				sb.AppendLine();
 				
-				ImplementRaiseInterface(sb, item.Class, mockRegistryName, $"IMockStaticRaiseOn{item.Name}", MemberType.Static);
+				ImplementRaiseInterface(sb, item.Class, mockRegistryName, $"IMockStaticRaiseOn{item.Name}", MemberType.Static, memberIds, memberIdPrefix);
 				
 				sb.Append("\t\t#endregion IMockStaticRaiseOn").Append(item.Name).AppendLine();
 			}

@@ -1635,7 +1635,7 @@ public sealed partial class MethodEmissionTests
 		await That(result.Sources).ContainsKey("Mock.IStaticOps.g.cs");
 		await That(result.Sources["Mock.IStaticOps.g.cs"])
 			.Contains("global::Mockolate.Internals.MethodRecords<int>").And
-			.Contains(".Append((global::Mockolate.Internals.MockInteractions)MockRegistryProvider.Value.Interactions, ")
+			.Contains(".Append((global::Mockolate.Internals.MockInteractions)global::Mockolate.Mock.IStaticOps.MockRegistryProvider.Value.Interactions, ")
 			.Because(
 				"static methods record their calls in the interactions of the AsyncLocal-backed registry")
 			.And

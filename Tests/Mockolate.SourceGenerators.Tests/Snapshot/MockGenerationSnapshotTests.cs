@@ -261,6 +261,19 @@ public sealed partial class MockGenerationSnapshotTests
             """,
             []),
         new(
+            "GeneratedNameClashes_CanBeCreated",
+            ["GeneratedNameClashes.cs",],
+            """
+            IGeneratedNameClashes sut1 = IGeneratedNameClashes.CreateMock();
+            GeneratedNameClashes sut2 = GeneratedNameClashes.CreateMock();
+            GeneratedNameClashes sut3 = GeneratedNameClashes.CreateMock().Implementing<IGeneratedNameClashes>();
+            IGeneratedNameClashRoot sut4 = IGeneratedNameClashRoot.CreateMock();
+            Parent sut5 = Parent.CreateMock();
+            IStaticGeneratedNameClashes sut6 = IStaticGeneratedNameClashes.CreateMock();
+            """,
+            [],
+            AutoMocking: true),
+        new(
             "GenericMethodAnyTypeArgument_CanBeCreated",
             [
                 "IGenericMethodAnyTypeArgument.cs", "IAnyTypeRequest.cs", "IAnyTypeSender.cs",

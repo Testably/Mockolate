@@ -118,7 +118,7 @@ internal static partial class SourceTemplates
 	/// </remarks>
 	internal static MemberIdTable ComputeMemberIds(MemberAliases aliases, params Class[] classes)
 	{
-		MemberIdTable table = new(aliases);
+		MemberIdTable table = new(aliases, classes[0]);
 		foreach (Class @class in classes)
 		{
 			AddMissing(@class.AllProperties().Where(p => !p.IsIndexer), table.PropertyGetIds, table.AddProperty,
@@ -161,12 +161,22 @@ internal static partial class SourceTemplates
 		private readonly MemberAliases _aliases;
 		private readonly List<string> _declarations = new();
 		private readonly List<(Property Property, string FieldName)> _propertyGetterAccessFields = new();
-		private readonly Dictionary<string, int> _usedIdentifiers = new();
+		private readonly Class _mockedClass;
+		private readonly HashSet<string> _usedIdentifiers = new(StringComparer.Ordinal);
+		private readonly HashSet<string> _usedFieldNames = new(StringComparer.Ordinal);
+		private readonly Dictionary<string, string> _eventBackingFieldNames = new(StringComparer.Ordinal);
 
-		internal MemberIdTable(MemberAliases aliases)
+		internal MemberIdTable(MemberAliases aliases, Class mockedClass)
 		{
 			_aliases = aliases;
+			_mockedClass = mockedClass;
+			MemberCountName = mockedClass.GetUniqueName("MemberCount", "MockolateMemberCount");
 		}
+
+		/// <summary>
+		///     The name of the constant that holds the number of member ids.
+		/// </summary>
+		internal string MemberCountName { get; }
 
 		/// <summary>
 		///     True when the member is an additional interface member that the mocked class already
@@ -193,6 +203,14 @@ internal static partial class SourceTemplates
 			=> _declarations[MethodIds[_aliases.Resolve(method)]];
 
 		internal bool HasIdentifier(string identifier) => _declarations.Contains(identifier);
+
+		/// <summary>
+		///     Whether the mock class declares a member id, the member count or a property access with the
+		///     <paramref name="name" />.
+		/// </summary>
+		internal bool Declares(string name)
+			=> _declarations.Contains(name) || string.Equals(name, MemberCountName, StringComparison.Ordinal) ||
+			   PropertyGetterAccessFieldNames.ContainsValue(name);
 
 		internal string GetPropertyGetIdentifier(Property property)
 			=> _declarations[PropertyGetIds[_aliases.Resolve(property)]];
@@ -222,14 +240,50 @@ internal static partial class SourceTemplates
 		private string UniqueIdentifier(string baseIdentifier)
 		{
 			string sanitized = Sanitize(baseIdentifier);
-			if (!_usedIdentifiers.TryGetValue(sanitized, out int count))
+			string identifier = sanitized;
+			int count = 1;
+			// A suffixed identifier can equal the identifier of another member (`Foo_2`), and the fields
+			// named after the identifier share their scope with the members of the mocked class.
+			while (_mockedClass.HasReservedName("MemberId_" + identifier) ||
+			       _mockedClass.HasReservedName("PropertyAccess_" + identifier) ||
+			       !_usedIdentifiers.Add(identifier))
 			{
-				_usedIdentifiers[sanitized] = 1;
-				return sanitized;
+				identifier = sanitized + "_" + (++count).ToString(CultureInfo.InvariantCulture);
 			}
 
-			_usedIdentifiers[sanitized] = count + 1;
-			return sanitized + "_" + (count + 1).ToString(CultureInfo.InvariantCulture);
+			return identifier;
+		}
+
+		/// <summary>
+		///     Returns a name for a field of the mock class that starts with <paramref name="baseName" /> and differs
+		///     from the fields named before and from the members of the mocked class.
+		/// </summary>
+		internal string UniqueFieldName(string baseName)
+		{
+			string name = baseName;
+			int count = 1;
+			while (_mockedClass.HasReservedName(name) || !_usedFieldNames.Add(name))
+			{
+				name = baseName + "_" + (++count).ToString(CultureInfo.InvariantCulture);
+			}
+
+			return name;
+		}
+
+		/// <summary>
+		///     The name of the field that holds the subscribers of the <paramref name="event" />, which its accessors
+		///     and its raise methods share.
+		/// </summary>
+		internal string GetEventBackingFieldName(Event @event)
+		{
+			string baseName = @event.GetBackingFieldName();
+			if (!_eventBackingFieldNames.TryGetValue(baseName, out string? name))
+			{
+				name = UniqueFieldName(baseName);
+				_eventBackingFieldNames[baseName] = name;
+			}
+
+			return name;
 		}
 
 		internal void AddProperty(Property property)
@@ -297,7 +351,7 @@ internal static partial class SourceTemplates
 			string offsetPrefix = idOffset is null ? "" : idOffset + " + ";
 			if (_declarations.Count == 0)
 			{
-				sb.Append(indent).Append("internal const int MemberCount = ").Append(offsetPrefix).Append("0;").AppendLine();
+				sb.Append(indent).Append("internal const int ").Append(MemberCountName).Append(" = ").Append(offsetPrefix).Append("0;").AppendLine();
 				return;
 			}
 
@@ -307,7 +361,7 @@ internal static partial class SourceTemplates
 					.Append(" = ").Append(offsetPrefix).Append(i).Append(';').AppendLine();
 			}
 
-			sb.Append(indent).Append("internal const int MemberCount = ").Append(offsetPrefix).Append(_declarations.Count)
+			sb.Append(indent).Append("internal const int ").Append(MemberCountName).Append(" = ").Append(offsetPrefix).Append(_declarations.Count)
 				.Append(';').AppendLine();
 
 			foreach ((Property property, string fieldName) in _propertyGetterAccessFields)
