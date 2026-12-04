@@ -238,15 +238,23 @@ Interfaces in the `System`, `Microsoft` and `Windows` namespaces are not auto-mo
 </PropertyGroup>
 ```
 
-To auto-mock the interfaces of some namespaces anyway, list them as exceptions in `MockolateAutoMockingIncludedNamespaces`. An included namespace wins over the excluded namespaces and over `System`, `Microsoft` and `Windows`. By default, the list contains `System.IO.Abstractions`, so that the file system interfaces of Testably.Abstractions and TestableIO.System.IO.Abstractions are auto-mocked. To keep this default, add your namespaces to `$(MockolateAutoMockingIncludedNamespaces)` in the project file:
+To auto-mock the interfaces of some namespaces anyway, list them as exceptions in `MockolateAutoMockingIncludedNamespaces`. An included namespace wins over the excluded namespaces and over `System`, `Microsoft` and `Windows`:
 
 ```xml
 <PropertyGroup>
-    <MockolateAutoMockingIncludedNamespaces>$(MockolateAutoMockingIncludedNamespaces);Microsoft.Extensions.Logging</MockolateAutoMockingIncludedNamespaces>
+    <MockolateAutoMockingIncludedNamespaces>Microsoft.Extensions.Logging</MockolateAutoMockingIncludedNamespaces>
 </PropertyGroup>
 ```
 
-To turn the default off, set `MockolateAutoMockingIncludedNamespaces` to an empty value in the project file. Adding `System.IO.Abstractions` to the excluded namespaces has no effect, because the included namespace wins.
+The list is empty by default and only adds exceptions: Mockolate does not count `System.IO.Abstractions` as a framework namespace, so the file system interfaces of Testably.Abstractions and TestableIO.System.IO.Abstractions are auto-mocked whatever you set in the list, also in `Directory.Build.props`. Like any other namespace, `System.IO.Abstractions` and its nested namespaces follow `MockolateAutoMockingExcludedNamespaces`. To turn their auto-mocks off, exclude it:
+
+```xml
+<PropertyGroup>
+    <MockolateAutoMockingExcludedNamespaces>System.IO.Abstractions</MockolateAutoMockingExcludedNamespaces>
+</PropertyGroup>
+```
+
+Excluding a parent namespace, e.g. `System`, also turns them off. A mock that you create with `CreateMock` is still used.
 
 Both lists also apply to the nested namespaces, e.g. listing `Sdk` also covers `Sdk.Storage`.
 
@@ -258,7 +266,6 @@ Both lists also apply to the nested namespaces, e.g. listing `Sdk` also covers `
 - The base class implementation of a class mock also takes precedence, and `ThrowingWhenNotSetup()` still throws. A `WithDefaultValueFor` factory that returns `null` counts as no value, so the member returns an auto-mock instead.
 - The auto-mock is created when the member computes its default value, so `Initialize<T>(…)` can run for an auto-mock that the member never returns, e.g. when a setup provides the value of a property.
 - The `MockolateSkipAutoMocking` property applies to the project whose `CreateMock` creates the mock: mocks created in a project with the property return no auto-mocks.
-- `Directory.Build.props` is read before the Mockolate package sets the default included namespaces, so `$(MockolateAutoMockingIncludedNamespaces)` is still empty there: a list set there replaces the default, and an empty value there does not turn the default off. Set the list in the project file or in `Directory.Build.targets` instead.
 - The entries of both namespace lists can also be written on separate lines.
 - An interface that members return in several spellings, e.g. `IRepository<string?>` and `IRepository<string>`, gets one auto-mock whose `Mock` property accepts every spelling, unless the project creates a mock of one spelling with `CreateMock`.
 - The generator skips interfaces whose mock would not compile cleanly, e.g. interfaces that are inaccessible, obsolete or experimental, nested in a generic type, have static abstract members or a member named `CreateMock`, or use pointers or unsupported ref structs. It also skips interfaces in the global namespace, `out` parameters and indexers that return a task. Such members still return `null`, or a task with a `null` result; set them up yourself or register a factory with `WithDefaultValueFor`.
@@ -489,12 +496,12 @@ The arguments are filled by the same rules. Pass your own by name, and the other
 <details>
 <summary>Details and limitations</summary>
 
-- A parameter is mockable when its type is an interface outside the global, `System`, `Microsoft` and `Windows` namespaces that the generator can mock without a `CreateMock` call of its own, by the same mockability rules as an auto-mock (see the limitations of [auto-mocking](#auto-mocking)). `ILogger`, `ILogger<T>`, `ILoggerFactory` and `IMemoryCache` are mockable too, because Mockolate has dedicated mocks for [logging](09-special-types/03-logging.md) and the [memory cache](09-special-types/04-memory-cache.md).
+- A parameter is mockable when its type is an interface outside the global, `System`, `Microsoft` and `Windows` namespaces that the generator can mock without a `CreateMock` call of its own, by the same mockability rules as an auto-mock (see the limitations of [auto-mocking](#auto-mocking)). `ILogger`, `ILogger<T>`, `ILoggerFactory` and `IMemoryCache` are mockable too, because Mockolate has dedicated mocks for [logging](09-special-types/03-logging.md) and the [memory cache](09-special-types/04-memory-cache.md). So are the interfaces of `System.IO.Abstractions`, e.g. `IFileSystem`, which Mockolate does not count as a framework namespace; the auto-mocking namespace lists do not apply to constructor dependencies.
 - A class with a constructor that can be called without arguments uses that constructor, so its optional parameters keep their defaults instead of getting mocks, unless another constructor is marked with `[ActivatorUtilitiesConstructor]`.
 - When several constructors share the most parameters and none is marked with `[ActivatorUtilitiesConstructor]`, `CreateMock()` fails with a `MockException`; pass the constructor parameters yourself. Constructors with `ref`, `out`, `ref readonly`, pointer or ref struct parameters and obsolete constructors are not filled. Like for `ActivatorUtilities`, `[ActivatorUtilitiesConstructor]` only counts on a `public` constructor, or a `protected` or `protected internal` one of an abstract class. It is also ignored on a constructor that Mockolate can neither fill nor call without arguments and on an obsolete constructor, and when several usable constructors carry it, where `ActivatorUtilities` would throw. Constructor parameters that you pass with `CreateMock([...])` are matched first with the constructor that `CreateMock()` fills, so that also `Implementing<T>()` calls it again. The attribute is matched by its full name, so Mockolate needs no reference to the package.
 - Only the constructors that the mock [can call](#which-constructors-a-mock-can-call) are considered: `internal` ones count when the class is declared in your assembly or visible to it with `[InternalsVisibleTo]`, `private` ones never.
 - A class dependency is not created for you: it needs a [default value](#default-values) or an argument.
-- An interface of the `System`, `Microsoft` or `Windows` namespaces, such as `IServiceProvider`, needs a [default value](#default-values) in `CreateMock()`, while `CreateMock(out ...)` creates a mock for it when the default values provide none.
+- Any other interface of the `System`, `Microsoft` or `Windows` namespaces, such as `IServiceProvider`, needs a [default value](#default-values) in `CreateMock()`, while `CreateMock(out ...)` creates a mock for it when the default values provide none.
 - `CreateMock(out ...)` is available for sealed classes and records that your assembly can access, with a single accessible constructor with the most parameters, or one marked with `[ActivatorUtilitiesConstructor]`, that sets all `required` members. They must not be abstract, generic or nested in a generic type, obsolete, file-local, in the `System`, `Microsoft` or `Windows` namespaces, or have a member named `CreateMock` or inherit one that hides the generated one, and [Mockolate0002](10-analyzers.md#mockolate0002) reports the reason at the call. On a class that can be mocked, use `CreateMock()` and `Mock.ConstructorArgument<T>()`.
 - The mocks of the constructor dependencies are shared with mocks that `CreateMock` creates of the same type. With [auto-mocking](#auto-mocking), the generator also creates the auto-mocks of the interfaces that the dependencies return.
 

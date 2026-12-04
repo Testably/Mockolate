@@ -69,6 +69,42 @@ public sealed partial class ConstructorDependencyTests
 	}
 
 	[Test]
+	public async Task ClassWithBuiltInIncludedNamespaceDependency_ShouldMockIt()
+	{
+		MetadataReference external = ExternalAssembly.Compile("""
+		                                                      namespace System.IO.Abstractions;
+
+		                                                      public interface IFileSystem
+		                                                      {
+		                                                          bool Exists(string path);
+		                                                      }
+		                                                      """);
+
+		GeneratorResult result = Generator.RunWithReferences("""
+		                                                     #pragma warning disable CS9113
+		                                                     using Mockolate;
+
+		                                                     namespace MyCode
+		                                                     {
+		                                                         public class Svc(System.IO.Abstractions.IFileSystem fileSystem);
+
+		                                                         public class Program
+		                                                         {
+		                                                             public static void Main(string[] args)
+		                                                             {
+		                                                                 _ = Svc.CreateMock();
+		                                                             }
+		                                                         }
+		                                                     }
+		                                                     """, [external,]);
+
+		await That(result.Diagnostics).IsEmpty();
+		await That(result.Sources).ContainsKey("Mock.IFileSystem.g.cs");
+		await That(result.Sources["Mock.Svc.g.cs"])
+			.Contains("global::System.IO.Abstractions.IFileSystem d1 = global::Mockolate.Internals.ConstructorDefaultValue.Get(mockRegistry.Behavior, static mockolateBehavior => global::System.IO.Abstractions.IFileSystem.CreateMock(mockolateBehavior));");
+	}
+
+	[Test]
 	public async Task ClassWithParameterlessConstructor_ShouldNotFillTheOtherConstructor()
 	{
 		GeneratorResult result = Generator.Run("""

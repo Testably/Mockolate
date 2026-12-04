@@ -17,10 +17,11 @@ public static class MSBuildProject
 	/// <remarks>
 	///     The <paramref name="projectContent" /> stands between the imports of <c>Mockolate.props</c> and
 	///     <c>Mockolate.targets</c>, like the content of a project that references the package, and the
-	///     <paramref name="directoryBuildTargets" /> are imported after them.
+	///     <paramref name="directoryBuildTargets" /> are imported after them. The <paramref name="directoryBuildProps" />
+	///     are imported before <c>Mockolate.props</c>.
 	/// </remarks>
 	public static Dictionary<string, string> GetCompilerVisibleProperties(string projectContent,
-		string directoryBuildTargets = "")
+		string directoryBuildTargets = "", string directoryBuildProps = "")
 	{
 		string buildDirectory = typeof(MSBuildProject).Assembly
 			.GetCustomAttributes<AssemblyMetadataAttribute>()
@@ -31,7 +32,8 @@ public static class MSBuildProject
 		{
 			string editorConfig = Path.Combine(directory, "Generated.editorconfig");
 			// An own Directory.Build.props keeps MSBuild from importing one from a parent directory.
-			File.WriteAllText(Path.Combine(directory, "Directory.Build.props"), "<Project/>");
+			File.WriteAllText(Path.Combine(directory, "Directory.Build.props"),
+				$"<Project>{directoryBuildProps}</Project>");
 			File.WriteAllText(Path.Combine(directory, "Directory.Build.targets"),
 				$"<Project>{directoryBuildTargets}</Project>");
 			File.WriteAllText(Path.Combine(directory, "Consumer.csproj"), $"""

@@ -69,7 +69,7 @@ public sealed partial class AutoMockingTests
 		}
 
 		[Test]
-		public async Task IncludedNamespaces_WhenEmpty_ShouldNotIncludeTheDefault()
+		public async Task IncludedNamespaces_WhenEmpty_ShouldStillIncludeTheBuiltInNamespaces()
 		{
 			Dictionary<string, string> options = MSBuildProject.GetCompilerVisibleProperties("""
 				<PropertyGroup>
@@ -81,9 +81,76 @@ public sealed partial class AutoMockingTests
 
 			await That(result.Diagnostics).IsEmpty();
 			await That(result.Sources)
-				.DoesNotContainKey("Mock.IFileSystem.g.cs").And
+				.ContainsKey("Mock.IFileSystem.g.cs").And
 				.DoesNotContainKey("Mock.ILogger.g.cs").And
 				.ContainsKey("Mock.IKept.g.cs");
+		}
+
+		[Test]
+		public async Task IncludedNamespaces_WhenNotSet_ShouldIncludeTheBuiltInNamespaces()
+		{
+			Dictionary<string, string> options = MSBuildProject.GetCompilerVisibleProperties("");
+
+			GeneratorResult result = Run(options);
+
+			await That(result.Diagnostics).IsEmpty();
+			await That(result.Sources)
+				.ContainsKey("Mock.IFileSystem.g.cs").And
+				.DoesNotContainKey("Mock.ILogger.g.cs");
+		}
+
+		[Test]
+		public async Task IncludedNamespaces_WhenReplaced_ShouldAddToTheBuiltInNamespaces()
+		{
+			Dictionary<string, string> options = MSBuildProject.GetCompilerVisibleProperties("""
+				<PropertyGroup>
+					<MockolateAutoMockingIncludedNamespaces>Microsoft.Sdk</MockolateAutoMockingIncludedNamespaces>
+				</PropertyGroup>
+				""");
+
+			GeneratorResult result = Run(options);
+
+			await That(result.Diagnostics).IsEmpty();
+			await That(result.Sources)
+				.ContainsKey("Mock.IFileSystem.g.cs").And
+				.ContainsKey("Mock.ILogger.g.cs");
+		}
+
+		[Test]
+		public async Task IncludedNamespaces_WhenSetInDirectoryBuildProps_ShouldAddToTheBuiltInNamespaces()
+		{
+			Dictionary<string, string> options = MSBuildProject.GetCompilerVisibleProperties("", directoryBuildProps: """
+				<PropertyGroup>
+					<MockolateAutoMockingIncludedNamespaces>Microsoft.Sdk</MockolateAutoMockingIncludedNamespaces>
+				</PropertyGroup>
+				""");
+
+			GeneratorResult result = Run(options);
+
+			await That(result.Diagnostics).IsEmpty();
+			await That(result.Sources)
+				.ContainsKey("Mock.IFileSystem.g.cs").And
+				.ContainsKey("Mock.ILogger.g.cs")
+				.Because("Directory.Build.props is imported before the props of the package, which must not replace the list");
+		}
+
+		[Test]
+		public async Task ExcludedNamespaces_WhenTheyContainABuiltInNamespace_ShouldNotIncludeIt()
+		{
+			Dictionary<string, string> options = MSBuildProject.GetCompilerVisibleProperties("""
+				<PropertyGroup>
+					<MockolateAutoMockingExcludedNamespaces>Sdk;System.IO.Abstractions</MockolateAutoMockingExcludedNamespaces>
+					<MockolateAutoMockingIncludedNamespaces>Microsoft.Sdk</MockolateAutoMockingIncludedNamespaces>
+				</PropertyGroup>
+				""");
+
+			GeneratorResult result = Run(options);
+
+			await That(result.Diagnostics).IsEmpty();
+			await That(result.Sources)
+				.DoesNotContainKey("Mock.IFileSystem.g.cs").And
+				.DoesNotContainKey("Mock.IClient.g.cs").And
+				.ContainsKey("Mock.ILogger.g.cs");
 		}
 
 		[Test]

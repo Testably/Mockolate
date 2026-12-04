@@ -151,11 +151,14 @@ internal static partial class MockGeneratorHelpers
 	///     because no <c>CreateMock</c> call in the user code names them. Framework interfaces such as
 	///     <c>IEnumerable&lt;T&gt;</c> would be mocks that return <see langword="null" />, so only the interfaces with a
 	///     <see cref="MockAdapter" />, e.g. <c>ILogger</c>, <c>ILogger&lt;T&gt;</c> or <c>IMemoryCache</c>, for which
-	///     Mockolate has dedicated mocks, are mocked from the framework namespaces.
+	///     Mockolate has dedicated mocks, and the interfaces of the
+	///     <see cref="AutoMockingOptions.BuiltInIncludedNamespaces" />, e.g. <c>IFileSystem</c>, are mocked from the
+	///     framework namespaces.
 	/// </summary>
 	private static bool IsDependencyMockable(ITypeSymbol type, Compilation compilation)
 		=> type is INamedTypeSymbol namedType &&
-		   (!IsFrameworkNamespace(namedType.ContainingNamespace) || IsAdaptedInterface(namedType)) &&
+		   (!IsFrameworkNamespace(namedType.ContainingNamespace) || IsAdaptedInterface(namedType) ||
+		    AutoMockingOptions.IsBuiltIn(namedType.ContainingNamespace.ToDisplayString())) &&
 		   CanBeMockedImplicitly(namedType, compilation.Assembly);
 
 	private static bool IsAdaptedInterface(INamedTypeSymbol type)
