@@ -46,6 +46,15 @@ public static class Generator
 		=> RunCore([source,], DocumentationMode.Parse, [], externalReferences, assemblyTypes,
 			globalOptions: globalOptions);
 
+	/// <summary>
+	///     Runs the generator on a compilation that targets <c>netstandard2.0</c> (see <see cref="NetStandardReferences" />)
+	///     instead of the framework of the test run.
+	/// </summary>
+	public static GeneratorResult RunOnNetStandard([StringSyntax("c#-test")] string source,
+		params MetadataReference[] externalReferences)
+		=> RunCore([source,], DocumentationMode.Parse, [], externalReferences, [],
+			frameworkReferences: NetStandardReferences.All);
+
 	public static GeneratorResult Run([StringSyntax("c#-test")] string source, LanguageVersion languageVersion,
 		IReadOnlyDictionary<string, string>? globalOptions)
 		=> RunCore([source,], DocumentationMode.Parse, [], [], [], languageVersion, globalOptions);
@@ -67,7 +76,8 @@ public static class Generator
 	private static GeneratorResult RunCore(string[] sources, DocumentationMode documentationMode,
 		string[] preprocessorSymbols, MetadataReference[] externalReferences, Type[] assemblyTypes,
 		LanguageVersion languageVersion = LanguageVersion.CSharp14,
-		IReadOnlyDictionary<string, string>? globalOptions = null, bool allowUnsafe = false)
+		IReadOnlyDictionary<string, string>? globalOptions = null, bool allowUnsafe = false,
+		MetadataReference[]? frameworkReferences = null)
 	{
 		MockGenerator generator = new();
 		CSharpParseOptions parseOptions = new CSharpParseOptions(languageVersion, documentationMode)
@@ -79,7 +89,7 @@ public static class Generator
 		CSharpCompilation compilation = CSharpCompilation.Create(
 			"TestAssembly",
 			syntaxTrees,
-			[..GetReferences(assemblyTypes), ..externalReferences,],
+			[..frameworkReferences ?? [..GetReferences(assemblyTypes),], ..externalReferences,],
 			new CSharpCompilationOptions(OutputKind.ConsoleApplication, allowUnsafe: allowUnsafe));
 
 		GeneratorDriver driver = CSharpGeneratorDriver.Create(

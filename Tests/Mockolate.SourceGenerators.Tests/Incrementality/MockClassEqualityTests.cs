@@ -3,6 +3,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Mockolate.SourceGenerators.Entities;
+using Mockolate.SourceGenerators.Internals;
 
 namespace Mockolate.SourceGenerators.Tests.Incrementality;
 
@@ -69,6 +70,32 @@ public sealed partial class MockClassEqualityTests
 
 		await That(a.Equals(b)).IsFalse()
 			.Because("the mock constructor repeats the attribute");
+	}
+
+	[Test]
+	public async Task TwoMockClassesOfTheSameType_WhenOnlyOneCompilationCanNameTheUnscopedRefAttribute_ShouldNotBeEqual()
+	{
+		const string polyfill =
+			"namespace System.Diagnostics.CodeAnalysis { internal sealed class UnscopedRefAttribute : Attribute { } }";
+		MetadataReference library = ExternalAssembly.Compile(
+			polyfill + "public interface IRef { ref int Get([System.Diagnostics.CodeAnalysis.UnscopedRef] ref int value); }",
+			"PolyfillLibrary", onNetStandard: true);
+		CSharpCompilation withoutAttribute = CSharpCompilation.Create("Consumer", [],
+			[..NetStandardReferences.All, library,],
+			new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
+		CSharpCompilation withPolyfill = withoutAttribute.AddSyntaxTrees(CSharpSyntaxTree.ParseText(polyfill));
+
+		MockClass a = CreateInScope(withoutAttribute, "IRef");
+		MockClass b = CreateInScope(withPolyfill, "IRef");
+
+		await That(a.Equals(b)).IsFalse()
+			.Because("the mock repeats the attribute only when it can name it");
+	}
+
+	private static MockClass CreateInScope(Compilation compilation, string typeName)
+	{
+		using EntityCache.Scope scope = EntityCache.EnterScope(EntityCache.GetOrCreate(compilation));
+		return new MockClass([compilation.GetTypeByMetadataName(typeName)!,], compilation);
 	}
 
 	[Test]

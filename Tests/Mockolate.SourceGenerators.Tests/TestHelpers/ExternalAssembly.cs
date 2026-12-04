@@ -12,16 +12,18 @@ public static class ExternalAssembly
 	/// <summary>
 	///     Compiles the <paramref name="source" /> into an in-memory library named
 	///     <paramref name="assemblyName" /> and returns a reference to it; the <paramref name="references" /> are
-	///     available in addition to the assemblies of the test run.
+	///     available in addition to the assemblies of the test run, or of <c>netstandard2.0</c> with
+	///     <paramref name="onNetStandard" />.
 	/// </summary>
 	public static MetadataReference Compile([StringSyntax("c#-test")] string source,
-		string assemblyName = "ExternalAssembly", bool allowUnsafe = false, MetadataReference[]? references = null)
+		string assemblyName = "ExternalAssembly", bool allowUnsafe = false, MetadataReference[]? references = null,
+		bool onNetStandard = false)
 	{
 		CSharpParseOptions parseOptions = new(LanguageVersion.Latest);
 		CSharpCompilation compilation = CSharpCompilation.Create(
 			assemblyName,
 			[CSharpSyntaxTree.ParseText(source, parseOptions),],
-			[..Generator.GetReferences([]), ..references ?? [],],
+			[..onNetStandard ? NetStandardReferences.All : [..Generator.GetReferences([]),], ..references ?? [],],
 			new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary, allowUnsafe: allowUnsafe));
 
 		using MemoryStream stream = new();
