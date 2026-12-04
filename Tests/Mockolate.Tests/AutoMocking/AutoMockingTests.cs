@@ -172,7 +172,7 @@ public sealed partial class AutoMockingTests
 		result.Mock.Setup.Exists(It.IsAny<string?>()).Returns(true);
 
 		await That(sut.File.Exists("foo.txt")).IsTrue()
-			.Because("System.IO.Abstractions is included in the auto-mocked namespaces by default");
+			.Because("System.IO.Abstractions is a built-in included namespace");
 	}
 
 	[Test]

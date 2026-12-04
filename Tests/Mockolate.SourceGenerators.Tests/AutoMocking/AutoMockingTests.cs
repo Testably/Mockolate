@@ -385,6 +385,144 @@ public sealed partial class AutoMockingTests
 	}
 
 	[Test]
+	[Arguments(null)]
+	[Arguments("")]
+	[Arguments("Other")]
+	public async Task BuiltInIncludedNamespaces_ShouldBeMockedWhateverTheIncludedNamespaces(string? includedNamespaces)
+	{
+		Dictionary<string, string> options = new();
+		if (includedNamespaces is not null)
+		{
+			options["build_property.MockolateAutoMockingIncludedNamespaces"] = includedNamespaces;
+		}
+
+		GeneratorResult result = Generator.RunWithReferences(FileSystemConsumer, [FileSystemAssembly(),], options);
+
+		await That(result.Diagnostics).IsEmpty();
+		await That(result.Sources)
+			.ContainsKey("Mock.IFileSystem.g.cs").And
+			.ContainsKey("Mock.IFile.g.cs")
+			.Because("the included namespaces of the project add to the built-in System.IO.Abstractions");
+	}
+
+	[Test]
+	[Arguments("System.IO.Abstractions")]
+	[Arguments("System.IO.Abstractions.")]
+	[Arguments("System.IO")]
+	public async Task BuiltInIncludedNamespaces_WhenExcluded_ShouldNotBeMocked(string excludedNamespaces)
+	{
+		GeneratorResult result = Generator.RunWithReferences(FileSystemConsumer, [FileSystemAssembly(),],
+			new Dictionary<string, string>
+			{
+				["build_property.MockolateAutoMockingExcludedNamespaces"] = excludedNamespaces,
+			});
+
+		await That(result.Diagnostics).IsEmpty();
+		await That(result.Sources)
+			.DoesNotContainKey("Mock.IFileSystem.g.cs").And
+			.DoesNotContainKey("Mock.IFile.g.cs");
+	}
+
+	[Test]
+	public async Task BuiltInIncludedNamespaces_WhenANestedNamespaceIsExcluded_ShouldOnlyExcludeTheNestedNamespace()
+	{
+		MetadataReference external = ExternalAssembly.Compile("""
+		                                                      namespace System.IO.Abstractions
+		                                                      {
+		                                                          public interface IFileSystem
+		                                                          {
+		                                                              TestingHelpers.IMockFileDataAccessor GetAccessor();
+		                                                          }
+		                                                      }
+
+		                                                      namespace System.IO.Abstractions.TestingHelpers
+		                                                      {
+		                                                          public interface IMockFileDataAccessor { }
+		                                                      }
+		                                                      """);
+
+		GeneratorResult result = Generator.RunWithReferences(FileSystemConsumer, [external,],
+			new Dictionary<string, string>
+			{
+				["build_property.MockolateAutoMockingExcludedNamespaces"] = "System.IO.Abstractions.TestingHelpers",
+			});
+
+		await That(result.Diagnostics).IsEmpty();
+		await That(result.Sources)
+			.ContainsKey("Mock.IFileSystem.g.cs").And
+			.DoesNotContainKey("Mock.IMockFileDataAccessor.g.cs");
+	}
+
+	[Test]
+	[Arguments("System.IO.Abstractions")]
+	[Arguments("System")]
+	public async Task BuiltInIncludedNamespaces_WhenExcluded_ShouldStillUseMocksCreatedWithCreateMock(
+		string excludedNamespaces)
+	{
+		GeneratorResult result = Generator.RunWithReferences("""
+		                                                     using Mockolate;
+
+		                                                     namespace MyCode;
+
+		                                                     public interface IMyInterface
+		                                                     {
+		                                                         System.IO.Abstractions.IFileSystem GetFileSystem();
+		                                                     }
+
+		                                                     public class Program
+		                                                     {
+		                                                         public static void Main(string[] args)
+		                                                         {
+		                                                             _ = IMyInterface.CreateMock();
+		                                                             _ = System.IO.Abstractions.IFileSystem.CreateMock();
+		                                                         }
+		                                                     }
+		                                                     """, [FileSystemAssembly(),], new Dictionary<string, string>
+		{
+			["build_property.MockolateAutoMockingExcludedNamespaces"] = excludedNamespaces,
+		});
+
+		await That(result.Diagnostics).IsEmpty();
+		await That(result.Sources)
+			.ContainsKey("Mock.IFileSystem.g.cs").And
+			.DoesNotContainKey("Mock.IFile.g.cs")
+			.Because("the excluded namespaces only keep the generator from discovering mocks");
+		await That(result.Sources["Mock.IMyInterface.g.cs"])
+			.Contains("AutoMockOr<global::System.IO.Abstractions.IFileSystem>");
+	}
+
+	private const string FileSystemConsumer = """
+	                                          using Mockolate;
+
+	                                          namespace MyCode;
+
+	                                          public interface IMyInterface
+	                                          {
+	                                              System.IO.Abstractions.IFileSystem GetFileSystem();
+	                                          }
+
+	                                          public class Program
+	                                          {
+	                                              public static void Main(string[] args) => _ = IMyInterface.CreateMock();
+	                                          }
+	                                          """;
+
+	private static MetadataReference FileSystemAssembly()
+		=> ExternalAssembly.Compile("""
+		                            namespace System.IO.Abstractions;
+
+		                            public interface IFile
+		                            {
+		                                bool Exists(string path);
+		                            }
+
+		                            public interface IFileSystem
+		                            {
+		                                IFile File { get; }
+		                            }
+		                            """);
+
+	[Test]
 	public async Task IncludedRootNamespace_ShouldIncludeAllNestedNamespaces()
 	{
 		GeneratorResult result = Generator.Run([
