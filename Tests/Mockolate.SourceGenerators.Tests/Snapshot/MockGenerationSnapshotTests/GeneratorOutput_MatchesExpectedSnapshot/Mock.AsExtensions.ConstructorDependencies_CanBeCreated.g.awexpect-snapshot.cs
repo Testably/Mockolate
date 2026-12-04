@@ -7,6 +7,7 @@
 // </auto-generated>
 //----------------------
 
+#pragma warning disable MockolateExp001
 #nullable enable annotations
 namespace Mockolate;
 

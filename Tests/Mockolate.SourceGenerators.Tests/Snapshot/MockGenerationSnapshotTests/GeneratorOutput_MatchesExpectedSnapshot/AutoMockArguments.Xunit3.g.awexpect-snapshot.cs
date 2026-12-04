@@ -7,6 +7,7 @@
 // </auto-generated>
 //----------------------
 
+#pragma warning disable MockolateExp001
 #if MOCKOLATE_XUNIT3
 #nullable enable
 namespace Mockolate.Integrations.Xunit

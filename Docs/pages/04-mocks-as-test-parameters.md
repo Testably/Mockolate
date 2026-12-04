@@ -198,9 +198,16 @@ private static decimal[] Prices => [20m, 4.5m];
 
 ## Provide a value with an attribute
 
+:::warning[Experimental]
+
+Value providers are experimental: `IParameterValueProvider`, `IParameterValueProvider<T>`, `ParameterValueContext` and `[ProvidesValuesFor]` may change in a minor version. The compiler reports each use in your code with the error [MockolateExp001](10-analyzers.md#mockolateexp001); suppress it with `#pragma warning disable MockolateExp001` or `<NoWarn>$(NoWarn);MockolateExp001</NoWarn>`.
+
+:::
+
 To reuse how a value is made across test classes, write an attribute that implements `IParameterValueProvider` and put it on the parameter. Mockolate calls `ProvideValue` with a `ParameterValueContext`, whose `Parameter` lets the attribute use the type or name of the parameter:
 
 ```csharp
+#pragma warning disable MockolateExp001 // Value providers are experimental
 [ProvidesValuesFor(typeof(Discount))]
 public sealed class DiscountedAttribute(string type, int percentage) : Attribute, IParameterValueProvider
 {
@@ -226,6 +233,7 @@ public async Task GetPrice_ShouldApplyTheDiscount(ChocolateCashier sut, IChocola
 On .NET 8 or later, implement `IParameterValueProvider<T>` instead, so that `ProvideValue` returns the type of the value. The analyzer then knows the type without `[ProvidesValuesFor]`, which can still narrow it:
 
 ```csharp
+#pragma warning disable MockolateExp001 // Value providers are experimental
 public sealed class DiscountedAttribute(string type, int percentage) : Attribute, IParameterValueProvider<Discount>
 {
     public Discount ProvideValue(ParameterValueContext context) => new() { Type = type, Percentage = percentage };
@@ -239,6 +247,7 @@ The interface implements the untyped `ProvideValue` itself, so the attribute can
 When the attribute returns a collection that the parameter cannot take, each element is one test case, like for [`[ValueFrom]`](#run-a-test-case-for-each-element). So an attribute for inline values takes a few lines:
 
 ```csharp
+#pragma warning disable MockolateExp001 // Value providers are experimental
 [AttributeUsage(AttributeTargets.Parameter)]
 public sealed class OneOfAttribute(params object?[] values) : Attribute, IParameterValueProvider
 {

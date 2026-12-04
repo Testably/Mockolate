@@ -347,6 +347,7 @@ A parameter whose type contains a type parameter of a generic test method gets t
 An attribute that implements `IParameterValueProvider` [provides the value](04-mocks-as-test-parameters.md#provide-a-value-with-an-attribute) of a test parameter. When it declares the types of its values with `[ProvidesValuesFor]`, one of them, or the element type of a declared collection type, must be assignable to the parameter. An `IParameterValueProvider<T>` is checked against `T`, which must be assignable to the parameter, have elements that are, or be wider, like `object` for an `int` parameter; its `[ProvidesValuesFor]` types only count where they narrow `T`, and Mockolate ignores the others at runtime too. An open generic type such as `typeof(List<>)` only narrows `object` and a non-generic `T`, such as `IEnumerable`. Otherwise, the test fails at runtime:
 
 ```csharp
+#pragma warning disable MockolateExp001 // Value providers are experimental
 [ProvidesValuesFor(typeof(string))]
 public sealed class FileNameAttribute : Attribute, IParameterValueProvider
 {
@@ -469,3 +470,33 @@ timer.Mock.Setup.Wait(new TimeSpan(0, 0, 5));
 ```
 
 </ApplyFix>
+
+## MockolateExp001
+
+**An experimental API is used.**
+
+The value providers, that is `IParameterValueProvider`, `IParameterValueProvider<T>`, `ParameterValueContext` and `[ProvidesValuesFor]`, are marked `[Experimental("MockolateExp001")]`. Unlike the rules above, the C# compiler reports this diagnostic, as an error, for every use in your code; its ID is not numbered like the rules, so suppressing it never silences one of them. The code that Mockolate generates suppresses it, also in a mock of a type whose members use these types, so a project only gets it where it names these types itself, e.g. when it [writes](04-mocks-as-test-parameters.md#provide-a-value-with-an-attribute) or unit-tests a value provider.
+
+```csharp
+// ❌ MockolateExp001: 'Mockolate.IParameterValueProvider' is for evaluation purposes only and is subject to change or removal in future updates. Suppress this diagnostic to proceed.
+public sealed class OneOfAttribute(params object?[] values) : Attribute, IParameterValueProvider
+{
+    public object? ProvideValue(ParameterValueContext context) => values;
+}
+```
+
+The feature works and is tested like any other, but its shape is not settled yet: a minor version may add, rename or change members of these types, for example to grow the interface on .NET Standard, where it cannot get default implementations, or to change when Mockolate calls an untyped provider while it creates the test cases. Suppressing the diagnostic acknowledges that you may have to adapt your providers when you update Mockolate. Suppress it in the files that declare providers:
+
+```csharp
+#pragma warning disable MockolateExp001 // Value providers are experimental
+```
+
+or for the whole test project:
+
+```xml
+<PropertyGroup>
+  <NoWarn>$(NoWarn);MockolateExp001</NoWarn>
+</PropertyGroup>
+```
+
+Only the code that names the experimental types needs the suppression: a test that applies a provider attribute, e.g. `[OneOf(1, 2)] int amount`, does not, also when the attribute comes from a library.

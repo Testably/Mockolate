@@ -681,6 +681,7 @@ public sealed partial class CrossAssemblyEmissionTests
 			          //----------------------
 			          extern alias ExtAlias;
 
+			          #pragma warning disable MockolateExp001
 			          #nullable enable annotations
 			          """).IgnoringNewlineStyle()
 			.Because("extern alias directives must precede all other code, but the auto-generated header must stay first").And

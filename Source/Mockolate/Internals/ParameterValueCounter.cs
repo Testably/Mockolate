@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 
 namespace Mockolate.Internals;
@@ -18,6 +19,8 @@ namespace Mockolate.Internals;
 [DebuggerNonUserCode]
 #endif
 [EditorBrowsable(EditorBrowsableState.Never)]
+[Experimental(ExperimentalDiagnostics.ParameterValueProviders,
+	UrlFormat = ExperimentalDiagnostics.ParameterValueProvidersUrl)]
 public static class ParameterValueCounter
 {
 	/// <summary>

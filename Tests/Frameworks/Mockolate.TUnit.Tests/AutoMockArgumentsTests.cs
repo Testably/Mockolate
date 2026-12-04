@@ -1,3 +1,4 @@
+#pragma warning disable MockolateExp001 // The value providers are experimental
 using System.Collections.Concurrent;
 using System.Linq;
 using System.Threading;

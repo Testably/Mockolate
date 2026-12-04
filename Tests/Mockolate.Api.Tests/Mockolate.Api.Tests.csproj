@@ -11,6 +11,7 @@
 	<ItemGroup>
 		<PackageReference Include="aweXpect.Snapshots.DiffEngine"/>
 		<PackageReference Include="aweXpect.Snapshots.PublicApi"/>
+		<PackageReference Include="Microsoft.CodeAnalysis.CSharp"/>
 	</ItemGroup>
 
 	<!--

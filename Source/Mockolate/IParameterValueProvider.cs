@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+
 namespace Mockolate;
 
 /// <summary>
@@ -15,7 +17,12 @@ namespace Mockolate;
 ///     the provider was called to count and returned a simple element such as a number, Mockolate calls it once more to
 ///     check that the values that the names of the test cases show do not change. Mark the attribute with
 ///     <see cref="ProvidesValuesForAttribute" />, so that the analyzer reports parameters of other types.
+///     <para>
+///         Experimental (<c>MockolateExp001</c>): the shape of the value providers may change in a minor version.
+///     </para>
 /// </remarks>
+[Experimental(Internals.ExperimentalDiagnostics.ParameterValueProviders,
+	UrlFormat = Internals.ExperimentalDiagnostics.ParameterValueProvidersUrl)]
 public interface IParameterValueProvider
 {
 	/// <summary>
@@ -66,8 +73,13 @@ public interface IParameterValueProvider
 ///     between their implementations of the untyped members, so the provider must implement them itself. An untyped
 ///     <see cref="IParameterValueProvider.ProvideValue(ParameterValueContext)" /> that the provider inherits from a base
 ///     class replaces this implementation.
+///     <para>
+///         Experimental (<c>MockolateExp001</c>): the shape of the value providers may change in a minor version.
+///     </para>
 /// </remarks>
 /// <typeparam name="T">The type of the provided values.</typeparam>
+[Experimental(Internals.ExperimentalDiagnostics.ParameterValueProviders,
+	UrlFormat = Internals.ExperimentalDiagnostics.ParameterValueProvidersUrl)]
 public interface IParameterValueProvider<out T> : IParameterValueProvider
 {
 	/// <summary>

@@ -301,6 +301,14 @@ public sealed partial class TestFrameworkCompatibilityTests
 	///     <c>Mockolate.targets</c> defines, and returns the errors and warnings of the compilation.
 	/// </summary>
 	private static string[] Compile(string[] constants, string[] packageFiles, string source)
+		=> CompileDiagnostics(constants, packageFiles, source)
+			.Select(diagnostic => diagnostic.ToString())
+			.ToArray();
+
+	/// <summary>
+	///     Like <see cref="Compile" />, but returns the diagnostics themselves.
+	/// </summary>
+	internal static Diagnostic[] CompileDiagnostics(string[] constants, string[] packageFiles, string source)
 	{
 		string packageRoot = typeof(TestFrameworkCompatibilityTests).Assembly
 			.GetCustomAttributes<AssemblyMetadataAttribute>()
@@ -333,7 +341,6 @@ public sealed partial class TestFrameworkCompatibilityTests
 		return outputCompilation.GetDiagnostics()
 			.Concat(generatorDiagnostics)
 			.Where(diagnostic => diagnostic.Severity >= DiagnosticSeverity.Warning)
-			.Select(diagnostic => diagnostic.ToString())
 			.ToArray();
 	}
 

@@ -7,6 +7,7 @@
 // </auto-generated>
 //----------------------
 
+#pragma warning disable MockolateExp001
 #if MOCKOLATE_TEST_FRAMEWORK
 #nullable enable
 namespace Microsoft.CodeAnalysis

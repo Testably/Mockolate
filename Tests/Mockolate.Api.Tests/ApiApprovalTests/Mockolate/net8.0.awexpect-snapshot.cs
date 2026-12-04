@@ -94,11 +94,13 @@ namespace Mockolate
         bool TryGet<T>([System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out T value);
         bool TryGetConstructorParameters<T>([System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out object?[]? parameters);
     }
+    [System.Diagnostics.CodeAnalysis.Experimental("MockolateExp001", UrlFormat = "https://docs.testably.org/Mockolate/analyzers#mockolateexp001")]
     public interface IParameterValueProvider
     {
         int? CountValues(Mockolate.ParameterValueContext context) { }
         object? ProvideValue(Mockolate.ParameterValueContext context);
     }
+    [System.Diagnostics.CodeAnalysis.Experimental("MockolateExp001", UrlFormat = "https://docs.testably.org/Mockolate/analyzers#mockolateexp001")]
     public interface IParameterValueProvider<out T> : Mockolate.IParameterValueProvider
     {
         T ProvideValue(Mockolate.ParameterValueContext context);
@@ -274,12 +276,14 @@ namespace Mockolate
             public Mockolate.Parameters.IRefParameter<T> Monitor(out Mockolate.Parameters.IParameterMonitor<T> monitor) { }
         }
     }
+    [System.Diagnostics.CodeAnalysis.Experimental("MockolateExp001", UrlFormat = "https://docs.testably.org/Mockolate/analyzers#mockolateexp001")]
     public sealed class ParameterValueContext
     {
         public ParameterValueContext(System.Reflection.ParameterInfo parameter) { }
         public System.Reflection.ParameterInfo Parameter { get; }
     }
     [System.AttributeUsage(System.AttributeTargets.Class)]
+    [System.Diagnostics.CodeAnalysis.Experimental("MockolateExp001", UrlFormat = "https://docs.testably.org/Mockolate/analyzers#mockolateexp001")]
     public sealed class ProvidesValuesForAttribute : System.Attribute
     {
         public ProvidesValuesForAttribute(params System.Type[]? types) { }

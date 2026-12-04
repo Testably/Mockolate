@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 
 namespace Mockolate;
@@ -10,7 +11,12 @@ namespace Mockolate;
 ///     Mockolate creates it when it counts and when it provides the values of a parameter with a value provider;
 ///     construct one to call a provider in its own unit tests. Later versions may add properties to it without breaking
 ///     the providers.
+///     <para>
+///         Experimental (<c>MockolateExp001</c>): the shape of the value providers may change in a minor version.
+///     </para>
 /// </remarks>
+[Experimental(Internals.ExperimentalDiagnostics.ParameterValueProviders,
+	UrlFormat = Internals.ExperimentalDiagnostics.ParameterValueProvidersUrl)]
 #if !DEBUG
 [DebuggerNonUserCode]
 #endif

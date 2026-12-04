@@ -7,6 +7,7 @@
 // </auto-generated>
 //----------------------
 
+#pragma warning disable MockolateExp001
 #nullable enable
 #if NET9_0_OR_GREATER
 

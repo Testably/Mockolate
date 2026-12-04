@@ -30,7 +30,8 @@
 	</ItemGroup>
 
 	<PropertyGroup>
-		<NoWarn>CS0618;CS0672</NoWarn>
+		<!-- MockolateExp001: the library itself uses its experimental value providers; consumers still get the diagnostic. -->
+		<NoWarn>CS0618;CS0672;MockolateExp001</NoWarn>
 	</PropertyGroup>
 
 </Project>

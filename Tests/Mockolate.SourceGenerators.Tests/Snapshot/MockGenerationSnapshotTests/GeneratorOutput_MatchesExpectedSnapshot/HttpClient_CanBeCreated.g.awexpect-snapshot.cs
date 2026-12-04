@@ -8,6 +8,7 @@
 // </auto-generated>
 //----------------------
 
+#pragma warning disable MockolateExp001
 #nullable enable annotations
 namespace Mockolate;
 
@@ -1726,6 +1727,7 @@ internal static partial class MockExtensionsForHttpClient
 // </auto-generated>
 //----------------------
 
+#pragma warning disable MockolateExp001
 #nullable enable annotations
 namespace Mockolate;
 

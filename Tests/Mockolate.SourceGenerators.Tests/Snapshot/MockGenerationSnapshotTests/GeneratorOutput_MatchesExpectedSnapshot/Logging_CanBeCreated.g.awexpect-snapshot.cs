@@ -8,6 +8,7 @@
 // </auto-generated>
 //----------------------
 
+#pragma warning disable MockolateExp001
 #nullable enable annotations
 namespace Mockolate;
 
@@ -1352,6 +1353,7 @@ internal static partial class MockExtensionsForILogger
 // </auto-generated>
 //----------------------
 
+#pragma warning disable MockolateExp001
 #nullable enable annotations
 namespace Mockolate;
 
@@ -2391,6 +2393,7 @@ internal static partial class MockExtensionsForILoggerFactory
 // </auto-generated>
 //----------------------
 
+#pragma warning disable MockolateExp001
 #nullable enable annotations
 namespace Mockolate;
 
