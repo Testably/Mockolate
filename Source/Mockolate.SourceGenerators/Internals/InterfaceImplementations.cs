@@ -53,39 +53,52 @@ internal sealed class InterfaceImplementations
 			.ToArray();
 		InterfaceImplementations combined = new(interfaces);
 		Dictionary<ITypeSymbol, InterfaceImplementations> single = new(SymbolEqualityComparer.Default);
-		foreach (ITypeSymbol @interface in interfaces)
+		foreach ((ITypeSymbol @interface, ISymbol member) in interfaces.SelectMany(@interface =>
+			         @interface.GetMembers().Select(member => (@interface, member))))
 		{
-			foreach (ISymbol member in @interface.GetMembers())
+			// The mock of an interface that keeps the default implementation of such a member leaves the member out.
+			if (cannotBeCombined(member) && combined.IsRequired(member) && !IsImplementedByClass(types, member) &&
+			    !IsRequiredByOneInterface(types, @interface, member, single))
 			{
-				if (!cannotBeCombined(member) || !combined.IsRequired(member) ||
-				    types.Any(type => type.TypeKind != TypeKind.Interface &&
-				                      type.FindImplementationForInterfaceMember(member)?.ContainingType.TypeKind ==
-				                      TypeKind.Class))
-				{
-					continue;
-				}
-
-				// The mock of an interface that keeps the default implementation of such a member leaves the member out.
-				if (!types.Any(type => type.TypeKind == TypeKind.Interface && Declares(type, @interface) &&
-				                       IsRequiredIn(type, member)))
-				{
-					return member;
-				}
+				return member;
 			}
 		}
 
 		return null;
+	}
 
-		bool IsRequiredIn(ITypeSymbol type, ISymbol member)
+	private static bool IsImplementedByClass(IReadOnlyList<ITypeSymbol> types, ISymbol member)
+		=> types.Any(type => type.TypeKind != TypeKind.Interface &&
+		                     type.FindImplementationForInterfaceMember(member)?.ContainingType.TypeKind ==
+		                     TypeKind.Class);
+
+	/// <summary>
+	///     Whether one of the interfaces among the <paramref name="types" /> that inherits <paramref name="interface" />
+	///     requires the <paramref name="member" /> on its own.
+	/// </summary>
+	private static bool IsRequiredByOneInterface(IReadOnlyList<ITypeSymbol> types, ITypeSymbol @interface,
+		ISymbol member, Dictionary<ITypeSymbol, InterfaceImplementations> single)
+	{
+		foreach (ITypeSymbol type in types)
 		{
+			if (type.TypeKind != TypeKind.Interface || !Declares(type, @interface))
+			{
+				continue;
+			}
+
 			if (!single.TryGetValue(type, out InterfaceImplementations? implementations))
 			{
 				implementations = new InterfaceImplementations(type);
 				single.Add(type, implementations);
 			}
 
-			return implementations.IsRequired(member);
+			if (implementations.IsRequired(member))
+			{
+				return true;
+			}
 		}
+
+		return false;
 
 		static bool Declares(ITypeSymbol type, ITypeSymbol @interface)
 			=> SymbolEqualityComparer.Default.Equals(type, @interface) ||
