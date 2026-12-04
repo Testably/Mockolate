@@ -2274,6 +2274,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 07:00:50 2026 \u002B0100",
         "message": "feat: add build properties to turn off the logging and memory cache mocks (#1242)"
+      },
+      {
+        "sha": "786330a2c736267764ac260296817ac906065131",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 07:01:52 2026 \u002B0100",
+        "message": "feat: return a dedicated IGenericMethodSetup from SetupGeneric (#1241)"
       }
     ],
     "labels": [
@@ -2655,7 +2661,8 @@ window.BENCHMARK_DATA = {
       "d0ad808b",
       "b7918c74",
       "43f9e97b",
-      "d038ee8b"
+      "d038ee8b",
+      "786330a2"
     ],
     "datasets": [
       {
@@ -3040,7 +3047,8 @@ window.BENCHMARK_DATA = {
           206.0830229441325,
           217.19637153943378,
           151.60378140669602,
-          123.06394160588583
+          123.06394160588583,
+          156.2101565361023
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3369,6 +3377,7 @@ window.BENCHMARK_DATA = {
           800,
           800,
           800,
+          808,
           808,
           808,
           808,
@@ -3823,7 +3832,8 @@ window.BENCHMARK_DATA = {
           103350.16612955728,
           104062.29493815104,
           60084.206255231584,
-          31388.359802246094
+          31388.359802246094,
+          60465.7802327474
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4213,7 +4223,8 @@ window.BENCHMARK_DATA = {
           9056,
           9056,
           9056,
-          9055
+          9055,
+          9056
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4606,7 +4617,8 @@ window.BENCHMARK_DATA = {
           4505.604467264811,
           5094.425691731771,
           3227.4632295880997,
-          2330.4633412679036
+          2330.4633412679036,
+          3277.5145011901855
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -4767,6 +4779,7 @@ window.BENCHMARK_DATA = {
           7896,
           7896,
           7896,
+          7864,
           7864,
           7864,
           7864,
@@ -5389,7 +5402,8 @@ window.BENCHMARK_DATA = {
           4444.204093424479,
           4746.734889221191,
           3128.6837599618093,
-          2319.633264160156
+          2319.633264160156,
+          3148.849056537335
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -5771,6 +5785,7 @@ window.BENCHMARK_DATA = {
           6930,
           6924,
           6919,
+          6930,
           6930,
           6930,
           6930,
@@ -6172,7 +6187,8 @@ window.BENCHMARK_DATA = {
           203.46855245317732,
           207.99602506955463,
           154.0020660803868,
-          129.69970304625375
+          129.69970304625375,
+          154.5381094813347
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -6338,6 +6354,7 @@ window.BENCHMARK_DATA = {
           736,
           736,
           736,
+          616,
           616,
           616,
           616,
@@ -6955,7 +6972,8 @@ window.BENCHMARK_DATA = {
           268.1926296234131,
           250.01232303891862,
           190.2556974252065,
-          180.45523513158162
+          180.45523513158162,
+          196.93430797259012
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -7329,6 +7347,7 @@ window.BENCHMARK_DATA = {
           1352,
           1352,
           1352,
+          1064,
           1064,
           1064,
           1064,
@@ -9633,6 +9652,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 07:00:50 2026 \u002B0100",
         "message": "feat: add build properties to turn off the logging and memory cache mocks (#1242)"
+      },
+      {
+        "sha": "786330a2c736267764ac260296817ac906065131",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 07:01:52 2026 \u002B0100",
+        "message": "feat: return a dedicated IGenericMethodSetup from SetupGeneric (#1241)"
       }
     ],
     "labels": [
@@ -10014,7 +10039,8 @@ window.BENCHMARK_DATA = {
       "d0ad808b",
       "b7918c74",
       "43f9e97b",
-      "d038ee8b"
+      "d038ee8b",
+      "786330a2"
     ],
     "datasets": [
       {
@@ -10399,7 +10425,8 @@ window.BENCHMARK_DATA = {
           155.2890185209421,
           146.57630688349406,
           157.27286636034648,
-          150.0842478275299
+          150.0842478275299,
+          120.14904888470967
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -10728,6 +10755,7 @@ window.BENCHMARK_DATA = {
           712,
           712,
           712,
+          720,
           720,
           720,
           720,
@@ -11182,7 +11210,8 @@ window.BENCHMARK_DATA = {
           15066.363741361178,
           14843.099900465746,
           15180.018132136418,
-          9909.857468825121
+          9909.857468825121,
+          10647.27426961263
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -11572,6 +11601,7 @@ window.BENCHMARK_DATA = {
           12761,
           12761,
           12761,
+          12760,
           12760
         ],
         "borderColor": "#A052B0",
@@ -11965,7 +11995,8 @@ window.BENCHMARK_DATA = {
           5716.639246114095,
           5617.768732343401,
           5719.4141184488935,
-          4138.013772328694
+          4138.013772328694,
+          4092.791430882045
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -12126,6 +12157,7 @@ window.BENCHMARK_DATA = {
           9264,
           9264,
           9264,
+          9192,
           9192,
           9192,
           9192,
@@ -12748,7 +12780,8 @@ window.BENCHMARK_DATA = {
           213327.84908854167,
           223522.44357096354,
           212164.48912760417,
-          110886.733203125
+          110886.733203125,
+          195246.82263183594
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -13138,7 +13171,8 @@ window.BENCHMARK_DATA = {
           15586,
           15618,
           15586,
-          15578
+          15578,
+          15618
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -13531,7 +13565,8 @@ window.BENCHMARK_DATA = {
           176.06703874270121,
           172.0661691347758,
           170.14961392084757,
-          174.74386802086462
+          174.74386802086462,
+          148.1881317751748
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -13672,6 +13707,7 @@ window.BENCHMARK_DATA = {
           7352,
           7352,
           7352,
+          512,
           512,
           512,
           512,
@@ -14314,7 +14350,8 @@ window.BENCHMARK_DATA = {
           155.98709324200948,
           156.87989546457928,
           164.26551427841187,
-          216.08901057924544
+          216.08901057924544,
+          126.41396909493666
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -14448,6 +14485,7 @@ window.BENCHMARK_DATA = {
           1376,
           1376,
           1376,
+          1392,
           1392,
           1392,
           1392,
@@ -16992,6 +17030,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 07:00:50 2026 \u002B0100",
         "message": "feat: add build properties to turn off the logging and memory cache mocks (#1242)"
+      },
+      {
+        "sha": "786330a2c736267764ac260296817ac906065131",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 07:01:52 2026 \u002B0100",
+        "message": "feat: return a dedicated IGenericMethodSetup from SetupGeneric (#1241)"
       }
     ],
     "labels": [
@@ -17373,7 +17417,8 @@ window.BENCHMARK_DATA = {
       "d0ad808b",
       "b7918c74",
       "43f9e97b",
-      "d038ee8b"
+      "d038ee8b",
+      "786330a2"
     ],
     "datasets": [
       {
@@ -17758,7 +17803,8 @@ window.BENCHMARK_DATA = {
           431.7891461451848,
           383.5712720235189,
           340.2352207183838,
-          336.6138260205587
+          336.6138260205587,
+          376.7455547650655
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -18087,6 +18133,7 @@ window.BENCHMARK_DATA = {
           1824,
           1824,
           1840,
+          1848,
           1848,
           1848,
           1848,
@@ -18541,7 +18588,8 @@ window.BENCHMARK_DATA = {
           524906.5270182291,
           409920.02825520834,
           405782.2068219866,
-          410752.6124441964
+          410752.6124441964,
+          414964.62428385415
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -18931,7 +18979,8 @@ window.BENCHMARK_DATA = {
           38651,
           38491,
           38571,
-          38651
+          38651,
+          38778
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -19324,7 +19373,8 @@ window.BENCHMARK_DATA = {
           148069.29917399088,
           118246.97903006418,
           116072.05098179409,
-          114733.03024902343
+          114733.03024902343,
+          117322.9850769043
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -19714,7 +19764,8 @@ window.BENCHMARK_DATA = {
           28156,
           28160,
           28160,
-          28160
+          28160,
+          28102
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -20107,7 +20158,8 @@ window.BENCHMARK_DATA = {
           185148.20731295072,
           144936.60535606972,
           142858.3389811198,
-          142162.3546875
+          142162.3546875,
+          150922.886265346
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -20497,7 +20549,8 @@ window.BENCHMARK_DATA = {
           30273,
           30273,
           30273,
-          30273
+          30273,
+          30728
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -20890,7 +20943,8 @@ window.BENCHMARK_DATA = {
           340.98235311508176,
           292.65107549939836,
           269.93118282953895,
-          266.8986051763807
+          266.8986051763807,
+          285.30399680137634
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -21280,6 +21334,7 @@ window.BENCHMARK_DATA = {
           1216,
           1216,
           1216,
+          1216,
           1216
         ],
         "borderColor": "#E84393",
@@ -21469,7 +21524,8 @@ window.BENCHMARK_DATA = {
           492.6333612033299,
           434.6466405391693,
           381.0850032057081,
-          378.9054846396813
+          378.9054846396813,
+          421.0950425783793
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -21639,6 +21695,7 @@ window.BENCHMARK_DATA = {
           2208,
           2208,
           2208,
+          1744,
           1744,
           1744,
           1744,
@@ -23943,6 +24000,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 07:00:50 2026 \u002B0100",
         "message": "feat: add build properties to turn off the logging and memory cache mocks (#1242)"
+      },
+      {
+        "sha": "786330a2c736267764ac260296817ac906065131",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 07:01:52 2026 \u002B0100",
+        "message": "feat: return a dedicated IGenericMethodSetup from SetupGeneric (#1241)"
       }
     ],
     "labels": [
@@ -24324,7 +24387,8 @@ window.BENCHMARK_DATA = {
       "d0ad808b",
       "b7918c74",
       "43f9e97b",
-      "d038ee8b"
+      "d038ee8b",
+      "786330a2"
     ],
     "datasets": [
       {
@@ -24709,7 +24773,8 @@ window.BENCHMARK_DATA = {
           1242.8358441670737,
           1020.3088916778564,
           947.4428567886353,
-          963.0862354914348
+          963.0862354914348,
+          1060.5863618214926
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -25038,6 +25103,7 @@ window.BENCHMARK_DATA = {
           2760,
           2760,
           2776,
+          2784,
           2784,
           2784,
           2784,
@@ -25492,7 +25558,8 @@ window.BENCHMARK_DATA = {
           531995.62734375,
           413631.1226888021,
           413930.1653971354,
-          419512.57449776784
+          419512.57449776784,
+          424885.84765625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -25882,7 +25949,8 @@ window.BENCHMARK_DATA = {
           48222,
           48079,
           48159,
-          48239
+          48239,
+          48367
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -26275,7 +26343,8 @@ window.BENCHMARK_DATA = {
           170713.58203125,
           130465.3638671875,
           129204.76507161459,
-          128915.54666341146
+          128915.54666341146,
+          133309.56045968193
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -26665,7 +26734,8 @@ window.BENCHMARK_DATA = {
           41271,
           41774,
           41271,
-          41271
+          41271,
+          41215
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -27058,7 +27128,8 @@ window.BENCHMARK_DATA = {
           213181.48333333334,
           160785.4299967448,
           159483.57742745537,
-          164658.04457194012
+          164658.04457194012,
+          170019.0081438337
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -27448,7 +27519,8 @@ window.BENCHMARK_DATA = {
           49930,
           49930,
           49930,
-          49930
+          49930,
+          50385
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -27841,7 +27913,8 @@ window.BENCHMARK_DATA = {
           859.5492145674569,
           672.1707173756191,
           639.3312685306256,
-          633.6799933569772
+          633.6799933569772,
+          675.6259553273519
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -28231,6 +28304,7 @@ window.BENCHMARK_DATA = {
           2296,
           2296,
           2296,
+          2296,
           2296
         ],
         "borderColor": "#E84393",
@@ -28420,7 +28494,8 @@ window.BENCHMARK_DATA = {
           2313.1279431856597,
           1793.949951807658,
           1758.7068391164144,
-          1778.31946144104
+          1778.31946144104,
+          1884.6620317605825
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -28590,6 +28665,7 @@ window.BENCHMARK_DATA = {
           5248,
           5248,
           5248,
+          4808,
           4808,
           4808,
           4808,
@@ -30894,6 +30970,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 07:00:50 2026 \u002B0100",
         "message": "feat: add build properties to turn off the logging and memory cache mocks (#1242)"
+      },
+      {
+        "sha": "786330a2c736267764ac260296817ac906065131",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 07:01:52 2026 \u002B0100",
+        "message": "feat: return a dedicated IGenericMethodSetup from SetupGeneric (#1241)"
       }
     ],
     "labels": [
@@ -31275,7 +31357,8 @@ window.BENCHMARK_DATA = {
       "d0ad808b",
       "b7918c74",
       "43f9e97b",
-      "d038ee8b"
+      "d038ee8b",
+      "786330a2"
     ],
     "datasets": [
       {
@@ -31660,7 +31743,8 @@ window.BENCHMARK_DATA = {
           76.11319690942764,
           169.3471303621928,
           73.49267561095101,
-          87.44117937882741
+          87.44117937882741,
+          150.06722877820332
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -31989,6 +32073,7 @@ window.BENCHMARK_DATA = {
           592,
           592,
           592,
+          600,
           600,
           600,
           600,
@@ -32443,7 +32528,8 @@ window.BENCHMARK_DATA = {
           2683.026442391532,
           4680.519386291504,
           2323.08986714681,
-          2534.5995952061244
+          2534.5995952061244,
+          4821.530546061198
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -32804,6 +32890,7 @@ window.BENCHMARK_DATA = {
           6552,
           6552,
           6840,
+          6552,
           6552,
           6552,
           6552,
@@ -33226,7 +33313,8 @@ window.BENCHMARK_DATA = {
           3221.2901107788084,
           6560.62027537028,
           2881.9093388875326,
-          3328.56271978525
+          3328.56271978525,
+          6100.1311487833655
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -33516,6 +33604,7 @@ window.BENCHMARK_DATA = {
           9320,
           9320,
           9320,
+          9816,
           9816,
           9816,
           9816,
@@ -34009,7 +34098,8 @@ window.BENCHMARK_DATA = {
           2352.7740652901784,
           4656.909396489461,
           2312.771127573649,
-          2704.1247416178385
+          2704.1247416178385,
+          4800.115239461263
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -34398,6 +34488,7 @@ window.BENCHMARK_DATA = {
           7517,
           7517,
           7504,
+          7517,
           7517,
           7517
         ],
@@ -34792,7 +34883,8 @@ window.BENCHMARK_DATA = {
           110.89540460476509,
           213.72182006835936,
           107.88463043371836,
-          124.42432254155477
+          124.42432254155477,
+          190.76734649340312
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -35082,6 +35174,7 @@ window.BENCHMARK_DATA = {
           728,
           728,
           728,
+          808,
           808,
           808,
           808,
@@ -35575,7 +35668,8 @@ window.BENCHMARK_DATA = {
           155.88547676404318,
           322.53564878872464,
           150.79603746959143,
-          168.6288140773773
+          168.6288140773773,
+          266.1720869700114
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -35949,6 +36043,7 @@ window.BENCHMARK_DATA = {
           1424,
           1424,
           1424,
+          1088,
           1088,
           1088,
           1088,
@@ -38253,6 +38348,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 07:00:50 2026 \u002B0100",
         "message": "feat: add build properties to turn off the logging and memory cache mocks (#1242)"
+      },
+      {
+        "sha": "786330a2c736267764ac260296817ac906065131",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 07:01:52 2026 \u002B0100",
+        "message": "feat: return a dedicated IGenericMethodSetup from SetupGeneric (#1241)"
       }
     ],
     "labels": [
@@ -38634,7 +38735,8 @@ window.BENCHMARK_DATA = {
       "d0ad808b",
       "b7918c74",
       "43f9e97b",
-      "d038ee8b"
+      "d038ee8b",
+      "786330a2"
     ],
     "datasets": [
       {
@@ -39019,7 +39121,8 @@ window.BENCHMARK_DATA = {
           243.55049085617065,
           435.1107269605001,
           231.46866431236268,
-          254.34368709155493
+          254.34368709155493,
+          389.2340549151103
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -39348,6 +39451,7 @@ window.BENCHMARK_DATA = {
           1096,
           1096,
           1096,
+          1104,
           1104,
           1104,
           1104,
@@ -39802,7 +39906,8 @@ window.BENCHMARK_DATA = {
           3914.155118560791,
           6797.061025891985,
           3421.5100575764973,
-          3952.33086504255
+          3952.33086504255,
+          6696.606152852376
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -40163,6 +40268,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10824,
+          10536,
           10536,
           10536,
           10536,
@@ -40585,7 +40691,8 @@ window.BENCHMARK_DATA = {
           5112.651953633626,
           9210.349177042643,
           4548.6524790445965,
-          4936.545586722238
+          4936.545586722238,
+          9060.813422648112
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -40975,7 +41082,8 @@ window.BENCHMARK_DATA = {
           12840,
           12840,
           12840,
-          12840
+          12840,
+          12841
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -41368,7 +41476,8 @@ window.BENCHMARK_DATA = {
           4585.46068409511,
           8499.306248982748,
           4160.048631940569,
-          4837.020536295573
+          4837.020536295573,
+          8537.63158976237
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -41752,6 +41861,7 @@ window.BENCHMARK_DATA = {
           15754,
           15754,
           15748,
+          15754,
           15754,
           15754,
           15754,
@@ -42151,7 +42261,8 @@ window.BENCHMARK_DATA = {
           265.3761271794637,
           438.72793877919514,
           247.06972096761066,
-          278.3654922417232
+          278.3654922417232,
+          386.1817585627238
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -42441,6 +42552,7 @@ window.BENCHMARK_DATA = {
           1088,
           1088,
           1088,
+          1168,
           1168,
           1168,
           1168,
@@ -42934,7 +43046,8 @@ window.BENCHMARK_DATA = {
           833.380633354187,
           1375.361281667437,
           766.1082485743931,
-          841.3162198702495
+          841.3162198702495,
+          1192.8559000651042
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -43308,6 +43421,7 @@ window.BENCHMARK_DATA = {
           3288,
           3288,
           3288,
+          2952,
           2952,
           2952,
           2952,
@@ -45612,6 +45726,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 07:00:50 2026 \u002B0100",
         "message": "feat: add build properties to turn off the logging and memory cache mocks (#1242)"
+      },
+      {
+        "sha": "786330a2c736267764ac260296817ac906065131",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 07:01:52 2026 \u002B0100",
+        "message": "feat: return a dedicated IGenericMethodSetup from SetupGeneric (#1241)"
       }
     ],
     "labels": [
@@ -45993,7 +46113,8 @@ window.BENCHMARK_DATA = {
       "d0ad808b",
       "b7918c74",
       "43f9e97b",
-      "d038ee8b"
+      "d038ee8b",
+      "786330a2"
     ],
     "datasets": [
       {
@@ -46378,7 +46499,8 @@ window.BENCHMARK_DATA = {
           244.0989945616041,
           304.6532402674357,
           272.7255706105913,
-          202.56662168502808
+          202.56662168502808,
+          212.44052273432413
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -46707,6 +46829,7 @@ window.BENCHMARK_DATA = {
           920,
           920,
           920,
+          928,
           928,
           928,
           928,
@@ -47161,7 +47284,8 @@ window.BENCHMARK_DATA = {
           7573.442190317007,
           8634.067631312779,
           10950.068747384208,
-          8050.381216195913
+          8050.381216195913,
+          7546.9043375651045
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -47551,7 +47675,8 @@ window.BENCHMARK_DATA = {
           10569,
           10569,
           10568,
-          10569
+          10569,
+          10457
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -47944,7 +48069,8 @@ window.BENCHMARK_DATA = {
           5323.879811423166,
           6218.277831522623,
           7679.112213134766,
-          5907.61930287679
+          5907.61930287679,
+          5421.128801472982
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -48318,6 +48444,7 @@ window.BENCHMARK_DATA = {
           11664,
           11664,
           11664,
+          11688,
           11688,
           11688,
           11688,
@@ -48727,7 +48854,8 @@ window.BENCHMARK_DATA = {
           5281.534459940593,
           5721.704830932617,
           8248.300179036458,
-          5794.377550942557
+          5794.377550942557,
+          5371.45025907244
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -49116,6 +49244,7 @@ window.BENCHMARK_DATA = {
           11191,
           11196,
           11191,
+          11196,
           11196,
           11196
         ],
@@ -49510,7 +49639,8 @@ window.BENCHMARK_DATA = {
           133.96734809875488,
           194.6885461636952,
           162.54439859730857,
-          139.92797127791815
+          139.92797127791815,
+          149.18498349189758
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -49676,6 +49806,7 @@ window.BENCHMARK_DATA = {
           616,
           616,
           616,
+          672,
           672,
           672,
           672,
@@ -50293,7 +50424,8 @@ window.BENCHMARK_DATA = {
           207.49685969352723,
           301.0451771736145,
           267.59399342536926,
-          216.00412391026813
+          216.00412391026813,
+          228.65533549969012
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -50667,6 +50799,7 @@ window.BENCHMARK_DATA = {
           1464,
           1464,
           1464,
+          1096,
           1096,
           1096,
           1096,
@@ -52971,6 +53104,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 07:00:50 2026 \u002B0100",
         "message": "feat: add build properties to turn off the logging and memory cache mocks (#1242)"
+      },
+      {
+        "sha": "786330a2c736267764ac260296817ac906065131",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 07:01:52 2026 \u002B0100",
+        "message": "feat: return a dedicated IGenericMethodSetup from SetupGeneric (#1241)"
       }
     ],
     "labels": [
@@ -53352,7 +53491,8 @@ window.BENCHMARK_DATA = {
       "d0ad808b",
       "b7918c74",
       "43f9e97b",
-      "d038ee8b"
+      "d038ee8b",
+      "786330a2"
     ],
     "datasets": [
       {
@@ -53737,7 +53877,8 @@ window.BENCHMARK_DATA = {
           501.10258598327636,
           720.6298713684082,
           631.6928704579672,
-          517.4627263387044
+          517.4627263387044,
+          538.2933848925999
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -54066,6 +54207,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1792,
           1792,
           1792,
           1792,
@@ -54520,7 +54662,8 @@ window.BENCHMARK_DATA = {
           12329.03621826172,
           14523.41365966797,
           17510.88787434896,
-          13199.536822979268
+          13199.536822979268,
+          12867.351982703576
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -54910,7 +55053,8 @@ window.BENCHMARK_DATA = {
           18505,
           18504,
           18505,
-          18505
+          18505,
+          17385
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -55303,7 +55447,8 @@ window.BENCHMARK_DATA = {
           12167.605198160807,
           14865.254092407227,
           17881.96726335798,
-          13378.442754473004
+          13378.442754473004,
+          12825.364185587565
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -55692,6 +55837,7 @@ window.BENCHMARK_DATA = {
           21552,
           21553,
           21552,
+          21553,
           21553,
           21553
         ],
@@ -56086,7 +56232,8 @@ window.BENCHMARK_DATA = {
           12904.436219351632,
           15509.01942952474,
           19098.495347086588,
-          14207.893032618931
+          14207.893032618931,
+          13858.846514020648
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -56473,6 +56620,7 @@ window.BENCHMARK_DATA = {
           30780,
           30785,
           30780,
+          30785,
           30785,
           30785,
           30785,
@@ -56869,7 +57017,8 @@ window.BENCHMARK_DATA = {
           246.60030972162883,
           423.3148093223572,
           411.4703491528829,
-          254.7740598825308
+          254.7740598825308,
+          278.7211563587189
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -57035,6 +57184,7 @@ window.BENCHMARK_DATA = {
           904,
           904,
           904,
+          960,
           960,
           960,
           960,
@@ -57652,7 +57802,8 @@ window.BENCHMARK_DATA = {
           992.1769821166993,
           1477.5092882792155,
           1290.7617611203875,
-          1045.2864042009626
+          1045.2864042009626,
+          1136.886621348063
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -58026,6 +58177,7 @@ window.BENCHMARK_DATA = {
           3600,
           3600,
           3600,
+          3280,
           3280,
           3280,
           3280,
@@ -60330,6 +60482,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 07:00:50 2026 \u002B0100",
         "message": "feat: add build properties to turn off the logging and memory cache mocks (#1242)"
+      },
+      {
+        "sha": "786330a2c736267764ac260296817ac906065131",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 07:01:52 2026 \u002B0100",
+        "message": "feat: return a dedicated IGenericMethodSetup from SetupGeneric (#1241)"
       }
     ],
     "labels": [
@@ -60711,7 +60869,8 @@ window.BENCHMARK_DATA = {
       "d0ad808b",
       "b7918c74",
       "43f9e97b",
-      "d038ee8b"
+      "d038ee8b",
+      "786330a2"
     ],
     "datasets": [
       {
@@ -61096,7 +61255,8 @@ window.BENCHMARK_DATA = {
           14.183865230282148,
           14.574830598064832,
           14.241167442003887,
-          19.91801938811938
+          19.91801938811938,
+          19.85242131991046
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -61326,6 +61486,7 @@ window.BENCHMARK_DATA = {
           160,
           160,
           160,
+          136,
           136,
           136,
           136,
@@ -61879,7 +62040,8 @@ window.BENCHMARK_DATA = {
           84.18683958053589,
           85.53499532739322,
           76.62691277724046,
-          97.42331626415253
+          97.42331626415253,
+          111.28631312847138
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -62045,6 +62207,7 @@ window.BENCHMARK_DATA = {
           576,
           576,
           576,
+          504,
           504,
           504,
           504,
@@ -62662,7 +62825,8 @@ window.BENCHMARK_DATA = {
           23.85297109399523,
           23.5266107405935,
           21.911752053101857,
-          27.999723847707113
+          27.999723847707113,
+          35.15485155185063
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -62796,6 +62960,7 @@ window.BENCHMARK_DATA = {
           200,
           200,
           200,
+          216,
           216,
           216,
           216,
@@ -63445,7 +63610,8 @@ window.BENCHMARK_DATA = {
           971.9677696228027,
           994.0028788248698,
           967.1137023338905,
-          1376.5070364634196
+          1376.5070364634196,
+          1116.61080271403
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -63606,6 +63772,7 @@ window.BENCHMARK_DATA = {
           2096,
           2096,
           2096,
+          2088,
           2088,
           2088,
           2088,
@@ -64228,7 +64395,8 @@ window.BENCHMARK_DATA = {
           1344.661705153329,
           1400.2885291235787,
           1430.6970849355062,
-          1985.1465471903482
+          1985.1465471903482,
+          1574.1563724517823
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -64389,6 +64557,7 @@ window.BENCHMARK_DATA = {
           5048,
           5048,
           5048,
+          5032,
           5032,
           5032,
           5032,
@@ -65011,7 +65180,8 @@ window.BENCHMARK_DATA = {
           1156.5717211405436,
           1239.0391475041708,
           1291.881182352702,
-          1711.55837059021
+          1711.55837059021,
+          1298.0208847863335
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -65401,7 +65571,8 @@ window.BENCHMARK_DATA = {
           2755,
           2755,
           2755,
-          2755
+          2755,
+          2751
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -66591,6 +66762,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 07:00:50 2026 \u002B0100",
         "message": "feat: add build properties to turn off the logging and memory cache mocks (#1242)"
+      },
+      {
+        "sha": "786330a2c736267764ac260296817ac906065131",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 07:01:52 2026 \u002B0100",
+        "message": "feat: return a dedicated IGenericMethodSetup from SetupGeneric (#1241)"
       }
     ],
     "labels": [
@@ -66789,7 +66966,8 @@ window.BENCHMARK_DATA = {
       "d0ad808b",
       "b7918c74",
       "43f9e97b",
-      "d038ee8b"
+      "d038ee8b",
+      "786330a2"
     ],
     "datasets": [
       {
@@ -66991,7 +67169,8 @@ window.BENCHMARK_DATA = {
           1282.687890625,
           1510.6906579824595,
           1690.0489515940349,
-          1709.1737846374513
+          1709.1737846374513,
+          1706.8985930851527
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -67137,6 +67316,7 @@ window.BENCHMARK_DATA = {
           5264,
           5264,
           5264,
+          5296,
           5296,
           5296,
           5296,
@@ -67408,7 +67588,8 @@ window.BENCHMARK_DATA = {
           1493.4588632583618,
           1834.6967941284179,
           1941.444913736979,
-          1868.547428539821
+          1868.547428539821,
+          1996.4214564732142
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -67615,7 +67796,8 @@ window.BENCHMARK_DATA = {
           7385,
           7384,
           7385,
-          7384
+          7384,
+          7385
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -67825,7 +68007,8 @@ window.BENCHMARK_DATA = {
           2565.406271253313,
           2810.560267815223,
           3274.0379207611086,
-          3179.7912282307943
+          3179.7912282307943,
+          3244.3592818123952
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -68016,6 +68199,7 @@ window.BENCHMARK_DATA = {
           10920,
           10920,
           10920,
+          9864,
           9864,
           9864,
           9864,
@@ -68242,7 +68426,8 @@ window.BENCHMARK_DATA = {
           706899.0366536458,
           777878.5725911459,
           1028414.058454241,
-          923163.52578125
+          923163.52578125,
+          1026028.3899274553
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -68449,7 +68634,8 @@ window.BENCHMARK_DATA = {
           92160,
           92429,
           92397,
-          92933
+          92933,
+          92245
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -68659,7 +68845,8 @@ window.BENCHMARK_DATA = {
           226344.47349330358,
           244966.51333383413,
           272682.0375600961,
-          294789.30919471156
+          294789.30919471156,
+          270513.7356896034
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -68866,7 +69053,8 @@ window.BENCHMARK_DATA = {
           54378,
           54356,
           54998,
-          54356
+          54356,
+          54382
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -69076,7 +69264,8 @@ window.BENCHMARK_DATA = {
           266618.1780598958,
           288768.07083333336,
           307013.1181291853,
-          328360.1382486979
+          328360.1382486979,
+          306226.7333007812
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -69283,7 +69472,8 @@ window.BENCHMARK_DATA = {
           65399,
           65389,
           65397,
-          65748
+          65748,
+          65397
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -70359,6 +70549,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 07:00:50 2026 \u002B0100",
         "message": "feat: add build properties to turn off the logging and memory cache mocks (#1242)"
+      },
+      {
+        "sha": "786330a2c736267764ac260296817ac906065131",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 07:01:52 2026 \u002B0100",
+        "message": "feat: return a dedicated IGenericMethodSetup from SetupGeneric (#1241)"
       }
     ],
     "labels": [
@@ -70538,7 +70734,8 @@ window.BENCHMARK_DATA = {
       "d0ad808b",
       "b7918c74",
       "43f9e97b",
-      "d038ee8b"
+      "d038ee8b",
+      "786330a2"
     ],
     "datasets": [
       {
@@ -70721,7 +70918,8 @@ window.BENCHMARK_DATA = {
           16591.356663295202,
           28682.67376926967,
           15793.876988002232,
-          17329.489549909318
+          17329.489549909318,
+          25799.565751295824
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -70848,6 +71046,7 @@ window.BENCHMARK_DATA = {
           56536,
           56536,
           56536,
+          56544,
           56544,
           56544,
           56544,
@@ -71100,7 +71299,8 @@ window.BENCHMARK_DATA = {
           14148.724669320243,
           24684.061950683594,
           13723.853293863933,
-          13773.819512503487
+          13773.819512503487,
+          22516.392291259766
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -71188,6 +71388,7 @@ window.BENCHMARK_DATA = {
           40688,
           40688,
           40688,
+          40768,
           40768,
           40768,
           40768,
@@ -71479,7 +71680,8 @@ window.BENCHMARK_DATA = {
           65975.75084577288,
           103283.91774088542,
           64229.600943429126,
-          62664.795017787386
+          62664.795017787386,
+          84749.9227701823
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -71667,6 +71869,7 @@ window.BENCHMARK_DATA = {
           158241,
           158241,
           158240,
+          158241,
           158241
         ],
         "borderColor": "#FF8C00",
@@ -71858,7 +72061,8 @@ window.BENCHMARK_DATA = {
           115226.4395345052,
           202574.45320638022,
           119182.57811686197,
-          114675.07130533854
+          114675.07130533854,
+          192086.13694661457
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -72046,7 +72250,8 @@ window.BENCHMARK_DATA = {
           423563,
           423559,
           423562,
-          423563
+          423563,
+          423564
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -72237,7 +72442,8 @@ window.BENCHMARK_DATA = {
           154151.17696126303,
           269465.2038736979,
           142393.95094401043,
-          153526.6576985677
+          153526.6576985677,
+          296518.38372395834
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -72425,7 +72631,8 @@ window.BENCHMARK_DATA = {
           378536,
           378533,
           378537,
-          378535
+          378535,
+          378539
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -72616,7 +72823,8 @@ window.BENCHMARK_DATA = {
           223103.76700032552,
           431054.5798828125,
           211938.03966471355,
-          222228.6880371094
+          222228.6880371094,
+          408248.66432291665
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -72804,7 +73012,8 @@ window.BENCHMARK_DATA = {
           943741,
           943762,
           943741,
-          943741
+          943741,
+          943763
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -73880,6 +74089,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 07:00:50 2026 \u002B0100",
         "message": "feat: add build properties to turn off the logging and memory cache mocks (#1242)"
+      },
+      {
+        "sha": "786330a2c736267764ac260296817ac906065131",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 07:01:52 2026 \u002B0100",
+        "message": "feat: return a dedicated IGenericMethodSetup from SetupGeneric (#1241)"
       }
     ],
     "labels": [
@@ -74059,7 +74274,8 @@ window.BENCHMARK_DATA = {
       "d0ad808b",
       "b7918c74",
       "43f9e97b",
-      "d038ee8b"
+      "d038ee8b",
+      "786330a2"
     ],
     "datasets": [
       {
@@ -74242,7 +74458,8 @@ window.BENCHMARK_DATA = {
           33407.4693359375,
           48002.12166137695,
           40530.363716634114,
-          34748.37673480694
+          34748.37673480694,
+          37150.68629964193
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -74369,6 +74586,7 @@ window.BENCHMARK_DATA = {
           96824,
           96824,
           96824,
+          96832,
           96832,
           96832,
           96832,
@@ -74621,7 +74839,8 @@ window.BENCHMARK_DATA = {
           13044.249564034599,
           25429.08153889974,
           17131.475665752703,
-          13698.237938514123
+          13698.237938514123,
+          14070.331013997396
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -74808,6 +75027,7 @@ window.BENCHMARK_DATA = {
           32640,
           32641,
           32640,
+          32641,
           32641,
           32641
         ],
@@ -75000,7 +75220,8 @@ window.BENCHMARK_DATA = {
           77611.15282389322,
           119132.88898111979,
           102729.14679827009,
-          81026.99531656901
+          81026.99531656901,
+          83891.0111735026
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -75188,7 +75409,8 @@ window.BENCHMARK_DATA = {
           190017,
           190017,
           190017,
-          190016
+          190016,
+          190017
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -75379,7 +75601,8 @@ window.BENCHMARK_DATA = {
           511219.4764322917,
           578492.6575753348,
           692460.4464192708,
-          543895.613141741
+          543895.613141741,
+          527877.9753255208
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -75567,7 +75790,8 @@ window.BENCHMARK_DATA = {
           836541,
           836452,
           836541,
-          836541
+          836541,
+          724509
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -75758,7 +75982,8 @@ window.BENCHMARK_DATA = {
           769286.3998325893,
           903652.3629324777,
           1063916.2510416666,
-          883017.0382254465
+          883017.0382254465,
+          781373.9213867188
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -75946,7 +76171,8 @@ window.BENCHMARK_DATA = {
           1139726,
           1139645,
           1139728,
-          1139724
+          1139724,
+          1139725
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -76137,7 +76363,8 @@ window.BENCHMARK_DATA = {
           957388.3284179687,
           1067711.11953125,
           1261741.311328125,
-          1045357.632421875
+          1045357.632421875,
+          1001948.3397135417
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -76325,7 +76552,8 @@ window.BENCHMARK_DATA = {
           2194325,
           2194290,
           2194291,
-          2194291
+          2194291,
+          2194325
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -77401,6 +77629,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 07:00:50 2026 \u002B0100",
         "message": "feat: add build properties to turn off the logging and memory cache mocks (#1242)"
+      },
+      {
+        "sha": "786330a2c736267764ac260296817ac906065131",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 07:01:52 2026 \u002B0100",
+        "message": "feat: return a dedicated IGenericMethodSetup from SetupGeneric (#1241)"
       }
     ],
     "labels": [
@@ -77580,7 +77814,8 @@ window.BENCHMARK_DATA = {
       "d0ad808b",
       "b7918c74",
       "43f9e97b",
-      "d038ee8b"
+      "d038ee8b",
+      "786330a2"
     ],
     "datasets": [
       {
@@ -77763,7 +77998,8 @@ window.BENCHMARK_DATA = {
           86259.5520804269,
           67715.72120079628,
           66159.97801862445,
-          67178.9259905134
+          67178.9259905134,
+          68696.90212402344
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -77946,6 +78182,7 @@ window.BENCHMARK_DATA = {
           105745,
           105744,
           105744,
+          105745,
           105745,
           105745,
           105745,
@@ -78142,7 +78379,8 @@ window.BENCHMARK_DATA = {
           56989.3502319336,
           43164.78858729771,
           41120.76814778646,
-          42483.14003208705
+          42483.14003208705,
+          41931.87184651693
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -78321,6 +78559,7 @@ window.BENCHMARK_DATA = {
           121101,
           121101,
           121097,
+          121101,
           121101,
           121101,
           121101,
@@ -78521,7 +78760,8 @@ window.BENCHMARK_DATA = {
           1363831.471484375,
           1066628.3002232143,
           1038826.1032366072,
-          1057727.4044363839
+          1057727.4044363839,
+          1090349.2939453125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -78709,7 +78949,8 @@ window.BENCHMARK_DATA = {
           1048484,
           1048322,
           1048406,
-          1048486
+          1048486,
+          1048610
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -78900,7 +79141,8 @@ window.BENCHMARK_DATA = {
           1857373.468470982,
           1520319.44296875,
           1365411.7333233173,
-          1432251.0595052084
+          1432251.0595052084,
+          1446445.7906901042
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -79088,7 +79330,8 @@ window.BENCHMARK_DATA = {
           1515916,
           1571852,
           1515916,
-          1515916
+          1515916,
+          1515858
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -79279,7 +79522,8 @@ window.BENCHMARK_DATA = {
           1605990.0315504808,
           1298746.0152064732,
           1204176.2229166667,
-          1299521.7720424107
+          1299521.7720424107,
+          1296784.8052455357
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -79467,7 +79711,8 @@ window.BENCHMARK_DATA = {
           2221424,
           2221424,
           2221424,
-          2221424
+          2221424,
+          2221877
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -79656,7 +79901,8 @@ window.BENCHMARK_DATA = {
           178603.12400716144,
           138025.17763671876,
           137054.63045247397,
-          132774.51346529447
+          132774.51346529447,
+          143410.97446289062
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -79838,6 +80084,7 @@ window.BENCHMARK_DATA = {
           265345,
           265345,
           265344,
+          265345,
           265345,
           265345,
           265345,
@@ -80870,6 +81117,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 07:00:50 2026 \u002B0100",
         "message": "feat: add build properties to turn off the logging and memory cache mocks (#1242)"
+      },
+      {
+        "sha": "786330a2c736267764ac260296817ac906065131",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 07:01:52 2026 \u002B0100",
+        "message": "feat: return a dedicated IGenericMethodSetup from SetupGeneric (#1241)"
       }
     ],
     "labels": [
@@ -81041,7 +81294,8 @@ window.BENCHMARK_DATA = {
       "d0ad808b",
       "b7918c74",
       "43f9e97b",
-      "d038ee8b"
+      "d038ee8b",
+      "786330a2"
     ],
     "datasets": [
       {
@@ -81216,7 +81470,8 @@ window.BENCHMARK_DATA = {
           457.3248731295268,
           402.3469944000244,
           579.0658092498779,
-          355.7819005892827
+          355.7819005892827,
+          382.90059458414714
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -81335,6 +81590,7 @@ window.BENCHMARK_DATA = {
           1544,
           1544,
           1560,
+          1568,
           1568,
           1568,
           1568,
@@ -81579,7 +81835,8 @@ window.BENCHMARK_DATA = {
           288.0295876820882,
           240.1836929321289,
           212.5372747864042,
-          218.33759794632593
+          218.33759794632593,
+          204.01504953702292
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -81591,6 +81848,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1088,
           1088,
           1088,
           1088,
@@ -81942,7 +82200,8 @@ window.BENCHMARK_DATA = {
           393.22433979170665,
           357.2996321678162,
           298.8443727833884,
-          305.0168925012861
+          305.0168925012861,
+          296.1064951260885
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -82106,6 +82365,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1392,
           1392,
           1392,
           1392,
@@ -82305,7 +82565,8 @@ window.BENCHMARK_DATA = {
           116420.38133138021,
           37098.2821858724,
           70779.64558293269,
-          34955.39642803486
+          34955.39642803486,
+          34735.02051798502
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -82485,7 +82746,8 @@ window.BENCHMARK_DATA = {
           10030,
           10009,
           10030,
-          10009
+          10009,
+          10089
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -82668,7 +82930,8 @@ window.BENCHMARK_DATA = {
           7646.6632364908855,
           5647.109946695963,
           5326.811426602877,
-          5368.734762925368
+          5368.734762925368,
+          5539.180481974284
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -82844,6 +83107,7 @@ window.BENCHMARK_DATA = {
           10248,
           10248,
           10416,
+          10248,
           10248,
           10248,
           10248,
@@ -83031,7 +83295,8 @@ window.BENCHMARK_DATA = {
           7693.781655375163,
           5013.272574288504,
           4993.87281199864,
-          4659.0824025472
+          4659.0824025472,
+          4596.855751037598
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -83211,6 +83476,7 @@ window.BENCHMARK_DATA = {
           11854,
           11848,
           11854,
+          11848,
           11848
         ],
         "borderColor": "#4A6FA5",
@@ -84239,6 +84505,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 07:00:50 2026 \u002B0100",
         "message": "feat: add build properties to turn off the logging and memory cache mocks (#1242)"
+      },
+      {
+        "sha": "786330a2c736267764ac260296817ac906065131",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 07:01:52 2026 \u002B0100",
+        "message": "feat: return a dedicated IGenericMethodSetup from SetupGeneric (#1241)"
       }
     ],
     "labels": [
@@ -84410,7 +84682,8 @@ window.BENCHMARK_DATA = {
       "d0ad808b",
       "b7918c74",
       "43f9e97b",
-      "d038ee8b"
+      "d038ee8b",
+      "786330a2"
     ],
     "datasets": [
       {
@@ -84585,7 +84858,8 @@ window.BENCHMARK_DATA = {
           1582.9712457021078,
           1471.170130030314,
           1248.4052158355712,
-          1361.9042182335486
+          1361.9042182335486,
+          1407.5355496724446
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -84704,6 +84978,7 @@ window.BENCHMARK_DATA = {
           4016,
           4016,
           4032,
+          4040,
           4040,
           4040,
           4040,
@@ -84948,7 +85223,8 @@ window.BENCHMARK_DATA = {
           1007.5255994796753,
           918.3695272036961,
           802.0661538441976,
-          873.3241329193115
+          873.3241329193115,
+          786.6476469039917
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -84960,6 +85236,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2960,
           2960,
           2960,
           2960,
@@ -85311,7 +85588,8 @@ window.BENCHMARK_DATA = {
           3525.246357727051,
           3074.8488619486493,
           2486.930351802281,
-          2697.914421081543
+          2697.914421081543,
+          2595.7488408406575
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -85475,6 +85753,7 @@ window.BENCHMARK_DATA = {
           8600,
           8600,
           8600,
+          8328,
           8328,
           8328,
           8328,
@@ -85674,7 +85953,8 @@ window.BENCHMARK_DATA = {
           131260.53006184896,
           52681.247802734375,
           83660.24666922433,
-          52192.557443472055
+          52192.557443472055,
+          52949.27057756697
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -85854,7 +86134,8 @@ window.BENCHMARK_DATA = {
           25115,
           25108,
           25114,
-          25108
+          25108,
+          25188
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -86037,7 +86318,8 @@ window.BENCHMARK_DATA = {
           23619.917277744837,
           15914.201407877605,
           16101.74333190918,
-          15614.698162372295
+          15614.698162372295,
+          14912.195155552456
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -86217,7 +86499,8 @@ window.BENCHMARK_DATA = {
           23481,
           23480,
           23481,
-          25496
+          25496,
+          23480
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -86400,7 +86683,8 @@ window.BENCHMARK_DATA = {
           28978.507517496746,
           21180.156341552734,
           19679.621677652995,
-          19565.966290283202
+          19565.966290283202,
+          18095.912771371695
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -86580,6 +86864,7 @@ window.BENCHMARK_DATA = {
           55216,
           55213,
           55216,
+          55213,
           55213
         ],
         "borderColor": "#4A6FA5",
@@ -87608,6 +87893,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 07:00:50 2026 \u002B0100",
         "message": "feat: add build properties to turn off the logging and memory cache mocks (#1242)"
+      },
+      {
+        "sha": "786330a2c736267764ac260296817ac906065131",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 07:01:52 2026 \u002B0100",
+        "message": "feat: return a dedicated IGenericMethodSetup from SetupGeneric (#1241)"
       }
     ],
     "labels": [
@@ -87779,7 +88070,8 @@ window.BENCHMARK_DATA = {
       "d0ad808b",
       "b7918c74",
       "43f9e97b",
-      "d038ee8b"
+      "d038ee8b",
+      "786330a2"
     ],
     "datasets": [
       {
@@ -87954,7 +88246,8 @@ window.BENCHMARK_DATA = {
           124788.83116861978,
           117803.73443196615,
           97527.6462663923,
-          112650.09637920673
+          112650.09637920673,
+          110615.66134033204
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -88126,6 +88419,7 @@ window.BENCHMARK_DATA = {
           273320,
           273321,
           273320,
+          273321,
           273321,
           273321,
           273321,
@@ -88317,7 +88611,8 @@ window.BENCHMARK_DATA = {
           83190.2864827474,
           72055.30701497397,
           66718.66717936198,
-          72539.85292154948
+          72539.85292154948,
+          66791.32599283854
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -88497,6 +88792,7 @@ window.BENCHMARK_DATA = {
           208883,
           208881,
           208883,
+          208881,
           208881
         ],
         "borderColor": "#E84393",
@@ -88680,7 +88976,8 @@ window.BENCHMARK_DATA = {
           326005.4203450521,
           258704.06410435267,
           235601.7014811198,
-          249683.9481201172
+          249683.9481201172,
+          231810.01440429688
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -88859,6 +89156,7 @@ window.BENCHMARK_DATA = {
           637530,
           637530,
           637530,
+          637529,
           637529,
           637529
         ],
@@ -89043,7 +89341,8 @@ window.BENCHMARK_DATA = {
           1556109.7904575893,
           1045740.7470052083,
           1274511.321875,
-          991418.98046875
+          991418.98046875,
+          938841.8990234375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -89223,7 +89522,8 @@ window.BENCHMARK_DATA = {
           1692680,
           1692562,
           1692677,
-          1692567
+          1692567,
+          1692641
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -89406,7 +89706,8 @@ window.BENCHMARK_DATA = {
           1743019.3510044643,
           1093712.9091796875,
           1222029.091796875,
-          1095307.4576822917
+          1095307.4576822917,
+          983004.416015625
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -89586,7 +89887,8 @@ window.BENCHMARK_DATA = {
           1468915,
           1468807,
           1468916,
-          1692584
+          1692584,
+          1468807
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -89769,7 +90071,8 @@ window.BENCHMARK_DATA = {
           2968040.3684895835,
           2287384.8609375,
           2125569.8582589286,
-          2131675.936941964
+          2131675.936941964,
+          2013074.4796875
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -89949,6 +90252,7 @@ window.BENCHMARK_DATA = {
           4803387,
           4803187,
           4803385,
+          4803191,
           4803191
         ],
         "borderColor": "#4A6FA5",
@@ -90773,6 +91077,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 07:00:50 2026 \u002B0100",
         "message": "feat: add build properties to turn off the logging and memory cache mocks (#1242)"
+      },
+      {
+        "sha": "786330a2c736267764ac260296817ac906065131",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 07:01:52 2026 \u002B0100",
+        "message": "feat: return a dedicated IGenericMethodSetup from SetupGeneric (#1241)"
       }
     ],
     "labels": [
@@ -90910,7 +91220,8 @@ window.BENCHMARK_DATA = {
       "d0ad808b",
       "b7918c74",
       "43f9e97b",
-      "d038ee8b"
+      "d038ee8b",
+      "786330a2"
     ],
     "datasets": [
       {
@@ -91051,7 +91362,8 @@ window.BENCHMARK_DATA = {
           336.1892379442851,
           378.5329358736674,
           269.0895100911458,
-          256.5301815668742
+          256.5301815668742,
+          253.02811387379964
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -91136,6 +91448,7 @@ window.BENCHMARK_DATA = {
           1024,
           1024,
           1024,
+          1032,
           1032,
           1032,
           1032,
@@ -91346,7 +91659,8 @@ window.BENCHMARK_DATA = {
           407.2791454975422,
           456.1351431778499,
           366.1971542994181,
-          345.45002959569297
+          345.45002959569297,
+          341.6407167570932
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -91358,6 +91672,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1616,
           1616,
           1616,
           1616,
@@ -91641,7 +91956,8 @@ window.BENCHMARK_DATA = {
           645.0617631276449,
           701.5991025606792,
           501.4199697494507,
-          476.3565337998526
+          476.3565337998526,
+          508.6449936548869
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -91771,6 +92087,7 @@ window.BENCHMARK_DATA = {
           2632,
           2632,
           2632,
+          1896,
           1896,
           1896,
           1896,
@@ -91936,7 +92253,8 @@ window.BENCHMARK_DATA = {
           329692.3064903846,
           338937.14085036056,
           205276.75559895832,
-          205354.91184895832
+          205354.91184895832,
+          201387.46567007212
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -92082,6 +92400,7 @@ window.BENCHMARK_DATA = {
           23282,
           23282,
           23445,
+          23302,
           23302
         ],
         "borderColor": "#A052B0",
@@ -92231,7 +92550,8 @@ window.BENCHMARK_DATA = {
           16264.58862101237,
           16383.919322422573,
           11265.6425587972,
-          10733.798036702474
+          10733.798036702474,
+          10977.242559160504
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -92376,6 +92696,7 @@ window.BENCHMARK_DATA = {
           19553,
           19554,
           19742,
+          19553,
           19553,
           19553
         ],
@@ -92526,7 +92847,8 @@ window.BENCHMARK_DATA = {
           11674.601745605469,
           12066.54831636869,
           8096.349509102957,
-          7733.428274972098
+          7733.428274972098,
+          7993.551401774089
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -92668,6 +92990,7 @@ window.BENCHMARK_DATA = {
           14324,
           14325,
           14325,
+          14332,
           14332,
           14332,
           14332,
@@ -93496,6 +93819,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 07:00:50 2026 \u002B0100",
         "message": "feat: add build properties to turn off the logging and memory cache mocks (#1242)"
+      },
+      {
+        "sha": "786330a2c736267764ac260296817ac906065131",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 07:01:52 2026 \u002B0100",
+        "message": "feat: return a dedicated IGenericMethodSetup from SetupGeneric (#1241)"
       }
     ],
     "labels": [
@@ -93633,7 +93962,8 @@ window.BENCHMARK_DATA = {
       "d0ad808b",
       "b7918c74",
       "43f9e97b",
-      "d038ee8b"
+      "d038ee8b",
+      "786330a2"
     ],
     "datasets": [
       {
@@ -93774,7 +94104,8 @@ window.BENCHMARK_DATA = {
           1621.8551762898762,
           1612.4936195373534,
           1252.3621037801106,
-          1183.7554907117571
+          1183.7554907117571,
+          1218.264153321584
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -93859,6 +94190,7 @@ window.BENCHMARK_DATA = {
           3040,
           3040,
           3040,
+          3048,
           3048,
           3048,
           3048,
@@ -94069,7 +94401,8 @@ window.BENCHMARK_DATA = {
           1412.9244246164958,
           1441.7055267333985,
           1193.3664867401124,
-          1135.45646912711
+          1135.45646912711,
+          1129.7917180379231
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -94081,6 +94414,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          3488,
           3488,
           3488,
           3488,
@@ -94364,7 +94698,8 @@ window.BENCHMARK_DATA = {
           4310.4221644083655,
           4636.7699523925785,
           3532.3287852360654,
-          3270.401628640982
+          3270.401628640982,
+          3526.8457012176514
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -94494,6 +94829,7 @@ window.BENCHMARK_DATA = {
           9440,
           9440,
           9440,
+          8528,
           8528,
           8528,
           8528,
@@ -94659,7 +94995,8 @@ window.BENCHMARK_DATA = {
           372080.01197916665,
           379424.259765625,
           238191.67724609375,
-          235272.63803710937
+          235272.63803710937,
+          234044.50939127605
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -94805,6 +95142,7 @@ window.BENCHMARK_DATA = {
           41155,
           41155,
           41298,
+          41153,
           41153
         ],
         "borderColor": "#A052B0",
@@ -94954,7 +95292,8 @@ window.BENCHMARK_DATA = {
           28777.695630754744,
           29239.78505045573,
           19816.273075648718,
-          19057.4259765625
+          19057.4259765625,
+          19200.087450299943
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -95099,6 +95438,7 @@ window.BENCHMARK_DATA = {
           30095,
           30101,
           31330,
+          30101,
           30101,
           30101
         ],
@@ -95249,7 +95589,8 @@ window.BENCHMARK_DATA = {
           44522.20026855469,
           45189.65075683594,
           32952.457689557756,
-          30755.987679036458
+          30755.987679036458,
+          31480.80870274135
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -95391,6 +95732,7 @@ window.BENCHMARK_DATA = {
           60493,
           60493,
           60493,
+          60496,
           60496,
           60496,
           60496,
@@ -96219,6 +96561,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 07:00:50 2026 \u002B0100",
         "message": "feat: add build properties to turn off the logging and memory cache mocks (#1242)"
+      },
+      {
+        "sha": "786330a2c736267764ac260296817ac906065131",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 07:01:52 2026 \u002B0100",
+        "message": "feat: return a dedicated IGenericMethodSetup from SetupGeneric (#1241)"
       }
     ],
     "labels": [
@@ -96356,7 +96704,8 @@ window.BENCHMARK_DATA = {
       "d0ad808b",
       "b7918c74",
       "43f9e97b",
-      "d038ee8b"
+      "d038ee8b",
+      "786330a2"
     ],
     "datasets": [
       {
@@ -96497,7 +96846,8 @@ window.BENCHMARK_DATA = {
           143453.6058872768,
           137777.09692382812,
           109094.71208496093,
-          104979.68754069011
+          104979.68754069011,
+          106109.95316859653
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -96639,6 +96989,7 @@ window.BENCHMARK_DATA = {
           224809,
           224809,
           224808,
+          224809,
           224809,
           224809,
           224809,
@@ -96792,7 +97143,8 @@ window.BENCHMARK_DATA = {
           111095.32230631511,
           116979.43380533854,
           87975.75837053571,
-          87765.85096842448
+          87765.85096842448,
+          86843.96140950521
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -96938,6 +97290,7 @@ window.BENCHMARK_DATA = {
           209409,
           209409,
           209408,
+          209409,
           209409
         ],
         "borderColor": "#E84393",
@@ -97087,7 +97440,8 @@ window.BENCHMARK_DATA = {
           374114.95035807294,
           400096.02975260414,
           299550.1472330729,
-          265408.60994466144
+          265408.60994466144,
+          286651.80311802455
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -97217,6 +97571,7 @@ window.BENCHMARK_DATA = {
           653538,
           653538,
           653538,
+          569234,
           569234,
           569234,
           569234,
@@ -97382,7 +97737,8 @@ window.BENCHMARK_DATA = {
           4270756.7921875,
           4331634.067522322,
           3229713.31640625,
-          3121166.7643229165
+          3121166.7643229165,
+          3149381.490685096
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -97528,6 +97884,7 @@ window.BENCHMARK_DATA = {
           1936429,
           1936429,
           1936554,
+          1936410,
           1936410
         ],
         "borderColor": "#A052B0",
@@ -97677,7 +98034,8 @@ window.BENCHMARK_DATA = {
           1231776.846905048,
           1280141.0158854167,
           912494.74453125,
-          921478.4031575521
+          921478.4031575521,
+          892439.9543108259
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -97823,7 +98181,8 @@ window.BENCHMARK_DATA = {
           1119169,
           1231501,
           1118989,
-          1119114
+          1119114,
+          1119115
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -97972,7 +98331,8 @@ window.BENCHMARK_DATA = {
           4132779.9265625,
           3994969.0965401786,
           3215795.6584821427,
-          3008629.2010216345
+          3008629.2010216345,
+          3050413.6280691964
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -98118,6 +98478,7 @@ window.BENCHMARK_DATA = {
           5052257,
           5052257,
           5052205,
+          5051810,
           5051810
         ],
         "borderColor": "#4A6FA5",
@@ -98942,6 +99303,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 07:00:50 2026 \u002B0100",
         "message": "feat: add build properties to turn off the logging and memory cache mocks (#1242)"
+      },
+      {
+        "sha": "786330a2c736267764ac260296817ac906065131",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 07:01:52 2026 \u002B0100",
+        "message": "feat: return a dedicated IGenericMethodSetup from SetupGeneric (#1241)"
       }
     ],
     "labels": [
@@ -99079,7 +99446,8 @@ window.BENCHMARK_DATA = {
       "d0ad808b",
       "b7918c74",
       "43f9e97b",
-      "d038ee8b"
+      "d038ee8b",
+      "786330a2"
     ],
     "datasets": [
       {
@@ -99220,7 +99588,8 @@ window.BENCHMARK_DATA = {
           3406.921733311244,
           3310.3984276698184,
           2767.827056121826,
-          2621.1810490926105
+          2621.1810490926105,
+          3796.244472503662
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -99305,6 +99674,7 @@ window.BENCHMARK_DATA = {
           2288,
           2288,
           2288,
+          2296,
           2296,
           2296,
           2296,
@@ -99515,7 +99885,8 @@ window.BENCHMARK_DATA = {
           3012.0994504292808,
           3051.341958454677,
           2468.690970200759,
-          2403.4448157090405
+          2403.4448157090405,
+          3165.579694366455
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -99527,6 +99898,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2288,
           2288,
           2288,
           2288,
@@ -99810,7 +100182,8 @@ window.BENCHMARK_DATA = {
           3427.3680896759033,
           3474.381876373291,
           2760.35314310514,
-          2712.741002764021
+          2712.741002764021,
+          3588.2678361620224
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -99940,6 +100313,7 @@ window.BENCHMARK_DATA = {
           2912,
           2912,
           2912,
+          2640,
           2640,
           2640,
           2640,
@@ -100105,7 +100479,8 @@ window.BENCHMARK_DATA = {
           14570.883699689593,
           15039.64710176908,
           10430.532892862955,
-          9925.23391418457
+          9925.23391418457,
+          13351.397928873697
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -100250,6 +100625,7 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11049,
+          11048,
           11048,
           11048
         ],
@@ -100400,7 +100776,8 @@ window.BENCHMARK_DATA = {
           12469.124408428486,
           12796.038694109235,
           8913.92463684082,
-          8563.82803955078
+          8563.82803955078,
+          11586.67429707845
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -100546,7 +100923,8 @@ window.BENCHMARK_DATA = {
           14633,
           14633,
           14633,
-          15025
+          15025,
+          15024
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -100695,7 +101073,8 @@ window.BENCHMARK_DATA = {
           13068.03071485247,
           13186.761909484863,
           9630.345860072544,
-          9073.653261311849
+          9073.653261311849,
+          11925.662099202475
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -100841,7 +101220,8 @@ window.BENCHMARK_DATA = {
           14620,
           14620,
           14620,
-          14620
+          14620,
+          14614
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
