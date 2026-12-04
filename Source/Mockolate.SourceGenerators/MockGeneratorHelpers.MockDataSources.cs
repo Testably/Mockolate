@@ -346,7 +346,7 @@ internal static partial class MockGeneratorHelpers
 			}
 
 			targets.Classes.Add(new DataSourceClass(ToFullName(type),
-				new EquatableArray<DataSourceParameter>(parameters), isMock));
+				new EquatableArray<DataSourceParameter>(parameters), isMock, type.IsAbstract));
 		}
 
 		return targets with

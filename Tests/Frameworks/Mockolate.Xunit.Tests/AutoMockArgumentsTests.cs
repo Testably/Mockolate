@@ -16,7 +16,8 @@ public sealed partial class AutoMockArgumentsTests
 	[ModuleInitializer]
 	internal static void Configure()
 		=> AutoMockArgumentsAttribute.DefaultBehavior =
-			() => MockBehavior.Default.WithDefaultValueFor(() => new ConfiguredValue(42));
+			() => MockBehavior.Default.WithDefaultValueFor(() => new ConfiguredValue(42))
+				.WithDefaultValueFor<IChocolateWrapper>(() => new FakeChocolateWrapper());
 
 	[Theory]
 	[AutoMockArguments]
@@ -233,6 +234,15 @@ public sealed partial class AutoMockArgumentsTests
 	[AutoMockArguments]
 	public async Task DefaultBehavior_WhenAssignedInModuleInitializer_ShouldApplyToTheArguments(ConfiguredValue value)
 		=> await That(value.Id).IsEqualTo(42);
+
+	[Theory]
+	[AutoMockArguments]
+	public async Task DefaultBehavior_WithValueForAnInterface_ShouldPassItInsteadOfAMock(WrappingStation sut,
+		IChocolateWrapper wrapper)
+	{
+		await That(wrapper).Is<FakeChocolateWrapper>();
+		await That(sut.Wrapper).IsSameAs(wrapper);
+	}
 
 	[Theory]
 	[AutoMockArguments("name", 5)]

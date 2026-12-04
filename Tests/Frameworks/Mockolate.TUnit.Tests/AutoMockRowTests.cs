@@ -57,6 +57,21 @@ public sealed partial class AutoMockRowTests
 	}
 
 	[Test]
+	public async Task Create_WithParameterThatCannotBeCreatedAndAsDefaultParameterOfItsType_ShouldNameIt()
+	{
+		AutoMockRow row = new(typeof(AutoMockRowTests).Assembly, GetTypes(nameof(AsDefaultUncreatable)),
+			GetNames(nameof(AsDefaultUncreatable)), _ => false, _ => false,
+			index => index == 0 ? [typeof(IUncreatableService),] : null, _ => null, [new UncreatableService(),],
+			null);
+
+		void Act()
+			=> row.Create();
+
+		await That(Act).Throws<MockException>()
+			.WithMessage("Mockolate cannot create the parameter 'service' of type 'Mockolate.TUnit.Tests.AutoMockRowTests+IUncreatableService'. Pass it as an argument, or register a default value for its type through AutoMockArgumentsAttribute.DefaultBehavior. The [AsDefault] parameter 'fake' is only used for mocks and constructor parameters, not for other test parameters.");
+	}
+
+	[Test]
 	public async Task Create_WithDeferredParameterThatIsNoFunc_ShouldThrow()
 	{
 		AutoMockRow row = new(typeof(AutoMockRowTests).Assembly, GetTypes(nameof(Uncreatable)),
@@ -108,6 +123,128 @@ public sealed partial class AutoMockRowTests
 
 		await That(values[0]).IsEqualTo(7);
 		await That(((IChocolateStock)values[1]!).Count).IsEqualTo(7);
+	}
+
+	[Test]
+	public async Task Create_WithDefaultValueForAMockableParameter_ShouldUseItAndShareItWithTheClassUnderTest()
+	{
+		int calls = 0;
+		InMemoryOrderStore store = new();
+		store.Orders.Add(new Order(42, 10m));
+		AutoMockRow row = new(typeof(AutoMockRowTests).Assembly, GetTypes(nameof(OrderServiceAndMocks)),
+			GetNames(nameof(OrderServiceAndMocks)), _ => false, _ => false, _ => null, _ => null, [],
+			MockBehavior.Default.WithDefaultValueFor<IOrderRepository>(() =>
+			{
+				calls++;
+				return store;
+			}));
+
+		object?[] values = row.Create();
+		bool result = ((OrderService)values[0]!).Ship(42);
+
+		await That(values[1]).IsSameAs(store);
+		await That(values[2]).Satisfies(x => x is IMock);
+		await That(result).IsTrue();
+		await That(calls).IsEqualTo(1);
+	}
+
+	[Test]
+	public async Task Create_WithDefaultValueForAMockableParameterReturningNull_ShouldShareAMockWithTheClassUnderTest()
+	{
+		AutoMockRow row = new(typeof(AutoMockRowTests).Assembly, GetTypes(nameof(OrderServiceAndMocks)),
+			GetNames(nameof(OrderServiceAndMocks)), _ => false, _ => false, _ => null, _ => null, [],
+			MockBehavior.Default.WithDefaultValueFor<IOrderRepository>(() => null!));
+
+		object?[] values = row.Create();
+		((OrderService)values[0]!).Ship(42);
+
+		await That(((IOrderRepository)values[1]!).Mock.Verify.Find(42)).Once();
+	}
+
+	[Test]
+	public async Task Create_WithDefaultValueGeneratorReturningNullForUnhandledTypes_ShouldCreateMocksForThem()
+	{
+		InMemoryOrderStore store = new();
+		AutoMockRow row = new(typeof(AutoMockRowTests).Assembly, GetTypes(nameof(OrderServiceAndMocks)),
+			GetNames(nameof(OrderServiceAndMocks)), _ => false, _ => false, _ => null, _ => null, [],
+			MockBehavior.Default.WithDefaultValueGenerator(new ShippingClientGenerator(store)));
+
+		object?[] values = row.Create();
+		Order order = new(42, 10m);
+		((IOrderRepository)values[1]!).Mock.Setup.Find(42).Returns(order);
+		((OrderService)values[0]!).Ship(42);
+
+		await That(values[2]).IsSameAs(store);
+		await That(store.Shipped).IsEqualTo([order,]);
+	}
+
+	[Test]
+	public async Task Create_WithDefaultValueForANotSharedParameter_ShouldCallTheFactoryForItAndTheClassUnderTest()
+	{
+		List<InMemoryOrderStore> stores = [];
+		AutoMockRow row = new(typeof(AutoMockRowTests).Assembly, GetTypes(nameof(OrderServiceAndMocks)),
+			GetNames(nameof(OrderServiceAndMocks)), index => index == 1, _ => false, _ => null, _ => null, [],
+			MockBehavior.Default.WithDefaultValueFor<IOrderRepository>(() =>
+			{
+				InMemoryOrderStore store = new();
+				stores.Add(store);
+				return store;
+			}));
+
+		object?[] values = row.Create();
+
+		await That(stores).HasCount(2);
+		await That(values[1]).IsSameAs(stores[0]).Or.IsSameAs(stores[1]);
+	}
+
+	[Test]
+	public async Task Create_WithDefaultValueForADeferredParameter_ShouldReturnItFromEachCall()
+	{
+		List<IChocolateStock> stocks = [];
+		AutoMockRow row = new(typeof(AutoMockRowTests).Assembly, GetTypes(nameof(DeferredStock)),
+			GetNames(nameof(DeferredStock)), _ => false, _ => true, _ => null, _ => null, [],
+			MockBehavior.Default.WithDefaultValueFor(() =>
+			{
+				IChocolateStock stock = IChocolateStock.CreateMock();
+				stocks.Add(stock);
+				return stock;
+			}));
+
+		Func<IChocolateStock> createStock = (Func<IChocolateStock>)row.Create()[0]!;
+		IChocolateStock first = createStock();
+		IChocolateStock second = createStock();
+
+		await That(stocks).HasCount(2);
+		await That(first).IsSameAs(stocks[0]);
+		await That(second).IsSameAs(stocks[1]);
+	}
+
+	[Test]
+	public async Task Create_WithAsDefaultParameter_ShouldNotBeTheValueOfAnotherTestParameter()
+	{
+		AutoMockRow row = new(typeof(AutoMockRowTests).Assembly, GetTypes(nameof(AsDefaultStoreAndRepository)),
+			GetNames(nameof(AsDefaultStoreAndRepository)), _ => false, _ => false,
+			index => index == 0 ? [typeof(IOrderRepository),] : null, _ => null, [], null);
+
+		object?[] values = row.Create();
+
+		await That(values[1]).IsNotSameAs(values[0]).And.Satisfies(x => x is IMock);
+		await That(((IWarehouse)values[2]!).Repository).IsSameAs(values[0]);
+	}
+
+	[Test]
+	public async Task Create_WithAsDefaultParameterAndDefaultValueForItsType_ShouldUseTheDefaultValueForIt()
+	{
+		InMemoryOrderStore store = new();
+		AutoMockRow row = new(typeof(AutoMockRowTests).Assembly, GetTypes(nameof(AsDefaultRepository)),
+			GetNames(nameof(AsDefaultRepository)), _ => false, _ => false,
+			index => index == 0 ? Type.EmptyTypes : null, _ => null, [],
+			MockBehavior.Default.WithDefaultValueFor<IOrderRepository>(() => store));
+
+		object?[] values = row.Create();
+
+		await That(values[0]).IsSameAs(store);
+		await That(((IWarehouse)values[1]!).Repository).IsSameAs(store);
 	}
 
 	[Test]
@@ -1002,12 +1139,44 @@ public sealed partial class AutoMockRowTests
 	{
 	}
 
+	private static void AsDefaultUncreatable(UncreatableService fake, IUncreatableService service)
+	{
+	}
+
 	private static void AsDefaultCount(int count, IChocolateStock stock)
 	{
 	}
 
 	private static void StockIndicatorAndStock(StockIndicator sut, IChocolateStock stock)
 	{
+	}
+
+	private static void OrderServiceAndMocks(OrderService sut, IOrderRepository repository,
+		IShippingClient shippingClient)
+	{
+	}
+
+	private static void DeferredStock(Func<IChocolateStock> createStock)
+	{
+	}
+
+	private static void AsDefaultStoreAndRepository(InMemoryOrderStore store, IOrderRepository repository,
+		IWarehouse warehouse)
+	{
+	}
+
+	private static void AsDefaultRepository(IOrderRepository repository, IWarehouse warehouse)
+	{
+	}
+
+	/// <summary>
+	///     Handles only <see cref="IShippingClient" /> and returns <see langword="null" /> for the other types, like a
+	///     generator backed by a library like AutoFixture should.
+	/// </summary>
+	private sealed class ShippingClientGenerator(IShippingClient shippingClient) : IDefaultValueGenerator
+	{
+		public object? GenerateValue(Type type, params object?[] parameters)
+			=> type == typeof(IShippingClient) ? shippingClient : null;
 	}
 
 	private static void FromProperty([ValueFrom(nameof(NewService))] IUncreatableService service)

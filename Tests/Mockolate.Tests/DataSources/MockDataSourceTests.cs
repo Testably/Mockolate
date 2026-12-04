@@ -25,6 +25,109 @@ public sealed partial class MockDataSourceTests
 	}
 
 	[Test]
+	public async Task TryCreate_WithDefaultValueForAMockedType_ShouldUseItInsteadOfAMock()
+	{
+		IMockDataDependency dependency = new FakeDependency();
+		MockDataAbstractDependency abstractDependency = new FakeAbstractDependency();
+		MockDataDelegate @delegate = value => value;
+		MockBehavior behavior = MockBehavior.Default
+			.WithDefaultValueFor(() => dependency)
+			.WithDefaultValueFor(() => abstractDependency)
+			.WithDefaultValueFor(() => @delegate);
+
+		MockDataSource.TryCreate(Assembly, typeof(IMockDataDependency), behavior, NoArgument,
+			out object? dependencyValue);
+		MockDataSource.TryCreate(Assembly, typeof(MockDataAbstractDependency), behavior, NoArgument,
+			out object? abstractDependencyValue);
+		MockDataSource.TryCreate(Assembly, typeof(MockDataDelegate), behavior, NoArgument,
+			out object? delegateValue);
+
+		await That(dependencyValue).IsSameAs(dependency);
+		await That(abstractDependencyValue).IsSameAs(abstractDependency);
+		await That(delegateValue).IsSameAs(@delegate);
+	}
+
+	[Test]
+	[Arguments(typeof(IMockDataDependency))]
+	[Arguments(typeof(MockDataAbstractDependency))]
+	[Arguments(typeof(MockDataDelegate))]
+	public async Task TryCreate_WithDefaultValueForAMockedTypeReturningNull_ShouldCreateAMockAndCallItOnce(Type type)
+	{
+		int calls = 0;
+		MockBehavior behavior = MockBehavior.Default.WithDefaultValueFor(new DefaultValueFactory(
+			candidate => candidate == type,
+			(_, _) =>
+			{
+				calls++;
+				return null;
+			}));
+
+		bool result = MockDataSource.TryCreate(Assembly, type, behavior, NoArgument, out object? value);
+
+		await That(result).IsTrue();
+		await That(value).IsNotNull().And.Satisfies(x => type.IsInstanceOfType(x) && x is IMock or Delegate);
+		await That(calls).IsEqualTo(1);
+	}
+
+	[Test]
+	public async Task TryCreate_WithDefaultValueGenerator_ShouldUseItsValueOrElseCreateAMock()
+	{
+		IMockDataDependency dependency = new FakeDependency();
+		MockBehavior behavior = MockBehavior.Default.WithDefaultValueGenerator(
+			new SingleTypeGenerator(typeof(IMockDataDependency), dependency));
+
+		MockDataSource.TryCreate(Assembly, typeof(IMockDataDependency), behavior, NoArgument,
+			out object? dependencyValue);
+		MockDataSource.TryCreate(Assembly, typeof(MockDataAbstractDependency), behavior, NoArgument,
+			out object? abstractDependencyValue);
+
+		await That(dependencyValue).IsSameAs(dependency);
+		await That(abstractDependencyValue).IsNotNull().And.Satisfies(x => x is IMock);
+	}
+
+	[Test]
+	public async Task TryCreate_WithDefaultValueOfAnotherType_ShouldCreateAMock()
+	{
+		MockBehavior behavior = MockBehavior.Default.WithDefaultValueFor(new DefaultValueFactory(
+			candidate => candidate == typeof(IMockDataDependency),
+			(_, _) => "not a dependency"));
+
+		MockDataSource.TryCreate(Assembly, typeof(IMockDataDependency), behavior, NoArgument, out object? value);
+
+		await That(value).IsNotNull().And.Satisfies(x => x is IMock);
+	}
+
+	[Test]
+	public async Task TryCreate_WithDefaultValueForTheClassUnderTest_ShouldStillCreateIt()
+	{
+		MockDataInner configured = new(IMockDataDependency.CreateMock());
+
+		MockDataSource.TryCreate(Assembly, typeof(MockDataInner),
+			MockBehavior.Default.WithDefaultValueFor(() => configured), NoArgument, out object? value);
+
+		await That(value).IsNotNull().And.IsNotSameAs(configured);
+	}
+
+	[Test]
+	public async Task GetParameterValue_ShouldAskWithTheParametersOfATestParameterRequest()
+	{
+		object?[]? requestParameters = null;
+		MockBehavior behavior = MockBehavior.Default.WithDefaultValueFor(new DefaultValueFactory(
+			candidate => candidate == typeof(IMockDataDependency),
+			(_, parameters) =>
+			{
+				requestParameters = parameters;
+				return null;
+			}));
+
+		MockDataSource.GetParameterValue(behavior, _ => IMockDataDependency.CreateMock());
+
+		await That(requestParameters).IsNotNull().And.IsEmpty();
+		await That(MockDataSource.IsParameterRequest(requestParameters!)).IsTrue();
+		await That(MockDataSource.IsParameterRequest([])).IsFalse();
+	}
+
+	[Test]
 	public async Task TryCreate_WithClass_ShouldCreateItsConcreteDependencies()
 	{
 		bool result = MockDataSource.TryCreate(Assembly, typeof(MockDataService), null, NoArgument,
@@ -547,6 +650,25 @@ public sealed partial class MockDataSourceTests
 		dependency.GetValue();
 
 		await That(dependency.Mock.Verify.GetValue()).Once();
+	}
+
+	private sealed class FakeDependency : IMockDataDependency
+	{
+		public int GetValue() => 42;
+	}
+
+	private sealed class FakeAbstractDependency : MockDataAbstractDependency
+	{
+		public override int GetValue() => 42;
+	}
+
+	/// <summary>
+	///     Handles only the <paramref name="type" />, like a generator backed by a library like AutoFixture should.
+	/// </summary>
+	private sealed class SingleTypeGenerator(Type type, object value) : IDefaultValueGenerator
+	{
+		public object? GenerateValue(Type requestedType, params object?[] parameters)
+			=> requestedType == type ? value : null;
 	}
 
 	private static bool NoArgument(Type type, string parameterName, out object? value)

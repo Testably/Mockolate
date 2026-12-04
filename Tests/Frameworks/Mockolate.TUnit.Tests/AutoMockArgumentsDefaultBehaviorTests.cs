@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.Runtime.CompilerServices;
 using System.Threading;
+using Mockolate.Frameworks.TestHelpers.Domain;
 using Mockolate.Integrations.TUnit;
 
 namespace Mockolate.TUnit.Tests;
@@ -15,13 +16,23 @@ public sealed partial class AutoMockArgumentsDefaultBehaviorTests
 		=> AutoMockArgumentsAttribute.DefaultBehavior = () =>
 		{
 			int id = Interlocked.Increment(ref _behaviorCount);
-			return MockBehavior.Default.WithDefaultValueFor(() => new ConfiguredValue(id));
+			return MockBehavior.Default.WithDefaultValueFor(() => new ConfiguredValue(id))
+				.WithDefaultValueFor<IChocolateWrapper>(() => new FakeChocolateWrapper());
 		};
 
 	[Test]
 	[AutoMockArguments]
 	public async Task WhenAssignedInModuleInitializer_ShouldApplyToTheArguments(ConfiguredValue value)
 		=> await That(value.Id).IsGreaterThan(0);
+
+	[Test]
+	[AutoMockArguments]
+	public async Task WithValueForAnInterface_ShouldPassItInsteadOfAMock(WrappingStation sut,
+		IChocolateWrapper wrapper)
+	{
+		await That(wrapper).Is<FakeChocolateWrapper>();
+		await That(sut.Wrapper).IsSameAs(wrapper);
+	}
 
 	[Test]
 	[AutoMockArguments(1)]

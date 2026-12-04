@@ -25,9 +25,9 @@ public interface IDefaultValueGenerator
 	///     A default value assignable to <paramref name="type" />, or <see langword="null" /> if no value can be
 	///     produced. When the returned value is not assignment-compatible, the caller treats it like
 	///     <see langword="null" />: it falls back to the language default, or creates an auto-mock or the mock of a
-	///     constructor dependency where one is possible.
+	///     constructor dependency or of an <c>[AutoMockArguments]</c> test parameter where one is possible.
 	///     Return <see langword="null" /> for a type that the generator does not handle, especially an interface, so
-	///     that an auto-mock or the mock of a constructor dependency is created for it.
+	///     that an auto-mock or the mock of a constructor dependency or test parameter is created for it.
 	/// </returns>
 	object? GenerateValue(Type type, params object?[] parameters);
 }

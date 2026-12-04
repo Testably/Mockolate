@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using Mockolate.Integrations.Xunit;
 using Mockolate.Frameworks.TestHelpers.Domain;
 
@@ -7,6 +8,20 @@ namespace Mockolate.Xunit2.Tests;
 
 public sealed partial class AutoMockArgumentsTests
 {
+	[ModuleInitializer]
+	internal static void Configure()
+		=> AutoMockArgumentsAttribute.DefaultBehavior =
+			() => MockBehavior.Default.WithDefaultValueFor<IChocolateWrapper>(() => new FakeChocolateWrapper());
+
+	[Test]
+	public async Task GetData_WithDefaultValueForAnInterface_ShouldPassItInsteadOfAMock()
+	{
+		object[] row = GetSingleRow(nameof(WithDefaultValue));
+
+		await That(row[1]).Is<FakeChocolateWrapper>();
+		await That(((WrappingStation)row[0]).Wrapper).IsSameAs(row[1]);
+	}
+
 	[Test]
 	public async Task GetData_ShouldPassTheParameterMocksToTheClassUnderTest()
 	{
@@ -113,6 +128,11 @@ public sealed partial class AutoMockArgumentsTests
 
 	[AutoMockArguments]
 	private static void SharedMocks(OrderService sut, IOrderRepository repository, IShippingClient shippingClient)
+	{
+	}
+
+	[AutoMockArguments]
+	private static void WithDefaultValue(WrappingStation sut, IChocolateWrapper wrapper)
 	{
 	}
 

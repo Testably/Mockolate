@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using Mockolate.Frameworks.TestHelpers.Domain;
 using Mockolate.Integrations.MSTest;
 
 namespace Mockolate.MSTest.Tests;
@@ -11,5 +12,6 @@ internal static class MockolateConfiguration
 	[ModuleInitializer]
 	internal static void Configure()
 		=> AutoMockArgumentsAttribute.DefaultBehavior =
-			() => MockBehavior.Default.WithDefaultValueFor(() => new AutoMockArgumentsTests.ConfiguredValue(42));
+			() => MockBehavior.Default.WithDefaultValueFor(() => new AutoMockArgumentsTests.ConfiguredValue(42))
+				.WithDefaultValueFor<IChocolateWrapper>(() => new FakeChocolateWrapper());
 }
