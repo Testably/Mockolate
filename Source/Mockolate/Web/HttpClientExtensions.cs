@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Net.Http;
 using System.Threading;
@@ -147,6 +148,22 @@ public static partial class HttpClientExtensions
 		/// <inheritdoc cref="object.ToString()" />
 		public override string? ToString()
 			=> parameter.ToString();
+	}
+
+	/// <summary>
+	///     Gets the <see cref="HttpMessageHandler" /> mock whose calls the HTTP verifications of the <paramref name="mock" /> read.
+	/// </summary>
+	internal static bool TryGetHttpMessageHandlerMock(IMock mock, [NotNullWhen(true)] out IMock? httpMessageHandlerMock)
+	{
+		if (mock is HttpClient && mock.MockRegistry.ConstructorParameters is { Length: > 0, } constructorParameters &&
+		    constructorParameters[0] is HttpMessageHandler and IMock handlerMock)
+		{
+			httpMessageHandlerMock = handlerMock;
+			return true;
+		}
+
+		httpMessageHandlerMock = null;
+		return false;
 	}
 
 	private sealed class HttpStringUriParameter(IParameter<string?> parameter)
