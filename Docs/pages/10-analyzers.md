@@ -127,6 +127,8 @@ or later and C# 13 or later. Upgrade the target framework or `<LangVersion>` to 
 
 `Span<T>` and `ReadOnlySpan<T>` are supported everywhere else, both as parameters and as values returned by value.
 
+The rule reports the members of the mocked type at `CreateMock()`, and the members that `Implementing<T>()` adds to the mock at the type argument `T`.
+
 <details>
 <summary>Virtual members of class mocks are not reported</summary>
 
@@ -136,7 +138,7 @@ class implementation, so there is nothing to fix. The forwarded call ignores the
 it is not recorded.
 
 Interface members, `abstract` members, `init` accessors and members that return by reference have nothing to forward to. These
-are the ones the warning reports.
+are the ones the warning reports. So is a member of an interface added with `Implementing<T>()` that the mocked class implements with a non-virtual member or leaves to its default implementation, because the mock implements the interface again.
 
 </details>
 
