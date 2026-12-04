@@ -5,7 +5,7 @@ using Microsoft.CodeAnalysis;
 namespace Mockolate.SourceGenerators.Entities;
 
 [DebuggerDisplay("{ContainingType}.{Name}({Parameters})")]
-internal record Method
+internal sealed record Method
 {
 	public Method(IMethodSymbol methodSymbol, List<Method>? alreadyDefinedMethods, IAssemblySymbol? sourceAssembly = null)
 	{

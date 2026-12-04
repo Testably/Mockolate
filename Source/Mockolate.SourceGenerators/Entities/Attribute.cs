@@ -2,7 +2,7 @@ using Microsoft.CodeAnalysis;
 
 namespace Mockolate.SourceGenerators.Entities;
 
-internal record Attribute
+internal sealed record Attribute
 {
 	public Attribute(AttributeData attributeData)
 	{

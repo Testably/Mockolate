@@ -4,7 +4,7 @@ using Microsoft.CodeAnalysis;
 namespace Mockolate.SourceGenerators.Entities;
 
 [DebuggerDisplay("{ContainingType}.{Name}")]
-internal record Event
+internal sealed record Event
 {
 	public Event(IEventSymbol eventSymbol, IMethodSymbol delegateInvokeMethod, List<Event>? alreadyDefinedEvents, IAssemblySymbol? sourceAssembly = null)
 	{

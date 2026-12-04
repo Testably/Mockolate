@@ -834,7 +834,7 @@ internal class Class : IEquatable<Class>
 			}
 		}
 
-		names.UnionWith(GetMockedMemberNames(false));
+		names.UnionWith(GetMockedMemberNames(onlyImplicit: false));
 		return names;
 	}
 
@@ -843,14 +843,14 @@ internal class Class : IEquatable<Class>
 	///     or implicitly implements a member of the type. A class cannot have a member of its own name (CS0542).
 	/// </summary>
 	public bool HasMockedMemberNamed(string candidate)
-		=> (_implicitMemberNames ??= GetMockedMemberNames(true)).Contains(candidate);
+		=> (_implicitMemberNames ??= GetMockedMemberNames(onlyImplicit: true)).Contains(candidate);
 
 	/// <summary>
 	///     Whether the setup interface of the type has a member with the name <paramref name="candidate" />, or the
 	///     type itself reserves that name.
 	/// </summary>
 	public bool HasSetupMemberNamed(string candidate)
-		=> (_setupMemberNames ??= new HashSet<string>(GetMockedMemberNames(false).Concat(ReservedNames),
+		=> (_setupMemberNames ??= new HashSet<string>(GetMockedMemberNames(onlyImplicit: false).Concat(ReservedNames),
 			StringComparer.Ordinal)).Contains(candidate);
 
 	private HashSet<string> GetMockedMemberNames(bool onlyImplicit)

@@ -12,16 +12,7 @@ public partial class MockRegistry
 	[field: DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	private object SetupsByMemberIdLock
 	{
-		get
-		{
-			if (field is { } existing)
-			{
-				return existing;
-			}
-
-			Interlocked.CompareExchange(ref field, new object(), comparand: null);
-			return field!;
-		}
+		get => LazyInitializer.EnsureInitialized(ref field, static () => new object());
 	}
 
 	/// <summary>
@@ -53,10 +44,7 @@ public partial class MockRegistry
 	internal MockSetups Setup => _setups ?? EnsureSetups();
 
 	private MockSetups EnsureSetups()
-	{
-		Interlocked.CompareExchange(ref _setups, new MockSetups(), comparand: null);
-		return _setups!;
-	}
+		=> LazyInitializer.EnsureInitialized(ref _setups, static () => new MockSetups());
 
 	/// <summary>
 	///     Registers <paramref name="indexerSetup" /> for the default scenario.
@@ -324,7 +312,7 @@ public partial class MockRegistry
 
 			PropertySetup? existing = newTable[memberId];
 			// Mirror MockSetups.PropertySetups.Add: never overwrite a user-configured setup with a default placeholder.
-			if (existing is not null && existing is not PropertySetup.Default && propertySetup is PropertySetup.Default)
+			if (existing is not null and not PropertySetup.Default && propertySetup is PropertySetup.Default)
 			{
 				return;
 			}

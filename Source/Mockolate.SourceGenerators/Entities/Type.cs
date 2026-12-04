@@ -4,7 +4,7 @@ using Mockolate.SourceGenerators.Internals;
 
 namespace Mockolate.SourceGenerators.Entities;
 
-internal record Type
+internal sealed record Type
 {
 	// A type that is named dynamic is qualified, at least with global::.
 	private static readonly Regex NestedDynamic = new(@"(?<![\w.:@])dynamic(?!\w)", RegexOptions.Compiled, TimeSpan.FromSeconds(1));
