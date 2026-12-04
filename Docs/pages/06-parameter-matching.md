@@ -366,6 +366,8 @@ In verifications, use `It.IsOut<T>()` and `It.IsRef<T>()` without arguments to m
 kitchen.Mock.Verify.TryParse("abc", It.IsOut<int>()).Once();
 ```
 
+Unlike `ref readonly` method parameters, indexer keys declared `in` or `ref readonly` take a value or a matcher like `It.Is<T>(value)`, as keys passed by value do. Keys of a custom ref struct type use the [ref struct matchers](#ref-struct-parameters-net-9).
+
 ## Span parameters (.NET 8+)
 
 :::info[.NET 8 or later]

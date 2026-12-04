@@ -2380,7 +2380,7 @@ internal static partial class SourceTemplates
 			sb.Append(property.IsStatic ? "\t\tstatic " : "\t\t").Append(refReturnPrefix).Append(property.Type.Fullname)
 				.Append(' ').Append(property.ContainingType).Append('.').Append(property.IndexerParameters is not null
 					? property.Name.Replace("[]",
-						$"[{string.Join(", ", property.IndexerParameters.Value.Select(p => $"{p.GetScopedModifier()}{p.Type.Fullname} {p.Name}"))}]")
+						$"[{string.Join(", ", property.IndexerParameters.Value.Select(p => $"{p.GetIndexerKeyModifiers()}{p.Type.Fullname} {p.Name}"))}]")
 					: property.Name).AppendLine();
 		}
 		else
@@ -2419,7 +2419,7 @@ internal static partial class SourceTemplates
 
 			sb.Append(property.IndexerParameters is not null
 				? property.Name.Replace("[]",
-					$"[{string.Join(", ", property.IndexerParameters.Value.Select(p => $"{p.GetScopedModifier()}{p.Type.Fullname} {p.Name}"))}]")
+					$"[{string.Join(", ", property.IndexerParameters.Value.Select(p => $"{p.GetIndexerKeyModifiers()}{p.Type.Fullname} {p.Name}"))}]")
 				: property.Name).AppendLine();
 		}
 
@@ -3060,7 +3060,8 @@ internal static partial class SourceTemplates
 				sb.Append(", ");
 			}
 
-			sb.Append(parameter.GetScopedModifier()).Append(parameter.RefKind.GetString());
+			sb.Append(parameter.GetUnscopedRefAttribute()).Append(parameter.GetScopedModifier())
+				.Append(parameter.RefKind.GetString());
 			if (parameter.IsParams)
 			{
 				sb.Append("params ");
@@ -3688,7 +3689,7 @@ internal static partial class SourceTemplates
 		string typeParams = string.Join(", ", method.Parameters.Select(p => p.Type.Fullname));
 		string setupType = method.ReturnType == Type.Void
 			? $"global::Mockolate.Setup.RefStructVoidMethodSetup<{typeParams}>"
-			: $"global::Mockolate.Setup.RefStructReturnMethodSetup<{method.ReturnType.Fullname}, {typeParams}>";
+			: $"global::Mockolate.Setup.RefStructReturnMethodSetup<{method.ReturnType.ToTypeOrWrapper()}, {typeParams}>";
 
 		// Record the invocation — names only, no values. The ref-struct values stay on the stack.
 		sb.Append("\t\t\t").Append(mockRegistry)
@@ -3862,7 +3863,7 @@ internal static partial class SourceTemplates
 		string typeParams = string.Join(", ",
 			property.IndexerParameters!.Value.Select(p => p.Type.Fullname));
 		string setupType =
-			$"global::Mockolate.Setup.RefStructIndexerGetterSetup<{property.Type.Fullname}, {typeParams}>";
+			$"global::Mockolate.Setup.RefStructIndexerGetterSetup<{property.Type.ToTypeOrWrapper()}, {typeParams}>";
 		string displayName =
 			$"{property.ContainingType}.this[{string.Join(", ", property.IndexerParameters!.Value.Select(p => p.Type.DisplayName))}]";
 		string indexerName = $"\"{property.ContainingType}.get_Item\"";
@@ -3958,7 +3959,7 @@ internal static partial class SourceTemplates
 		string typeParams = string.Join(", ",
 			property.IndexerParameters!.Value.Select(p => p.Type.Fullname));
 		string setupType =
-			$"global::Mockolate.Setup.RefStructIndexerSetterSetup<{property.Type.Fullname}, {typeParams}>";
+			$"global::Mockolate.Setup.RefStructIndexerSetterSetup<{property.Type.ToTypeOrWrapper()}, {typeParams}>";
 		string indexerName = $"\"{property.ContainingType}.set_Item\"";
 
 		// Record the invocation — names only, no ref-struct key values (stays on the stack). The
@@ -5970,7 +5971,7 @@ internal static partial class SourceTemplates
 		string typeParams = string.Join(", ", method.Parameters.Select(p => p.Type.Fullname));
 		string iface = method.ReturnType == Type.Void
 			? $"global::Mockolate.Setup.IRefStructVoidMethodSetup<{typeParams}>"
-			: $"global::Mockolate.Setup.IRefStructReturnMethodSetup<{method.ReturnType.Fullname}, {typeParams}>";
+			: $"global::Mockolate.Setup.IRefStructReturnMethodSetup<{method.ReturnType.ToTypeOrWrapper()}, {typeParams}>";
 
 		sb.Append("#if NET9_0_OR_GREATER").AppendLine();
 		sb.AppendXmlSummary(
@@ -6030,10 +6031,10 @@ internal static partial class SourceTemplates
 		string typeParams = string.Join(", ", method.Parameters.Select(p => p.Type.Fullname));
 		string iface = method.ReturnType == Type.Void
 			? $"global::Mockolate.Setup.IRefStructVoidMethodSetup<{typeParams}>"
-			: $"global::Mockolate.Setup.IRefStructReturnMethodSetup<{method.ReturnType.Fullname}, {typeParams}>";
+			: $"global::Mockolate.Setup.IRefStructReturnMethodSetup<{method.ReturnType.ToTypeOrWrapper()}, {typeParams}>";
 		string concrete = method.ReturnType == Type.Void
 			? $"global::Mockolate.Setup.RefStructVoidMethodSetup<{typeParams}>"
-			: $"global::Mockolate.Setup.RefStructReturnMethodSetup<{method.ReturnType.Fullname}, {typeParams}>";
+			: $"global::Mockolate.Setup.RefStructReturnMethodSetup<{method.ReturnType.ToTypeOrWrapper()}, {typeParams}>";
 
 		sb.Append("#if NET9_0_OR_GREATER").AppendLine();
 		sb.Append("\t\t/// <inheritdoc />").AppendLine();
@@ -6307,7 +6308,7 @@ internal static partial class SourceTemplates
 			$"Setup for the ref-struct-keyed getter-only indexer {indexer.XmlDocReference}" +
 			" — narrow setup surface (Returns / Throws / SkippingBaseClass).");
 		sb.Append("\t\tglobal::Mockolate.Setup.IRefStructIndexerGetterSetup<")
-			.Append(indexer.Type.Fullname);
+			.Append(indexer.Type.ToTypeOrWrapper());
 		foreach (MethodParameter p in indexer.IndexerParameters!.Value)
 		{
 			sb.Append(", ").Append(p.Type.Fullname);
@@ -6343,9 +6344,9 @@ internal static partial class SourceTemplates
 		string scopePrefix = scopeExpression is null ? "" : scopeExpression + ", ";
 		string typeParams = string.Join(", ", indexer.IndexerParameters!.Value.Select(p => p.Type.Fullname));
 		string iface =
-			$"global::Mockolate.Setup.IRefStructIndexerGetterSetup<{indexer.Type.Fullname}, {typeParams}>";
+			$"global::Mockolate.Setup.IRefStructIndexerGetterSetup<{indexer.Type.ToTypeOrWrapper()}, {typeParams}>";
 		string concrete =
-			$"global::Mockolate.Setup.RefStructIndexerGetterSetup<{indexer.Type.Fullname}, {typeParams}>";
+			$"global::Mockolate.Setup.RefStructIndexerGetterSetup<{indexer.Type.ToTypeOrWrapper()}, {typeParams}>";
 		string indexerName = $"\"{indexer.ContainingType}.get_Item\"";
 
 		sb.Append("#if NET9_0_OR_GREATER").AppendLine();
@@ -6400,7 +6401,7 @@ internal static partial class SourceTemplates
 			$"Setup for the ref-struct-keyed setter-only indexer {indexer.XmlDocReference}" +
 			" — narrow setter surface (OnSet / Throws / SkippingBaseClass).");
 		sb.Append("\t\tglobal::Mockolate.Setup.IRefStructIndexerSetterSetup<")
-			.Append(indexer.Type.Fullname);
+			.Append(indexer.Type.ToTypeOrWrapper());
 		foreach (MethodParameter p in indexer.IndexerParameters!.Value)
 		{
 			sb.Append(", ").Append(p.Type.Fullname);
@@ -6431,9 +6432,9 @@ internal static partial class SourceTemplates
 		string scopePrefix = scopeExpression is null ? "" : scopeExpression + ", ";
 		string typeParams = string.Join(", ", indexer.IndexerParameters!.Value.Select(p => p.Type.Fullname));
 		string iface =
-			$"global::Mockolate.Setup.IRefStructIndexerSetterSetup<{indexer.Type.Fullname}, {typeParams}>";
+			$"global::Mockolate.Setup.IRefStructIndexerSetterSetup<{indexer.Type.ToTypeOrWrapper()}, {typeParams}>";
 		string concrete =
-			$"global::Mockolate.Setup.RefStructIndexerSetterSetup<{indexer.Type.Fullname}, {typeParams}>";
+			$"global::Mockolate.Setup.RefStructIndexerSetterSetup<{indexer.Type.ToTypeOrWrapper()}, {typeParams}>";
 		string indexerName = $"\"{indexer.ContainingType}.set_Item\"";
 
 		sb.Append("#if NET9_0_OR_GREATER").AppendLine();
@@ -6486,7 +6487,7 @@ internal static partial class SourceTemplates
 			$"Setup for the ref-struct-keyed get+set indexer {indexer.XmlDocReference}" +
 			" — combined getter/setter facade.");
 		sb.Append("\t\tglobal::Mockolate.Setup.IRefStructIndexerSetup<")
-			.Append(indexer.Type.Fullname);
+			.Append(indexer.Type.ToTypeOrWrapper());
 		foreach (MethodParameter p in indexer.IndexerParameters!.Value)
 		{
 			sb.Append(", ").Append(p.Type.Fullname);
@@ -6517,9 +6518,9 @@ internal static partial class SourceTemplates
 		string scopePrefix = scopeExpression is null ? "" : scopeExpression + ", ";
 		string typeParams = string.Join(", ", indexer.IndexerParameters!.Value.Select(p => p.Type.Fullname));
 		string iface =
-			$"global::Mockolate.Setup.IRefStructIndexerSetup<{indexer.Type.Fullname}, {typeParams}>";
+			$"global::Mockolate.Setup.IRefStructIndexerSetup<{indexer.Type.ToTypeOrWrapper()}, {typeParams}>";
 		string concrete =
-			$"global::Mockolate.Setup.RefStructIndexerSetup<{indexer.Type.Fullname}, {typeParams}>";
+			$"global::Mockolate.Setup.RefStructIndexerSetup<{indexer.Type.ToTypeOrWrapper()}, {typeParams}>";
 		string getterName = $"\"{indexer.ContainingType}.get_Item\"";
 		string setterName = $"\"{indexer.ContainingType}.set_Item\"";
 

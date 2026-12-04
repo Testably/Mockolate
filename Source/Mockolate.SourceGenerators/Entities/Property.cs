@@ -26,7 +26,7 @@ internal record Property
 		if (IsIndexer && propertySymbol.Parameters.Length > 0)
 		{
 			IndexerParameters = new EquatableArray<MethodParameter>(
-				propertySymbol.Parameters.Select(MethodParameter.From).ToArray());
+				propertySymbol.Parameters.Select(parameter => MethodParameter.From(parameter).AsIndexerKey()).ToArray());
 		}
 
 		Attributes = propertySymbol.GetAttributes().ToAttributeArray(sourceAssembly, propertySymbol.ContainingType);

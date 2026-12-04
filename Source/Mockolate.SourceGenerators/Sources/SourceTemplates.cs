@@ -433,10 +433,12 @@ internal static partial class SourceTemplates
 	}
 
 	/// <summary>
-	///     Formats indexer parameters as comma-separated names.
+	///     Formats indexer parameters as comma-separated arguments, passing a <c>ref readonly</c> key with
+	///     <see langword="in" /> (CS9192).
 	/// </summary>
 	private static string FormatIndexerParametersAsNames(EquatableArray<MethodParameter> parameters)
-		=> string.Join(", ", parameters.Select(p => p.Name));
+		=> string.Join(", ", parameters.Select(p
+			=> p.IsRefReadOnlyIndexerKey || p.RefKind == RefKind.RefReadOnlyParameter ? "in " + p.Name : p.Name));
 
 	/// <summary>
 	///     Formats parameters with type and name (e.g., "int value, ref string name"), preserving any
@@ -868,6 +870,19 @@ internal static partial class SourceTemplates
 		/// </summary>
 		internal string GetScopedModifier()
 			=> parameter.IsScoped ? "scoped " : "";
+
+		/// <summary>
+		///     The <c>[UnscopedRef]</c> attribute that a declaration matching the original signature must repeat.
+		/// </summary>
+		internal string GetUnscopedRefAttribute()
+			=> parameter.IsUnscopedRef ? "[global::System.Diagnostics.CodeAnalysis.UnscopedRef] " : "";
+
+		/// <summary>
+		///     The attribute and modifiers of an indexer key in a declaration matching the original signature.
+		/// </summary>
+		internal string GetIndexerKeyModifiers()
+			=> parameter.GetUnscopedRefAttribute() + parameter.GetScopedModifier() +
+			   (parameter.IsRefReadOnlyIndexerKey ? "ref readonly " : parameter.RefKind.GetString());
 	}
 
 	extension(string value)

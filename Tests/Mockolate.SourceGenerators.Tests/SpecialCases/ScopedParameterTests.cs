@@ -235,8 +235,10 @@ public sealed partial class ScopedParameterTests
 
 	[Test]
 	[Arguments("void Produce(out Span<int> span);", "void Produce(out global::System.Span<int> span)")]
-	[Arguments("ref int Get([UnscopedRef] out int value);", "ref int Get(out int value)")]
-	[Arguments("ref int Get([UnscopedRef] ref int value);", "ref int Get(ref int value)")]
+	[Arguments("ref int Get([UnscopedRef] out int value);",
+		"ref int Get([global::System.Diagnostics.CodeAnalysis.UnscopedRef] out int value)")]
+	[Arguments("ref int Get([UnscopedRef] ref int value);",
+		"ref int Get([global::System.Diagnostics.CodeAnalysis.UnscopedRef] ref int value)")]
 	public async Task WithImplicitlyScopedOrUnscopedParameter_ShouldNotAddTheScopedModifier(string method, string expected)
 	{
 		GeneratorResult result = Run($$"""
