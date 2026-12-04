@@ -269,8 +269,9 @@ isEnabledByDefault: true,
 	/// <summary>
 	///     Yields the members of <paramref name="type" /> that the generator will actually emit a mock
 	///     override for. Mirrors <c>Source/Mockolate.SourceGenerators/Entities/Class.cs</c>: every
-	///     non-sealed member on an interface; every non-sealed <see langword="virtual" />/<see langword="abstract" /> member on
-	///     a class (including its base hierarchy). Members are de-duplicated by signature so an
+	///     abstract member and every public virtual member on an interface; every non-sealed
+	///     <see langword="virtual" />/<see langword="abstract" /> member on a class (including its base hierarchy).
+	///     Members are de-duplicated by signature so an
 	///     override and its virtual base don't produce two diagnostics for the same logical method.
 	/// </summary>
 	private static IEnumerable<ISymbol> EnumerateAllMembers(ITypeSymbol type)
@@ -319,9 +320,10 @@ isEnabledByDefault: true,
 	}
 
 	/// <summary>
-	///     Matches the member filter in <c>Class.cs</c>: <c>!IsSealed</c> for all kinds, and for class
-	///     mocks the member must be abstract or virtual (since the generator can only override
-	///     abstract/virtual members).
+	///     Matches the member filter in <c>Class.cs</c>: <c>!IsSealed</c> for all kinds, and the member must
+	///     be abstract or virtual (since the generator can only override abstract/virtual members). An
+	///     interface member with a default implementation must also be public in all its parts
+	///     (<c>Helpers.HasNonPublicPart</c>), because the generator leaves a non-public one in place.
 	/// </summary>
 	private static bool IsOverriddenByGenerator(ISymbol member, bool isInterface)
 	{
@@ -330,8 +332,15 @@ isEnabledByDefault: true,
 			return false;
 		}
 
-		return isInterface || member.IsAbstract || member.IsVirtual;
+		return member.IsAbstract ||
+		       (member.IsVirtual && !(isInterface && HasNonPublicPart(member)));
 	}
+
+	private static bool HasNonPublicPart(ISymbol member)
+		=> member.DeclaredAccessibility != Accessibility.Public ||
+		   (member is IPropertySymbol property &&
+		    (property.GetMethod is { DeclaredAccessibility: not Accessibility.Public, } ||
+		     property.SetMethod is { DeclaredAccessibility: not Accessibility.Public, }));
 
 	/// <summary>
 	///     Produces a containing-type-independent signature key so members are de-duplicated across

@@ -36,10 +36,7 @@ internal static partial class SourceTemplates
 			                           ai.Class.AllProperties().Any(x => x.IsStatic));
 		bool hasAnyStaticEvents = hasStaticEvents ||
 		                          additionalInterfaces.Any(ai => ai.Class.AllEvents().Any(x => x.IsStatic));
-		bool hasProtectedEvents = !@class.IsInterface && @class.AllEvents().Any(@event => @event.IsProtected);
-		bool hasProtectedMembers = !@class.IsInterface &&
-		                           (@class.AllMethods().Any(method => method.IsProtected)
-		                            || @class.AllProperties().Any(property => property.IsProtected));
+		(bool hasProtectedMembers, bool hasProtectedEvents) = HasProtectedMembers(@class);
 		string mockRegistryName = GetMockRegistryName(@class);
 		Class[] allMemberClasses = new Class[1 + additionalInterfaces.Length];
 		allMemberClasses[0] = @class;
@@ -125,7 +122,14 @@ internal static partial class SourceTemplates
 			bool additionalHasStaticMembers = additional.Class.AllMethods().Any(x => x.IsStatic) ||
 			                                  additional.Class.AllProperties().Any(x => x.IsStatic);
 			bool additionalHasStaticEvents = additional.Class.AllEvents().Any(x => x.IsStatic);
+			(bool additionalHasProtectedMembers, bool additionalHasProtectedEvents) = HasProtectedMembers(additional.Class);
 			sb.Append("\t\t").Append(additional.Class.ClassFullName).Append(", ").Append("IMockFor").Append(additional.Name).Append(", IMockSetupFor").Append(additional.Name);
+			if (additionalHasProtectedMembers)
+			{
+				sb.Append(", IMockProtectedSetupFor").Append(additional.Name);
+				sb.Append(", global::Mockolate.MockExtensionsFor").Append(additional.Name).Append(".IMockSetupInitializationFor").Append(additional.Name);
+			}
+
 			if (additionalHasStaticMembers)
 			{
 				sb.Append(", IMockStaticSetupFor").Append(additional.Name);
@@ -136,6 +140,11 @@ internal static partial class SourceTemplates
 				sb.Append(", IMockRaiseOn").Append(additional.Name);
 			}
 
+			if (additionalHasProtectedEvents)
+			{
+				sb.Append(", IMockProtectedRaiseOn").Append(additional.Name);
+			}
+
 			if (additionalHasStaticEvents)
 			{
 				sb.Append(", IMockStaticRaiseOn").Append(additional.Name);
@@ -143,6 +152,11 @@ internal static partial class SourceTemplates
 
 			sb.Append(", IMockVerifyFor").Append(additional.Name);
 			AppendGenericFacadeInterfaces(sb, additional.Class, additional.Name);
+			if (additionalHasProtectedMembers || additionalHasProtectedEvents)
+			{
+				sb.Append(", IMockProtectedVerifyFor").Append(additional.Name);
+			}
+
 			if (additionalHasStaticMembers || additionalHasStaticEvents)
 			{
 				sb.Append(", IMockStaticVerifyFor").Append(additional.Name);
@@ -180,13 +194,16 @@ internal static partial class SourceTemplates
 		ImplementMockForInterface(sb, mockRegistryName, name, hasEvents, hasProtectedMembers, hasProtectedEvents, hasStaticMembers, hasStaticEvents, adapterIgnoredNames, adapterClearHook, constructorArgumentsName, @class.DisplayString, HasGenericFacadeMethods(@class, MemberType.Public), HasGenericFacadeMethods(@class, MemberType.Protected), GetProtectedSetupName(@class));
 		foreach ((string additionalInterfaceName, Class additionalInterface) in additionalInterfaces)
 		{
+			(bool additionalHasProtectedMembers, bool additionalHasProtectedEvents) = HasProtectedMembers(additionalInterface);
 			ImplementMockForInterface(sb, mockRegistryName, additionalInterfaceName,
 				additionalInterface.AllEvents().Any(x => !x.IsStatic),
-hasProtectedMembers: false /* Interfaces cannot have protected members */,
-hasProtectedEvents: false /* Interfaces cannot have protected events */,
+				additionalHasProtectedMembers,
+				additionalHasProtectedEvents,
 				additionalInterface.AllMethods().Any(x => x.IsStatic) || additionalInterface.AllProperties().Any(x => x.IsStatic),
 				additionalInterface.AllEvents().Any(x => x.IsStatic),
-				adapterIgnoredNames, adapterClearHook, hasGenericMethods: HasGenericFacadeMethods(additionalInterface, MemberType.Public));
+				adapterIgnoredNames, adapterClearHook, hasGenericMethods: HasGenericFacadeMethods(additionalInterface, MemberType.Public),
+				hasProtectedGenericMethods: HasGenericFacadeMethods(additionalInterface, MemberType.Protected),
+				protectedSetupName: GetProtectedSetupName(additionalInterface));
 		}
 
 		sb.Append("\t\t/// <inheritdoc />").AppendLine();
@@ -282,6 +299,17 @@ hasProtectedEvents: false /* Interfaces cannot have protected events */,
 			
 			sb.Append("\t\t#endregion IMockSetupFor").Append(item.Name).AppendLine();
 
+			if (HasProtectedMembers(item.Class).Members)
+			{
+				sb.AppendLine();
+				sb.Append("\t\t#region IMockProtectedSetupFor").Append(item.Name).AppendLine();
+				sb.AppendLine();
+
+				ImplementSetupInterface(sb, item.Class, mockRegistryName, $"IMockProtectedSetupFor{item.Name}", MemberType.Protected, memberIds, memberIdPrefix, hasOverloadResolutionPriority, useUnionOverloads: useUnionOverloads);
+
+				sb.Append("\t\t#endregion IMockProtectedSetupFor").Append(item.Name).AppendLine();
+			}
+
 			if (item.Class.AllMethods().Any(x => x.IsStatic) || item.Class.AllProperties().Any(x => x.IsStatic))
 			{
 				sb.AppendLine();
@@ -344,6 +372,17 @@ hasProtectedEvents: false /* Interfaces cannot have protected events */,
 				sb.Append("\t\t#endregion IMockRaiseOn").Append(item.Name).AppendLine();
 			}
 
+			if (HasProtectedMembers(item.Class).Events)
+			{
+				sb.AppendLine();
+				sb.Append("\t\t#region IMockProtectedRaiseOn").Append(item.Name).AppendLine();
+				sb.AppendLine();
+
+				ImplementRaiseInterface(sb, item.Class, mockRegistryName, $"IMockProtectedRaiseOn{item.Name}", MemberType.Protected, memberIds, memberIdPrefix);
+
+				sb.Append("\t\t#endregion IMockProtectedRaiseOn").Append(item.Name).AppendLine();
+			}
+
 			if (item.Class.AllEvents().Any(x => x.IsStatic))
 			{
 				sb.AppendLine();
@@ -396,6 +435,17 @@ hasProtectedEvents: false /* Interfaces cannot have protected events */,
 			ImplementVerifyInterface(sb, item.Class, mockRegistryName, $"IMockVerifyFor{item.Name}", MemberType.Public, memberIds, memberIdPrefix, hasOverloadResolutionPriority, useUnionOverloads: useUnionOverloads);
 			
 			sb.Append("\t\t#endregion IMockVerifyFor").Append(item.Name).AppendLine();
+
+			if (HasProtectedMembers(item.Class) is (true, _) or (_, true))
+			{
+				sb.AppendLine();
+				sb.Append("\t\t#region IMockProtectedVerifyFor").Append(item.Name).AppendLine();
+				sb.AppendLine();
+
+				ImplementVerifyInterface(sb, item.Class, mockRegistryName, $"IMockProtectedVerifyFor{item.Name}", MemberType.Protected, memberIds, memberIdPrefix, hasOverloadResolutionPriority, useUnionOverloads: useUnionOverloads);
+
+				sb.Append("\t\t#endregion IMockProtectedVerifyFor").Append(item.Name).AppendLine();
+			}
 
 			if (item.Class.AllMethods().Any(x => x.IsStatic) || item.Class.AllProperties().Any(x => x.IsStatic) ||
 			    item.Class.AllEvents().Any(x => x.IsStatic))

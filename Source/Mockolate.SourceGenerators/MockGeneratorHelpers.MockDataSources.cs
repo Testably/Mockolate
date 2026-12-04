@@ -581,7 +581,6 @@ internal static partial class MockGeneratorHelpers
 		if (!IsMockable(type) ||
 		    SyntaxFacts.GetKeywordKind(type.Name) != SyntaxKind.None ||
 		    HasMemberNamedCreateMock(type, compilation.Assembly) ||
-		    (type.TypeKind == TypeKind.Interface && HasNonPublicAbstractMembers(type)) ||
 		    type.DelegateInvokeMethod is { ReturnsByRef: true, } or { ReturnsByRefReadonly: true, } ||
 		    // A delegate mock only implements Invoke, not the virtual members of MulticastDelegate.
 		    !(type.DelegateInvokeMethod is { } invoke

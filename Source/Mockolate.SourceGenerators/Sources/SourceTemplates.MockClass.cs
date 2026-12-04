@@ -29,8 +29,7 @@ internal static partial class SourceTemplates
 		bool hasEvents = @class.AllEvents().Any(x => !x.IsStatic);
 		bool hasStaticEvents = @class.IsInterface && @class.AllEvents().Any(@event => @event.IsStatic);
 		bool hasStaticMembers = @class.IsInterface && (@class.AllMethods().Any(method => method.IsStatic) || @class.AllProperties().Any(property => property.IsStatic));
-		bool hasProtectedEvents = !@class.IsInterface && @class.AllEvents().Any(@event => @event.IsProtected);
-		bool hasProtectedMembers = !@class.IsInterface && (@class.AllMethods().Any(method => method.IsProtected) || @class.AllProperties().Any(property => property.IsProtected));
+		(bool hasProtectedMembers, bool hasProtectedEvents) = HasProtectedMembers(@class);
 		bool hasGenericMethods = HasGenericFacadeMethods(@class, MemberType.Public);
 		bool hasProtectedGenericMethods = HasGenericFacadeMethods(@class, MemberType.Protected);
 		string setupType = hasProtectedMembers ? $"IMockSetupInitializationFor{name}" : $"global::Mockolate.Mock.IMockSetupFor{name}";
@@ -125,7 +124,14 @@ internal static partial class SourceTemplates
 			                          hiddenBase.Class.AllProperties().Any(x => x.IsStatic);
 			bool hbHasStaticEvents = hiddenBase.Class.AllEvents().Any(x => x.IsStatic);
 			bool hbHasInstanceEvents = hiddenBase.Class.AllEvents().Any(x => !x.IsStatic);
+			(bool hbHasProtectedMembers, bool hbHasProtectedEvents) = HasProtectedMembers(hiddenBase.Class);
 			sb.Append("\t\tIMockFor").Append(hiddenBase.Name).Append(", IMockSetupFor").Append(hiddenBase.Name);
+			if (hbHasProtectedMembers)
+			{
+				sb.Append(", IMockProtectedSetupFor").Append(hiddenBase.Name);
+				sb.Append(", global::Mockolate.MockExtensionsFor").Append(hiddenBase.Name).Append(".IMockSetupInitializationFor").Append(hiddenBase.Name);
+			}
+
 			if (hbHasStaticMembers)
 			{
 				sb.Append(", IMockStaticSetupFor").Append(hiddenBase.Name);
@@ -136,6 +142,11 @@ internal static partial class SourceTemplates
 				sb.Append(", IMockRaiseOn").Append(hiddenBase.Name);
 			}
 
+			if (hbHasProtectedEvents)
+			{
+				sb.Append(", IMockProtectedRaiseOn").Append(hiddenBase.Name);
+			}
+
 			if (hbHasStaticEvents)
 			{
 				sb.Append(", IMockStaticRaiseOn").Append(hiddenBase.Name);
@@ -143,6 +154,11 @@ internal static partial class SourceTemplates
 
 			sb.Append(", IMockVerifyFor").Append(hiddenBase.Name);
 			AppendGenericFacadeInterfaces(sb, hiddenBase.Class, hiddenBase.Name);
+			if (hbHasProtectedMembers || hbHasProtectedEvents)
+			{
+				sb.Append(", IMockProtectedVerifyFor").Append(hiddenBase.Name);
+			}
+
 			if (hbHasStaticMembers || hbHasStaticEvents)
 			{
 				sb.Append(", IMockStaticVerifyFor").Append(hiddenBase.Name);
@@ -215,13 +231,16 @@ internal static partial class SourceTemplates
 
 		foreach ((string Name, Class Class) hiddenBase in hiddenBaseInterfaces)
 		{
+			(bool hbHasProtectedMembers, bool hbHasProtectedEvents) = HasProtectedMembers(hiddenBase.Class);
 			ImplementMockForInterface(sb, mockRegistryName, hiddenBase.Name,
 				hiddenBase.Class.AllEvents().Any(x => !x.IsStatic),
-hasProtectedMembers: false /* interfaces have no protected members */,
-hasProtectedEvents: false /* interfaces have no protected events */,
+				hbHasProtectedMembers,
+				hbHasProtectedEvents,
 				hiddenBase.Class.AllMethods().Any(x => x.IsStatic) || hiddenBase.Class.AllProperties().Any(x => x.IsStatic),
 				hiddenBase.Class.AllEvents().Any(x => x.IsStatic),
-				adapterIgnoredNames, adapterClearHook, hasGenericMethods: HasGenericFacadeMethods(hiddenBase.Class, MemberType.Public));
+				adapterIgnoredNames, adapterClearHook, hasGenericMethods: HasGenericFacadeMethods(hiddenBase.Class, MemberType.Public),
+				hasProtectedGenericMethods: HasGenericFacadeMethods(hiddenBase.Class, MemberType.Protected),
+				protectedSetupName: GetProtectedSetupName(hiddenBase.Class));
 		}
 
 		sb.Append("\t\t/// <inheritdoc />").AppendLine();
@@ -299,6 +318,14 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			sb.AppendLine();
 			ImplementSetupInterface(sb, hiddenBase.Class, mockRegistryName, $"IMockSetupFor{hiddenBase.Name}", MemberType.Public, memberIds, memberIdPrefix, hasOverloadResolutionPriority, useUnionOverloads: useUnionOverloads);
 			sb.Append("\t\t#endregion IMockSetupFor").Append(hiddenBase.Name).AppendLine();
+			if (HasProtectedMembers(hiddenBase.Class).Members)
+			{
+				sb.AppendLine();
+				sb.Append("\t\t#region IMockProtectedSetupFor").Append(hiddenBase.Name).AppendLine();
+				sb.AppendLine();
+				ImplementSetupInterface(sb, hiddenBase.Class, mockRegistryName, $"IMockProtectedSetupFor{hiddenBase.Name}", MemberType.Protected, memberIds, memberIdPrefix, hasOverloadResolutionPriority, useUnionOverloads: useUnionOverloads);
+				sb.Append("\t\t#endregion IMockProtectedSetupFor").Append(hiddenBase.Name).AppendLine();
+			}
 		}
 
 		#endregion Mock.Setup
@@ -343,6 +370,15 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 				ImplementRaiseInterface(sb, hiddenBase.Class, mockRegistryName, $"IMockRaiseOn{hiddenBase.Name}", MemberType.Public, memberIds, memberIdPrefix);
 				sb.Append("\t\t#endregion IMockRaiseOn").Append(hiddenBase.Name).AppendLine();
 			}
+
+			if (HasProtectedMembers(hiddenBase.Class).Events)
+			{
+				sb.AppendLine();
+				sb.Append("\t\t#region IMockProtectedRaiseOn").Append(hiddenBase.Name).AppendLine();
+				sb.AppendLine();
+				ImplementRaiseInterface(sb, hiddenBase.Class, mockRegistryName, $"IMockProtectedRaiseOn{hiddenBase.Name}", MemberType.Protected, memberIds, memberIdPrefix);
+				sb.Append("\t\t#endregion IMockProtectedRaiseOn").Append(hiddenBase.Name).AppendLine();
+			}
 		}
 
 		#endregion Mock.Raise
@@ -380,6 +416,14 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			sb.AppendLine();
 			ImplementVerifyInterface(sb, hiddenBase.Class, mockRegistryName, $"IMockVerifyFor{hiddenBase.Name}", MemberType.Public, memberIds, memberIdPrefix, hasOverloadResolutionPriority, useTypedRecords: false, useUnionOverloads);
 			sb.Append("\t\t#endregion IMockVerifyFor").Append(hiddenBase.Name).AppendLine();
+			if (HasProtectedMembers(hiddenBase.Class) is (true, _) or (_, true))
+			{
+				sb.AppendLine();
+				sb.Append("\t\t#region IMockProtectedVerifyFor").Append(hiddenBase.Name).AppendLine();
+				sb.AppendLine();
+				ImplementVerifyInterface(sb, hiddenBase.Class, mockRegistryName, $"IMockProtectedVerifyFor{hiddenBase.Name}", MemberType.Protected, memberIds, memberIdPrefix, hasOverloadResolutionPriority, useTypedRecords: false, useUnionOverloads);
+				sb.Append("\t\t#endregion IMockProtectedVerifyFor").Append(hiddenBase.Name).AppendLine();
+			}
 		}
 
 		ImplementGenericFacade(sb, @class, name, mockRegistryName, memberIds, memberIdPrefix);
@@ -932,7 +976,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 
 		if (hasProtectedMembers || hasProtectedEvents)
 		{
-			mockPropertyRemarks.Add("  <item><description><c>SetupProtected</c> / <c>VerifyProtected</c> / <c>RaiseProtected</c> - target <see langword=\"protected\" /> members on class mocks.</description></item>");
+			mockPropertyRemarks.Add($"  <item><description><c>SetupProtected</c> / <c>VerifyProtected</c> / <c>RaiseProtected</c> - target <see langword=\"protected\" /> members{(@class.IsInterface ? "" : " on class mocks")}.</description></item>");
 		}
 
 		if (hasStaticMembers || hasStaticEvents)
@@ -1328,20 +1372,20 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 
 		#region Setup helpers
 
+		#region IMockSetupInitializationForXXX
+		string protectedName = GetProtectedSetupName(@class);
+		if (hasProtectedMembers)
+		{
+			sb.Append("\tinternal interface IMockSetupInitializationFor").Append(name).Append(" : global::Mockolate.Mock.IMockSetupFor").Append(name).AppendLine();
+			sb.Append("\t{").AppendLine();
+			sb.AppendXmlSummary("Setup protected members");
+			sb.Append("\t\tglobal::Mockolate.Mock.IMockProtectedSetupFor").Append(name).Append(' ').Append(protectedName).Append(" { get; }").AppendLine();
+			sb.Append("\t}").AppendLine();
+		}
+		#endregion IMockSetupInitializationForXXX
+
 		if (!@class.IsInterface && constructors?.Count > 0)
 		{
-			#region IMockSetupInitializationForXXX
-			string protectedName = GetProtectedSetupName(@class);
-			if (hasProtectedMembers)
-			{
-				sb.Append("\tinternal interface IMockSetupInitializationFor").Append(name).Append(" : global::Mockolate.Mock.IMockSetupFor").Append(name).AppendLine();
-				sb.Append("\t{").AppendLine();
-				sb.AppendXmlSummary("Setup protected members");
-				sb.Append("\t\tglobal::Mockolate.Mock.IMockProtectedSetupFor").Append(name).Append(' ').Append(protectedName).Append(" { get; }").AppendLine();
-				sb.Append("\t}").AppendLine();
-			}
-			#endregion IMockSetupInitializationForXXX
-
 			sb.AppendLine();
 			
 			#region MockSetup
@@ -2065,7 +2109,9 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 
 		sb.Append("\t\t/// <inheritdoc cref=\"").Append(@event.Cref).AppendLine("\" />");
 		sb.Append(@event.Attributes, "\t\t");
-		if (explicitInterfaceImplementation)
+		// A class can only implement a non-public interface member explicitly (CS0737).
+		if (explicitInterfaceImplementation ||
+		    (isClassInterface && @event.ExplicitImplementation is null && @event.Accessibility != Accessibility.Public))
 		{
 			sb.Append(@event.IsStatic ? "\t\tstatic event " : "\t\tevent ").Append(@event.Type.Fullname).Append(' ')
 				.Append(@event.ContainingType).Append('.').Append(@event.Name).AppendLine();
@@ -2313,7 +2359,13 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			: string.Empty;
 		sb.Append("\t\t/// <inheritdoc cref=\"").Append(property.Cref).AppendLine("\" />");
 		sb.Append(property.Attributes, "\t\t");
-		if (explicitInterfaceImplementation)
+		// A class can only implement a non-public interface member or accessor explicitly (CS0737, CS0277).
+		bool declaresExplicitly = explicitInterfaceImplementation ||
+		                          (isClassInterface && property.ExplicitImplementation is null &&
+		                           (property.Accessibility != Accessibility.Public ||
+		                            property.Getter is { Accessibility: not Accessibility.Public, } ||
+		                            property.Setter is { Accessibility: not Accessibility.Public, }));
+		if (declaresExplicitly)
 		{
 			sb.Append(property.IsStatic ? "\t\tstatic " : "\t\t").Append(refReturnPrefix).Append(property.Type.Fullname)
 				.Append(' ').Append(property.ContainingType).Append('.').Append(property.IndexerParameters is not null
@@ -2453,7 +2505,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		if (property.Getter != null)
 		{
 			sb.Append("\t\t\t");
-			if (property.Getter.Accessibility != property.Accessibility)
+			if (!declaresExplicitly && property.Getter.Accessibility != property.Accessibility)
 			{
 				sb.Append(property.Getter.OverrideAccessibility).Append(' ');
 			}
@@ -2470,7 +2522,8 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 				AppendRefStructIndexerGetterBody(sb, property, mockRegistry,
 					hasRefReturnStorage ? refReturnStorageAccess : null);
 			}
-			else if (isClassInterface && !explicitInterfaceImplementation)
+			// A protected interface member cannot be accessed through the wrapped instance (CS1540).
+			else if (isClassInterface && !explicitInterfaceImplementation && !property.Getter.IsProtected)
 			{
 				if (property is { IsIndexer: true, IndexerParameters: not null, })
 				{
@@ -2698,7 +2751,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		if (property.Setter != null)
 		{
 			sb.Append("\t\t\t");
-			if (property.Setter.Accessibility != property.Accessibility)
+			if (!declaresExplicitly && property.Setter.Accessibility != property.Accessibility)
 			{
 				sb.Append(property.Setter.OverrideAccessibility).Append(' ');
 			}
@@ -2716,7 +2769,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			{
 				AppendRefStructIndexerSetterBody(sb, property, mockRegistry);
 			}
-			else if (isClassInterface && !explicitInterfaceImplementation)
+			else if (isClassInterface && !explicitInterfaceImplementation && !property.Setter.IsProtected)
 			{
 				if (property is { IsIndexer: true, IndexerParameters: not null, })
 				{
@@ -2934,13 +2987,14 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		}
 
 		// An implicit implementation would have to restate a constraint that C# accepts only when inherited or that the
-		// where clause omits (CS0425).
-		bool isExplicitForUnrestatableConstraint = !explicitInterfaceImplementation && isClassInterface &&
-		                                           method.ExplicitImplementation is null &&
-		                                           method.HasConstraintThatCannotBeRestated;
+		// where clause omits (CS0425), or could not implement a non-public interface member (CS0737).
+		bool cannotImplementImplicitly = !explicitInterfaceImplementation && isClassInterface &&
+		                                 method.ExplicitImplementation is null &&
+		                                 (method.HasConstraintThatCannotBeRestated ||
+		                                  method.Accessibility != Accessibility.Public);
 		sb.Append("\t\t/// <inheritdoc cref=\"").Append(method.Cref).AppendLine("\" />");
 		sb.Append(method.Attributes, "\t\t");
-		if (explicitInterfaceImplementation || isExplicitForUnrestatableConstraint)
+		if (explicitInterfaceImplementation || cannotImplementImplicitly)
 		{
 			sb.Append("\t\t");
 			if (method.IsStatic)
@@ -3003,7 +3057,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			}
 
 			sb.Append(parameter.Type.Fullname).Append(' ').Append(parameter.Name);
-			if (!explicitInterfaceImplementation && !isExplicitForUnrestatableConstraint &&
+			if (!explicitInterfaceImplementation && !cannotImplementImplicitly &&
 			    parameter.HasExplicitDefaultValue)
 			{
 				sb.Append(" = ").Append(parameter.ExplicitDefaultValue);
@@ -3015,7 +3069,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		{
 			bool isOverride = !isClassInterface && method.UseOverride;
 			bool isExplicitImplementation = explicitInterfaceImplementation ||
-			                                isExplicitForUnrestatableConstraint ||
+			                                cannotImplementImplicitly ||
 			                                method.ExplicitImplementation is not null;
 			bool inheritsConstraints = isExplicitImplementation || isOverride || method.IsEquals() ||
 			                           method.IsGetHashCode() || method.IsToString();

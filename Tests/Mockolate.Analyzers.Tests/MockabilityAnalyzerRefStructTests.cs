@@ -555,6 +555,36 @@ public sealed partial class MockabilityAnalyzerRefStructTests
 		);
 
 	[Test]
+	[Arguments("protected Packet Produce() => default;")]
+	[Arguments("sealed Packet Produce() => default;")]
+	[Arguments("static Packet Produce() => default;")]
+	public async Task WhenMockingInterfaceWithRefStructMemberThatTheMockDoesNotImplement_ShouldNotBeFlagged(
+		string member) => await Verifier
+		.VerifyAnalyzerAsync(
+			$$"""
+			  {{GeneratedPrefix("MyNamespace.IPacketFactory")}}
+
+			  namespace MyNamespace
+			  {
+			  	public readonly ref struct Packet(int id) { public int Id { get; } = id; }
+
+			  	public interface IPacketFactory
+			  	{
+			  		{{member}}
+			  	}
+
+			  	public class MyClass
+			  	{
+			  		public void MyTest()
+			  		{
+			  			IPacketFactory.CreateMock();
+			  		}
+			  	}
+			  }
+			  """
+		);
+
+	[Test]
 	public async Task WhenMockingInterfaceWithOutRefStructParameter_ShouldNotBeFlagged() => await Verifier
 		.VerifyAnalyzerAsync(
 			$$"""

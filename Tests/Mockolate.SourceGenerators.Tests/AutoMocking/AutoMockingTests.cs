@@ -496,7 +496,7 @@ public sealed partial class AutoMockingTests
 	}
 
 	[Test]
-	public async Task InterfacesWithNonPublicAbstractMembers_ShouldNotBeMocked()
+	public async Task InterfacesWithNonPublicAbstractMembers_ShouldBeMocked()
 	{
 		GeneratorResult result = Run("""
 		                             namespace MyCode
@@ -516,8 +516,8 @@ public sealed partial class AutoMockingTests
 		                             }
 		                             """, "IRoot");
 
-		await That(result.Diagnostics).IsEmpty().Because("the mock cannot implement a protected member (CS0737)");
-		await That(result.Sources.Keys).None().Satisfy(key => key.Contains("IProtected") || key.Contains("IDerived"));
+		await That(result.Diagnostics).IsEmpty().Because("the mock implements a protected member explicitly");
+		await That(result.Sources).ContainsKey("Mock.IProtected.g.cs").And.ContainsKey("Mock.IDerived.g.cs");
 	}
 
 	[Test]

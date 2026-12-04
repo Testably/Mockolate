@@ -44,7 +44,7 @@ reached through its `Mock` property:
 | `Mock.Setup`                                                 | Decide how methods, properties and indexers behave. See [Setup](../05-setup/01-methods.md).                       |
 | `Mock.Raise`                                                 | Raise events on the mock. See [Events](../05-setup/04-events.md).                                                 |
 | `Mock.Verify`                                                | Check how the mock was used. See [Verify interactions](../07-verify-interactions.md).                          |
-| `Mock.SetupProtected`, `Mock.VerifyProtected`, …             | The same for protected members of class mocks. See [Protected members](../08-advanced-features/01-protected-members.md). |
+| `Mock.SetupProtected`, `Mock.VerifyProtected`, …             | The same for protected members of class and interface mocks. See [Protected members](../08-advanced-features/01-protected-members.md). |
 | `Mock.SetupStatic`, `Mock.VerifyStatic`, …                   | The same for static interface members. See [Static interface members](../08-advanced-features/02-static-interface-members.md). |
 | `Mock.InScenario(…)`, `Mock.TransitionTo(…)`                 | Switch between sets of setups. See [Scenarios](../08-advanced-features/06-scenarios.md).                          |
 | `Mock.Monitor()`, `Mock.ClearAllInteractions()`              | Limit which interactions are counted. See [Monitor interactions](../08-advanced-features/04-monitor-interactions.md). |

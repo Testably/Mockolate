@@ -33,6 +33,39 @@ public sealed partial class MockabilityAnalyzerAccessibilityTests
 		);
 
 	[Test]
+	[Arguments("internal void MyMember();", "Ext.MyExternalType.MyMember()")]
+	[Arguments("private protected void MyMember();", "Ext.MyExternalType.MyMember()")]
+	[Arguments("internal event System.EventHandler MyMember;", "Ext.MyExternalType.MyMember")]
+	[Arguments("internal int this[int index] { get; }", "Ext.MyExternalType.this[int].get")]
+	public async Task WhenAbstractInterfaceMemberOfReferencedAssemblyIsNotAccessible_ShouldBeFlagged(string member,
+		string reportedMember)
+		=> await Verifier
+			.VerifyAnalyzerWithReferencedProjectAsync(
+				MockCreation,
+				ExternalType("interface", member),
+				Verifier.Diagnostic(Rules.MockabilityRule)
+					.WithLocation(0)
+					.WithArguments("Ext.MyExternalType",
+						$"the member '{reportedMember}' must be implemented, but it is not accessible from this assembly")
+			);
+
+	[Test]
+	[Arguments("protected void MyMember();")]
+	[Arguments("protected internal void MyMember();")]
+	[Arguments("int MyMember { get; protected set; }")]
+	[Arguments("protected event System.EventHandler MyMember;")]
+	[Arguments("protected int this[int index] { get; }")]
+	[Arguments("internal void MyMember() { }")]
+	[Arguments("private protected void MyMember() { }")]
+	[Arguments("int MyMember { get => 1; internal set { } }")]
+	public async Task WhenNonPublicInterfaceMemberOfReferencedAssemblyCanBeImplementedOrHasADefaultImplementation_ShouldNotBeFlagged(
+		string member)
+		=> await Verifier
+			.VerifyAnalyzerWithReferencedProjectAsync(
+				MockCreation,
+				ExternalType("interface", member));
+
+	[Test]
 	public async Task WhenInaccessibleAbstractMemberIsInheritedFromABaseType_ShouldBeFlagged() => await Verifier
 		.VerifyAnalyzerWithReferencedProjectAsync(
 			MockCreation,

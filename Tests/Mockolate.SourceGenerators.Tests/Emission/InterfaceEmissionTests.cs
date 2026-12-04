@@ -1514,4 +1514,40 @@ public sealed partial class InterfaceEmissionTests
 			          		}
 			          """).IgnoringNewlineStyle();
 	}
+
+	[Test]
+	[Arguments("sealed int MyMember() => 1;")]
+	[Arguments("sealed int MyMember => 1;")]
+	[Arguments("static int MyMember() => 1;")]
+	[Arguments("static int MyMember => 1;")]
+	[Arguments("static event System.EventHandler MyMember { add { } remove { } }")]
+	public async Task MemberThatCannotBeImplemented_ShouldNotBeEmitted(string member)
+	{
+		GeneratorResult result = Generator
+			.Run($$"""
+			       using Mockolate;
+
+			       namespace MyCode;
+
+			       public class Program
+			       {
+			           public static void Main(string[] args)
+			           {
+			       		_ = IMyService.CreateMock();
+			           }
+			       }
+
+			       public interface IMyService
+			       {
+			       	{{member}}
+			       	int DefaultMember() => 2;
+			       }
+			       """);
+
+		await That(result.Diagnostics).IsEmpty();
+		await That(result.Sources["Mock.IMyService.g.cs"])
+			.Contains("public int DefaultMember()").And
+			.DoesNotContain("MyMember")
+			.Because("a sealed or a static member that is neither abstract nor virtual has no slot that the mock could implement");
+	}
 }

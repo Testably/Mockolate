@@ -227,6 +227,7 @@ public sealed partial class MockDataSourceAnalyzerTests
 			  namespace MyCode
 			  {
 			      public interface IDep { int Get(); }
+			      public interface IProtectedDep { protected int Get(); int Count { get; protected set; } }
 			      public abstract class AbstractDep { public abstract int Get(); }
 			      public delegate int Callback(int value);
 			      public class Svc(IDep dep, string name);
@@ -238,7 +239,7 @@ public sealed partial class MockDataSourceAnalyzerTests
 			      {
 			          [Data]
 			          public void Test(IDep a, AbstractDep b, Callback c, Svc d, Rec e, Value f, Kind g, string h,
-			              int i, System.Type j, System.Collections.Generic.List<int> k, IDep[] l, IDep? m) { }
+			              int i, System.Type j, System.Collections.Generic.List<int> k, IDep[] l, IDep? m, IProtectedDep n) { }
 			      }
 
 			      {{DataAttribute}}

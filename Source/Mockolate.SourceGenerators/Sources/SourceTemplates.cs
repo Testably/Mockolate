@@ -582,6 +582,15 @@ internal static partial class SourceTemplates
 	}
 
 	/// <summary>
+	///     Whether the <paramref name="class" /> has protected members or events that its mock sets up through
+	///     <c>SetupProtected</c> and raises through <c>RaiseProtected</c>.
+	/// </summary>
+	private static (bool Members, bool Events) HasProtectedMembers(Class @class)
+		=> (@class.AllMethods().Any(method => method.MemberType == MemberType.Protected) ||
+		    @class.AllProperties().Any(property => property.MemberType == MemberType.Protected),
+			@class.AllEvents().Any(@event => @event.MemberType == MemberType.Protected));
+
+	/// <summary>
 	///     The name of the static method of a mock of the <paramref name="class" /> that creates its interactions.
 	/// </summary>
 	private static string GetCreateInteractionsName(Class @class)

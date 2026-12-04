@@ -387,6 +387,16 @@ internal static class Helpers
 		};
 
 	/// <summary>
+	///     Whether <paramref name="member" /> or one of its accessors is not public, so that a class can implement the
+	///     interface member only explicitly (CS0737).
+	/// </summary>
+	public static bool HasNonPublicPart(ISymbol member)
+		=> member.DeclaredAccessibility != Accessibility.Public ||
+		   (member is IPropertySymbol property &&
+		    (property.GetMethod is { DeclaredAccessibility: not Accessibility.Public, } ||
+		     property.SetMethod is { DeclaredAccessibility: not Accessibility.Public, }));
+
+	/// <summary>
 	///     Whether <paramref name="member" /> names a pointer or function pointer type in its signature (see
 	///     <see cref="UsesPointerType" />), or is an event whose delegate does, because raising it restates the
 	///     parameters of the delegate.

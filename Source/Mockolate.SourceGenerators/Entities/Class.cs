@@ -293,9 +293,16 @@ internal class Class : IEquatable<Class>
 				return false;
 			}
 
-			return IsInterface ||
-			       (Helpers.IsOverridableFrom(member, sourceAssembly) &&
-			        Helpers.HasAccessibleSignature(member, sourceAssembly));
+			if (IsInterface)
+			{
+				// A class can only implement a non-public interface member explicitly, which would replace its default
+				// implementation without a way to call it, so the mock leaves it in place. A sealed, private or non-virtual
+				// static member cannot be implemented at all.
+				return member.IsVirtual && !Helpers.HasNonPublicPart(member);
+			}
+
+			return Helpers.IsOverridableFrom(member, sourceAssembly) &&
+			       Helpers.HasAccessibleSignature(member, sourceAssembly);
 		}
 	}
 

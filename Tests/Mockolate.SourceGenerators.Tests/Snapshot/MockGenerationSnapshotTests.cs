@@ -515,6 +515,27 @@ public sealed partial class MockGenerationSnapshotTests
             [],
             UnionMode: true),
         new(
+            "NonPublicMembers_CanBeCreated",
+            ["INonPublicMembers.cs",],
+            """
+            INonPublicMembers sut1 = INonPublicMembers.CreateMock();
+            INonPublicStaticMembers sut2 = INonPublicStaticMembers.CreateMock();
+            INonPublicMembers sut3 = INonPublicMembers.CreateMock().Implementing<IDisposable>();
+            IDisposable sut4 = IDisposable.CreateMock().Implementing<INonPublicMembers>();
+            """,
+            []),
+        new(
+            "NonPublicMembers_CanBeCreated_Unions",
+            ["INonPublicMembers.cs",],
+            """
+            INonPublicMembers sut1 = INonPublicMembers.CreateMock();
+            INonPublicStaticMembers sut2 = INonPublicStaticMembers.CreateMock();
+            INonPublicMembers sut3 = INonPublicMembers.CreateMock().Implementing<IDisposable>();
+            IDisposable sut4 = IDisposable.CreateMock().Implementing<INonPublicMembers>();
+            """,
+            [],
+            UnionMode: true),
+        new(
             "NullableMethodTypeParameter_CanBeCreated",
             ["INullableMethodTypeParameter.cs",],
             """

@@ -1,5 +1,5 @@
 ---
-description: Set up, raise and verify protected virtual members of class mocks.
+description: Set up, raise and verify protected virtual members of class mocks and non-public members of interface mocks.
 ---
 
 # Protected members
@@ -64,3 +64,30 @@ recipe.Mock.SetupProtectedGeneric.AddIngredient(It.IsAny<string>()).Throws<Inval
 
 await That(recipe.Mock.VerifyProtectedGeneric.AddIngredient(Match.AnyParameters())).Never();
 ```
+
+## Non-public interface members
+
+Interfaces can declare `protected`, `protected internal`, `private protected` and `internal` members. A class can implement such a member only explicitly, so the mock implements the abstract ones explicitly. Members that are `protected`, `protected internal` or `private protected` are set up, raised and verified through `Mock.SetupProtected`, `Mock.RaiseProtected` and `Mock.VerifyProtected`, `internal` members through `Mock.Setup` and `Mock.Verify`, and static abstract members through `Mock.SetupStatic` and `Mock.VerifyStatic`:
+
+```csharp
+public interface IChocolateDispenser
+{
+    protected int Stock(string type);
+
+    sealed bool CanDispense(string type, int amount) => Stock(type) >= amount;
+}
+
+[Test]
+public async Task CanDispense_ShouldCheckTheStock()
+{
+    IChocolateDispenser dispenser = IChocolateDispenser.CreateMock();
+    dispenser.Mock.SetupProtected.Stock("Dark").Returns(5);
+
+    bool canDispense = dispenser.CanDispense("Dark", 3);
+
+    await That(canDispense).IsTrue();
+    await That(dispenser.Mock.VerifyProtected.Stock("Dark")).Once();
+}
+```
+
+A non-public member with a default implementation keeps it, because the explicit implementation of the mock could not call the default implementation. An abstract `internal` or `private protected` member of an interface from another assembly cannot be implemented unless that assembly grants your test assembly `InternalsVisibleTo`, so [Mockolate0002](../10-analyzers.md#mockolate0002) reports the interface.
