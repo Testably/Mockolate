@@ -371,15 +371,22 @@ internal static partial class SourceTemplates
 		=> overloads
 			.Select(overload => (Overload: overload, Recognition: recognize(overload),
 				Dependency: GetParameterTypeDependency(overload, overload.Parameters.AsArray()[index])))
-			.OrderBy(alternative => alternative.Recognition is null ? 2
-				: alternative.Dependency.EndsWith(".Independent", StringComparison.Ordinal) ? 0 : 1)
+			.OrderBy(alternative =>
+			{
+				if (alternative.Recognition is null)
+				{
+					return 2;
+				}
+
+				return alternative.Dependency.EndsWith(".Independent", StringComparison.Ordinal) ? 0 : 1;
+			})
 			.ThenByDescending(alternative => GetGenericOverloadChecks(alternative.Overload,
 				static (_, _) => "", static (_, _, _) => "").Count)
 			.ToList();
 
 	private static string GetGenericDependencyFallback(
 		List<(Method Overload, string? Recognition, string Dependency)> alternatives)
-		=> alternatives.FirstOrDefault(alternative => alternative.Recognition is null).Dependency ??
+		=> alternatives.Find(alternative => alternative.Recognition is null).Dependency ??
 		   alternatives[alternatives.Count - 1].Dependency;
 
 	/// <summary>
@@ -402,15 +409,16 @@ internal static partial class SourceTemplates
 		StringBuilder dependency = new();
 		foreach ((Method overload, string? recognition, string alternativeDependency) in alternatives)
 		{
-			if (overload.Equals(method) || recognition is null || recognition == "true")
+			bool isRecognized = string.Equals(recognition, "true", StringComparison.Ordinal);
+			if (overload.Equals(method) || recognition is null || isRecognized)
 			{
-				dependency.Append(overload.Equals(method) || recognition == "true"
+				dependency.Append(overload.Equals(method) || isRecognized
 					? alternativeDependency
 					: GetGenericDependencyFallback(alternatives));
 				return dependency.ToString();
 			}
 
-			if (recognition != "false")
+			if (!string.Equals(recognition, "false", StringComparison.Ordinal))
 			{
 				dependency.Append(recognition).Append(" ? ").Append(alternativeDependency).Append(" : ");
 			}
