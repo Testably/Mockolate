@@ -149,6 +149,157 @@ public sealed partial class ConstructorDependencyTests
 	}
 
 	[Test]
+	public async Task CreateMock_WithDefaultValueForAMockableDependency_ShouldUseItInsteadOfAMock()
+	{
+		IConstructorDependency dependency = IConstructorDependency.CreateMock();
+		dependency.Mock.Setup.GetValue().Returns(7);
+
+		ConstructorDependencyService sut = ConstructorDependencyService.CreateMock(MockBehavior.Default
+			.WithDefaultValueFor(() => dependency));
+
+		await That(sut.Dependency).IsSameAs(dependency);
+		await That(sut.Mock.ConstructorArgument<IConstructorDependency>()).IsSameAs(dependency);
+		await That(sut.Calculate()).IsEqualTo(21);
+	}
+
+	[Test]
+	public async Task CreateMock_WithDefaultValueForAMockableDependency_ShouldCallItOncePerParameter()
+	{
+		int calls = 0;
+
+		ConstructorDependencyTwice sut = ConstructorDependencyTwice.CreateMock(MockBehavior.Default
+			.WithDefaultValueFor<IConstructorDependency>(() =>
+			{
+				calls++;
+				return IConstructorDependency.CreateMock();
+			}));
+
+		await That(calls).IsEqualTo(2);
+		await That(sut.First).IsNotSameAs(sut.Second);
+	}
+
+	[Test]
+	public async Task CreateMock_WithDefaultValueForAMockableDependencyReturningNull_ShouldCreateAMock()
+	{
+		MockBehavior behavior = MockBehavior.Default.ThrowingWhenNotSetup()
+			.WithDefaultValueFor<IConstructorDependency>(() => null!);
+
+		ConstructorDependencyService sut = ConstructorDependencyService.CreateMock(behavior);
+
+		void Act()
+			=> sut.Dependency.GetValue();
+
+		await That(sut.Dependency).IsNotNull();
+		await That(sut.Mock.ConstructorArgument<IConstructorDependency>()).IsSameAs(sut.Dependency);
+		await That(Act).Throws<MockNotSetupException>();
+	}
+
+	[Test]
+	public async Task CreateMock_WithDefaultValueGeneratorForAMockableDependency_ShouldUseIt()
+	{
+		IConstructorDependency dependency = IConstructorDependency.CreateMock();
+
+		ConstructorDependencyService sut = ConstructorDependencyService.CreateMock(MockBehavior.Default
+			.WithDefaultValueFor(new DefaultValueFactory(type => type == typeof(IConstructorDependency),
+				(_, _) => dependency)));
+
+		await That(sut.Dependency).IsSameAs(dependency);
+	}
+
+	[Test]
+	public async Task CreateMock_WithDefaultValueForAnInterfaceOfTheDependency_ShouldStillCreateAMock()
+	{
+		IConstructorBaseDependency other = IConstructorBaseDependency.CreateMock();
+
+		ConstructorDependencyHierarchy sut = ConstructorDependencyHierarchy.CreateMock(MockBehavior.Default
+			.WithDefaultValueFor(() => other));
+
+		await That(sut.Base).IsSameAs(other);
+		await That(sut.Derived).IsNotNull().And.IsNotSameAs(other);
+	}
+
+	[Test]
+	public async Task CreateMock_WithConstructorParametersAndDefaultValueForTheDependency_ShouldUseTheParameters()
+	{
+		IConstructorDependency passed = IConstructorDependency.CreateMock();
+		IConstructorDependency configured = IConstructorDependency.CreateMock();
+
+		ConstructorDependencyTwice sut = ConstructorDependencyTwice.CreateMock(MockBehavior.Default
+			.WithDefaultValueFor(() => configured), [passed, passed,]);
+
+		await That(sut.First).IsSameAs(passed);
+		await That(sut.Second).IsSameAs(passed);
+	}
+
+	[Test]
+	public async Task CreateMock_WithConstructorParametersForTheClassAndDefaultValueForTheDependency_ShouldUseTheParameters()
+	{
+		IConstructorDependency passed = IConstructorDependency.CreateMock();
+		IConstructorDependency configured = IConstructorDependency.CreateMock();
+
+		ConstructorDependencyTwice sut = ConstructorDependencyTwice.CreateMock(MockBehavior.Default
+			.WithDefaultValueFor(() => configured)
+			.UseConstructorParametersFor<ConstructorDependencyTwice>(passed, passed));
+
+		await That(sut.First).IsSameAs(passed);
+		await That(sut.Second).IsSameAs(passed);
+	}
+
+	[Test]
+	public async Task CreateMock_WithMockableCollectionInterfaceDependency_ShouldMockIt()
+	{
+		ConstructorDependencyItems sut = ConstructorDependencyItems.CreateMock();
+
+		await That(sut.Items).IsNotNull().And.Satisfies(x => x is IMock);
+	}
+
+	[Test]
+	public async Task CreateMock_WithOutParameterAndNullArgumentAndDefaultValueForTheDependency_ShouldUseTheDefaultValue()
+	{
+		IConstructorDependency configured = IConstructorDependency.CreateMock();
+
+		ConstructorDependencySealed sut = ConstructorDependencySealed.CreateMock(out _,
+			MockBehavior.Default.WithDefaultValueFor(() => configured), dependency: null);
+
+		await That(sut.Dependency).IsSameAs(configured);
+	}
+
+	[Test]
+	public async Task CreateMock_WithOutParameterAndDefaultValueForAMockableDependency_ShouldUseIt()
+	{
+		IConstructorDependency dependency = IConstructorDependency.CreateMock();
+
+		ConstructorDependencySealed sut = ConstructorDependencySealed.CreateMock(out ConstructorArguments arguments,
+			MockBehavior.Default.WithDefaultValueFor(() => dependency));
+
+		await That(sut.Dependency).IsSameAs(dependency);
+		await That(arguments.Get<IConstructorDependency>()).IsSameAs(dependency);
+		await That(sut.Other).IsNotNull();
+	}
+
+	[Test]
+	public async Task CreateMock_WithOutParameterAndDefaultValueForAMockableDependencyReturningNull_ShouldCreateAMock()
+	{
+		ConstructorDependencySealed sut = ConstructorDependencySealed.CreateMock(out ConstructorArguments arguments,
+			MockBehavior.Default.WithDefaultValueFor<IConstructorDependency>(() => null!));
+
+		await That(sut.Dependency).IsNotNull();
+		await That(arguments.Get<IConstructorDependency>()).IsSameAs(sut.Dependency);
+	}
+
+	[Test]
+	public async Task CreateMock_WithOutParameterAndArgumentAndDefaultValueForTheDependency_ShouldUseTheArgument()
+	{
+		IConstructorDependency passed = IConstructorDependency.CreateMock();
+		IConstructorDependency configured = IConstructorDependency.CreateMock();
+
+		ConstructorDependencySealed sut = ConstructorDependencySealed.CreateMock(out _,
+			MockBehavior.Default.WithDefaultValueFor(() => configured), dependency: passed);
+
+		await That(sut.Dependency).IsSameAs(passed);
+	}
+
+	[Test]
 	public async Task CreateMock_WithSeveralConstructors_ShouldFillTheOneWithTheMostParameters()
 	{
 		ConstructorDependencyOverloads sut = ConstructorDependencyOverloads.CreateMock();

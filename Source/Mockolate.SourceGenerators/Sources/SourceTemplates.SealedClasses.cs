@@ -72,7 +72,7 @@ internal static partial class SourceTemplates
 		sb.Append("\t\t{").AppendLine();
 		sb.Append("\t\t\t/// <summary>").AppendLine();
 		sb.Append("\t\t\t///     Creates a real instance of <see cref=\"").Append(sealedClass.ClassFullName)
-			.Append("\" />, which cannot be mocked, with a new mock for every mockable constructor parameter without an argument.")
+			.Append("\" />, which cannot be mocked, with a new mock for every mockable constructor parameter without an argument, unless the default values of the behavior provide one.")
 			.AppendLine();
 		sb.Append("\t\t\t/// </summary>").AppendLine();
 		sb.Append("\t\t\t/// <remarks>").AppendLine();
@@ -125,7 +125,8 @@ internal static partial class SourceTemplates
 	{
 		if (parameter.IsMockable)
 		{
-			return $"{name} ?? {parameter.TypeFullName}.CreateMock({behavior})";
+			// A value from the default values of the behavior wins over the mock, as it does over an auto-mock.
+			return $"{name} ?? global::Mockolate.Internals.ConstructorDefaultValue.Get({behavior}, static mockolateBehavior => {parameter.TypeFullName}.CreateMock(mockolateBehavior))";
 		}
 
 		if (parameter.IsParams)

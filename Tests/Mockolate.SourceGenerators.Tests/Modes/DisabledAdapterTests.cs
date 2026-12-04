@@ -93,7 +93,7 @@ public sealed class DisabledAdapterTests
 		await That(result.Diagnostics).IsEmpty();
 		await That(result.Sources).DoesNotContainKey("Logging.g.cs").And.DoesNotContainKey("Caching.g.cs");
 		await That(result.Sources["Mock.Svc.g.cs"])
-			.Contains("global::Microsoft.Extensions.Caching.Memory.IMemoryCache d1 = global::Microsoft.Extensions.Caching.Memory.IMemoryCache.CreateMock(mockRegistry.Behavior);");
+			.Contains("global::Microsoft.Extensions.Caching.Memory.IMemoryCache d1 = global::Mockolate.Internals.ConstructorDefaultValue.Get(mockRegistry.Behavior, static mockolateBehavior => global::Microsoft.Extensions.Caching.Memory.IMemoryCache.CreateMock(mockolateBehavior));");
 	}
 
 	[Test]

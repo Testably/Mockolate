@@ -537,7 +537,7 @@ internal static partial class MockExtensionsForConstructorDependencyValues
 		{
 			if (constructorParameters is null || constructorParameters.Length == 0)
 			{
-				global::Mockolate.Tests.GeneratorCoverage.IConstructorDependency d1 = global::Mockolate.Tests.GeneratorCoverage.IConstructorDependency.CreateMock(mockRegistry.Behavior);
+				global::Mockolate.Tests.GeneratorCoverage.IConstructorDependency d1 = global::Mockolate.Internals.ConstructorDefaultValue.Get(mockRegistry.Behavior, static mockolateBehavior => global::Mockolate.Tests.GeneratorCoverage.IConstructorDependency.CreateMock(mockolateBehavior));
 				string d2 = global::Mockolate.Internals.ConstructorDefaultValue.Get(mockRegistry.Behavior, static mockolateBehavior => mockolateBehavior.DefaultValue.Generate(default(string)!));
 				if (d2 is null)
 				{

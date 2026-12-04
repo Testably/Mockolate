@@ -322,11 +322,11 @@ public sealed partial class MockDataSourceTests
 		await That(result.Sources["MockDataSources.g.cs"])
 			.Contains("type == typeof(global::MyCode.Inner)").And
 			.Contains("type == typeof(global::MyCode.Node)").And
-			.Contains("v0, \"inner\", \"MyCode.Outer\") : Create0(behavior, resolve, null)").And
-			.Contains("v1, \"nullableInner\", \"MyCode.Outer\") : Create0(behavior, resolve, null)").And
+			.Contains("v0, \"inner\", \"MyCode.Outer\") : (behavior ?? global::Mockolate.MockBehavior.Default).DefaultValue.GenerateValue(typeof(global::MyCode.Inner)) is global::MyCode.Inner c0 ? c0 : Create0(behavior, resolve, null)").And
+			.Contains("v1, \"nullableInner\", \"MyCode.Outer\") : (behavior ?? global::Mockolate.MockBehavior.Default).DefaultValue.GenerateValue(typeof(global::MyCode.Inner)) is global::MyCode.Inner c1 ? c1 : Create0(behavior, resolve, null)").And
 			.Contains("v2, \"optionalInner\", \"MyCode.Outer\") : default").And
-			.Contains("v1, \"node\", \"MyCode.Inner\") : Create1(behavior, resolve, null)").And
-			.Contains("v0, \"next\", \"MyCode.Node\") : self.Contains(1) ? default : Create1(behavior, resolve, self)");
+			.Contains("v1, \"node\", \"MyCode.Inner\") : (behavior ?? global::Mockolate.MockBehavior.Default).DefaultValue.GenerateValue(typeof(global::MyCode.Node)) is global::MyCode.Node c1 ? c1 : Create1(behavior, resolve, null)").And
+			.Contains("v0, \"next\", \"MyCode.Node\") : self.Contains(1) ? default : (behavior ?? global::Mockolate.MockBehavior.Default).DefaultValue.GenerateValue(typeof(global::MyCode.Node)) is global::MyCode.Node c0 ? c0 : Create1(behavior, resolve, self)");
 	}
 
 	[Test]

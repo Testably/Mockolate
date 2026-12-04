@@ -78,7 +78,7 @@ Each parameter is created once per test case. The [Mockolate0010](10-analyzers.m
 
 ## How the class under test receives the parameters
 
-A class receives the other parameters of the test method as its constructor arguments, in any order. A constructor parameter without a matching test parameter gets a new mock or a default value, which you can reach with `sut.Mock.ConstructorArgument<IChocolateDispenser>()`.
+A class receives the other parameters of the test method as its constructor arguments, in any order. A constructor parameter without a matching test parameter gets a new mock or a default value, which you can reach with `sut.Mock.ConstructorArgument<IChocolateDispenser>()`. As with [`CreateMock()`](03-create-mocks.md#create-the-class-under-test-with-mocks), a value from the default values of the [behavior](#choose-the-mock-behavior), e.g. one registered with `WithDefaultValueFor`, takes precedence over the new mock and over a class that Mockolate would create.
 
 Test parameters match constructor parameters by exactly their type, not by a base type or an interface, and one test parameter fills every constructor parameter of its type. When the test method has several parameters of the same type, a constructor parameter gets the one with its name:
 
@@ -397,7 +397,7 @@ internal static class MockolateConfiguration
 }
 ```
 
-Here `AutoFixtureGenerator` stands for your own implementation of `IDefaultValueGenerator`.
+Here `AutoFixtureGenerator` stands for your own implementation of `IDefaultValueGenerator`. Let it return `null` for interfaces and other types that it does not handle, so that Mockolate creates mocks for them, also for the dependencies of a class under test.
 
 ## Framework notes
 

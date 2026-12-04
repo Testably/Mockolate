@@ -192,7 +192,7 @@ MockBehavior behavior = MockBehavior.Default
 
 A factory that matches a tuple type provides the whole tuple instead of the tuple of default values. This applies to `.WithDefaultValueFor<(string Type, int Amount)>(() => ("Dark", 1))` and to a `DefaultValueFactory` whose predicate matches the tuple type, e.g. `type => type.IsValueType`.
 
-For full control, implement `IDefaultValueGenerator` and pass it to the `MockBehavior(IDefaultValueGenerator)` constructor, or replace the generator of an existing behavior with `.WithDefaultValueGenerator(…)`. Factories registered with `WithDefaultValueFor` are kept and take precedence over the generator, in whichever order you call the methods.
+For full control, implement `IDefaultValueGenerator` and pass it to the `MockBehavior(IDefaultValueGenerator)` constructor, or replace the generator of an existing behavior with `.WithDefaultValueGenerator(…)`. Factories registered with `WithDefaultValueFor` are kept and take precedence over the generator, in whichever order you call the methods. Return `null` from the generator for the types that it does not handle, especially interfaces: they then get an [auto-mock](#auto-mocking) or, as a [constructor dependency](#create-the-class-under-test-with-mocks), a new mock. A generator that returns an instance of an interface replaces these mocks, and a generator that throws makes the creation fail.
 
 ### Auto-mocking
 
@@ -423,10 +423,19 @@ dispenser.Mock.Verify.Dispense("Dark", 4).Once();
 
 Every constructor parameter gets an argument, by the first rule that applies:
 
-- A **mockable interface** gets a new mock with the same behavior, even when the parameter is optional or nullable.
+- A **mockable interface** gets a value from the [default values](#default-values) of the behavior, e.g. one registered with `WithDefaultValueFor`, and otherwise a new mock with the same behavior, even when the parameter is optional or nullable. A factory that returns `null` gets a new mock, as with [auto-mocking](#auto-mocking).
 - A **`params` parameter** gets an empty collection, and an **optional parameter** its declared default value.
 - A **nullable parameter** gets `null`.
 - **Any other parameter** gets a value from the [default values](#default-values) of the behavior: a value registered with `WithDefaultValueFor` or a default value generator, for example one backed by a library like AutoFixture, and otherwise `""` for a `string`, an empty collection, a callback that keeps the options for `Func<T, T>` or `Action<T>`, or the default of a value type. Without a value for a reference type, the creation fails with a `MockException`.
+
+To use a hand-written fake or a shared instance for a dependency, register it as the default value of its type:
+
+```csharp
+VendingMachine sut = VendingMachine.CreateMock(MockBehavior.Default
+    .WithDefaultValueFor<IChocolateDispenser>(() => new FakeDispenser()));
+```
+
+Constructor parameters passed to `CreateMock([…])` or registered with `UseConstructorParametersFor<T>(…)` still take precedence over the default values.
 
 `ConstructorArgument<T>()` returns the argument of the parameter declared with type `T`, or else the only argument that converts to `T`. When several match, pass the name of the parameter: `sut.Mock.ConstructorArgument<IChocolateDispenser>("source")`.
 
@@ -451,7 +460,7 @@ string result = sut.Buy("Dark", 4);
 await That(result).IsEqualTo("Enjoy!");
 ```
 
-The arguments are filled by the same rules. Pass your own by name, and the others are still filled, e.g. `VendingMachine.CreateMock(out _, location: "Lobby")`. Passing `null` for a mockable parameter gives it a new mock. A `MockBehavior` passed as `mockBehavior` applies to every new mock and to the default values.
+The arguments are filled by the same rules. Pass your own by name, and the others are still filled, e.g. `VendingMachine.CreateMock(out _, location: "Lobby")`. Passing `null` for a mockable parameter fills it like a parameter without an argument. A `MockBehavior` passed as `mockBehavior` applies to every new mock and to the default values.
 
 <details>
 <summary>Details and limitations</summary>

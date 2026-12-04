@@ -117,9 +117,15 @@ namespace Mockolate
 				return true;
 			}
 
-			if (type == typeof(global::Mockolate.Tests.GeneratorCoverage.MockDataWithValues))
+			if (type == typeof(global::Mockolate.Tests.GeneratorCoverage.MockDataWithItems))
 			{
 				value = Create15(behavior, resolve, null);
+				return true;
+			}
+
+			if (type == typeof(global::Mockolate.Tests.GeneratorCoverage.MockDataWithValues))
+			{
+				value = Create16(behavior, resolve, null);
 				return true;
 			}
 
@@ -233,7 +239,7 @@ namespace Mockolate
 
 		private static global::Mockolate.Tests.GeneratorCoverage.MockDataAbstractService Create1(global::Mockolate.MockBehavior? behavior, global::Mockolate.Internals.MockArgumentResolver resolve, CreationPath? path)
 		{
-			var a0 = resolve(typeof(global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency), "dependency", out object? v0) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency>(v0, "dependency", "Mockolate.Tests.GeneratorCoverage.MockDataAbstractService") : global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency.CreateMock(behavior ?? global::Mockolate.MockBehavior.Default);
+			var a0 = resolve(typeof(global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency), "dependency", out object? v0) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency>(v0, "dependency", "Mockolate.Tests.GeneratorCoverage.MockDataAbstractService") : global::Mockolate.Internals.ConstructorDefaultValue.Get(behavior ?? global::Mockolate.MockBehavior.Default, static mockolateBehavior => global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency.CreateMock(mockolateBehavior));
 			return global::Mockolate.Tests.GeneratorCoverage.MockDataAbstractService.CreateMock((behavior ?? global::Mockolate.MockBehavior.Default).SkippingBaseClass(false), new object?[] { a0, });
 		}
 
@@ -246,26 +252,26 @@ namespace Mockolate
 		private static global::Mockolate.Tests.GeneratorCoverage.MockDataCycleEnd Create3(global::Mockolate.MockBehavior? behavior, global::Mockolate.Internals.MockArgumentResolver resolve, CreationPath? path)
 		{
 			CreationPath self = new(3, path);
-			var a0 = resolve(typeof(global::Mockolate.Tests.GeneratorCoverage.MockDataCycleStart), "start", out object? v0) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<global::Mockolate.Tests.GeneratorCoverage.MockDataCycleStart>(v0, "start", "Mockolate.Tests.GeneratorCoverage.MockDataCycleEnd") : self.Contains(4) ? default : Create4(behavior, resolve, self);
+			var a0 = resolve(typeof(global::Mockolate.Tests.GeneratorCoverage.MockDataCycleStart), "start", out object? v0) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<global::Mockolate.Tests.GeneratorCoverage.MockDataCycleStart>(v0, "start", "Mockolate.Tests.GeneratorCoverage.MockDataCycleEnd") : self.Contains(4) ? default : (behavior ?? global::Mockolate.MockBehavior.Default).DefaultValue.GenerateValue(typeof(global::Mockolate.Tests.GeneratorCoverage.MockDataCycleStart)) is global::Mockolate.Tests.GeneratorCoverage.MockDataCycleStart c0 ? c0 : Create4(behavior, resolve, self);
 			return global::Mockolate.Tests.GeneratorCoverage.MockDataCycleEnd.CreateMock((behavior ?? global::Mockolate.MockBehavior.Default).SkippingBaseClass(false), new object?[] { a0, });
 		}
 
 		private static global::Mockolate.Tests.GeneratorCoverage.MockDataCycleStart Create4(global::Mockolate.MockBehavior? behavior, global::Mockolate.Internals.MockArgumentResolver resolve, CreationPath? path)
 		{
 			CreationPath self = new(4, path);
-			var a0 = resolve(typeof(global::Mockolate.Tests.GeneratorCoverage.MockDataCycleEnd), "end", out object? v0) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<global::Mockolate.Tests.GeneratorCoverage.MockDataCycleEnd>(v0, "end", "Mockolate.Tests.GeneratorCoverage.MockDataCycleStart") : self.Contains(3) ? IsValue(behavior ?? global::Mockolate.MockBehavior.Default, static mockolateBehavior => mockolateBehavior.DefaultValue.Generate(default(global::Mockolate.Tests.GeneratorCoverage.MockDataCycleEnd)!), out global::Mockolate.Tests.GeneratorCoverage.MockDataCycleEnd d0) ? d0 : throw new global::Mockolate.Exceptions.MockException("There is no argument for the constructor parameter 'end' of Mockolate.Tests.GeneratorCoverage.MockDataCycleStart.") : Create3(behavior, resolve, self);
+			var a0 = resolve(typeof(global::Mockolate.Tests.GeneratorCoverage.MockDataCycleEnd), "end", out object? v0) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<global::Mockolate.Tests.GeneratorCoverage.MockDataCycleEnd>(v0, "end", "Mockolate.Tests.GeneratorCoverage.MockDataCycleStart") : self.Contains(3) ? IsValue(behavior ?? global::Mockolate.MockBehavior.Default, static mockolateBehavior => mockolateBehavior.DefaultValue.Generate(default(global::Mockolate.Tests.GeneratorCoverage.MockDataCycleEnd)!), out global::Mockolate.Tests.GeneratorCoverage.MockDataCycleEnd d0) ? d0 : throw new global::Mockolate.Exceptions.MockException("There is no argument for the constructor parameter 'end' of Mockolate.Tests.GeneratorCoverage.MockDataCycleStart.") : (behavior ?? global::Mockolate.MockBehavior.Default).DefaultValue.GenerateValue(typeof(global::Mockolate.Tests.GeneratorCoverage.MockDataCycleEnd)) is global::Mockolate.Tests.GeneratorCoverage.MockDataCycleEnd c0 ? c0 : Create3(behavior, resolve, self);
 			return global::Mockolate.Tests.GeneratorCoverage.MockDataCycleStart.CreateMock((behavior ?? global::Mockolate.MockBehavior.Default).SkippingBaseClass(false), new object?[] { a0, });
 		}
 
 		private static global::Mockolate.Tests.GeneratorCoverage.MockDataDerivedTarget Create5(global::Mockolate.MockBehavior? behavior, global::Mockolate.Internals.MockArgumentResolver resolve, CreationPath? path)
 		{
-			var a0 = resolve(typeof(global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency), "dependency", out object? v0) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency>(v0, "dependency", "Mockolate.Tests.GeneratorCoverage.MockDataDerivedTarget") : global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency.CreateMock(behavior ?? global::Mockolate.MockBehavior.Default);
+			var a0 = resolve(typeof(global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency), "dependency", out object? v0) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency>(v0, "dependency", "Mockolate.Tests.GeneratorCoverage.MockDataDerivedTarget") : global::Mockolate.Internals.ConstructorDefaultValue.Get(behavior ?? global::Mockolate.MockBehavior.Default, static mockolateBehavior => global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency.CreateMock(mockolateBehavior));
 			return global::Mockolate.Tests.GeneratorCoverage.MockDataDerivedTarget.CreateMock((behavior ?? global::Mockolate.MockBehavior.Default).SkippingBaseClass(false), new object?[] { a0, });
 		}
 
 		private static global::Mockolate.Tests.GeneratorCoverage.MockDataForwardingService Create6(global::Mockolate.MockBehavior? behavior, global::Mockolate.Internals.MockArgumentResolver resolve, CreationPath? path)
 		{
-			var a0 = resolve(typeof(global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency), "dependency", out object? v0) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency>(v0, "dependency", "Mockolate.Tests.GeneratorCoverage.MockDataForwardingService") : global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency.CreateMock(behavior ?? global::Mockolate.MockBehavior.Default);
+			var a0 = resolve(typeof(global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency), "dependency", out object? v0) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency>(v0, "dependency", "Mockolate.Tests.GeneratorCoverage.MockDataForwardingService") : global::Mockolate.Internals.ConstructorDefaultValue.Get(behavior ?? global::Mockolate.MockBehavior.Default, static mockolateBehavior => global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency.CreateMock(mockolateBehavior));
 			return global::Mockolate.Tests.GeneratorCoverage.MockDataForwardingService.CreateMock((behavior ?? global::Mockolate.MockBehavior.Default).SkippingBaseClass(false), new object?[] { a0, });
 		}
 
@@ -279,7 +285,7 @@ namespace Mockolate
 
 		private static global::Mockolate.Tests.GeneratorCoverage.MockDataInner Create8(global::Mockolate.MockBehavior? behavior, global::Mockolate.Internals.MockArgumentResolver resolve, CreationPath? path)
 		{
-			var a0 = resolve(typeof(global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency), "dependency", out object? v0) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency>(v0, "dependency", "Mockolate.Tests.GeneratorCoverage.MockDataInner") : global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency.CreateMock(behavior ?? global::Mockolate.MockBehavior.Default);
+			var a0 = resolve(typeof(global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency), "dependency", out object? v0) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency>(v0, "dependency", "Mockolate.Tests.GeneratorCoverage.MockDataInner") : global::Mockolate.Internals.ConstructorDefaultValue.Get(behavior ?? global::Mockolate.MockBehavior.Default, static mockolateBehavior => global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency.CreateMock(mockolateBehavior));
 			return global::Mockolate.Tests.GeneratorCoverage.MockDataInner.CreateMock((behavior ?? global::Mockolate.MockBehavior.Default).SkippingBaseClass(false), new object?[] { a0, });
 		}
 
@@ -297,20 +303,20 @@ namespace Mockolate
 
 		private static global::Mockolate.Tests.GeneratorCoverage.MockDataRequiredValue Create11(global::Mockolate.MockBehavior? behavior, global::Mockolate.Internals.MockArgumentResolver resolve, CreationPath? path)
 		{
-			var a0 = resolve(typeof(global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency), "dependency", out object? v0) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency>(v0, "dependency", "Mockolate.Tests.GeneratorCoverage.MockDataRequiredValue") : global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency.CreateMock(behavior ?? global::Mockolate.MockBehavior.Default);
+			var a0 = resolve(typeof(global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency), "dependency", out object? v0) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency>(v0, "dependency", "Mockolate.Tests.GeneratorCoverage.MockDataRequiredValue") : global::Mockolate.Internals.ConstructorDefaultValue.Get(behavior ?? global::Mockolate.MockBehavior.Default, static mockolateBehavior => global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency.CreateMock(mockolateBehavior));
 			var a1 = resolve(typeof(long), "value", out object? v1) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<long>(v1, "value", "Mockolate.Tests.GeneratorCoverage.MockDataRequiredValue") : IsValue(behavior ?? global::Mockolate.MockBehavior.Default, static mockolateBehavior => mockolateBehavior.DefaultValue.Generate(default(long)!), out long d1) ? d1 : throw new global::Mockolate.Exceptions.MockException("There is no argument for the constructor parameter 'value' of Mockolate.Tests.GeneratorCoverage.MockDataRequiredValue.");
 			return global::Mockolate.Tests.GeneratorCoverage.MockDataRequiredValue.CreateMock((behavior ?? global::Mockolate.MockBehavior.Default).SkippingBaseClass(false), new object?[] { a0, a1, });
 		}
 
 		private static global::Mockolate.Tests.GeneratorCoverage.MockDataSealedService Create12(global::Mockolate.MockBehavior? behavior, global::Mockolate.Internals.MockArgumentResolver resolve, CreationPath? path)
 		{
-			return new global::Mockolate.Tests.GeneratorCoverage.MockDataSealedService(resolve(typeof(global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency), "dependency", out object? v0) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency>(v0, "dependency", "Mockolate.Tests.GeneratorCoverage.MockDataSealedService") : global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency.CreateMock(behavior ?? global::Mockolate.MockBehavior.Default));
+			return new global::Mockolate.Tests.GeneratorCoverage.MockDataSealedService(resolve(typeof(global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency), "dependency", out object? v0) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency>(v0, "dependency", "Mockolate.Tests.GeneratorCoverage.MockDataSealedService") : global::Mockolate.Internals.ConstructorDefaultValue.Get(behavior ?? global::Mockolate.MockBehavior.Default, static mockolateBehavior => global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency.CreateMock(mockolateBehavior)));
 		}
 
 		private static global::Mockolate.Tests.GeneratorCoverage.MockDataService Create13(global::Mockolate.MockBehavior? behavior, global::Mockolate.Internals.MockArgumentResolver resolve, CreationPath? path)
 		{
-			var a0 = resolve(typeof(global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency), "dependency", out object? v0) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency>(v0, "dependency", "Mockolate.Tests.GeneratorCoverage.MockDataService") : global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency.CreateMock(behavior ?? global::Mockolate.MockBehavior.Default);
-			var a1 = resolve(typeof(global::Mockolate.Tests.GeneratorCoverage.MockDataInner), "inner", out object? v1) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<global::Mockolate.Tests.GeneratorCoverage.MockDataInner>(v1, "inner", "Mockolate.Tests.GeneratorCoverage.MockDataService") : Create8(behavior, resolve, null);
+			var a0 = resolve(typeof(global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency), "dependency", out object? v0) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency>(v0, "dependency", "Mockolate.Tests.GeneratorCoverage.MockDataService") : global::Mockolate.Internals.ConstructorDefaultValue.Get(behavior ?? global::Mockolate.MockBehavior.Default, static mockolateBehavior => global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency.CreateMock(mockolateBehavior));
+			var a1 = resolve(typeof(global::Mockolate.Tests.GeneratorCoverage.MockDataInner), "inner", out object? v1) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<global::Mockolate.Tests.GeneratorCoverage.MockDataInner>(v1, "inner", "Mockolate.Tests.GeneratorCoverage.MockDataService") : (behavior ?? global::Mockolate.MockBehavior.Default).DefaultValue.GenerateValue(typeof(global::Mockolate.Tests.GeneratorCoverage.MockDataInner)) is global::Mockolate.Tests.GeneratorCoverage.MockDataInner c1 ? c1 : Create8(behavior, resolve, null);
 			var a2 = resolve(typeof(global::Mockolate.Tests.GeneratorCoverage.MockDataInner), "optionalInner", out object? v2) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<global::Mockolate.Tests.GeneratorCoverage.MockDataInner>(v2, "optionalInner", "Mockolate.Tests.GeneratorCoverage.MockDataService") : default!;
 			var a3 = resolve(typeof(string), "text", out object? v3) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<string>(v3, "text", "Mockolate.Tests.GeneratorCoverage.MockDataService") : (string)("default");
 			var a4 = resolve(typeof(int?), "count", out object? v4) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<int?>(v4, "count", "Mockolate.Tests.GeneratorCoverage.MockDataService") : default!;
@@ -324,9 +330,15 @@ namespace Mockolate
 			return global::Mockolate.Tests.GeneratorCoverage.MockDataWithCollection.CreateMock((behavior ?? global::Mockolate.MockBehavior.Default).SkippingBaseClass(false), new object?[] { a0, });
 		}
 
-		private static global::Mockolate.Tests.GeneratorCoverage.MockDataWithValues Create15(global::Mockolate.MockBehavior? behavior, global::Mockolate.Internals.MockArgumentResolver resolve, CreationPath? path)
+		private static global::Mockolate.Tests.GeneratorCoverage.MockDataWithItems Create15(global::Mockolate.MockBehavior? behavior, global::Mockolate.Internals.MockArgumentResolver resolve, CreationPath? path)
 		{
-			var a0 = resolve(typeof(global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency), "dependency", out object? v0) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency>(v0, "dependency", "Mockolate.Tests.GeneratorCoverage.MockDataWithValues") : global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency.CreateMock(behavior ?? global::Mockolate.MockBehavior.Default);
+			var a0 = resolve(typeof(global::Mockolate.Tests.GeneratorCoverage.IMockDataItems), "items", out object? v0) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<global::Mockolate.Tests.GeneratorCoverage.IMockDataItems>(v0, "items", "Mockolate.Tests.GeneratorCoverage.MockDataWithItems") : global::Mockolate.Internals.ConstructorDefaultValue.Get(behavior ?? global::Mockolate.MockBehavior.Default, static mockolateBehavior => global::Mockolate.Tests.GeneratorCoverage.IMockDataItems.CreateMock(mockolateBehavior));
+			return global::Mockolate.Tests.GeneratorCoverage.MockDataWithItems.CreateMock((behavior ?? global::Mockolate.MockBehavior.Default).SkippingBaseClass(false), new object?[] { a0, });
+		}
+
+		private static global::Mockolate.Tests.GeneratorCoverage.MockDataWithValues Create16(global::Mockolate.MockBehavior? behavior, global::Mockolate.Internals.MockArgumentResolver resolve, CreationPath? path)
+		{
+			var a0 = resolve(typeof(global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency), "dependency", out object? v0) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency>(v0, "dependency", "Mockolate.Tests.GeneratorCoverage.MockDataWithValues") : global::Mockolate.Internals.ConstructorDefaultValue.Get(behavior ?? global::Mockolate.MockBehavior.Default, static mockolateBehavior => global::Mockolate.Tests.GeneratorCoverage.IMockDataDependency.CreateMock(mockolateBehavior));
 			var a1 = resolve(typeof(string), "name", out object? v1) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<string>(v1, "name", "Mockolate.Tests.GeneratorCoverage.MockDataWithValues") : IsValue(behavior ?? global::Mockolate.MockBehavior.Default, static mockolateBehavior => mockolateBehavior.DefaultValue.Generate(default(string)!), out string d1) ? d1 : throw new global::Mockolate.Exceptions.MockException("There is no argument for the constructor parameter 'name' of Mockolate.Tests.GeneratorCoverage.MockDataWithValues.");
 			var a2 = resolve(typeof(int), "count", out object? v2) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<int>(v2, "count", "Mockolate.Tests.GeneratorCoverage.MockDataWithValues") : IsValue(behavior ?? global::Mockolate.MockBehavior.Default, static mockolateBehavior => mockolateBehavior.DefaultValue.Generate(default(int)!), out int d2) ? d2 : throw new global::Mockolate.Exceptions.MockException("There is no argument for the constructor parameter 'count' of Mockolate.Tests.GeneratorCoverage.MockDataWithValues.");
 			var a3 = resolve(typeof(string), "description", out object? v3) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<string>(v3, "description", "Mockolate.Tests.GeneratorCoverage.MockDataWithValues") : default;

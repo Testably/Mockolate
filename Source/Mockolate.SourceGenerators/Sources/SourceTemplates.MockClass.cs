@@ -7898,7 +7898,8 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 
 	/// <summary>
 	///     Declares the arguments that <c>CreateMock()</c> passes to the <paramref name="constructor" /> with dependencies
-	///     and returns their names: a new mock with the same behavior, an empty collection for <see langword="params" />,
+	///     and returns their names: a value from the default values of the behavior or else a new mock with the same
+	///     behavior for a mockable parameter, an empty collection for <see langword="params" />,
 	///     the declared default value, <see langword="null" /> for a nullable parameter, or else a value from the default
 	///     values of the behavior.
 	/// </summary>
@@ -7916,7 +7917,9 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			sb.Append(indent).Append(parameter.Type.Fullname).Append(' ').Append(name).Append(" = ");
 			if (dependency.MockTypeFullName is { } mockType)
 			{
-				sb.Append(mockType).Append(".CreateMock(mockRegistry.Behavior);").AppendLine();
+				// A value from the default values of the behavior wins over the mock, as it does over an auto-mock.
+				sb.Append("global::Mockolate.Internals.ConstructorDefaultValue.Get(mockRegistry.Behavior, static mockolateBehavior => ")
+					.Append(mockType).Append(".CreateMock(mockolateBehavior));").AppendLine();
 			}
 			else if (parameter.IsParams)
 			{

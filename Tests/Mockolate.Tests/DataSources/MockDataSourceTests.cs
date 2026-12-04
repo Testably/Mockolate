@@ -55,6 +55,84 @@ public sealed partial class MockDataSourceTests
 	}
 
 	[Test]
+	public async Task TryCreate_WithDefaultValueForAMockableDependency_ShouldUseItInsteadOfAMock()
+	{
+		IMockDataDependency dependency = IMockDataDependency.CreateMock();
+
+		MockDataSource.TryCreate(Assembly, typeof(MockDataService),
+			MockBehavior.Default.WithDefaultValueFor(() => dependency), NoArgument, out object? value);
+		MockDataService service = (MockDataService)value!;
+
+		await That(service.Dependency).IsSameAs(dependency);
+		await That(service.Inner.Dependency).IsSameAs(dependency);
+	}
+
+	[Test]
+	public async Task TryCreate_WithDefaultValueForAMockableDependencyReturningNull_ShouldCreateAMock()
+	{
+		MockDataSource.TryCreate(Assembly, typeof(MockDataService),
+			MockBehavior.Default.WithDefaultValueFor<IMockDataDependency>(() => null!), NoArgument,
+			out object? value);
+		MockDataService service = (MockDataService)value!;
+
+		await That(service.Dependency).IsNotNull().And.Satisfies(x => x is IMock);
+		await That(service.Inner.Dependency).IsNotNull().And.IsNotSameAs(service.Dependency);
+	}
+
+	[Test]
+	public async Task TryCreate_WithDefaultValueForAMockableDependency_ShouldCallItOncePerParameter()
+	{
+		int calls = 0;
+
+		MockDataSource.TryCreate(Assembly, typeof(MockDataInner),
+			MockBehavior.Default.WithDefaultValueFor<IMockDataDependency>(() =>
+			{
+				calls++;
+				return null!;
+			}), NoArgument, out object? value);
+
+		await That(calls).IsEqualTo(1);
+		await That(((MockDataInner)value!).Dependency).IsNotNull();
+	}
+
+	[Test]
+	public async Task TryCreate_WithDefaultValueForAClassDependency_ShouldUseItInsteadOfCreatingIt()
+	{
+		MockDataInner inner = new(IMockDataDependency.CreateMock());
+
+		MockDataSource.TryCreate(Assembly, typeof(MockDataService),
+			MockBehavior.Default.WithDefaultValueFor(() => inner), NoArgument, out object? value);
+
+		await That(((MockDataService)value!).Inner).IsSameAs(inner);
+	}
+
+	[Test]
+	public async Task TryCreate_WithMockableCollectionInterfaceDependency_ShouldMockIt()
+	{
+		MockDataSource.TryCreate(Assembly, typeof(MockDataWithItems), null, NoArgument, out object? value);
+
+		await That(((MockDataWithItems)value!).Items).IsNotNull().And.Satisfies(x => x is IMock);
+	}
+
+	[Test]
+	public async Task TryCreate_WithResolvedArgumentAndDefaultValueForTheDependency_ShouldUseTheResolvedArgument()
+	{
+		IMockDataDependency resolved = IMockDataDependency.CreateMock();
+		IMockDataDependency configured = IMockDataDependency.CreateMock();
+
+		MockDataSource.TryCreate(Assembly, typeof(MockDataInner),
+			MockBehavior.Default.WithDefaultValueFor(() => configured), Resolve, out object? value);
+
+		await That(((MockDataInner)value!).Dependency).IsSameAs(resolved);
+
+		bool Resolve(Type type, string parameterName, out object? argument)
+		{
+			argument = resolved;
+			return type == typeof(IMockDataDependency);
+		}
+	}
+
+	[Test]
 	public async Task TryCreate_WithResolvedArgument_ShouldUseItForEveryClass()
 	{
 		IMockDataDependency dependency = IMockDataDependency.CreateMock();
