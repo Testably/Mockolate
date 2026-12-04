@@ -128,7 +128,7 @@ internal static partial class SourceTemplates
 
 		          		/// <inheritdoc cref="ScopeInvocation{TState}" />
 		          		public ScopeInvocation(string name, string? category, TState state)
-		          			: base(name, state)
+		          			: base(name, global::Mockolate.Internals.TypeArguments.Of<TState>(), state)
 		          		{
 		          			Category = category;
 		          		}
@@ -157,7 +157,7 @@ internal static partial class SourceTemplates
 
 		          		/// <inheritdoc cref="LogInvocation{TState}" />
 		          		public LogInvocation(string name, string? category, global::Mockolate.MockolateLogging.LogScope? scope, global::Microsoft.Extensions.Logging.LogLevel logLevel, global::Microsoft.Extensions.Logging.EventId eventId, TState state, global::System.Exception? exception, global::System.Func<TState, global::System.Exception?, string> formatter)
-		          			: base(name, logLevel, eventId, state, exception, formatter)
+		          			: base(name, global::Mockolate.Internals.TypeArguments.Of<TState>(), logLevel, eventId, state, exception, formatter)
 		          		{
 		          			Category = category;
 		          			Scope = scope;

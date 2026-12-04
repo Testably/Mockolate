@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using Mockolate.Interactions;
 using Mockolate.Parameters;
@@ -11,9 +12,10 @@ namespace Mockolate.Internals;
 /// <remarks>
 ///     The name of the open method marks each type parameter with a comma, e.g. <c>Ns.IFoo.Send&lt;,&gt;</c> for two
 ///     type parameters. A call is recorded with the type arguments in their place, e.g.
-///     <c>Ns.IFoo.Send&lt;System.String, System.Int32&gt;</c>, so its name starts with the name of the open method up to
-///     the last <c>&lt;</c>, as the type arguments of a generic containing type precede it, and lists as many type
-///     arguments.
+///     <c>Ns.IFoo.Send&lt;System.String, System.Int32&gt;</c>, and with the type arguments themselves
+///     (<see cref="IMethodInvocationTypeArguments.GetTypeArguments()" />). Its name therefore starts with the name of the open
+///     method up to the last <c>&lt;</c>, as the type arguments of a generic containing type precede it, and it has as
+///     many type arguments as the open method has type parameters.
 ///     <para />
 ///     This type is public only so that generated code can use it; it is not intended to be used directly.
 /// </remarks>
@@ -29,8 +31,8 @@ public static class GenericMethodInvocations
 	public static bool TryGetInvocation(IInteraction interaction, string genericMethodName, int parameterCount,
 		Func<IMethodInvocationParameters, bool>? isCallOf, out IMethodInvocationParameters invocation)
 	{
-		if (interaction is IMethodInteraction method && IsCallOf(method.Name, genericMethodName) &&
-		    interaction is IMethodInvocationParameters parameters && parameters.ParameterCount == parameterCount &&
+		if (interaction is IMethodInteraction method and IMethodInvocationParameters parameters &&
+		    IsCallOf(method, genericMethodName) && parameters.ParameterCount == parameterCount &&
 		    (isCallOf is null || isCallOf(parameters)))
 		{
 			invocation = parameters;
@@ -41,25 +43,13 @@ public static class GenericMethodInvocations
 		return false;
 	}
 
-	private static bool IsCallOf(string name, string genericMethodName)
+	private static bool IsCallOf(IMethodInteraction method, string genericMethodName)
 	{
 		int prefixLength = genericMethodName.AsSpan().LastIndexOf('<') + 1;
-		if (name.Length <= prefixLength ||
-		    string.CompareOrdinal(name, 0, genericMethodName, 0, prefixLength) != 0)
-		{
-			return false;
-		}
-
-		int typeArgumentCount = 1;
-		for (int i = prefixLength; i < name.Length - 1; i++)
-		{
-			if (name[i] == ',' && name[i + 1] == ' ')
-			{
-				typeArgumentCount++;
-			}
-		}
-
-		return typeArgumentCount == genericMethodName.Length - prefixLength;
+		string name = method.Name;
+		return name.Length > prefixLength &&
+		       string.CompareOrdinal(name, 0, genericMethodName, 0, prefixLength) == 0 &&
+		       method.GetTypeArguments().Count == genericMethodName.Length - prefixLength;
 	}
 
 	/// <summary>
@@ -67,14 +57,14 @@ public static class GenericMethodInvocations
 	///     argument at the zero-based <paramref name="typeArgumentIndex" /> of the called generic method.
 	/// </summary>
 	/// <param name="invocation">The invocation of the generic method.</param>
-	/// <param name="genericMethodName">The name of the generic method without its type arguments, e.g. <c>Ns.IFoo.Send&lt;,&gt;</c>.</param>
 	/// <param name="parameterIndex">The zero-based index of the parameter.</param>
 	/// <param name="typeArgumentIndex">The zero-based index of the type argument.</param>
 	/// <param name="isNullable">Whether the parameter is a <see cref="Nullable{T}" /> of the type argument.</param>
-	public static bool IsTypeArgument(IMethodInvocationParameters invocation, string genericMethodName, int parameterIndex,
-		int typeArgumentIndex, bool isNullable = false)
+	public static bool IsTypeArgument(IMethodInvocationParameters invocation, int parameterIndex, int typeArgumentIndex,
+		bool isNullable = false)
 	{
-		if (invocation is not IMethodInteraction method || invocation.GetParameterTypeAt(parameterIndex) is not { } type)
+		if (invocation is not IMethodInvocationTypeArguments method ||
+		    invocation.GetParameterTypeAt(parameterIndex) is not { } type)
 		{
 			return false;
 		}
@@ -88,26 +78,9 @@ public static class GenericMethodInvocations
 			}
 		}
 
-		string name = method.Name;
-		// The name of a type argument can itself contain a '<', e.g. for an anonymous type.
-		int start = genericMethodName.AsSpan().LastIndexOf('<') + 1;
-		for (int i = 0; i < typeArgumentIndex; i++)
-		{
-			start = name.IndexOf(", ", start, StringComparison.Ordinal) + 2;
-			if (start < 2)
-			{
-				return false;
-			}
-		}
-
-		int end = name.IndexOf(", ", start, StringComparison.Ordinal);
-		if (end < 0)
-		{
-			end = name.Length - 1;
-		}
-
-		string typeName = type.ToString();
-		return end - start == typeName.Length && string.CompareOrdinal(name, start, typeName, 0, typeName.Length) == 0;
+		IReadOnlyList<Type> typeArguments = method.GetTypeArguments();
+		return typeArgumentIndex >= 0 && typeArgumentIndex < typeArguments.Count &&
+		       typeArguments[typeArgumentIndex] == type;
 	}
 
 	/// <summary>

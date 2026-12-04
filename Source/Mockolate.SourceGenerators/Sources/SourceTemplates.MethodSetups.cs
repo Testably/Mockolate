@@ -134,10 +134,28 @@ internal static partial class SourceTemplates
 			sb.Append("\tinternal class MethodInvocation<")
 				.Append(string.Join(", ", Enumerable.Range(1, count).Select(x => FormattableString.Invariant($"T{x}")))).Append(">(string name, ")
 				.Append(string.Join(", ", Enumerable.Range(1, count).Select(x => FormattableString.Invariant($"T{x} parameter{x}"))))
-				.Append(") : IMethodInteraction, global::Mockolate.Internals.IMethodInvocationParameters").AppendLine();
+				.Append(") : IMethodInteraction, global::Mockolate.Internals.IMethodInvocationParameters, global::Mockolate.Internals.IMethodInvocationTypeArguments").AppendLine();
 			sb.Append("\t{").AppendLine();
 			sb.AppendXmlSummary("The name of the method.");
 			sb.Append("\t\tpublic string Name { get; } = name;").AppendLine();
+			sb.Append("\t\tprivate readonly global::System.Collections.Generic.IReadOnlyList<global::System.Type> _typeArguments = global::System.Type.EmptyTypes;").AppendLine();
+			sb.AppendXmlSummary("An invocation of a generic method, which records the <paramref name=\"typeArguments\" /> of the call.");
+			sb.Append("\t\t/// <param name=\"name\">The name of the method, followed by the type arguments, e.g. <c>global::Ns.IFoo.Write&lt;System.String&gt;</c>.</param>").AppendLine();
+			sb.Append("\t\t/// <param name=\"typeArguments\">The type arguments of the called method, in the order of its type parameters.</param>").AppendLine();
+			for (int i = 1; i <= count; i++)
+			{
+				sb.Append("\t\t/// <param name=\"parameter").Append(i).Append("\">The value of the parameter ").Append(i).Append(" of the method.</param>").AppendLine();
+			}
+
+			sb.Append("\t\tpublic MethodInvocation(string name, global::System.Collections.Generic.IReadOnlyList<global::System.Type> typeArguments, ")
+				.Append(string.Join(", ", Enumerable.Range(1, count).Select(x => FormattableString.Invariant($"T{x} parameter{x}"))))
+				.Append(')').AppendLine();
+			sb.Append("\t\t\t: this(name, ")
+				.Append(string.Join(", ", Enumerable.Range(1, count).Select(x => FormattableString.Invariant($"parameter{x}"))))
+				.Append(')').AppendLine();
+			sb.Append("\t\t{").AppendLine();
+			sb.Append("\t\t\t_typeArguments = typeArguments ?? throw new global::System.ArgumentNullException(nameof(typeArguments));").AppendLine();
+			sb.Append("\t\t}").AppendLine();
 			for (int i = 1; i <= count; i++)
 			{
 				string comment = i switch
@@ -151,6 +169,8 @@ internal static partial class SourceTemplates
 				sb.Append("\t\tpublic T").Append(i).Append(" Parameter").Append(i).Append(" { get; } = parameter").Append(i).Append(';').AppendLine();
 			}
 
+			sb.Append("\t\tglobal::System.Collections.Generic.IReadOnlyList<global::System.Type> global::Mockolate.Internals.IMethodInvocationTypeArguments.GetTypeArguments()").AppendLine();
+			sb.Append("\t\t\t=> _typeArguments;").AppendLine();
 			sb.Append("\t\tint global::Mockolate.Internals.IMethodInvocationParameters.ParameterCount => ").Append(count)
 				.Append(';').AppendLine();
 			sb.Append("\t\tobject? global::Mockolate.Internals.IMethodInvocationParameters.GetParameterValueAt(int index)")

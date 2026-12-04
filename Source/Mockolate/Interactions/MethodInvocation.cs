@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using Mockolate.Internals;
 
@@ -11,12 +12,28 @@ namespace Mockolate.Interactions;
 #if !DEBUG
 [DebuggerNonUserCode]
 #endif
-public class MethodInvocation(string name) : IMethodInteraction, IMethodInvocationParameters
+public class MethodInvocation(string name) : IMethodInteraction, IMethodInvocationParameters, IMethodInvocationTypeArguments
 {
 	/// <summary>
 	///     The name of the method.
 	/// </summary>
 	public string Name { get; } = name;
+
+	private readonly IReadOnlyList<Type> _typeArguments = Type.EmptyTypes;
+
+	/// <summary>
+	///     An invocation of a generic method, which records the <paramref name="typeArguments" /> of the call.
+	/// </summary>
+	/// <param name="name">The name of the method, followed by the type arguments, e.g. <c>global::Ns.IFoo.Write&lt;System.String&gt;</c>.</param>
+	/// <param name="typeArguments">The type arguments of the called method, in the order of its type parameters.</param>
+	public MethodInvocation(string name, IReadOnlyList<Type> typeArguments)
+		: this(name)
+	{
+		_typeArguments = typeArguments ?? throw new ArgumentNullException(nameof(typeArguments));
+	}
+
+	IReadOnlyList<Type> IMethodInvocationTypeArguments.GetTypeArguments()
+		=> _typeArguments;
 
 	int IMethodInvocationParameters.ParameterCount => 0;
 
@@ -38,17 +55,34 @@ public class MethodInvocation(string name) : IMethodInteraction, IMethodInvocati
 #if !DEBUG
 [DebuggerNonUserCode]
 #endif
-public class MethodInvocation<T1>(string name, T1 parameter1) : IMethodInteraction, IMethodInvocationParameters
+public class MethodInvocation<T1>(string name, T1 parameter1) : IMethodInteraction, IMethodInvocationParameters, IMethodInvocationTypeArguments
 {
 	/// <summary>
 	///     The name of the method.
 	/// </summary>
 	public string Name { get; } = name;
 
+	private readonly IReadOnlyList<Type> _typeArguments = Type.EmptyTypes;
+
+	/// <summary>
+	///     An invocation of a generic method, which records the <paramref name="typeArguments" /> of the call.
+	/// </summary>
+	/// <param name="name">The name of the method, followed by the type arguments, e.g. <c>global::Ns.IFoo.Write&lt;System.String&gt;</c>.</param>
+	/// <param name="typeArguments">The type arguments of the called method, in the order of its type parameters.</param>
+	/// <param name="parameter1">The single parameter value of the method.</param>
+	public MethodInvocation(string name, IReadOnlyList<Type> typeArguments, T1 parameter1)
+		: this(name, parameter1)
+	{
+		_typeArguments = typeArguments ?? throw new ArgumentNullException(nameof(typeArguments));
+	}
+
 	/// <summary>
 	///     The single parameter value of the method.
 	/// </summary>
 	public T1 Parameter1 { get; } = parameter1;
+
+	IReadOnlyList<Type> IMethodInvocationTypeArguments.GetTypeArguments()
+		=> _typeArguments;
 
 	int IMethodInvocationParameters.ParameterCount => 1;
 
@@ -79,12 +113,27 @@ public class MethodInvocation<T1>(string name, T1 parameter1) : IMethodInteracti
 [DebuggerNonUserCode]
 #endif
 public class MethodInvocation<T1, T2>(string name, T1 parameter1, T2 parameter2)
-	: IMethodInteraction, IMethodInvocationParameters
+	: IMethodInteraction, IMethodInvocationParameters, IMethodInvocationTypeArguments
 {
 	/// <summary>
 	///     The name of the method.
 	/// </summary>
 	public string Name { get; } = name;
+
+	private readonly IReadOnlyList<Type> _typeArguments = Type.EmptyTypes;
+
+	/// <summary>
+	///     An invocation of a generic method, which records the <paramref name="typeArguments" /> of the call.
+	/// </summary>
+	/// <param name="name">The name of the method, followed by the type arguments, e.g. <c>global::Ns.IFoo.Write&lt;System.String&gt;</c>.</param>
+	/// <param name="typeArguments">The type arguments of the called method, in the order of its type parameters.</param>
+	/// <param name="parameter1">The first parameter value of the method.</param>
+	/// <param name="parameter2">The second parameter value of the method.</param>
+	public MethodInvocation(string name, IReadOnlyList<Type> typeArguments, T1 parameter1, T2 parameter2)
+		: this(name, parameter1, parameter2)
+	{
+		_typeArguments = typeArguments ?? throw new ArgumentNullException(nameof(typeArguments));
+	}
 
 	/// <summary>
 	///     The first parameter value of the method.
@@ -95,6 +144,9 @@ public class MethodInvocation<T1, T2>(string name, T1 parameter1, T2 parameter2)
 	///     The second parameter value of the method.
 	/// </summary>
 	public T2 Parameter2 { get; } = parameter2;
+
+	IReadOnlyList<Type> IMethodInvocationTypeArguments.GetTypeArguments()
+		=> _typeArguments;
 
 	int IMethodInvocationParameters.ParameterCount => 2;
 
@@ -128,12 +180,28 @@ public class MethodInvocation<T1, T2>(string name, T1 parameter1, T2 parameter2)
 [DebuggerNonUserCode]
 #endif
 public class MethodInvocation<T1, T2, T3>(string name, T1 parameter1, T2 parameter2, T3 parameter3)
-	: IMethodInteraction, IMethodInvocationParameters
+	: IMethodInteraction, IMethodInvocationParameters, IMethodInvocationTypeArguments
 {
 	/// <summary>
 	///     The name of the method.
 	/// </summary>
 	public string Name { get; } = name;
+
+	private readonly IReadOnlyList<Type> _typeArguments = Type.EmptyTypes;
+
+	/// <summary>
+	///     An invocation of a generic method, which records the <paramref name="typeArguments" /> of the call.
+	/// </summary>
+	/// <param name="name">The name of the method, followed by the type arguments, e.g. <c>global::Ns.IFoo.Write&lt;System.String&gt;</c>.</param>
+	/// <param name="typeArguments">The type arguments of the called method, in the order of its type parameters.</param>
+	/// <param name="parameter1">The first parameter value of the method.</param>
+	/// <param name="parameter2">The second parameter value of the method.</param>
+	/// <param name="parameter3">The third parameter value of the method.</param>
+	public MethodInvocation(string name, IReadOnlyList<Type> typeArguments, T1 parameter1, T2 parameter2, T3 parameter3)
+		: this(name, parameter1, parameter2, parameter3)
+	{
+		_typeArguments = typeArguments ?? throw new ArgumentNullException(nameof(typeArguments));
+	}
 
 	/// <summary>
 	///     The first parameter value of the method.
@@ -149,6 +217,9 @@ public class MethodInvocation<T1, T2, T3>(string name, T1 parameter1, T2 paramet
 	///     The third parameter value of the method.
 	/// </summary>
 	public T3 Parameter3 { get; } = parameter3;
+
+	IReadOnlyList<Type> IMethodInvocationTypeArguments.GetTypeArguments()
+		=> _typeArguments;
 
 	int IMethodInvocationParameters.ParameterCount => 3;
 
@@ -184,12 +255,29 @@ public class MethodInvocation<T1, T2, T3>(string name, T1 parameter1, T2 paramet
 [DebuggerNonUserCode]
 #endif
 public class MethodInvocation<T1, T2, T3, T4>(string name, T1 parameter1, T2 parameter2, T3 parameter3, T4 parameter4)
-	: IMethodInteraction, IMethodInvocationParameters
+	: IMethodInteraction, IMethodInvocationParameters, IMethodInvocationTypeArguments
 {
 	/// <summary>
 	///     The name of the method.
 	/// </summary>
 	public string Name { get; } = name;
+
+	private readonly IReadOnlyList<Type> _typeArguments = Type.EmptyTypes;
+
+	/// <summary>
+	///     An invocation of a generic method, which records the <paramref name="typeArguments" /> of the call.
+	/// </summary>
+	/// <param name="name">The name of the method, followed by the type arguments, e.g. <c>global::Ns.IFoo.Write&lt;System.String&gt;</c>.</param>
+	/// <param name="typeArguments">The type arguments of the called method, in the order of its type parameters.</param>
+	/// <param name="parameter1">The first parameter value of the method.</param>
+	/// <param name="parameter2">The second parameter value of the method.</param>
+	/// <param name="parameter3">The third parameter value of the method.</param>
+	/// <param name="parameter4">The fourth parameter value of the method.</param>
+	public MethodInvocation(string name, IReadOnlyList<Type> typeArguments, T1 parameter1, T2 parameter2, T3 parameter3, T4 parameter4)
+		: this(name, parameter1, parameter2, parameter3, parameter4)
+	{
+		_typeArguments = typeArguments ?? throw new ArgumentNullException(nameof(typeArguments));
+	}
 
 	/// <summary>
 	///     The first parameter value of the method.
@@ -210,6 +298,9 @@ public class MethodInvocation<T1, T2, T3, T4>(string name, T1 parameter1, T2 par
 	///     The fourth parameter value of the method.
 	/// </summary>
 	public T4 Parameter4 { get; } = parameter4;
+
+	IReadOnlyList<Type> IMethodInvocationTypeArguments.GetTypeArguments()
+		=> _typeArguments;
 
 	int IMethodInvocationParameters.ParameterCount => 4;
 

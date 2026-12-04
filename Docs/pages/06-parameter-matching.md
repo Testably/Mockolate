@@ -197,6 +197,14 @@ await That(serializer.Mock.VerifyGeneric.Write(It.IsAny<int>())).Once();
 await That(serializer.Mock.VerifyGeneric.Write(Match.AnyParameters())).Twice();
 ```
 
+Each recorded call keeps its type arguments: the `GetTypeArguments()` extension of `IMethodInteraction` (in `Mockolate.Interactions`) returns them, e.g. `[typeof(int)]` for `serializer.Write(42)`, and an empty list for a method that is not generic. It leaves out the type arguments of a generic interface or class that declares the method. To inspect the calls that a verification matched, pass a predicate to `IVerificationResult.Verify` (in `Mockolate.Verify`). Like any verification, it marks the matched calls as verified, which counts for a later check that all interactions are verified.
+
+```csharp
+IVerificationResult writes = serializer.Mock.VerifyGeneric.Write(Match.AnyParameters());
+bool onlyValueTypes = writes.Verify(calls => calls.OfType<IMethodInteraction>()
+    .All(call => call.GetTypeArguments()[0].IsValueType));
+```
+
 A setup for any type argument is an `IGenericMethodSetup<…>` and returns no value: use it to throw or to run a callback, and set up the specific type argument to return a value. When a setup for a specific type argument and a setup for any type argument both match a call, the setup for the specific type argument wins, whichever was defined first. Among several setups for any type argument, the most recently defined one wins. This applies within one scope: while a scenario is active, a matching setup of the scenario, of either kind, still wins over the default setups. Its callbacks receive the values of these parameters as `object`.
 
 `SetupProtectedGeneric` and `VerifyProtectedGeneric` do the same for the protected generic methods of a class mock. `InScenario(...)` offers `SetupGeneric` for a scenario, and a monitor from `Monitor()` offers `VerifyGeneric` for the monitored calls.

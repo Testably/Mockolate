@@ -3201,6 +3201,11 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			}
 
 			sb.Append('(').Append(method.GetUniqueNameString());
+			if (method.GetTypeArgumentsExpression() is { } typeArguments)
+			{
+				sb.Append(", ").Append(typeArguments);
+			}
+
 			if (method.Parameters.Count > 0)
 			{
 				sb.Append(", ").Append(string.Join(", ", method.Parameters.Select(p => p.ToNameOrWrapper())));
@@ -3625,6 +3630,11 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		sb.Append("\t\t\t").Append(mockRegistry)
 			.Append(".RegisterInteraction(new global::Mockolate.Interactions.RefStructMethodInvocation(")
 			.Append(method.GetUniqueNameString());
+		if (method.GetTypeArgumentsExpression() is { } typeArguments)
+		{
+			sb.Append(", ").Append(typeArguments);
+		}
+
 		foreach (MethodParameter p in method.Parameters)
 		{
 			sb.Append(", \"").Append(p.Name).Append('"');

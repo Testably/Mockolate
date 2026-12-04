@@ -856,24 +856,34 @@ namespace Mockolate.Interactions
         public override string ToString() { }
         protected override Mockolate.Internals.IndexerValueStorage? TraverseStorage(Mockolate.Internals.IndexerValueStorage? storage, bool createMissing) { }
     }
+    public static class MethodInteractionExtensions
+    {
+        extension(Mockolate.Interactions.IMethodInteraction interaction)
+        {
+            public System.Collections.Generic.IReadOnlyList<System.Type> GetTypeArguments() { }
+        }
+    }
     [System.Diagnostics.DebuggerDisplay("{ToString()}")]
-    public class MethodInvocation : Mockolate.Interactions.IInteraction, Mockolate.Interactions.IMethodInteraction, Mockolate.Internals.IMethodInvocationParameters
+    public class MethodInvocation : Mockolate.Interactions.IInteraction, Mockolate.Interactions.IMethodInteraction, Mockolate.Internals.IMethodInvocationParameters, Mockolate.Internals.IMethodInvocationTypeArguments
     {
         public MethodInvocation(string name) { }
+        public MethodInvocation(string name, System.Collections.Generic.IReadOnlyList<System.Type> typeArguments) { }
         public string Name { get; }
         public override string ToString() { }
     }
     [System.Diagnostics.DebuggerDisplay("{ToString()}")]
-    public class MethodInvocation<T1> : Mockolate.Interactions.IInteraction, Mockolate.Interactions.IMethodInteraction, Mockolate.Internals.IMethodInvocationParameters
+    public class MethodInvocation<T1> : Mockolate.Interactions.IInteraction, Mockolate.Interactions.IMethodInteraction, Mockolate.Internals.IMethodInvocationParameters, Mockolate.Internals.IMethodInvocationTypeArguments
     {
+        public MethodInvocation(string name, System.Collections.Generic.IReadOnlyList<System.Type> typeArguments, T1 parameter1) { }
         public MethodInvocation(string name, T1 parameter1) { }
         public string Name { get; }
         public T1 Parameter1 { get; }
         public override string ToString() { }
     }
     [System.Diagnostics.DebuggerDisplay("{ToString()}")]
-    public class MethodInvocation<T1, T2> : Mockolate.Interactions.IInteraction, Mockolate.Interactions.IMethodInteraction, Mockolate.Internals.IMethodInvocationParameters
+    public class MethodInvocation<T1, T2> : Mockolate.Interactions.IInteraction, Mockolate.Interactions.IMethodInteraction, Mockolate.Internals.IMethodInvocationParameters, Mockolate.Internals.IMethodInvocationTypeArguments
     {
+        public MethodInvocation(string name, System.Collections.Generic.IReadOnlyList<System.Type> typeArguments, T1 parameter1, T2 parameter2) { }
         public MethodInvocation(string name, T1 parameter1, T2 parameter2) { }
         public string Name { get; }
         public T1 Parameter1 { get; }
@@ -881,8 +891,9 @@ namespace Mockolate.Interactions
         public override string ToString() { }
     }
     [System.Diagnostics.DebuggerDisplay("{ToString()}")]
-    public class MethodInvocation<T1, T2, T3> : Mockolate.Interactions.IInteraction, Mockolate.Interactions.IMethodInteraction, Mockolate.Internals.IMethodInvocationParameters
+    public class MethodInvocation<T1, T2, T3> : Mockolate.Interactions.IInteraction, Mockolate.Interactions.IMethodInteraction, Mockolate.Internals.IMethodInvocationParameters, Mockolate.Internals.IMethodInvocationTypeArguments
     {
+        public MethodInvocation(string name, System.Collections.Generic.IReadOnlyList<System.Type> typeArguments, T1 parameter1, T2 parameter2, T3 parameter3) { }
         public MethodInvocation(string name, T1 parameter1, T2 parameter2, T3 parameter3) { }
         public string Name { get; }
         public T1 Parameter1 { get; }
@@ -891,8 +902,9 @@ namespace Mockolate.Interactions
         public override string ToString() { }
     }
     [System.Diagnostics.DebuggerDisplay("{ToString()}")]
-    public class MethodInvocation<T1, T2, T3, T4> : Mockolate.Interactions.IInteraction, Mockolate.Interactions.IMethodInteraction, Mockolate.Internals.IMethodInvocationParameters
+    public class MethodInvocation<T1, T2, T3, T4> : Mockolate.Interactions.IInteraction, Mockolate.Interactions.IMethodInteraction, Mockolate.Internals.IMethodInvocationParameters, Mockolate.Internals.IMethodInvocationTypeArguments
     {
+        public MethodInvocation(string name, System.Collections.Generic.IReadOnlyList<System.Type> typeArguments, T1 parameter1, T2 parameter2, T3 parameter3, T4 parameter4) { }
         public MethodInvocation(string name, T1 parameter1, T2 parameter2, T3 parameter3, T4 parameter4) { }
         public string Name { get; }
         public T1 Parameter1 { get; }
@@ -921,8 +933,9 @@ namespace Mockolate.Interactions
         public override string ToString() { }
     }
     [System.Diagnostics.DebuggerDisplay("{ToString()}")]
-    public sealed class RefStructMethodInvocation : Mockolate.Interactions.IInteraction, Mockolate.Interactions.IMethodInteraction
+    public sealed class RefStructMethodInvocation : Mockolate.Interactions.IInteraction, Mockolate.Interactions.IMethodInteraction, Mockolate.Internals.IMethodInvocationTypeArguments
     {
+        public RefStructMethodInvocation(string name, System.Collections.Generic.IReadOnlyList<System.Type> typeArguments, params string[] parameterNames) { }
         public RefStructMethodInvocation(string name, params string[] parameterNames) { }
         public string Name { get; }
         public System.Collections.Generic.IReadOnlyList<string> ParameterNames { get; }

@@ -1,4 +1,5 @@
 #if NET9_0_OR_GREATER
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -28,13 +29,28 @@ namespace Mockolate.Interactions;
 #if !DEBUG
 [DebuggerNonUserCode]
 #endif
-public sealed class RefStructMethodInvocation : IMethodInteraction
+public sealed class RefStructMethodInvocation : IMethodInteraction, IMethodInvocationTypeArguments
 {
+	private readonly IReadOnlyList<Type> _typeArguments = Type.EmptyTypes;
+
 	/// <inheritdoc cref="RefStructMethodInvocation" />
 	public RefStructMethodInvocation(string name, params string[] parameterNames)
 	{
 		Name = name;
 		ParameterNames = parameterNames;
+	}
+
+	/// <summary>
+	///     An invocation of a generic method that has at least one ref struct parameter, which records the
+	///     <paramref name="typeArguments" /> of the call.
+	/// </summary>
+	/// <param name="name">The name of the method, followed by the type arguments, e.g. <c>global::Ns.IFoo.Write&lt;System.String&gt;</c>.</param>
+	/// <param name="typeArguments">The type arguments of the called method, in the order of its type parameters.</param>
+	/// <param name="parameterNames">The names of the method's parameters, in declaration order.</param>
+	public RefStructMethodInvocation(string name, IReadOnlyList<Type> typeArguments, params string[] parameterNames)
+		: this(name, parameterNames)
+	{
+		_typeArguments = typeArguments ?? throw new ArgumentNullException(nameof(typeArguments));
 	}
 
 	/// <summary>
@@ -46,6 +62,9 @@ public sealed class RefStructMethodInvocation : IMethodInteraction
 	///     The names of the method's parameters, in declaration order.
 	/// </summary>
 	public IReadOnlyList<string> ParameterNames { get; }
+
+	IReadOnlyList<Type> IMethodInvocationTypeArguments.GetTypeArguments()
+		=> _typeArguments;
 
 	/// <inheritdoc cref="object.ToString()" />
 	public override string ToString()
