@@ -72,6 +72,21 @@ public sealed partial class MockClassEqualityTests
 	}
 
 	[Test]
+	public async Task TwoMockClassesWithMethodsThatDifferInScoped_ShouldNotBeEqual()
+	{
+		(Compilation unscopedCompilation, INamedTypeSymbol[] unscoped) = ParseSymbols(
+			"public interface IRef { ref int Get(ref int value); }", "IRef");
+		(Compilation scopedCompilation, INamedTypeSymbol[] scoped) = ParseSymbols(
+			"public interface IRef { ref int Get(scoped ref int value); }", "IRef");
+
+		MockClass a = new([unscoped[0],], unscopedCompilation);
+		MockClass b = new([scoped[0],], scopedCompilation);
+
+		await That(a.Equals(b)).IsFalse()
+			.Because("the mock repeats the scoped modifier");
+	}
+
+	[Test]
 	public async Task TwoMockClassesWithDifferentConstructorsWithoutArguments_ShouldNotBeEqual()
 	{
 		(Compilation unrelatedCompilation, INamedTypeSymbol[] unrelated) = ParseSymbols(

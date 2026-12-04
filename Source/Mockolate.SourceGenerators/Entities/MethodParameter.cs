@@ -27,6 +27,8 @@ internal readonly record struct MethodParameter
 		IsNullableAnnotated = parameterSymbol.NullableAnnotation == NullableAnnotation.Annotated &&
 		                      !parameterSymbol.Type.IsValueType;
 		IsParams = parameterSymbol.IsParams;
+		// `out` parameters and `params` spans are scoped implicitly, so the modifier would only repeat the default.
+		IsScoped = parameterSymbol.ScopedKind != ScopedKind.None && RefKind != RefKind.Out && !IsParams;
 		HasExplicitDefaultValue = parameterSymbol.HasExplicitDefaultValue;
 		if (HasExplicitDefaultValue)
 		{
@@ -59,6 +61,11 @@ internal readonly record struct MethodParameter
 	public string? ExplicitDefaultValue { get; }
 	public bool HasExplicitDefaultValue { get; }
 	public bool IsParams { get; }
+
+	/// <summary>
+	///     Whether the parameter is declared <see langword="scoped" />, which an implementation or override must repeat.
+	/// </summary>
+	public bool IsScoped { get; }
 
 	public bool IsNullableAnnotated { get; }
 	public Type Type { get; }
