@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Reflection;
+using System.Reflection.Emit;
 using Mockolate.Interactions;
 using Mockolate.Parameters;
 
@@ -9,7 +11,7 @@ public sealed partial class GenericMethodInvocationsTests
 	[Test]
 	public async Task TryGetInvocation_ShouldRequireTheNameAndTheParameterCount()
 	{
-		MethodInvocation<int, string> invocation = new("Ns.IFoo.Send<System.Int32>", 1, "a");
+		MethodInvocation<int, string> invocation = new("Ns.IFoo.Send<System.Int32>", [typeof(int),], 1, "a");
 
 		bool matching = GenericMethodInvocations.TryGetInvocation(invocation, "Ns.IFoo.Send<>", 2, null,
 			out IMethodInvocationParameters result);
@@ -26,27 +28,47 @@ public sealed partial class GenericMethodInvocationsTests
 	}
 
 	[Test]
-	[Arguments("Ns.IFoo.Send<System.Int32>", "Ns.IFoo.Send<>", true)]
-	[Arguments("Ns.IFoo.Send<System.Int32, System.String>", "Ns.IFoo.Send<>", false)]
-	[Arguments("Ns.IFoo.Send<System.Int32, System.String>", "Ns.IFoo.Send<,>", true)]
-	[Arguments("Ns.IFoo.Send<System.Collections.Generic.Dictionary`2[System.Int32,System.String]>", "Ns.IFoo.Send<>", true)]
-	[Arguments("Ns.IFoo<System.Int32, System.String>.Send<System.Int32>", "Ns.IFoo<System.Int32, System.String>.Send<>", true)]
-	[Arguments("Ns.IFoo.Send<", "Ns.IFoo.Send<>", false)]
-	public async Task TryGetInvocation_ShouldCountTheTypeArgumentsOfTheMethod(string name, string genericMethodName,
-		bool expected)
+	[MethodDataSource(nameof(ProvideCalls))]
+	public async Task TryGetInvocation_ShouldCountTheTypeArgumentsOfTheMethod(string name, Type[] typeArguments,
+		string genericMethodName, bool expected)
 	{
-		MethodInvocation<int> invocation = new(name, 1);
+		MethodInvocation<int> invocation = new(name, typeArguments, 1);
 
 		bool result = GenericMethodInvocations.TryGetInvocation(invocation, genericMethodName, 1, null, out _);
 
-		await That(result).IsEqualTo(expected)
-			.Because("a comma inside the name of a generic type argument does not separate type arguments");
+		await That(result).IsEqualTo(expected);
+	}
+
+	public static IEnumerable<Func<(string, Type[], string, bool)>> ProvideCalls()
+	{
+		yield return () => ("Ns.IFoo.Send<System.Int32>", [typeof(int),], "Ns.IFoo.Send<>", true);
+		yield return () => ("Ns.IFoo.Send<System.Int32, System.String>", [typeof(int), typeof(string),], "Ns.IFoo.Send<>", false);
+		yield return () => ("Ns.IFoo.Send<System.Int32, System.String>", [typeof(int), typeof(string),], "Ns.IFoo.Send<,>", true);
+		yield return () => ("Ns.IFoo.Send<System.Collections.Generic.Dictionary`2[System.Int32,System.String]>",
+			[typeof(Dictionary<int, string>),], "Ns.IFoo.Send<>", true);
+		yield return () => ("Ns.IFoo<System.Int32, System.String>.Send<System.Int32>", [typeof(int),],
+			"Ns.IFoo<System.Int32, System.String>.Send<>", true);
+		yield return () => ("Ns.IFoo.Get<System.Int32>", [typeof(int),], "Ns.IFoo.Send<>", false);
+		yield return () => ("Ns.IFoo.Send", [], "Ns.IFoo.Send<>", false);
+		yield return () => ("Ns.IFoo.Send<System.Int32>", [], "Ns.IFoo.Send<>", false);
+	}
+
+	[Test]
+	public async Task TryGetInvocation_ShouldCountTheRecordedTypeArgumentsAndNotTheCommasInTheName()
+	{
+		MethodInvocation<int> invocation = new("Ns.IFoo.Send<Some, Name>", [typeof(int),], 1);
+
+		bool ofOneTypeParameter = GenericMethodInvocations.TryGetInvocation(invocation, "Ns.IFoo.Send<>", 1, null, out _);
+		bool ofTwoTypeParameters = GenericMethodInvocations.TryGetInvocation(invocation, "Ns.IFoo.Send<,>", 1, null, out _);
+
+		await That(ofOneTypeParameter).IsTrue();
+		await That(ofTwoTypeParameters).IsFalse();
 	}
 
 	[Test]
 	public async Task TryGetInvocation_ShouldRequireTheCallToBeOfTheOverload()
 	{
-		MethodInvocation<int> invocation = new("Ns.IFoo.Send<System.String>", 1);
+		MethodInvocation<int> invocation = new("Ns.IFoo.Send<System.String>", [typeof(string),], 1);
 
 		bool ofOverload = GenericMethodInvocations.TryGetInvocation(invocation, "Ns.IFoo.Send<>", 1,
 			parameters => parameters.GetParameterTypeAt(0) == typeof(int), out _);
@@ -58,35 +80,54 @@ public sealed partial class GenericMethodInvocationsTests
 	}
 
 	[Test]
-	[Arguments("Ns.IFoo.Send<System.Int32>", "Ns.IFoo.Send<>", 0, true)]
-	[Arguments("Ns.IFoo.Send<System.String>", "Ns.IFoo.Send<>", 0, false)]
-	[Arguments("Ns.IFoo.Send<System.String, System.Int32>", "Ns.IFoo.Send<,>", 0, false)]
-	[Arguments("Ns.IFoo.Send<System.String, System.Int32>", "Ns.IFoo.Send<,>", 1, true)]
-	[Arguments("Ns.IFoo.Send<System.Int32, System.String>", "Ns.IFoo.Send<,>", 0, true)]
-	[Arguments("Ns.IFoo.Send<System.Int32, System.String>", "Ns.IFoo.Send<,>", 1, false)]
-	[Arguments("Ns.IFoo.Send<System.Int32, System.String>", "Ns.IFoo.Send<,>", 2, false)]
-	[Arguments("Ns.IFoo.Send<System.Int32[]>", "Ns.IFoo.Send<>", 0, false)]
-	[Arguments("Ns.IFoo<System.Int32>.Send<System.String>", "Ns.IFoo<System.Int32>.Send<>", 0, false)]
-	[Arguments("Ns.IFoo.Send<System.String, <>f__AnonymousType0`1[System.Int32]>", "Ns.IFoo.Send<,>", 0, false)]
-	[Arguments("Ns.IFoo.Send<<>f__AnonymousType0`1[System.Int32], System.Int32>", "Ns.IFoo.Send<,>", 1, true)]
-	public async Task IsTypeArgument_ShouldCompareTheParameterTypeWithTheTypeArgument(string name,
-		string genericMethodName, int typeArgumentIndex, bool expected)
+	[MethodDataSource(nameof(ProvideTypeArguments))]
+	public async Task IsTypeArgument_ShouldCompareTheParameterTypeWithTheTypeArgument(Type[] typeArguments,
+		int typeArgumentIndex, bool expected)
 	{
-		MethodInvocation<int> invocation = new(name, 1);
+		MethodInvocation<int> invocation = new("Ns.IFoo.Send<T>", typeArguments, 1);
 
-		bool result = GenericMethodInvocations.IsTypeArgument(invocation, genericMethodName, 0, typeArgumentIndex);
+		bool result = GenericMethodInvocations.IsTypeArgument(invocation, 0, typeArgumentIndex);
 
 		await That(result).IsEqualTo(expected);
+	}
+
+	public static IEnumerable<Func<(Type[], int, bool)>> ProvideTypeArguments()
+	{
+		yield return () => ([typeof(int),], 0, true);
+		yield return () => ([typeof(string),], 0, false);
+		yield return () => ([typeof(string), typeof(int),], 0, false);
+		yield return () => ([typeof(string), typeof(int),], 1, true);
+		yield return () => ([typeof(int), typeof(string),], 0, true);
+		yield return () => ([typeof(int), typeof(string),], 1, false);
+		yield return () => ([typeof(int), typeof(string),], 2, false);
+		yield return () => ([typeof(int), typeof(string),], -1, false);
+		yield return () => ([typeof(int[]),], 0, false);
+		yield return () => ([typeof(int?),], 0, false);
+		yield return () => ([new { Value = 1, }.GetType(), typeof(int),], 1, true);
+		yield return () => ([], 0, false);
+	}
+
+	[Test]
+	public async Task IsTypeArgument_WithATypeOfTheSameNameFromAnotherAssembly_ShouldReturnFalse()
+	{
+		Type otherInt32 = AssemblyBuilder.DefineDynamicAssembly(new AssemblyName("Other"), AssemblyBuilderAccess.Run)
+			.DefineDynamicModule("Other").DefineType("System.Int32", TypeAttributes.Public).CreateTypeInfo()!;
+		MethodInvocation<int> invocation = new("Ns.IFoo.Send<System.Int32>", [otherInt32,], 1);
+
+		bool result = GenericMethodInvocations.IsTypeArgument(invocation, 0, 0);
+
+		await That(otherInt32.ToString()).IsEqualTo(typeof(int).ToString());
+		await That(result).IsFalse().Because("the types are compared, not their names");
 	}
 
 	[Test]
 	public async Task IsTypeArgument_WhenNullable_ShouldCompareTheUnderlyingType()
 	{
-		MethodInvocation<int?, int> invocation = new("Ns.IFoo.Send<System.Int32>", 1, 2);
+		MethodInvocation<int?, int> invocation = new("Ns.IFoo.Send<System.Int32>", [typeof(int),], 1, 2);
 
-		bool ofNullable = GenericMethodInvocations.IsTypeArgument(invocation, "Ns.IFoo.Send<>", 0, 0, true);
-		bool ofNullableAsPlain = GenericMethodInvocations.IsTypeArgument(invocation, "Ns.IFoo.Send<>", 0, 0);
-		bool ofPlainAsNullable = GenericMethodInvocations.IsTypeArgument(invocation, "Ns.IFoo.Send<>", 1, 0, true);
+		bool ofNullable = GenericMethodInvocations.IsTypeArgument(invocation, 0, 0, true);
+		bool ofNullableAsPlain = GenericMethodInvocations.IsTypeArgument(invocation, 0, 0);
+		bool ofPlainAsNullable = GenericMethodInvocations.IsTypeArgument(invocation, 1, 0, true);
 
 		await That(ofNullable).IsTrue();
 		await That(ofNullableAsPlain).IsFalse();
@@ -96,9 +137,9 @@ public sealed partial class GenericMethodInvocationsTests
 	[Test]
 	public async Task IsTypeArgument_WithoutAParameterAtTheIndex_ShouldReturnFalse()
 	{
-		MethodInvocation<int> invocation = new("Ns.IFoo.Send<System.Int32>", 1);
+		MethodInvocation<int> invocation = new("Ns.IFoo.Send<System.Int32>", [typeof(int),], 1);
 
-		bool result = GenericMethodInvocations.IsTypeArgument(invocation, "Ns.IFoo.Send<>", 1, 0);
+		bool result = GenericMethodInvocations.IsTypeArgument(invocation, 1, 0);
 
 		await That(result).IsFalse();
 	}

@@ -75,7 +75,7 @@ internal static partial class SourceTemplates
 				{
 					bool isNullable = parameter.Type.Fullname.EndsWith("?", StringComparison.Ordinal) && genericParameters[typeArgumentIndex].IsValueType;
 					checks.Add(
-						FormattableString.Invariant($"global::Mockolate.Internals.GenericMethodInvocations.IsTypeArgument({invocation}, {setupName}, {index}, {typeArgumentIndex}{(isNullable ? ", true" : "")})"));
+						FormattableString.Invariant($"global::Mockolate.Internals.GenericMethodInvocations.IsTypeArgument({invocation}, {index}, {typeArgumentIndex}{(isNullable ? ", true" : "")})"));
 				}
 
 				index++;

@@ -1953,7 +1953,7 @@ internal static partial class Mock
 			T wrappedResult = default!;
 			if (this.MockRegistry.Behavior.SkipInteractionRecording == false)
 			{
-				this.MockRegistry.RegisterInteraction(new global::Mockolate.Interactions.MethodInvocation($"global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G1<{typeof(T)}>"));
+				this.MockRegistry.RegisterInteraction(new global::Mockolate.Interactions.MethodInvocation($"global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G1<{typeof(T)}>", global::Mockolate.Internals.TypeArguments.Of<T>()));
 			}
 			try
 			{
@@ -2061,7 +2061,7 @@ internal static partial class Mock
 			T wrappedResult = default!;
 			if (this.MockRegistry.Behavior.SkipInteractionRecording == false)
 			{
-				this.MockRegistry.RegisterInteraction(new global::Mockolate.Interactions.MethodInvocation($"global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G2<{typeof(T)}>"));
+				this.MockRegistry.RegisterInteraction(new global::Mockolate.Interactions.MethodInvocation($"global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G2<{typeof(T)}>", global::Mockolate.Internals.TypeArguments.Of<T>()));
 			}
 			try
 			{
@@ -2169,7 +2169,7 @@ internal static partial class Mock
 			T wrappedResult = default!;
 			if (this.MockRegistry.Behavior.SkipInteractionRecording == false)
 			{
-				this.MockRegistry.RegisterInteraction(new global::Mockolate.Interactions.MethodInvocation($"global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G3<{typeof(T)}>"));
+				this.MockRegistry.RegisterInteraction(new global::Mockolate.Interactions.MethodInvocation($"global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G3<{typeof(T)}>", global::Mockolate.Internals.TypeArguments.Of<T>()));
 			}
 			try
 			{
@@ -2277,7 +2277,7 @@ internal static partial class Mock
 			T wrappedResult = default!;
 			if (this.MockRegistry.Behavior.SkipInteractionRecording == false)
 			{
-				this.MockRegistry.RegisterInteraction(new global::Mockolate.Interactions.MethodInvocation($"global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G4<{typeof(T)}>"));
+				this.MockRegistry.RegisterInteraction(new global::Mockolate.Interactions.MethodInvocation($"global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G4<{typeof(T)}>", global::Mockolate.Internals.TypeArguments.Of<T>()));
 			}
 			try
 			{
@@ -2385,7 +2385,7 @@ internal static partial class Mock
 			T wrappedResult = default!;
 			if (this.MockRegistry.Behavior.SkipInteractionRecording == false)
 			{
-				this.MockRegistry.RegisterInteraction(new global::Mockolate.Interactions.MethodInvocation($"global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G5<{typeof(T)}>"));
+				this.MockRegistry.RegisterInteraction(new global::Mockolate.Interactions.MethodInvocation($"global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G5<{typeof(T)}>", global::Mockolate.Internals.TypeArguments.Of<T>()));
 			}
 			try
 			{
@@ -2493,7 +2493,7 @@ internal static partial class Mock
 			T wrappedResult = default!;
 			if (this.MockRegistry.Behavior.SkipInteractionRecording == false)
 			{
-				this.MockRegistry.RegisterInteraction(new global::Mockolate.Interactions.MethodInvocation($"global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G6<{typeof(T)}>"));
+				this.MockRegistry.RegisterInteraction(new global::Mockolate.Interactions.MethodInvocation($"global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G6<{typeof(T)}>", global::Mockolate.Internals.TypeArguments.Of<T>()));
 			}
 			try
 			{
@@ -2601,7 +2601,7 @@ internal static partial class Mock
 			T? wrappedResult = default!;
 			if (this.MockRegistry.Behavior.SkipInteractionRecording == false)
 			{
-				this.MockRegistry.RegisterInteraction(new global::Mockolate.Interactions.MethodInvocation($"global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G7<{typeof(T)}>"));
+				this.MockRegistry.RegisterInteraction(new global::Mockolate.Interactions.MethodInvocation($"global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G7<{typeof(T)}>", global::Mockolate.Internals.TypeArguments.Of<T>()));
 			}
 			try
 			{

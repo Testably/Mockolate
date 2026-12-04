@@ -1541,12 +1541,28 @@ namespace Mockolate.Interactions
 	///     An invocation of a method with 5 parameters <paramref name="parameter1"/>, <paramref name="parameter2"/>, <paramref name="parameter3"/>, <paramref name="parameter4"/> and <paramref name="parameter5"/>.
 	/// </summary>
 	[global::System.Diagnostics.DebuggerDisplay("{ToString()}")]
-	internal class MethodInvocation<T1, T2, T3, T4, T5>(string name, T1 parameter1, T2 parameter2, T3 parameter3, T4 parameter4, T5 parameter5) : IMethodInteraction, global::Mockolate.Internals.IMethodInvocationParameters
+	internal class MethodInvocation<T1, T2, T3, T4, T5>(string name, T1 parameter1, T2 parameter2, T3 parameter3, T4 parameter4, T5 parameter5) : IMethodInteraction, global::Mockolate.Internals.IMethodInvocationParameters, global::Mockolate.Internals.IMethodInvocationTypeArguments
 	{
 		/// <summary>
 		///     The name of the method.
 		/// </summary>
 		public string Name { get; } = name;
+		private readonly global::System.Collections.Generic.IReadOnlyList<global::System.Type> _typeArguments = global::System.Type.EmptyTypes;
+		/// <summary>
+		///     An invocation of a generic method, which records the <paramref name="typeArguments" /> of the call.
+		/// </summary>
+		/// <param name="name">The name of the method, followed by the type arguments, e.g. <c>global::Ns.IFoo.Write&lt;System.String&gt;</c>.</param>
+		/// <param name="typeArguments">The type arguments of the called method, in the order of its type parameters.</param>
+		/// <param name="parameter1">The value of the parameter 1 of the method.</param>
+		/// <param name="parameter2">The value of the parameter 2 of the method.</param>
+		/// <param name="parameter3">The value of the parameter 3 of the method.</param>
+		/// <param name="parameter4">The value of the parameter 4 of the method.</param>
+		/// <param name="parameter5">The value of the parameter 5 of the method.</param>
+		public MethodInvocation(string name, global::System.Collections.Generic.IReadOnlyList<global::System.Type> typeArguments, T1 parameter1, T2 parameter2, T3 parameter3, T4 parameter4, T5 parameter5)
+			: this(name, parameter1, parameter2, parameter3, parameter4, parameter5)
+		{
+			_typeArguments = typeArguments ?? throw new global::System.ArgumentNullException(nameof(typeArguments));
+		}
 		/// <summary>
 		///     The first parameter value of the method.
 		/// </summary>
@@ -1567,6 +1583,8 @@ namespace Mockolate.Interactions
 		///     The 5th parameter value of the method.
 		/// </summary>
 		public T5 Parameter5 { get; } = parameter5;
+		global::System.Collections.Generic.IReadOnlyList<global::System.Type> global::Mockolate.Internals.IMethodInvocationTypeArguments.GetTypeArguments()
+			=> _typeArguments;
 		int global::Mockolate.Internals.IMethodInvocationParameters.ParameterCount => 5;
 		object? global::Mockolate.Internals.IMethodInvocationParameters.GetParameterValueAt(int index)
 			=> index switch

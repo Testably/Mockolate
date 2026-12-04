@@ -154,6 +154,28 @@ internal record Method
 		return $"\"{ContainingType}.{Name}\"";
 	}
 
+	/// <summary>
+	///     The expression for the type arguments of a call, or <see langword="null" /> when the method is not generic.
+	/// </summary>
+	/// <remarks>
+	///     The type arguments are cached per closed method, e.g. <c>global::Mockolate.Internals.TypeArguments.Of&lt;T&gt;()</c>,
+	///     except for more than four type parameters or a type parameter that allows a ref struct, which cannot be the
+	///     type argument of the cache, e.g.
+	///     <c>global::System.Array.AsReadOnly(new global::System.Type[] { typeof(T) })</c>.
+	/// </remarks>
+	internal string? GetTypeArgumentsExpression()
+	{
+		if (GenericParameters is not { Count: > 0, } genericParameters)
+		{
+			return null;
+		}
+
+		string names = string.Join(", ", genericParameters.Select(genericParameter => genericParameter.Name));
+		return genericParameters.Count <= 4 && !genericParameters.Any(genericParameter => genericParameter.AllowsRefStruct)
+			? $"global::Mockolate.Internals.TypeArguments.Of<{names}>()"
+			: $"global::System.Array.AsReadOnly(new global::System.Type[] {{ {string.Join(", ", genericParameters.Select(genericParameter => $"typeof({genericParameter.Name})"))} }})";
+	}
+
 	internal bool UsesTypeParameter(Type type)
 		=> GenericParameters is not null && ContainsAnyTypeParameter(type.Fullname, GenericParameters.Value.AsArray());
 

@@ -38,6 +38,49 @@ public sealed partial class MethodInvocationParametersTests
 			.Because("an index after the last parameter has no type");
 	}
 
+	[Test]
+	[MethodDataSource(nameof(ProvideInvocations))]
+	public async Task GetTypeArguments_WithoutTypeArguments_ShouldBeEmpty(
+		IMethodInvocationParameters invocation, object?[] expectedValues)
+	{
+		IReadOnlyList<Type> typeArguments = ((IMethodInteraction)invocation).GetTypeArguments();
+
+		await That(typeArguments).IsEmpty();
+	}
+
+	[Test]
+	[MethodDataSource(nameof(ProvideGenericInvocations))]
+	public async Task GetTypeArguments_WithTypeArguments_ShouldReturnThem(
+		IMethodInvocationParameters invocation, object?[] expectedValues)
+	{
+		IReadOnlyList<Type> typeArguments = ((IMethodInteraction)invocation).GetTypeArguments();
+
+		await That(typeArguments).IsEqualTo([typeof(int), typeof(string),]);
+		await That(invocation.ParameterCount).IsEqualTo(expectedValues.Length);
+		for (int i = 0; i < expectedValues.Length; i++)
+		{
+			await That(invocation.GetParameterValueAt(i)).IsEqualTo(expectedValues[i]);
+		}
+	}
+
+	[Test]
+	public async Task Constructor_WithNullTypeArguments_ShouldThrowArgumentNullException()
+	{
+		void Act() => _ = new MethodInvocation<int>("M", null!, 1);
+
+		await That(Act).Throws<ArgumentNullException>().WithParamName("typeArguments");
+	}
+
+	public static IEnumerable<Func<(IMethodInvocationParameters, object?[])>> ProvideGenericInvocations()
+	{
+		Type[] typeArguments = [typeof(int), typeof(string),];
+		yield return () => (new MethodInvocation("M<,>", typeArguments), []);
+		yield return () => (new MethodInvocation<int>("M<,>", typeArguments, 1), [1,]);
+		yield return () => (new MethodInvocation<int, string>("M<,>", typeArguments, 1, "a"), [1, "a",]);
+		yield return () => (new MethodInvocation<int, string, bool>("M<,>", typeArguments, 1, "a", true), [1, "a", true,]);
+		yield return () => (new MethodInvocation<int, string, bool, char>("M<,>", typeArguments, 1, "a", true, 'c'), [1, "a", true, 'c',]);
+	}
+
 	public static IEnumerable<Func<(IMethodInvocationParameters, object?[])>> ProvideInvocations()
 	{
 		yield return () => (new MethodInvocation("M"), []);
