@@ -834,6 +834,8 @@ public sealed partial class AutoMockingTests
 		                                                          IPointer GetPointer();
 		                                                          IFunctionPointer GetFunctionPointer();
 		                                                          IRefStruct GetRefStruct();
+		                                                          IPointerEvent GetPointerEvent();
+		                                                          ISpanByReference GetSpanByReference();
 		                                                          IPlain GetPlain();
 		                                                      }
 
@@ -845,6 +847,18 @@ public sealed partial class AutoMockingTests
 		                                                      public unsafe interface IFunctionPointer
 		                                                      {
 		                                                          delegate*<int> Get();
+		                                                      }
+
+		                                                      public unsafe delegate void PointerHandler(int* value);
+
+		                                                      public interface IPointerEvent
+		                                                      {
+		                                                          event PointerHandler Changed;
+		                                                      }
+
+		                                                      public interface ISpanByReference
+		                                                      {
+		                                                          ref System.Span<int> Get();
 		                                                      }
 
 		                                                      public ref struct MyRefStruct { }
@@ -872,7 +886,8 @@ public sealed partial class AutoMockingTests
 			.Because("the generator emits no compilable mock for these signatures without an analyzer diagnostic");
 		await That(result.Sources).ContainsKey("Mock.IPlain.g.cs");
 		await That(result.Sources.Keys).None().Satisfy(key =>
-			key.Contains("IPointer") || key.Contains("IFunctionPointer") || key.Contains("IRefStruct"));
+			key.Contains("IPointer") || key.Contains("IFunctionPointer") || key.Contains("IRefStruct") ||
+			key.Contains("ISpanByReference"));
 	}
 
 	[Test]

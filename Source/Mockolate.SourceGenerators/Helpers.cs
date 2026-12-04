@@ -387,6 +387,46 @@ internal static class Helpers
 		};
 
 	/// <summary>
+	///     Whether <paramref name="member" /> names a pointer or function pointer type in its signature (see
+	///     <see cref="UsesPointerType" />), or is an event whose delegate does, because raising it restates the
+	///     parameters of the delegate.
+	/// </summary>
+	/// <remarks>
+	///     Such a type can only be named in an unsafe context, which the generated code cannot open in a compilation
+	///     without <c>AllowUnsafeBlocks</c> (CS0227), and it cannot be a type argument of the setup types (CS0306). The
+	///     mock therefore leaves such a member alone, and a type that must implement one is not mockable.
+	///     <para />
+	///     Mirrored by <c>MockabilityAnalyzer.FindPointerType</c>; keep both in sync.
+	/// </remarks>
+	public static bool HasPointerInSignature(ISymbol member)
+		=> member switch
+		{
+			IMethodSymbol method => UsesPointerType(method.ReturnType) ||
+			                        method.Parameters.Any(p => UsesPointerType(p.Type)) ||
+			                        method.TypeParameters.Any(p => p.ConstraintTypes.Any(UsesPointerType)),
+			IPropertySymbol property => UsesPointerType(property.Type) ||
+			                            property.Parameters.Any(p => UsesPointerType(p.Type)),
+			IEventSymbol @event => UsesPointerType(@event.Type) ||
+			                       (@event.Type is INamedTypeSymbol { DelegateInvokeMethod: { } invoke, } &&
+			                        HasPointerInSignature(invoke)),
+			_ => false,
+		};
+
+	/// <summary>
+	///     Whether <paramref name="type" /> is a pointer or a function pointer or composes one, as an array element or
+	///     a type argument (<c>int*[]</c>, <c>List&lt;int*[]&gt;</c>).
+	/// </summary>
+	public static bool UsesPointerType(ITypeSymbol type)
+		=> type switch
+		{
+			IPointerTypeSymbol or IFunctionPointerTypeSymbol => true,
+			IArrayTypeSymbol array => UsesPointerType(array.ElementType),
+			INamedTypeSymbol named => named.TypeArguments.Any(UsesPointerType) ||
+			                          (named.ContainingType is { } containingType && UsesPointerType(containingType)),
+			_ => false,
+		};
+
+	/// <summary>
 	///     False when closing the containing type turns the constraints of a method type parameter into a
 	///     contradiction (see <see cref="ConstraintConflicts" />), so no mock can implement the method.
 	/// </summary>

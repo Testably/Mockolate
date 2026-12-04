@@ -957,6 +957,118 @@ public sealed partial class MockabilityAnalyzerRefStructTests
 			  """
 		);
 
+	[Test]
+	[Arguments("ref System.Span<int> Get();")]
+	[Arguments("ref readonly System.ReadOnlySpan<char> Get();")]
+	[Arguments("ref System.Span<T> Get<T>();")]
+	[Arguments("ref System.Span<int> Get(ref System.Span<int> span);")]
+	public async Task WhenMockingInterfaceReturningSpanByReference_ShouldBeFlagged(string method) => await Verifier
+		.VerifyAnalyzerAsync(
+			$$"""
+			  {{GeneratedPrefix("MyNamespace.ISpanSource")}}
+
+			  namespace MyNamespace
+			  {
+			  	public interface ISpanSource
+			  	{
+			  		{{method}}
+			  	}
+
+			  	public class MyClass
+			  	{
+			  		public void MyTest()
+			  		{
+			  			{|#0:ISpanSource|}.CreateMock();
+			  		}
+			  	}
+			  }
+			  """,
+			new DiagnosticResult("Mockolate0003", DiagnosticSeverity.Warning)
+				.WithLocation(0)
+				.WithArguments("MyNamespace.ISpanSource", "Get",
+					"methods returning a ref struct by reference are not supported")
+		);
+
+	[Test]
+	public async Task WhenMockingClassWithVirtualMethodReturningSpanByReference_ShouldBeFlagged() => await Verifier
+		.VerifyAnalyzerAsync(
+			$$"""
+			  {{GeneratedPrefix("MyNamespace.SpanPicker")}}
+
+			  namespace MyNamespace
+			  {
+			  	public class SpanPicker
+			  	{
+			  		public virtual ref System.Span<int> Pick(ref System.Span<int> span) => ref span;
+			  	}
+
+			  	public class MyClass
+			  	{
+			  		public void MyTest()
+			  		{
+			  			{|#0:SpanPicker|}.CreateMock();
+			  		}
+			  	}
+			  }
+			  """,
+			new DiagnosticResult("Mockolate0003", DiagnosticSeverity.Warning)
+				.WithLocation(0)
+				.WithArguments("MyNamespace.SpanPicker", "Pick",
+					"methods returning a ref struct by reference are not supported")
+		);
+
+	[Test]
+	public async Task WhenMockingDelegateReturningSpanByReference_ShouldBeFlagged() => await Verifier
+		.VerifyAnalyzerAsync(
+			$$"""
+			  {{GeneratedPrefix("MyNamespace.SpanFactoryDelegate")}}
+
+			  namespace MyNamespace
+			  {
+			  	public delegate ref System.Span<int> SpanFactoryDelegate();
+
+			  	public class MyClass
+			  	{
+			  		public void MyTest()
+			  		{
+			  			{|#0:SpanFactoryDelegate|}.CreateMock();
+			  		}
+			  	}
+			  }
+			  """,
+			new DiagnosticResult("Mockolate0003", DiagnosticSeverity.Warning)
+				.WithLocation(0)
+				.WithArguments("MyNamespace.SpanFactoryDelegate", "Invoke",
+					"methods returning a ref struct by reference are not supported")
+		);
+
+	[Test]
+	[Arguments("System.Span<int> Get();")]
+	[Arguments("ref int Get();")]
+	[Arguments("void Get(ref System.Span<int> span);")]
+	public async Task WhenMockingInterfaceWithSpanOrByReferenceReturn_ShouldNotBeFlagged(string method) => await Verifier
+		.VerifyAnalyzerAsync(
+			$$"""
+			  {{GeneratedPrefix("MyNamespace.ISpanSource")}}
+
+			  namespace MyNamespace
+			  {
+			  	public interface ISpanSource
+			  	{
+			  		{{method}}
+			  	}
+
+			  	public class MyClass
+			  	{
+			  		public void MyTest()
+			  		{
+			  			ISpanSource.CreateMock();
+			  		}
+			  	}
+			  }
+			  """
+		);
+
 	private static string GeneratedPrefix(string fullyQualifiedTypeName)
 	{
 		string simpleName = fullyQualifiedTypeName.Split('.')[^1];

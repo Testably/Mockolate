@@ -269,6 +269,7 @@ internal static partial class MockGeneratorHelpers
 
 	private static bool IsCompilableMockMember(ISymbol member)
 		=> !HasUsageDiagnostic(member) && !HasRefReadOnlyRefStructParameter(member) && !HasUnsupportedShape(member) &&
+		   !Helpers.HasPointerInSignature(member) &&
 		   (!member.IsAbstract || Helpers.HasSatisfiableConstraints(member)) &&
 		   GetSignatureTypes(member).All(type => !UsesUnusableType(type));
 
@@ -439,13 +440,15 @@ internal static partial class MockGeneratorHelpers
 
 	/// <summary>
 	///     Whether the generator emits no compilable mock for <paramref name="member" />: a property or indexer that
-	///     returns by reference (CS8152) or a method with a type parameter that allows ref structs (CS9244).
+	///     returns by reference (CS8152), a method with a type parameter that allows ref structs (CS9244) or a method
+	///     that returns a ref struct by reference, which only gets a stub that throws.
 	/// </summary>
 	private static bool HasUnsupportedShape(ISymbol member)
 		=> member switch
 		{
 			IPropertySymbol property => property.ReturnsByRef || property.ReturnsByRefReadonly,
-			IMethodSymbol method => method.TypeParameters.Any(typeParameter => typeParameter.AllowsRefLikeType),
+			IMethodSymbol method => method.TypeParameters.Any(typeParameter => typeParameter.AllowsRefLikeType) ||
+			                        method is { RefKind: not RefKind.None, ReturnType.IsRefLikeType: true, },
 			_ => false,
 		};
 

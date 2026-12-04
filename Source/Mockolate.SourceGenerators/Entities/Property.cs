@@ -45,7 +45,8 @@ internal record Property
 		                         Helpers.IsOverridableFrom(setterSymbol, sourceAssembly);
 		IsOverridableFromMock = getterOverridable && setterOverridable &&
 		                        Helpers.IsOverridableFrom(propertySymbol, sourceAssembly) &&
-		                        Helpers.HasAccessibleSignature(propertySymbol, sourceAssembly);
+		                        Helpers.HasAccessibleSignature(propertySymbol, sourceAssembly) &&
+		                        !Helpers.HasPointerInSignature(propertySymbol);
 
 		Getter = propertySymbol.GetMethod is { } getter && getterOverridable
 			? new Method(getter, alreadyDefinedMethods: null, sourceAssembly)

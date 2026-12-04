@@ -30,6 +30,12 @@ public static class Generator
 		string[] preprocessorSymbols, params Type[] assemblyTypes)
 		=> RunCore(sources, documentationMode, preprocessorSymbols, [], assemblyTypes);
 
+	/// <summary>
+	///     Runs the generator on a compilation that allows unsafe code (<c>AllowUnsafeBlocks</c>).
+	/// </summary>
+	public static GeneratorResult RunUnsafe([StringSyntax("c#-test")] string source)
+		=> RunCore([source,], DocumentationMode.Parse, [], [], [], allowUnsafe: true);
+
 	public static GeneratorResult RunWithReferences([StringSyntax("c#-test")] string source,
 		MetadataReference[] externalReferences, params Type[] assemblyTypes)
 		=> RunCore([source,], DocumentationMode.Parse, [], externalReferences, assemblyTypes);
@@ -61,7 +67,7 @@ public static class Generator
 	private static GeneratorResult RunCore(string[] sources, DocumentationMode documentationMode,
 		string[] preprocessorSymbols, MetadataReference[] externalReferences, Type[] assemblyTypes,
 		LanguageVersion languageVersion = LanguageVersion.CSharp14,
-		IReadOnlyDictionary<string, string>? globalOptions = null)
+		IReadOnlyDictionary<string, string>? globalOptions = null, bool allowUnsafe = false)
 	{
 		MockGenerator generator = new();
 		CSharpParseOptions parseOptions = new CSharpParseOptions(languageVersion, documentationMode)
@@ -74,7 +80,7 @@ public static class Generator
 			"TestAssembly",
 			syntaxTrees,
 			[..GetReferences(assemblyTypes), ..externalReferences,],
-			new CSharpCompilationOptions(OutputKind.ConsoleApplication));
+			new CSharpCompilationOptions(OutputKind.ConsoleApplication, allowUnsafe: allowUnsafe));
 
 		GeneratorDriver driver = CSharpGeneratorDriver.Create(
 			[generator.AsSourceGenerator(),],

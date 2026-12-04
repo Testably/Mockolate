@@ -137,7 +137,7 @@
 		<comment>The title of the code fix.</comment>
   </data>
 	<data name="Mockolate0002Description" xml:space="preserve">
-		<value>Types that are sealed, structs, records, enums, or in the global namespace cannot be mocked. Neither can types with a member that must be implemented but is not accessible from the current assembly, or whose type parameter has conflicting constraints.</value>
+		<value>Types that are sealed, structs, records, enums, or in the global namespace cannot be mocked. Neither can types with a member that must be implemented but is not accessible from the current assembly, or whose type parameter has conflicting constraints. Pointer types are not supported either: a type cannot be mocked when a member that must be implemented, the signature of the delegate, a type argument or every constructor that the mock could call uses one.</value>
 	</data>
 	<data name="Mockolate0002MessageFormat" xml:space="preserve">
 		<value>Type '{0}' cannot be mocked: {1}</value>
@@ -146,7 +146,7 @@
     <value>Mock arguments must be mockable</value>
   </data>
 	<data name="Mockolate0003Description" xml:space="preserve">
-		<value>Members that use a non-span ref struct in a value position - a method or delegate return, a property type, an indexer value - cannot be mocked, and neither can ref-struct parameters on delegate types. Ref-struct parameter mocking (including ref-struct-keyed indexers) is supported, but requires .NET 9 or later.</value>
+		<value>Members that use a non-span ref struct in a value position - a method or delegate return, a property type, an indexer value - cannot be mocked, and neither can methods that return a ref struct by reference or ref-struct parameters on delegate types. Ref-struct parameter mocking (including ref-struct-keyed indexers) is supported, but requires .NET 9 or later.</value>
 	</data>
 	<data name="Mockolate0003MessageFormat" xml:space="preserve">
 		<value>Type '{0}' has a member '{1}' that cannot be mocked: {2}</value>

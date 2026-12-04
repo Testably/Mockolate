@@ -1139,6 +1139,8 @@ public class MockGenerator : IIncrementalGenerator
 	internal static bool IsValidMockDeclaration(MockClass mockClass)
 		=> (mockClass.IsInterface || mockClass.Constructors is { Count: > 0, }) &&
 		   mockClass.AdditionalImplementations.All(x => x.IsInterface) &&
+		   // A delegate whose signature the mock cannot restate, as with a pointer type.
+		   mockClass.Delegate is not { IsOverridableFromMock: false, } &&
 		   mockClass.AllImplementations().All(x => !x.HasInaccessibleRequiredMember);
 }
 

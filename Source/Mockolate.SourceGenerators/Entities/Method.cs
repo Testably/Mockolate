@@ -15,6 +15,7 @@ internal record Method
 		UseOverride = methodSymbol.IsVirtual || methodSymbol.IsAbstract;
 		IsOverridableFromMock = Helpers.IsOverridableFrom(methodSymbol, sourceAssembly) &&
 		                        Helpers.HasAccessibleSignature(methodSymbol, sourceAssembly) &&
+		                        !Helpers.HasPointerInSignature(methodSymbol) &&
 		                        Helpers.HasSatisfiableConstraints(methodSymbol);
 		IsAbstract = methodSymbol.IsAbstract;
 		IsStatic = methodSymbol.IsStatic;
@@ -84,6 +85,21 @@ internal record Method
 	/// </remarks>
 	public bool IsDelegateWithUnsupportedRefStructParameter
 		=> IsDelegateInvoke && Parameters.Any(parameter => parameter.NeedsRefStructPipeline());
+
+	/// <summary>
+	///     Whether the method returns a ref struct by reference. A ref struct only lives on the stack, so the mock has no
+	///     location that outlives the call to return a reference to (a field fails with CS8345, a type argument with
+	///     CS9244). That also holds for <c>Span&lt;T&gt;</c> and <c>ReadOnlySpan&lt;T&gt;</c>, whose wrappers only carry
+	///     a value.
+	/// </summary>
+	public bool ReturnsRefStructByReference => (IsRefReturn || IsRefReadonlyReturn) && ReturnType.IsRefStruct;
+
+	/// <summary>
+	///     Whether the return leaves the method without a setup and verify surface, so that its body is a
+	///     <c>NotSupportedException</c> stub or a passthrough: a non-span ref struct (see
+	///     <c>Helpers.NeedsRefStructPipeline</c>) or any ref struct returned by reference.
+	/// </summary>
+	public bool HasUnsupportedRefStructReturn => ReturnType.NeedsRefStructPipeline() || ReturnsRefStructByReference;
 
 	public bool IsProtected => Accessibility is Accessibility.Protected or Accessibility.ProtectedOrInternal
 		or Accessibility.ProtectedAndInternal;

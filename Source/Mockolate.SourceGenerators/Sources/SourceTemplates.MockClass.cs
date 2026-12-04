@@ -2812,11 +2812,11 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		};
 		// The shapes that degrade to a NotSupportedException stub below never touch the storage, and
 		// declaring it would break the whole mock over a member that is already given up on: a field
-		// of a non-span ref-struct type does not compile (CS8345). The `allows ref struct` clause
+		// of a ref-struct type does not compile (CS8345), also for a span. The `allows ref struct` clause
 		// guards the same hole (CS9244) and cannot be reached today only because such a method's
 		// verify surface is emitted unguarded and fails first.
 		bool hasRefReturnStorage = (method.IsRefReturn || method.IsRefReadonlyReturn) &&
-		                           !method.ReturnType.NeedsRefStructPipeline() &&
+		                           !method.HasUnsupportedRefStructReturn &&
 		                           !method.HasUnsupportedAllowsRefStructTypeParameter;
 		// A field of the mock class cannot name a type parameter of the method (CS0246), so such a return
 		// type gets a nested class that is generic in the stored type instead.
@@ -2960,7 +2960,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		// setup surface on any target (see Helpers.NeedsRefStructPipeline), so routing such a method into
 		// the ref-struct pipeline would trade a working stub for that pipeline's pre-.NET 9 #error and
 		// break the whole compilation over a member that can never be supported anyway.
-		if (method.ReturnType.NeedsRefStructPipeline())
+		if (method.HasUnsupportedRefStructReturn)
 		{
 			AppendUnsupportedRefStructReturnBody(sb, method, mockRegistry, className, isClassInterface,
 				explicitInterfaceImplementation);
@@ -3854,7 +3854,16 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			.Append("'.\");").AppendLine();
 
 	/// <summary>
-	///     Emits the body of a method whose non-span ref-struct return leaves it without a setup surface.
+	///     The reason a method with an unsupported ref-struct return throws, in the wording of the analyzer.
+	/// </summary>
+	private static string GetUnsupportedRefStructReturnReason(Method method)
+		=> method.ReturnType.NeedsRefStructPipeline()
+			? "methods returning a non-span ref struct are not supported"
+			: "methods returning a ref struct by reference are not supported";
+
+	/// <summary>
+	///     Emits the body of a method whose ref-struct return leaves it without a setup surface (see
+	///     <see cref="Method.HasUnsupportedRefStructReturn" />).
 	///     A virtual class method still has a real implementation behind it, so it forwards to the wrapped
 	///     instance or to <see langword="base" /> rather than breaking a member that would otherwise work. Interface,
 	///     abstract, static and <see langword="ref" />-returning methods have nothing to forward to and throw.
@@ -3869,7 +3878,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 	private static void AppendUnsupportedRefStructReturnBody(StringBuilder sb, Method method, string mockRegistry,
 		string className, bool isClassInterface, bool explicitInterfaceImplementation)
 	{
-		const string reason = "methods returning a non-span ref struct are not supported";
+		string reason = GetUnsupportedRefStructReturnReason(method);
 		if (isClassInterface || method.IsAbstract || method.IsStatic || method.IsRefReturn ||
 		    method.IsRefReadonlyReturn)
 		{
@@ -4472,7 +4481,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 	private static bool HasEmptyParamsOverload(Class @class, Method method, bool hasOverloadResolutionPriority)
 	{
 		if (!TryGetPerElementParamsParameter(method) ||
-		    method.HasUnsupportedAllowsRefStructTypeParameter || method.ReturnType.NeedsRefStructPipeline())
+		    method.HasUnsupportedAllowsRefStructTypeParameter || method.HasUnsupportedRefStructReturn)
 		{
 			return false;
 		}
@@ -4950,7 +4959,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		// delegate (which has no ref-struct pipeline to route into) each make the override body a
 		// NotSupportedException stub, so no setup is needed.
 		if (method.HasUnsupportedAllowsRefStructTypeParameter ||
-		    method.ReturnType.NeedsRefStructPipeline() ||
+		    method.HasUnsupportedRefStructReturn ||
 		    method.IsDelegateWithUnsupportedRefStructParameter)
 		{
 			return;
@@ -5360,7 +5369,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		// parameter have no setup interface declaration (see AppendMethodSetupDefinition), so no
 		// explicit implementation is emitted either.
 		if (method.HasUnsupportedAllowsRefStructTypeParameter ||
-		    method.ReturnType.NeedsRefStructPipeline() ||
+		    method.HasUnsupportedRefStructReturn ||
 		    method.IsDelegateWithUnsupportedRefStructParameter)
 		{
 			return;
@@ -6877,7 +6886,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		// NotSupportedException stub (or, for a virtual class method, a passthrough to base), so the
 		// call never reaches interaction recording and the surface could only ever report zero.
 		// Matches the property/indexer carve-out.
-		if (method.Parameters.Any(p => p.NeedsRefStructPipeline()) || method.ReturnType.NeedsRefStructPipeline())
+		if (method.Parameters.Any(p => p.NeedsRefStructPipeline()) || method.HasUnsupportedRefStructReturn)
 		{
 			return;
 		}
@@ -7216,7 +7225,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 #pragma warning restore S107
 	{
 		// Mirror the AppendMethodVerifyDefinition short-circuit for ref-struct signatures.
-		if (method.Parameters.Any(p => p.NeedsRefStructPipeline()) || method.ReturnType.NeedsRefStructPipeline())
+		if (method.Parameters.Any(p => p.NeedsRefStructPipeline()) || method.HasUnsupportedRefStructReturn)
 		{
 			return;
 		}
@@ -7788,7 +7797,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			return false;
 		}
 
-		if (method.ReturnType.NeedsRefStructPipeline())
+		if (method.HasUnsupportedRefStructReturn)
 		{
 			return false;
 		}

@@ -547,13 +547,13 @@ internal static partial class SourceTemplates
 	private static void AppendMockDelegateInvokeBody(StringBuilder sb, Method delegateMethod,
 		string mockRegistryName, MemberIdTable memberIds, string memberIdPrefix, AutoMockingOptions? autoMocking)
 	{
-		// A non-span ref-struct return cannot parameterize ReturnMethodSetup<TReturn>, and a ref-struct
-		// parameter cannot parameterize VoidMethodSetup<T>. Either way the delegate gets no setup or
+		// A non-span ref-struct return cannot parameterize ReturnMethodSetup<TReturn>, a ref struct returned by
+		// reference has no location to return a reference to, and a ref-struct
+		// parameter cannot parameterize VoidMethodSetup<T>. In each case the delegate gets no setup or
 		// verify surface (AppendMethodSetupDefinition skips it) and Invoke throws.
-		if (delegateMethod.ReturnType.NeedsRefStructPipeline())
+		if (delegateMethod.HasUnsupportedRefStructReturn)
 		{
-			AppendUnsupportedMethodThrow(sb, delegateMethod,
-				"methods returning a non-span ref struct are not supported");
+			AppendUnsupportedMethodThrow(sb, delegateMethod, GetUnsupportedRefStructReturnReason(delegateMethod));
 			return;
 		}
 
@@ -710,10 +710,10 @@ internal static partial class SourceTemplates
 
 	/// <remarks>
 	///     The shapes that degrade to a <see cref="NotSupportedException" /> stub never touch the storage, and a field
-	///     of a non-span ref-struct type does not compile (CS8345).
+	///     of a ref-struct type does not compile (CS8345).
 	/// </remarks>
 	private static bool HasRefReturnStorage(Method delegateMethod)
 		=> (delegateMethod.IsRefReturn || delegateMethod.IsRefReadonlyReturn) &&
-		   !delegateMethod.ReturnType.NeedsRefStructPipeline() &&
+		   !delegateMethod.HasUnsupportedRefStructReturn &&
 		   !delegateMethod.IsDelegateWithUnsupportedRefStructParameter;
 }

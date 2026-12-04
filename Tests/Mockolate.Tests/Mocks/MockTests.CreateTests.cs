@@ -848,6 +848,21 @@ public sealed partial class MockTests
 		}
 
 		[Test]
+		public async Task RefStructRefReturns_CanBeCreated()
+		{
+#pragma warning disable Mockolate0003 // Ref-struct usage is not supported on this compilation
+			IRefStructRefReturns sut1 = IRefStructRefReturns.CreateMock();
+			RefStructRefReturnsBase sut2 = RefStructRefReturnsBase.CreateMock();
+			RefStructRefReturnDelegate sut3 = RefStructRefReturnDelegate.CreateMock();
+			RefStructRefReturnDelegate<string> sut4 = RefStructRefReturnDelegate<string>.CreateMock();
+#pragma warning restore Mockolate0003
+			await That(sut1).IsNotNull();
+			await That(sut2).IsNotNull();
+			await That(sut3).IsNotNull();
+			await That(sut4).IsNotNull();
+		}
+
+		[Test]
 		public async Task StaticAbstractMembers_CanBeCreated()
 		{
 			IStaticAbstractMembers sut = IStaticAbstractMembers.CreateMock();

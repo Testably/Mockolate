@@ -203,7 +203,7 @@ internal static partial class SourceTemplates
 		=> method is { GenericParameters.Count: > 0, IsStatic: false, } &&
 		   method.Parameters.All(parameter
 			   => parameter is { RefKind: RefKind.None, IsParams: false, Type.IsRefStruct: false, }) &&
-		   !method.HasUnsupportedAllowsRefStructTypeParameter && !method.ReturnType.NeedsRefStructPipeline();
+		   !method.HasUnsupportedAllowsRefStructTypeParameter && !method.HasUnsupportedRefStructReturn;
 
 	private static string[] GetGenericFacadeParameterTypes(Method method)
 		=> method.Parameters

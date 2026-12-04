@@ -568,6 +568,33 @@ public sealed partial class MockDataSourceAnalyzerTests
 		);
 
 	[Test]
+	public async Task WhenMockCannotImplementAMemberWithAPointerTypeOrARefStructReturnedByReference_ShouldBeFlagged()
+		=> await Verifier
+			.VerifyAnalyzerAsync(
+				$$"""
+				  namespace MyCode
+				  {
+				      public interface ISpanByReference { ref System.Span<int> Get(); }
+				      public unsafe delegate void PointerHandler(int* value);
+				      public abstract class WithPointerEvent { public virtual event PointerHandler? Changed { add { } remove { } } }
+				      public interface IPointerHandlerUser { PointerHandler Get(); }
+
+				      public class Tests
+				      {
+				          [Data]
+				          public void Test(ISpanByReference {|#0:a|}, WithPointerEvent {|#1:b|}, IPointerHandlerUser c) { }
+				      }
+
+				      {{DataAttribute}}
+				  }
+				  """,
+				Verifier.Diagnostic(MockDataSourceAnalyzer.UnsupportedParameterRule).WithLocation(0)
+					.WithArguments("a", "MyCode.ISpanByReference", "its mock cannot implement the member 'MyCode.ISpanByReference.Get()'"),
+				Verifier.Diagnostic(MockDataSourceAnalyzer.UnsupportedParameterRule).WithLocation(1)
+					.WithArguments("b", "MyCode.WithPointerEvent", "its mock cannot implement the member 'MyCode.WithPointerEvent.Changed'")
+			);
+
+	[Test]
 	public async Task WhenTypeArgumentOrArrayElementIsUnusable_ShouldBeFlagged() => await Verifier
 		.VerifyAnalyzerAsync(
 			$$"""

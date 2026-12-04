@@ -993,9 +993,11 @@ isEnabledByDefault: true,
 			   IPropertySymbol property => property.ReturnsByRef || property.ReturnsByRefReadonly ||
 			                               property.Parameters.Any(IsRefReadOnlyRefStruct),
 			   IMethodSymbol method => method.TypeParameters.Any(typeParameter => typeParameter.AllowsRefLikeType) ||
-			                           method.Parameters.Any(IsRefReadOnlyRefStruct),
+			                           method.Parameters.Any(IsRefReadOnlyRefStruct) ||
+			                           method is { RefKind: not RefKind.None, ReturnType.IsRefLikeType: true, },
 			   _ => false,
 		   } ||
+		   MockabilityAnalyzer.FindPointerType(member) is not null ||
 		   GetSignatureTypes(member).Any(ConstructorRules.UsesUnusableType);
 
 	private static bool IsRefReadOnlyRefStruct(IParameterSymbol parameter)

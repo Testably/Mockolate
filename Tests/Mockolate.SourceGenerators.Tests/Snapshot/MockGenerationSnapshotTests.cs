@@ -603,6 +603,16 @@ public sealed partial class MockGenerationSnapshotTests
             [],
             Snapshot: true),
         new(
+            "RefStructRefReturns_CanBeCreated",
+            ["RefStructRefReturns.cs",],
+            """
+            IRefStructRefReturns sut1 = IRefStructRefReturns.CreateMock();
+            RefStructRefReturnsBase sut2 = RefStructRefReturnsBase.CreateMock();
+            RefStructRefReturnDelegate sut3 = RefStructRefReturnDelegate.CreateMock();
+            RefStructRefReturnDelegate<string> sut4 = RefStructRefReturnDelegate<string>.CreateMock();
+            """,
+            []),
+        new(
             "StaticAbstractMembers_CanBeCreated",
             ["IStaticAbstractMembers.cs",],
             """
