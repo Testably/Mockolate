@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using Mockolate.Internals;
 using Mockolate.Parameters;
 
 namespace Mockolate;
@@ -56,10 +57,13 @@ public partial class It
 #if !DEBUG
 	[System.Diagnostics.DebuggerNonUserCode]
 #endif
-	internal abstract class TypedMatch<T> : IParameterWithCallback<T>, IParameterMatch<T>
+	internal abstract class TypedMatch<T> : IParameterWithCallback<T>, IParameterMatch<T>, ITypedParameter
 	{
 		private List<Action<T>>? _callbacks;
 		private bool _isShared;
+
+		/// <inheritdoc cref="ITypedParameter.ParameterType" />
+		Type ITypedParameter.ParameterType => typeof(T);
 
 		/// <param name="isShared">
 		///     Whether the instance is a cached singleton that callbacks are never added to; <c>Do</c> adds them to a copy

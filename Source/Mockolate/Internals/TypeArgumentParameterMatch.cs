@@ -72,8 +72,8 @@ public sealed class TypeArgumentParameterMatch : IParameterMatch<object?>
 
 	/// <summary>
 	///     Creates the matcher from a <paramref name="parameter" /> whose type is the type argument of the
-	///     <see cref="IParameter{T}" /> it implements, or <see langword="object" /> when it implements none or several,
-	///     or from <see langword="null" />, which matches a <see langword="null" /> argument of any type argument.
+	///     <see cref="IParameter{T}" /> that a built-in matcher implements, or <see langword="object" /> for any other
+	///     matcher, or from <see langword="null" />, which matches a <see langword="null" /> argument of any type argument.
 	/// </summary>
 	/// <param name="parameter">The matcher, or <see langword="null" />.</param>
 	/// <param name="dependency">How the type of the parameter depends on a type argument in a recorded call.</param>
@@ -137,46 +137,22 @@ public sealed class TypeArgumentParameterMatch : IParameterMatch<object?>
 
 	/// <summary>
 	///     Whether <paramref name="baseType" /> is <paramref name="type" />, one of its base types or one of its
-	///     interfaces, without a variant conversion, so that the type arguments of <paramref name="baseType" /> follow
-	///     from <paramref name="type" />.
+	///     interfaces, so that the type arguments of <paramref name="baseType" /> follow from <paramref name="type" />.
 	/// </summary>
+	/// <remarks>
+	///     Listing the interfaces of <paramref name="type" /> is not trim-safe, so a variant conversion also counts: a
+	///     matcher of <c>Ping : IRequest&lt;string&gt;</c> also matches the calls with <c>IRequest&lt;object&gt;</c> of a
+	///     covariant <c>IRequest&lt;out T&gt;</c>.
+	/// </remarks>
 	private static bool IsBaseTypeOrInterface(Type baseType, Type type)
-	{
-		if (baseType.IsInterface)
-		{
-			return Array.IndexOf(type.GetInterfaces(), baseType) >= 0;
-		}
+		=> baseType.IsAssignableFrom(type);
 
-		for (Type? current = type; current is not null; current = current.BaseType)
-		{
-			if (current == baseType)
-			{
-				return true;
-			}
-		}
-
-		return false;
-	}
-
+	/// <summary>
+	///     The type argument of the <see cref="IParameter{T}" /> that a built-in matcher implements, or
+	///     <see langword="object" /> for any other matcher, as finding it would need reflection that is not trim-safe.
+	/// </summary>
 	private static Type GetMatcherType(IParameter parameter)
-	{
-		Type? matcherType = null;
-		foreach (Type @interface in parameter.GetType().GetInterfaces())
-		{
-			if (@interface.IsGenericType && @interface.GetGenericTypeDefinition() == typeof(IParameter<>))
-			{
-				Type typeArgument = @interface.GetGenericArguments()[0];
-				if (matcherType is not null && matcherType != typeArgument)
-				{
-					return typeof(object);
-				}
-
-				matcherType = typeArgument;
-			}
-		}
-
-		return matcherType ?? typeof(object);
-	}
+		=> parameter is ITypedParameter typedParameter ? typedParameter.ParameterType : typeof(object);
 
 	/// <summary>
 	///     The result of the last check of a parameter type, as a matcher mostly sees calls of the same type arguments.

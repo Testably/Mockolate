@@ -166,7 +166,7 @@ public sealed partial class GenericMethodAnyTypeArgumentTests
 		}
 
 		[Test]
-		public async Task WithAParameterThatPartlyDependsOnATypeArgument_ShouldNotMatchAnotherTypeArgumentThroughVariance()
+		public async Task WithAParameterThatPartlyDependsOnATypeArgument_ShouldAlsoMatchAnotherTypeArgumentThroughVariance()
 		{
 			IGenericMethodAnyTypeArgument sut = IGenericMethodAnyTypeArgument.CreateMock();
 			int count = 0;
@@ -176,10 +176,10 @@ public sealed partial class GenericMethodAnyTypeArgumentTests
 			sut.Enumerated<object>(new List<string> { "b", });
 			sut.Enumerated(new[] { "c", });
 
-			await That(count).IsEqualTo(1)
-				.Because("List<string> implements IEnumerable<string>, not IEnumerable<object>, and the array is no List<string>");
-			await That(sut.Mock.VerifyGeneric.Enumerated(It.IsAny<List<string>>())).Once();
-			await That(sut.Mock.VerifyGeneric.Enumerated(It.IsAny<IEnumerable<string>>())).Twice();
+			await That(count).IsEqualTo(2)
+				.Because("List<string> also converts to IEnumerable<object> through variance, and the array is no List<string>");
+			await That(sut.Mock.VerifyGeneric.Enumerated(It.IsAny<List<string>>())).Twice();
+			await That(sut.Mock.VerifyGeneric.Enumerated(It.IsAny<IEnumerable<string>>())).Exactly(3);
 			await That(sut.Mock.VerifyGeneric.Enumerated(It.IsAny<IEnumerable<object>>())).Exactly(3)
 				.Because("IEnumerable<string> converts to IEnumerable<object>");
 			await That(sut.Mock.VerifyGeneric.Enumerated(It.IsAny<string[]>())).Once();
