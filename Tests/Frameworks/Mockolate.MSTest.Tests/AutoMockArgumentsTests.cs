@@ -178,6 +178,15 @@ public sealed partial class AutoMockArgumentsTests
 		=> await That(value.Id).IsEqualTo(42);
 
 	[TestMethod]
+	[AutoMockArguments]
+	public async Task DefaultBehavior_WithValueForAnInterface_ShouldPassItInsteadOfAMock(WrappingStation sut,
+		IChocolateWrapper wrapper)
+	{
+		await That(wrapper).Is<FakeChocolateWrapper>();
+		await That(sut.Wrapper).IsSameAs(wrapper);
+	}
+
+	[TestMethod]
 	[AutoMockArguments("Hello {0}", 4L)]
 	public async Task DisplayName_ShouldContainTheGivenArguments(string text, long amount, IOrderRepository repository)
 		=> await That(TestContext.TestDisplayName)

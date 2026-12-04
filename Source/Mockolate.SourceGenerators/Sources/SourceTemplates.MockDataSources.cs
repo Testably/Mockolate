@@ -93,7 +93,17 @@ internal static partial class SourceTemplates
 		{
 			sb.Append("\t\t\tif (type == typeof(").Append(classArray[i].ClassFullName).Append("))").AppendLine();
 			sb.Append("\t\t\t{").AppendLine();
-			sb.Append("\t\t\t\tvalue = Create").Append(i).Append("(behavior, resolve, null);").AppendLine();
+			if (classArray[i].IsAbstract)
+			{
+				// A value from the default values of the behavior wins over the mock, as it does for a dependency.
+				sb.Append("\t\t\t\tvalue = global::Mockolate.Internals.MockDataSource.GetParameterValue(behavior ?? global::Mockolate.MockBehavior.Default, _ => Create")
+					.Append(i).Append("(behavior, resolve, null));").AppendLine();
+			}
+			else
+			{
+				sb.Append("\t\t\t\tvalue = Create").Append(i).Append("(behavior, resolve, null);").AppendLine();
+			}
+
 			sb.Append("\t\t\t\treturn true;").AppendLine();
 			sb.Append("\t\t\t}").AppendLine();
 			sb.AppendLine();
@@ -103,8 +113,9 @@ internal static partial class SourceTemplates
 		{
 			sb.Append("\t\t\tif (type == typeof(").Append(mockedType).Append("))").AppendLine();
 			sb.Append("\t\t\t{").AppendLine();
-			sb.Append("\t\t\t\tvalue = ").Append(mockedType)
-				.Append(".CreateMock(behavior ?? global::Mockolate.MockBehavior.Default);").AppendLine();
+			// A value from the default values of the behavior wins over the mock, as it does for a dependency.
+			sb.Append("\t\t\t\tvalue = global::Mockolate.Internals.MockDataSource.GetParameterValue(behavior ?? global::Mockolate.MockBehavior.Default, static mockolateBehavior => ")
+				.Append(mockedType).Append(".CreateMock(mockolateBehavior));").AppendLine();
 			sb.Append("\t\t\t\treturn true;").AppendLine();
 			sb.Append("\t\t\t}").AppendLine();
 			sb.AppendLine();
@@ -114,7 +125,7 @@ internal static partial class SourceTemplates
 		{
 			sb.Append("\t\t\tif (type == typeof(").Append(valueOrMockType).Append("))").AppendLine();
 			sb.Append("\t\t\t{").AppendLine();
-			sb.Append("\t\t\t\tvalue = ").Append(TryCreateValue(valueOrMockType, "createdValue")).Append(" ? createdValue : ")
+			sb.Append("\t\t\t\tvalue = ").Append(TryCreateValue(valueOrMockType, "createdValue", isParameter: true)).Append(" ? createdValue : ")
 				.Append(valueOrMockType).Append(".CreateMock(behavior ?? global::Mockolate.MockBehavior.Default);")
 				.AppendLine();
 			sb.Append("\t\t\t\treturn true;").AppendLine();
@@ -126,7 +137,7 @@ internal static partial class SourceTemplates
 		{
 			sb.Append("\t\t\tif (type == typeof(").Append(valueType).Append("))").AppendLine();
 			sb.Append("\t\t\t{").AppendLine();
-			sb.Append("\t\t\t\tbool created = ").Append(TryCreateValue(valueType, "createdValue")).Append(';').AppendLine();
+			sb.Append("\t\t\t\tbool created = ").Append(TryCreateValue(valueType, "createdValue", isParameter: true)).Append(';').AppendLine();
 			sb.Append("\t\t\t\tvalue = createdValue;").AppendLine();
 			sb.Append("\t\t\t\treturn created;").AppendLine();
 			sb.Append("\t\t\t}").AppendLine();
@@ -190,15 +201,12 @@ internal static partial class SourceTemplates
 		sb.AppendLine();
 		// The typed overloads of Generate return an empty collection without asking the generator, so a configured
 		// value is looked up first. The typed default only runs without one, so that a configured factory is called once.
-		sb.Append("\t\tprivate static bool IsValue<T>(global::Mockolate.MockBehavior behavior, global::System.Func<global::Mockolate.MockBehavior, T> typedDefault, out T result)").AppendLine();
+		// A test parameter asks as one, so that an [AsDefault] parameter is not the value of another test parameter.
+		sb.Append("\t\tprivate static bool IsValue<T>(global::Mockolate.MockBehavior behavior, bool isParameter, global::System.Func<global::Mockolate.MockBehavior, T> typedDefault, out T result)").AppendLine();
 		sb.Append("\t\t{").AppendLine();
-		sb.Append("\t\t\tif (behavior.DefaultValue.GenerateValue(typeof(T)) is T configured)").AppendLine();
-		sb.Append("\t\t\t{").AppendLine();
-		sb.Append("\t\t\t\tresult = configured;").AppendLine();
-		sb.Append("\t\t\t\treturn true;").AppendLine();
-		sb.Append("\t\t\t}").AppendLine();
-		sb.AppendLine();
-		sb.Append("\t\t\tresult = typedDefault(behavior);").AppendLine();
+		sb.Append("\t\t\tresult = isParameter").AppendLine();
+		sb.Append("\t\t\t\t? global::Mockolate.Internals.MockDataSource.GetParameterValue(behavior, typedDefault)").AppendLine();
+		sb.Append("\t\t\t\t: global::Mockolate.Internals.ConstructorDefaultValue.Get(behavior, typedDefault);").AppendLine();
 		sb.Append("\t\t\treturn result is not null || typeof(T).IsValueType;").AppendLine();
 		sb.Append("\t\t}").AppendLine();
 		sb.AppendLine();
@@ -263,11 +271,14 @@ internal static partial class SourceTemplates
 			string lastResort = parameter.IsMockedLast
 				? $"{parameter.TypeFullName}.CreateMock(behavior ?? global::Mockolate.MockBehavior.Default)"
 				: $"throw new global::Mockolate.Exceptions.MockException(\"There is no argument for the constructor parameter '{parameter.Name}' of {className}.\")";
-			return FormattableString.Invariant($"{TryCreateValue(parameter.TypeFullName, FormattableString.Invariant($"d{index}"))} ? d{index} : {lastResort}");
+			return FormattableString.Invariant($"{TryCreateValue(parameter.TypeFullName, FormattableString.Invariant($"d{index}"), isParameter: false)} ? d{index} : {lastResort}");
 		}
 
-		static string TryCreateValue(string type, string variable)
-			=> $"IsValue(behavior ?? global::Mockolate.MockBehavior.Default, static mockolateBehavior => mockolateBehavior.DefaultValue.Generate(default({type})!), out {type} {variable})";
+		// A test parameter also asks the typed Generate overload as one, which asks the generator again.
+		static string TryCreateValue(string type, string variable, bool isParameter)
+			=> isParameter
+				? $"IsValue(behavior ?? global::Mockolate.MockBehavior.Default, true, static mockolateBehavior => mockolateBehavior.DefaultValue.Generate(default({type})!, parameters: global::Mockolate.Internals.MockDataSource.ParameterRequest), out {type} {variable})"
+				: $"IsValue(behavior ?? global::Mockolate.MockBehavior.Default, false, static mockolateBehavior => mockolateBehavior.DefaultValue.Generate(default({type})!), out {type} {variable})";
 	}
 
 	/// <summary>

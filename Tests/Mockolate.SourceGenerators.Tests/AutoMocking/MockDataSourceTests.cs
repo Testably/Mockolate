@@ -236,7 +236,7 @@ public sealed partial class MockDataSourceTests
 
 		await That(result.Diagnostics).IsEmpty();
 		await That(result.Sources["MockDataSources.g.cs"])
-			.Contains("value = global::MyCode.IDep.CreateMock(").And
+			.Contains("static mockolateBehavior => global::MyCode.IDep.CreateMock(mockolateBehavior)").And
 			.Contains("out global::MyCode.AbstractRecord createdValue").And
 			.Contains("out global::MyCode.Generic<int> createdValue").And
 			.Contains("out global::MyCode.Ambiguous createdValue").And
@@ -363,7 +363,7 @@ public sealed partial class MockDataSourceTests
 
 		await That(result.Diagnostics).IsEmpty();
 		await That(result.Sources["MockDataSources.g.cs"])
-			.Contains("\"name\", \"MyCode.Svc\") : IsValue(behavior ?? global::Mockolate.MockBehavior.Default, static mockolateBehavior => mockolateBehavior.DefaultValue.Generate(default(string)!), out string d0) ? d0 : throw new global::Mockolate.Exceptions.MockException(");
+			.Contains("\"name\", \"MyCode.Svc\") : IsValue(behavior ?? global::Mockolate.MockBehavior.Default, false, static mockolateBehavior => mockolateBehavior.DefaultValue.Generate(default(string)!), out string d0) ? d0 : throw new global::Mockolate.Exceptions.MockException(");
 	}
 
 	[Test]

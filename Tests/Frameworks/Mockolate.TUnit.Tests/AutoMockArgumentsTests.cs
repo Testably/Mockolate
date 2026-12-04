@@ -276,6 +276,16 @@ public sealed partial class AutoMockArgumentsTests
 
 	[Test]
 	[AutoMockArguments]
+	public async Task AsDefault_ShouldNotBeTheValueOfAnotherTestParameterOfItsType(
+		[AsDefault(typeof(IOrderRepository))] InMemoryOrderStore store, IOrderRepository repository,
+		[AsDefault(typeof(IServiceProvider))] FakeServiceProvider provider, IServiceProvider otherProvider)
+	{
+		await That(repository).IsNotSameAs(store);
+		await That(otherProvider).IsNotSameAs(provider);
+	}
+
+	[Test]
+	[AutoMockArguments]
 	public async Task WithoutAsDefault_ShouldNotReturnTheParameter(IWarehouse warehouse, IOrderRepository repository)
 		=> await That(warehouse.Repository).IsNotSameAs(repository);
 
@@ -611,5 +621,11 @@ public sealed partial class AutoMockArgumentsTests
 		await That(source.Mock.Verify.Withdraw(10m)).Once();
 		await That(target.Mock.Verify.Deposit(10m)).Once();
 		await That(other.Mock.Verify.Withdraw(10m)).Never();
+	}
+
+	public sealed class FakeServiceProvider : IServiceProvider
+	{
+		public object? GetService(Type serviceType)
+			=> null;
 	}
 }

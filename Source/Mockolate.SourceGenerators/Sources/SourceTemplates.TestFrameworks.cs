@@ -857,14 +857,15 @@ internal static partial class SourceTemplates
 
 		                              		/// <summary>
 		                              		///     The parameter is created on the first request. While it is being created, the previous default values
-		                              		///     apply, so that its own creation does not recurse.
+		                              		///     apply, so that its own creation does not recurse. They also apply to the value of another test parameter,
+		                              		///     which gets its own instance.
 		                              		/// </summary>
 		                              		private void UseAsDefault(int index, global::System.Type type)
 		                              		{
 		                              			global::Mockolate.MockBehavior previous = _behavior ?? global::Mockolate.MockBehavior.Default;
 		                              			_behavior = previous.WithDefaultValueFor(new global::Mockolate.DefaultValueFactory(
 		                              				candidate => candidate == type,
-		                              				(_, parameters) => _states[index] == 1
+		                              				(_, parameters) => _states[index] == 1 || global::Mockolate.Internals.MockDataSource.IsParameterRequest(parameters)
 		                              					? previous.DefaultValue.GenerateValue(type, parameters)
 		                              					: GetOrCreate(index)));
 		                              		}
@@ -898,12 +899,31 @@ internal static partial class SourceTemplates
 		                              				         resolve, out created))
 		                              			{
 		                              				throw new global::Mockolate.Exceptions.MockException(
-		                              					$"Mockolate cannot create the parameter '{_names[index]}' of type '{_types[index]}'. Pass it as an argument, or register a default value for its type through AutoMockArgumentsAttribute.DefaultBehavior.");
+		                              					$"Mockolate cannot create the parameter '{_names[index]}' of type '{_types[index]}'. Pass it as an argument, or register a default value for its type through AutoMockArgumentsAttribute.DefaultBehavior.{GetAsDefaultHint(index)}");
 		                              			}
 
 		                              			_values[index] = created;
 		                              			_states[index] = 2;
 		                              			return created;
+		                              		}
+
+		                              		/// <summary>
+		                              		///     Explains that an [AsDefault] parameter for the type of the parameter at the <paramref name="index" /> is
+		                              		///     not its value.
+		                              		/// </summary>
+		                              		private string GetAsDefaultHint(int index)
+		                              		{
+		                              			global::System.Type type = _types[index];
+		                              			for (int other = 0; other < _types.Length; other++)
+		                              			{
+		                              				if (other != index && _asDefaultTypes[other] is { } otherTypes &&
+		                              				    (_types[other] == type || global::System.Array.IndexOf(otherTypes, type) >= 0))
+		                              				{
+		                              					return $" The [AsDefault] parameter '{_names[other]}' is only used for mocks and constructor parameters, not for other test parameters.";
+		                              				}
+		                              			}
+
+		                              			return "";
 		                              		}
 
 		                              		// Given arguments are not shared: a value like 4 would otherwise reach every int of every class under test.

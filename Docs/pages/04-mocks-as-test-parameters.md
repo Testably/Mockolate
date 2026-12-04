@@ -69,12 +69,42 @@ The [framework notes](#framework-notes) list the other differences between the f
 
 ## What each parameter gets
 
-- An interface, delegate or abstract class gets a **mock**.
+- An interface, delegate or abstract class gets a **mock**, unless the [behavior](#choose-the-mock-behavior) has a [default value](#use-a-registered-default-value) for its type.
 - A class gets a **mock that calls the real class**. It behaves like the real class, and you can still set up its virtual members, e.g. `sut.Mock.Setup.GetPrice().Returns(1m)` for a virtual `GetPrice` method.
 - A sealed class or a record gets a **real instance**.
 - Any other type, such as `string` or `int`, gets a [default value](03-create-mocks.md#default-values).
 
 Each parameter is created once per test case. The [Mockolate0010](10-analyzers.md#mockolate0010) analyzer reports a parameter that Mockolate cannot create, such as `IChocolateRepository<TFlavor>` in a generic test class.
+
+### Use a registered default value
+
+As for the [dependencies of a class under test](03-create-mocks.md#create-the-class-under-test-with-mocks), a value from the default values of the [behavior](#choose-the-mock-behavior) takes precedence over the mock of an interface, delegate or abstract class: a factory registered with `WithDefaultValueFor` or a value of the default value generator. A factory that returns `null` counts as no value, so the parameter gets a mock. For example, with the `FakeChocolateDispenser` from [Use a fake for an interface](#use-a-fake-for-an-interface):
+
+```csharp
+internal static class MockolateConfiguration
+{
+    [ModuleInitializer]
+    internal static void Configure()
+        => AutoMockArgumentsAttribute.DefaultBehavior = () => MockBehavior.Default
+            .WithDefaultValueFor<IChocolateDispenser>(() => new FakeChocolateDispenser());
+}
+
+[Test]
+[AutoMockArguments]
+public async Task Buy_ShouldUseTheRegisteredFake(VendingMachine sut, IChocolateDispenser dispenser)
+{
+    sut.Buy("Dark", 4);
+
+    await That(((FakeChocolateDispenser)dispenser).Dispensed).IsEqualTo(["Dark"]);
+}
+```
+
+- The parameter is then not a mock, so `dispenser.Mock` throws a `MockException`. A class under test receives the same instance, as with a mock, and `sut.Mock.ConstructorArgument<IChocolateDispenser>()` returns it.
+- The factory is called once for each such test parameter, and once for each constructor parameter of its type that no test parameter fills, e.g. because the test parameter is [`[NotShared]`](#keep-a-mock-out-of-the-class-under-test). Return a new instance from it to give each of them its own one.
+- A [`[Deferred]`](#create-the-class-under-test-in-the-test) parameter calls the factory each time the test calls the delegate.
+- A class under test that is not abstract is still created, also when the behavior has a default value for its type.
+
+To use a fake in some tests only, declare it as a parameter and [name the interface](#use-a-fake-for-an-interface) in `[AsDefault<T>]`.
 
 ## How the class under test receives the parameters
 
@@ -300,7 +330,8 @@ public async Task Dispenser_ShouldBeTheMockOfTheTest(IVendingMachine machine, [A
 ```
 
 - A setup, a value written to a property or indexer, and [`ThrowingWhenNotSetup()`](03-create-mocks.md#customizing-mock-behavior) still take precedence.
-- The parameter wins over the default values of the [behavior](#choose-the-mock-behavior) for its type.
+- The parameter wins over the default values of the [behavior](#choose-the-mock-behavior) for its type. Only the parameter itself is still created from them, e.g. it receives a value registered with `WithDefaultValueFor` instead of a mock.
+- Other test parameters of its type get their own instance. A parameter of a type that Mockolate cannot create, e.g. an `HttpClient` without a registered default value, then fails, so declare only the `[AsDefault]` parameter.
 - It only replaces the default value of its exact type, e.g. not of an interface that `IChocolateDispenser` implements, unless you [name the interface](#use-a-fake-for-an-interface).
 - Every member of the type returns the same instance, also a method that creates a new one in the real implementation or an indexer for every key. Set up such a member when it needs other instances.
 - The parameter is still passed to the constructor of a class under test.
@@ -397,7 +428,7 @@ internal static class MockolateConfiguration
 }
 ```
 
-Here `AutoFixtureGenerator` stands for your own implementation of `IDefaultValueGenerator`. Let it return `null` for interfaces and other types that it does not handle, so that Mockolate creates mocks for them, also for the dependencies of a class under test.
+Here `AutoFixtureGenerator` stands for your own implementation of `IDefaultValueGenerator`. Let it return `null` for interfaces and other types that it does not handle, so that Mockolate creates mocks for them, also for the test parameters and the dependencies of a class under test. A value that it returns for an interface, delegate or abstract class [replaces the mock](#use-a-registered-default-value) of a test parameter.
 
 ## Framework notes
 

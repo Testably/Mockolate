@@ -33,8 +33,10 @@ public static class MockDataSource
 	/// <param name="value">The created value.</param>
 	/// <returns>
 	///     <see langword="true" /> when the generated code of the <paramref name="assembly" /> can create a value of
-	///     <paramref name="type" />: a mock, a class with mocked dependencies, or for the other types of parameters a value
-	///     from the default values of the <paramref name="behavior" />, like an un-configured mock member returns.
+	///     <paramref name="type" />: a value from the default values of the <paramref name="behavior" /> or else a mock for
+	///     an interface, delegate or abstract class, a class with mocked dependencies, or for the other types of
+	///     parameters a value from the default values of the <paramref name="behavior" />, like an un-configured mock
+	///     member returns.
 	/// </returns>
 	/// <exception cref="ArgumentNullException">
 	///     The <paramref name="assembly" />, the <paramref name="type" /> or the <paramref name="resolve" /> is
@@ -108,6 +110,44 @@ public static class MockDataSource
 		GetFactory(assembly);
 		return MockDataSourceRegistry.GetDeferred(assembly)(delegateType, behavior, resolve, out value);
 	}
+
+	/// <summary>
+	///     The value that the default values of the <paramref name="behavior" /> configure for a test parameter of
+	///     type <typeparamref name="T" />, or else the value of the <paramref name="create" /> callback.
+	/// </summary>
+	/// <remarks>
+	///     The default values are asked with the <see cref="ParameterRequest" />, so that an <c>[AsDefault]</c> parameter
+	///     is not the value of another test parameter. A value that is
+	///     <see langword="null" /> or not a <typeparamref name="T" /> counts as no value. The <paramref name="create" />
+	///     callback receives the <paramref name="behavior" />, so that the generated code can pass a static lambda.
+	/// </remarks>
+	public static T GetParameterValue<T>(MockBehavior behavior, Func<MockBehavior, T> create)
+		=> behavior.DefaultValue.GenerateValue(typeof(T), ParameterRequest) is T configured
+			? configured
+			: create(behavior);
+
+	/// <summary>
+	///     Whether the <paramref name="parameters" /> of a default value request are the
+	///     <see cref="ParameterRequest" />.
+	/// </summary>
+	public static bool IsParameterRequest(object?[] parameters)
+		=> ReferenceEquals(parameters, ParameterRequest);
+
+	/// <summary>
+	///     The empty parameters with which the default values are asked for the value of a test parameter, also by the
+	///     typed <c>Generate</c> overloads. A new array, because the compiler passes the shared empty array for a call
+	///     without parameters.
+	/// </summary>
+	/// <remarks>
+	///     A default value factory that asks the default values for another type should not pass these parameters on,
+	///     because the factory of an <c>[AsDefault]</c> parameter does not answer such a request.
+	/// </remarks>
+	public static object?[] ParameterRequest { get; } = CreateParameterRequest();
+
+#pragma warning disable CA1825 // Avoid zero-length array allocations: the instance identifies the request
+	private static object?[] CreateParameterRequest()
+		=> new object?[0];
+#pragma warning restore CA1825
 
 	private static MockDataSourceFactory GetFactory(Assembly assembly)
 	{
