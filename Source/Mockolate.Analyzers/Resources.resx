@@ -146,7 +146,7 @@
     <value>Mock arguments must be mockable</value>
   </data>
 	<data name="Mockolate0003Description" xml:space="preserve">
-		<value>Members that use a non-span ref struct in a value position - a method or delegate return, a property type, an indexer value - cannot be mocked, and neither can methods that return a ref struct by reference or ref-struct parameters on delegate types. Ref-struct parameter mocking (including ref-struct-keyed indexers) is supported, but requires .NET 9 or later.</value>
+		<value>Members that use a non-span ref struct in a value position - a method or delegate return, a property type, an indexer value - cannot be mocked, and neither can methods that return a type parameter that allows ref structs, methods that return a ref struct by reference or ref-struct parameters on delegate types. Ref-struct parameter mocking (including ref-struct-keyed indexers) is supported, but requires .NET 9 or later.</value>
 	</data>
 	<data name="Mockolate0003MessageFormat" xml:space="preserve">
 		<value>Type '{0}' has a member '{1}' that cannot be mocked: {2}</value>

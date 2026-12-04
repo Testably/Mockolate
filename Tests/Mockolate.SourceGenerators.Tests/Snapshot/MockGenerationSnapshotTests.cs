@@ -69,6 +69,14 @@ public sealed partial class MockGenerationSnapshotTests
     internal static readonly IReadOnlyList<SnapshotScenario> Scenarios =
     [
         new(
+            "AllowsRefStructTypeParameters_CanBeCreated",
+            ["AllowsRefStructTypeParameters.cs", "Packet.cs",],
+            """
+            IAllowsRefStructTypeParameters sut1 = IAllowsRefStructTypeParameters.CreateMock();
+            AllowsRefStructTypeParametersBase sut2 = AllowsRefStructTypeParametersBase.CreateMock();
+            """,
+            []),
+        new(
             "AsyncEnumerableDefaultValues_CanBeCreated",
             ["IAsyncEnumerableDefaultValues.cs",],
             """

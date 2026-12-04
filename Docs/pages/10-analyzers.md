@@ -120,6 +120,7 @@ or later and C# 13 or later. Upgrade the target framework or `<LangVersion>` to 
 
 - A method or delegate that **returns** a custom ref struct, a property of a custom ref struct type, or an indexer
   whose value is a custom ref struct.
+- A generic method that **returns** a type parameter with `allows ref struct` (`T Create<T>() where T : allows ref struct`), by value or by reference: the type argument can be a ref struct.
 - A method or delegate that returns a ref struct **by reference** (`ref Span<int> GetBuffer()`), which includes `Span<T>` and `ReadOnlySpan<T>`: a ref struct only lives on the stack, so the mock has no place to keep the value that it would return a reference to.
 - A **delegate** with a custom ref struct parameter, or with a `ref readonly Span<T>` / `ref readonly ReadOnlySpan<T>`
   parameter.

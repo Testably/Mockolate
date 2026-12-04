@@ -436,6 +436,27 @@ C# does not allow ref struct values in generic delegates, so members with ref st
 
 :::
 
+<details>
+<summary>Type parameters that allow ref structs</summary>
+
+A parameter whose type is a type parameter with `allows ref struct` can receive a ref struct, so the method gets the same narrower API for every type argument:
+
+```csharp
+public interface IPacketWriter
+{
+    void Write<T>(T value) where T : allows ref struct;
+}
+
+IPacketWriter writer = IPacketWriter.CreateMock();
+
+writer.Mock.Setup.Write(It.IsRefStruct<Packet>(p => p.Id == 0)).Throws<InvalidOperationException>();
+writer.Mock.Setup.Write(It.Is(-1)).Throws<ArgumentOutOfRangeException>();
+```
+
+A setup applies to the calls with its type argument. A method that returns such a type parameter (`T Create<T>() where T : allows ref struct`) has no setup, like a method that returns a custom ref struct.
+
+</details>
+
 Members that Mockolate cannot support (for example methods that *return* a custom ref struct, or targets older than
 .NET 9) are reported by the [Mockolate0003](10-analyzers.md#mockolate0003) analyzer.
 
