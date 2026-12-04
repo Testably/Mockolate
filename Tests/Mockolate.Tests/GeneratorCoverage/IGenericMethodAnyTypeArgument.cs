@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -12,7 +13,9 @@ namespace Mockolate.Tests.GeneratorCoverage;
 ///     apart, as are overloads with as many type parameters and parameters, by the types of their parameters. Overloads
 ///     whose counterparts differ only in the names of tuple elements or in <see langword="dynamic" /> are left out.
 ///     Parameter names do not clash with the names of the generated locals, nor, when they differ only in case,
-///     with each other or with other parameters in the type parameters of the overload that takes matchers of any type.
+///     with each other or with other parameters in the type parameters of the overload that takes matchers of the exact
+///     type. A matcher of a derived type binds to the overload whose parameter depends on a type argument, not to an
+///     overload whose parameter has a base type of it.
 /// </summary>
 public interface IGenericMethodAnyTypeArgument
 {
@@ -49,4 +52,8 @@ public interface IGenericMethodAnyTypeArgument
 	void TupleNames<T1, T2>((int Left, int Right) value);
 	void NestedDynamic<T>(List<object> value);
 	void NestedDynamic<T1, T2>(List<dynamic> value);
+	void Described<T>(T state);
+	void Described<T>(Exception error);
+	void Listed<T>(T value);
+	void Listed<T>(IEnumerable<int> list);
 }
