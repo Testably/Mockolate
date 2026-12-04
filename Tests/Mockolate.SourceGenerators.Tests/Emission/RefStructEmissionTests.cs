@@ -1,3 +1,5 @@
+using Microsoft.CodeAnalysis;
+
 namespace Mockolate.SourceGenerators.Tests.Emission;
 
 public sealed partial class RefStructEmissionTests
@@ -716,5 +718,40 @@ public sealed partial class RefStructEmissionTests
 			.Contains("IRefStructVoidMethodSetup<global::MyCode.Packet>")
 			.Because("the setup facade entry point must use the narrow IRefStructVoidMethodSetup surface").And
 			.Contains("global::Mockolate.Parameters.IParameter<global::MyCode.Packet>? packet");
+	}
+
+	[Test]
+	public async Task VoidMethod_WithRefStructAndParamsParameters_ShouldEmitTheSetupOnce()
+	{
+		GeneratorResult result = Generator
+			.Run([
+				"""
+				using System;
+				using Mockolate;
+
+				namespace MyCode;
+
+				public readonly ref struct Packet(int id) { public int Id { get; } = id; }
+
+				public interface IPacketSink
+				{
+				    void Consume(Packet packet, params int[] indices);
+				}
+
+				public class Program
+				{
+				    public static void Main(string[] args)
+				    {
+				        _ = IPacketSink.CreateMock();
+				    }
+				}
+				""",
+			], DocumentationMode.Parse, ["NET9_0_OR_GREATER",]);
+
+		await That(result.Diagnostics).IsEmpty();
+		await That(result.Sources).ContainsKey("Mock.IPacketSink.g.cs").WhoseValue
+			.Contains(
+				"global::Mockolate.Setup.IRefStructVoidMethodSetup<global::MyCode.Packet, int[]> Consume(global::Mockolate.Parameters.IParameter<global::MyCode.Packet>? packet, global::Mockolate.Parameters.IParameter<int[]>? indices);")
+			.Once();
 	}
 }

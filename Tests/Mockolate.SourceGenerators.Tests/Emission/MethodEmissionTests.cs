@@ -349,7 +349,7 @@ public sealed partial class MethodEmissionTests
 		await That(result.Sources).ContainsKey("Mock.IMyService.g.cs");
 		await That(result.Sources["Mock.IMyService.g.cs"])
 			.Contains(
-				"throw new global::System.NotSupportedException(\"Mockolate: methods with a generic type parameter declaring 'allows ref struct' are not supported. Method 'global::MyCode.IMyService.G8<T>'.\");");
+				"throw new global::System.NotSupportedException(\"Mockolate: methods returning a type parameter that allows ref structs are not supported. Method 'global::MyCode.IMyService.G8<T>'.\");");
 	}
 
 	[Test]

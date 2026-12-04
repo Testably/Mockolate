@@ -600,7 +600,9 @@ public sealed partial class MockTests
 		[Test]
 		public async Task ComprehensiveInterface_CanBeCreated()
 		{
+#pragma warning disable Mockolate0003 // Ref-struct usage is not supported on this compilation
 			IComprehensiveInterface sut = IComprehensiveInterface.CreateMock();
+#pragma warning restore Mockolate0003
 			// Casts to object instead of `await That(sut)` because CS8920 forbids interfaces
 			// with unimplemented static abstract members as generic type arguments.
 			await That((object)sut).IsNotNull();

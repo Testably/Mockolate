@@ -2830,12 +2830,9 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		};
 		// The shapes that degrade to a NotSupportedException stub below never touch the storage, and
 		// declaring it would break the whole mock over a member that is already given up on: a field
-		// of a ref-struct type does not compile (CS8345), also for a span. The `allows ref struct` clause
-		// guards the same hole (CS9244) and cannot be reached today only because such a method's
-		// verify surface is emitted unguarded and fails first.
+		// of a ref-struct type does not compile (CS8345), also for a span.
 		bool hasRefReturnStorage = (method.IsRefReturn || method.IsRefReadonlyReturn) &&
-		                           !method.HasUnsupportedRefStructReturn &&
-		                           !method.HasUnsupportedAllowsRefStructTypeParameter;
+		                           !method.HasUnsupportedRefStructReturn;
 		// A field of the mock class cannot name a type parameter of the method (CS0246), so such a return
 		// type gets a nested class that is generic in the stored type instead.
 		bool hasGenericRefReturnStorage = hasRefReturnStorage && method.UsesTypeParameter(method.ReturnType);
@@ -2963,19 +2960,6 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		{
 			AppendAdapterInterception(sb, method, interceptedMember.Binding, interceptedMember.Member, mockRegistry,
 				memberIdPrefix + memberIds.GetMethodIdentifier(method), !isClassInterface && !method.IsAbstract);
-			sb.AppendLine("\t\t}");
-			return;
-		}
-
-		// Methods that use a generic type parameter declaring `allows ref struct` in their
-		// signature cannot route through the regular setup pipeline: ReturnMethodSetup<T> /
-		// IReturnMethodSetup<T> do not declare the same anti-constraint, so referencing them
-		// with such a T fails with CS9244. Mirroring the carve-out for unsupported ref-struct
-		// shapes, the body throws NotSupportedException so the rest of the type still compiles.
-		if (method.HasUnsupportedAllowsRefStructTypeParameter)
-		{
-			AppendUnsupportedMethodThrow(sb, method,
-				"methods with a generic type parameter declaring 'allows ref struct' are not supported");
 			sb.AppendLine("\t\t}");
 			return;
 		}
@@ -3881,9 +3865,16 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 	///     The reason a method with an unsupported ref-struct return throws, in the wording of the analyzer.
 	/// </summary>
 	private static string GetUnsupportedRefStructReturnReason(Method method)
-		=> method.ReturnType.NeedsRefStructPipeline()
+	{
+		if (method.ReturnType.AllowsRefStruct)
+		{
+			return "methods returning a type parameter that allows ref structs are not supported";
+		}
+
+		return method.ReturnType.NeedsRefStructPipeline()
 			? "methods returning a non-span ref struct are not supported"
 			: "methods returning a ref struct by reference are not supported";
+	}
 
 	/// <summary>
 	///     Emits the body of a method whose ref-struct return leaves it without a setup surface (see
@@ -4504,8 +4495,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 	/// </summary>
 	private static bool HasEmptyParamsOverload(Class @class, Method method, bool hasOverloadResolutionPriority)
 	{
-		if (!TryGetPerElementParamsParameter(method) ||
-		    method.HasUnsupportedAllowsRefStructTypeParameter || method.HasUnsupportedRefStructReturn)
+		if (!TryGetPerElementParamsParameter(method) || method.HasUnsupportedRefStructReturn)
 		{
 			return false;
 		}
@@ -4977,13 +4967,12 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		bool emptyParams = false, int omittable = 0, int? keptCount = null)
 #pragma warning restore S107
 	{
-		// Three shapes cannot expose a setup surface, all for the same reason: IReturnMethodSetup<T> /
-		// IVoidMethodSetup<T> do not carry the `allows ref struct` anti-constraint. A generic type
-		// parameter that declares it, a non-span ref-struct return, and a ref-struct parameter on a
+		// Two shapes cannot expose a setup surface, both for the same reason: IReturnMethodSetup<T> /
+		// IVoidMethodSetup<T> do not carry the `allows ref struct` anti-constraint. A non-span ref-struct
+		// return (also a type parameter that allows ref structs) and a ref-struct parameter on a
 		// delegate (which has no ref-struct pipeline to route into) each make the override body a
 		// NotSupportedException stub, so no setup is needed.
-		if (method.HasUnsupportedAllowsRefStructTypeParameter ||
-		    method.HasUnsupportedRefStructReturn ||
+		if (method.HasUnsupportedRefStructReturn ||
 		    method.IsDelegateWithUnsupportedRefStructParameter)
 		{
 			return;
@@ -4995,10 +4984,10 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		// skip the useParameters=true variant (IParameters overload) — ref-struct values cannot
 		// flow through the existing IParameters collection. Users pass matchers via
 		// `It.IsAnyRefStruct<T>()` / `It.IsRefStruct<T>(predicate)` through the single surviving
-		// overload.
+		// overload. The per-element params variant would repeat that overload (CS0111).
 		if (method.Parameters.Any(p => p.NeedsRefStructPipeline()))
 		{
-			if (useParameters || valueFlags is not null)
+			if (useParameters || valueFlags is not null || perElementParams)
 			{
 				return;
 			}
@@ -5388,12 +5377,10 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		string? scopeExpression = null, bool perElementParams = false, bool forwardsLoneNull = false,
 		bool emptyParams = false, int omittable = 0, int? keptCount = null)
 	{
-		// Setup-side carve-out: methods using a generic type parameter that declares
-		// `allows ref struct`, methods returning a non-span ref struct, and delegates with a ref-struct
+		// Setup-side carve-out: methods returning a non-span ref struct and delegates with a ref-struct
 		// parameter have no setup interface declaration (see AppendMethodSetupDefinition), so no
 		// explicit implementation is emitted either.
-		if (method.HasUnsupportedAllowsRefStructTypeParameter ||
-		    method.HasUnsupportedRefStructReturn ||
+		if (method.HasUnsupportedRefStructReturn ||
 		    method.IsDelegateWithUnsupportedRefStructParameter)
 		{
 			return;
@@ -5404,7 +5391,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			// Emit exactly once: skip the useParameters=true variant (IParameters collection
 			// overload is not offered for ref-struct methods) and every value-flag variant
 			// (explicit-value overloads are incompatible with ref-struct T).
-			if (useParameters || valueFlags is not null)
+			if (useParameters || valueFlags is not null || perElementParams)
 			{
 				return;
 			}
@@ -5779,7 +5766,16 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			sb.Append(parameter.ToParameter()).Append("? ").Append(parameter.Name);
 		}
 
-		sb.Append(");").AppendLine();
+		sb.Append(')');
+		if (method.GenericParameters is not null)
+		{
+			foreach (GenericParameter gp in method.GenericParameters.Value)
+			{
+				gp.AppendWhereConstraint(sb, "\t\t\t");
+			}
+		}
+
+		sb.Append(';').AppendLine();
 		sb.Append("#endif").AppendLine();
 		sb.AppendLine();
 	}
@@ -5832,7 +5828,16 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			sb.Append(parameter.ToParameter()).Append("? ").Append(parameter.Name);
 		}
 
-		sb.Append(')').AppendLine();
+		sb.Append(')');
+		if (method.GenericParameters is not null)
+		{
+			foreach (GenericParameter gp in method.GenericParameters.Value)
+			{
+				gp.AppendWhereConstraint(sb, "\t\t\t", inheritsConstraints: true, isExplicitInterfaceImpl: true);
+			}
+		}
+
+		sb.AppendLine();
 		sb.Append("\t\t{").AppendLine();
 		// The concrete setup constructor takes (string name, IParameterMatch<T1>? matcher1, ...).
 		// All framework-provided matchers (It.IsAnyRefStruct<T>, It.IsRefStruct<T>, It.IsAny<T>, ...)

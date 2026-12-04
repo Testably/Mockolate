@@ -1069,6 +1069,127 @@ public sealed partial class MockabilityAnalyzerRefStructTests
 			  """
 		);
 
+	[Test]
+	[Arguments("T Get<T>() where T : allows ref struct;")]
+	[Arguments("T Get<T>(T value) where T : allows ref struct;")]
+	[Arguments("T? Get<T>(int index) where T : allows ref struct;")]
+	[Arguments("ref T Get<T>() where T : allows ref struct;")]
+	[Arguments("ref readonly T Get<T>(int index) where T : allows ref struct;")]
+	public async Task WhenMockingInterfaceReturningTypeParameterThatAllowsRefStructs_ShouldBeFlagged(string method)
+		=> await Verifier
+			.VerifyAnalyzerAsync(
+				$$"""
+				  {{GeneratedPrefix("MyNamespace.IFactory")}}
+
+				  namespace MyNamespace
+				  {
+				  	public interface IFactory
+				  	{
+				  		{{method}}
+				  	}
+
+				  	public class MyClass
+				  	{
+				  		public void MyTest()
+				  		{
+				  			{|#0:IFactory|}.CreateMock();
+				  		}
+				  	}
+				  }
+				  """,
+				new DiagnosticResult("Mockolate0003", DiagnosticSeverity.Warning)
+					.WithLocation(0)
+					.WithArguments("MyNamespace.IFactory", "Get",
+						"methods returning a type parameter that allows ref structs are not supported")
+			);
+
+	[Test]
+	[Arguments("void Set<T>(T value) where T : allows ref struct;")]
+	[Arguments("int Set<T>(T value, int index) where T : allows ref struct;")]
+	[Arguments("void Set<T>(out T value) where T : allows ref struct;")]
+	[Arguments("void Set<T>(ref readonly T value) where T : allows ref struct;")]
+	[Arguments("void Set<T>(System.Action<T> value) where T : allows ref struct;")]
+	[Arguments("System.Func<T> Set<T>() where T : allows ref struct;")]
+	[Arguments("void Set<T>() where T : allows ref struct;")]
+	public async Task WhenMockingInterfaceWithTypeParameterThatAllowsRefStructsAsParameter_ShouldNotBeFlagged(
+		string method)
+		=> await Verifier
+			.VerifyAnalyzerAsync(
+				$$"""
+				  {{GeneratedPrefix("MyNamespace.ISink")}}
+
+				  namespace MyNamespace
+				  {
+				  	public interface ISink
+				  	{
+				  		{{method}}
+				  	}
+
+				  	public class MyClass
+				  	{
+				  		public void MyTest()
+				  		{
+				  			ISink.CreateMock();
+				  		}
+				  	}
+				  }
+				  """
+			);
+
+	[Test]
+	public async Task WhenMockingClassWithVirtualMethodReturningTypeParameterThatAllowsRefStructs_ShouldNotBeFlagged()
+		=> await Verifier
+			.VerifyAnalyzerAsync(
+				$$"""
+				  {{GeneratedPrefix("MyNamespace.Factory")}}
+
+				  namespace MyNamespace
+				  {
+				  	public class Factory
+				  	{
+				  		public virtual T Get<T>(T value) where T : allows ref struct => value;
+				  	}
+
+				  	public class MyClass
+				  	{
+				  		public void MyTest()
+				  		{
+				  			Factory.CreateMock();
+				  		}
+				  	}
+				  }
+				  """
+			);
+
+	[Test]
+	public async Task WhenMockingClassWithAbstractMethodReturningTypeParameterThatAllowsRefStructs_ShouldBeFlagged()
+		=> await Verifier
+			.VerifyAnalyzerAsync(
+				$$"""
+				  {{GeneratedPrefix("MyNamespace.Factory")}}
+
+				  namespace MyNamespace
+				  {
+				  	public abstract class Factory
+				  	{
+				  		protected abstract T Get<T>() where T : allows ref struct;
+				  	}
+
+				  	public class MyClass
+				  	{
+				  		public void MyTest()
+				  		{
+				  			{|#0:Factory|}.CreateMock();
+				  		}
+				  	}
+				  }
+				  """,
+				new DiagnosticResult("Mockolate0003", DiagnosticSeverity.Warning)
+					.WithLocation(0)
+					.WithArguments("MyNamespace.Factory", "Get",
+						"methods returning a type parameter that allows ref structs are not supported")
+			);
+
 	private static string GeneratedPrefix(string fullyQualifiedTypeName)
 	{
 		string simpleName = fullyQualifiedTypeName.Split('.')[^1];

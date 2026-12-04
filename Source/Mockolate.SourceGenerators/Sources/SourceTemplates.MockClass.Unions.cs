@@ -66,7 +66,6 @@ internal static partial class SourceTemplates
 	private static bool UseUnionOverloads(Method method, bool hasUniqueName, bool useUnionOverloads)
 		=> useUnionOverloads &&
 		   hasUniqueName &&
-		   !method.HasUnsupportedAllowsRefStructTypeParameter &&
 		   (method.GenericParameters is null || method.GenericParameters.Value.Count == 0) &&
 		   method.Parameters.Count > 0 &&
 		   !method.Parameters.Any(p => p.NeedsRefStructPipeline() || p.IsParams) &&

@@ -72,8 +72,10 @@ internal record Type
 		// IsRefLikeType is true for ref structs (e.g. Span<T>, ReadOnlySpan<T>, Utf8JsonReader,
 		// and any user-defined `ref struct`). Used by the generator to switch to the ref-struct-safe
 		// setup pipeline for parameters that cannot flow through the regular IParameter<T> path
-		// on TFMs predating C# 13's `allows ref struct` anti-constraint.
-		IsRefStruct = typeSymbol.IsRefLikeType;
+		// on TFMs predating C# 13's `allows ref struct` anti-constraint. A type parameter that allows
+		// ref structs is as restricted as a ref struct is (CS9244 as a type argument, no field).
+		AllowsRefStruct = typeSymbol is ITypeParameterSymbol { AllowsRefLikeType: true, };
+		IsRefStruct = typeSymbol.IsRefLikeType || AllowsRefStruct;
 		// A lambda never converts to a union type, so union-mode setups keep the raw delegate type as the
 		// value alternative of a delegate-typed parameter instead of offering a predicate overload.
 		// System.Delegate / System.MulticastDelegate have TypeKind.Class but accept the same conversions.
@@ -135,6 +137,11 @@ internal record Type
 	public bool IsValueType { get; }
 	public bool CanBeNullable { get; }
 	public bool IsRefStruct { get; }
+
+	/// <summary>
+	///     Whether the type is a type parameter that allows ref structs (<c>allows ref struct</c>).
+	/// </summary>
+	public bool AllowsRefStruct { get; }
 	public bool IsDelegate { get; }
 	public SpecialType SpecialType { get; }
 	public SpecialGenericType SpecialGenericType { get; }

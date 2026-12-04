@@ -356,10 +356,16 @@ isEnabledByDefault: true,
 	/// <summary>
 	///     Mirrors <c>Helpers.NeedsRefStructPipeline</c> from the source generator: a type is
 	///     ref-like AND it's not <c>Span&lt;T&gt;</c>/<c>ReadOnlySpan&lt;T&gt;</c> (which the
-	///     generator handles via wrapper boxing).
+	///     generator handles via wrapper boxing). A type parameter that allows ref structs counts as
+	///     ref-like, because it is as restricted as a ref struct is.
 	/// </summary>
 	private static bool NeedsRefStructPipeline(ITypeSymbol type)
 	{
+		if (type is ITypeParameterSymbol { AllowsRefLikeType: true, })
+		{
+			return true;
+		}
+
 		if (!type.IsRefLikeType)
 		{
 			return false;
@@ -452,7 +458,9 @@ isEnabledByDefault: true,
 				return false;
 			}
 
-			issue = "methods returning a non-span ref struct are not supported";
+			issue = method.ReturnType is ITypeParameterSymbol
+				? "methods returning a type parameter that allows ref structs are not supported"
+				: "methods returning a non-span ref struct are not supported";
 			return true;
 		}
 
