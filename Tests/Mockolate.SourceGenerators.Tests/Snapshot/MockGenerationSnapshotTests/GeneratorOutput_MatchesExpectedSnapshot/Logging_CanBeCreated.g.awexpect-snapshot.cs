@@ -430,7 +430,7 @@ internal static partial class Mock
 		}
 
 		/// <inheritdoc />
-		global::Mockolate.Setup.IVoidMethodSetupWithCallback<object?> IMockGenericSetupForILogger.BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state)
+		global::Mockolate.Setup.IGenericMethodSetup<object?> IMockGenericSetupForILogger.BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state)
 		{
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<object?>.WithParameterCollectionForAnyTypeArguments(this.MockRegistry, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", null, new global::Mockolate.CovariantParameterAdapter<object?>((global::Mockolate.Parameters.IParameter?)state ?? global::Mockolate.Internals.Matchers.IsNull<object?>()));
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.ILogger.MemberId_BeginScope_TState_, methodSetup);
@@ -759,7 +759,7 @@ internal static partial class Mock
 		}
 
 		/// <inheritdoc />
-		global::Mockolate.Setup.IVoidMethodSetupWithCallback<object?> IMockGenericSetupForILogger.BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state)
+		global::Mockolate.Setup.IGenericMethodSetup<object?> IMockGenericSetupForILogger.BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state)
 		{
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<object?>.WithParameterCollectionForAnyTypeArguments(this.MockRegistry, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", null, new global::Mockolate.CovariantParameterAdapter<object?>((global::Mockolate.Parameters.IParameter?)state ?? global::Mockolate.Internals.Matchers.IsNull<object?>()));
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.ILogger.MemberId_BeginScope_TState_, this._scenarioName, methodSetup);
@@ -1133,7 +1133,7 @@ internal static partial class Mock
 		///     Setup for the method <see cref="global::Microsoft.Extensions.Logging.ILogger.BeginScope{TState}(TState)">BeginScope&lt;TState&gt;(TState)</see> for any type argument with the given <paramref name="state" />.
 		/// </summary>
 		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
-		global::Mockolate.Setup.IVoidMethodSetupWithCallback<object?> BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state);
+		global::Mockolate.Setup.IGenericMethodSetup<object?> BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state);
 
 	}
 	/// <summary>
@@ -2813,7 +2813,7 @@ internal static partial class Mock
 		}
 
 		/// <inheritdoc />
-		global::Mockolate.Setup.IVoidMethodSetupWithCallback<object?> IMockGenericSetupForILogger_Program.BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state)
+		global::Mockolate.Setup.IGenericMethodSetup<object?> IMockGenericSetupForILogger_Program.BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state)
 		{
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<object?>.WithParameterCollectionForAnyTypeArguments(this.MockRegistry, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", null, new global::Mockolate.CovariantParameterAdapter<object?>((global::Mockolate.Parameters.IParameter?)state ?? global::Mockolate.Internals.Matchers.IsNull<object?>()));
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.ILogger_Program.MemberId_BeginScope_TState_, methodSetup);
@@ -3142,7 +3142,7 @@ internal static partial class Mock
 		}
 
 		/// <inheritdoc />
-		global::Mockolate.Setup.IVoidMethodSetupWithCallback<object?> IMockGenericSetupForILogger_Program.BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state)
+		global::Mockolate.Setup.IGenericMethodSetup<object?> IMockGenericSetupForILogger_Program.BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state)
 		{
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<object?>.WithParameterCollectionForAnyTypeArguments(this.MockRegistry, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", null, new global::Mockolate.CovariantParameterAdapter<object?>((global::Mockolate.Parameters.IParameter?)state ?? global::Mockolate.Internals.Matchers.IsNull<object?>()));
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.ILogger_Program.MemberId_BeginScope_TState_, this._scenarioName, methodSetup);
@@ -3516,7 +3516,7 @@ internal static partial class Mock
 		///     Setup for the method <see cref="global::Microsoft.Extensions.Logging.ILogger.BeginScope{TState}(TState)">BeginScope&lt;TState&gt;(TState)</see> for any type argument with the given <paramref name="state" />.
 		/// </summary>
 		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
-		global::Mockolate.Setup.IVoidMethodSetupWithCallback<object?> BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state);
+		global::Mockolate.Setup.IGenericMethodSetup<object?> BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state);
 
 	}
 	/// <summary>

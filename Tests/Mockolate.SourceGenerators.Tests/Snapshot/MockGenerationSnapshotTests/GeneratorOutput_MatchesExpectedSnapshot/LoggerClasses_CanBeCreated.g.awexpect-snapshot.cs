@@ -440,7 +440,7 @@ internal static partial class Mock
 		}
 
 		/// <inheritdoc />
-		global::Mockolate.Setup.IVoidMethodSetupWithCallback<object?> IMockGenericSetupForConcreteLogger.BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state)
+		global::Mockolate.Setup.IGenericMethodSetup<object?> IMockGenericSetupForConcreteLogger.BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state)
 		{
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<object?>.WithParameterCollectionForAnyTypeArguments(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.AbstractLoggerBase.BeginScope<>", null, new global::Mockolate.CovariantParameterAdapter<object?>((global::Mockolate.Parameters.IParameter?)state ?? global::Mockolate.Internals.Matchers.IsNull<object?>()));
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.ConcreteLogger.MemberId_BeginScope_TState_, methodSetup);
@@ -769,7 +769,7 @@ internal static partial class Mock
 		}
 
 		/// <inheritdoc />
-		global::Mockolate.Setup.IVoidMethodSetupWithCallback<object?> IMockGenericSetupForConcreteLogger.BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state)
+		global::Mockolate.Setup.IGenericMethodSetup<object?> IMockGenericSetupForConcreteLogger.BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state)
 		{
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<object?>.WithParameterCollectionForAnyTypeArguments(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.AbstractLoggerBase.BeginScope<>", null, new global::Mockolate.CovariantParameterAdapter<object?>((global::Mockolate.Parameters.IParameter?)state ?? global::Mockolate.Internals.Matchers.IsNull<object?>()));
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.ConcreteLogger.MemberId_BeginScope_TState_, this._scenarioName, methodSetup);
@@ -1143,7 +1143,7 @@ internal static partial class Mock
 		///     Setup for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.AbstractLoggerBase.BeginScope{TState}(TState)">BeginScope&lt;TState&gt;(TState)</see> for any type argument with the given <paramref name="state" />.
 		/// </summary>
 		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
-		global::Mockolate.Setup.IVoidMethodSetupWithCallback<object?> BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state);
+		global::Mockolate.Setup.IGenericMethodSetup<object?> BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state);
 
 	}
 	/// <summary>
@@ -1950,7 +1950,7 @@ internal static partial class Mock
 		}
 
 		/// <inheritdoc />
-		global::Mockolate.Setup.IVoidMethodSetupWithCallback<object?> IMockGenericSetupForLeafLogger.BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state)
+		global::Mockolate.Setup.IGenericMethodSetup<object?> IMockGenericSetupForLeafLogger.BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state)
 		{
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<object?>.WithParameterCollectionForAnyTypeArguments(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.VirtualLoggerBase.BeginScope<>", null, new global::Mockolate.CovariantParameterAdapter<object?>((global::Mockolate.Parameters.IParameter?)state ?? global::Mockolate.Internals.Matchers.IsNull<object?>()));
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.LeafLogger.MemberId_BeginScope_TState_, methodSetup);
@@ -2279,7 +2279,7 @@ internal static partial class Mock
 		}
 
 		/// <inheritdoc />
-		global::Mockolate.Setup.IVoidMethodSetupWithCallback<object?> IMockGenericSetupForLeafLogger.BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state)
+		global::Mockolate.Setup.IGenericMethodSetup<object?> IMockGenericSetupForLeafLogger.BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state)
 		{
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<object?>.WithParameterCollectionForAnyTypeArguments(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.VirtualLoggerBase.BeginScope<>", null, new global::Mockolate.CovariantParameterAdapter<object?>((global::Mockolate.Parameters.IParameter?)state ?? global::Mockolate.Internals.Matchers.IsNull<object?>()));
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.LeafLogger.MemberId_BeginScope_TState_, this._scenarioName, methodSetup);
@@ -2653,7 +2653,7 @@ internal static partial class Mock
 		///     Setup for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.VirtualLoggerBase.BeginScope{TState}(TState)">BeginScope&lt;TState&gt;(TState)</see> for any type argument with the given <paramref name="state" />.
 		/// </summary>
 		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
-		global::Mockolate.Setup.IVoidMethodSetupWithCallback<object?> BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state);
+		global::Mockolate.Setup.IGenericMethodSetup<object?> BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state);
 
 	}
 	/// <summary>
