@@ -92,7 +92,7 @@ internal static partial class SourceTemplates
 	private static bool HasUniqueMethodName(Class @class, Method method, bool sameTypeParameterCount = false)
 	{
 		string bareName = BareMethodName(method);
-		return @class.AllMethods().Where(m => m.ExplicitImplementation is null &&
+		return @class.AllMethods().Where(m => m.ExplicitImplementation is null && !m.SharesSurfaceOfOverload &&
 		                                      m.MemberType == method.MemberType &&
 		                                      string.Equals(BareMethodName(m), bareName, StringComparison.Ordinal) &&
 		                                      (!sameTypeParameterCount ||

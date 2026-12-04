@@ -436,9 +436,11 @@ shelf.Mock.Verify.Restock().Once();
 shelf.Mock.As<IChocolateShelfBase>().Verify.Restock().Once();
 ```
 
-The same applies when the mocked interface inherits a member with the same signature from two base interfaces, also when the signatures differ only in nullable annotations, such as `Find(string name)` and `Find(string? name)`, in the names of the type parameters, such as `Get<T>()` and `Get<TResult>()`, or in `ref`, `in` and `out`, such as `Read(in int value)` and `Read(ref int value)`: `Mock.Setup` and `Mock.Verify` reach the member of the first interface, and `Mock.As<T>()` reaches the member of the other. A member named `Item` and an inherited indexer are treated the same way, because C# declares an indexer under that name.
+The same applies when the mocked interface inherits a member with the same signature from two base interfaces, also when the signatures differ only in nullable annotations, such as `Find(string name)` and `Find(string? name)`, in the names of the type parameters, such as `Get<T>()` and `Get<TResult>()`, or in `ref`, `in` and `out`, such as `Read(in int value)` and `Read(ref int value)`: `Mock.Setup` and `Mock.Verify` reach the member of the first interface, and `Mock.As<T>()` reaches the member of the other. A member named `Item` and an inherited indexer are treated the same way, because C# declares an indexer under that name. This also applies to methods that differ only in whether a parameter is passed by value or with `in` or `ref readonly`, such as `Read(int value)` and `Read(in int value)`, because their setups or verifications would take the same matchers.
 
 Indexers with the same parameters are the exception: they are keyed by their parameter signature rather than by the declaring interface, so a `new` indexer and the base indexer it hides share the same storage.
+
+When one interface or class declares such overloads that differ only in passing a parameter by value or with `in` or `ref readonly`, there is no other interface to reach one of them through, so the overloads share one setup and verification: a setup applies to the calls of both overloads, and a verification counts the calls of both. The mock offers the setup and verification of the overload that the type declares first. When the overloads return different types, a setup applies only to the overload declared first. Of such overloads in a class and its base class, a class mock only overrides the one of the derived class, as it does for overloads that differ in `ref`, `in` and `out`.
 
 </details>
 

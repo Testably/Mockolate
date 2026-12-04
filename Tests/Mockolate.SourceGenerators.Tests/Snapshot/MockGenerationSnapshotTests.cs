@@ -448,6 +448,25 @@ public sealed partial class MockGenerationSnapshotTests
             [],
             UnionMode: true),
         new(
+            "MembersDifferingInPassingMode_CanBeCreated",
+            ["IMembersDifferingInPassingMode.cs",],
+            """
+            IMembersDifferingInPassingMode sut1 = IMembersDifferingInPassingMode.CreateMock();
+            IOverloadsDifferingInPassingMode sut2 = IOverloadsDifferingInPassingMode.CreateMock();
+            OverloadsDifferingInPassingModeDerived sut3 = OverloadsDifferingInPassingModeDerived.CreateMock();
+            """,
+            []),
+        new(
+            "MembersDifferingInPassingMode_CanBeCreated_Unions",
+            ["IMembersDifferingInPassingMode.cs",],
+            """
+            IMembersDifferingInPassingMode sut1 = IMembersDifferingInPassingMode.CreateMock();
+            IOverloadsDifferingInPassingMode sut2 = IOverloadsDifferingInPassingMode.CreateMock();
+            OverloadsDifferingInPassingModeDerived sut3 = OverloadsDifferingInPassingModeDerived.CreateMock();
+            """,
+            [],
+            UnionMode: true),
+        new(
             "MembersDifferingInRefKind_CanBeCreated",
             ["IMembersDifferingInRefKind.cs",],
             """

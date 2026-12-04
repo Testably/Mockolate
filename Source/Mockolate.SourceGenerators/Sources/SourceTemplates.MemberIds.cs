@@ -255,6 +255,12 @@ internal static partial class SourceTemplates
 		}
 
 		/// <summary>
+		///     Reserves the <paramref name="name" /> of a generated member, or returns <see langword="false" /> when it is
+		///     already taken.
+		/// </summary>
+		internal bool TryReserveName(string name) => _usedFieldNames.Add(name);
+
+		/// <summary>
 		///     Returns a name for a field of the mock class that starts with <paramref name="baseName" /> and differs
 		///     from the fields named before and from the members of the mocked class.
 		/// </summary>
@@ -337,6 +343,16 @@ internal static partial class SourceTemplates
 
 		internal void AddMethod(Method method)
 		{
+			if (method.SharesSurfaceOfOverload &&
+			    MethodIds.Keys.FirstOrDefault(overload => !overload.SharesSurfaceOfOverload &&
+			                                              overload.ExplicitImplementation is null &&
+			                                              string.Equals(overload.ContainingType, method.ContainingType, StringComparison.Ordinal) &&
+			                                              overload.HasSameSurface(method)) is { } sharedOverload)
+			{
+				MethodIds[method] = MethodIds[sharedOverload];
+				return;
+			}
+
 			string identifier = UniqueIdentifier(method.Name);
 			int id = AllocateId("MemberId_" + identifier);
 			MethodIds[method] = id;

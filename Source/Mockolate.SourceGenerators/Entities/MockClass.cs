@@ -402,7 +402,8 @@ internal sealed class MockClass : Class, IEquatable<MockClass>
 	///     Base interfaces of <paramref name="type" /> that declare a member which a more-derived
 	///     interface in the hierarchy hides (a <see langword="new" /> member with a matching signature or of
 	///     another kind with the same name), or which a sibling interface declares with the same signature
-	///     or name (also when they differ only in nullable annotations). Such a member is a separate
+	///     or name (also when they differ only in nullable annotations), or with the same setup and verify members
+	///     (see <see cref="Method.HasSameSurface(Method)" />). Such a member is a separate
 	///     interface slot, so its setup/verify surface must be generated explicitly. Ordinary inheritance
 	///     without a collision returns nothing.
 	/// </summary>
@@ -446,6 +447,7 @@ internal sealed class MockClass : Class, IEquatable<MockClass>
 		=> hidingType.GetMembers(baseMember.Name)
 			   .Any(candidate => !SymbolEqualityComparer.Default.Equals(candidate.ContainingType, baseMember.ContainingType) &&
 			                     (SignatureMatches(candidate, baseMember, distinguishRefKinds: false) ||
+			                      SurfaceMatches(candidate, baseMember) ||
 			                      (candidate.Kind != baseMember.Kind && IsHidableMember(candidate)))) ||
 		   (baseMember is IPropertySymbol { IsIndexer: true, }
 			   ? hidingType.GetMembers(IndexerName).Any(IsHidableMember)

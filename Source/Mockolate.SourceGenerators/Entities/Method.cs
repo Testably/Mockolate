@@ -43,7 +43,13 @@ internal record Method
 
 		if (alreadyDefinedMethods is not null)
 		{
-			if (alreadyDefinedMethods.Exists(m => m.HasSameSignature(this, distinguishRefKinds: false)))
+			// A member of another interface with the same setup or verify members gets its own ones behind
+			// Mock.As<T>(). A class mock only overrides the member of the more derived class, because base.M(value)
+			// would call that one. Overloads of the same type share their setup and verify members instead
+			// (see Class.ShareSurfaceOfOverloads).
+			if (alreadyDefinedMethods.Exists(m => m.HasSameSignature(this, distinguishRefKinds: false) ||
+			                                      (!string.Equals(m.ContainingType, ContainingType, StringComparison.Ordinal) &&
+			                                       m.HasSameSurface(this))))
 			{
 				ExplicitImplementation = ContainingType;
 			}
@@ -131,6 +137,13 @@ internal record Method
 
 	public EquatableArray<MethodParameter> Parameters { get; }
 	public string? ExplicitImplementation { get; init; }
+
+	/// <summary>
+	///     Whether the method shares the setup and verify members of an overload of the same type, because the mock cannot
+	///     give it separate ones (see <see cref="HasSameSurface(Method)" />).
+	/// </summary>
+	public bool SharesSurfaceOfOverload { get; init; }
+
 	public EquatableArray<Attribute>? Attributes { get; }
 
 	/// <summary>
@@ -222,15 +235,61 @@ internal record Method
 	///     uses (CS0663), although they are different members: <paramref name="distinguishRefKinds" /> tells them apart.
 	/// </summary>
 	internal bool HasSameSignature(Method other, bool distinguishRefKinds)
+		=> HasSameSignature(other, distinguishRefKinds ? SameRefKind : SamePassingMode);
+
+	/// <summary>
+	///     Members that differ only in whether a parameter is passed by value or with <see langword="in" /> or
+	///     <c>ref readonly</c> can be declared side by side, but the mock would give them the same setup or verify
+	///     members: both take an <c>IParameter&lt;T&gt;</c> for a parameter passed with <see langword="in" />, and the
+	///     verify members also for one passed with <c>ref readonly</c>, unless a method gets no verify members because of
+	///     a ref struct. Static and protected members get their own setup and verify members.
+	/// </summary>
+	internal bool HasSameSurface(Method other)
+		=> MemberType == other.MemberType &&
+		   (HasSameSignature(other, SameSetupParameter) ||
+		    (HasVerifyMembers() && other.HasVerifyMembers() && HasSameSignature(other, SameVerifyParameter)));
+
+	private bool HasVerifyMembers()
+		=> !HasUnsupportedRefStructReturn && !Parameters.Any(parameter => parameter.NeedsRefStructPipeline());
+
+	private bool HasSameSignature(Method other, Func<RefKind, RefKind, bool> sameRefKind)
 		=> string.Equals(NameWithoutTypeParameters, other.NameWithoutTypeParameters, StringComparison.Ordinal) &&
 		   (GenericParameters?.Count ?? 0) == (other.GenericParameters?.Count ?? 0) &&
-		   HaveSameIdentity(Parameters, GenericParameters, other.Parameters, other.GenericParameters, distinguishRefKinds);
+		   HaveSameIdentity(Parameters, GenericParameters, other.Parameters, other.GenericParameters, sameRefKind);
+
+	internal static bool SameRefKind(RefKind x, RefKind y) => x == y;
+
+	internal static bool SamePassingMode(RefKind x, RefKind y) => x == RefKind.None == (y == RefKind.None);
+
+	/// <inheritdoc cref="HasSameSurface(Method)" />
+	internal static bool SameSetupParameter(RefKind x, RefKind y) => ToSetupRefKind(x) == ToSetupRefKind(y);
+
+	/// <inheritdoc cref="HasSameSurface(Method)" />
+	internal static bool SameVerifyParameter(RefKind x, RefKind y) => ToVerifyRefKind(x) == ToVerifyRefKind(y);
+
+	private static RefKind ToSetupRefKind(RefKind refKind)
+		=> refKind switch
+		{
+			RefKind.In => RefKind.None,
+			RefKind.RefReadOnlyParameter => RefKind.Ref,
+			_ => refKind,
+		};
+
+	private static RefKind ToVerifyRefKind(RefKind refKind)
+		=> refKind is RefKind.In or RefKind.RefReadOnlyParameter ? RefKind.None : refKind;
 
 	/// <inheritdoc cref="HasSameSignature(Method, bool)" />
 	internal static bool HaveSameIdentity(
 		EquatableArray<MethodParameter> x, EquatableArray<GenericParameter>? xGenericParameters,
 		EquatableArray<MethodParameter> y, EquatableArray<GenericParameter>? yGenericParameters,
 		bool distinguishRefKinds)
+		=> HaveSameIdentity(x, xGenericParameters, y, yGenericParameters,
+			distinguishRefKinds ? SameRefKind : SamePassingMode);
+
+	private static bool HaveSameIdentity(
+		EquatableArray<MethodParameter> x, EquatableArray<GenericParameter>? xGenericParameters,
+		EquatableArray<MethodParameter> y, EquatableArray<GenericParameter>? yGenericParameters,
+		Func<RefKind, RefKind, bool> sameRefKind)
 	{
 		if (x.Count != y.Count)
 		{
@@ -241,10 +300,7 @@ internal record Method
 		MethodParameter[] yParameters = y.AsArray();
 		for (int i = 0; i < xParameters.Length; i++)
 		{
-			bool sameRefKind = distinguishRefKinds
-				? xParameters[i].RefKind == yParameters[i].RefKind
-				: xParameters[i].RefKind == RefKind.None == (yParameters[i].RefKind == RefKind.None);
-			if (!sameRefKind ||
+			if (!sameRefKind(xParameters[i].RefKind, yParameters[i].RefKind) ||
 			    !string.Equals(GetIdentityName(xParameters[i], xGenericParameters),
 				    GetIdentityName(yParameters[i], yGenericParameters), StringComparison.Ordinal))
 			{

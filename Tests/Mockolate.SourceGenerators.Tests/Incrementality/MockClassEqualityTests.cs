@@ -117,6 +117,20 @@ public sealed partial class MockClassEqualityTests
 	}
 
 	[Test]
+	public async Task MethodThatSharesTheSurfaceOfAnOverload_ShouldNotEqualTheSameMethodWithoutIt()
+	{
+		(Compilation compilation, INamedTypeSymbol[] symbols) = ParseSymbols(
+			"public interface IRun { void Run(int value); void Run(in int value); }", "IRun");
+
+		MockClass mock = new([symbols[0],], compilation);
+		Method overload = mock.Methods.AsArray()[1];
+
+		await That(overload.SharesSurfaceOfOverload).IsTrue();
+		await That(overload.Equals(overload with { SharesSurfaceOfOverload = false, })).IsFalse()
+			.Because("the mock records the calls of such a method for its overload");
+	}
+
+	[Test]
 	public async Task TwoMockClassesWithDifferentConstructorsWithoutArguments_ShouldNotBeEqual()
 	{
 		(Compilation unrelatedCompilation, INamedTypeSymbol[] unrelated) = ParseSymbols(

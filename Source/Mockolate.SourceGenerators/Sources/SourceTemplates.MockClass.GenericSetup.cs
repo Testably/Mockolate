@@ -24,6 +24,7 @@ internal static partial class SourceTemplates
 		Method[] genericMethods = @class.AllMethods().Where(method => method.GenericParameters is not null).ToArray();
 		return genericMethods
 			.Where(method => method.MemberType == memberType && method.ExplicitImplementation is null &&
+			                 !method.SharesSurfaceOfOverload &&
 			                 HasGenericFacadeShape(method) &&
 			                 FindAdapterMember(@class, method) is not { Member.Kind: MockAdapterMemberKind.Intercepted, })
 			.GroupBy(GetGenericFacadeSignature)
