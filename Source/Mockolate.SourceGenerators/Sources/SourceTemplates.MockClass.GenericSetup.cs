@@ -329,11 +329,15 @@ internal static partial class SourceTemplates
 
 	private static string GetGenericParameterMatch(Method method, MethodParameter parameter, string parameterType,
 		bool isMatcherOverload)
-		=> method.UsesTypeParameter(parameter.Type)
-			? isMatcherOverload
-				? $"new global::Mockolate.CovariantParameterAdapter<object?>((global::Mockolate.Parameters.IParameter?){parameter.Name} ?? global::Mockolate.Internals.Matchers.IsNull<object?>())"
-				: $"new global::Mockolate.CovariantParameterAdapter<object?>({parameter.Name} ?? global::Mockolate.Internals.Matchers.IsNull<object?>())"
-			: $"global::Mockolate.CovariantParameterAdapter<{parameterType}>.Wrap({parameter.Name} ?? global::Mockolate.Internals.Matchers.IsNull<{parameterType}>())";
+	{
+		if (!method.UsesTypeParameter(parameter.Type))
+		{
+			return $"global::Mockolate.CovariantParameterAdapter<{parameterType}>.Wrap({parameter.Name} ?? global::Mockolate.Internals.Matchers.IsNull<{parameterType}>())";
+		}
+
+		string cast = isMatcherOverload ? "(global::Mockolate.Parameters.IParameter?)" : "";
+		return $"new global::Mockolate.CovariantParameterAdapter<object?>({cast}{parameter.Name} ?? global::Mockolate.Internals.Matchers.IsNull<object?>())";
+	}
 
 	private static string GetGenericParameterNames(Method method)
 		=> string.Concat(method.Parameters.Select(parameter => $", \"{parameter.Name.TrimStart('@')}\""));
@@ -428,7 +432,7 @@ internal static partial class SourceTemplates
 				AppendRegisterGenericSetup(sb, mockRegistryName, memberIdRefs, "methodSetup", scenario);
 			}
 
-			AppendSetup(null, null);
+			AppendSetup(matcherTypes: null, typeParameters: null);
 			if (GetGenericMatcherOverload(method, parameterTypes) is (string[] matcherTypes, string typeParameters))
 			{
 				AppendSetup(matcherTypes, typeParameters);
@@ -576,7 +580,7 @@ internal static partial class SourceTemplates
 				sb.AppendLine();
 			}
 
-			AppendVerify(null, null);
+			AppendVerify(matcherTypes: null, typeParameters: null);
 			if (GetGenericMatcherOverload(method, parameterTypes) is (string[] matcherTypes, string typeParameters))
 			{
 				AppendVerify(matcherTypes, typeParameters);
