@@ -9,6 +9,10 @@
 		<!-- Runs the analyzers on the generated code, as a build does. -->
 		<ProjectReference Include="..\..\Source\Mockolate.Analyzers\Mockolate.Analyzers.csproj"/>
 		<ProjectReference Include="..\..\Source\Mockolate\Mockolate.csproj"/>
+		<!-- NetStandardReferences compiles the generated code against the netstandard2.0 build, as a consumer on a
+		     framework without [UnscopedRef] does. -->
+		<ProjectReference Include="..\..\Source\Mockolate\Mockolate.csproj" SetTargetFramework="TargetFramework=netstandard2.0"
+		                  ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true"/>
 		<PackageReference Include="Microsoft.CodeAnalysis.Analyzers" PrivateAssets="all"/>
 		<PackageReference Include="aweXpect.Snapshots"/>
 		<PackageReference Include="aweXpect.Snapshots.DiffEngine"/>
@@ -29,6 +33,14 @@
 		<AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
 			<_Parameter1>NuGetPackageRoot</_Parameter1>
 			<_Parameter2>$(NuGetPackageRoot)</_Parameter2>
+		</AssemblyAttribute>
+		<AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+			<_Parameter1>MockolateNetStandardAssembly</_Parameter1>
+			<_Parameter2>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../Source/Mockolate/bin/$(Configuration)/netstandard2.0/Mockolate.dll'))</_Parameter2>
+		</AssemblyAttribute>
+		<AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+			<_Parameter1>MockolateAssetsFile</_Parameter1>
+			<_Parameter2>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../Source/Mockolate/obj/project.assets.json'))</_Parameter2>
 		</AssemblyAttribute>
 		<!-- MSBuildProject evaluates a project with the build files of the package. -->
 		<AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">

@@ -11,10 +11,12 @@ internal readonly record struct MethodParameter
 		Type = Type.From(parameterSymbol.Type);
 		Name = Helpers.EscapeIfKeyword(parameterSymbol.Name);
 		RefKind = parameterSymbol.RefKind;
-		// A public attribute is the one of the framework or of a polyfill package, which the generated code can name.
-		IsUnscopedRef = RefKind != RefKind.None && parameterSymbol.GetAttributes().Any(attribute => attribute.AttributeClass is
+		// The compiler recognizes the attribute by its name, also an internal polyfill (e.g. of PolySharp) of the
+		// assembly that declares the member.
+		IsUnscopedRef = RefKind != RefKind.None && EntityCache.Current?.CanNameUnscopedRefAttribute != false &&
+		                parameterSymbol.GetAttributes().Any(attribute => attribute.AttributeClass is
 		{
-			Name: "UnscopedRefAttribute", DeclaredAccessibility: Accessibility.Public,
+			Name: "UnscopedRefAttribute",
 			ContainingNamespace:
 			{
 				Name: "CodeAnalysis",
@@ -79,8 +81,9 @@ internal readonly record struct MethodParameter
 	public bool IsRefReadOnlyIndexerKey { get; private init; }
 
 	/// <summary>
-	///     Whether the parameter is passed by reference and marked with a public <c>[UnscopedRef]</c>, which a
-	///     declaration matching the original signature repeats.
+	///     Whether the parameter is passed by reference and marked with <c>[UnscopedRef]</c>, which a declaration
+	///     matching the original signature repeats when the generated code can name the attribute (see
+	///     <see cref="EntityCache.CanNameUnscopedRefAttribute" />).
 	/// </summary>
 	public bool IsUnscopedRef { get; }
 

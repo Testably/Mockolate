@@ -38,7 +38,16 @@ internal sealed class EntityCache
 	private EntityCache(Compilation compilation)
 	{
 		_externAliases = GetExternAliases(compilation);
+		CanNameUnscopedRefAttribute = ComputeCanNameUnscopedRefAttribute(compilation, _externAliases);
 	}
+
+	/// <summary>
+	///     Whether the generated code can name <c>System.Diagnostics.CodeAnalysis.UnscopedRefAttribute</c>: the
+	///     compilation declares it, as a hand-written polyfill, or exactly one referenced assembly declares it accessibly
+	///     without an extern alias. A polyfill of another source generator, such as PolySharp, is not visible here. A
+	///     framework without the attribute, such as <c>netstandard2.0</c>, accepts a mock without it.
+	/// </summary>
+	public bool CanNameUnscopedRefAttribute { get; }
 
 	[field: ThreadStatic] public static EntityCache? Current { get; private set; }
 
@@ -100,6 +109,16 @@ internal sealed class EntityCache
 		}
 
 		return externAliases;
+	}
+
+	private static bool ComputeCanNameUnscopedRefAttribute(Compilation compilation,
+		Dictionary<IAssemblySymbol, string> externAliases)
+	{
+		ImmutableArray<INamedTypeSymbol> attributes =
+			compilation.GetTypesByMetadataName("System.Diagnostics.CodeAnalysis.UnscopedRefAttribute");
+		return attributes.Any(attribute => SymbolEqualityComparer.Default.Equals(attribute.ContainingAssembly, compilation.Assembly)) ||
+		       attributes.Count(attribute => !externAliases.ContainsKey(attribute.ContainingAssembly) &&
+		                                     compilation.IsSymbolAccessibleWithin(attribute, compilation.Assembly)) == 1;
 	}
 
 	public readonly struct Scope : IDisposable
