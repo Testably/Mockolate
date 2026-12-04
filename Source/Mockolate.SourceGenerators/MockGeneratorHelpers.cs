@@ -224,7 +224,6 @@ internal static partial class MockGeneratorHelpers
 		   SyntaxFacts.GetKeywordKind(typeSymbol.Name) == SyntaxKind.None &&
 		   !UsesTypeNestedInGenericType(typeSymbol) &&
 		   !HasStaticAbstractMembers(typeSymbol) &&
-		   !HasNonPublicAbstractMembers(typeSymbol) &&
 		   !HasMemberNamedCreateMock(typeSymbol, sourceAssembly) &&
 		   Helpers.IsAccessibleFrom(typeSymbol, sourceAssembly) &&
 		   GetTypeArgumentDepth(typeSymbol) <= MaxTypeArgumentDepth &&
@@ -428,15 +427,6 @@ internal static partial class MockGeneratorHelpers
 	private static bool HasStaticAbstractMembers(INamedTypeSymbol typeSymbol)
 		=> typeSymbol.GetMembers().Concat(typeSymbol.AllInterfaces.SelectMany(i => i.GetMembers()))
 			.Any(member => member is { IsStatic: true, IsAbstract: true, });
-
-	/// <summary>
-	///     Whether the interface <paramref name="typeSymbol" /> has an abstract member that is not public, which the
-	///     generated mock cannot implement (CS0737).
-	/// </summary>
-	private static bool HasNonPublicAbstractMembers(INamedTypeSymbol typeSymbol)
-		=> typeSymbol.GetMembers().Concat(typeSymbol.AllInterfaces.SelectMany(i => i.GetMembers()))
-			.Any(member => member is { IsStatic: false, IsAbstract: true, } &&
-			               member.DeclaredAccessibility != Accessibility.Public);
 
 	/// <summary>
 	///     Whether auto-mocking leaves the type of <paramref name="member" /> alone: a method with a type parameter that

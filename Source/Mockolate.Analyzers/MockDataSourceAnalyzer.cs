@@ -930,7 +930,7 @@ isEnabledByDefault: true,
 		// A delegate mock only implements Invoke, not the virtual members of MulticastDelegate.
 		if (type.DelegateInvokeMethod is { } invoke)
 		{
-			return invoke.ReturnsByRef || invoke.ReturnsByRefReadonly || IsUnsupportedMember(invoke, isClass: true) ? invoke : null;
+			return invoke.ReturnsByRef || invoke.ReturnsByRefReadonly || IsUnsupportedMember(invoke) ? invoke : null;
 		}
 
 		bool isClass = type.TypeKind != TypeKind.Interface;
@@ -939,7 +939,7 @@ isEnabledByDefault: true,
 		return types.SelectMany(declaring => declaring.GetMembers())
 			.FirstOrDefault(member => !overridden.Contains(member) &&
 			                          IsImplementedByMock(member, type, isClass, sourceAssembly) &&
-			                          IsUnsupportedMember(member, isClass));
+			                          IsUnsupportedMember(member));
 	}
 
 	private static IEnumerable<ITypeSymbol> GetBaseTypes(ITypeSymbol type)
@@ -985,9 +985,8 @@ isEnabledByDefault: true,
 		   GetSignatureTypes(member).All(signatureType =>
 			   MockabilityAnalyzer.IsTypeAccessibleFrom(signatureType, sourceAssembly));
 
-	private static bool IsUnsupportedMember(ISymbol member, bool isClass)
-		=> (!isClass && member is { IsAbstract: true, } && member.DeclaredAccessibility != Accessibility.Public) ||
-		   ConstructorRules.HasUsageDiagnostic(member) ||
+	private static bool IsUnsupportedMember(ISymbol member)
+		=> ConstructorRules.HasUsageDiagnostic(member) ||
 		   member switch
 		   {
 			   IPropertySymbol property => (property.Type.IsRefLikeType &&

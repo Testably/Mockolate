@@ -194,6 +194,7 @@ public sealed partial class CrossAssemblyEmissionTests
 		                                                      public interface IMyService
 		                                                      {
 		                                                      	int GetValue();
+		                                                      	int GetDefaultValue() => 1;
 		                                                      }
 
 		                                                      public abstract class MyAbstractService
@@ -222,7 +223,8 @@ public sealed partial class CrossAssemblyEmissionTests
 		await That(result.Sources).ContainsKey("Mock.IMyService.g.cs").And
 			.ContainsKey("Mock.MyAbstractService.g.cs");
 		await That(result.Sources["Mock.IMyService.g.cs"])
-			.Contains("public int GetValue()");
+			.Contains("public int GetValue()").And
+			.Contains("public int GetDefaultValue()");
 		await That(result.Sources["Mock.MyAbstractService.g.cs"])
 			.Contains("public override string Name").And
 			.Contains("public override int Compute()");

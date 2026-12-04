@@ -187,7 +187,6 @@ public sealed partial class PropertyEmissionTests
 			         bool? SomeReadOnlyProperty { get; }
 			         bool? SomeWriteOnlyProperty { set; }
 			         internal int SomeInternalProperty { get; set; }
-			         private int SomePrivateProperty { get; set; }
 			         private protected int SomePrivateProtectedProperty { get; set; }
 			     }
 			     """);
@@ -250,7 +249,7 @@ public sealed partial class PropertyEmissionTests
 			          """).IgnoringNewlineStyle().And
 			.Contains("""
 			          		/// <inheritdoc cref="global::MyCode.IMyService.SomeInternalProperty" />
-			          		internal int SomeInternalProperty
+			          		int global::MyCode.IMyService.SomeInternalProperty
 			          		{
 			          			get
 			          			{
@@ -273,53 +272,20 @@ public sealed partial class PropertyEmissionTests
 			          		}
 			          """).IgnoringNewlineStyle().And
 			.Contains("""
-			          		/// <inheritdoc cref="global::MyCode.IMyService.SomePrivateProperty" />
-			          		private int SomePrivateProperty
-			          		{
-			          			get
-			          			{
-			          				if (this.MockRegistry.Wraps is global::MyCode.IMyService)
-			          				{
-			          					global::MyCode.IMyService wraps = (global::MyCode.IMyService)this.MockRegistry.Wraps;
-			          					return this.MockRegistry.GetProperty<int>(global::Mockolate.Mock.IMyService.MemberId_SomePrivateProperty_Get, global::Mockolate.Mock.IMyService.PropertyAccess_SomePrivateProperty_Get, static b => b.DefaultValue.Generate(default(int)!), () => wraps.SomePrivateProperty);
-			          				}
-
-			          				return this.MockRegistry.GetProperty<int>(global::Mockolate.Mock.IMyService.MemberId_SomePrivateProperty_Get, global::Mockolate.Mock.IMyService.PropertyAccess_SomePrivateProperty_Get, static b => b.DefaultValue.Generate(default(int)!));
-			          			}
-			          			set
-			          			{
-			          				this.MockRegistry.SetProperty<int>(global::Mockolate.Mock.IMyService.MemberId_SomePrivateProperty_Get, global::Mockolate.Mock.IMyService.MemberId_SomePrivateProperty_Set, "global::MyCode.IMyService.SomePrivateProperty", value);
-			          				if (this.MockRegistry.Wraps is global::MyCode.IMyService wraps)
-			          				{
-			          					wraps.SomePrivateProperty = value;
-			          				}
-			          			}
-			          		}
-			          """).IgnoringNewlineStyle().And
-			.Contains("""
 			          		/// <inheritdoc cref="global::MyCode.IMyService.SomePrivateProtectedProperty" />
-			          		private protected int SomePrivateProtectedProperty
+			          		int global::MyCode.IMyService.SomePrivateProtectedProperty
 			          		{
 			          			get
 			          			{
-			          				if (this.MockRegistry.Wraps is global::MyCode.IMyService)
-			          				{
-			          					global::MyCode.IMyService wraps = (global::MyCode.IMyService)this.MockRegistry.Wraps;
-			          					return this.MockRegistry.GetProperty<int>(global::Mockolate.Mock.IMyService.MemberId_SomePrivateProtectedProperty_Get, global::Mockolate.Mock.IMyService.PropertyAccess_SomePrivateProtectedProperty_Get, static b => b.DefaultValue.Generate(default(int)!), () => wraps.SomePrivateProtectedProperty);
-			          				}
-
 			          				return this.MockRegistry.GetProperty<int>(global::Mockolate.Mock.IMyService.MemberId_SomePrivateProtectedProperty_Get, global::Mockolate.Mock.IMyService.PropertyAccess_SomePrivateProtectedProperty_Get, static b => b.DefaultValue.Generate(default(int)!));
 			          			}
 			          			set
 			          			{
 			          				this.MockRegistry.SetProperty<int>(global::Mockolate.Mock.IMyService.MemberId_SomePrivateProtectedProperty_Get, global::Mockolate.Mock.IMyService.MemberId_SomePrivateProtectedProperty_Set, "global::MyCode.IMyService.SomePrivateProtectedProperty", value);
-			          				if (this.MockRegistry.Wraps is global::MyCode.IMyService wraps)
-			          				{
-			          					wraps.SomePrivateProtectedProperty = value;
-			          				}
 			          			}
 			          		}
 			          """).IgnoringNewlineStyle();
+		await That(result.Diagnostics).IsEmpty();
 	}
 
 	[Test]

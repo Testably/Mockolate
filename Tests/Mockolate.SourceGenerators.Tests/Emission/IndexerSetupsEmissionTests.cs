@@ -26,7 +26,7 @@ public sealed partial class IndexerSetupsEmissionTests
 
 			         public interface IMyInterface
 			         {
-			             int this[int v1, bool v2, double v3, long v4, CancellationToken v5];
+			             int this[int v1, bool v2, double v3, long v4, CancellationToken v5] { get; set; }
 			         }
 			     }
 			     """, typeof(CancellationToken));
@@ -92,7 +92,7 @@ public sealed partial class IndexerSetupsEmissionTests
 
 			         public interface IMyInterface
 			         {
-			             int this[int v1, bool v2, double v3, long v4, string v5, int v6];
+			             int this[int v1, bool v2, double v3, long v4, string v5, int v6] { get; set; }
 			         }
 			     }
 			     """);
