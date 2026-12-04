@@ -3933,7 +3933,7 @@ namespace Mockolate.Internals
 
 	/// <summary>Setup for a generic method with 5 parameters, for any type argument, matching against individual <see cref="global::Mockolate.Parameters.IParameterMatch{T}">IParameterMatch&lt;T&gt;</see>.</summary>
 	[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-	internal sealed class GenericMethodSetup<T1, T2, T3, T4, T5> : global::Mockolate.Setup.VoidMethodSetup<T1, T2, T3, T4, T5>.WithParameterCollection, global::Mockolate.Internals.IMethodSetupForAnyTypeArguments,
+	internal sealed class GenericMethodSetup<T1, T2, T3, T4, T5> : global::Mockolate.Setup.VoidMethodSetup<T1, T2, T3, T4, T5>.WithParameterCollection, global::Mockolate.Internals.IMethodSetupForAnyTypeArguments, global::Mockolate.Internals.IGenericMethodParameterTypes,
 		global::Mockolate.Setup.IGenericMethodSetupCallbackBuilder<T1, T2, T3, T4, T5>, global::Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5>
 	{
 		private readonly global::System.Func<global::Mockolate.Internals.IMethodInvocationParameters, bool>? _isCallOf;
@@ -3953,7 +3953,24 @@ namespace Mockolate.Internals
 			   global::Mockolate.Internals.GenericMethodInvocations.TryGetValue(invocation, 2, out T3 p3Value) &&
 			   global::Mockolate.Internals.GenericMethodInvocations.TryGetValue(invocation, 3, out T4 p4Value) &&
 			   global::Mockolate.Internals.GenericMethodInvocations.TryGetValue(invocation, 4, out T5 p5Value) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter1, invocation, 0) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter2, invocation, 1) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter3, invocation, 2) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter4, invocation, 3) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter5, invocation, 4) &&
 			   Matches(p1Value, p2Value, p3Value, p4Value, p5Value);
+
+		/// <inheritdoc cref="global::Mockolate.Internals.IGenericMethodParameterTypes.MatchesParameterType(int, global::System.Type, global::Mockolate.Internals.ParameterTypeDependency)" />
+		bool global::Mockolate.Internals.IGenericMethodParameterTypes.MatchesParameterType(int index, global::System.Type parameterType, global::Mockolate.Internals.ParameterTypeDependency dependency)
+			=> index switch
+			{
+				0 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter1, parameterType, dependency),
+				1 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter2, parameterType, dependency),
+				2 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter3, parameterType, dependency),
+				3 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter4, parameterType, dependency),
+				4 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter5, parameterType, dependency),
+				_ => true,
+			};
 
 		/// <inheritdoc />
 		global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5>.SkippingBaseClass(bool skipBaseClass)
@@ -4223,7 +4240,7 @@ namespace Mockolate.Internals
 
 	/// <summary>Setup for a generic method with 7 parameters, for any type argument, matching against individual <see cref="global::Mockolate.Parameters.IParameterMatch{T}">IParameterMatch&lt;T&gt;</see>.</summary>
 	[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-	internal sealed class GenericMethodSetup<T1, T2, T3, T4, T5, T6, T7> : global::Mockolate.Setup.VoidMethodSetup<T1, T2, T3, T4, T5, T6, T7>.WithParameterCollection, global::Mockolate.Internals.IMethodSetupForAnyTypeArguments,
+	internal sealed class GenericMethodSetup<T1, T2, T3, T4, T5, T6, T7> : global::Mockolate.Setup.VoidMethodSetup<T1, T2, T3, T4, T5, T6, T7>.WithParameterCollection, global::Mockolate.Internals.IMethodSetupForAnyTypeArguments, global::Mockolate.Internals.IGenericMethodParameterTypes,
 		global::Mockolate.Setup.IGenericMethodSetupCallbackBuilder<T1, T2, T3, T4, T5, T6, T7>, global::Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5, T6, T7>
 	{
 		private readonly global::System.Func<global::Mockolate.Internals.IMethodInvocationParameters, bool>? _isCallOf;
@@ -4245,7 +4262,28 @@ namespace Mockolate.Internals
 			   global::Mockolate.Internals.GenericMethodInvocations.TryGetValue(invocation, 4, out T5 p5Value) &&
 			   global::Mockolate.Internals.GenericMethodInvocations.TryGetValue(invocation, 5, out T6 p6Value) &&
 			   global::Mockolate.Internals.GenericMethodInvocations.TryGetValue(invocation, 6, out T7 p7Value) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter1, invocation, 0) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter2, invocation, 1) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter3, invocation, 2) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter4, invocation, 3) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter5, invocation, 4) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter6, invocation, 5) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter7, invocation, 6) &&
 			   Matches(p1Value, p2Value, p3Value, p4Value, p5Value, p6Value, p7Value);
+
+		/// <inheritdoc cref="global::Mockolate.Internals.IGenericMethodParameterTypes.MatchesParameterType(int, global::System.Type, global::Mockolate.Internals.ParameterTypeDependency)" />
+		bool global::Mockolate.Internals.IGenericMethodParameterTypes.MatchesParameterType(int index, global::System.Type parameterType, global::Mockolate.Internals.ParameterTypeDependency dependency)
+			=> index switch
+			{
+				0 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter1, parameterType, dependency),
+				1 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter2, parameterType, dependency),
+				2 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter3, parameterType, dependency),
+				3 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter4, parameterType, dependency),
+				4 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter5, parameterType, dependency),
+				5 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter6, parameterType, dependency),
+				6 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter7, parameterType, dependency),
+				_ => true,
+			};
 
 		/// <inheritdoc />
 		global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5, T6, T7> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5, T6, T7>.SkippingBaseClass(bool skipBaseClass)
@@ -4525,7 +4563,7 @@ namespace Mockolate.Internals
 
 	/// <summary>Setup for a generic method with 17 parameters, for any type argument, matching against individual <see cref="global::Mockolate.Parameters.IParameterMatch{T}">IParameterMatch&lt;T&gt;</see>.</summary>
 	[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-	internal sealed class GenericMethodSetup<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> : global::Mockolate.Setup.VoidMethodSetup<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>.WithParameterCollection, global::Mockolate.Internals.IMethodSetupForAnyTypeArguments,
+	internal sealed class GenericMethodSetup<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> : global::Mockolate.Setup.VoidMethodSetup<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>.WithParameterCollection, global::Mockolate.Internals.IMethodSetupForAnyTypeArguments, global::Mockolate.Internals.IGenericMethodParameterTypes,
 		global::Mockolate.Setup.IGenericMethodSetupCallbackBuilder<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>, global::Mockolate.Setup.IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>
 	{
 		private readonly global::System.Func<global::Mockolate.Internals.IMethodInvocationParameters, bool>? _isCallOf;
@@ -4557,7 +4595,48 @@ namespace Mockolate.Internals
 			   global::Mockolate.Internals.GenericMethodInvocations.TryGetValue(invocation, 14, out T15 p15Value) &&
 			   global::Mockolate.Internals.GenericMethodInvocations.TryGetValue(invocation, 15, out T16 p16Value) &&
 			   global::Mockolate.Internals.GenericMethodInvocations.TryGetValue(invocation, 16, out T17 p17Value) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter1, invocation, 0) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter2, invocation, 1) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter3, invocation, 2) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter4, invocation, 3) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter5, invocation, 4) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter6, invocation, 5) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter7, invocation, 6) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter8, invocation, 7) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter9, invocation, 8) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter10, invocation, 9) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter11, invocation, 10) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter12, invocation, 11) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter13, invocation, 12) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter14, invocation, 13) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter15, invocation, 14) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter16, invocation, 15) &&
+			   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter17, invocation, 16) &&
 			   Matches(p1Value, p2Value, p3Value, p4Value, p5Value, p6Value, p7Value, p8Value, p9Value, p10Value, p11Value, p12Value, p13Value, p14Value, p15Value, p16Value, p17Value);
+
+		/// <inheritdoc cref="global::Mockolate.Internals.IGenericMethodParameterTypes.MatchesParameterType(int, global::System.Type, global::Mockolate.Internals.ParameterTypeDependency)" />
+		bool global::Mockolate.Internals.IGenericMethodParameterTypes.MatchesParameterType(int index, global::System.Type parameterType, global::Mockolate.Internals.ParameterTypeDependency dependency)
+			=> index switch
+			{
+				0 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter1, parameterType, dependency),
+				1 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter2, parameterType, dependency),
+				2 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter3, parameterType, dependency),
+				3 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter4, parameterType, dependency),
+				4 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter5, parameterType, dependency),
+				5 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter6, parameterType, dependency),
+				6 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter7, parameterType, dependency),
+				7 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter8, parameterType, dependency),
+				8 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter9, parameterType, dependency),
+				9 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter10, parameterType, dependency),
+				10 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter11, parameterType, dependency),
+				11 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter12, parameterType, dependency),
+				12 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter13, parameterType, dependency),
+				13 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter14, parameterType, dependency),
+				14 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter15, parameterType, dependency),
+				15 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter16, parameterType, dependency),
+				16 => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter17, parameterType, dependency),
+				_ => true,
+			};
 
 		/// <inheritdoc />
 		global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> global::Mockolate.Setup.IGenericMethodSetup<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>.SkippingBaseClass(bool skipBaseClass)

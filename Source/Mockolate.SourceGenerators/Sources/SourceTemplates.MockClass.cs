@@ -3201,7 +3201,7 @@ internal static partial class SourceTemplates
 
 		string memberIdRef = memberIdPrefix + memberIds.GetMethodIdentifier(method);
 		bool isGeneric = method.GenericParameters is not null && method.GenericParameters.Value.Count > 0;
-		(string Type, string MatchArgs)? genericDispatch = isGeneric ? GetGenericDispatch(method) : null;
+		(string Type, string MatchArgs, (int Index, string Type)[] ParameterTypes)? genericDispatch = isGeneric ? GetGenericDispatch(@class, method) : null;
 		string? genericSetup = genericDispatch is null
 			? null
 			: Helpers.GetUniqueLocalVariableName("genericMethodSetup", method.Parameters);
@@ -3209,7 +3209,7 @@ internal static partial class SourceTemplates
 		{
 			EmitMethodSetupLookupWithGeneric(sb, "\t\t\t", mockRegistry, methodSetup, methodSetupType, memberIdRef,
 				method.GetUniqueNameString(), sb2.ToString(), genericSetup!, dispatch.Type, GetGenericSetupName(method),
-				dispatch.MatchArgs, method.Parameters);
+				dispatch.MatchArgs, dispatch.ParameterTypes, method.Parameters);
 		}
 		else
 		{

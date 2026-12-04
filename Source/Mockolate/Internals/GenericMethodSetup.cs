@@ -298,7 +298,7 @@ public sealed class GenericMethodSetupWithParameters<T1> : VoidMethodSetup<T1>.W
 [DebuggerNonUserCode]
 #endif
 public sealed class GenericMethodSetup<T1> : VoidMethodSetup<T1>.WithParameterCollection, IMethodSetupForAnyTypeArguments,
-	IGenericMethodSetupCallbackBuilder<T1>, IGenericMethodSetupReturnBuilder<T1>
+	IGenericMethodParameterTypes, IGenericMethodSetupCallbackBuilder<T1>, IGenericMethodSetupReturnBuilder<T1>
 {
 	private readonly Func<IMethodInvocationParameters, bool>? _isCallOf;
 
@@ -314,7 +314,16 @@ public sealed class GenericMethodSetup<T1> : VoidMethodSetup<T1>.WithParameterCo
 	protected override bool MatchesInteraction(IMethodInteraction interaction)
 		=> GenericMethodInvocations.TryGetInvocation(interaction, Name, 1, _isCallOf, out IMethodInvocationParameters invocation) &&
 		   GenericMethodInvocations.TryGetValue(invocation, 0, out T1 p1Value) &&
+		   GenericMethodInvocations.MatchesType(Parameter1, invocation, 0) &&
 		   Matches(p1Value);
+
+	/// <inheritdoc cref="IGenericMethodParameterTypes.MatchesParameterType(int, Type, ParameterTypeDependency)" />
+	bool IGenericMethodParameterTypes.MatchesParameterType(int index, Type parameterType, ParameterTypeDependency dependency)
+		=> index switch
+		{
+			0 => GenericMethodInvocations.MatchesType(Parameter1, parameterType, dependency),
+			_ => true,
+		};
 
 	/// <inheritdoc />
 	IGenericMethodSetup<T1> IGenericMethodSetup<T1>.SkippingBaseClass(bool skipBaseClass)
@@ -599,7 +608,7 @@ public sealed class GenericMethodSetupWithParameters<T1, T2> : VoidMethodSetup<T
 [DebuggerNonUserCode]
 #endif
 public sealed class GenericMethodSetup<T1, T2> : VoidMethodSetup<T1, T2>.WithParameterCollection, IMethodSetupForAnyTypeArguments,
-	IGenericMethodSetupCallbackBuilder<T1, T2>, IGenericMethodSetupReturnBuilder<T1, T2>
+	IGenericMethodParameterTypes, IGenericMethodSetupCallbackBuilder<T1, T2>, IGenericMethodSetupReturnBuilder<T1, T2>
 {
 	private readonly Func<IMethodInvocationParameters, bool>? _isCallOf;
 
@@ -616,7 +625,18 @@ public sealed class GenericMethodSetup<T1, T2> : VoidMethodSetup<T1, T2>.WithPar
 		=> GenericMethodInvocations.TryGetInvocation(interaction, Name, 2, _isCallOf, out IMethodInvocationParameters invocation) &&
 		   GenericMethodInvocations.TryGetValue(invocation, 0, out T1 p1Value) &&
 		   GenericMethodInvocations.TryGetValue(invocation, 1, out T2 p2Value) &&
+		   GenericMethodInvocations.MatchesType(Parameter1, invocation, 0) &&
+		   GenericMethodInvocations.MatchesType(Parameter2, invocation, 1) &&
 		   Matches(p1Value, p2Value);
+
+	/// <inheritdoc cref="IGenericMethodParameterTypes.MatchesParameterType(int, Type, ParameterTypeDependency)" />
+	bool IGenericMethodParameterTypes.MatchesParameterType(int index, Type parameterType, ParameterTypeDependency dependency)
+		=> index switch
+		{
+			0 => GenericMethodInvocations.MatchesType(Parameter1, parameterType, dependency),
+			1 => GenericMethodInvocations.MatchesType(Parameter2, parameterType, dependency),
+			_ => true,
+		};
 
 	/// <inheritdoc />
 	IGenericMethodSetup<T1, T2> IGenericMethodSetup<T1, T2>.SkippingBaseClass(bool skipBaseClass)
@@ -902,7 +922,7 @@ public sealed class GenericMethodSetupWithParameters<T1, T2, T3> : VoidMethodSet
 [DebuggerNonUserCode]
 #endif
 public sealed class GenericMethodSetup<T1, T2, T3> : VoidMethodSetup<T1, T2, T3>.WithParameterCollection, IMethodSetupForAnyTypeArguments,
-	IGenericMethodSetupCallbackBuilder<T1, T2, T3>, IGenericMethodSetupReturnBuilder<T1, T2, T3>
+	IGenericMethodParameterTypes, IGenericMethodSetupCallbackBuilder<T1, T2, T3>, IGenericMethodSetupReturnBuilder<T1, T2, T3>
 {
 	private readonly Func<IMethodInvocationParameters, bool>? _isCallOf;
 
@@ -920,7 +940,20 @@ public sealed class GenericMethodSetup<T1, T2, T3> : VoidMethodSetup<T1, T2, T3>
 		   GenericMethodInvocations.TryGetValue(invocation, 0, out T1 p1Value) &&
 		   GenericMethodInvocations.TryGetValue(invocation, 1, out T2 p2Value) &&
 		   GenericMethodInvocations.TryGetValue(invocation, 2, out T3 p3Value) &&
+		   GenericMethodInvocations.MatchesType(Parameter1, invocation, 0) &&
+		   GenericMethodInvocations.MatchesType(Parameter2, invocation, 1) &&
+		   GenericMethodInvocations.MatchesType(Parameter3, invocation, 2) &&
 		   Matches(p1Value, p2Value, p3Value);
+
+	/// <inheritdoc cref="IGenericMethodParameterTypes.MatchesParameterType(int, Type, ParameterTypeDependency)" />
+	bool IGenericMethodParameterTypes.MatchesParameterType(int index, Type parameterType, ParameterTypeDependency dependency)
+		=> index switch
+		{
+			0 => GenericMethodInvocations.MatchesType(Parameter1, parameterType, dependency),
+			1 => GenericMethodInvocations.MatchesType(Parameter2, parameterType, dependency),
+			2 => GenericMethodInvocations.MatchesType(Parameter3, parameterType, dependency),
+			_ => true,
+		};
 
 	/// <inheritdoc />
 	IGenericMethodSetup<T1, T2, T3> IGenericMethodSetup<T1, T2, T3>.SkippingBaseClass(bool skipBaseClass)
@@ -1207,7 +1240,7 @@ public sealed class GenericMethodSetupWithParameters<T1, T2, T3, T4> : VoidMetho
 [DebuggerNonUserCode]
 #endif
 public sealed class GenericMethodSetup<T1, T2, T3, T4> : VoidMethodSetup<T1, T2, T3, T4>.WithParameterCollection, IMethodSetupForAnyTypeArguments,
-	IGenericMethodSetupCallbackBuilder<T1, T2, T3, T4>, IGenericMethodSetupReturnBuilder<T1, T2, T3, T4>
+	IGenericMethodParameterTypes, IGenericMethodSetupCallbackBuilder<T1, T2, T3, T4>, IGenericMethodSetupReturnBuilder<T1, T2, T3, T4>
 {
 	private readonly Func<IMethodInvocationParameters, bool>? _isCallOf;
 
@@ -1227,7 +1260,22 @@ public sealed class GenericMethodSetup<T1, T2, T3, T4> : VoidMethodSetup<T1, T2,
 		   GenericMethodInvocations.TryGetValue(invocation, 1, out T2 p2Value) &&
 		   GenericMethodInvocations.TryGetValue(invocation, 2, out T3 p3Value) &&
 		   GenericMethodInvocations.TryGetValue(invocation, 3, out T4 p4Value) &&
+		   GenericMethodInvocations.MatchesType(Parameter1, invocation, 0) &&
+		   GenericMethodInvocations.MatchesType(Parameter2, invocation, 1) &&
+		   GenericMethodInvocations.MatchesType(Parameter3, invocation, 2) &&
+		   GenericMethodInvocations.MatchesType(Parameter4, invocation, 3) &&
 		   Matches(p1Value, p2Value, p3Value, p4Value);
+
+	/// <inheritdoc cref="IGenericMethodParameterTypes.MatchesParameterType(int, Type, ParameterTypeDependency)" />
+	bool IGenericMethodParameterTypes.MatchesParameterType(int index, Type parameterType, ParameterTypeDependency dependency)
+		=> index switch
+		{
+			0 => GenericMethodInvocations.MatchesType(Parameter1, parameterType, dependency),
+			1 => GenericMethodInvocations.MatchesType(Parameter2, parameterType, dependency),
+			2 => GenericMethodInvocations.MatchesType(Parameter3, parameterType, dependency),
+			3 => GenericMethodInvocations.MatchesType(Parameter4, parameterType, dependency),
+			_ => true,
+		};
 
 	/// <inheritdoc />
 	IGenericMethodSetup<T1, T2, T3, T4> IGenericMethodSetup<T1, T2, T3, T4>.SkippingBaseClass(bool skipBaseClass)

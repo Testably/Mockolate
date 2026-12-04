@@ -10,7 +10,7 @@ namespace Mockolate.Tests.GeneratorShapes;
 public sealed partial class GenericMethodAnyTypeArgumentTests
 {
 	[Test]
-	public async Task SetupGeneric_ShouldMatchEveryTypeArgument()
+	public async Task SetupGeneric_ShouldMatchTheTypeArgumentOfTheMatcher()
 	{
 		IGenericMethodAnyTypeArgument sut = IGenericMethodAnyTypeArgument.CreateMock();
 		List<object?> received = [];
@@ -20,8 +20,24 @@ public sealed partial class GenericMethodAnyTypeArgumentTests
 		sut.Plain<object>("b");
 		sut.Plain(1);
 
-		await That(received).IsEqualTo(["a", "b",])
-			.Because("the matcher is checked against the runtime value, whatever the type argument");
+		await That(received).IsEqualTo(["a",])
+			.Because("a matcher of string matches the calls with the type argument string, not those with object");
+	}
+
+	[Test]
+	public async Task SetupGeneric_WithAnObjectMatcher_ShouldMatchEveryTypeArgument()
+	{
+		IGenericMethodAnyTypeArgument sut = IGenericMethodAnyTypeArgument.CreateMock();
+		List<object?> received = [];
+		sut.Mock.SetupGeneric.Plain(It.IsAny<object>()).Do(value => received.Add(value));
+
+		sut.Plain("a");
+		sut.Plain<object>("b");
+		sut.Plain(1);
+		sut.Plain<string?>(null);
+
+		await That(received).IsEqualTo(["a", "b", 1, null,]);
+		await That(sut.Mock.VerifyGeneric.Plain(It.IsAny<object?>())).Exactly(4);
 	}
 
 	[Test]
@@ -51,12 +67,13 @@ public sealed partial class GenericMethodAnyTypeArgumentTests
 		sut.Plain("a");
 		sut.Plain<object>(3);
 
-		await That(received).IsEqualTo([1, 3,])
-			.Because("the matcher is checked against the boxed value, whatever the type argument");
-		await That(matched).IsEqualTo([1, 3,]);
-		await That(sut.Mock.VerifyGeneric.Plain(It.IsAny<int>())).Twice();
+		await That(received).IsEqualTo([1,])
+			.Because("a matcher of int matches the calls with the type argument int, not those with object");
+		await That(matched).IsEqualTo([1,]);
+		await That(sut.Mock.VerifyGeneric.Plain(It.IsAny<int>())).Once();
 		await That(sut.Mock.VerifyGeneric.Plain(It.Is(1))).Once();
 		await That(sut.Mock.VerifyGeneric.Plain(It.IsAny<long>())).Once();
+		await That(sut.Mock.VerifyGeneric.Plain(It.Is<object>(3))).Once();
 	}
 
 	[Test]
@@ -362,7 +379,8 @@ public sealed partial class GenericMethodAnyTypeArgumentTests
 		_ = sut.Send(new IntRequest());
 		_ = sut.Send(new StringRequest());
 
-		await That(sut.Mock.VerifyGeneric.Plain(It.IsAny<string>())).Twice();
+		await That(sut.Mock.VerifyGeneric.Plain(It.IsAny<string>())).Once();
+		await That(sut.Mock.VerifyGeneric.Plain(It.Satisfies<object>(value => value is string))).Twice();
 		await That(sut.Mock.VerifyGeneric.Plain(It.Satisfies<object>(value => value is int))).Once();
 		await That(sut.Mock.VerifyGeneric.Plain(Match.AnyParameters())).Exactly(3);
 		await That(sut.Mock.VerifyGeneric.Deserialize(It.Is("x"))).Once();
@@ -437,7 +455,7 @@ public sealed partial class GenericMethodAnyTypeArgumentTests
 		sut.Plain(1);
 		sut.Sibling(1);
 
-		await That(sut.Mock.VerifySetup(plain)).Twice();
+		await That(sut.Mock.VerifySetup(plain)).Once();
 		await That(sut.Mock.VerifySetup(any)).Exactly(3)
 			.Because("the non-generic sibling is another method");
 	}
@@ -523,7 +541,10 @@ public sealed partial class GenericMethodAnyTypeArgumentTests
 		sut.Four<object>("a", 1, 2, "d");
 		sut.Four(1, 2, 3, 4);
 
-		await That(count).IsEqualTo(2);
+		await That(count).IsEqualTo(1)
+			.Because("each matcher of string only matches the calls with the type argument string");
+		await That(sut.Mock.VerifyGeneric.Four(It.IsAny<object>(), It.IsAny<object>(), It.IsAny<object>(), It.IsAny<object>()))
+			.Exactly(3);
 		await That(sut.Mock.VerifyGeneric.Four(Match.AnyParameters())).Exactly(3);
 	}
 

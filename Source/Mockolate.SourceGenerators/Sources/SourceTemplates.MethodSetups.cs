@@ -917,10 +917,10 @@ internal static partial class SourceTemplates
 			$"{isCallOf}, global::Mockolate.Parameters.IParameters parameters{parameterNames}", $", parameters{parameterNameArgs}");
 		AppendAnyTypeArgumentsSetup("GenericMethodSetup", "WithParameterCollection",
 			"matching against individual <see cref=\"global::Mockolate.Parameters.IParameterMatch{T}\" />",
-			isCallOf + parameterMatches, parameterMatchArgs);
+			isCallOf + parameterMatches, parameterMatchArgs, matchesParameterTypes: true);
 
 		void AppendAnyTypeArgumentsSetup(string className, string baseClassName, string matching, string constructorParameters,
-			string constructorArguments)
+			string constructorArguments, bool matchesParameterTypes = false)
 		{
 			sb.Append("\t/// <summary>Setup for a generic method with ").Append(numberOfParameters)
 				.Append(" parameters, for any type argument, ").Append(matching).Append(".</summary>").AppendLine();
@@ -928,7 +928,13 @@ internal static partial class SourceTemplates
 			AppendDebuggerNonUserCode(sb, "\t");
 			sb.Append("\tinternal sealed class ").Append(className).Append('<').Append(typeParams).Append("> : global::Mockolate.Setup.VoidMethodSetup<")
 				.Append(typeParams).Append(">.").Append(baseClassName)
-				.Append(", global::Mockolate.Internals.IMethodSetupForAnyTypeArguments,").AppendLine();
+				.Append(", global::Mockolate.Internals.IMethodSetupForAnyTypeArguments,");
+			if (matchesParameterTypes)
+			{
+				sb.Append(" global::Mockolate.Internals.IGenericMethodParameterTypes,");
+			}
+
+			sb.AppendLine();
 			sb.Append("\t\tglobal::Mockolate.Setup.IGenericMethodSetupCallbackBuilder<").Append(typeParams)
 				.Append(">, global::Mockolate.Setup.IGenericMethodSetupReturnBuilder<").Append(typeParams).Append('>').AppendLine();
 			sb.Append("\t{").AppendLine();
@@ -954,10 +960,37 @@ internal static partial class SourceTemplates
 					.Append(", out T").Append(i).Append(" p").Append(i).Append("Value)");
 			}
 
+			if (matchesParameterTypes)
+			{
+				for (int i = 1; i <= numberOfParameters; i++)
+				{
+					sb.Append(" &&").AppendLine();
+					sb.Append("\t\t\t   global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter").Append(i)
+						.Append(", invocation, ").Append(i - 1).Append(')');
+				}
+			}
+
 			sb.Append(" &&").AppendLine();
 			sb.Append("\t\t\t   Matches(").Append(string.Join(", ", Enumerable.Range(1, numberOfParameters).Select(i => FormattableString.Invariant($"p{i}Value"))))
 				.Append(");").AppendLine();
 			sb.AppendLine();
+			if (matchesParameterTypes)
+			{
+				sb.Append("\t\t/// <inheritdoc cref=\"global::Mockolate.Internals.IGenericMethodParameterTypes.MatchesParameterType(int, global::System.Type, global::Mockolate.Internals.ParameterTypeDependency)\" />").AppendLine();
+				sb.Append("\t\tbool global::Mockolate.Internals.IGenericMethodParameterTypes.MatchesParameterType(int index, global::System.Type parameterType, global::Mockolate.Internals.ParameterTypeDependency dependency)").AppendLine();
+				sb.Append("\t\t\t=> index switch").AppendLine();
+				sb.Append("\t\t\t{").AppendLine();
+				for (int i = 1; i <= numberOfParameters; i++)
+				{
+					sb.Append("\t\t\t\t").Append(i - 1).Append(" => global::Mockolate.Internals.GenericMethodInvocations.MatchesType(Parameter")
+						.Append(i).Append(", parameterType, dependency),").AppendLine();
+				}
+
+				sb.Append("\t\t\t\t_ => true,").AppendLine();
+				sb.Append("\t\t\t};").AppendLine();
+				sb.AppendLine();
+			}
+
 			AppendGenericMethodSetupImplementation(sb, numberOfParameters);
 			sb.Append("\t}").AppendLine();
 			sb.AppendLine();

@@ -126,6 +126,22 @@ public sealed partial class LoggerTests
 		}
 
 		[Test]
+		public async Task SetupGeneric_WithATypedMatcher_ShouldOnlyMatchTheScopesOfThatStateType()
+		{
+			List<object?> states = [];
+			ILogger logger = ILogger.CreateMock();
+			logger.Mock.SetupGeneric.BeginScope(It.IsAny<string>()).Do(state => states.Add(state));
+
+			logger.BeginScope("scope")?.Dispose();
+			logger.BeginScope<object>("object")?.Dispose();
+			logger.BeginScope(42)?.Dispose();
+
+			await That(states).IsEqualTo(["scope",]);
+			await That(logger.Mock.VerifyGeneric.BeginScope(It.IsAny<string>())).Once();
+			await That(logger.Mock.VerifyGeneric.BeginScope(It.IsAny<object>())).Exactly(3);
+		}
+
+		[Test]
 		public async Task Verify_WithMessageTemplate_ShouldMatchTheTemplateAndProperties()
 		{
 			ILogger logger = ILogger.CreateMock();

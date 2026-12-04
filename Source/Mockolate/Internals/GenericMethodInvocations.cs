@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using Mockolate.Interactions;
 using Mockolate.Parameters;
+using Mockolate.Setup;
 
 namespace Mockolate.Internals;
 
@@ -105,8 +106,38 @@ public static class GenericMethodInvocations
 	/// <summary>
 	///     Checks whether the argument at the zero-based <paramref name="index" /> matches <paramref name="match" />.
 	/// </summary>
+	/// <remarks>
+	///     A <see cref="TypeArgumentParameterMatch" /> also checks the type that the parameter has in the call.
+	/// </remarks>
 	public static bool Matches<T>(IParameterMatch<T> match, IMethodInvocationParameters invocation, int index)
-		=> TryGetValue(invocation, index, out T value) && match.Matches(value);
+		=> MatchesType(match, invocation, index) && TryGetValue(invocation, index, out T value) && match.Matches(value);
+
+	/// <summary>
+	///     Checks whether <paramref name="match" /> matches the type that the parameter at the zero-based
+	///     <paramref name="index" /> has in the call, which only a <see cref="TypeArgumentParameterMatch" /> restricts.
+	/// </summary>
+	public static bool MatchesType<T>(IParameterMatch<T> match, IMethodInvocationParameters invocation, int index)
+		=> match is not TypeArgumentParameterMatch typeArgumentMatch ||
+		   typeArgumentMatch.MatchesType(invocation, index);
+
+	/// <summary>
+	///     Checks whether <paramref name="match" /> matches a call in which the parameter has the type
+	///     <paramref name="parameterType" />, which depends on a type argument as <paramref name="dependency" /> tells and
+	///     which only a <see cref="TypeArgumentParameterMatch" /> restricts.
+	/// </summary>
+	public static bool MatchesType<T>(IParameterMatch<T> match, Type parameterType, ParameterTypeDependency dependency)
+		=> match is not TypeArgumentParameterMatch typeArgumentMatch ||
+		   typeArgumentMatch.MatchesType(parameterType, dependency);
+
+	/// <summary>
+	///     Checks whether the matcher of <paramref name="setup" /> for the parameter at the zero-based
+	///     <paramref name="index" /> matches a call in which the parameter has the type <paramref name="parameterType" />,
+	///     which depends on a type argument as <paramref name="dependency" /> tells.
+	/// </summary>
+	public static bool MatchesParameterType(MethodSetup setup, int index, Type parameterType,
+		ParameterTypeDependency dependency)
+		=> setup is not IGenericMethodParameterTypes parameterTypes ||
+		   parameterTypes.MatchesParameterType(index, parameterType, dependency);
 
 	/// <summary>
 	///     Checks whether the arguments match <paramref name="parameters" />, e.g. <see cref="Match.AnyParameters()" />.

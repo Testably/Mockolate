@@ -209,6 +209,88 @@ public sealed partial class MethodEmissionTests
 	}
 
 	[Test]
+	public async Task SetupGeneric_ShouldCheckTheTypesOfTheParametersThatDependOnATypeArgument()
+	{
+		GeneratorResult result = Generator
+			.Run("""
+			     #nullable enable
+			     using System.Collections.Generic;
+			     using Mockolate;
+
+			     namespace MyCode;
+			     public class Program
+			     {
+			         public static void Main(string[] args)
+			         {
+			     		_ = IMyService.CreateMock();
+			         }
+			     }
+
+			     public interface IMyService
+			     {
+			         void Write<T>(T value, int count);
+			         void Maybe<T>(T? value);
+			         void Struct<T>(T? value) where T : struct;
+			         void Many<T>(IEnumerable<T> values);
+			     }
+			     """);
+
+		await That(result.Diagnostics).IsEmpty();
+		await That(result.Sources["Mock.IMyService.g.cs"])
+			.Contains("global::Mockolate.Internals.GenericMethodInvocations.MatchesParameterType(g_methodSetup, 0, typeof(T), global::Mockolate.Internals.ParameterTypeDependency.TypeParameter) && g_methodSetup.Matches((object?)value, count)").And
+			.Contains("global::Mockolate.Internals.GenericMethodInvocations.MatchesParameterType(g_methodSetup, 0, typeof(T), global::Mockolate.Internals.ParameterTypeDependency.TypeParameter) && g_methodSetup.Matches((object?)value)").And
+			.Contains("global::Mockolate.Internals.GenericMethodInvocations.MatchesParameterType(g_methodSetup, 0, typeof(T?), global::Mockolate.Internals.ParameterTypeDependency.PartlyDependent) && g_methodSetup.Matches((object?)value)").And
+			.Contains("global::Mockolate.Internals.GenericMethodInvocations.MatchesParameterType(g_methodSetup, 0, typeof(global::System.Collections.Generic.IEnumerable<T>), global::Mockolate.Internals.ParameterTypeDependency.PartlyDependent) && g_methodSetup.Matches((object?)values)").And
+			.Contains("global::Mockolate.Internals.TypeArgumentParameterMatch.Create(value, global::Mockolate.Internals.ParameterTypeDependency.TypeParameter), global::Mockolate.CovariantParameterAdapter<int>.Wrap(").And
+			.Contains("global::Mockolate.Internals.TypeArgumentParameterMatch.Create<TValue>(value, global::Mockolate.Internals.ParameterTypeDependency.TypeParameter)").And
+			.Contains("global::Mockolate.Internals.TypeArgumentParameterMatch.Create(values, global::Mockolate.Internals.ParameterTypeDependency.PartlyDependent)").And
+			.Contains("global::Mockolate.Internals.TypeArgumentParameterMatch.Create<TValues>(values, global::Mockolate.Internals.ParameterTypeDependency.PartlyDependent)").And
+			.Contains("\"global::MyCode.IMyService.Struct<>\", null, global::Mockolate.Internals.TypeArgumentParameterMatch.Create(value, global::Mockolate.Internals.ParameterTypeDependency.PartlyDependent)")
+			.Because("T? of a value type T is a Nullable<T>, which only partly depends on the type argument").And
+			.Contains("\"global::MyCode.IMyService.Maybe<>\", null, global::Mockolate.Internals.TypeArgumentParameterMatch.Create(value, global::Mockolate.Internals.ParameterTypeDependency.TypeParameter)")
+			.Because("T? of an unconstrained T is the type argument itself");
+	}
+
+	[Test]
+	public async Task SetupGeneric_WithOverloadsWhoseParametersDependDifferently_ShouldRecognizeTheOverloadOfARecordedCall()
+	{
+		GeneratorResult result = Generator
+			.Run("""
+			     using Mockolate;
+
+			     namespace MyCode;
+			     public class Program
+			     {
+			         public static void Main(string[] args)
+			         {
+			     		_ = IMyService.CreateMock();
+			         }
+			     }
+
+			     public interface IRequest<T>;
+			     public interface IMyService
+			     {
+			         void Send<TResponse>(IRequest<TResponse> request);
+			         void Send<TRequest>(TRequest request);
+			         void Overloaded<T>(T value);
+			         void Overloaded<T>(object value);
+			     }
+			     """);
+
+		await That(result.Diagnostics).IsEmpty();
+		await That(result.Sources["Mock.IMyService.g.cs"])
+			.Contains("global::Mockolate.Internals.TypeArgumentParameterMatch.Create(request, global::Mockolate.Internals.ParameterTypeDependency.PartlyDependent, static invocation => global::Mockolate.Internals.GenericMethodInvocations.IsTypeArgument(invocation, 0, 0) ? global::Mockolate.Internals.ParameterTypeDependency.TypeParameter : global::Mockolate.Internals.ParameterTypeDependency.PartlyDependent)").And
+			.Contains("global::Mockolate.Internals.TypeArgumentParameterMatch.Create(value, global::Mockolate.Internals.ParameterTypeDependency.TypeParameter, static invocation => invocation.GetParameterTypeAt(0) == typeof(object) ? global::Mockolate.Internals.ParameterTypeDependency.Independent : global::Mockolate.Internals.ParameterTypeDependency.TypeParameter)")
+			.Because("a call that both overloads could have made is one of the overload whose parameter does not depend on a type argument");
+		await That(result.Sources["Mock.IMyService.g.cs"])
+			.Contains("global::Mockolate.Internals.GenericMethodInvocations.MatchesParameterType(g_methodSetup, 0, typeof(T), typeof(T) == typeof(object) ? global::Mockolate.Internals.ParameterTypeDependency.Independent : global::Mockolate.Internals.ParameterTypeDependency.TypeParameter)")
+			.Because("a call of Overloaded<object>(T value) is recorded like one of Overloaded<T>(object value)").And
+			.Contains("global::Mockolate.Internals.GenericMethodInvocations.MatchesParameterType(g_methodSetup, 0, typeof(TRequest), global::Mockolate.Internals.ParameterTypeDependency.TypeParameter)").And
+			.Contains("global::Mockolate.Internals.GenericMethodInvocations.MatchesParameterType(g_methodSetup, 0, typeof(global::MyCode.IRequest<TResponse>), typeof(global::MyCode.IRequest<TResponse>) == typeof(TResponse) ? global::Mockolate.Internals.ParameterTypeDependency.TypeParameter : global::Mockolate.Internals.ParameterTypeDependency.PartlyDependent)");
+
+	}
+
+	[Test]
 	public async Task SetupGeneric_ShouldOfferOverloadsThatShareTheSignatureOnlyWhenTheyShareTheParameterNames()
 	{
 		GeneratorResult result = Generator
