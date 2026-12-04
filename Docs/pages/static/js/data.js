@@ -2370,6 +2370,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 16:52:22 2026 \u002B0100",
         "message": "fix: let an explicit null for an optional parameter mean its declared default (#1250)"
+      },
+      {
+        "sha": "3d035d5684f51b320fc53193df9bd18a51b388fc",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 17:11:25 2026 \u002B0100",
+        "message": "fix: let registered default values win over mocks of [AutoMockArguments] test parameters (#1261)"
       }
     ],
     "labels": [
@@ -2767,7 +2773,8 @@ window.BENCHMARK_DATA = {
       "97d07233",
       "4c145d09",
       "7710f833",
-      "f00f5cd3"
+      "f00f5cd3",
+      "3d035d56"
     ],
     "datasets": [
       {
@@ -3168,7 +3175,8 @@ window.BENCHMARK_DATA = {
           160.72561591466268,
           206.6558816262654,
           189.82876472813743,
-          241.9283682823181
+          241.9283682823181,
+          198.96585308710735
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3497,6 +3505,7 @@ window.BENCHMARK_DATA = {
           800,
           800,
           800,
+          808,
           808,
           808,
           808,
@@ -3983,7 +3992,8 @@ window.BENCHMARK_DATA = {
           61288.199487304686,
           81085.6584798177,
           36954.31240609976,
-          75855.81176757812
+          75855.81176757812,
+          78378.7407414363
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4389,7 +4399,8 @@ window.BENCHMARK_DATA = {
           9056,
           9056,
           9046,
-          9050
+          9050,
+          9056
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4798,7 +4809,8 @@ window.BENCHMARK_DATA = {
           3612.458304595947,
           4441.214561971029,
           3329.14695416964,
-          4492.311188252767
+          4492.311188252767,
+          4293.419472914476
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -4959,6 +4971,7 @@ window.BENCHMARK_DATA = {
           7896,
           7896,
           7896,
+          7864,
           7864,
           7864,
           7864,
@@ -5613,7 +5626,8 @@ window.BENCHMARK_DATA = {
           3575.45575932094,
           4453.384389241536,
           3037.342988674457,
-          4550.098972027118
+          4550.098972027118,
+          4088.637620108468
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -6019,7 +6033,8 @@ window.BENCHMARK_DATA = {
           6930,
           6930,
           6924,
-          6919
+          6919,
+          6930
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -6428,7 +6443,8 @@ window.BENCHMARK_DATA = {
           165.50116453851973,
           214.19766112736292,
           185.7498198066439,
-          232.05211094447546
+          232.05211094447546,
+          197.55946771915143
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -6594,6 +6610,7 @@ window.BENCHMARK_DATA = {
           736,
           736,
           736,
+          616,
           616,
           616,
           616,
@@ -7243,7 +7260,8 @@ window.BENCHMARK_DATA = {
           209.96414289474487,
           260.76084089279175,
           261.65246766408285,
-          331.3866271605858
+          331.3866271605858,
+          248.54492807388306
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -7617,6 +7635,7 @@ window.BENCHMARK_DATA = {
           1352,
           1352,
           1352,
+          1064,
           1064,
           1064,
           1064,
@@ -10033,6 +10052,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 16:52:22 2026 \u002B0100",
         "message": "fix: let an explicit null for an optional parameter mean its declared default (#1250)"
+      },
+      {
+        "sha": "3d035d5684f51b320fc53193df9bd18a51b388fc",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 17:11:25 2026 \u002B0100",
+        "message": "fix: let registered default values win over mocks of [AutoMockArguments] test parameters (#1261)"
       }
     ],
     "labels": [
@@ -10430,7 +10455,8 @@ window.BENCHMARK_DATA = {
       "97d07233",
       "4c145d09",
       "7710f833",
-      "f00f5cd3"
+      "f00f5cd3",
+      "3d035d56"
     ],
     "datasets": [
       {
@@ -10831,7 +10857,8 @@ window.BENCHMARK_DATA = {
           164.1725544452667,
           151.2153595606486,
           118.48008359395541,
-          119.12402192751567
+          119.12402192751567,
+          169.7061139901479
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -11160,6 +11187,7 @@ window.BENCHMARK_DATA = {
           712,
           712,
           712,
+          720,
           720,
           720,
           720,
@@ -11646,7 +11674,8 @@ window.BENCHMARK_DATA = {
           13866.557691301618,
           9871.153251139323,
           10968.793623860676,
-          10526.235725911458
+          10526.235725911458,
+          15536.272583007812
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -12052,6 +12081,7 @@ window.BENCHMARK_DATA = {
           12761,
           12761,
           12760,
+          12761,
           12761
         ],
         "borderColor": "#A052B0",
@@ -12461,7 +12491,8 @@ window.BENCHMARK_DATA = {
           5457.290180206299,
           4126.379532877604,
           4082.7312762920674,
-          4202.242838541667
+          4202.242838541667,
+          5715.625885554722
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -12622,6 +12653,7 @@ window.BENCHMARK_DATA = {
           9264,
           9264,
           9264,
+          9192,
           9192,
           9192,
           9192,
@@ -13276,7 +13308,8 @@ window.BENCHMARK_DATA = {
           238427.4693359375,
           110360.0459798177,
           195597.05250651043,
-          194274.7369854267
+          194274.7369854267,
+          215985.37775530134
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -13682,7 +13715,8 @@ window.BENCHMARK_DATA = {
           15586,
           15579,
           15620,
-          15619
+          15619,
+          15707
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -14091,7 +14125,8 @@ window.BENCHMARK_DATA = {
           186.9224580015455,
           173.15278938838415,
           143.4614121363713,
-          147.5751131262098
+          147.5751131262098,
+          184.7407031740461
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -14232,6 +14267,7 @@ window.BENCHMARK_DATA = {
           7352,
           7352,
           7352,
+          512,
           512,
           512,
           512,
@@ -14906,7 +14942,8 @@ window.BENCHMARK_DATA = {
           160.48227909633093,
           187.83872869809468,
           129.06324715614318,
-          120.27612274033683
+          120.27612274033683,
+          192.92787186304727
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -15040,6 +15077,7 @@ window.BENCHMARK_DATA = {
           1376,
           1376,
           1376,
+          1392,
           1392,
           1392,
           1392,
@@ -17696,6 +17734,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 16:52:22 2026 \u002B0100",
         "message": "fix: let an explicit null for an optional parameter mean its declared default (#1250)"
+      },
+      {
+        "sha": "3d035d5684f51b320fc53193df9bd18a51b388fc",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 17:11:25 2026 \u002B0100",
+        "message": "fix: let registered default values win over mocks of [AutoMockArguments] test parameters (#1261)"
       }
     ],
     "labels": [
@@ -18093,7 +18137,8 @@ window.BENCHMARK_DATA = {
       "97d07233",
       "4c145d09",
       "7710f833",
-      "f00f5cd3"
+      "f00f5cd3",
+      "3d035d56"
     ],
     "datasets": [
       {
@@ -18494,7 +18539,8 @@ window.BENCHMARK_DATA = {
           498.8819776262556,
           475.3713714735849,
           436.6039677347456,
-          443.75887978076935
+          443.75887978076935,
+          331.8118156750997
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -18823,6 +18869,7 @@ window.BENCHMARK_DATA = {
           1824,
           1824,
           1840,
+          1848,
           1848,
           1848,
           1848,
@@ -19309,7 +19356,8 @@ window.BENCHMARK_DATA = {
           526693.3248697916,
           524951.3188151042,
           520465.76686197915,
-          529849.1312779018
+          529849.1312779018,
+          179373.1641845703
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -19715,7 +19763,8 @@ window.BENCHMARK_DATA = {
           38491,
           38603,
           38491,
-          38379
+          38379,
+          38375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -20124,7 +20173,8 @@ window.BENCHMARK_DATA = {
           208721.11846051898,
           209837.70271809897,
           140571.53956821986,
-          210780.61000569662
+          210780.61000569662,
+          46869.8291015625
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -20530,7 +20580,8 @@ window.BENCHMARK_DATA = {
           28100,
           28100,
           28156,
-          28156
+          28156,
+          28162
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -20939,7 +20990,8 @@ window.BENCHMARK_DATA = {
           246936.8250325521,
           244774.29169921874,
           179195.6326904297,
-          248095.11787109374
+          248095.11787109374,
+          60895.79213867187
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -21345,7 +21397,8 @@ window.BENCHMARK_DATA = {
           30273,
           30273,
           30273,
-          30273
+          30273,
+          30272
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -21754,7 +21807,8 @@ window.BENCHMARK_DATA = {
           312.5416177113851,
           330.6436568260193,
           345.1552101135254,
-          311.67434848149617
+          311.67434848149617,
+          250.35609536904556
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -22160,6 +22214,7 @@ window.BENCHMARK_DATA = {
           1216,
           1216,
           1216,
+          1216,
           1216
         ],
         "borderColor": "#E84393",
@@ -22365,7 +22420,8 @@ window.BENCHMARK_DATA = {
           517.3010501225789,
           501.0870455595163,
           492.8125318118504,
-          533.5491476694743
+          533.5491476694743,
+          363.7186061223348
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -22535,6 +22591,7 @@ window.BENCHMARK_DATA = {
           2208,
           2208,
           2208,
+          1744,
           1744,
           1744,
           1744,
@@ -24951,6 +25008,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 16:52:22 2026 \u002B0100",
         "message": "fix: let an explicit null for an optional parameter mean its declared default (#1250)"
+      },
+      {
+        "sha": "3d035d5684f51b320fc53193df9bd18a51b388fc",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 17:11:25 2026 \u002B0100",
+        "message": "fix: let registered default values win over mocks of [AutoMockArguments] test parameters (#1261)"
       }
     ],
     "labels": [
@@ -25348,7 +25411,8 @@ window.BENCHMARK_DATA = {
       "97d07233",
       "4c145d09",
       "7710f833",
-      "f00f5cd3"
+      "f00f5cd3",
+      "3d035d56"
     ],
     "datasets": [
       {
@@ -25749,7 +25813,8 @@ window.BENCHMARK_DATA = {
           1200.475215657552,
           1252.4322887148176,
           1195.6165504455566,
-          1221.7094235738118
+          1221.7094235738118,
+          1030.4387083689371
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -26078,6 +26143,7 @@ window.BENCHMARK_DATA = {
           2760,
           2760,
           2776,
+          2784,
           2784,
           2784,
           2784,
@@ -26564,7 +26630,8 @@ window.BENCHMARK_DATA = {
           536610.836077009,
           533561.6557617188,
           530388.0555943081,
-          538073.0442940848
+          538073.0442940848,
+          186558.0220214844
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -26970,7 +27037,8 @@ window.BENCHMARK_DATA = {
           48063,
           48174,
           48063,
-          46945
+          46945,
+          46971
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -27379,7 +27447,8 @@ window.BENCHMARK_DATA = {
           223167.7230794271,
           230179.7123500279,
           161494.565625,
-          231329.55659179686
+          231329.55659179686,
+          52218.886234537764
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -27785,7 +27854,8 @@ window.BENCHMARK_DATA = {
           41215,
           41215,
           41271,
-          41271
+          41271,
+          41269
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -28194,7 +28264,8 @@ window.BENCHMARK_DATA = {
           268391.82405598956,
           271579.5113606771,
           205750.82034737724,
-          266727.64140625
+          266727.64140625,
+          64818.04602050781
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -28600,7 +28671,8 @@ window.BENCHMARK_DATA = {
           49926,
           49926,
           49930,
-          49926
+          49926,
+          49924
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -29009,7 +29081,8 @@ window.BENCHMARK_DATA = {
           784.9288250605265,
           807.9721066157023,
           830.1936950002398,
-          794.6315347671509
+          794.6315347671509,
+          581.0876466115316
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -29415,6 +29488,7 @@ window.BENCHMARK_DATA = {
           2296,
           2296,
           2296,
+          2296,
           2296
         ],
         "borderColor": "#E84393",
@@ -29620,7 +29694,8 @@ window.BENCHMARK_DATA = {
           2285.508385213216,
           2494.8623794555665,
           2402.618583424886,
-          2258.2434631347655
+          2258.2434631347655,
+          1674.2045926411947
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -29790,6 +29865,7 @@ window.BENCHMARK_DATA = {
           5248,
           5248,
           5248,
+          4808,
           4808,
           4808,
           4808,
@@ -32206,6 +32282,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 16:52:22 2026 \u002B0100",
         "message": "fix: let an explicit null for an optional parameter mean its declared default (#1250)"
+      },
+      {
+        "sha": "3d035d5684f51b320fc53193df9bd18a51b388fc",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 17:11:25 2026 \u002B0100",
+        "message": "fix: let registered default values win over mocks of [AutoMockArguments] test parameters (#1261)"
       }
     ],
     "labels": [
@@ -32603,7 +32685,8 @@ window.BENCHMARK_DATA = {
       "97d07233",
       "4c145d09",
       "7710f833",
-      "f00f5cd3"
+      "f00f5cd3",
+      "3d035d56"
     ],
     "datasets": [
       {
@@ -33004,7 +33087,8 @@ window.BENCHMARK_DATA = {
           135.498249402413,
           141.27994817097982,
           84.25696001847585,
-          136.55545797348023
+          136.55545797348023,
+          109.42260567347209
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -33333,6 +33417,7 @@ window.BENCHMARK_DATA = {
           592,
           592,
           592,
+          600,
           600,
           600,
           600,
@@ -33819,7 +33904,8 @@ window.BENCHMARK_DATA = {
           4521.642848714193,
           4620.67884005033,
           2599.992822919573,
-          4451.361673208384
+          4451.361673208384,
+          3453.8845369974774
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -34180,6 +34266,7 @@ window.BENCHMARK_DATA = {
           6552,
           6552,
           6840,
+          6552,
           6552,
           6552,
           6552,
@@ -34634,7 +34721,8 @@ window.BENCHMARK_DATA = {
           5842.4394126305215,
           5937.511325581869,
           2895.767317551833,
-          5896.860930809607
+          5896.860930809607,
+          4414.431248474121
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -34924,6 +35012,7 @@ window.BENCHMARK_DATA = {
           9320,
           9320,
           9320,
+          9816,
           9816,
           9816,
           9816,
@@ -35449,7 +35538,8 @@ window.BENCHMARK_DATA = {
           4693.802097066244,
           4644.4741134643555,
           2418.547816467285,
-          4641.819473775228
+          4641.819473775228,
+          3485.5700172424317
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -35850,6 +35940,7 @@ window.BENCHMARK_DATA = {
           7517,
           7517,
           7510,
+          7517,
           7517,
           7517,
           7517,
@@ -36264,7 +36355,8 @@ window.BENCHMARK_DATA = {
           170.933891415596,
           181.45804526255682,
           113.21422289099011,
-          190.58053825696308
+          190.58053825696308,
+          152.15027618408203
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -36554,6 +36646,7 @@ window.BENCHMARK_DATA = {
           728,
           728,
           728,
+          808,
           808,
           808,
           808,
@@ -37079,7 +37172,8 @@ window.BENCHMARK_DATA = {
           248.38057735988073,
           251.49911060333253,
           159.51572145734514,
-          265.0458250999451
+          265.0458250999451,
+          203.0691992319547
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -37453,6 +37547,7 @@ window.BENCHMARK_DATA = {
           1424,
           1424,
           1424,
+          1088,
           1088,
           1088,
           1088,
@@ -39869,6 +39964,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 16:52:22 2026 \u002B0100",
         "message": "fix: let an explicit null for an optional parameter mean its declared default (#1250)"
+      },
+      {
+        "sha": "3d035d5684f51b320fc53193df9bd18a51b388fc",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 17:11:25 2026 \u002B0100",
+        "message": "fix: let registered default values win over mocks of [AutoMockArguments] test parameters (#1261)"
       }
     ],
     "labels": [
@@ -40266,7 +40367,8 @@ window.BENCHMARK_DATA = {
       "97d07233",
       "4c145d09",
       "7710f833",
-      "f00f5cd3"
+      "f00f5cd3",
+      "3d035d56"
     ],
     "datasets": [
       {
@@ -40667,7 +40769,8 @@ window.BENCHMARK_DATA = {
           344.08072856494357,
           361.2361592224666,
           242.1322557742779,
-          359.4313352266947
+          359.4313352266947,
+          290.4154220263163
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -40996,6 +41099,7 @@ window.BENCHMARK_DATA = {
           1096,
           1096,
           1096,
+          1104,
           1104,
           1104,
           1104,
@@ -41482,7 +41586,8 @@ window.BENCHMARK_DATA = {
           6473.295110849233,
           6447.970338674692,
           3500.517097727458,
-          6413.336953383226
+          6413.336953383226,
+          5012.302124568394
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -41843,6 +41948,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10824,
+          10536,
           10536,
           10536,
           10536,
@@ -42297,7 +42403,8 @@ window.BENCHMARK_DATA = {
           8410.697712824895,
           9099.275990804037,
           4484.818360464914,
-          8938.247787475586
+          8938.247787475586,
+          6496.857342311314
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -42703,7 +42810,8 @@ window.BENCHMARK_DATA = {
           12841,
           12841,
           12840,
-          12841
+          12841,
+          12840
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -43112,7 +43220,8 @@ window.BENCHMARK_DATA = {
           8277.954000854492,
           8349.788243974957,
           4310.467989095052,
-          8297.766839163643
+          8297.766839163643,
+          6441.275211879185
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -43513,6 +43622,7 @@ window.BENCHMARK_DATA = {
           15754,
           15754,
           15748,
+          15754,
           15754,
           15754,
           15754,
@@ -43927,7 +44037,8 @@ window.BENCHMARK_DATA = {
           358.9749436378479,
           367.59799432754517,
           249.502594266619,
-          359.0774540901184
+          359.0774540901184,
+          302.58336601257326
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -44217,6 +44328,7 @@ window.BENCHMARK_DATA = {
           1088,
           1088,
           1088,
+          1168,
           1168,
           1168,
           1168,
@@ -44742,7 +44854,8 @@ window.BENCHMARK_DATA = {
           1096.32460492452,
           1142.7476112365723,
           826.6185022989908,
-          1159.8216169993082
+          1159.8216169993082,
+          948.37776222229
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -45116,6 +45229,7 @@ window.BENCHMARK_DATA = {
           3288,
           3288,
           3288,
+          2952,
           2952,
           2952,
           2952,
@@ -47532,6 +47646,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 16:52:22 2026 \u002B0100",
         "message": "fix: let an explicit null for an optional parameter mean its declared default (#1250)"
+      },
+      {
+        "sha": "3d035d5684f51b320fc53193df9bd18a51b388fc",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 17:11:25 2026 \u002B0100",
+        "message": "fix: let registered default values win over mocks of [AutoMockArguments] test parameters (#1261)"
       }
     ],
     "labels": [
@@ -47929,7 +48049,8 @@ window.BENCHMARK_DATA = {
       "97d07233",
       "4c145d09",
       "7710f833",
-      "f00f5cd3"
+      "f00f5cd3",
+      "3d035d56"
     ],
     "datasets": [
       {
@@ -48330,7 +48451,8 @@ window.BENCHMARK_DATA = {
           159.45644330978394,
           266.4399868329366,
           190.37015003424423,
-          276.6136433283488
+          276.6136433283488,
+          271.92542390823365
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -48659,6 +48781,7 @@ window.BENCHMARK_DATA = {
           920,
           920,
           920,
+          928,
           928,
           928,
           928,
@@ -49145,7 +49268,8 @@ window.BENCHMARK_DATA = {
           5215.353717041015,
           11176.556631234977,
           7419.609114583333,
-          8678.859509277343
+          8678.859509277343,
+          11374.633243815104
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -49549,6 +49673,7 @@ window.BENCHMARK_DATA = {
           10569,
           10569,
           10568,
+          10569,
           10569,
           10569,
           10569
@@ -49960,7 +50085,8 @@ window.BENCHMARK_DATA = {
           3623.661476135254,
           7983.0040446690155,
           5166.275966350849,
-          6133.140905253093
+          6133.140905253093,
+          7644.848425728934
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -50334,6 +50460,7 @@ window.BENCHMARK_DATA = {
           11664,
           11664,
           11664,
+          11688,
           11688,
           11688,
           11688,
@@ -50775,7 +50902,8 @@ window.BENCHMARK_DATA = {
           4066.5834953308104,
           8304.167436726888,
           5193.025380815779,
-          5608.600836690267
+          5608.600836690267,
+          8445.233626302082
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -51181,7 +51309,8 @@ window.BENCHMARK_DATA = {
           11196,
           11196,
           11196,
-          11191
+          11191,
+          11196
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -51590,7 +51719,8 @@ window.BENCHMARK_DATA = {
           104.88707212607066,
           181.97666470209757,
           132.2373330116272,
-          186.0746544758479
+          186.0746544758479,
+          167.93096612180983
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -51756,6 +51886,7 @@ window.BENCHMARK_DATA = {
           616,
           616,
           616,
+          672,
           672,
           672,
           672,
@@ -52405,7 +52536,8 @@ window.BENCHMARK_DATA = {
           157.20858778953553,
           273.24976005554197,
           202.1185270822965,
-          275.4396024850699
+          275.4396024850699,
+          261.07493314743044
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -52779,6 +52911,7 @@ window.BENCHMARK_DATA = {
           1464,
           1464,
           1464,
+          1096,
           1096,
           1096,
           1096,
@@ -55195,6 +55328,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 16:52:22 2026 \u002B0100",
         "message": "fix: let an explicit null for an optional parameter mean its declared default (#1250)"
+      },
+      {
+        "sha": "3d035d5684f51b320fc53193df9bd18a51b388fc",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 17:11:25 2026 \u002B0100",
+        "message": "fix: let registered default values win over mocks of [AutoMockArguments] test parameters (#1261)"
       }
     ],
     "labels": [
@@ -55592,7 +55731,8 @@ window.BENCHMARK_DATA = {
       "97d07233",
       "4c145d09",
       "7710f833",
-      "f00f5cd3"
+      "f00f5cd3",
+      "3d035d56"
     ],
     "datasets": [
       {
@@ -55993,7 +56133,8 @@ window.BENCHMARK_DATA = {
           418.9687967618307,
           641.7358476638794,
           498.27886498769124,
-          654.3116472108023
+          654.3116472108023,
+          631.7817246119181
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -56322,6 +56463,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1792,
           1792,
           1792,
           1792,
@@ -56808,7 +56950,8 @@ window.BENCHMARK_DATA = {
           9011.881623488207,
           18102.6621480306,
           12097.334264119467,
-          13085.639373270671
+          13085.639373270671,
+          17593.128979022687
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -57214,7 +57357,8 @@ window.BENCHMARK_DATA = {
           18505,
           18505,
           18505,
-          18504
+          18504,
+          18505
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -57623,7 +57767,8 @@ window.BENCHMARK_DATA = {
           8697.0418712071,
           18364.287131754558,
           12045.708571297782,
-          13240.997728787936
+          13240.997728787936,
+          17570.739666278547
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -58029,7 +58174,8 @@ window.BENCHMARK_DATA = {
           21553,
           21553,
           21553,
-          21552
+          21552,
+          21553
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -58438,7 +58584,8 @@ window.BENCHMARK_DATA = {
           9651.350864955357,
           20213.730033365886,
           12502.235520426433,
-          13653.0614024571
+          13653.0614024571,
+          19762.925763811385
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -58844,7 +58991,8 @@ window.BENCHMARK_DATA = {
           30785,
           30785,
           30785,
-          30780
+          30780,
+          30785
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -59253,7 +59401,8 @@ window.BENCHMARK_DATA = {
           255.44874203999836,
           341.9333742005484,
           249.1187510808309,
-          363.65132437433516
+          363.65132437433516,
+          334.03007850646975
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -59419,6 +59568,7 @@ window.BENCHMARK_DATA = {
           904,
           904,
           904,
+          960,
           960,
           960,
           960,
@@ -60068,7 +60218,8 @@ window.BENCHMARK_DATA = {
           863.3606256484985,
           1360.1515618642172,
           995.786416053772,
-          1270.1301844278971
+          1270.1301844278971,
+          1275.1566665649414
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -60442,6 +60593,7 @@ window.BENCHMARK_DATA = {
           3600,
           3600,
           3600,
+          3280,
           3280,
           3280,
           3280,
@@ -62858,6 +63010,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 16:52:22 2026 \u002B0100",
         "message": "fix: let an explicit null for an optional parameter mean its declared default (#1250)"
+      },
+      {
+        "sha": "3d035d5684f51b320fc53193df9bd18a51b388fc",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 17:11:25 2026 \u002B0100",
+        "message": "fix: let registered default values win over mocks of [AutoMockArguments] test parameters (#1261)"
       }
     ],
     "labels": [
@@ -63255,7 +63413,8 @@ window.BENCHMARK_DATA = {
       "97d07233",
       "4c145d09",
       "7710f833",
-      "f00f5cd3"
+      "f00f5cd3",
+      "3d035d56"
     ],
     "datasets": [
       {
@@ -63656,7 +63815,8 @@ window.BENCHMARK_DATA = {
           24.36278850691659,
           13.836970018347104,
           13.899657413363457,
-          22.079362775598252
+          22.079362775598252,
+          17.726406697716033
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -63886,6 +64046,7 @@ window.BENCHMARK_DATA = {
           160,
           160,
           160,
+          136,
           136,
           136,
           136,
@@ -64471,7 +64632,8 @@ window.BENCHMARK_DATA = {
           123.31686833699544,
           78.57124366760254,
           75.3180063877787,
-          104.59960684776306
+          104.59960684776306,
+          92.63033551375071
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -64637,6 +64799,7 @@ window.BENCHMARK_DATA = {
           576,
           576,
           576,
+          504,
           504,
           504,
           504,
@@ -65286,7 +65449,8 @@ window.BENCHMARK_DATA = {
           40.489736195121495,
           22.33734258611997,
           21.66187090745994,
-          36.35362589756648
+          36.35362589756648,
+          27.006978704379154
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -65420,6 +65584,7 @@ window.BENCHMARK_DATA = {
           200,
           200,
           200,
+          216,
           216,
           216,
           216,
@@ -66101,7 +66266,8 @@ window.BENCHMARK_DATA = {
           1160.1455271402995,
           1035.2558218638103,
           982.7330238342286,
-          891.6317790985107
+          891.6317790985107,
+          1310.3965850830077
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -66262,6 +66428,7 @@ window.BENCHMARK_DATA = {
           2096,
           2096,
           2096,
+          2088,
           2088,
           2088,
           2088,
@@ -66916,7 +67083,8 @@ window.BENCHMARK_DATA = {
           1750.8546090807233,
           1476.6976120812553,
           1424.2562708536784,
-          1338.0984450748988
+          1338.0984450748988,
+          1914.7521770183857
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -67077,6 +67245,7 @@ window.BENCHMARK_DATA = {
           5048,
           5048,
           5048,
+          5032,
           5032,
           5032,
           5032,
@@ -67731,7 +67900,8 @@ window.BENCHMARK_DATA = {
           1426.5134913126628,
           1253.9927056176323,
           1180.5600154059273,
-          1059.8264050801595
+          1059.8264050801595,
+          1565.5729312896729
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -68137,7 +68307,8 @@ window.BENCHMARK_DATA = {
           2751,
           2755,
           2755,
-          2751
+          2751,
+          2755
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -69423,6 +69594,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 16:52:22 2026 \u002B0100",
         "message": "fix: let an explicit null for an optional parameter mean its declared default (#1250)"
+      },
+      {
+        "sha": "3d035d5684f51b320fc53193df9bd18a51b388fc",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 17:11:25 2026 \u002B0100",
+        "message": "fix: let registered default values win over mocks of [AutoMockArguments] test parameters (#1261)"
       }
     ],
     "labels": [
@@ -69637,7 +69814,8 @@ window.BENCHMARK_DATA = {
       "97d07233",
       "4c145d09",
       "7710f833",
-      "f00f5cd3"
+      "f00f5cd3",
+      "3d035d56"
     ],
     "datasets": [
       {
@@ -69855,7 +70033,8 @@ window.BENCHMARK_DATA = {
           2410.4016796992373,
           2362.35879107884,
           2264.302066167196,
-          2260.781543986003
+          2260.781543986003,
+          2327.435167948405
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -70001,6 +70180,7 @@ window.BENCHMARK_DATA = {
           5264,
           5264,
           5264,
+          5296,
           5296,
           5296,
           5296,
@@ -70304,7 +70484,8 @@ window.BENCHMARK_DATA = {
           2479.821650950114,
           2687.9441779000417,
           2424.239082845052,
-          2533.680922644479
+          2533.680922644479,
+          2598.851015472412
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -70527,6 +70708,7 @@ window.BENCHMARK_DATA = {
           7385,
           7385,
           7385,
+          7384,
           7384
         ],
         "borderColor": "#E84393",
@@ -70753,7 +70935,8 @@ window.BENCHMARK_DATA = {
           4587.127908325196,
           4484.3433748881025,
           4257.864105987549,
-          4375.444243367513
+          4375.444243367513,
+          4331.30795211792
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -70944,6 +71127,7 @@ window.BENCHMARK_DATA = {
           10920,
           10920,
           10920,
+          9864,
           9864,
           9864,
           9864,
@@ -71202,7 +71386,8 @@ window.BENCHMARK_DATA = {
           1418146.3175223214,
           1339055.8743024555,
           1449542.0114583333,
-          1077636.666015625
+          1077636.666015625,
+          1089977.8352399555
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -71425,7 +71610,8 @@ window.BENCHMARK_DATA = {
           92337,
           92597,
           92384,
-          92059
+          92059,
+          92252
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -71651,7 +71837,8 @@ window.BENCHMARK_DATA = {
           315116.4951171875,
           347925.8736653646,
           318175.3497140067,
-          344980.177734375
+          344980.177734375,
+          352200.78033854166
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -71874,6 +72061,7 @@ window.BENCHMARK_DATA = {
           54382,
           54382,
           54382,
+          54356,
           54356
         ],
         "borderColor": "#5E2750",
@@ -72100,7 +72288,8 @@ window.BENCHMARK_DATA = {
           358939.599609375,
           395017.8237955729,
           365181.38092447916,
-          390271.02102864586
+          390271.02102864586,
+          387409.5900390625
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -72323,7 +72512,8 @@ window.BENCHMARK_DATA = {
           65959,
           65519,
           65560,
-          65589
+          65589,
+          65530
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -73495,6 +73685,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 16:52:22 2026 \u002B0100",
         "message": "fix: let an explicit null for an optional parameter mean its declared default (#1250)"
+      },
+      {
+        "sha": "3d035d5684f51b320fc53193df9bd18a51b388fc",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 17:11:25 2026 \u002B0100",
+        "message": "fix: let registered default values win over mocks of [AutoMockArguments] test parameters (#1261)"
       }
     ],
     "labels": [
@@ -73690,7 +73886,8 @@ window.BENCHMARK_DATA = {
       "97d07233",
       "4c145d09",
       "7710f833",
-      "f00f5cd3"
+      "f00f5cd3",
+      "3d035d56"
     ],
     "datasets": [
       {
@@ -73889,7 +74086,8 @@ window.BENCHMARK_DATA = {
           24443.37898841271,
           25227.556357828777,
           15938.689806256976,
-          24739.165584309896
+          24739.165584309896,
+          20865.544230869837
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -74016,6 +74214,7 @@ window.BENCHMARK_DATA = {
           56536,
           56536,
           56536,
+          56544,
           56544,
           56544,
           56544,
@@ -74300,7 +74499,8 @@ window.BENCHMARK_DATA = {
           21307.7202735314,
           23003.483111572266,
           14104.412902832031,
-          21560.973935808455
+          21560.973935808455,
+          18369.59973754883
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -74388,6 +74588,7 @@ window.BENCHMARK_DATA = {
           40688,
           40688,
           40688,
+          40768,
           40768,
           40768,
           40768,
@@ -74711,7 +74912,8 @@ window.BENCHMARK_DATA = {
           78320.08827427456,
           81203.63801457331,
           63106.504703776045,
-          80911.5291422526
+          80911.5291422526,
+          73769.03436748798
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -74909,6 +75111,7 @@ window.BENCHMARK_DATA = {
           158241,
           158241,
           158240,
+          158241,
           158241,
           158241,
           158241,
@@ -75122,7 +75325,8 @@ window.BENCHMARK_DATA = {
           182507.92141927083,
           189318.3666829427,
           118318.37455240886,
-          181840.88733723958
+          181840.88733723958,
+          155683.1208292643
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -75326,6 +75530,7 @@ window.BENCHMARK_DATA = {
           423564,
           423564,
           423563,
+          423564,
           423564
         ],
         "borderColor": "#A052B0",
@@ -75533,7 +75738,8 @@ window.BENCHMARK_DATA = {
           264655.64892578125,
           265618.7053059896,
           155705.11388346355,
-          298447.14903041295
+          298447.14903041295,
+          211075.20797293526
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -75737,7 +75943,8 @@ window.BENCHMARK_DATA = {
           378537,
           378539,
           378534,
-          378537
+          378537,
+          378536
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -75944,7 +76151,8 @@ window.BENCHMARK_DATA = {
           384704.3662516276,
           405123.5757486979,
           227810.25046386718,
-          389894.83932059153
+          389894.83932059153,
+          307674.9842354911
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -76148,7 +76356,8 @@ window.BENCHMARK_DATA = {
           943763,
           943763,
           943740,
-          943763
+          943763,
+          943722
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -77320,6 +77529,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 16:52:22 2026 \u002B0100",
         "message": "fix: let an explicit null for an optional parameter mean its declared default (#1250)"
+      },
+      {
+        "sha": "3d035d5684f51b320fc53193df9bd18a51b388fc",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 17:11:25 2026 \u002B0100",
+        "message": "fix: let registered default values win over mocks of [AutoMockArguments] test parameters (#1261)"
       }
     ],
     "labels": [
@@ -77515,7 +77730,8 @@ window.BENCHMARK_DATA = {
       "97d07233",
       "4c145d09",
       "7710f833",
-      "f00f5cd3"
+      "f00f5cd3",
+      "3d035d56"
     ],
     "datasets": [
       {
@@ -77714,7 +77930,8 @@ window.BENCHMARK_DATA = {
           27913.362184651694,
           42072.097220284595,
           33234.52011343149,
-          42950.05466308594
+          42950.05466308594,
+          40205.551977539064
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -77841,6 +78058,7 @@ window.BENCHMARK_DATA = {
           96824,
           96824,
           96824,
+          96832,
           96832,
           96832,
           96832,
@@ -78125,7 +78343,8 @@ window.BENCHMARK_DATA = {
           14807.947965181791,
           17351.32010091146,
           13143.385214669364,
-          23828.441660563152
+          23828.441660563152,
+          17110.3773050944
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -78329,7 +78548,8 @@ window.BENCHMARK_DATA = {
           32641,
           32641,
           32641,
-          32640
+          32640,
+          32641
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -78536,7 +78756,8 @@ window.BENCHMARK_DATA = {
           71120.71899414062,
           109332.90610758464,
           77056.74288236178,
-          113544.92928873698
+          113544.92928873698,
+          102793.78762207032
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -78725,6 +78946,7 @@ window.BENCHMARK_DATA = {
           190017,
           190017,
           190016,
+          190017,
           190017,
           190017,
           190017,
@@ -78947,7 +79169,8 @@ window.BENCHMARK_DATA = {
           355995.0362374442,
           769381.3625837053,
           511925.44084821426,
-          518798.0196614583
+          518798.0196614583,
+          689304.3165690104
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -79151,7 +79374,8 @@ window.BENCHMARK_DATA = {
           836538,
           836541,
           836541,
-          836452
+          836452,
+          836541
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -79358,7 +79582,8 @@ window.BENCHMARK_DATA = {
           520405.1383463542,
           1172631.612890625,
           753333.7643479567,
-          799262.8688151041
+          799262.8688151041,
+          1080165.7046875
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -79562,7 +79787,8 @@ window.BENCHMARK_DATA = {
           1139721,
           1139728,
           1139725,
-          1139645
+          1139645,
+          1139728
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -79769,7 +79995,8 @@ window.BENCHMARK_DATA = {
           672668.6446010044,
           1370015.459830729,
           898152.068498884,
-          891995.9744140625
+          891995.9744140625,
+          1322012.30859375
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -79973,7 +80200,8 @@ window.BENCHMARK_DATA = {
           2194324,
           2194290,
           2194325,
-          2194285
+          2194285,
+          2194291
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -81145,6 +81373,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 16:52:22 2026 \u002B0100",
         "message": "fix: let an explicit null for an optional parameter mean its declared default (#1250)"
+      },
+      {
+        "sha": "3d035d5684f51b320fc53193df9bd18a51b388fc",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 17:11:25 2026 \u002B0100",
+        "message": "fix: let registered default values win over mocks of [AutoMockArguments] test parameters (#1261)"
       }
     ],
     "labels": [
@@ -81340,7 +81574,8 @@ window.BENCHMARK_DATA = {
       "97d07233",
       "4c145d09",
       "7710f833",
-      "f00f5cd3"
+      "f00f5cd3",
+      "3d035d56"
     ],
     "datasets": [
       {
@@ -81539,7 +81774,8 @@ window.BENCHMARK_DATA = {
           78701.61028645834,
           81487.1001953125,
           84674.69173490084,
-          80274.23487200055
+          80274.23487200055,
+          72480.14147077288
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -81722,6 +81958,7 @@ window.BENCHMARK_DATA = {
           105745,
           105744,
           105744,
+          105745,
           105745,
           105745,
           105745,
@@ -81950,7 +82187,8 @@ window.BENCHMARK_DATA = {
           50236.93184407552,
           52124.57406819661,
           56039.02742513021,
-          49824.9109375
+          49824.9109375,
+          32840.43287353516
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -82129,6 +82367,7 @@ window.BENCHMARK_DATA = {
           121101,
           121101,
           121097,
+          121101,
           121101,
           121101,
           121101,
@@ -82361,7 +82600,8 @@ window.BENCHMARK_DATA = {
           1403744.3051432292,
           1413918.7963541667,
           1343573.4174479167,
-          1328362.7252604167
+          1328362.7252604167,
+          683497.7806966145
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -82565,7 +82805,8 @@ window.BENCHMARK_DATA = {
           1048326,
           1048438,
           1048326,
-          936305
+          936305,
+          936299
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -82772,7 +83013,8 @@ window.BENCHMARK_DATA = {
           1782552.40234375,
           1874705.0545479911,
           1809681.5153245192,
-          1826175.8005208333
+          1826175.8005208333,
+          986864.612890625
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -82976,7 +83218,8 @@ window.BENCHMARK_DATA = {
           1515860,
           1515860,
           1515916,
-          1515916
+          1515916,
+          1515914
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -83183,7 +83426,8 @@ window.BENCHMARK_DATA = {
           1726539.0289713542,
           1702823.86484375,
           1586606.6229166666,
-          1683326.4401292067
+          1683326.4401292067,
+          900634.74765625
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -83387,7 +83631,8 @@ window.BENCHMARK_DATA = {
           2221384,
           2221384,
           2221423,
-          2221384
+          2221384,
+          2221395
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -83592,7 +83837,8 @@ window.BENCHMARK_DATA = {
           172239.19526367186,
           189868.80868094307,
           182092.34169921876,
-          171784.155796596
+          171784.155796596,
+          124080.72882486979
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -83786,6 +84032,7 @@ window.BENCHMARK_DATA = {
           265345,
           265345,
           265344,
+          265345,
           265345,
           265345,
           265345,
@@ -84918,6 +85165,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 16:52:22 2026 \u002B0100",
         "message": "fix: let an explicit null for an optional parameter mean its declared default (#1250)"
+      },
+      {
+        "sha": "3d035d5684f51b320fc53193df9bd18a51b388fc",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 17:11:25 2026 \u002B0100",
+        "message": "fix: let registered default values win over mocks of [AutoMockArguments] test parameters (#1261)"
       }
     ],
     "labels": [
@@ -85105,7 +85358,8 @@ window.BENCHMARK_DATA = {
       "97d07233",
       "4c145d09",
       "7710f833",
-      "f00f5cd3"
+      "f00f5cd3",
+      "3d035d56"
     ],
     "datasets": [
       {
@@ -85296,7 +85550,8 @@ window.BENCHMARK_DATA = {
           338.2422478015606,
           395.69161427815754,
           768.720767656962,
-          362.75541050093517
+          362.75541050093517,
+          510.63313190142316
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -85415,6 +85670,7 @@ window.BENCHMARK_DATA = {
           1544,
           1544,
           1560,
+          1568,
           1568,
           1568,
           1568,
@@ -85691,7 +85947,8 @@ window.BENCHMARK_DATA = {
           217.4900587797165,
           226.11021494865417,
           253.81343679428102,
-          230.25796459402358
+          230.25796459402358,
+          303.2036200205485
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -85703,6 +85960,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1088,
           1088,
           1088,
           1088,
@@ -86086,7 +86344,8 @@ window.BENCHMARK_DATA = {
           300.0087199608485,
           344.6494420369466,
           373.05187024388994,
-          310.30334993771146
+          310.30334993771146,
+          437.3125120912279
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -86250,6 +86509,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1392,
           1392,
           1392,
           1392,
@@ -86481,7 +86741,8 @@ window.BENCHMARK_DATA = {
           70113.79208608773,
           36682.254673549105,
           113792.9274576823,
-          71321.75435965402
+          71321.75435965402,
+          115056.97347005208
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -86676,6 +86937,7 @@ window.BENCHMARK_DATA = {
           10009,
           10173,
           10009,
+          10030,
           10030,
           10030
         ],
@@ -86876,7 +87138,8 @@ window.BENCHMARK_DATA = {
           5464.234004974365,
           5704.347934977213,
           7299.797039286295,
-          5442.62137298584
+          5442.62137298584,
+          7670.889163677509
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -87072,7 +87335,8 @@ window.BENCHMARK_DATA = {
           10248,
           10248,
           10248,
-          10248
+          10248,
+          10416
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -87271,7 +87535,8 @@ window.BENCHMARK_DATA = {
           5271.1308451334635,
           4798.429304504394,
           7487.126051221575,
-          5282.742157491049
+          5282.742157491049,
+          7856.0599802653
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -87466,6 +87731,7 @@ window.BENCHMARK_DATA = {
           11848,
           11854,
           11848,
+          11854,
           11854,
           11854
         ],
@@ -88591,6 +88857,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 16:52:22 2026 \u002B0100",
         "message": "fix: let an explicit null for an optional parameter mean its declared default (#1250)"
+      },
+      {
+        "sha": "3d035d5684f51b320fc53193df9bd18a51b388fc",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 17:11:25 2026 \u002B0100",
+        "message": "fix: let registered default values win over mocks of [AutoMockArguments] test parameters (#1261)"
       }
     ],
     "labels": [
@@ -88778,7 +89050,8 @@ window.BENCHMARK_DATA = {
       "97d07233",
       "4c145d09",
       "7710f833",
-      "f00f5cd3"
+      "f00f5cd3",
+      "3d035d56"
     ],
     "datasets": [
       {
@@ -88969,7 +89242,8 @@ window.BENCHMARK_DATA = {
           1250.0087743123372,
           1430.6554198946271,
           1575.5469285329184,
-          1301.9052960713705
+          1301.9052960713705,
+          1614.3166379292807
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -89088,6 +89362,7 @@ window.BENCHMARK_DATA = {
           4016,
           4016,
           4032,
+          4040,
           4040,
           4040,
           4040,
@@ -89364,7 +89639,8 @@ window.BENCHMARK_DATA = {
           803.0324390411376,
           893.3518407185873,
           924.7895750318255,
-          830.6588712056478
+          830.6588712056478,
+          1056.838424173991
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -89376,6 +89652,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2960,
           2960,
           2960,
           2960,
@@ -89759,7 +90036,8 @@ window.BENCHMARK_DATA = {
           2642.942282040914,
           2934.49133605957,
           3208.1765910557338,
-          2640.2438023885093
+          2640.2438023885093,
+          3437.996359311617
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -89923,6 +90201,7 @@ window.BENCHMARK_DATA = {
           8600,
           8600,
           8600,
+          8328,
           8328,
           8328,
           8328,
@@ -90154,7 +90433,8 @@ window.BENCHMARK_DATA = {
           82319.09378487723,
           53170.961068960336,
           126664.37915039062,
-          83310.39895019532
+          83310.39895019532,
+          128755.95208333334
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -90350,7 +90630,8 @@ window.BENCHMARK_DATA = {
           25258,
           25108,
           25115,
-          25114
+          25114,
+          25115
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -90549,7 +90830,8 @@ window.BENCHMARK_DATA = {
           17283.567215983072,
           16590.04214477539,
           21830.712876383463,
-          16383.290802001953
+          16383.290802001953,
+          24977.275390625
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -90745,7 +91027,8 @@ window.BENCHMARK_DATA = {
           23481,
           23480,
           23481,
-          23481
+          23481,
+          25665
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -90944,7 +91227,8 @@ window.BENCHMARK_DATA = {
           20182.42479764498,
           20907.108768717448,
           27349.03532057542,
-          20626.968719482422
+          20626.968719482422,
+          28133.260687691825
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -91139,6 +91423,7 @@ window.BENCHMARK_DATA = {
           55213,
           55216,
           55213,
+          55216,
           55216,
           55216
         ],
@@ -92264,6 +92549,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 16:52:22 2026 \u002B0100",
         "message": "fix: let an explicit null for an optional parameter mean its declared default (#1250)"
+      },
+      {
+        "sha": "3d035d5684f51b320fc53193df9bd18a51b388fc",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 17:11:25 2026 \u002B0100",
+        "message": "fix: let registered default values win over mocks of [AutoMockArguments] test parameters (#1261)"
       }
     ],
     "labels": [
@@ -92451,7 +92742,8 @@ window.BENCHMARK_DATA = {
       "97d07233",
       "4c145d09",
       "7710f833",
-      "f00f5cd3"
+      "f00f5cd3",
+      "3d035d56"
     ],
     "datasets": [
       {
@@ -92642,7 +92934,8 @@ window.BENCHMARK_DATA = {
           97889.65588378906,
           117451.25599016462,
           121677.92175292969,
-          100088.30196940104
+          100088.30196940104,
+          129488.74876185825
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -92838,7 +93131,8 @@ window.BENCHMARK_DATA = {
           273321,
           273320,
           273321,
-          273320
+          273320,
+          273321
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -93037,7 +93331,8 @@ window.BENCHMARK_DATA = {
           66492.05366210938,
           74659.65674641928,
           77054.01747233073,
-          66082.28811035157
+          66082.28811035157,
+          87591.88461914062
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -93232,6 +93527,7 @@ window.BENCHMARK_DATA = {
           208881,
           208883,
           208881,
+          208883,
           208883,
           208883
         ],
@@ -93432,7 +93728,8 @@ window.BENCHMARK_DATA = {
           242313.1728690011,
           268977.9551106771,
           294495.9798302284,
-          246363.3984375
+          246363.3984375,
+          305351.58649553574
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -93626,6 +93923,7 @@ window.BENCHMARK_DATA = {
           637530,
           637530,
           637529,
+          637530,
           637530,
           637530,
           637530
@@ -93827,7 +94125,8 @@ window.BENCHMARK_DATA = {
           1178952.11328125,
           1151867.6162760416,
           1551117.098046875,
-          1188370.9889787945
+          1188370.9889787945,
+          1536655.7251352163
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -94023,7 +94322,8 @@ window.BENCHMARK_DATA = {
           1692824,
           1692567,
           1692680,
-          1692679
+          1692679,
+          1692680
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -94222,7 +94522,8 @@ window.BENCHMARK_DATA = {
           1345508.24296875,
           1143380.9331380208,
           1597743.2678385417,
-          1215863.1184244792
+          1215863.1184244792,
+          1891517.826171875
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -94418,7 +94719,8 @@ window.BENCHMARK_DATA = {
           1468915,
           1468806,
           1468915,
-          1468915
+          1468915,
+          1692895
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -94617,7 +94919,8 @@ window.BENCHMARK_DATA = {
           2203415.853125,
           2307599.013802083,
           2744580.97109375,
-          2260337.624609375
+          2260337.624609375,
+          3058039.5927083334
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -94812,6 +95115,7 @@ window.BENCHMARK_DATA = {
           4803191,
           4803384,
           4803191,
+          4803387,
           4803387,
           4803387
         ],
@@ -95733,6 +96037,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 16:52:22 2026 \u002B0100",
         "message": "fix: let an explicit null for an optional parameter mean its declared default (#1250)"
+      },
+      {
+        "sha": "3d035d5684f51b320fc53193df9bd18a51b388fc",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 17:11:25 2026 \u002B0100",
+        "message": "fix: let registered default values win over mocks of [AutoMockArguments] test parameters (#1261)"
       }
     ],
     "labels": [
@@ -95886,7 +96196,8 @@ window.BENCHMARK_DATA = {
       "97d07233",
       "4c145d09",
       "7710f833",
-      "f00f5cd3"
+      "f00f5cd3",
+      "3d035d56"
     ],
     "datasets": [
       {
@@ -96043,7 +96354,8 @@ window.BENCHMARK_DATA = {
           176.90367914835613,
           312.90587795697724,
           343.91555919647215,
-          248.6401959146772
+          248.6401959146772,
+          263.66592976025174
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -96128,6 +96440,7 @@ window.BENCHMARK_DATA = {
           1024,
           1024,
           1024,
+          1032,
           1032,
           1032,
           1032,
@@ -96370,7 +96683,8 @@ window.BENCHMARK_DATA = {
           252.41249106725056,
           403.04026018778484,
           406.120112657547,
-          337.7201245014484
+          337.7201245014484,
+          348.2160747234638
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -96382,6 +96696,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1616,
           1616,
           1616,
           1616,
@@ -96697,7 +97012,8 @@ window.BENCHMARK_DATA = {
           364.3934200922648,
           567.5404977117266,
           619.0103450502668,
-          472.7689644949777
+          472.7689644949777,
+          490.1630247116089
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -96827,6 +97143,7 @@ window.BENCHMARK_DATA = {
           2632,
           2632,
           2632,
+          1896,
           1896,
           1896,
           1896,
@@ -97024,7 +97341,8 @@ window.BENCHMARK_DATA = {
           94525.75142415364,
           119397.19895833333,
           333868.64069010416,
-          204280.03041294642
+          204280.03041294642,
+          202982.71927584134
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -97186,6 +97504,7 @@ window.BENCHMARK_DATA = {
           23313,
           23307,
           23282,
+          23302,
           23302
         ],
         "borderColor": "#A052B0",
@@ -97351,7 +97670,8 @@ window.BENCHMARK_DATA = {
           7588.659018380301,
           10623.304619925362,
           15577.757627047025,
-          10702.580721173968
+          10702.580721173968,
+          11067.858856201172
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -97513,7 +97833,8 @@ window.BENCHMARK_DATA = {
           19853,
           19515,
           19554,
-          19742
+          19742,
+          19553
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -97678,7 +97999,8 @@ window.BENCHMARK_DATA = {
           5268.715725199381,
           7026.265206473215,
           11678.357212320963,
-          7505.214505004883
+          7505.214505004883,
+          8036.969371250698
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -97840,6 +98162,7 @@ window.BENCHMARK_DATA = {
           14332,
           14325,
           14444,
+          14332,
           14332
         ],
         "borderColor": "#4A6FA5",
@@ -98760,6 +99083,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 16:52:22 2026 \u002B0100",
         "message": "fix: let an explicit null for an optional parameter mean its declared default (#1250)"
+      },
+      {
+        "sha": "3d035d5684f51b320fc53193df9bd18a51b388fc",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 17:11:25 2026 \u002B0100",
+        "message": "fix: let registered default values win over mocks of [AutoMockArguments] test parameters (#1261)"
       }
     ],
     "labels": [
@@ -98913,7 +99242,8 @@ window.BENCHMARK_DATA = {
       "97d07233",
       "4c145d09",
       "7710f833",
-      "f00f5cd3"
+      "f00f5cd3",
+      "3d035d56"
     ],
     "datasets": [
       {
@@ -99070,7 +99400,8 @@ window.BENCHMARK_DATA = {
           891.010432096628,
           1257.9255893707275,
           1622.898700841268,
-          1182.5961717458872
+          1182.5961717458872,
+          1240.5454658508302
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -99155,6 +99486,7 @@ window.BENCHMARK_DATA = {
           3040,
           3040,
           3040,
+          3048,
           3048,
           3048,
           3048,
@@ -99397,7 +99729,8 @@ window.BENCHMARK_DATA = {
           854.1510641733805,
           1240.1488063812255,
           1418.7480235780988,
-          1115.438192514273
+          1115.438192514273,
+          1154.7955683390298
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -99409,6 +99742,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          3488,
           3488,
           3488,
           3488,
@@ -99724,7 +100058,8 @@ window.BENCHMARK_DATA = {
           2417.5656611124673,
           3437.5653719584147,
           4747.444606272379,
-          3463.91723544781
+          3463.91723544781,
+          3609.485873903547
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -99854,6 +100189,7 @@ window.BENCHMARK_DATA = {
           9440,
           9440,
           9440,
+          8528,
           8528,
           8528,
           8528,
@@ -100051,7 +100387,8 @@ window.BENCHMARK_DATA = {
           111850.80497233073,
           146325.7065080915,
           377022.9923270089,
-          236895.4948404948
+          236895.4948404948,
+          236982.83015950522
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -100213,6 +100550,7 @@ window.BENCHMARK_DATA = {
           41152,
           41146,
           41155,
+          41153,
           41153
         ],
         "borderColor": "#A052B0",
@@ -100378,7 +100716,8 @@ window.BENCHMARK_DATA = {
           14592.051245117187,
           19311.52416556222,
           28137.23180934361,
-          19607.443444388253
+          19607.443444388253,
+          20755.33191571917
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -100540,7 +100879,8 @@ window.BENCHMARK_DATA = {
           31439,
           30082,
           30101,
-          31330
+          31330,
+          30101
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -100705,7 +101045,8 @@ window.BENCHMARK_DATA = {
           21834.116518147788,
           28840.019295247395,
           45102.87750854492,
-          29207.755089896065
+          29207.755089896065,
+          31727.33884277344
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -100867,6 +101208,7 @@ window.BENCHMARK_DATA = {
           60496,
           60493,
           60607,
+          60496,
           60496
         ],
         "borderColor": "#4A6FA5",
@@ -101787,6 +102129,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 16:52:22 2026 \u002B0100",
         "message": "fix: let an explicit null for an optional parameter mean its declared default (#1250)"
+      },
+      {
+        "sha": "3d035d5684f51b320fc53193df9bd18a51b388fc",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 17:11:25 2026 \u002B0100",
+        "message": "fix: let registered default values win over mocks of [AutoMockArguments] test parameters (#1261)"
       }
     ],
     "labels": [
@@ -101940,7 +102288,8 @@ window.BENCHMARK_DATA = {
       "97d07233",
       "4c145d09",
       "7710f833",
-      "f00f5cd3"
+      "f00f5cd3",
+      "3d035d56"
     ],
     "datasets": [
       {
@@ -102097,7 +102446,8 @@ window.BENCHMARK_DATA = {
           79308.4091796875,
           110641.38639322917,
           144887.26077473958,
-          103943.70340983073
+          103943.70340983073,
+          106556.84270368304
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -102239,6 +102589,7 @@ window.BENCHMARK_DATA = {
           224809,
           224809,
           224808,
+          224809,
           224809,
           224809,
           224809,
@@ -102424,7 +102775,8 @@ window.BENCHMARK_DATA = {
           68414.57692871094,
           95549.94853515625,
           114526.64043782552,
-          87143.64155069987
+          87143.64155069987,
+          89564.58137207032
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -102586,6 +102938,7 @@ window.BENCHMARK_DATA = {
           209409,
           209408,
           209409,
+          209408,
           209408
         ],
         "borderColor": "#E84393",
@@ -102751,7 +103104,8 @@ window.BENCHMARK_DATA = {
           215640.94943033854,
           293843.92649739585,
           419202.8794596354,
-          304246.3028645833
+          304246.3028645833,
+          313894.0268930289
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -102911,6 +103265,7 @@ window.BENCHMARK_DATA = {
           569234,
           569234,
           569233,
+          569234,
           569234,
           569234,
           569234
@@ -103078,7 +103433,8 @@ window.BENCHMARK_DATA = {
           2130043.521875,
           2464673.5239583333,
           4240173.884114583,
-          3084846.7708834135
+          3084846.7708834135,
+          3204527.419791667
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -103240,7 +103596,8 @@ window.BENCHMARK_DATA = {
           1936405,
           1936120,
           1936429,
-          1936409
+          1936409,
+          1936410
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -103405,7 +103762,8 @@ window.BENCHMARK_DATA = {
           732070.7533365885,
           771889.815625,
           1208323.6438802083,
-          966749.2564453125
+          966749.2564453125,
+          951270.0668619792
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -103567,7 +103925,8 @@ window.BENCHMARK_DATA = {
           1231592,
           1117064,
           1119169,
-          1231480
+          1231480,
+          1119114
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -103732,7 +104091,8 @@ window.BENCHMARK_DATA = {
           2235012.90234375,
           2740562.0071614585,
           4146527.338020833,
-          2886443.2390625
+          2886443.2390625,
+          3064075.0797991073
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -103894,7 +104254,8 @@ window.BENCHMARK_DATA = {
           5051808,
           5051645,
           5052141,
-          5051809
+          5051809,
+          5052209
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -104814,6 +105175,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 16:52:22 2026 \u002B0100",
         "message": "fix: let an explicit null for an optional parameter mean its declared default (#1250)"
+      },
+      {
+        "sha": "3d035d5684f51b320fc53193df9bd18a51b388fc",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 17:11:25 2026 \u002B0100",
+        "message": "fix: let registered default values win over mocks of [AutoMockArguments] test parameters (#1261)"
       }
     ],
     "labels": [
@@ -104967,7 +105334,8 @@ window.BENCHMARK_DATA = {
       "97d07233",
       "4c145d09",
       "7710f833",
-      "f00f5cd3"
+      "f00f5cd3",
+      "3d035d56"
     ],
     "datasets": [
       {
@@ -105124,7 +105492,8 @@ window.BENCHMARK_DATA = {
           1966.5011152539935,
           2780.561515221229,
           3492.0043795658994,
-          3059.102209409078
+          3059.102209409078,
+          3386.0349131266275
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -105209,6 +105578,7 @@ window.BENCHMARK_DATA = {
           2288,
           2288,
           2288,
+          2296,
           2296,
           2296,
           2296,
@@ -105451,7 +105821,8 @@ window.BENCHMARK_DATA = {
           1829.0206172943115,
           2332.0305560429892,
           3104.5981404440745,
-          2484.1636644999185
+          2484.1636644999185,
+          3037.7596148173016
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -105463,6 +105834,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2288,
           2288,
           2288,
           2288,
@@ -105778,7 +106150,8 @@ window.BENCHMARK_DATA = {
           1990.7276761372884,
           2602.4377113342284,
           3451.220189666748,
-          3109.1653638567245
+          3109.1653638567245,
+          3472.8418994903564
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -105908,6 +106281,7 @@ window.BENCHMARK_DATA = {
           2912,
           2912,
           2912,
+          2640,
           2640,
           2640,
           2640,
@@ -106105,7 +106479,8 @@ window.BENCHMARK_DATA = {
           7598.255724225725,
           9787.624551391602,
           14624.625282796223,
-          10381.036098225912
+          10381.036098225912,
+          14468.991930280414
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -106250,6 +106625,7 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11049,
+          11048,
           11048,
           11048,
           11048,
@@ -106432,7 +106808,8 @@ window.BENCHMARK_DATA = {
           6424.965014321463,
           8750.997370402018,
           12304.064954630534,
-          9550.872412545341
+          9550.872412545341,
+          12681.714255196708
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -106594,7 +106971,8 @@ window.BENCHMARK_DATA = {
           14633,
           14632,
           14633,
-          14632
+          14632,
+          14633
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -106759,7 +107137,8 @@ window.BENCHMARK_DATA = {
           6950.478100912912,
           8858.530568440756,
           13030.865525309246,
-          9801.30528150286
+          9801.30528150286,
+          13421.791165161132
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -106921,7 +107300,8 @@ window.BENCHMARK_DATA = {
           14620,
           14614,
           14620,
-          14614
+          14614,
+          14620
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
