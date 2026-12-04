@@ -854,6 +854,15 @@ internal static partial class SourceTemplates
 			};
 	}
 
+	extension(MethodParameter parameter)
+	{
+		/// <summary>
+		///     The <see langword="scoped" /> modifier that a declaration matching the original signature must repeat.
+		/// </summary>
+		internal string GetScopedModifier()
+			=> parameter.IsScoped ? "scoped " : "";
+	}
+
 	extension(string value)
 	{
 		private string EscapeForXmlDoc()

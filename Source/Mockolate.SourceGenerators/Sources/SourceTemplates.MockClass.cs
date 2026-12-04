@@ -1820,7 +1820,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 				sb.Append("params ");
 			}
 
-			sb.Append(GetConstructorModifier(parameter)).Append(parameter.Type.Fullname).Append(' ').Append(parameter.Name);
+			sb.Append(parameter.GetScopedModifier()).Append(GetConstructorModifier(parameter)).Append(parameter.Type.Fullname).Append(' ').Append(parameter.Name);
 			if (parameter.HasExplicitDefaultValue)
 			{
 				sb.Append(" = ").Append(parameter.ExplicitDefaultValue);
@@ -1929,7 +1929,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 				sb.Append("params ");
 			}
 
-			sb.Append(GetConstructorModifier(parameter)).Append(parameter.Type.Fullname).Append(' ').Append(parameter.Name);
+			sb.Append(parameter.GetScopedModifier()).Append(GetConstructorModifier(parameter)).Append(parameter.Type.Fullname).Append(' ').Append(parameter.Name);
 			if (parameter.HasExplicitDefaultValue)
 			{
 				sb.Append(" = ").Append(parameter.ExplicitDefaultValue);
@@ -2318,7 +2318,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			sb.Append(property.IsStatic ? "\t\tstatic " : "\t\t").Append(refReturnPrefix).Append(property.Type.Fullname)
 				.Append(' ').Append(property.ContainingType).Append('.').Append(property.IndexerParameters is not null
 					? property.Name.Replace("[]",
-						$"[{string.Join(", ", property.IndexerParameters.Value.Select(p => $"{p.Type.Fullname} {p.Name}"))}]")
+						$"[{string.Join(", ", property.IndexerParameters.Value.Select(p => $"{p.GetScopedModifier()}{p.Type.Fullname} {p.Name}"))}]")
 					: property.Name).AppendLine();
 		}
 		else
@@ -2357,7 +2357,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 
 			sb.Append(property.IndexerParameters is not null
 				? property.Name.Replace("[]",
-					$"[{string.Join(", ", property.IndexerParameters.Value.Select(p => $"{p.Type.Fullname} {p.Name}"))}]")
+					$"[{string.Join(", ", property.IndexerParameters.Value.Select(p => $"{p.GetScopedModifier()}{p.Type.Fullname} {p.Name}"))}]")
 				: property.Name).AppendLine();
 		}
 
@@ -2996,7 +2996,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 				sb.Append(", ");
 			}
 
-			sb.Append(parameter.RefKind.GetString());
+			sb.Append(parameter.GetScopedModifier()).Append(parameter.RefKind.GetString());
 			if (parameter.IsParams)
 			{
 				sb.Append("params ");
