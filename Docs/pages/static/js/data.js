@@ -2262,6 +2262,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 21:20:05 2026 \u002B0100",
         "message": "feat: take a non-generic matcher for type-dependent parameters of SetupGeneric (#1240)"
+      },
+      {
+        "sha": "43f9e97b4cd98c55530027c6d789225b82e21095",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 06:30:13 2026 \u002B0100",
+        "message": "fix: generate compilable mocks for ref struct returns by reference and for pointer types (#1239)"
       }
     ],
     "labels": [
@@ -2641,7 +2647,8 @@ window.BENCHMARK_DATA = {
       "11ce67f8",
       "c4a9bf35",
       "d0ad808b",
-      "b7918c74"
+      "b7918c74",
+      "43f9e97b"
     ],
     "datasets": [
       {
@@ -3024,7 +3031,8 @@ window.BENCHMARK_DATA = {
           121.32935205527714,
           198.66138923168182,
           206.0830229441325,
-          217.19637153943378
+          217.19637153943378,
+          151.60378140669602
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3353,6 +3361,7 @@ window.BENCHMARK_DATA = {
           800,
           800,
           800,
+          808,
           808,
           808,
           808,
@@ -3803,7 +3812,8 @@ window.BENCHMARK_DATA = {
           30770.14392559345,
           102473.47187151227,
           103350.16612955728,
-          104062.29493815104
+          104062.29493815104,
+          60084.206255231584
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4189,6 +4199,7 @@ window.BENCHMARK_DATA = {
           9056,
           9056,
           9055,
+          9056,
           9056,
           9056,
           9056
@@ -4582,7 +4593,8 @@ window.BENCHMARK_DATA = {
           2567.0927816118515,
           4598.215079243978,
           4505.604467264811,
-          5094.425691731771
+          5094.425691731771,
+          3227.4632295880997
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -4743,6 +4755,7 @@ window.BENCHMARK_DATA = {
           7896,
           7896,
           7896,
+          7864,
           7864,
           7864,
           7864,
@@ -5361,7 +5374,8 @@ window.BENCHMARK_DATA = {
           2742.5668334960938,
           4401.139717102051,
           4444.204093424479,
-          4746.734889221191
+          4746.734889221191,
+          3128.6837599618093
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -5743,6 +5757,7 @@ window.BENCHMARK_DATA = {
           6930,
           6924,
           6919,
+          6930,
           6930,
           6930,
           6930,
@@ -6140,7 +6155,8 @@ window.BENCHMARK_DATA = {
           126.20744976997375,
           196.2365859746933,
           203.46855245317732,
-          207.99602506955463
+          207.99602506955463,
+          154.0020660803868
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -6306,6 +6322,7 @@ window.BENCHMARK_DATA = {
           736,
           736,
           736,
+          616,
           616,
           616,
           616,
@@ -6919,7 +6936,8 @@ window.BENCHMARK_DATA = {
           174.92281659444174,
           251.16055965423584,
           268.1926296234131,
-          250.01232303891862
+          250.01232303891862,
+          190.2556974252065
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -7293,6 +7311,7 @@ window.BENCHMARK_DATA = {
           1352,
           1352,
           1352,
+          1064,
           1064,
           1064,
           1064,
@@ -9583,6 +9602,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 21:20:05 2026 \u002B0100",
         "message": "feat: take a non-generic matcher for type-dependent parameters of SetupGeneric (#1240)"
+      },
+      {
+        "sha": "43f9e97b4cd98c55530027c6d789225b82e21095",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 06:30:13 2026 \u002B0100",
+        "message": "fix: generate compilable mocks for ref struct returns by reference and for pointer types (#1239)"
       }
     ],
     "labels": [
@@ -9962,7 +9987,8 @@ window.BENCHMARK_DATA = {
       "11ce67f8",
       "c4a9bf35",
       "d0ad808b",
-      "b7918c74"
+      "b7918c74",
+      "43f9e97b"
     ],
     "datasets": [
       {
@@ -10345,7 +10371,8 @@ window.BENCHMARK_DATA = {
           171.34162534077961,
           118.0104333620805,
           155.2890185209421,
-          146.57630688349406
+          146.57630688349406,
+          157.27286636034648
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -10674,6 +10701,7 @@ window.BENCHMARK_DATA = {
           712,
           712,
           712,
+          720,
           720,
           720,
           720,
@@ -11124,7 +11152,8 @@ window.BENCHMARK_DATA = {
           15684.155735560826,
           10365.0451398577,
           15066.363741361178,
-          14843.099900465746
+          14843.099900465746,
+          15180.018132136418
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -11506,6 +11535,7 @@ window.BENCHMARK_DATA = {
           12761,
           12761,
           12760,
+          12761,
           12761,
           12761,
           12761,
@@ -11903,7 +11933,8 @@ window.BENCHMARK_DATA = {
           5805.490193503244,
           3969.613377707345,
           5716.639246114095,
-          5617.768732343401
+          5617.768732343401,
+          5719.4141184488935
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -12064,6 +12095,7 @@ window.BENCHMARK_DATA = {
           9264,
           9264,
           9264,
+          9192,
           9192,
           9192,
           9192,
@@ -12682,7 +12714,8 @@ window.BENCHMARK_DATA = {
           225192.13377028244,
           194631.0638950893,
           213327.84908854167,
-          223522.44357096354
+          223522.44357096354,
+          212164.48912760417
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -13070,7 +13103,8 @@ window.BENCHMARK_DATA = {
           15618,
           15619,
           15586,
-          15618
+          15618,
+          15586
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -13461,7 +13495,8 @@ window.BENCHMARK_DATA = {
           194.8176837603251,
           146.49831829071044,
           176.06703874270121,
-          172.0661691347758
+          172.0661691347758,
+          170.14961392084757
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -13602,6 +13637,7 @@ window.BENCHMARK_DATA = {
           7352,
           7352,
           7352,
+          512,
           512,
           512,
           512,
@@ -14240,7 +14276,8 @@ window.BENCHMARK_DATA = {
           196.74574025472006,
           123.92463917732239,
           155.98709324200948,
-          156.87989546457928
+          156.87989546457928,
+          164.26551427841187
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -14374,6 +14411,7 @@ window.BENCHMARK_DATA = {
           1376,
           1376,
           1376,
+          1392,
           1392,
           1392,
           1392,
@@ -16904,6 +16942,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 21:20:05 2026 \u002B0100",
         "message": "feat: take a non-generic matcher for type-dependent parameters of SetupGeneric (#1240)"
+      },
+      {
+        "sha": "43f9e97b4cd98c55530027c6d789225b82e21095",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 06:30:13 2026 \u002B0100",
+        "message": "fix: generate compilable mocks for ref struct returns by reference and for pointer types (#1239)"
       }
     ],
     "labels": [
@@ -17283,7 +17327,8 @@ window.BENCHMARK_DATA = {
       "11ce67f8",
       "c4a9bf35",
       "d0ad808b",
-      "b7918c74"
+      "b7918c74",
+      "43f9e97b"
     ],
     "datasets": [
       {
@@ -17666,7 +17711,8 @@ window.BENCHMARK_DATA = {
           252.7981130526616,
           421.7903521855672,
           431.7891461451848,
-          383.5712720235189
+          383.5712720235189,
+          340.2352207183838
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -17995,6 +18041,7 @@ window.BENCHMARK_DATA = {
           1824,
           1824,
           1840,
+          1848,
           1848,
           1848,
           1848,
@@ -18445,7 +18492,8 @@ window.BENCHMARK_DATA = {
           140116.25544621394,
           403419.42124720983,
           524906.5270182291,
-          409920.02825520834
+          409920.02825520834,
+          405782.2068219866
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -18833,7 +18881,8 @@ window.BENCHMARK_DATA = {
           38598,
           38650,
           38651,
-          38491
+          38491,
+          38571
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -19224,7 +19273,8 @@ window.BENCHMARK_DATA = {
           35951.999178059894,
           116829.3739858774,
           148069.29917399088,
-          118246.97903006418
+          118246.97903006418,
+          116072.05098179409
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -19612,6 +19662,7 @@ window.BENCHMARK_DATA = {
           28107,
           28160,
           28156,
+          28160,
           28160
         ],
         "borderColor": "#5E2750",
@@ -20003,7 +20054,8 @@ window.BENCHMARK_DATA = {
           47337.65595354353,
           141603.78647867838,
           185148.20731295072,
-          144936.60535606972
+          144936.60535606972,
+          142858.3389811198
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -20389,6 +20441,7 @@ window.BENCHMARK_DATA = {
           30273,
           30273,
           30275,
+          30273,
           30273,
           30273,
           30273
@@ -20782,7 +20835,8 @@ window.BENCHMARK_DATA = {
           186.49706405003866,
           278.5561308860779,
           340.98235311508176,
-          292.65107549939836
+          292.65107549939836,
+          269.93118282953895
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -21170,6 +21224,7 @@ window.BENCHMARK_DATA = {
           1216,
           1216,
           1216,
+          1216,
           1216
         ],
         "borderColor": "#E84393",
@@ -21357,7 +21412,8 @@ window.BENCHMARK_DATA = {
           291.47216176986694,
           392.3828209877014,
           492.6333612033299,
-          434.6466405391693
+          434.6466405391693,
+          381.0850032057081
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -21527,6 +21583,7 @@ window.BENCHMARK_DATA = {
           2208,
           2208,
           2208,
+          1744,
           1744,
           1744,
           1744,
@@ -23817,6 +23874,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 21:20:05 2026 \u002B0100",
         "message": "feat: take a non-generic matcher for type-dependent parameters of SetupGeneric (#1240)"
+      },
+      {
+        "sha": "43f9e97b4cd98c55530027c6d789225b82e21095",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 06:30:13 2026 \u002B0100",
+        "message": "fix: generate compilable mocks for ref struct returns by reference and for pointer types (#1239)"
       }
     ],
     "labels": [
@@ -24196,7 +24259,8 @@ window.BENCHMARK_DATA = {
       "11ce67f8",
       "c4a9bf35",
       "d0ad808b",
-      "b7918c74"
+      "b7918c74",
+      "43f9e97b"
     ],
     "datasets": [
       {
@@ -24579,7 +24643,8 @@ window.BENCHMARK_DATA = {
           823.4400573094686,
           1003.9909815470378,
           1242.8358441670737,
-          1020.3088916778564
+          1020.3088916778564,
+          947.4428567886353
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -24908,6 +24973,7 @@ window.BENCHMARK_DATA = {
           2760,
           2760,
           2776,
+          2784,
           2784,
           2784,
           2784,
@@ -25358,7 +25424,8 @@ window.BENCHMARK_DATA = {
           152747.85421316963,
           414581.43408203125,
           531995.62734375,
-          413631.1226888021
+          413631.1226888021,
+          413930.1653971354
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -25746,7 +25813,8 @@ window.BENCHMARK_DATA = {
           48200,
           48239,
           48222,
-          48079
+          48079,
+          48159
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -26137,7 +26205,8 @@ window.BENCHMARK_DATA = {
           43689.010568472055,
           132678.3744954427,
           170713.58203125,
-          130465.3638671875
+          130465.3638671875,
+          129204.76507161459
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -26525,7 +26594,8 @@ window.BENCHMARK_DATA = {
           41213,
           41271,
           41271,
-          41774
+          41774,
+          41271
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -26916,7 +26986,8 @@ window.BENCHMARK_DATA = {
           60515.02411702474,
           159319.22860281807,
           213181.48333333334,
-          160785.4299967448
+          160785.4299967448,
+          159483.57742745537
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -27302,6 +27373,7 @@ window.BENCHMARK_DATA = {
           49930,
           49930,
           49924,
+          49930,
           49930,
           49930,
           49930
@@ -27695,7 +27767,8 @@ window.BENCHMARK_DATA = {
           444.81719950267245,
           676.9811633655003,
           859.5492145674569,
-          672.1707173756191
+          672.1707173756191,
+          639.3312685306256
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -28083,6 +28156,7 @@ window.BENCHMARK_DATA = {
           2296,
           2296,
           2296,
+          2296,
           2296
         ],
         "borderColor": "#E84393",
@@ -28270,7 +28344,8 @@ window.BENCHMARK_DATA = {
           1444.5978912625994,
           2046.256782023112,
           2313.1279431856597,
-          1793.949951807658
+          1793.949951807658,
+          1758.7068391164144
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -28440,6 +28515,7 @@ window.BENCHMARK_DATA = {
           5248,
           5248,
           5248,
+          4808,
           4808,
           4808,
           4808,
@@ -30730,6 +30806,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 21:20:05 2026 \u002B0100",
         "message": "feat: take a non-generic matcher for type-dependent parameters of SetupGeneric (#1240)"
+      },
+      {
+        "sha": "43f9e97b4cd98c55530027c6d789225b82e21095",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 06:30:13 2026 \u002B0100",
+        "message": "fix: generate compilable mocks for ref struct returns by reference and for pointer types (#1239)"
       }
     ],
     "labels": [
@@ -31109,7 +31191,8 @@ window.BENCHMARK_DATA = {
       "11ce67f8",
       "c4a9bf35",
       "d0ad808b",
-      "b7918c74"
+      "b7918c74",
+      "43f9e97b"
     ],
     "datasets": [
       {
@@ -31492,7 +31575,8 @@ window.BENCHMARK_DATA = {
           135.84978664716084,
           74.92087829113007,
           76.11319690942764,
-          169.3471303621928
+          169.3471303621928,
+          73.49267561095101
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -31821,6 +31905,7 @@ window.BENCHMARK_DATA = {
           592,
           592,
           592,
+          600,
           600,
           600,
           600,
@@ -32271,7 +32356,8 @@ window.BENCHMARK_DATA = {
           4577.320631917318,
           2427.1735251290456,
           2683.026442391532,
-          4680.519386291504
+          4680.519386291504,
+          2323.08986714681
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -32632,6 +32718,7 @@ window.BENCHMARK_DATA = {
           6552,
           6552,
           6840,
+          6552,
           6552,
           6552,
           6552,
@@ -33050,7 +33137,8 @@ window.BENCHMARK_DATA = {
           5831.526273454939,
           3127.9341417040146,
           3221.2901107788084,
-          6560.62027537028
+          6560.62027537028,
+          2881.9093388875326
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -33340,6 +33428,7 @@ window.BENCHMARK_DATA = {
           9320,
           9320,
           9320,
+          9816,
           9816,
           9816,
           9816,
@@ -33829,7 +33918,8 @@ window.BENCHMARK_DATA = {
           4511.283451625279,
           2426.425347464425,
           2352.7740652901784,
-          4656.909396489461
+          4656.909396489461,
+          2312.771127573649
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -34217,7 +34307,8 @@ window.BENCHMARK_DATA = {
           7517,
           7517,
           7517,
-          7504
+          7504,
+          7517
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -34608,7 +34699,8 @@ window.BENCHMARK_DATA = {
           177.06960308551788,
           110.69263441562653,
           110.89540460476509,
-          213.72182006835936
+          213.72182006835936,
+          107.88463043371836
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -34898,6 +34990,7 @@ window.BENCHMARK_DATA = {
           728,
           728,
           728,
+          808,
           808,
           808,
           808,
@@ -35387,7 +35480,8 @@ window.BENCHMARK_DATA = {
           245.64309053421022,
           158.0887281735738,
           155.88547676404318,
-          322.53564878872464
+          322.53564878872464,
+          150.79603746959143
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -35761,6 +35855,7 @@ window.BENCHMARK_DATA = {
           1424,
           1424,
           1424,
+          1088,
           1088,
           1088,
           1088,
@@ -38051,6 +38146,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 21:20:05 2026 \u002B0100",
         "message": "feat: take a non-generic matcher for type-dependent parameters of SetupGeneric (#1240)"
+      },
+      {
+        "sha": "43f9e97b4cd98c55530027c6d789225b82e21095",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 06:30:13 2026 \u002B0100",
+        "message": "fix: generate compilable mocks for ref struct returns by reference and for pointer types (#1239)"
       }
     ],
     "labels": [
@@ -38430,7 +38531,8 @@ window.BENCHMARK_DATA = {
       "11ce67f8",
       "c4a9bf35",
       "d0ad808b",
-      "b7918c74"
+      "b7918c74",
+      "43f9e97b"
     ],
     "datasets": [
       {
@@ -38813,7 +38915,8 @@ window.BENCHMARK_DATA = {
           367.4666559855143,
           232.9981945514679,
           243.55049085617065,
-          435.1107269605001
+          435.1107269605001,
+          231.46866431236268
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -39142,6 +39245,7 @@ window.BENCHMARK_DATA = {
           1096,
           1096,
           1096,
+          1104,
           1104,
           1104,
           1104,
@@ -39592,7 +39696,8 @@ window.BENCHMARK_DATA = {
           6423.063478088379,
           3650.3932604471843,
           3914.155118560791,
-          6797.061025891985
+          6797.061025891985,
+          3421.5100575764973
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -39953,6 +40058,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10824,
+          10536,
           10536,
           10536,
           10536,
@@ -40371,7 +40477,8 @@ window.BENCHMARK_DATA = {
           8918.061971028646,
           4635.334396362305,
           5112.651953633626,
-          9210.349177042643
+          9210.349177042643,
+          4548.6524790445965
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -40757,6 +40864,7 @@ window.BENCHMARK_DATA = {
           12840,
           12840,
           12841,
+          12840,
           12840,
           12840,
           12840
@@ -41150,7 +41258,8 @@ window.BENCHMARK_DATA = {
           8358.478470865886,
           4441.856154886881,
           4585.46068409511,
-          8499.306248982748
+          8499.306248982748,
+          4160.048631940569
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -41534,6 +41643,7 @@ window.BENCHMARK_DATA = {
           15754,
           15754,
           15748,
+          15754,
           15754,
           15754,
           15754,
@@ -41929,7 +42039,8 @@ window.BENCHMARK_DATA = {
           371.2279553753989,
           256.34699869155884,
           265.3761271794637,
-          438.72793877919514
+          438.72793877919514,
+          247.06972096761066
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -42219,6 +42330,7 @@ window.BENCHMARK_DATA = {
           1088,
           1088,
           1088,
+          1168,
           1168,
           1168,
           1168,
@@ -42708,7 +42820,8 @@ window.BENCHMARK_DATA = {
           1150.506352742513,
           790.0234035764422,
           833.380633354187,
-          1375.361281667437
+          1375.361281667437,
+          766.1082485743931
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -43082,6 +43195,7 @@ window.BENCHMARK_DATA = {
           3288,
           3288,
           3288,
+          2952,
           2952,
           2952,
           2952,
@@ -45372,6 +45486,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 21:20:05 2026 \u002B0100",
         "message": "feat: take a non-generic matcher for type-dependent parameters of SetupGeneric (#1240)"
+      },
+      {
+        "sha": "43f9e97b4cd98c55530027c6d789225b82e21095",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 06:30:13 2026 \u002B0100",
+        "message": "fix: generate compilable mocks for ref struct returns by reference and for pointer types (#1239)"
       }
     ],
     "labels": [
@@ -45751,7 +45871,8 @@ window.BENCHMARK_DATA = {
       "11ce67f8",
       "c4a9bf35",
       "d0ad808b",
-      "b7918c74"
+      "b7918c74",
+      "43f9e97b"
     ],
     "datasets": [
       {
@@ -46134,7 +46255,8 @@ window.BENCHMARK_DATA = {
           270.0174951235453,
           263.37405424118043,
           244.0989945616041,
-          304.6532402674357
+          304.6532402674357,
+          272.7255706105913
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -46463,6 +46585,7 @@ window.BENCHMARK_DATA = {
           920,
           920,
           920,
+          928,
           928,
           928,
           928,
@@ -46913,7 +47036,8 @@ window.BENCHMARK_DATA = {
           11155.921334402901,
           6979.456789456881,
           7573.442190317007,
-          8634.067631312779
+          8634.067631312779,
+          10950.068747384208
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -47301,7 +47425,8 @@ window.BENCHMARK_DATA = {
           10714,
           10568,
           10569,
-          10569
+          10569,
+          10568
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -47692,7 +47817,8 @@ window.BENCHMARK_DATA = {
           7704.702649943034,
           5333.2615198771155,
           5323.879811423166,
-          6218.277831522623
+          6218.277831522623,
+          7679.112213134766
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -48066,6 +48192,7 @@ window.BENCHMARK_DATA = {
           11664,
           11664,
           11664,
+          11688,
           11688,
           11688,
           11688,
@@ -48471,7 +48598,8 @@ window.BENCHMARK_DATA = {
           8012.519687107631,
           4935.045727539063,
           5281.534459940593,
-          5721.704830932617
+          5721.704830932617,
+          8248.300179036458
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -48859,7 +48987,8 @@ window.BENCHMARK_DATA = {
           11196,
           11191,
           11196,
-          11191
+          11191,
+          11196
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -49250,7 +49379,8 @@ window.BENCHMARK_DATA = {
           161.64799173672995,
           176.04157090187073,
           133.96734809875488,
-          194.6885461636952
+          194.6885461636952,
+          162.54439859730857
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -49416,6 +49546,7 @@ window.BENCHMARK_DATA = {
           616,
           616,
           616,
+          672,
           672,
           672,
           672,
@@ -50029,7 +50160,8 @@ window.BENCHMARK_DATA = {
           252.87500174840292,
           270.4287617047628,
           207.49685969352723,
-          301.0451771736145
+          301.0451771736145,
+          267.59399342536926
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -50403,6 +50535,7 @@ window.BENCHMARK_DATA = {
           1464,
           1464,
           1464,
+          1096,
           1096,
           1096,
           1096,
@@ -52693,6 +52826,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 21:20:05 2026 \u002B0100",
         "message": "feat: take a non-generic matcher for type-dependent parameters of SetupGeneric (#1240)"
+      },
+      {
+        "sha": "43f9e97b4cd98c55530027c6d789225b82e21095",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 06:30:13 2026 \u002B0100",
+        "message": "fix: generate compilable mocks for ref struct returns by reference and for pointer types (#1239)"
       }
     ],
     "labels": [
@@ -53072,7 +53211,8 @@ window.BENCHMARK_DATA = {
       "11ce67f8",
       "c4a9bf35",
       "d0ad808b",
-      "b7918c74"
+      "b7918c74",
+      "43f9e97b"
     ],
     "datasets": [
       {
@@ -53455,7 +53595,8 @@ window.BENCHMARK_DATA = {
           626.7312516530354,
           596.8476021106427,
           501.10258598327636,
-          720.6298713684082
+          720.6298713684082,
+          631.6928704579672
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -53784,6 +53925,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1792,
           1792,
           1792,
           1792,
@@ -54234,7 +54376,8 @@ window.BENCHMARK_DATA = {
           17870.465809413367,
           11603.376919086162,
           12329.03621826172,
-          14523.41365966797
+          14523.41365966797,
+          17510.88787434896
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -54622,7 +54765,8 @@ window.BENCHMARK_DATA = {
           18649,
           18504,
           18505,
-          18504
+          18504,
+          18505
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -55013,7 +55157,8 @@ window.BENCHMARK_DATA = {
           17349.72052307129,
           11871.698601277669,
           12167.605198160807,
-          14865.254092407227
+          14865.254092407227,
+          17881.96726335798
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -55401,7 +55546,8 @@ window.BENCHMARK_DATA = {
           21553,
           21552,
           21553,
-          21552
+          21552,
+          21553
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -55792,7 +55938,8 @@ window.BENCHMARK_DATA = {
           18759.272430419922,
           12961.120406087239,
           12904.436219351632,
-          15509.01942952474
+          15509.01942952474,
+          19098.495347086588
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -56179,6 +56326,7 @@ window.BENCHMARK_DATA = {
           30780,
           30785,
           30780,
+          30785,
           30785,
           30785
         ],
@@ -56571,7 +56719,8 @@ window.BENCHMARK_DATA = {
           333.2798412867955,
           347.88399382999967,
           246.60030972162883,
-          423.3148093223572
+          423.3148093223572,
+          411.4703491528829
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -56737,6 +56886,7 @@ window.BENCHMARK_DATA = {
           904,
           904,
           904,
+          960,
           960,
           960,
           960,
@@ -57350,7 +57500,8 @@ window.BENCHMARK_DATA = {
           1285.0427017211914,
           1230.7735733032227,
           992.1769821166993,
-          1477.5092882792155
+          1477.5092882792155,
+          1290.7617611203875
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -57724,6 +57875,7 @@ window.BENCHMARK_DATA = {
           3600,
           3600,
           3600,
+          3280,
           3280,
           3280,
           3280,
@@ -60014,6 +60166,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 21:20:05 2026 \u002B0100",
         "message": "feat: take a non-generic matcher for type-dependent parameters of SetupGeneric (#1240)"
+      },
+      {
+        "sha": "43f9e97b4cd98c55530027c6d789225b82e21095",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 06:30:13 2026 \u002B0100",
+        "message": "fix: generate compilable mocks for ref struct returns by reference and for pointer types (#1239)"
       }
     ],
     "labels": [
@@ -60393,7 +60551,8 @@ window.BENCHMARK_DATA = {
       "11ce67f8",
       "c4a9bf35",
       "d0ad808b",
-      "b7918c74"
+      "b7918c74",
+      "43f9e97b"
     ],
     "datasets": [
       {
@@ -60776,7 +60935,8 @@ window.BENCHMARK_DATA = {
           10.777256057659786,
           19.59351844054002,
           14.183865230282148,
-          14.574830598064832
+          14.574830598064832,
+          14.241167442003887
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -61006,6 +61166,7 @@ window.BENCHMARK_DATA = {
           160,
           160,
           160,
+          136,
           136,
           136,
           136,
@@ -61555,7 +61716,8 @@ window.BENCHMARK_DATA = {
           62.9789046730314,
           104.24395519097646,
           84.18683958053589,
-          85.53499532739322
+          85.53499532739322,
+          76.62691277724046
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -61721,6 +61883,7 @@ window.BENCHMARK_DATA = {
           576,
           576,
           576,
+          504,
           504,
           504,
           504,
@@ -62334,7 +62497,8 @@ window.BENCHMARK_DATA = {
           18.463330219189327,
           29.011595794787773,
           23.85297109399523,
-          23.5266107405935
+          23.5266107405935,
+          21.911752053101857
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -62468,6 +62632,7 @@ window.BENCHMARK_DATA = {
           200,
           200,
           200,
+          216,
           216,
           216,
           216,
@@ -63113,7 +63278,8 @@ window.BENCHMARK_DATA = {
           794.5103679803701,
           869.5107250213623,
           971.9677696228027,
-          994.0028788248698
+          994.0028788248698,
+          967.1137023338905
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -63274,6 +63440,7 @@ window.BENCHMARK_DATA = {
           2096,
           2096,
           2096,
+          2088,
           2088,
           2088,
           2088,
@@ -63892,7 +64059,8 @@ window.BENCHMARK_DATA = {
           1148.3534878322057,
           1200.6757067362466,
           1344.661705153329,
-          1400.2885291235787
+          1400.2885291235787,
+          1430.6970849355062
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -64053,6 +64221,7 @@ window.BENCHMARK_DATA = {
           5048,
           5048,
           5048,
+          5032,
           5032,
           5032,
           5032,
@@ -64671,7 +64840,8 @@ window.BENCHMARK_DATA = {
           1017.502947807312,
           1019.5655518849691,
           1156.5717211405436,
-          1239.0391475041708
+          1239.0391475041708,
+          1291.881182352702
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -65058,6 +65228,7 @@ window.BENCHMARK_DATA = {
           2755,
           2755,
           2751,
+          2755,
           2755,
           2755
         ],
@@ -66237,6 +66408,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 21:20:05 2026 \u002B0100",
         "message": "feat: take a non-generic matcher for type-dependent parameters of SetupGeneric (#1240)"
+      },
+      {
+        "sha": "43f9e97b4cd98c55530027c6d789225b82e21095",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 06:30:13 2026 \u002B0100",
+        "message": "fix: generate compilable mocks for ref struct returns by reference and for pointer types (#1239)"
       }
     ],
     "labels": [
@@ -66433,7 +66610,8 @@ window.BENCHMARK_DATA = {
       "11ce67f8",
       "c4a9bf35",
       "d0ad808b",
-      "b7918c74"
+      "b7918c74",
+      "43f9e97b"
     ],
     "datasets": [
       {
@@ -66633,7 +66811,8 @@ window.BENCHMARK_DATA = {
           1735.086374282837,
           2331.1516688028973,
           1282.687890625,
-          1510.6906579824595
+          1510.6906579824595,
+          1690.0489515940349
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -66779,6 +66958,7 @@ window.BENCHMARK_DATA = {
           5264,
           5264,
           5264,
+          5296,
           5296,
           5296,
           5296,
@@ -67046,7 +67226,8 @@ window.BENCHMARK_DATA = {
           2048.265204502986,
           2451.878320966448,
           1493.4588632583618,
-          1834.6967941284179
+          1834.6967941284179,
+          1941.444913736979
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -67251,7 +67432,8 @@ window.BENCHMARK_DATA = {
           7384,
           7385,
           7385,
-          7384
+          7384,
+          7385
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -67459,7 +67641,8 @@ window.BENCHMARK_DATA = {
           3393.55833791097,
           4563.406386820475,
           2565.406271253313,
-          2810.560267815223
+          2810.560267815223,
+          3274.0379207611086
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -67650,6 +67833,7 @@ window.BENCHMARK_DATA = {
           10920,
           10920,
           10920,
+          9864,
           9864,
           9864,
           9864,
@@ -67872,7 +68056,8 @@ window.BENCHMARK_DATA = {
           825747.7881510417,
           1436064.1484375,
           706899.0366536458,
-          777878.5725911459
+          777878.5725911459,
+          1028414.058454241
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -68077,7 +68262,8 @@ window.BENCHMARK_DATA = {
           92637,
           93079,
           92160,
-          92429
+          92429,
+          92397
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -68285,7 +68471,8 @@ window.BENCHMARK_DATA = {
           262421.0003138951,
           317720.6854492187,
           226344.47349330358,
-          244966.51333383413
+          244966.51333383413,
+          272682.0375600961
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -68490,7 +68677,8 @@ window.BENCHMARK_DATA = {
           54356,
           54382,
           54378,
-          54356
+          54356,
+          54998
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -68698,7 +68886,8 @@ window.BENCHMARK_DATA = {
           289111.7858072917,
           360117.5880033053,
           266618.1780598958,
-          288768.07083333336
+          288768.07083333336,
+          307013.1181291853
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -68903,7 +69092,8 @@ window.BENCHMARK_DATA = {
           65468,
           65397,
           65399,
-          65389
+          65389,
+          65397
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -69967,6 +70157,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 21:20:05 2026 \u002B0100",
         "message": "feat: take a non-generic matcher for type-dependent parameters of SetupGeneric (#1240)"
+      },
+      {
+        "sha": "43f9e97b4cd98c55530027c6d789225b82e21095",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 06:30:13 2026 \u002B0100",
+        "message": "fix: generate compilable mocks for ref struct returns by reference and for pointer types (#1239)"
       }
     ],
     "labels": [
@@ -70144,7 +70340,8 @@ window.BENCHMARK_DATA = {
       "11ce67f8",
       "c4a9bf35",
       "d0ad808b",
-      "b7918c74"
+      "b7918c74",
+      "43f9e97b"
     ],
     "datasets": [
       {
@@ -70325,7 +70522,8 @@ window.BENCHMARK_DATA = {
           25296.5006632487,
           16266.49146118164,
           16591.356663295202,
-          28682.67376926967
+          28682.67376926967,
+          15793.876988002232
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -70452,6 +70650,7 @@ window.BENCHMARK_DATA = {
           56536,
           56536,
           56536,
+          56544,
           56544,
           56544,
           56544,
@@ -70700,7 +70899,8 @@ window.BENCHMARK_DATA = {
           21623.922300066268,
           13844.560423787434,
           14148.724669320243,
-          24684.061950683594
+          24684.061950683594,
+          13723.853293863933
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -70788,6 +70988,7 @@ window.BENCHMARK_DATA = {
           40688,
           40688,
           40688,
+          40768,
           40768,
           40768,
           40768,
@@ -71075,7 +71276,8 @@ window.BENCHMARK_DATA = {
           84876.00603027343,
           65661.1650766226,
           65975.75084577288,
-          103283.91774088542
+          103283.91774088542,
+          64229.600943429126
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -71261,7 +71463,8 @@ window.BENCHMARK_DATA = {
           158241,
           158240,
           158241,
-          158241
+          158241,
+          158240
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -71450,7 +71653,8 @@ window.BENCHMARK_DATA = {
           189977.622265625,
           116983.07836914062,
           115226.4395345052,
-          202574.45320638022
+          202574.45320638022,
+          119182.57811686197
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -71636,7 +71840,8 @@ window.BENCHMARK_DATA = {
           423564,
           423562,
           423563,
-          423559
+          423559,
+          423562
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -71825,7 +72030,8 @@ window.BENCHMARK_DATA = {
           301264.58248697914,
           155338.8706542969,
           154151.17696126303,
-          269465.2038736979
+          269465.2038736979,
+          142393.95094401043
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -72011,7 +72217,8 @@ window.BENCHMARK_DATA = {
           378537,
           378534,
           378536,
-          378533
+          378533,
+          378537
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -72200,7 +72407,8 @@ window.BENCHMARK_DATA = {
           386981.2662109375,
           234344.56689453125,
           223103.76700032552,
-          431054.5798828125
+          431054.5798828125,
+          211938.03966471355
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -72386,7 +72594,8 @@ window.BENCHMARK_DATA = {
           943763,
           943741,
           943741,
-          943762
+          943762,
+          943741
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -73450,6 +73659,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 21:20:05 2026 \u002B0100",
         "message": "feat: take a non-generic matcher for type-dependent parameters of SetupGeneric (#1240)"
+      },
+      {
+        "sha": "43f9e97b4cd98c55530027c6d789225b82e21095",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 06:30:13 2026 \u002B0100",
+        "message": "fix: generate compilable mocks for ref struct returns by reference and for pointer types (#1239)"
       }
     ],
     "labels": [
@@ -73627,7 +73842,8 @@ window.BENCHMARK_DATA = {
       "11ce67f8",
       "c4a9bf35",
       "d0ad808b",
-      "b7918c74"
+      "b7918c74",
+      "43f9e97b"
     ],
     "datasets": [
       {
@@ -73808,7 +74024,8 @@ window.BENCHMARK_DATA = {
           40099.21567382813,
           39755.08951241629,
           33407.4693359375,
-          48002.12166137695
+          48002.12166137695,
+          40530.363716634114
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -73935,6 +74152,7 @@ window.BENCHMARK_DATA = {
           96824,
           96824,
           96824,
+          96832,
           96832,
           96832,
           96832,
@@ -74183,7 +74401,8 @@ window.BENCHMARK_DATA = {
           17082.593255615233,
           19493.859041341148,
           13044.249564034599,
-          25429.08153889974
+          25429.08153889974,
+          17131.475665752703
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -74369,7 +74588,8 @@ window.BENCHMARK_DATA = {
           32641,
           32640,
           32641,
-          32640
+          32640,
+          32641
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -74558,7 +74778,8 @@ window.BENCHMARK_DATA = {
           102827.6584123884,
           95008.7595296224,
           77611.15282389322,
-          119132.88898111979
+          119132.88898111979,
+          102729.14679827009
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -74730,6 +74951,7 @@ window.BENCHMARK_DATA = {
           218305,
           218305,
           218305,
+          190017,
           190017,
           190017,
           190017,
@@ -74933,7 +75155,8 @@ window.BENCHMARK_DATA = {
           717218.5791015625,
           452414.85419921874,
           511219.4764322917,
-          578492.6575753348
+          578492.6575753348,
+          692460.4464192708
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -75119,7 +75342,8 @@ window.BENCHMARK_DATA = {
           836685,
           836449,
           836541,
-          836452
+          836452,
+          836541
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -75308,7 +75532,8 @@ window.BENCHMARK_DATA = {
           1090453.396484375,
           709623.0720703125,
           769286.3998325893,
-          903652.3629324777
+          903652.3629324777,
+          1063916.2510416666
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -75494,7 +75719,8 @@ window.BENCHMARK_DATA = {
           1139728,
           1139645,
           1139726,
-          1139645
+          1139645,
+          1139728
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -75683,7 +75909,8 @@ window.BENCHMARK_DATA = {
           1278557.2565569195,
           916090.6100911458,
           957388.3284179687,
-          1067711.11953125
+          1067711.11953125,
+          1261741.311328125
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -75869,7 +76096,8 @@ window.BENCHMARK_DATA = {
           2194291,
           2194285,
           2194325,
-          2194290
+          2194290,
+          2194291
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -76933,6 +77161,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 21:20:05 2026 \u002B0100",
         "message": "feat: take a non-generic matcher for type-dependent parameters of SetupGeneric (#1240)"
+      },
+      {
+        "sha": "43f9e97b4cd98c55530027c6d789225b82e21095",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 06:30:13 2026 \u002B0100",
+        "message": "fix: generate compilable mocks for ref struct returns by reference and for pointer types (#1239)"
       }
     ],
     "labels": [
@@ -77110,7 +77344,8 @@ window.BENCHMARK_DATA = {
       "11ce67f8",
       "c4a9bf35",
       "d0ad808b",
-      "b7918c74"
+      "b7918c74",
+      "43f9e97b"
     ],
     "datasets": [
       {
@@ -77291,7 +77526,8 @@ window.BENCHMARK_DATA = {
           63389.181884765625,
           67360.86511230469,
           86259.5520804269,
-          67715.72120079628
+          67715.72120079628,
+          66159.97801862445
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -77474,6 +77710,7 @@ window.BENCHMARK_DATA = {
           105745,
           105744,
           105744,
+          105745,
           105745,
           105745,
           105745,
@@ -77666,7 +77903,8 @@ window.BENCHMARK_DATA = {
           27695.64148888221,
           43354.26920979818,
           56989.3502319336,
-          43164.78858729771
+          43164.78858729771,
+          41120.76814778646
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -77845,6 +78083,7 @@ window.BENCHMARK_DATA = {
           121101,
           121101,
           121097,
+          121101,
           121101,
           121101,
           121101,
@@ -78041,7 +78280,8 @@ window.BENCHMARK_DATA = {
           556397.8447963169,
           1053871.8826729911,
           1363831.471484375,
-          1066628.3002232143
+          1066628.3002232143,
+          1038826.1032366072
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -78227,7 +78467,8 @@ window.BENCHMARK_DATA = {
           1048427,
           1048486,
           1048484,
-          1048322
+          1048322,
+          1048406
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -78416,7 +78657,8 @@ window.BENCHMARK_DATA = {
           869481.146344866,
           1348310.34375,
           1857373.468470982,
-          1520319.44296875
+          1520319.44296875,
+          1365411.7333233173
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -78602,7 +78844,8 @@ window.BENCHMARK_DATA = {
           1515854,
           1515916,
           1515916,
-          1571852
+          1571852,
+          1515916
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -78791,7 +79034,8 @@ window.BENCHMARK_DATA = {
           784528.4328776042,
           1224420.1770368305,
           1605990.0315504808,
-          1298746.0152064732
+          1298746.0152064732,
+          1204176.2229166667
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -78975,6 +79219,7 @@ window.BENCHMARK_DATA = {
           2221422,
           2221423,
           2221398,
+          2221424,
           2221424,
           2221424,
           2221424
@@ -79164,7 +79409,8 @@ window.BENCHMARK_DATA = {
           114327.90913609097,
           155253.77216448102,
           178603.12400716144,
-          138025.17763671876
+          138025.17763671876,
+          137054.63045247397
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -79346,6 +79592,7 @@ window.BENCHMARK_DATA = {
           265345,
           265345,
           265344,
+          265345,
           265345,
           265345,
           265345
@@ -80364,6 +80611,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 21:20:05 2026 \u002B0100",
         "message": "feat: take a non-generic matcher for type-dependent parameters of SetupGeneric (#1240)"
+      },
+      {
+        "sha": "43f9e97b4cd98c55530027c6d789225b82e21095",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 06:30:13 2026 \u002B0100",
+        "message": "fix: generate compilable mocks for ref struct returns by reference and for pointer types (#1239)"
       }
     ],
     "labels": [
@@ -80533,7 +80786,8 @@ window.BENCHMARK_DATA = {
       "11ce67f8",
       "c4a9bf35",
       "d0ad808b",
-      "b7918c74"
+      "b7918c74",
+      "43f9e97b"
     ],
     "datasets": [
       {
@@ -80706,7 +80960,8 @@ window.BENCHMARK_DATA = {
           463.9849274635315,
           494.722191174825,
           457.3248731295268,
-          402.3469944000244
+          402.3469944000244,
+          579.0658092498779
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -80825,6 +81080,7 @@ window.BENCHMARK_DATA = {
           1544,
           1544,
           1560,
+          1568,
           1568,
           1568,
           1568,
@@ -81065,7 +81321,8 @@ window.BENCHMARK_DATA = {
           262.76697808045606,
           270.05727314949036,
           288.0295876820882,
-          240.1836929321289
+          240.1836929321289,
+          212.5372747864042
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -81077,6 +81334,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1088,
           1088,
           1088,
           1088,
@@ -81424,7 +81682,8 @@ window.BENCHMARK_DATA = {
           396.4729332923889,
           397.2028677940369,
           393.22433979170665,
-          357.2996321678162
+          357.2996321678162,
+          298.8443727833884
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -81588,6 +81847,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1392,
           1392,
           1392,
           1392,
@@ -81783,7 +82043,8 @@ window.BENCHMARK_DATA = {
           115666.89629255023,
           116289.83048502605,
           116420.38133138021,
-          37098.2821858724
+          37098.2821858724,
+          70779.64558293269
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -81961,7 +82222,8 @@ window.BENCHMARK_DATA = {
           10141,
           10030,
           10030,
-          10009
+          10009,
+          10030
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -82142,7 +82404,8 @@ window.BENCHMARK_DATA = {
           7885.388348388672,
           7535.789415799654,
           7646.6632364908855,
-          5647.109946695963
+          5647.109946695963,
+          5326.811426602877
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -82318,6 +82581,7 @@ window.BENCHMARK_DATA = {
           10248,
           10248,
           10416,
+          10248,
           10248,
           10248,
           10248
@@ -82501,7 +82765,8 @@ window.BENCHMARK_DATA = {
           8264.140832519532,
           7547.971821085612,
           7693.781655375163,
-          5013.272574288504
+          5013.272574288504,
+          4993.87281199864
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -82679,7 +82944,8 @@ window.BENCHMARK_DATA = {
           11966,
           11854,
           11854,
-          11848
+          11848,
+          11854
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -83695,6 +83961,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 21:20:05 2026 \u002B0100",
         "message": "feat: take a non-generic matcher for type-dependent parameters of SetupGeneric (#1240)"
+      },
+      {
+        "sha": "43f9e97b4cd98c55530027c6d789225b82e21095",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 06:30:13 2026 \u002B0100",
+        "message": "fix: generate compilable mocks for ref struct returns by reference and for pointer types (#1239)"
       }
     ],
     "labels": [
@@ -83864,7 +84136,8 @@ window.BENCHMARK_DATA = {
       "11ce67f8",
       "c4a9bf35",
       "d0ad808b",
-      "b7918c74"
+      "b7918c74",
+      "43f9e97b"
     ],
     "datasets": [
       {
@@ -84037,7 +84310,8 @@ window.BENCHMARK_DATA = {
           1687.2455167134603,
           1651.4262319711538,
           1582.9712457021078,
-          1471.170130030314
+          1471.170130030314,
+          1248.4052158355712
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -84156,6 +84430,7 @@ window.BENCHMARK_DATA = {
           4016,
           4016,
           4032,
+          4040,
           4040,
           4040,
           4040,
@@ -84396,7 +84671,8 @@ window.BENCHMARK_DATA = {
           1036.3372763315836,
           998.4659620920817,
           1007.5255994796753,
-          918.3695272036961
+          918.3695272036961,
+          802.0661538441976
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -84408,6 +84684,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2960,
           2960,
           2960,
           2960,
@@ -84755,7 +85032,8 @@ window.BENCHMARK_DATA = {
           3459.319362640381,
           3410.5826263427734,
           3525.246357727051,
-          3074.8488619486493
+          3074.8488619486493,
+          2486.930351802281
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -84919,6 +85197,7 @@ window.BENCHMARK_DATA = {
           8600,
           8600,
           8600,
+          8328,
           8328,
           8328,
           8328,
@@ -85114,7 +85393,8 @@ window.BENCHMARK_DATA = {
           131470.11703055244,
           130011.87942270133,
           131260.53006184896,
-          52681.247802734375
+          52681.247802734375,
+          83660.24666922433
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -85292,7 +85572,8 @@ window.BENCHMARK_DATA = {
           25227,
           25115,
           25115,
-          25108
+          25108,
+          25114
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -85473,7 +85754,8 @@ window.BENCHMARK_DATA = {
           26442.430853271486,
           24128.624245779854,
           23619.917277744837,
-          15914.201407877605
+          15914.201407877605,
+          16101.74333190918
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -85651,7 +85933,8 @@ window.BENCHMARK_DATA = {
           25665,
           23481,
           23481,
-          23480
+          23480,
+          23481
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -85832,7 +86115,8 @@ window.BENCHMARK_DATA = {
           30333.682263183593,
           29834.328035481773,
           28978.507517496746,
-          21180.156341552734
+          21180.156341552734,
+          19679.621677652995
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -86010,7 +86294,8 @@ window.BENCHMARK_DATA = {
           55330,
           55216,
           55216,
-          55213
+          55213,
+          55216
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -87026,6 +87311,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 21:20:05 2026 \u002B0100",
         "message": "feat: take a non-generic matcher for type-dependent parameters of SetupGeneric (#1240)"
+      },
+      {
+        "sha": "43f9e97b4cd98c55530027c6d789225b82e21095",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 06:30:13 2026 \u002B0100",
+        "message": "fix: generate compilable mocks for ref struct returns by reference and for pointer types (#1239)"
       }
     ],
     "labels": [
@@ -87195,7 +87486,8 @@ window.BENCHMARK_DATA = {
       "11ce67f8",
       "c4a9bf35",
       "d0ad808b",
-      "b7918c74"
+      "b7918c74",
+      "43f9e97b"
     ],
     "datasets": [
       {
@@ -87368,7 +87660,8 @@ window.BENCHMARK_DATA = {
           135852.67556966146,
           131872.44829852766,
           124788.83116861978,
-          117803.73443196615
+          117803.73443196615,
+          97527.6462663923
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -87540,6 +87833,7 @@ window.BENCHMARK_DATA = {
           273320,
           273321,
           273320,
+          273321,
           273321,
           273321,
           273321,
@@ -87727,7 +88021,8 @@ window.BENCHMARK_DATA = {
           85053.3866373698,
           83276.6853288923,
           83190.2864827474,
-          72055.30701497397
+          72055.30701497397,
+          66718.66717936198
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -87905,7 +88200,8 @@ window.BENCHMARK_DATA = {
           208883,
           208883,
           208883,
-          208881
+          208881,
+          208883
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -88086,7 +88382,8 @@ window.BENCHMARK_DATA = {
           327528.5127278646,
           323179.3482421875,
           326005.4203450521,
-          258704.06410435267
+          258704.06410435267,
+          235601.7014811198
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -88264,7 +88561,8 @@ window.BENCHMARK_DATA = {
           637530,
           637530,
           637530,
-          637530
+          637530,
+          637529
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -88445,7 +88743,8 @@ window.BENCHMARK_DATA = {
           1582400.9945963542,
           1574098.8502604167,
           1556109.7904575893,
-          1045740.7470052083
+          1045740.7470052083,
+          1274511.321875
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -88623,7 +88922,8 @@ window.BENCHMARK_DATA = {
           1692792,
           1692680,
           1692680,
-          1692562
+          1692562,
+          1692677
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -88804,7 +89104,8 @@ window.BENCHMARK_DATA = {
           2055764.4790364583,
           1763099.7621372768,
           1743019.3510044643,
-          1093712.9091796875
+          1093712.9091796875,
+          1222029.091796875
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -88982,7 +89283,8 @@ window.BENCHMARK_DATA = {
           1692911,
           1468916,
           1468915,
-          1468807
+          1468807,
+          1468916
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -89163,7 +89465,8 @@ window.BENCHMARK_DATA = {
           3072181.7276041666,
           3109876.6127604167,
           2968040.3684895835,
-          2287384.8609375
+          2287384.8609375,
+          2125569.8582589286
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -89341,7 +89644,8 @@ window.BENCHMARK_DATA = {
           4803513,
           4803387,
           4803387,
-          4803187
+          4803187,
+          4803385
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -90153,6 +90457,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 21:20:05 2026 \u002B0100",
         "message": "feat: take a non-generic matcher for type-dependent parameters of SetupGeneric (#1240)"
+      },
+      {
+        "sha": "43f9e97b4cd98c55530027c6d789225b82e21095",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 06:30:13 2026 \u002B0100",
+        "message": "fix: generate compilable mocks for ref struct returns by reference and for pointer types (#1239)"
       }
     ],
     "labels": [
@@ -90288,7 +90598,8 @@ window.BENCHMARK_DATA = {
       "11ce67f8",
       "c4a9bf35",
       "d0ad808b",
-      "b7918c74"
+      "b7918c74",
+      "43f9e97b"
     ],
     "datasets": [
       {
@@ -90427,7 +90738,8 @@ window.BENCHMARK_DATA = {
           295.1492460568746,
           218.86837884357996,
           336.1892379442851,
-          378.5329358736674
+          378.5329358736674,
+          269.0895100911458
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -90512,6 +90824,7 @@ window.BENCHMARK_DATA = {
           1024,
           1024,
           1024,
+          1032,
           1032,
           1032,
           1032,
@@ -90718,7 +91031,8 @@ window.BENCHMARK_DATA = {
           376.5213637034098,
           292.31500345865885,
           407.2791454975422,
-          456.1351431778499
+          456.1351431778499,
+          366.1971542994181
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -90730,6 +91044,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1616,
           1616,
           1616,
           1616,
@@ -91009,7 +91324,8 @@ window.BENCHMARK_DATA = {
           527.1914009366717,
           424.15372017451693,
           645.0617631276449,
-          701.5991025606792
+          701.5991025606792,
+          501.4199697494507
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -91139,6 +91455,7 @@ window.BENCHMARK_DATA = {
           2632,
           2632,
           2632,
+          1896,
           1896,
           1896,
           1896,
@@ -91300,7 +91617,8 @@ window.BENCHMARK_DATA = {
           117170.75748697917,
           102339.75814383371,
           329692.3064903846,
-          338937.14085036056
+          338937.14085036056,
+          205276.75559895832
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -91444,7 +91762,8 @@ window.BENCHMARK_DATA = {
           23307,
           23313,
           23282,
-          23282
+          23282,
+          23445
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -91591,7 +91910,8 @@ window.BENCHMARK_DATA = {
           10340.743173217774,
           8297.270141601562,
           16264.58862101237,
-          16383.919322422573
+          16383.919322422573,
+          11265.6425587972
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -91735,7 +92055,8 @@ window.BENCHMARK_DATA = {
           19515,
           19553,
           19554,
-          19742
+          19742,
+          19553
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -91882,7 +92203,8 @@ window.BENCHMARK_DATA = {
           6706.096622212728,
           6252.522278086344,
           11674.601745605469,
-          12066.54831636869
+          12066.54831636869,
+          8096.349509102957
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -92024,6 +92346,7 @@ window.BENCHMARK_DATA = {
           14324,
           14325,
           14325,
+          14332,
           14332,
           14332,
           14332
@@ -92838,6 +93161,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 21:20:05 2026 \u002B0100",
         "message": "feat: take a non-generic matcher for type-dependent parameters of SetupGeneric (#1240)"
+      },
+      {
+        "sha": "43f9e97b4cd98c55530027c6d789225b82e21095",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 06:30:13 2026 \u002B0100",
+        "message": "fix: generate compilable mocks for ref struct returns by reference and for pointer types (#1239)"
       }
     ],
     "labels": [
@@ -92973,7 +93302,8 @@ window.BENCHMARK_DATA = {
       "11ce67f8",
       "c4a9bf35",
       "d0ad808b",
-      "b7918c74"
+      "b7918c74",
+      "43f9e97b"
     ],
     "datasets": [
       {
@@ -93112,7 +93442,8 @@ window.BENCHMARK_DATA = {
           1239.9787171681721,
           999.595636514517,
           1621.8551762898762,
-          1612.4936195373534
+          1612.4936195373534,
+          1252.3621037801106
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -93197,6 +93528,7 @@ window.BENCHMARK_DATA = {
           3040,
           3040,
           3040,
+          3048,
           3048,
           3048,
           3048,
@@ -93403,7 +93735,8 @@ window.BENCHMARK_DATA = {
           1163.1723304161658,
           955.4058125178019,
           1412.9244246164958,
-          1441.7055267333985
+          1441.7055267333985,
+          1193.3664867401124
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -93415,6 +93748,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          3488,
           3488,
           3488,
           3488,
@@ -93694,7 +94028,8 @@ window.BENCHMARK_DATA = {
           3212.1584037780763,
           2945.8655578068324,
           4310.4221644083655,
-          4636.7699523925785
+          4636.7699523925785,
+          3532.3287852360654
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -93824,6 +94159,7 @@ window.BENCHMARK_DATA = {
           9440,
           9440,
           9440,
+          8528,
           8528,
           8528,
           8528,
@@ -93985,7 +94321,8 @@ window.BENCHMARK_DATA = {
           145617.95149739584,
           120573.32832845052,
           372080.01197916665,
-          379424.259765625
+          379424.259765625,
+          238191.67724609375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -94129,7 +94466,8 @@ window.BENCHMARK_DATA = {
           41139,
           41152,
           41155,
-          41155
+          41155,
+          41298
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -94276,7 +94614,8 @@ window.BENCHMARK_DATA = {
           17848.156162516276,
           14215.628077697755,
           28777.695630754744,
-          29239.78505045573
+          29239.78505045573,
+          19816.273075648718
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -94420,7 +94759,8 @@ window.BENCHMARK_DATA = {
           30082,
           30095,
           30101,
-          31330
+          31330,
+          30101
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -94567,7 +94907,8 @@ window.BENCHMARK_DATA = {
           26747.161236572265,
           25019.63820800781,
           44522.20026855469,
-          45189.65075683594
+          45189.65075683594,
+          32952.457689557756
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -94709,6 +95050,7 @@ window.BENCHMARK_DATA = {
           60493,
           60493,
           60493,
+          60496,
           60496,
           60496,
           60496
@@ -95523,6 +95865,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 21:20:05 2026 \u002B0100",
         "message": "feat: take a non-generic matcher for type-dependent parameters of SetupGeneric (#1240)"
+      },
+      {
+        "sha": "43f9e97b4cd98c55530027c6d789225b82e21095",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 06:30:13 2026 \u002B0100",
+        "message": "fix: generate compilable mocks for ref struct returns by reference and for pointer types (#1239)"
       }
     ],
     "labels": [
@@ -95658,7 +96006,8 @@ window.BENCHMARK_DATA = {
       "11ce67f8",
       "c4a9bf35",
       "d0ad808b",
-      "b7918c74"
+      "b7918c74",
+      "43f9e97b"
     ],
     "datasets": [
       {
@@ -95797,7 +96146,8 @@ window.BENCHMARK_DATA = {
           108342.3455485026,
           87544.55891301081,
           143453.6058872768,
-          137777.09692382812
+          137777.09692382812,
+          109094.71208496093
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -95939,6 +96289,7 @@ window.BENCHMARK_DATA = {
           224809,
           224809,
           224808,
+          224809,
           224809,
           224809,
           224809
@@ -96088,7 +96439,8 @@ window.BENCHMARK_DATA = {
           93535.97776692708,
           73297.14010416667,
           111095.32230631511,
-          116979.43380533854
+          116979.43380533854,
+          87975.75837053571
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -96232,7 +96584,8 @@ window.BENCHMARK_DATA = {
           209409,
           209408,
           209409,
-          209409
+          209409,
+          209408
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -96379,7 +96732,8 @@ window.BENCHMARK_DATA = {
           278501.3248572716,
           249220.2431640625,
           374114.95035807294,
-          400096.02975260414
+          400096.02975260414,
+          299550.1472330729
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -96509,6 +96863,7 @@ window.BENCHMARK_DATA = {
           653538,
           653538,
           653538,
+          569234,
           569234,
           569234,
           569234,
@@ -96670,7 +97025,8 @@ window.BENCHMARK_DATA = {
           2446322.3415178573,
           2297100.0322916666,
           4270756.7921875,
-          4331634.067522322
+          4331634.067522322,
+          3229713.31640625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -96814,7 +97170,8 @@ window.BENCHMARK_DATA = {
           1936120,
           1936394,
           1936429,
-          1936429
+          1936429,
+          1936554
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -96961,7 +97318,8 @@ window.BENCHMARK_DATA = {
           758668.9897786458,
           689684.6895228794,
           1231776.846905048,
-          1280141.0158854167
+          1280141.0158854167,
+          912494.74453125
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -97105,7 +97463,8 @@ window.BENCHMARK_DATA = {
           1117064,
           1118990,
           1119169,
-          1231501
+          1231501,
+          1118989
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -97252,7 +97611,8 @@ window.BENCHMARK_DATA = {
           2819724.548046875,
           2513768.7424665177,
           4132779.9265625,
-          3994969.0965401786
+          3994969.0965401786,
+          3215795.6584821427
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -97396,7 +97756,8 @@ window.BENCHMARK_DATA = {
           5051646,
           5051802,
           5052257,
-          5052257
+          5052257,
+          5052205
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -98208,6 +98569,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 3 21:20:05 2026 \u002B0100",
         "message": "feat: take a non-generic matcher for type-dependent parameters of SetupGeneric (#1240)"
+      },
+      {
+        "sha": "43f9e97b4cd98c55530027c6d789225b82e21095",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 06:30:13 2026 \u002B0100",
+        "message": "fix: generate compilable mocks for ref struct returns by reference and for pointer types (#1239)"
       }
     ],
     "labels": [
@@ -98343,7 +98710,8 @@ window.BENCHMARK_DATA = {
       "11ce67f8",
       "c4a9bf35",
       "d0ad808b",
-      "b7918c74"
+      "b7918c74",
+      "43f9e97b"
     ],
     "datasets": [
       {
@@ -98482,7 +98850,8 @@ window.BENCHMARK_DATA = {
           2708.845899309431,
           3493.723249435425,
           3406.921733311244,
-          3310.3984276698184
+          3310.3984276698184,
+          2767.827056121826
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -98567,6 +98936,7 @@ window.BENCHMARK_DATA = {
           2288,
           2288,
           2288,
+          2296,
           2296,
           2296,
           2296,
@@ -98773,7 +99143,8 @@ window.BENCHMARK_DATA = {
           2293.668961745042,
           3075.5878690572886,
           3012.0994504292808,
-          3051.341958454677
+          3051.341958454677,
+          2468.690970200759
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -98785,6 +99156,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2288,
           2288,
           2288,
           2288,
@@ -99064,7 +99436,8 @@ window.BENCHMARK_DATA = {
           2630.0890508379257,
           3417.5595185416087,
           3427.3680896759033,
-          3474.381876373291
+          3474.381876373291,
+          2760.35314310514
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -99194,6 +99567,7 @@ window.BENCHMARK_DATA = {
           2912,
           2912,
           2912,
+          2640,
           2640,
           2640,
           2640,
@@ -99355,7 +99729,8 @@ window.BENCHMARK_DATA = {
           9992.92391357422,
           14289.954148512621,
           14570.883699689593,
-          15039.64710176908
+          15039.64710176908,
+          10430.532892862955
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -99499,7 +99874,8 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11048,
-          11049
+          11049,
+          11048
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -99646,7 +100022,8 @@ window.BENCHMARK_DATA = {
           9209.986961873372,
           12624.280600992839,
           12469.124408428486,
-          12796.038694109235
+          12796.038694109235,
+          8913.92463684082
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -99788,6 +100165,7 @@ window.BENCHMARK_DATA = {
           14633,
           15025,
           14632,
+          14633,
           14633,
           14633,
           14633
@@ -99937,7 +100315,8 @@ window.BENCHMARK_DATA = {
           9424.344084603446,
           13257.857253011067,
           13068.03071485247,
-          13186.761909484863
+          13186.761909484863,
+          9630.345860072544
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -100079,6 +100458,7 @@ window.BENCHMARK_DATA = {
           14620,
           14620,
           14614,
+          14620,
           14620,
           14620,
           14620
