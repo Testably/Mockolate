@@ -664,20 +664,22 @@ public sealed partial class AutoMockingTests
 		                             {
 		                                 public interface IRoot
 		                                 {
-		                                     IRefProperty GetRefProperty();
-		                                     IRefIndexer GetRefIndexer();
+		                                     IRefSpanProperty GetRefSpanProperty();
+		                                     IRefSpanIndexer GetRefSpanIndexer();
 		                                     IAllowsRefStruct GetAllowsRefStruct();
 		                                     IRefMethod GetRefMethod();
+		                                     IRefProperty GetRefProperty();
+		                                     IRefIndexer GetRefIndexer();
 		                                 }
 
-		                                 public interface IRefProperty
+		                                 public interface IRefSpanProperty
 		                                 {
-		                                     ref int Value { get; }
+		                                     ref System.Span<int> Value { get; }
 		                                 }
 
-		                                 public interface IRefIndexer
+		                                 public interface IRefSpanIndexer
 		                                 {
-		                                     ref readonly int this[int index] { get; }
+		                                     ref readonly System.ReadOnlySpan<int> this[int index] { get; }
 		                                 }
 
 		                                 public interface IAllowsRefStruct
@@ -689,14 +691,26 @@ public sealed partial class AutoMockingTests
 		                                 {
 		                                     ref int Get();
 		                                 }
+
+		                                 public interface IRefProperty
+		                                 {
+		                                     ref int Value { get; }
+		                                 }
+
+		                                 public interface IRefIndexer
+		                                 {
+		                                     ref readonly int this[int index] { get; }
+		                                 }
 		                             }
 		                             """, "IRoot");
 
 		await That(result.Diagnostics).IsEmpty()
-			.Because("the generator emits no compilable mock for these members (CS8152, CS9244)");
+			.Because("the generator emits no compilable mock for these members (CS9244) or only a stub that throws");
 		await That(result.Sources.Keys).None().Satisfy(key =>
-			key.Contains("IRefProperty") || key.Contains("IRefIndexer") || key.Contains("IAllowsRefStruct"));
-		await That(result.Sources).ContainsKey("Mock.IRefMethod.g.cs");
+			key.Contains("IRefSpanProperty") || key.Contains("IRefSpanIndexer") || key.Contains("IAllowsRefStruct"));
+		await That(result.Sources).ContainsKey("Mock.IRefMethod.g.cs").And
+			.ContainsKey("Mock.IRefProperty.g.cs").And
+			.ContainsKey("Mock.IRefIndexer.g.cs");
 	}
 
 	[Test]

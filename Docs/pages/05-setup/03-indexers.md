@@ -120,6 +120,13 @@ storage.Mock.Verify[7].Set("Ada").Once();
 // storage.Mock.Verify[7].Got()
 ```
 
+<details>
+<summary>Indexers that return by reference</summary>
+
+An indexer that returns by reference, such as `ref int this[string shelf] { get; }`, works like a [property that returns by reference](02-properties.md#properties-with-only-one-accessor). The mock keeps one location per indexer for all keys, so each read overwrites the value that an earlier reference points at, also when the read uses another key.
+
+</details>
+
 :::tip
 
 All callbacks and return values support conditional execution, repetition, parallel callbacks and access to the

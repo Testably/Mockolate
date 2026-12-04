@@ -634,6 +634,21 @@ public sealed partial class MockGenerationSnapshotTests
             """,
             []),
         new(
+            "RefReturningProperties_CanBeCreated",
+            ["RefReturningProperties.cs", "Packet.cs",],
+            """
+            IRefReturningProperties sut1 = IRefReturningProperties.CreateMock();
+            IRefReturningProperties<int> sut2 = IRefReturningProperties<int>.CreateMock();
+            RefReturningPropertiesBase sut3 = RefReturningPropertiesBase.CreateMock();
+            IRefReturningPropertiesSibling sut4 = IRefReturningPropertiesSibling.CreateMock().Implementing<IRefReturningProperties>();
+            RefReturningPropertiesBase sut5 = RefReturningPropertiesBase.CreateMock().Implementing<IRefReturningProperties>();
+            IRefReturningPropertyNameClashes sut6 = IRefReturningPropertyNameClashes.CreateMock();
+            IRefStructRefReturningProperties sut7 = IRefStructRefReturningProperties.CreateMock();
+            IStaticRefReturningProperties sut8 = IStaticRefReturningProperties.CreateMock();
+            IRefReturningPropertiesWithRefStructKey sut9 = IRefReturningPropertiesWithRefStructKey.CreateMock();
+            """,
+            []),
+        new(
             "StaticAbstractMembers_CanBeCreated",
             ["IStaticAbstractMembers.cs",],
             """

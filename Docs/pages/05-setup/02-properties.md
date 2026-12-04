@@ -113,6 +113,29 @@ a type is mockable at all.
 
 </details>
 
+<details>
+<summary>Properties that return by reference</summary>
+
+A property that returns by reference, such as `ref int Stock { get; }` or `ref readonly string Flavor { get; }`, has only a getter and is set up and verified like any other get-only property. On each read, the mock stores the value of the setup, the default value or the value of the base class or wrapped instance in a location of its own and returns a reference to that location:
+
+```csharp
+public interface IChocolateShelf
+{
+    ref int Stock { get; }
+}
+
+IChocolateShelf shelf = IChocolateShelf.CreateMock();
+shelf.Mock.Setup.Stock.Returns(3);
+
+ref int stock = ref shelf.Stock;
+await That(stock).IsEqualTo(3);
+shelf.Mock.Verify.Stock.Got().Once();
+```
+
+A write through the reference changes only that location, so the next read stores the value of the setup again and the mock never sees the write. A property that returns a ref struct by reference, such as `ref Span<int> Buffer { get; }`, gets no setup: reading it throws a `NotSupportedException` and [Mockolate0003](../10-analyzers.md#mockolate0003) reports it.
+
+</details>
+
 :::tip
 
 All callbacks and return values support conditional execution, repetition, parallel callbacks and access to the

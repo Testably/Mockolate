@@ -990,7 +990,8 @@ isEnabledByDefault: true,
 		   ConstructorRules.HasUsageDiagnostic(member) ||
 		   member switch
 		   {
-			   IPropertySymbol property => property.ReturnsByRef || property.ReturnsByRefReadonly ||
+			   IPropertySymbol property => (property.Type.IsRefLikeType &&
+			                                (property.ReturnsByRef || property.ReturnsByRefReadonly)) ||
 			                               property.Parameters.Any(IsRefReadOnlyRefStruct),
 			   IMethodSymbol method => method.TypeParameters.Any(typeParameter => typeParameter.AllowsRefLikeType) ||
 			                           method.Parameters.Any(IsRefReadOnlyRefStruct) ||
