@@ -21,6 +21,8 @@ internal record Property
 		IsIndexer = propertySymbol.IsIndexer;
 		IsAbstract = propertySymbol.IsAbstract;
 		IsStatic = propertySymbol.IsStatic;
+		IsRefReturn = propertySymbol.ReturnsByRef;
+		IsRefReadonlyReturn = propertySymbol.ReturnsByRefReadonly;
 		if (IsIndexer && propertySymbol.Parameters.Length > 0)
 		{
 			IndexerParameters = new EquatableArray<MethodParameter>(
@@ -65,6 +67,18 @@ internal record Property
 	public bool IsOverridableFromMock { get; }
 	public bool IsAbstract { get; init; }
 	public bool IsStatic { get; }
+	public bool IsRefReturn { get; }
+	public bool IsRefReadonlyReturn { get; }
+
+	/// <inheritdoc cref="Method.ReturnsRefStructByReference" />
+	public bool ReturnsRefStructByReference => (IsRefReturn || IsRefReadonlyReturn) && Type.IsRefStruct;
+
+	/// <summary>
+	///     Whether the value leaves the property or indexer without a setup and verify surface, so that its getter is a
+	///     <c>NotSupportedException</c> stub or a passthrough: a non-span ref struct (see
+	///     <c>Helpers.NeedsRefStructPipeline</c>) or any ref struct returned by reference.
+	/// </summary>
+	public bool HasUnsupportedValueType => Type.NeedsRefStructPipeline() || ReturnsRefStructByReference;
 	public bool IsProtected => Accessibility is Accessibility.Protected or Accessibility.ProtectedOrInternal
 		or Accessibility.ProtectedAndInternal;
 

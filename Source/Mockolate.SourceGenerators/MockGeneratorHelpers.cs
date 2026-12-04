@@ -439,16 +439,16 @@ internal static partial class MockGeneratorHelpers
 			               member.DeclaredAccessibility != Accessibility.Public);
 
 	/// <summary>
-	///     Whether auto-mocking leaves the type of <paramref name="member" /> alone: a property or indexer that returns
-	///     by reference, for which the generator emits no compilable mock (CS8152), a method with a type parameter that
+	///     Whether auto-mocking leaves the type of <paramref name="member" /> alone: a method with a type parameter that
 	///     allows ref structs, which only gets the narrow ref struct setup or a stub that throws when a parameter or
-	///     the return value is of that type, or a method that returns a ref struct by reference, which only gets a stub
-	///     that throws.
+	///     the return value is of that type, or a property, indexer or method that returns a ref struct by reference,
+	///     which only gets a stub that throws.
 	/// </summary>
 	private static bool HasUnsupportedShape(ISymbol member)
 		=> member switch
 		{
-			IPropertySymbol property => property.ReturnsByRef || property.ReturnsByRefReadonly,
+			IPropertySymbol property => property.Type.IsRefLikeType &&
+			                            (property.ReturnsByRef || property.ReturnsByRefReadonly),
 			IMethodSymbol method => method.TypeParameters.Any(typeParameter => typeParameter.AllowsRefLikeType) ||
 			                        method is { RefKind: not RefKind.None, ReturnType.IsRefLikeType: true, },
 			_ => false,

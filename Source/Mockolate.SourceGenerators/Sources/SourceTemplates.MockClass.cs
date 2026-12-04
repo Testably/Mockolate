@@ -2188,6 +2188,42 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		                       UsesTypedIndexerDispatch(property.IndexerParameters.Value, useTypedRecordsForIndexer);
 		bool typedIndexerSet = property.IndexerParameters is not null &&
 		                       UsesTypedIndexerDispatch(property.IndexerParameters.Value, useTypedRecordsForIndexer);
+		string refReturnPrefix = (property.IsRefReturn, property.IsRefReadonlyReturn) switch
+		{
+			(true, _) => "ref ",
+			(false, true) => "ref readonly ",
+			(_, _) => "",
+		};
+		// A property that returns by reference cannot have a setter (CS8147), so the getter stores the value in a
+		// location owned by the mock and returns a reference to it, like a method that returns by reference. An
+		// indexer has one location for all keys: each call overwrites the value that an earlier reference points at.
+		bool hasRefReturnStorage = refReturnPrefix.Length > 0 && !property.HasUnsupportedValueType;
+		string refReturnStorageAccess = "";
+		if (hasRefReturnStorage)
+		{
+			string refReturnStorageField = memberIds.UniqueFieldName("_refReturnStorage_" + new string(
+				(property.ContainingType + "_" + property.Name).Select(c => char.IsLetterOrDigit(c) ? c : '_')
+				.ToArray()));
+			refReturnStorageAccess = (property.IsStatic ? memberIdPrefix : "this.") + refReturnStorageField;
+			if (property.IsStatic)
+			{
+				sb.Append("\t\t[global::System.ThreadStatic]").AppendLine();
+			}
+
+			sb.Append("\t\tprivate ").Append(property.IsStatic ? "static " : "").Append(property.Type.Fullname)
+				.Append(' ').Append(refReturnStorageField).Append(';').AppendLine();
+		}
+
+		void AppendReturn(string indent)
+			=> sb.Append(indent).Append(hasRefReturnStorage ? refReturnStorageAccess + " = " : "return ");
+
+		void AppendReturnReference(string indent)
+		{
+			if (hasRefReturnStorage)
+			{
+				sb.Append(indent).Append("return ref ").Append(refReturnStorageAccess).Append(';').AppendLine();
+			}
+		}
 
 		void AppendIndexerGetReturn(string indent, string accessVarName, string setupVarName)
 		{
@@ -2197,14 +2233,16 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 					autoMock: IsTuple(property.Type) ? PropertyAutoMock(autoMocking, "b") : null).ToString();
 			if (typedIndexerGet)
 			{
-				sb.Append(indent).Append("return ");
+				AppendReturn(indent);
 				AppendTypedIndexerCall(sb, mockRegistry, "GetIndexer", setupVarName, property.Type,
 					property.IndexerParameters!.Value, defaultValueGenerator, signatureIndex);
 				sb.Append(';').AppendLine();
+				AppendReturnReference(indent);
 				return;
 			}
 
-			sb.Append(indent).Append("return ").Append(setupVarName).Append(" is null").AppendLine();
+			AppendReturn(indent);
+			sb.Append(setupVarName).Append(" is null").AppendLine();
 			sb.Append(indent).Append("\t? ").Append(mockRegistry).Append(".GetIndexerFallback<")
 				.AppendTypeOrWrapper(property.Type).Append(">(").Append(accessVarName).Append(", ")
 				.Append(defaultValueGenerator).Append(", ").Append(signatureIndex).Append(')')
@@ -2213,12 +2251,13 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 				.AppendTypeOrWrapper(property.Type).Append(">(").Append(accessVarName).Append(", ")
 				.Append(setupVarName).Append(", ").Append(defaultValueGenerator).Append(", ")
 				.Append(signatureIndex).Append(");").AppendLine();
+			AppendReturnReference(indent);
 		}
 
 		void AppendIndexerGetWithBaseReturn(string indent, string accessVarName, string setupVarName,
 			string baseResultVarName)
 		{
-			sb.Append(indent).Append("return ");
+			AppendReturn(indent);
 			if (typedIndexerGet)
 			{
 				AppendTypedIndexerCall(sb, mockRegistry, "GetIndexer", setupVarName, property.Type,
@@ -2232,6 +2271,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			}
 
 			sb.Append(';').AppendLine();
+			AppendReturnReference(indent);
 		}
 
 		void AppendIndexerSetCall(string prefix, string suffix, string accessVarName, string setupVarName)
@@ -2263,7 +2303,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		sb.Append(property.Attributes, "\t\t");
 		if (explicitInterfaceImplementation)
 		{
-			sb.Append(property.IsStatic ? "\t\tstatic " : "\t\t").Append(property.Type.Fullname)
+			sb.Append(property.IsStatic ? "\t\tstatic " : "\t\t").Append(refReturnPrefix).Append(property.Type.Fullname)
 				.Append(' ').Append(property.ContainingType).Append('.').Append(property.IndexerParameters is not null
 					? property.Name.Replace("[]",
 						$"[{string.Join(", ", property.IndexerParameters.Value.Select(p => $"{p.Type.Fullname} {p.Name}"))}]")
@@ -2288,7 +2328,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 					sb.Append("new ");
 				}
 
-				sb.Append(property.Type.Fullname).Append(' ');
+				sb.Append(refReturnPrefix).Append(property.Type.Fullname).Append(' ');
 			}
 			else
 			{
@@ -2299,7 +2339,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 					sb.Append("static ");
 				}
 
-				sb.Append(property.Type.Fullname).Append(' ').Append(property.ExplicitImplementation)
+				sb.Append(refReturnPrefix).Append(property.Type.Fullname).Append(' ').Append(property.ExplicitImplementation)
 					.Append('.');
 			}
 
@@ -2323,10 +2363,15 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		// breaking a member that would otherwise work; interface and abstract members have nothing
 		// to forward to and throw. As on the method side, the forward honours none of the behaviour
 		// flags (see AppendUnsupportedRefStructReturnBody) because there is no setup to honour them
-		// against.
-		bool isUnsupportedRefStructValue = property.Type.NeedsRefStructPipeline();
+		// against. A ref struct returned by reference, also a span, has no location that the reference could point to,
+		// and like a method the getter never forwards a by-ref return.
+		bool isUnsupportedRefStructValue = property.HasUnsupportedValueType;
 		bool forwardsUnsupportedRefStructValue = isUnsupportedRefStructValue && !isClassInterface &&
-		                                         property is { IsAbstract: false, IsStatic: false, };
+		                                         property is
+		                                         {
+			                                         IsAbstract: false, IsStatic: false, IsRefReturn: false,
+			                                         IsRefReadonlyReturn: false,
+		                                         };
 		string unsupportedWrapsVarName = property.IndexerParameters is null
 			? "wraps"
 			: Helpers.GetUniqueLocalVariableName("wraps", property.IndexerParameters.Value);
@@ -2336,9 +2381,13 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 
 		void AppendUnsupportedRefStructValueThrow()
 			=> sb.Append("\t\t\t\tthrow new global::System.NotSupportedException(\"Mockolate: ")
-				.Append(property.IsIndexer
-					? "indexers returning a non-span ref struct are not supported. Indexer '"
-					: "properties of a non-span ref struct type are not supported. Property '")
+				.Append((property.IsIndexer, property.Type.NeedsRefStructPipeline()) switch
+				{
+					(true, true) => "indexers returning a non-span ref struct are not supported. Indexer '",
+					(false, true) => "properties of a non-span ref struct type are not supported. Property '",
+					(true, false) => "indexers returning a ref struct by reference are not supported. Indexer '",
+					(false, false) => "properties returning a ref struct by reference are not supported. Property '",
+				})
 				.Append(property.ContainingType).Append('.').Append(property.Name).Append("'.\");")
 				.AppendLine();
 
@@ -2406,7 +2455,8 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			}
 			else if (isRefStructIndexer)
 			{
-				AppendRefStructIndexerGetterBody(sb, property, mockRegistry);
+				AppendRefStructIndexerGetterBody(sb, property, mockRegistry,
+					hasRefReturnStorage ? refReturnStorageAccess : null);
 			}
 			else if (isClassInterface && !explicitInterfaceImplementation)
 			{
@@ -2442,7 +2492,8 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 					{
 						void AppendGetPropertyCall(string indent, string? baseValueAccessor)
 						{
-							sb.Append(indent).Append("return ").Append(mockRegistry).Append(".GetProperty<")
+							AppendReturn(indent);
+							sb.Append(mockRegistry).Append(".GetProperty<")
 								.AppendTypeOrWrapper(property.Type).Append(">(")
 								.Append(memberIdPrefix).Append(memberIds.GetPropertyGetIdentifier(property))
 								.Append(", ").Append(accessFieldRef).Append(", static b => ")
@@ -2454,6 +2505,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 							}
 
 							sb.Append(");").AppendLine();
+							AppendReturnReference(indent);
 						}
 
 						if (!property.IsStatic)
@@ -2473,7 +2525,8 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 					}
 					else
 					{
-						sb.Append("\t\t\t\treturn ").Append(mockRegistry).Append(".GetProperty<")
+						AppendReturn("\t\t\t\t");
+						sb.Append(mockRegistry).Append(".GetProperty<")
 							.AppendTypeOrWrapper(property.Type).Append(">(")
 							.Append(propertyGetMemberArg).Append(accessFieldRef).Append(", () => ")
 							.AppendDefaultValueGeneratorFor(property.Type, $"{mockRegistry}.Behavior.DefaultValue",
@@ -2489,6 +2542,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 						}
 
 						sb.Append(");").AppendLine();
+						AppendReturnReference("\t\t\t\t");
 					}
 				}
 			}
@@ -2540,7 +2594,8 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 					string accessFieldRef = memberIdPrefix + memberIds.GetPropertyGetterAccessFieldName(property);
 					if (useTypedRecordsForProperty)
 					{
-						sb.Append("\t\t\t\treturn ").Append(mockRegistry).Append(".GetProperty<")
+						AppendReturn("\t\t\t\t");
+						sb.Append(mockRegistry).Append(".GetProperty<")
 							.AppendTypeOrWrapper(property.Type).Append(">(")
 							.Append(memberIdPrefix).Append(memberIds.GetPropertyGetIdentifier(property))
 							.Append(", ").Append(accessFieldRef).Append(", static b => ")
@@ -2558,10 +2613,12 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 						}
 
 						sb.Append(");").AppendLine();
+						AppendReturnReference("\t\t\t\t");
 					}
 					else
 					{
-						sb.Append("\t\t\t\treturn ").Append(mockRegistry).Append(".GetProperty<")
+						AppendReturn("\t\t\t\t");
+						sb.Append(mockRegistry).Append(".GetProperty<")
 							.AppendTypeOrWrapper(property.Type).Append(">(")
 							.Append(propertyGetMemberArg).Append(accessFieldRef).Append(", () => ")
 							.AppendDefaultValueGeneratorFor(property.Type, $"{mockRegistry}.Behavior.DefaultValue",
@@ -2578,6 +2635,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 						}
 
 						sb.Append(");").AppendLine();
+						AppendReturnReference("\t\t\t\t");
 					}
 				}
 			}
@@ -2596,9 +2654,10 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			else
 			{
 				string accessFieldRef = memberIdPrefix + memberIds.GetPropertyGetterAccessFieldName(property);
+				AppendReturn("\t\t\t\t");
 				if (useTypedRecordsForProperty)
 				{
-					sb.Append("\t\t\t\treturn ").Append(mockRegistry).Append(".GetProperty<")
+					sb.Append(mockRegistry).Append(".GetProperty<")
 						.AppendTypeOrWrapper(property.Type).Append(">(")
 						.Append(memberIdPrefix).Append(memberIds.GetPropertyGetIdentifier(property))
 						.Append(", ").Append(accessFieldRef)
@@ -2609,7 +2668,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 				}
 				else
 				{
-					sb.Append("\t\t\t\treturn ").Append(mockRegistry).Append(".GetProperty<")
+					sb.Append(mockRegistry).Append(".GetProperty<")
 						.AppendTypeOrWrapper(property.Type).Append(">(")
 						.Append(propertyGetMemberArg).Append(accessFieldRef)
 						.Append(", () => ")
@@ -2617,6 +2676,8 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 							autoMock: PropertyAutoMock(autoMocking, $"{mockRegistry}.Behavior"))
 						.Append(", null);").AppendLine();
 				}
+
+				AppendReturnReference("\t\t\t\t");
 			}
 
 			sb.AppendLine("\t\t\t}");
@@ -3705,8 +3766,11 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 	///     keys stay on the stack); verify-side matching over keys is not available, same rationale
 	///     as the method-side pipeline.
 	/// </remarks>
-	private static void AppendRefStructIndexerGetterBody(StringBuilder sb, Property property, string mockRegistry)
+	private static void AppendRefStructIndexerGetterBody(StringBuilder sb, Property property, string mockRegistry,
+		string? refReturnStorage)
 	{
+		string returnPrefix = refReturnStorage is null ? "return " : refReturnStorage + " = ";
+		string returnReference = refReturnStorage is null ? "" : "return ref " + refReturnStorage + ";";
 		sb.Append("#if NET9_0_OR_GREATER").AppendLine();
 
 		string typeParams = string.Join(", ",
@@ -3753,8 +3817,13 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 
 		sb.Append("\t\t\t\t\tif (").Append(setupVar).Append(".HasReturnValue)").AppendLine();
 		sb.Append("\t\t\t\t\t{").AppendLine();
-		sb.Append("\t\t\t\t\t\treturn ").Append(setupVar).Append(".Invoke(").Append(paramNames).Append(rawKeysArgs)
-			.Append(", () => default!);").AppendLine();
+		sb.Append("\t\t\t\t\t\t").Append(returnPrefix).Append(setupVar).Append(".Invoke(").Append(paramNames)
+			.Append(rawKeysArgs).Append(", () => default!);").AppendLine();
+		if (refReturnStorage is not null)
+		{
+			sb.Append("\t\t\t\t\t\t").Append(returnReference).AppendLine();
+		}
+
 		sb.Append("\t\t\t\t\t}").AppendLine();
 		sb.AppendLine();
 
@@ -3773,9 +3842,13 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			.Append(displayName).Append("' was invoked without prior setup.\");").AppendLine();
 		sb.Append("\t\t\t\t}").AppendLine();
 
-		sb.Append("\t\t\t\treturn ")
+		sb.Append("\t\t\t\t").Append(returnPrefix)
 			.AppendDefaultValueGeneratorFor(property.Type, $"{mockRegistry}.Behavior.DefaultValue")
 			.Append(';').AppendLine();
+		if (refReturnStorage is not null)
+		{
+			sb.Append("\t\t\t\t").Append(returnReference).AppendLine();
+		}
 
 		sb.Append("#else").AppendLine();
 		sb.Append(
@@ -4701,7 +4774,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 
 		Func<Property, bool> propertyPredicate = property
 			=> property.ExplicitImplementation is null && property is { IsIndexer: false, } &&
-			   property.MemberType == memberType && !property.Type.NeedsRefStructPipeline();
+			   property.MemberType == memberType && !property.HasUnsupportedValueType;
 		foreach (Property property in @class.AllProperties().Where(propertyPredicate))
 		{
 			sb.AppendXmlSummary(
@@ -4731,7 +4804,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 
 		Func<Property, bool> indexerPredicate =
 			indexer => indexer.ExplicitImplementation is null && indexer is { IsIndexer: true, } &&
-			           indexer.MemberType == memberType && !indexer.Type.NeedsRefStructPipeline();
+			           indexer.MemberType == memberType && !indexer.HasUnsupportedValueType;
 		foreach (Property indexer in @class.AllProperties().Where(indexerPredicate))
 		{
 			int firstOmittable = FirstOmittableIndexerKey(@class, indexer);
@@ -5200,7 +5273,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 
 		Func<Property, bool> propertyPredicate = property
 			=> property.ExplicitImplementation is null && property is { IsIndexer: false, } &&
-			   property.MemberType == memberType && !property.Type.NeedsRefStructPipeline();
+			   property.MemberType == memberType && !property.HasUnsupportedValueType;
 		foreach (Property property in @class.AllProperties().Where(propertyPredicate))
 		{
 			sb.Append("\t\t/// <inheritdoc />").AppendLine();
@@ -5259,7 +5332,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 
 		Func<Property, bool> indexerPredicate =
 			indexer => indexer.ExplicitImplementation is null && indexer is { IsIndexer: true, } &&
-			           indexer.MemberType == memberType && !indexer.Type.NeedsRefStructPipeline();
+			           indexer.MemberType == memberType && !indexer.HasUnsupportedValueType;
 		foreach (Property indexer in @class.AllProperties().Where(indexerPredicate))
 		{
 			int firstOmittable = FirstOmittableIndexerKey(@class, indexer);
@@ -6763,7 +6836,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 
 		Func<Property, bool> propertyPredicate = property
 			=> property.ExplicitImplementation is null && property is { IsIndexer: false, } &&
-			   property.MemberType == memberType && !property.Type.NeedsRefStructPipeline();
+			   property.MemberType == memberType && !property.HasUnsupportedValueType;
 		foreach (Property property in @class.AllProperties().Where(propertyPredicate))
 		{
 			sb.AppendXmlSummary(
@@ -6779,7 +6852,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 
 		Func<Property, bool> indexerPredicate =
 			indexer => indexer.ExplicitImplementation is null && indexer is { IsIndexer: true, } &&
-			           indexer.MemberType == memberType && !indexer.Type.NeedsRefStructPipeline();
+			           indexer.MemberType == memberType && !indexer.HasUnsupportedValueType;
 		foreach (Property indexer in @class.AllProperties().Where(indexerPredicate))
 		{
 			int firstOmittable = FirstOmittableIndexerKey(@class, indexer);
@@ -7065,7 +7138,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 
 		Func<Property, bool> propertyPredicate = property
 			=> property.ExplicitImplementation is null && property is { IsIndexer: false, } &&
-			   property.MemberType == memberType && !property.Type.NeedsRefStructPipeline();
+			   property.MemberType == memberType && !property.HasUnsupportedValueType;
 		foreach (Property property in @class.AllProperties().Where(propertyPredicate))
 		{
 			bool useTypedRecordsForProperty = useTypedRecords && IsTypedRecordingEligibleProperty(property);
@@ -7106,7 +7179,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 
 		Func<Property, bool> indexerPredicate = indexer
 			=> indexer.ExplicitImplementation is null && indexer is { IsIndexer: true, IndexerParameters: not null, } &&
-			   indexer.MemberType == memberType && !indexer.Type.NeedsRefStructPipeline();
+			   indexer.MemberType == memberType && !indexer.HasUnsupportedValueType;
 		foreach (Property indexer in @class.AllProperties().Where(indexerPredicate))
 		{
 			int firstOmittable = FirstOmittableIndexerKey(@class, indexer);

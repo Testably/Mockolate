@@ -1060,7 +1060,7 @@ public sealed partial class MockDataSourceTests
 		                                         namespace MyCode
 		                                         {
 		                                             public delegate ref int RefCallback(ref int value);
-		                                             public interface IRefProperty { ref int Value { get; } }
+		                                             public interface IRefProperty { ref System.Span<int> Value { get; } }
 		                                             [System.Obsolete("old")]
 		                                             public class Old;
 		                                         #pragma warning disable CS0612, CS0618
@@ -1138,13 +1138,12 @@ public sealed partial class MockDataSourceTests
 		                                         {
 		                                             public abstract class Base
 		                                             {
-		                                                 public abstract ref int Value { get; }
+		                                                 public abstract ref System.Span<int> Value { get; }
 		                                             }
 
 		                                             public abstract class Derived : Base
 		                                             {
-		                                                 private int _value;
-		                                                 public sealed override ref int Value => ref _value;
+		                                                 public sealed override ref System.Span<int> Value => throw new System.NotSupportedException();
 		                                             }
 
 		                                             public class Tests

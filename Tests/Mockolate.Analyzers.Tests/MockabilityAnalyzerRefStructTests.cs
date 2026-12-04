@@ -1190,6 +1190,113 @@ public sealed partial class MockabilityAnalyzerRefStructTests
 						"methods returning a type parameter that allows ref structs are not supported")
 			);
 
+	[Test]
+	[Arguments("ref System.Span<int> Buffer { get; }", "Buffer",
+		"properties returning a ref struct by reference are not supported")]
+	[Arguments("ref readonly System.ReadOnlySpan<char> Buffer { get; }", "Buffer",
+		"properties returning a ref struct by reference are not supported")]
+	[Arguments("ref System.Span<int> this[int index] { get; }", "this[]",
+		"indexers returning a ref struct by reference are not supported")]
+	[Arguments("ref readonly Packet this[int index] { get; }", "this[]",
+		"indexers returning a non-span ref struct are not supported")]
+	[Arguments("ref Packet Buffer { get; }", "Buffer",
+		"properties of a non-span ref struct type are not supported")]
+	public async Task WhenMockingInterfaceWithPropertyReturningRefStructByReference_ShouldBeFlagged(string member,
+		string memberName, string issue) => await Verifier
+		.VerifyAnalyzerAsync(
+			$$"""
+			  {{GeneratedPrefix("MyNamespace.ISpanSource")}}
+
+			  namespace MyNamespace
+			  {
+			  	public readonly ref struct Packet(int id) { public int Id { get; } = id; }
+
+			  	public interface ISpanSource
+			  	{
+			  		{{member}}
+			  	}
+
+			  	public class MyClass
+			  	{
+			  		public void MyTest()
+			  		{
+			  			{|#0:ISpanSource|}.CreateMock();
+			  		}
+			  	}
+			  }
+			  """,
+			new DiagnosticResult("Mockolate0003", DiagnosticSeverity.Warning)
+				.WithLocation(0)
+				.WithArguments("MyNamespace.ISpanSource", memberName, issue)
+		);
+
+	[Test]
+	[Arguments("public virtual ref System.Span<int> Buffer => throw new System.NotSupportedException();", "Buffer",
+		"properties returning a ref struct by reference are not supported")]
+	[Arguments("public virtual ref Packet Buffer => throw new System.NotSupportedException();", "Buffer",
+		"properties of a non-span ref struct type are not supported")]
+	[Arguments("public virtual ref Packet this[int index] => throw new System.NotSupportedException();", "this[]",
+		"indexers returning a non-span ref struct are not supported")]
+	public async Task WhenMockingClassWithVirtualPropertyReturningRefStructByReference_ShouldBeFlagged(string member,
+		string memberName, string issue) => await Verifier
+		.VerifyAnalyzerAsync(
+			$$"""
+			  {{GeneratedPrefix("MyNamespace.SpanSource")}}
+
+			  namespace MyNamespace
+			  {
+			  	public readonly ref struct Packet(int id) { public int Id { get; } = id; }
+
+			  	public class SpanSource
+			  	{
+			  		{{member}}
+			  	}
+
+			  	public class MyClass
+			  	{
+			  		public void MyTest()
+			  		{
+			  			{|#0:SpanSource|}.CreateMock();
+			  		}
+			  	}
+			  }
+			  """,
+			new DiagnosticResult("Mockolate0003", DiagnosticSeverity.Warning)
+				.WithLocation(0)
+				.WithArguments("MyNamespace.SpanSource", memberName, issue)
+		);
+
+	[Test]
+	[Arguments("ref int Value { get; }")]
+	[Arguments("ref readonly string Value { get; }")]
+	[Arguments("ref int this[int index] { get; }")]
+	[Arguments("ref readonly string this[Packet packet] { get; }")]
+	public async Task WhenMockingInterfaceWithPropertyReturningByReference_ShouldNotBeFlagged(string member) =>
+		await Verifier
+			.VerifyAnalyzerAsync(
+				$$"""
+				  {{GeneratedPrefix("MyNamespace.IValueSource")}}
+
+				  namespace MyNamespace
+				  {
+				  	public readonly ref struct Packet(int id) { public int Id { get; } = id; }
+
+				  	public interface IValueSource
+				  	{
+				  		{{member}}
+				  	}
+
+				  	public class MyClass
+				  	{
+				  		public void MyTest()
+				  		{
+				  			IValueSource.CreateMock();
+				  		}
+				  	}
+				  }
+				  """
+			);
+
 	private static string GeneratedPrefix(string fullyQualifiedTypeName)
 	{
 		string simpleName = fullyQualifiedTypeName.Split('.')[^1];

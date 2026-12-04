@@ -525,7 +525,7 @@ public sealed partial class MockDataSourceAnalyzerTests
 			      public abstract class WithInternal { internal WithInternal() { } }
 			      public abstract class WithOptional { protected WithOptional(int value = 1) { } }
 			      public delegate ref int RefCallback(ref int value);
-			      public interface IRefProperty { ref int Value { get; } }
+			      public interface IRefProperty { ref System.Span<int> Value { get; } }
 			      public ref struct Buffer { }
 			      public interface IRefStruct { Buffer Get(); }
 			      public interface ICreateMock { int CreateMock(); }
@@ -630,11 +630,10 @@ public sealed partial class MockDataSourceAnalyzerTests
 			$$"""
 			  namespace MyCode
 			  {
-			      public abstract class Base { public abstract ref int Value { get; } }
+			      public abstract class Base { public abstract ref System.Span<int> Value { get; } }
 			      public abstract class Derived : Base
 			      {
-			          private int _value;
-			          public sealed override ref int Value => ref _value;
+			          public sealed override ref System.Span<int> Value => throw new System.NotSupportedException();
 			      }
 			      public abstract class SelectsUsable
 			      {

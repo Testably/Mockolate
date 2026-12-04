@@ -254,6 +254,14 @@ isEnabledByDefault: true,
 						p.Name,
 						"properties of a non-span ref struct type are not supported"));
 					break;
+				case IPropertySymbol { IsIndexer: false, RefKind: not RefKind.None, Type.IsRefLikeType: true, } p:
+					context.ReportDiagnostic(Diagnostic.Create(
+						s_refStructRule,
+						location,
+						type.ToDisplayString(),
+						p.Name,
+						"properties returning a ref struct by reference are not supported"));
+					break;
 			}
 		}
 	}
@@ -410,8 +418,8 @@ isEnabledByDefault: true,
 			// `return base.M(...)` is not valid for a by-ref return, so those keep the stub.
 			IMethodSymbol method => method.RefKind == RefKind.None,
 			// An init-only accessor cannot assign through `wraps`, so it keeps the stub even though
-			// the getter would forward.
-			IPropertySymbol property => property.SetMethod?.IsInitOnly != true,
+			// the getter would forward. A by-ref return keeps the stub as for methods.
+			IPropertySymbol property => property.RefKind == RefKind.None && property.SetMethod?.IsInitOnly != true,
 			_ => false,
 		};
 	}
@@ -523,6 +531,12 @@ isEnabledByDefault: true,
 			}
 
 			issue = "indexers returning a non-span ref struct are not supported";
+			return true;
+		}
+
+		if (indexer.RefKind != RefKind.None && indexer.Type.IsRefLikeType)
+		{
+			issue = "indexers returning a ref struct by reference are not supported";
 			return true;
 		}
 
