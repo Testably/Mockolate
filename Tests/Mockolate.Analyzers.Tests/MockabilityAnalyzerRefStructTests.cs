@@ -1327,9 +1327,12 @@ public sealed partial class MockabilityAnalyzerRefStructTests
 				  """
 			);
 
-	private static string GeneratedPrefix(string fullyQualifiedTypeName)
+	private static string GeneratedPrefix(string fullyQualifiedTypeName, bool includeImplementing = false)
 	{
 		string simpleName = fullyQualifiedTypeName.Split('.')[^1];
+		string implementing = includeImplementing
+			? $"public {fullyQualifiedTypeName} Implementing<TInterface>() => default!;"
+			: "";
 		return $$"""
 		         namespace Mockolate
 		         {
@@ -1338,6 +1341,7 @@ public sealed partial class MockabilityAnalyzerRefStructTests
 		         		extension({{fullyQualifiedTypeName}} mock)
 		         		{
 		         			public static {{fullyQualifiedTypeName}} CreateMock() => default!;
+		         			{{implementing}}
 		         		}
 		         	}
 		         }
