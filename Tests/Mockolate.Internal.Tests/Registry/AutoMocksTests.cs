@@ -9,7 +9,7 @@ public sealed partial class AutoMocksTests
 		IServiceWithChild sut = IServiceWithChild.CreateMock(behavior);
 
 		await That(sut[1]).IsNull()
-			.Because("this project sets the MockolateSkipAutoMocking build property");
+			.Because("this project sets the MockolateDisableAutoMocking build property");
 	}
 
 	[Test]
@@ -54,7 +54,7 @@ public sealed partial class AutoMocksTests
 		IServiceWithoutMock? result = registry.AutoMockOr<IServiceWithoutMock?>(0, null);
 
 		await That(result).IsNull()
-			.Because("with the MockolateSkipAutoMocking build property the generated MockBehavior.Default carries no factory");
+			.Because("with the MockolateDisableAutoMocking build property the generated MockBehavior.Default carries no factory");
 	}
 
 	[Test]
@@ -85,7 +85,7 @@ public sealed partial class AutoMocksTests
 		MockBehavior result = AutoMocks.UseFactory(behavior, null);
 
 		await That(AutoMocks.Or<IServiceWithoutMock?>(result, null)).IsNull()
-			.Because("a project with the MockolateSkipAutoMocking build property creates no auto-mocks");
+			.Because("a project with the MockolateDisableAutoMocking build property creates no auto-mocks");
 	}
 
 	[Test]

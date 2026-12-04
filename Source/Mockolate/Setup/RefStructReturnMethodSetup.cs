@@ -1,5 +1,6 @@
 #if NET9_0_OR_GREATER
 using System;
+using System.ComponentModel;
 using Mockolate.Interactions;
 using Mockolate.Parameters;
 
@@ -15,6 +16,7 @@ namespace Mockolate.Setup;
 ///     applies the configured throw (if any), then returns the configured value. Configuration
 ///     order: a later <c>Returns</c> / <c>Throws</c> overwrites an earlier one in the same slot.
 /// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [System.Diagnostics.DebuggerNonUserCode]
 #endif
@@ -135,6 +137,10 @@ public sealed class RefStructReturnMethodSetup<TReturn, T> : MethodSetup, IRefSt
 ///     Concrete ref-struct-compatible return setup for arity 2.
 ///     See <see cref="RefStructReturnMethodSetup{TReturn, T}" />.
 /// </summary>
+/// <remarks>
+///     This type is public only so that generated code can use it; it is not intended to be used directly.
+/// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [System.Diagnostics.DebuggerNonUserCode]
 #endif
@@ -255,6 +261,10 @@ public sealed class RefStructReturnMethodSetup<TReturn, T1, T2> : MethodSetup, I
 ///     Concrete ref-struct-compatible return setup for arity 3.
 ///     See <see cref="RefStructReturnMethodSetup{TReturn, T}" />.
 /// </summary>
+/// <remarks>
+///     This type is public only so that generated code can use it; it is not intended to be used directly.
+/// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [System.Diagnostics.DebuggerNonUserCode]
 #endif
@@ -388,6 +398,10 @@ public sealed class RefStructReturnMethodSetup<TReturn, T1, T2, T3> : MethodSetu
 ///     Concrete ref-struct-compatible return setup for arity 4.
 ///     See <see cref="RefStructReturnMethodSetup{TReturn, T}" />.
 /// </summary>
+/// <remarks>
+///     This type is public only so that generated code can use it; it is not intended to be used directly.
+/// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [System.Diagnostics.DebuggerNonUserCode]
 #endif

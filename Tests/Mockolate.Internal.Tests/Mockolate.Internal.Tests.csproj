@@ -2,7 +2,7 @@
 
 	<!-- The tests of the auto-mock factory expect MockBehavior.Default to carry none. -->
 	<PropertyGroup>
-		<MockolateSkipAutoMocking>true</MockolateSkipAutoMocking>
+		<MockolateDisableAutoMocking>true</MockolateDisableAutoMocking>
 	</PropertyGroup>
 
 	<ItemGroup>

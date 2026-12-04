@@ -1,5 +1,6 @@
 #if NET9_0_OR_GREATER
 using System;
+using System.ComponentModel;
 using Mockolate.Parameters;
 
 namespace Mockolate.Setup;
@@ -34,6 +35,7 @@ namespace Mockolate.Setup;
 ///         last-write-wins value would be misleading.
 ///     </para>
 /// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [System.Diagnostics.DebuggerNonUserCode]
 #endif
@@ -122,6 +124,7 @@ public sealed class RefStructIndexerSetup<TValue, T> : MethodSetup, IRefStructIn
 /// <remarks>
 ///     <inheritdoc cref="RefStructIndexerSetup{TValue, T}" path="/remarks" />
 /// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [System.Diagnostics.DebuggerNonUserCode]
 #endif
@@ -203,6 +206,7 @@ public sealed class RefStructIndexerSetup<TValue, T1, T2> : MethodSetup, IRefStr
 /// <remarks>
 ///     <inheritdoc cref="RefStructIndexerSetup{TValue, T}" path="/remarks" />
 /// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [System.Diagnostics.DebuggerNonUserCode]
 #endif
@@ -287,6 +291,7 @@ public sealed class RefStructIndexerSetup<TValue, T1, T2, T3> : MethodSetup,
 /// <remarks>
 ///     <inheritdoc cref="RefStructIndexerSetup{TValue, T}" path="/remarks" />
 /// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [System.Diagnostics.DebuggerNonUserCode]
 #endif

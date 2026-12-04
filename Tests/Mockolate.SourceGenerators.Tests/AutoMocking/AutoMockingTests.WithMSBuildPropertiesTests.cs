@@ -12,6 +12,24 @@ public sealed partial class AutoMockingTests
 	public sealed class WithMSBuildPropertiesTests
 	{
 		[Test]
+		public async Task DisableAutoMocking_ShouldGenerateNoAutoMocks()
+		{
+			Dictionary<string, string> options = MSBuildProject.GetCompilerVisibleProperties("""
+				<PropertyGroup>
+					<MockolateDisableAutoMocking>true</MockolateDisableAutoMocking>
+				</PropertyGroup>
+				""");
+
+			GeneratorResult result = Run(options);
+
+			await That(result.Diagnostics).IsEmpty();
+			await That(result.Sources)
+				.ContainsKey("Mock.IRoot.g.cs").And
+				.DoesNotContainKey("Mock.IKept.g.cs")
+				.Because("the package must make the property visible to the compiler");
+		}
+
+		[Test]
 		public async Task ExcludedNamespaces_WhenTheListHasTwoNamespaces_ShouldExcludeBoth()
 		{
 			Dictionary<string, string> options = MSBuildProject.GetCompilerVisibleProperties("""

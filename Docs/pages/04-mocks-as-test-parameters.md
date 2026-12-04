@@ -451,7 +451,7 @@ A setting applies to all test cases of the attribute. When it [runs a test case 
 <details>
 <summary>Details and limitations</summary>
 
-- Set `<MockolateTestFrameworkIntegration>false</MockolateTestFrameworkIntegration>` in the project file to skip the attribute.
+- Set `<MockolateDisableTestFrameworkIntegration>true</MockolateDisableTestFrameworkIntegration>` in the project file to skip the attribute.
 - A constructor parameter of a delegate or abstract class type only gets a mock from a test parameter of that type.
 - With TUnit, a [`[ValueFrom]`](#take-a-value-from-a-member) parameter does not work in a generic test class, because TUnit does not pass the type arguments of the class to the attribute.
 - With TUnit, the arguments of a test case are created only once for all attempts of a `[Retry]`, so Mockolate replaces the values that it created when a further attempt starts. TUnit does not prepare these new values like those of the first attempt: it does not initialize them (`IAsyncInitializer`) before the attempt runs, may not dispose them, and injects no properties into them. A `[Before(Test)]` hook or an event receiver that runs before the attribute still sees the values of the previous attempt in the `TestContext`.

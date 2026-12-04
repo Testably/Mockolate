@@ -213,6 +213,11 @@ internal static partial class SourceTemplates
 			AppendMethodRecords(sb, count);
 		}
 
+		foreach ((int, bool) item in methodSetups.Where(item => item.Item2))
+		{
+			AppendGenericMethodSetups(sb, item.Item1);
+		}
+
 		sb.Append('}').AppendLine();
 		sb.AppendLine();
 		sb.AppendLine("#nullable disable");
@@ -891,58 +896,70 @@ internal static partial class SourceTemplates
 		sb.Append("\t\t}").AppendLine();
 		sb.AppendLine();
 
+		sb.Append("\t}").AppendLine();
+		sb.AppendLine();
+	}
+
+	/// <summary>
+	///     The setups of <c>SetupGeneric</c> for a void method with <paramref name="numberOfParameters" /> parameters,
+	///     declared in the <c>Mockolate.Internals</c> namespace like the ones Mockolate declares for up to four parameters.
+	/// </summary>
+	private static void AppendGenericMethodSetups(StringBuilder sb, int numberOfParameters)
+	{
+		string typeParams = GetGenericTypeParameters(numberOfParameters);
 		string parameterNames = string.Concat(Enumerable.Range(1, numberOfParameters).Select(i => FormattableString.Invariant($", string parameterName{i}")));
 		string parameterNameArgs = string.Concat(Enumerable.Range(1, numberOfParameters).Select(i => FormattableString.Invariant($", parameterName{i}")));
 		string parameterMatches = string.Concat(Enumerable.Range(1, numberOfParameters).Select(i => FormattableString.Invariant($", global::Mockolate.Parameters.IParameterMatch<T{i}> parameter{i}")));
 		string parameterMatchArgs = string.Concat(Enumerable.Range(1, numberOfParameters).Select(i => FormattableString.Invariant($", parameter{i}")));
 		const string isCallOf = ", global::System.Func<global::Mockolate.Internals.IMethodInvocationParameters, bool>? isCallOf";
-		AppendAnyTypeArgumentsSetup("WithParametersForAnyTypeArguments", "WithParameters",
+		AppendAnyTypeArgumentsSetup("GenericMethodSetupWithParameters", "WithParameters",
 			"matching against <see cref=\"global::Mockolate.Parameters.IParameters\" />",
 			$"{isCallOf}, global::Mockolate.Parameters.IParameters parameters{parameterNames}", $", parameters{parameterNameArgs}");
-		AppendAnyTypeArgumentsSetup("WithParameterCollectionForAnyTypeArguments", "WithParameterCollection",
+		AppendAnyTypeArgumentsSetup("GenericMethodSetup", "WithParameterCollection",
 			"matching against individual <see cref=\"global::Mockolate.Parameters.IParameterMatch{T}\" />",
 			isCallOf + parameterMatches, parameterMatchArgs);
-		sb.Append("\t}").AppendLine();
-		sb.AppendLine();
 
 		void AppendAnyTypeArgumentsSetup(string className, string baseClassName, string matching, string constructorParameters,
 			string constructorArguments)
 		{
-			sb.Append("\t\t/// <summary>Setup for a generic method with ").Append(numberOfParameters)
+			sb.Append("\t/// <summary>Setup for a generic method with ").Append(numberOfParameters)
 				.Append(" parameters, for any type argument, ").Append(matching).Append(".</summary>").AppendLine();
-			sb.Append("\t\tinternal class ").Append(className).Append(" : ").Append(baseClassName)
+			sb.Append("\t[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]").AppendLine();
+			AppendDebuggerNonUserCode(sb, "\t");
+			sb.Append("\tinternal sealed class ").Append(className).Append('<').Append(typeParams).Append("> : global::Mockolate.Setup.VoidMethodSetup<")
+				.Append(typeParams).Append(">.").Append(baseClassName)
 				.Append(", global::Mockolate.Internals.IMethodSetupForAnyTypeArguments,").AppendLine();
-			sb.Append("\t\t\tglobal::Mockolate.Setup.IGenericMethodSetupCallbackBuilder<").Append(typeParams)
+			sb.Append("\t\tglobal::Mockolate.Setup.IGenericMethodSetupCallbackBuilder<").Append(typeParams)
 				.Append(">, global::Mockolate.Setup.IGenericMethodSetupReturnBuilder<").Append(typeParams).Append('>').AppendLine();
-			sb.Append("\t\t{").AppendLine();
-			sb.Append("\t\t\tprivate readonly global::System.Func<global::Mockolate.Internals.IMethodInvocationParameters, bool>? _isCallOf;").AppendLine();
+			sb.Append("\t{").AppendLine();
+			sb.Append("\t\tprivate readonly global::System.Func<global::Mockolate.Internals.IMethodInvocationParameters, bool>? _isCallOf;").AppendLine();
 			sb.AppendLine();
-			sb.Append("\t\t\t/// <inheritdoc cref=\"VoidMethodSetup{").Append(typeParams).Append("}\" />").AppendLine();
-			sb.Append("\t\t\tpublic ").Append(className)
+			sb.Append("\t\t/// <inheritdoc cref=\"global::Mockolate.Setup.VoidMethodSetup{").Append(typeParams).Append("}\" />").AppendLine();
+			sb.Append("\t\tpublic ").Append(className)
 				.Append("(global::Mockolate.Internals.MockRegistry mockRegistry, string name").Append(constructorParameters)
 				.Append(')').AppendLine();
-			sb.Append("\t\t\t\t: base(mockRegistry, name").Append(constructorArguments).Append(')').AppendLine();
-			sb.Append("\t\t\t{").AppendLine();
-			sb.Append("\t\t\t\t_isCallOf = isCallOf;").AppendLine();
-			sb.Append("\t\t\t}").AppendLine();
+			sb.Append("\t\t\t: base(mockRegistry, name").Append(constructorArguments).Append(')').AppendLine();
+			sb.Append("\t\t{").AppendLine();
+			sb.Append("\t\t\t_isCallOf = isCallOf;").AppendLine();
+			sb.Append("\t\t}").AppendLine();
 			sb.AppendLine();
-			sb.Append("\t\t\t/// <inheritdoc cref=\"global::Mockolate.Setup.MethodSetup.MatchesInteraction(global::Mockolate.Interactions.IMethodInteraction)\" />").AppendLine();
-			sb.Append("\t\t\tprotected override bool MatchesInteraction(global::Mockolate.Interactions.IMethodInteraction interaction)").AppendLine();
-			sb.Append("\t\t\t\t=> global::Mockolate.Internals.GenericMethodInvocations.TryGetInvocation(interaction, Name, ")
+			sb.Append("\t\t/// <inheritdoc cref=\"global::Mockolate.Setup.MethodSetup.MatchesInteraction(global::Mockolate.Interactions.IMethodInteraction)\" />").AppendLine();
+			sb.Append("\t\tprotected override bool MatchesInteraction(global::Mockolate.Interactions.IMethodInteraction interaction)").AppendLine();
+			sb.Append("\t\t\t=> global::Mockolate.Internals.GenericMethodInvocations.TryGetInvocation(interaction, Name, ")
 				.Append(numberOfParameters).Append(", _isCallOf, out global::Mockolate.Internals.IMethodInvocationParameters invocation)");
 			for (int i = 1; i <= numberOfParameters; i++)
 			{
 				sb.Append(" &&").AppendLine();
-				sb.Append("\t\t\t\t   global::Mockolate.Internals.GenericMethodInvocations.TryGetValue(invocation, ").Append(i - 1)
+				sb.Append("\t\t\t   global::Mockolate.Internals.GenericMethodInvocations.TryGetValue(invocation, ").Append(i - 1)
 					.Append(", out T").Append(i).Append(" p").Append(i).Append("Value)");
 			}
 
 			sb.Append(" &&").AppendLine();
-			sb.Append("\t\t\t\t   Matches(").Append(string.Join(", ", Enumerable.Range(1, numberOfParameters).Select(i => FormattableString.Invariant($"p{i}Value"))))
+			sb.Append("\t\t\t   Matches(").Append(string.Join(", ", Enumerable.Range(1, numberOfParameters).Select(i => FormattableString.Invariant($"p{i}Value"))))
 				.Append(");").AppendLine();
 			sb.AppendLine();
 			AppendGenericMethodSetupImplementation(sb, numberOfParameters);
-			sb.Append("\t\t}").AppendLine();
+			sb.Append("\t}").AppendLine();
 			sb.AppendLine();
 		}
 	}

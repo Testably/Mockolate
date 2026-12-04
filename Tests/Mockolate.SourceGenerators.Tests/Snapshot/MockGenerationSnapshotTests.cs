@@ -932,7 +932,7 @@ public sealed partial class MockGenerationSnapshotTests
         // Documentation comments are diagnosed so that an invalid cref in the generated code fails the scenario.
         Dictionary<string, string>? globalOptions = scenario.AutoMocking
             ? null
-            : new Dictionary<string, string> { ["build_property.MockolateSkipAutoMocking"] = "true", };
+            : new Dictionary<string, string> { ["build_property.MockolateDisableAutoMocking"] = "true", };
         if (scenario.UnionMode)
         {
             return Generator.Run(

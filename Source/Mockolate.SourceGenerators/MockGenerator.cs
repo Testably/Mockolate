@@ -101,8 +101,7 @@ public class MockGenerator : IIncrementalGenerator
 
 		IncrementalValueProvider<AutoMockingOptions?> autoMockingOptions = context.AnalyzerConfigOptionsProvider
 			.Select(static (options, _) =>
-				options.GlobalOptions.TryGetValue("build_property.MockolateSkipAutoMocking", out string? value) &&
-				string.Equals(value.Trim(), "true", StringComparison.OrdinalIgnoreCase)
+				IsTrue(options.GlobalOptions, "MockolateDisableAutoMocking")
 					? null
 					: new AutoMockingOptions(
 						ReadNamespaces(options.GlobalOptions, "MockolateAutoMockingExcludedNamespaces"),
@@ -124,7 +123,7 @@ public class MockGenerator : IIncrementalGenerator
 				? null
 				: options with { ExcludedNamespaces = new EquatableArray<string>([]), });
 
-		// Mocks for auto-mocking are only discovered without the MockolateSkipAutoMocking build property, from the
+		// Mocks for auto-mocking are only discovered without the MockolateDisableAutoMocking build property, from the
 		// CreateMock calls bound again in the current compilation, so that a compilation that skips auto-mocking
 		// does no work for them and emits the same code as a generator without auto-mocking.
 		IncrementalValueProvider<EquatableArray<MockClass>> discoveredMocks = creations
@@ -495,9 +494,7 @@ public class MockGenerator : IIncrementalGenerator
 				return false;
 			}
 
-			return !analyzerConfigOptions.GlobalOptions.TryGetValue("build_property.MockolateDisableUnionParameters",
-				       out string? disabled) ||
-			       !string.Equals(disabled.Trim(), "true", StringComparison.OrdinalIgnoreCase);
+			return !IsTrue(analyzerConfigOptions.GlobalOptions, "MockolateDisableUnionParameters");
 		}
 	}
 
