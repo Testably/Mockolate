@@ -30,7 +30,8 @@ internal static partial class SourceTemplates
 
 		/// <summary>
 		///     <c>ParameterArg&lt;T&gt;?</c>: an <c>It</c> matcher or a literal value; <see langword="null" /> and
-		///     <see langword="default" /> stand for the literal default value.
+		///     <see langword="default" /> stand for the literal default value, or for the declared default value of an
+		///     optional parameter.
 		/// </summary>
 		Union,
 
@@ -46,9 +47,8 @@ internal static partial class SourceTemplates
 		RawDelegate,
 
 		/// <summary>
-		///     A trailing optional parameter left out of the signature: the overload uses its declared default value.
-		///     This keeps omission apart from an explicit <see langword="null" /> or <see langword="default" />
-		///     argument, which stands for <c>default(T)</c>.
+		///     A trailing optional parameter left out of the signature: the overload uses its declared default value, as
+		///     an explicit <see langword="null" /> or <see langword="default" /> argument for it does.
 		/// </summary>
 		Omitted,
 	}
@@ -254,9 +254,11 @@ internal static partial class SourceTemplates
 	}
 
 	private static void AppendUnionOverloadRemark(StringBuilder sb, Method method, UnionSlot[] slots)
-		=> AppendUnionOverloadRemark(sb, method.Parameters.AsArray().Select(p => p.Name).ToArray(), slots);
+		=> AppendUnionOverloadRemark(sb, method.Parameters.AsArray(),
+			method.Parameters.AsArray().Select(p => p.Name).ToArray(), slots);
 
-	private static void AppendUnionOverloadRemark(StringBuilder sb, string[] parameterNames, UnionSlot[] slots)
+	private static void AppendUnionOverloadRemark(StringBuilder sb, MethodParameter[] parameters,
+		string[] parameterNames, UnionSlot[] slots)
 	{
 		List<string> parts = [];
 		AddPart(parts, UnionSlot.Union, "an <see cref=\"global::Mockolate.It\" /> matcher or a direct value for {0}");
@@ -276,8 +278,16 @@ internal static partial class SourceTemplates
 			.Where((_, i) => slots[i] == UnionSlot.Omitted)
 			.Select(name => $"<c>{name}</c>"));
 		string omission = omitted.Length > 0 ? $"It uses the declared default value for {omitted}. " : "";
-		sb.AppendXmlRemarks(
-			$"{accepts}{omission}A <see langword=\"null\" /> or <see langword=\"default\" /> argument stands for the default value of the parameter type.");
+		string[] optional = parameterNames
+			.Where((_, i) => slots[i] == UnionSlot.Union && parameters[i].HasExplicitDefaultValue)
+			.Select(name => $"<paramref name=\"{name.TrimStart('@')}\" />")
+			.ToArray();
+		string nullArgument = optional.Length == 0
+			? "A <see langword=\"null\" /> or <see langword=\"default\" /> argument stands for the default value of the parameter type."
+			: optional.Length == slots.Count(s => s == UnionSlot.Union)
+				? "A <see langword=\"null\" /> or <see langword=\"default\" /> argument stands for the declared default value, as a left-out argument does."
+				: $"A <see langword=\"null\" /> or <see langword=\"default\" /> argument stands for the default value of the parameter type, and for the declared default value of {string.Join(", ", optional)}, as a left-out argument does.";
+		sb.AppendXmlRemarks($"{accepts}{omission}{nullArgument}");
 
 		void AddPart(List<string> target, UnionSlot slot, string format)
 		{
@@ -329,7 +339,7 @@ internal static partial class SourceTemplates
 	{
 		MethodParameter[] parameters = method.Parameters.AsArray();
 		// Only matcher slots take a `= null` default (it stands for the declared default, as in the classic set): a
-		// union slot is omitted through its own overload, so that `null` and `default` keep standing for default(T).
+		// union slot is left out through an overload of its own, which ranks below the full ones.
 		bool[] breaksDefaults = slots.Select(s => s is not (UnionSlot.Fixed or UnionSlot.Omitted)).ToArray();
 		bool[] hasTrailingDefault = isDefinition
 			? ComputeTrailingDefaults(method.Parameters.AsSpan(), breaksDefaults)
@@ -420,8 +430,8 @@ internal static partial class SourceTemplates
 	}
 
 	/// <summary>
-	///     <c>ParameterArg&lt;T&gt; xArg = …;</c> per union or omitted slot: a <see langword="null" /> union argument is
-	///     the literal <c>default(T)</c>, an omitted parameter its declared default value.
+	///     <c>ParameterArg&lt;T&gt; xArg = …;</c> per union or omitted slot (see <see cref="UnionArgument" />), an
+	///     omitted parameter is its declared default value.
 	/// </summary>
 	private static void AppendUnionArgumentLocals(StringBuilder sb, Method method, UnionSlot[] slots)
 	{
@@ -444,10 +454,22 @@ internal static partial class SourceTemplates
 			}
 			else
 			{
-				sb.Append(parameter.Name).Append(" ?? default;").AppendLine();
+				sb.Append(parameter.HasExplicitDefaultValue
+					? UnionArgument(parameter, parameter.Name)
+					: parameter.Name + " ?? default").Append(';').AppendLine();
 			}
 		}
 	}
+
+	/// <summary>
+	///     The <c>ParameterArg&lt;T&gt;</c> of a union slot: a <see langword="null" /> argument is the literal
+	///     <c>default(T)</c>, but for an optional parameter, a <see langword="null" /> argument, matcher or value stands for
+	///     its declared default value, as a left-out argument does.
+	/// </summary>
+	private static string UnionArgument(MethodParameter parameter, string name)
+		=> parameter.HasExplicitDefaultValue
+			? $"global::Mockolate.ParameterArg<{parameter.ToNullableType()}>.OrDeclaredDefault({name}, {DeclaredDefaultValue(parameter)})"
+			: $"({name} ?? default)";
 
 	private static string UnionLiteralExpression(Method method, MethodParameter parameter, UnionSlot slot)
 		=> slot is UnionSlot.Union or UnionSlot.Omitted
@@ -891,7 +913,7 @@ internal static partial class SourceTemplates
 
 	/// <summary>
 	///     The <c>IParameterMatch&lt;T&gt;</c> for one indexer key. Indexers have no literal fast path, so a union slot
-	///     always goes through <c>ToParameterMatch()</c>; a <see langword="null" /> key is the literal <c>default(T)</c>.
+	///     always goes through <c>ToParameterMatch()</c>; a <see langword="null" /> key is as in <see cref="UnionArgument" />.
 	/// </summary>
 	private static void AppendUnionIndexerKeyMatch(StringBuilder sb, MethodParameter parameter, string name,
 		string expressionName, UnionSlot slot)
@@ -899,7 +921,7 @@ internal static partial class SourceTemplates
 		switch (slot)
 		{
 			case UnionSlot.Union:
-				sb.Append('(').Append(name).Append(" ?? default).ToParameterMatch()");
+				sb.Append(UnionArgument(parameter, name)).Append(".ToParameterMatch()");
 				break;
 			case UnionSlot.Omitted:
 				sb.Append(UnionOmittedIndexerKey(parameter)).Append(".ToParameterMatch()");
@@ -927,7 +949,7 @@ internal static partial class SourceTemplates
 		string[] names = UnionIndexerSetupNames(indexer);
 		sb.AppendXmlSummary(
 			$"Setup for the {indexer.Type.Fullname.EscapeForXmlDoc()} indexer {indexer.XmlDocReference}");
-		AppendUnionOverloadRemark(sb, names, slots);
+		AppendUnionOverloadRemark(sb, indexer.IndexerParameters!.Value.AsArray(), names, slots);
 		sb.Append("\t\t[global::System.Runtime.CompilerServices.OverloadResolutionPriority(")
 			.Append(UnionIndexerPriority(slots)).Append(")]").AppendLine();
 		sb.Append("\t\t").Append(GetIndexerSetupType(indexer)).AppendTypeOrWrapper(indexer.Type);
@@ -1000,7 +1022,7 @@ internal static partial class SourceTemplates
 		string[] names = UnionIndexerVerifyNames(indexer);
 		sb.AppendXmlSummary(
 			$"Verify interactions with the {indexer.Type.Fullname.EscapeForXmlDoc()} indexer {indexer.XmlDocReference}.");
-		AppendUnionOverloadRemark(sb, names, slots);
+		AppendUnionOverloadRemark(sb, indexer.IndexerParameters!.Value.AsArray(), names, slots);
 		sb.Append("\t\t[global::System.Runtime.CompilerServices.OverloadResolutionPriority(")
 			.Append(UnionIndexerPriority(slots)).Append(")]").AppendLine();
 		sb.Append("\t\t");
@@ -1156,7 +1178,7 @@ internal static partial class SourceTemplates
 			switch (slots[i])
 			{
 				case UnionSlot.Union:
-					sb.Append("(object?)(").Append(names[i]).Append(" ?? default)");
+					sb.Append("(object?)").Append(UnionArgument(parameters[i], names[i]));
 					break;
 				case UnionSlot.Predicate:
 					sb.Append("(object?)").Append(expressionNames[i]);

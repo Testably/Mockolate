@@ -96,7 +96,7 @@ internal static partial class SourceTemplates
 		}
 		else
 		{
-			AppendMethodSetupImplementation(sb, delegateMethod, mockRegistryName, $"IMockSetupFor{name}", useParameters: false, memberIds, memberIdPrefix, "Setup", omittable: omittable);
+			AppendMethodSetupImplementation(sb, delegateMethod, mockRegistryName, $"IMockSetupFor{name}", useParameters: false, memberIds, memberIdPrefix, "Setup");
 
 			if (delegateMethod.Parameters.Count > 0)
 			{
@@ -117,7 +117,7 @@ internal static partial class SourceTemplates
 			{
 				foreach (bool[] valueFlags in GenerateValueFlagCombinations(delegateMethod.Parameters))
 				{
-					AppendMethodSetupImplementation(sb, delegateMethod, mockRegistryName, $"IMockSetupFor{name}", useParameters: false, memberIds, memberIdPrefix, "Setup", valueFlags, omittable: omittable);
+					AppendMethodSetupImplementation(sb, delegateMethod, mockRegistryName, $"IMockSetupFor{name}", useParameters: false, memberIds, memberIdPrefix, "Setup", valueFlags);
 				}
 			}
 			else if (delegateMethod.Parameters.Count > MaxExplicitParameters)
@@ -125,13 +125,13 @@ internal static partial class SourceTemplates
 				bool[] allValueFlags = delegateMethod.Parameters.Select(p => p.CanUseNullableParameterOverload()).ToArray();
 				if (allValueFlags.Any(f => f))
 				{
-					AppendMethodSetupImplementation(sb, delegateMethod, mockRegistryName, $"IMockSetupFor{name}", useParameters: false, memberIds, memberIdPrefix, "Setup", allValueFlags, omittable: omittable);
+					AppendMethodSetupImplementation(sb, delegateMethod, mockRegistryName, $"IMockSetupFor{name}", useParameters: false, memberIds, memberIdPrefix, "Setup", allValueFlags);
 				}
 			}
 
 			foreach ((int keptCount, bool[]? valueFlags) in GenerateOmittedMethodOverloads(delegateMethod, omittable))
 			{
-				AppendMethodSetupImplementation(sb, delegateMethod, mockRegistryName, $"IMockSetupFor{name}", useParameters: false, memberIds, memberIdPrefix, "Setup", valueFlags, omittable: omittable, keptCount: keptCount);
+				AppendMethodSetupImplementation(sb, delegateMethod, mockRegistryName, $"IMockSetupFor{name}", useParameters: false, memberIds, memberIdPrefix, "Setup", valueFlags, keptCount: keptCount);
 			}
 		}
 
@@ -146,7 +146,7 @@ internal static partial class SourceTemplates
 		}
 		else
 		{
-			AppendMethodVerifyImplementation(sb, delegateMethod, mockRegistryName, $"IMockVerifyFor{name}", useParameters: false, memberIds, memberIdPrefix, useTypedRecords: false, "Verify", omittable: omittable);
+			AppendMethodVerifyImplementation(sb, delegateMethod, mockRegistryName, $"IMockVerifyFor{name}", useParameters: false, memberIds, memberIdPrefix, useTypedRecords: false, "Verify");
 			if (delegateMethod.Parameters.Count > 0)
 			{
 				AppendMethodVerifyImplementation(sb, delegateMethod, mockRegistryName, $"IMockVerifyFor{name}", useParameters: true, memberIds, memberIdPrefix, useTypedRecords: false, "Verify", forwardsLoneNull: ForwardsLoneNull(@class:null, delegateMethod, useUnionOverloads: false));
@@ -166,7 +166,7 @@ internal static partial class SourceTemplates
 			{
 				foreach (bool[] valueFlags in GenerateValueFlagCombinations(delegateMethod.Parameters))
 				{
-					AppendMethodVerifyImplementation(sb, delegateMethod, mockRegistryName, $"IMockVerifyFor{name}", useParameters: false, memberIds, memberIdPrefix, useTypedRecords: false, "Verify", valueFlags, omittable: omittable);
+					AppendMethodVerifyImplementation(sb, delegateMethod, mockRegistryName, $"IMockVerifyFor{name}", useParameters: false, memberIds, memberIdPrefix, useTypedRecords: false, "Verify", valueFlags);
 				}
 			}
 			else if (delegateMethod.Parameters.Count > MaxExplicitParameters)
@@ -175,14 +175,14 @@ internal static partial class SourceTemplates
 				if (allValueFlags.Any(f => f))
 				{
 					AppendMethodVerifyImplementation(sb, delegateMethod, mockRegistryName, $"IMockVerifyFor{name}", useParameters: false,
-						memberIds, memberIdPrefix, useTypedRecords: false, "Verify", allValueFlags, omittable: omittable);
+						memberIds, memberIdPrefix, useTypedRecords: false, "Verify", allValueFlags);
 				}
 			}
 
 			foreach ((int keptCount, bool[]? valueFlags) in GenerateOmittedMethodOverloads(delegateMethod, omittable))
 			{
 				AppendMethodVerifyImplementation(sb, delegateMethod, mockRegistryName, $"IMockVerifyFor{name}", useParameters: false,
-					memberIds, memberIdPrefix, useTypedRecords: false, "Verify", valueFlags, omittable: omittable, keptCount: keptCount);
+					memberIds, memberIdPrefix, useTypedRecords: false, "Verify", valueFlags, keptCount: keptCount);
 			}
 		}
 
@@ -237,7 +237,7 @@ internal static partial class SourceTemplates
 		}
 		else
 		{
-			AppendMethodVerifyImplementation(sb, delegateMethod, mockRegistryName, $"IMockVerifyFor{name}", useParameters: false, memberIds, memberIdPrefix, useTypedRecords: false, "Verify", omittable: omittable);
+			AppendMethodVerifyImplementation(sb, delegateMethod, mockRegistryName, $"IMockVerifyFor{name}", useParameters: false, memberIds, memberIdPrefix, useTypedRecords: false, "Verify");
 
 			if (delegateMethod.Parameters.Count > 0)
 			{
@@ -258,7 +258,7 @@ internal static partial class SourceTemplates
 			{
 				foreach (bool[] valueFlags in GenerateValueFlagCombinations(delegateMethod.Parameters))
 				{
-					AppendMethodVerifyImplementation(sb, delegateMethod, mockRegistryName, $"IMockVerifyFor{name}", useParameters: false, memberIds, memberIdPrefix, useTypedRecords: false, "Verify", valueFlags, omittable: omittable);
+					AppendMethodVerifyImplementation(sb, delegateMethod, mockRegistryName, $"IMockVerifyFor{name}", useParameters: false, memberIds, memberIdPrefix, useTypedRecords: false, "Verify", valueFlags);
 				}
 			}
 			else if (delegateMethod.Parameters.Count > MaxExplicitParameters)
@@ -266,14 +266,14 @@ internal static partial class SourceTemplates
 				bool[] allValueFlags = delegateMethod.Parameters.Select(p => p.CanUseNullableParameterOverload()).ToArray();
 				if (allValueFlags.Any(f => f))
 				{
-					AppendMethodVerifyImplementation(sb, delegateMethod, mockRegistryName, $"IMockVerifyFor{name}", useParameters: false, memberIds, memberIdPrefix, useTypedRecords: false, "Verify", allValueFlags, omittable: omittable);
+					AppendMethodVerifyImplementation(sb, delegateMethod, mockRegistryName, $"IMockVerifyFor{name}", useParameters: false, memberIds, memberIdPrefix, useTypedRecords: false, "Verify", allValueFlags);
 				}
 			}
 
 			foreach ((int keptCount, bool[]? valueFlags) in GenerateOmittedMethodOverloads(delegateMethod, omittable))
 			{
 				AppendMethodVerifyImplementation(sb, delegateMethod, mockRegistryName, $"IMockVerifyFor{name}", useParameters: false,
-					memberIds, memberIdPrefix, useTypedRecords: false, "Verify", valueFlags, omittable: omittable, keptCount: keptCount);
+					memberIds, memberIdPrefix, useTypedRecords: false, "Verify", valueFlags, keptCount: keptCount);
 			}
 		}
 

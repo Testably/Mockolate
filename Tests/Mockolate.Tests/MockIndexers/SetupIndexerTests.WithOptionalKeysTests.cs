@@ -7,7 +7,7 @@ public sealed partial class SetupIndexerTests
 	public sealed class WithOptionalKeysTests
 	{
 		[Test]
-		public async Task Getter_WithExplicitNullKey_ShouldMatchNullInsteadOfTheDeclaredDefault()
+		public async Task Getter_WithExplicitNullKey_ShouldMatchTheDeclaredDefault()
 		{
 			IOptionalIndexerKeys sut = IOptionalIndexerKeys.CreateMock();
 			sut.Mock.Setup[It.IsAny<int>(), null].Returns("a");
@@ -15,8 +15,9 @@ public sealed partial class SetupIndexerTests
 			string forNull = sut[1, null];
 			string forDeclaredDefault = sut[1];
 
-			await That(forNull).IsEqualTo("a");
-			await That(forDeclaredDefault).IsEqualTo("").Because("only a left-out key stands for its declared default");
+			await That(forNull).IsEqualTo("");
+			await That(forDeclaredDefault).IsEqualTo("a")
+				.Because("an explicit null key stands for its declared default, as a left-out key");
 		}
 
 		[Test]

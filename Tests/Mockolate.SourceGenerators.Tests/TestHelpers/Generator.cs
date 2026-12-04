@@ -138,9 +138,9 @@ public static class Generator
 	///     in a build, and returns the compiler and analyzer diagnostics as <c>Id: message</c>.
 	/// </summary>
 	public static async Task<string[]> RunWithAnalyzer([StringSyntax("c#-test")] string source,
-		DiagnosticAnalyzer analyzer)
+		DiagnosticAnalyzer analyzer, LanguageVersion languageVersion = LanguageVersion.CSharp14)
 	{
-		CSharpParseOptions parseOptions = new(LanguageVersion.CSharp14);
+		CSharpParseOptions parseOptions = new(languageVersion);
 		CSharpCompilation compilation = CSharpCompilation.Create(
 			"TestAssembly",
 			[CSharpSyntaxTree.ParseText(source, parseOptions),],

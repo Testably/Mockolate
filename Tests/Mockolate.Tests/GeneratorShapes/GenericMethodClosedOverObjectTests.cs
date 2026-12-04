@@ -349,7 +349,7 @@ public sealed partial class GenericMethodClosedOverObjectTests
 	}
 
 	[Test]
-	public async Task WithParamsBesideAnOptionalParameter_ShouldTakeANullAsValue()
+	public async Task WithParamsBesideAnOptionalParameter_ShouldTakeANullAsTheDeclaredDefault()
 	{
 		IGenericMethodClosedOverObject sut = IGenericMethodClosedOverObject.CreateMock();
 		sut.Mock.Setup.OptMid<object>(1, null).Returns(1);
@@ -361,8 +361,8 @@ public sealed partial class GenericMethodClosedOverObjectTests
 			sut.OptMid<object>(2, "x", "a"),
 		];
 
-		await That(results).IsEqualTo([1, 0, 2, 0,])
-			.Because("an optional parameter before the array keeps the overload for values, where a null is the value");
+		await That(results).IsEqualTo([0, 1, 0, 2,])
+			.Because("a null or default for an optional parameter before the array stands for its declared default value, as a left-out argument");
 	}
 
 	[Test]

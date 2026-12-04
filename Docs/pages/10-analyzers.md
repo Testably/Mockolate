@@ -408,6 +408,27 @@ A collection that is declared as a collection of its own type or of one of its b
 
 An open generic type of `[ProvidesValuesFor]`, such as `typeof(List<>)`, is not reported for a parameter of a constructed generic type without type parameters of the test method, such as `IEnumerable<string>`, although it could take a `List<string>` as a whole or a `List<string[]>` element by element. Such a parameter gets the returned list as a whole when it can take it, and otherwise runs a test case for each element, unless it is a [constructed type of the open generic type or of one of its base classes](04-mocks-as-test-parameters.md#provide-several-values), such as `List<int>`, which always takes the value as a whole. Declare the constructed type, e.g. `typeof(List<string>)`, or implement `IParameterValueProvider<List<string>>`, so that the rule can check the parameter.
 
+## Mockolate0017
+
+**A `null` or `default` literal for a value type matches another value.**
+
+A parameter of a non-nullable value type, such as `int`, cannot be `null`. A `null` literal for it in a setup or verification is no `null` argument: it silently matches the default value of the type, for example `0`. For an [optional parameter](06-parameter-matching.md#optional-parameters), a `null` or `default` literal for a matcher stands for its declared default value, as a left-out argument does, so a `default` literal does not match `default(T)` when the declared default value differs:
+
+```csharp
+public interface IChocolateShelf
+{
+    bool Restock(string type, int amount);
+    bool Refill(string type, int amount = 10);
+}
+
+// Mockolate0017: 'null' for the parameter 'amount' matches the default value of 'int', not a null argument; pass the value or a matcher instead
+shelf.Mock.Setup.Restock(It.IsAny<string>(), null).Returns(true);
+// Mockolate0017: 'default' for the parameter 'amount' matches its declared default value 10, as a left-out argument does, not the default value of 'int'; pass the value instead
+shelf.Mock.Setup.Refill(It.IsAny<string>(), default).Returns(true);
+```
+
+Pass the value, e.g. `0` or `It.Is(0)`, or a matcher such as `It.IsAny<int>()` instead. A `null` for an optional parameter is not reported, because it means the same as leaving the argument out. The rule also reports a `null` literal for the value of `Set` in a verification of a property or indexer of a value type.
+
 ## Mockolate1001
 
 **IDE0060 is suppressed for an `[AsDefault]`, `[ValueFrom]` or value provider parameter.**

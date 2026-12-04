@@ -3135,7 +3135,7 @@ internal static partial class Mock
 		{
 			if (parameters is null)
 			{
-				return ((global::Mockolate.Mock.IMockSetupForIComprehensiveInterface)this).WithDefaults(default(int), (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1), (decimal)(1.5m), (float)(0.25f), (char)('x'), (string?)(null), (global::Mockolate.Tests.GeneratorCoverage.MyStruct)(default));
+				return ((global::Mockolate.Mock.IMockSetupForIComprehensiveInterface)this).WithDefaults((int)(5), (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1), (decimal)(1.5m), (float)(0.25f), (char)('x'), (string?)(null), (global::Mockolate.Tests.GeneratorCoverage.MyStruct)(default));
 			}
 
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct>.WithParameters(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.WithDefaults", parameters, "i", "e", "d", "f", "c", "s", "st");
@@ -3146,13 +3146,13 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct> global::Mockolate.Mock.IMockSetupForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d, global::Mockolate.ParameterArg<float>? f, global::Mockolate.ParameterArg<char>? c, global::Mockolate.ParameterArg<string?>? s, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct>? st)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = e ?? default;
-			global::Mockolate.ParameterArg<decimal> dArg = d ?? default;
-			global::Mockolate.ParameterArg<float> fArg = f ?? default;
-			global::Mockolate.ParameterArg<char> cArg = c ?? default;
-			global::Mockolate.ParameterArg<string?> sArg = s ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct> stArg = st ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>.OrDeclaredDefault(e, (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
+			global::Mockolate.ParameterArg<decimal> dArg = global::Mockolate.ParameterArg<decimal>.OrDeclaredDefault(d, (decimal)(1.5m));
+			global::Mockolate.ParameterArg<float> fArg = global::Mockolate.ParameterArg<float>.OrDeclaredDefault(f, (float)(0.25f));
+			global::Mockolate.ParameterArg<char> cArg = global::Mockolate.ParameterArg<char>.OrDeclaredDefault(c, (char)('x'));
+			global::Mockolate.ParameterArg<string?> sArg = global::Mockolate.ParameterArg<string?>.OrDeclaredDefault(s, (string?)(null));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct> stArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct>.OrDeclaredDefault(st, (global::Mockolate.Tests.GeneratorCoverage.MyStruct)(default));
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct>.WithParameterCollection(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.WithDefaults", iArg.ToParameterMatch(), eArg.ToParameterMatch(), dArg.ToParameterMatch(), fArg.ToParameterMatch(), cArg.ToParameterMatch(), sArg.ToParameterMatch(), stArg.ToParameterMatch());
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.IComprehensiveInterface.MemberId_WithDefaults, methodSetup);
 			return (global::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct>)methodSetup;
@@ -3161,12 +3161,12 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct> global::Mockolate.Mock.IMockSetupForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d, global::Mockolate.ParameterArg<float>? f, global::Mockolate.ParameterArg<char>? c, global::Mockolate.ParameterArg<string?>? s)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = e ?? default;
-			global::Mockolate.ParameterArg<decimal> dArg = d ?? default;
-			global::Mockolate.ParameterArg<float> fArg = f ?? default;
-			global::Mockolate.ParameterArg<char> cArg = c ?? default;
-			global::Mockolate.ParameterArg<string?> sArg = s ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>.OrDeclaredDefault(e, (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
+			global::Mockolate.ParameterArg<decimal> dArg = global::Mockolate.ParameterArg<decimal>.OrDeclaredDefault(d, (decimal)(1.5m));
+			global::Mockolate.ParameterArg<float> fArg = global::Mockolate.ParameterArg<float>.OrDeclaredDefault(f, (float)(0.25f));
+			global::Mockolate.ParameterArg<char> cArg = global::Mockolate.ParameterArg<char>.OrDeclaredDefault(c, (char)('x'));
+			global::Mockolate.ParameterArg<string?> sArg = global::Mockolate.ParameterArg<string?>.OrDeclaredDefault(s, (string?)(null));
 			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct> stArg = new global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct>((global::Mockolate.Tests.GeneratorCoverage.MyStruct)(default));
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct>.WithParameterCollection(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.WithDefaults", iArg.ToParameterMatch(), eArg.ToParameterMatch(), dArg.ToParameterMatch(), fArg.ToParameterMatch(), cArg.ToParameterMatch(), sArg.ToParameterMatch(), stArg.ToParameterMatch());
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.IComprehensiveInterface.MemberId_WithDefaults, methodSetup);
@@ -3176,11 +3176,11 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct> global::Mockolate.Mock.IMockSetupForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d, global::Mockolate.ParameterArg<float>? f, global::Mockolate.ParameterArg<char>? c)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = e ?? default;
-			global::Mockolate.ParameterArg<decimal> dArg = d ?? default;
-			global::Mockolate.ParameterArg<float> fArg = f ?? default;
-			global::Mockolate.ParameterArg<char> cArg = c ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>.OrDeclaredDefault(e, (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
+			global::Mockolate.ParameterArg<decimal> dArg = global::Mockolate.ParameterArg<decimal>.OrDeclaredDefault(d, (decimal)(1.5m));
+			global::Mockolate.ParameterArg<float> fArg = global::Mockolate.ParameterArg<float>.OrDeclaredDefault(f, (float)(0.25f));
+			global::Mockolate.ParameterArg<char> cArg = global::Mockolate.ParameterArg<char>.OrDeclaredDefault(c, (char)('x'));
 			global::Mockolate.ParameterArg<string?> sArg = new global::Mockolate.ParameterArg<string?>((string?)(null));
 			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct> stArg = new global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct>((global::Mockolate.Tests.GeneratorCoverage.MyStruct)(default));
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct>.WithParameterCollection(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.WithDefaults", iArg.ToParameterMatch(), eArg.ToParameterMatch(), dArg.ToParameterMatch(), fArg.ToParameterMatch(), cArg.ToParameterMatch(), sArg.ToParameterMatch(), stArg.ToParameterMatch());
@@ -3191,10 +3191,10 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct> global::Mockolate.Mock.IMockSetupForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d, global::Mockolate.ParameterArg<float>? f)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = e ?? default;
-			global::Mockolate.ParameterArg<decimal> dArg = d ?? default;
-			global::Mockolate.ParameterArg<float> fArg = f ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>.OrDeclaredDefault(e, (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
+			global::Mockolate.ParameterArg<decimal> dArg = global::Mockolate.ParameterArg<decimal>.OrDeclaredDefault(d, (decimal)(1.5m));
+			global::Mockolate.ParameterArg<float> fArg = global::Mockolate.ParameterArg<float>.OrDeclaredDefault(f, (float)(0.25f));
 			global::Mockolate.ParameterArg<char> cArg = new global::Mockolate.ParameterArg<char>((char)('x'));
 			global::Mockolate.ParameterArg<string?> sArg = new global::Mockolate.ParameterArg<string?>((string?)(null));
 			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct> stArg = new global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct>((global::Mockolate.Tests.GeneratorCoverage.MyStruct)(default));
@@ -3206,9 +3206,9 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct> global::Mockolate.Mock.IMockSetupForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = e ?? default;
-			global::Mockolate.ParameterArg<decimal> dArg = d ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>.OrDeclaredDefault(e, (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
+			global::Mockolate.ParameterArg<decimal> dArg = global::Mockolate.ParameterArg<decimal>.OrDeclaredDefault(d, (decimal)(1.5m));
 			global::Mockolate.ParameterArg<float> fArg = new global::Mockolate.ParameterArg<float>((float)(0.25f));
 			global::Mockolate.ParameterArg<char> cArg = new global::Mockolate.ParameterArg<char>((char)('x'));
 			global::Mockolate.ParameterArg<string?> sArg = new global::Mockolate.ParameterArg<string?>((string?)(null));
@@ -3221,8 +3221,8 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct> global::Mockolate.Mock.IMockSetupForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = e ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>.OrDeclaredDefault(e, (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
 			global::Mockolate.ParameterArg<decimal> dArg = new global::Mockolate.ParameterArg<decimal>((decimal)(1.5m));
 			global::Mockolate.ParameterArg<float> fArg = new global::Mockolate.ParameterArg<float>((float)(0.25f));
 			global::Mockolate.ParameterArg<char> cArg = new global::Mockolate.ParameterArg<char>((char)('x'));
@@ -3236,7 +3236,7 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct> global::Mockolate.Mock.IMockSetupForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
 			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = new global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>((global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
 			global::Mockolate.ParameterArg<decimal> dArg = new global::Mockolate.ParameterArg<decimal>((decimal)(1.5m));
 			global::Mockolate.ParameterArg<float> fArg = new global::Mockolate.ParameterArg<float>((float)(0.25f));
@@ -4058,7 +4058,7 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForIComprehensiveInterface> IMockVerifyForIComprehensiveInterface.WithDefaults(global::Mockolate.Parameters.IParameters? parameters)
 			=> parameters is null
-				? ((IMockVerifyForIComprehensiveInterface)this).WithDefaults(default(int), (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1), (decimal)(1.5m), (float)(0.25f), (char)('x'), (string?)(null), (global::Mockolate.Tests.GeneratorCoverage.MyStruct)(default))
+				? ((IMockVerifyForIComprehensiveInterface)this).WithDefaults((int)(5), (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1), (decimal)(1.5m), (float)(0.25f), (char)('x'), (string?)(null), (global::Mockolate.Tests.GeneratorCoverage.MyStruct)(default))
 				: this.MockRegistry.VerifyMethod<IMockVerifyForIComprehensiveInterface, global::Mockolate.Interactions.MethodInvocation<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct>>(this, global::Mockolate.Mock.IComprehensiveInterface.MemberId_WithDefaults, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.WithDefaults", __i => parameters switch
 				{
 					global::Mockolate.Parameters.IParametersMatch m => m.Matches([__i.Parameter1, __i.Parameter2, __i.Parameter3, __i.Parameter4, __i.Parameter5, __i.Parameter6, __i.Parameter7]),
@@ -4068,13 +4068,13 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForIComprehensiveInterface>.IgnoreParameters IMockVerifyForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d, global::Mockolate.ParameterArg<float>? f, global::Mockolate.ParameterArg<char>? c, global::Mockolate.ParameterArg<string?>? s, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct>? st)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = e ?? default;
-			global::Mockolate.ParameterArg<decimal> dArg = d ?? default;
-			global::Mockolate.ParameterArg<float> fArg = f ?? default;
-			global::Mockolate.ParameterArg<char> cArg = c ?? default;
-			global::Mockolate.ParameterArg<string?> sArg = s ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct> stArg = st ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>.OrDeclaredDefault(e, (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
+			global::Mockolate.ParameterArg<decimal> dArg = global::Mockolate.ParameterArg<decimal>.OrDeclaredDefault(d, (decimal)(1.5m));
+			global::Mockolate.ParameterArg<float> fArg = global::Mockolate.ParameterArg<float>.OrDeclaredDefault(f, (float)(0.25f));
+			global::Mockolate.ParameterArg<char> cArg = global::Mockolate.ParameterArg<char>.OrDeclaredDefault(c, (char)('x'));
+			global::Mockolate.ParameterArg<string?> sArg = global::Mockolate.ParameterArg<string?>.OrDeclaredDefault(s, (string?)(null));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct> stArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct>.OrDeclaredDefault(st, (global::Mockolate.Tests.GeneratorCoverage.MyStruct)(default));
 			global::Mockolate.Parameters.IParameterMatch<int> iMatch = iArg.ToParameterMatch();
 			global::Mockolate.Parameters.IParameterMatch<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eMatch = eArg.ToParameterMatch();
 			global::Mockolate.Parameters.IParameterMatch<decimal> dMatch = dArg.ToParameterMatch();
@@ -4095,12 +4095,12 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForIComprehensiveInterface>.IgnoreParameters IMockVerifyForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d, global::Mockolate.ParameterArg<float>? f, global::Mockolate.ParameterArg<char>? c, global::Mockolate.ParameterArg<string?>? s)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = e ?? default;
-			global::Mockolate.ParameterArg<decimal> dArg = d ?? default;
-			global::Mockolate.ParameterArg<float> fArg = f ?? default;
-			global::Mockolate.ParameterArg<char> cArg = c ?? default;
-			global::Mockolate.ParameterArg<string?> sArg = s ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>.OrDeclaredDefault(e, (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
+			global::Mockolate.ParameterArg<decimal> dArg = global::Mockolate.ParameterArg<decimal>.OrDeclaredDefault(d, (decimal)(1.5m));
+			global::Mockolate.ParameterArg<float> fArg = global::Mockolate.ParameterArg<float>.OrDeclaredDefault(f, (float)(0.25f));
+			global::Mockolate.ParameterArg<char> cArg = global::Mockolate.ParameterArg<char>.OrDeclaredDefault(c, (char)('x'));
+			global::Mockolate.ParameterArg<string?> sArg = global::Mockolate.ParameterArg<string?>.OrDeclaredDefault(s, (string?)(null));
 			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct> stArg = new global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct>((global::Mockolate.Tests.GeneratorCoverage.MyStruct)(default));
 			global::Mockolate.Parameters.IParameterMatch<int> iMatch = iArg.ToParameterMatch();
 			global::Mockolate.Parameters.IParameterMatch<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eMatch = eArg.ToParameterMatch();
@@ -4122,11 +4122,11 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForIComprehensiveInterface>.IgnoreParameters IMockVerifyForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d, global::Mockolate.ParameterArg<float>? f, global::Mockolate.ParameterArg<char>? c)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = e ?? default;
-			global::Mockolate.ParameterArg<decimal> dArg = d ?? default;
-			global::Mockolate.ParameterArg<float> fArg = f ?? default;
-			global::Mockolate.ParameterArg<char> cArg = c ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>.OrDeclaredDefault(e, (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
+			global::Mockolate.ParameterArg<decimal> dArg = global::Mockolate.ParameterArg<decimal>.OrDeclaredDefault(d, (decimal)(1.5m));
+			global::Mockolate.ParameterArg<float> fArg = global::Mockolate.ParameterArg<float>.OrDeclaredDefault(f, (float)(0.25f));
+			global::Mockolate.ParameterArg<char> cArg = global::Mockolate.ParameterArg<char>.OrDeclaredDefault(c, (char)('x'));
 			global::Mockolate.ParameterArg<string?> sArg = new global::Mockolate.ParameterArg<string?>((string?)(null));
 			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct> stArg = new global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct>((global::Mockolate.Tests.GeneratorCoverage.MyStruct)(default));
 			global::Mockolate.Parameters.IParameterMatch<int> iMatch = iArg.ToParameterMatch();
@@ -4149,10 +4149,10 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForIComprehensiveInterface>.IgnoreParameters IMockVerifyForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d, global::Mockolate.ParameterArg<float>? f)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = e ?? default;
-			global::Mockolate.ParameterArg<decimal> dArg = d ?? default;
-			global::Mockolate.ParameterArg<float> fArg = f ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>.OrDeclaredDefault(e, (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
+			global::Mockolate.ParameterArg<decimal> dArg = global::Mockolate.ParameterArg<decimal>.OrDeclaredDefault(d, (decimal)(1.5m));
+			global::Mockolate.ParameterArg<float> fArg = global::Mockolate.ParameterArg<float>.OrDeclaredDefault(f, (float)(0.25f));
 			global::Mockolate.ParameterArg<char> cArg = new global::Mockolate.ParameterArg<char>((char)('x'));
 			global::Mockolate.ParameterArg<string?> sArg = new global::Mockolate.ParameterArg<string?>((string?)(null));
 			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct> stArg = new global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct>((global::Mockolate.Tests.GeneratorCoverage.MyStruct)(default));
@@ -4176,9 +4176,9 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForIComprehensiveInterface>.IgnoreParameters IMockVerifyForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = e ?? default;
-			global::Mockolate.ParameterArg<decimal> dArg = d ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>.OrDeclaredDefault(e, (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
+			global::Mockolate.ParameterArg<decimal> dArg = global::Mockolate.ParameterArg<decimal>.OrDeclaredDefault(d, (decimal)(1.5m));
 			global::Mockolate.ParameterArg<float> fArg = new global::Mockolate.ParameterArg<float>((float)(0.25f));
 			global::Mockolate.ParameterArg<char> cArg = new global::Mockolate.ParameterArg<char>((char)('x'));
 			global::Mockolate.ParameterArg<string?> sArg = new global::Mockolate.ParameterArg<string?>((string?)(null));
@@ -4203,8 +4203,8 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForIComprehensiveInterface>.IgnoreParameters IMockVerifyForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = e ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>.OrDeclaredDefault(e, (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
 			global::Mockolate.ParameterArg<decimal> dArg = new global::Mockolate.ParameterArg<decimal>((decimal)(1.5m));
 			global::Mockolate.ParameterArg<float> fArg = new global::Mockolate.ParameterArg<float>((float)(0.25f));
 			global::Mockolate.ParameterArg<char> cArg = new global::Mockolate.ParameterArg<char>((char)('x'));
@@ -4230,7 +4230,7 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForIComprehensiveInterface>.IgnoreParameters IMockVerifyForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
 			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = new global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>((global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
 			global::Mockolate.ParameterArg<decimal> dArg = new global::Mockolate.ParameterArg<decimal>((decimal)(1.5m));
 			global::Mockolate.ParameterArg<float> fArg = new global::Mockolate.ParameterArg<float>((float)(0.25f));
@@ -5115,7 +5115,7 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForIComprehensiveInterface> IMockVerifyForIComprehensiveInterface.WithDefaults(global::Mockolate.Parameters.IParameters? parameters)
 			=> parameters is null
-				? ((IMockVerifyForIComprehensiveInterface)this).WithDefaults(default(int), (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1), (decimal)(1.5m), (float)(0.25f), (char)('x'), (string?)(null), (global::Mockolate.Tests.GeneratorCoverage.MyStruct)(default))
+				? ((IMockVerifyForIComprehensiveInterface)this).WithDefaults((int)(5), (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1), (decimal)(1.5m), (float)(0.25f), (char)('x'), (string?)(null), (global::Mockolate.Tests.GeneratorCoverage.MyStruct)(default))
 				: this.MockRegistry.VerifyMethod<IMockVerifyForIComprehensiveInterface, global::Mockolate.Interactions.MethodInvocation<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct>>(this, global::Mockolate.Mock.IComprehensiveInterface.MemberId_WithDefaults, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.WithDefaults", __i => parameters switch
 				{
 					global::Mockolate.Parameters.IParametersMatch m => m.Matches([__i.Parameter1, __i.Parameter2, __i.Parameter3, __i.Parameter4, __i.Parameter5, __i.Parameter6, __i.Parameter7]),
@@ -5125,13 +5125,13 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForIComprehensiveInterface>.IgnoreParameters IMockVerifyForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d, global::Mockolate.ParameterArg<float>? f, global::Mockolate.ParameterArg<char>? c, global::Mockolate.ParameterArg<string?>? s, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct>? st)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = e ?? default;
-			global::Mockolate.ParameterArg<decimal> dArg = d ?? default;
-			global::Mockolate.ParameterArg<float> fArg = f ?? default;
-			global::Mockolate.ParameterArg<char> cArg = c ?? default;
-			global::Mockolate.ParameterArg<string?> sArg = s ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct> stArg = st ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>.OrDeclaredDefault(e, (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
+			global::Mockolate.ParameterArg<decimal> dArg = global::Mockolate.ParameterArg<decimal>.OrDeclaredDefault(d, (decimal)(1.5m));
+			global::Mockolate.ParameterArg<float> fArg = global::Mockolate.ParameterArg<float>.OrDeclaredDefault(f, (float)(0.25f));
+			global::Mockolate.ParameterArg<char> cArg = global::Mockolate.ParameterArg<char>.OrDeclaredDefault(c, (char)('x'));
+			global::Mockolate.ParameterArg<string?> sArg = global::Mockolate.ParameterArg<string?>.OrDeclaredDefault(s, (string?)(null));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct> stArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct>.OrDeclaredDefault(st, (global::Mockolate.Tests.GeneratorCoverage.MyStruct)(default));
 			global::Mockolate.Parameters.IParameterMatch<int> iMatch = iArg.ToParameterMatch();
 			global::Mockolate.Parameters.IParameterMatch<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eMatch = eArg.ToParameterMatch();
 			global::Mockolate.Parameters.IParameterMatch<decimal> dMatch = dArg.ToParameterMatch();
@@ -5152,12 +5152,12 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForIComprehensiveInterface>.IgnoreParameters IMockVerifyForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d, global::Mockolate.ParameterArg<float>? f, global::Mockolate.ParameterArg<char>? c, global::Mockolate.ParameterArg<string?>? s)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = e ?? default;
-			global::Mockolate.ParameterArg<decimal> dArg = d ?? default;
-			global::Mockolate.ParameterArg<float> fArg = f ?? default;
-			global::Mockolate.ParameterArg<char> cArg = c ?? default;
-			global::Mockolate.ParameterArg<string?> sArg = s ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>.OrDeclaredDefault(e, (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
+			global::Mockolate.ParameterArg<decimal> dArg = global::Mockolate.ParameterArg<decimal>.OrDeclaredDefault(d, (decimal)(1.5m));
+			global::Mockolate.ParameterArg<float> fArg = global::Mockolate.ParameterArg<float>.OrDeclaredDefault(f, (float)(0.25f));
+			global::Mockolate.ParameterArg<char> cArg = global::Mockolate.ParameterArg<char>.OrDeclaredDefault(c, (char)('x'));
+			global::Mockolate.ParameterArg<string?> sArg = global::Mockolate.ParameterArg<string?>.OrDeclaredDefault(s, (string?)(null));
 			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct> stArg = new global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct>((global::Mockolate.Tests.GeneratorCoverage.MyStruct)(default));
 			global::Mockolate.Parameters.IParameterMatch<int> iMatch = iArg.ToParameterMatch();
 			global::Mockolate.Parameters.IParameterMatch<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eMatch = eArg.ToParameterMatch();
@@ -5179,11 +5179,11 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForIComprehensiveInterface>.IgnoreParameters IMockVerifyForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d, global::Mockolate.ParameterArg<float>? f, global::Mockolate.ParameterArg<char>? c)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = e ?? default;
-			global::Mockolate.ParameterArg<decimal> dArg = d ?? default;
-			global::Mockolate.ParameterArg<float> fArg = f ?? default;
-			global::Mockolate.ParameterArg<char> cArg = c ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>.OrDeclaredDefault(e, (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
+			global::Mockolate.ParameterArg<decimal> dArg = global::Mockolate.ParameterArg<decimal>.OrDeclaredDefault(d, (decimal)(1.5m));
+			global::Mockolate.ParameterArg<float> fArg = global::Mockolate.ParameterArg<float>.OrDeclaredDefault(f, (float)(0.25f));
+			global::Mockolate.ParameterArg<char> cArg = global::Mockolate.ParameterArg<char>.OrDeclaredDefault(c, (char)('x'));
 			global::Mockolate.ParameterArg<string?> sArg = new global::Mockolate.ParameterArg<string?>((string?)(null));
 			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct> stArg = new global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct>((global::Mockolate.Tests.GeneratorCoverage.MyStruct)(default));
 			global::Mockolate.Parameters.IParameterMatch<int> iMatch = iArg.ToParameterMatch();
@@ -5206,10 +5206,10 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForIComprehensiveInterface>.IgnoreParameters IMockVerifyForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d, global::Mockolate.ParameterArg<float>? f)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = e ?? default;
-			global::Mockolate.ParameterArg<decimal> dArg = d ?? default;
-			global::Mockolate.ParameterArg<float> fArg = f ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>.OrDeclaredDefault(e, (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
+			global::Mockolate.ParameterArg<decimal> dArg = global::Mockolate.ParameterArg<decimal>.OrDeclaredDefault(d, (decimal)(1.5m));
+			global::Mockolate.ParameterArg<float> fArg = global::Mockolate.ParameterArg<float>.OrDeclaredDefault(f, (float)(0.25f));
 			global::Mockolate.ParameterArg<char> cArg = new global::Mockolate.ParameterArg<char>((char)('x'));
 			global::Mockolate.ParameterArg<string?> sArg = new global::Mockolate.ParameterArg<string?>((string?)(null));
 			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct> stArg = new global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct>((global::Mockolate.Tests.GeneratorCoverage.MyStruct)(default));
@@ -5233,9 +5233,9 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForIComprehensiveInterface>.IgnoreParameters IMockVerifyForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = e ?? default;
-			global::Mockolate.ParameterArg<decimal> dArg = d ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>.OrDeclaredDefault(e, (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
+			global::Mockolate.ParameterArg<decimal> dArg = global::Mockolate.ParameterArg<decimal>.OrDeclaredDefault(d, (decimal)(1.5m));
 			global::Mockolate.ParameterArg<float> fArg = new global::Mockolate.ParameterArg<float>((float)(0.25f));
 			global::Mockolate.ParameterArg<char> cArg = new global::Mockolate.ParameterArg<char>((char)('x'));
 			global::Mockolate.ParameterArg<string?> sArg = new global::Mockolate.ParameterArg<string?>((string?)(null));
@@ -5260,8 +5260,8 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForIComprehensiveInterface>.IgnoreParameters IMockVerifyForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = e ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>.OrDeclaredDefault(e, (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
 			global::Mockolate.ParameterArg<decimal> dArg = new global::Mockolate.ParameterArg<decimal>((decimal)(1.5m));
 			global::Mockolate.ParameterArg<float> fArg = new global::Mockolate.ParameterArg<float>((float)(0.25f));
 			global::Mockolate.ParameterArg<char> cArg = new global::Mockolate.ParameterArg<char>((char)('x'));
@@ -5287,7 +5287,7 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForIComprehensiveInterface>.IgnoreParameters IMockVerifyForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
 			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = new global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>((global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
 			global::Mockolate.ParameterArg<decimal> dArg = new global::Mockolate.ParameterArg<decimal>((decimal)(1.5m));
 			global::Mockolate.ParameterArg<float> fArg = new global::Mockolate.ParameterArg<float>((float)(0.25f));
@@ -6158,7 +6158,7 @@ internal static partial class Mock
 		{
 			if (parameters is null)
 			{
-				return ((global::Mockolate.Mock.IMockSetupForIComprehensiveInterface)this).WithDefaults(default(int), (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1), (decimal)(1.5m), (float)(0.25f), (char)('x'), (string?)(null), (global::Mockolate.Tests.GeneratorCoverage.MyStruct)(default));
+				return ((global::Mockolate.Mock.IMockSetupForIComprehensiveInterface)this).WithDefaults((int)(5), (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1), (decimal)(1.5m), (float)(0.25f), (char)('x'), (string?)(null), (global::Mockolate.Tests.GeneratorCoverage.MyStruct)(default));
 			}
 
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct>.WithParameters(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.WithDefaults", parameters, "i", "e", "d", "f", "c", "s", "st");
@@ -6169,13 +6169,13 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct> global::Mockolate.Mock.IMockSetupForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d, global::Mockolate.ParameterArg<float>? f, global::Mockolate.ParameterArg<char>? c, global::Mockolate.ParameterArg<string?>? s, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct>? st)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = e ?? default;
-			global::Mockolate.ParameterArg<decimal> dArg = d ?? default;
-			global::Mockolate.ParameterArg<float> fArg = f ?? default;
-			global::Mockolate.ParameterArg<char> cArg = c ?? default;
-			global::Mockolate.ParameterArg<string?> sArg = s ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct> stArg = st ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>.OrDeclaredDefault(e, (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
+			global::Mockolate.ParameterArg<decimal> dArg = global::Mockolate.ParameterArg<decimal>.OrDeclaredDefault(d, (decimal)(1.5m));
+			global::Mockolate.ParameterArg<float> fArg = global::Mockolate.ParameterArg<float>.OrDeclaredDefault(f, (float)(0.25f));
+			global::Mockolate.ParameterArg<char> cArg = global::Mockolate.ParameterArg<char>.OrDeclaredDefault(c, (char)('x'));
+			global::Mockolate.ParameterArg<string?> sArg = global::Mockolate.ParameterArg<string?>.OrDeclaredDefault(s, (string?)(null));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct> stArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct>.OrDeclaredDefault(st, (global::Mockolate.Tests.GeneratorCoverage.MyStruct)(default));
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct>.WithParameterCollection(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.WithDefaults", iArg.ToParameterMatch(), eArg.ToParameterMatch(), dArg.ToParameterMatch(), fArg.ToParameterMatch(), cArg.ToParameterMatch(), sArg.ToParameterMatch(), stArg.ToParameterMatch());
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.IComprehensiveInterface.MemberId_WithDefaults, this._scenarioName, methodSetup);
 			return (global::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct>)methodSetup;
@@ -6184,12 +6184,12 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct> global::Mockolate.Mock.IMockSetupForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d, global::Mockolate.ParameterArg<float>? f, global::Mockolate.ParameterArg<char>? c, global::Mockolate.ParameterArg<string?>? s)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = e ?? default;
-			global::Mockolate.ParameterArg<decimal> dArg = d ?? default;
-			global::Mockolate.ParameterArg<float> fArg = f ?? default;
-			global::Mockolate.ParameterArg<char> cArg = c ?? default;
-			global::Mockolate.ParameterArg<string?> sArg = s ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>.OrDeclaredDefault(e, (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
+			global::Mockolate.ParameterArg<decimal> dArg = global::Mockolate.ParameterArg<decimal>.OrDeclaredDefault(d, (decimal)(1.5m));
+			global::Mockolate.ParameterArg<float> fArg = global::Mockolate.ParameterArg<float>.OrDeclaredDefault(f, (float)(0.25f));
+			global::Mockolate.ParameterArg<char> cArg = global::Mockolate.ParameterArg<char>.OrDeclaredDefault(c, (char)('x'));
+			global::Mockolate.ParameterArg<string?> sArg = global::Mockolate.ParameterArg<string?>.OrDeclaredDefault(s, (string?)(null));
 			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct> stArg = new global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct>((global::Mockolate.Tests.GeneratorCoverage.MyStruct)(default));
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct>.WithParameterCollection(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.WithDefaults", iArg.ToParameterMatch(), eArg.ToParameterMatch(), dArg.ToParameterMatch(), fArg.ToParameterMatch(), cArg.ToParameterMatch(), sArg.ToParameterMatch(), stArg.ToParameterMatch());
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.IComprehensiveInterface.MemberId_WithDefaults, this._scenarioName, methodSetup);
@@ -6199,11 +6199,11 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct> global::Mockolate.Mock.IMockSetupForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d, global::Mockolate.ParameterArg<float>? f, global::Mockolate.ParameterArg<char>? c)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = e ?? default;
-			global::Mockolate.ParameterArg<decimal> dArg = d ?? default;
-			global::Mockolate.ParameterArg<float> fArg = f ?? default;
-			global::Mockolate.ParameterArg<char> cArg = c ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>.OrDeclaredDefault(e, (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
+			global::Mockolate.ParameterArg<decimal> dArg = global::Mockolate.ParameterArg<decimal>.OrDeclaredDefault(d, (decimal)(1.5m));
+			global::Mockolate.ParameterArg<float> fArg = global::Mockolate.ParameterArg<float>.OrDeclaredDefault(f, (float)(0.25f));
+			global::Mockolate.ParameterArg<char> cArg = global::Mockolate.ParameterArg<char>.OrDeclaredDefault(c, (char)('x'));
 			global::Mockolate.ParameterArg<string?> sArg = new global::Mockolate.ParameterArg<string?>((string?)(null));
 			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct> stArg = new global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct>((global::Mockolate.Tests.GeneratorCoverage.MyStruct)(default));
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct>.WithParameterCollection(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.WithDefaults", iArg.ToParameterMatch(), eArg.ToParameterMatch(), dArg.ToParameterMatch(), fArg.ToParameterMatch(), cArg.ToParameterMatch(), sArg.ToParameterMatch(), stArg.ToParameterMatch());
@@ -6214,10 +6214,10 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct> global::Mockolate.Mock.IMockSetupForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d, global::Mockolate.ParameterArg<float>? f)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = e ?? default;
-			global::Mockolate.ParameterArg<decimal> dArg = d ?? default;
-			global::Mockolate.ParameterArg<float> fArg = f ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>.OrDeclaredDefault(e, (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
+			global::Mockolate.ParameterArg<decimal> dArg = global::Mockolate.ParameterArg<decimal>.OrDeclaredDefault(d, (decimal)(1.5m));
+			global::Mockolate.ParameterArg<float> fArg = global::Mockolate.ParameterArg<float>.OrDeclaredDefault(f, (float)(0.25f));
 			global::Mockolate.ParameterArg<char> cArg = new global::Mockolate.ParameterArg<char>((char)('x'));
 			global::Mockolate.ParameterArg<string?> sArg = new global::Mockolate.ParameterArg<string?>((string?)(null));
 			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct> stArg = new global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct>((global::Mockolate.Tests.GeneratorCoverage.MyStruct)(default));
@@ -6229,9 +6229,9 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct> global::Mockolate.Mock.IMockSetupForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = e ?? default;
-			global::Mockolate.ParameterArg<decimal> dArg = d ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>.OrDeclaredDefault(e, (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
+			global::Mockolate.ParameterArg<decimal> dArg = global::Mockolate.ParameterArg<decimal>.OrDeclaredDefault(d, (decimal)(1.5m));
 			global::Mockolate.ParameterArg<float> fArg = new global::Mockolate.ParameterArg<float>((float)(0.25f));
 			global::Mockolate.ParameterArg<char> cArg = new global::Mockolate.ParameterArg<char>((char)('x'));
 			global::Mockolate.ParameterArg<string?> sArg = new global::Mockolate.ParameterArg<string?>((string?)(null));
@@ -6244,8 +6244,8 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct> global::Mockolate.Mock.IMockSetupForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
-			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = e ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
+			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>.OrDeclaredDefault(e, (global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
 			global::Mockolate.ParameterArg<decimal> dArg = new global::Mockolate.ParameterArg<decimal>((decimal)(1.5m));
 			global::Mockolate.ParameterArg<float> fArg = new global::Mockolate.ParameterArg<float>((float)(0.25f));
 			global::Mockolate.ParameterArg<char> cArg = new global::Mockolate.ParameterArg<char>((char)('x'));
@@ -6259,7 +6259,7 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct> global::Mockolate.Mock.IMockSetupForIComprehensiveInterface.WithDefaults(global::Mockolate.ParameterArg<int>? i)
 		{
-			global::Mockolate.ParameterArg<int> iArg = i ?? default;
+			global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));
 			global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum> eArg = new global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>((global::Mockolate.Tests.GeneratorCoverage.MyEnum)((global::Mockolate.Tests.GeneratorCoverage.MyEnum)1));
 			global::Mockolate.ParameterArg<decimal> dArg = new global::Mockolate.ParameterArg<decimal>((decimal)(1.5m));
 			global::Mockolate.ParameterArg<float> fArg = new global::Mockolate.ParameterArg<float>((float)(0.25f));
@@ -7215,7 +7215,7 @@ internal static partial class Mock
 		///     Setup for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.WithDefaults(int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string, global::Mockolate.Tests.GeneratorCoverage.MyStruct)">WithDefaults(int, MyEnum, decimal, float, char, string, MyStruct)</see> with the given <paramref name="i"/>, <paramref name="e"/>, <paramref name="d"/>, <paramref name="f"/>, <paramref name="c"/>, <paramref name="s"/>, <paramref name="st"/>.
 		/// </summary>
 		/// <remarks>
-		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for every parameter. A <see langword="null" /> or <see langword="default" /> argument stands for the default value of the parameter type.
+		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for every parameter. A <see langword="null" /> or <see langword="default" /> argument stands for the declared default value, as a left-out argument does.
 		/// </remarks>
 		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(int.MaxValue)]
 		global::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct> WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d, global::Mockolate.ParameterArg<float>? f, global::Mockolate.ParameterArg<char>? c, global::Mockolate.ParameterArg<string?>? s, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct>? st);
@@ -7224,7 +7224,7 @@ internal static partial class Mock
 		///     Setup for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.WithDefaults(int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string, global::Mockolate.Tests.GeneratorCoverage.MyStruct)">WithDefaults(int, MyEnum, decimal, float, char, string, MyStruct)</see> with the given <paramref name="i"/>, <paramref name="e"/>, <paramref name="d"/>, <paramref name="f"/>, <paramref name="c"/>, <paramref name="s"/>.
 		/// </summary>
 		/// <remarks>
-		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for <paramref name="i" />, <paramref name="e" />, <paramref name="d" />, <paramref name="f" />, <paramref name="c" />, <paramref name="s" />. It uses the declared default value for <c>st</c>. A <see langword="null" /> or <see langword="default" /> argument stands for the default value of the parameter type.
+		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for <paramref name="i" />, <paramref name="e" />, <paramref name="d" />, <paramref name="f" />, <paramref name="c" />, <paramref name="s" />. It uses the declared default value for <c>st</c>. A <see langword="null" /> or <see langword="default" /> argument stands for the declared default value, as a left-out argument does.
 		/// </remarks>
 		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(-2)]
 		global::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct> WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d, global::Mockolate.ParameterArg<float>? f, global::Mockolate.ParameterArg<char>? c, global::Mockolate.ParameterArg<string?>? s);
@@ -7233,7 +7233,7 @@ internal static partial class Mock
 		///     Setup for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.WithDefaults(int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string, global::Mockolate.Tests.GeneratorCoverage.MyStruct)">WithDefaults(int, MyEnum, decimal, float, char, string, MyStruct)</see> with the given <paramref name="i"/>, <paramref name="e"/>, <paramref name="d"/>, <paramref name="f"/>, <paramref name="c"/>.
 		/// </summary>
 		/// <remarks>
-		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for <paramref name="i" />, <paramref name="e" />, <paramref name="d" />, <paramref name="f" />, <paramref name="c" />. It uses the declared default value for <c>s</c>, <c>st</c>. A <see langword="null" /> or <see langword="default" /> argument stands for the default value of the parameter type.
+		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for <paramref name="i" />, <paramref name="e" />, <paramref name="d" />, <paramref name="f" />, <paramref name="c" />. It uses the declared default value for <c>s</c>, <c>st</c>. A <see langword="null" /> or <see langword="default" /> argument stands for the declared default value, as a left-out argument does.
 		/// </remarks>
 		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(-11)]
 		global::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct> WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d, global::Mockolate.ParameterArg<float>? f, global::Mockolate.ParameterArg<char>? c);
@@ -7242,7 +7242,7 @@ internal static partial class Mock
 		///     Setup for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.WithDefaults(int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string, global::Mockolate.Tests.GeneratorCoverage.MyStruct)">WithDefaults(int, MyEnum, decimal, float, char, string, MyStruct)</see> with the given <paramref name="i"/>, <paramref name="e"/>, <paramref name="d"/>, <paramref name="f"/>.
 		/// </summary>
 		/// <remarks>
-		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for <paramref name="i" />, <paramref name="e" />, <paramref name="d" />, <paramref name="f" />. It uses the declared default value for <c>c</c>, <c>s</c>, <c>st</c>. A <see langword="null" /> or <see langword="default" /> argument stands for the default value of the parameter type.
+		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for <paramref name="i" />, <paramref name="e" />, <paramref name="d" />, <paramref name="f" />. It uses the declared default value for <c>c</c>, <c>s</c>, <c>st</c>. A <see langword="null" /> or <see langword="default" /> argument stands for the declared default value, as a left-out argument does.
 		/// </remarks>
 		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(-20)]
 		global::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct> WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d, global::Mockolate.ParameterArg<float>? f);
@@ -7251,7 +7251,7 @@ internal static partial class Mock
 		///     Setup for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.WithDefaults(int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string, global::Mockolate.Tests.GeneratorCoverage.MyStruct)">WithDefaults(int, MyEnum, decimal, float, char, string, MyStruct)</see> with the given <paramref name="i"/>, <paramref name="e"/>, <paramref name="d"/>.
 		/// </summary>
 		/// <remarks>
-		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for <paramref name="i" />, <paramref name="e" />, <paramref name="d" />. It uses the declared default value for <c>f</c>, <c>c</c>, <c>s</c>, <c>st</c>. A <see langword="null" /> or <see langword="default" /> argument stands for the default value of the parameter type.
+		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for <paramref name="i" />, <paramref name="e" />, <paramref name="d" />. It uses the declared default value for <c>f</c>, <c>c</c>, <c>s</c>, <c>st</c>. A <see langword="null" /> or <see langword="default" /> argument stands for the declared default value, as a left-out argument does.
 		/// </remarks>
 		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(-29)]
 		global::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct> WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d);
@@ -7260,7 +7260,7 @@ internal static partial class Mock
 		///     Setup for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.WithDefaults(int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string, global::Mockolate.Tests.GeneratorCoverage.MyStruct)">WithDefaults(int, MyEnum, decimal, float, char, string, MyStruct)</see> with the given <paramref name="i"/>, <paramref name="e"/>.
 		/// </summary>
 		/// <remarks>
-		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for <paramref name="i" />, <paramref name="e" />. It uses the declared default value for <c>d</c>, <c>f</c>, <c>c</c>, <c>s</c>, <c>st</c>. A <see langword="null" /> or <see langword="default" /> argument stands for the default value of the parameter type.
+		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for <paramref name="i" />, <paramref name="e" />. It uses the declared default value for <c>d</c>, <c>f</c>, <c>c</c>, <c>s</c>, <c>st</c>. A <see langword="null" /> or <see langword="default" /> argument stands for the declared default value, as a left-out argument does.
 		/// </remarks>
 		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(-38)]
 		global::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct> WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e);
@@ -7269,7 +7269,7 @@ internal static partial class Mock
 		///     Setup for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.WithDefaults(int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string, global::Mockolate.Tests.GeneratorCoverage.MyStruct)">WithDefaults(int, MyEnum, decimal, float, char, string, MyStruct)</see> with the given <paramref name="i"/>.
 		/// </summary>
 		/// <remarks>
-		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for <paramref name="i" />. It uses the declared default value for <c>e</c>, <c>d</c>, <c>f</c>, <c>c</c>, <c>s</c>, <c>st</c>. A <see langword="null" /> or <see langword="default" /> argument stands for the default value of the parameter type.
+		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for <paramref name="i" />. It uses the declared default value for <c>e</c>, <c>d</c>, <c>f</c>, <c>c</c>, <c>s</c>, <c>st</c>. A <see langword="null" /> or <see langword="default" /> argument stands for the declared default value, as a left-out argument does.
 		/// </remarks>
 		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(-47)]
 		global::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string?, global::Mockolate.Tests.GeneratorCoverage.MyStruct> WithDefaults(global::Mockolate.ParameterArg<int>? i);
@@ -7912,7 +7912,7 @@ internal static partial class Mock
 		///     Verify invocations for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.WithDefaults(int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string, global::Mockolate.Tests.GeneratorCoverage.MyStruct)">WithDefaults(int, MyEnum, decimal, float, char, string, MyStruct)</see> with the given <paramref name="i"/>, <paramref name="e"/>, <paramref name="d"/>, <paramref name="f"/>, <paramref name="c"/>, <paramref name="s"/>, <paramref name="st"/>.
 		/// </summary>
 		/// <remarks>
-		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for every parameter. A <see langword="null" /> or <see langword="default" /> argument stands for the default value of the parameter type.
+		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for every parameter. A <see langword="null" /> or <see langword="default" /> argument stands for the declared default value, as a left-out argument does.
 		/// </remarks>
 		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(int.MaxValue)]
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForIComprehensiveInterface>.IgnoreParameters WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d, global::Mockolate.ParameterArg<float>? f, global::Mockolate.ParameterArg<char>? c, global::Mockolate.ParameterArg<string?>? s, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyStruct>? st);
@@ -7921,7 +7921,7 @@ internal static partial class Mock
 		///     Verify invocations for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.WithDefaults(int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string, global::Mockolate.Tests.GeneratorCoverage.MyStruct)">WithDefaults(int, MyEnum, decimal, float, char, string, MyStruct)</see> with the given <paramref name="i"/>, <paramref name="e"/>, <paramref name="d"/>, <paramref name="f"/>, <paramref name="c"/>, <paramref name="s"/>.
 		/// </summary>
 		/// <remarks>
-		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for <paramref name="i" />, <paramref name="e" />, <paramref name="d" />, <paramref name="f" />, <paramref name="c" />, <paramref name="s" />. It uses the declared default value for <c>st</c>. A <see langword="null" /> or <see langword="default" /> argument stands for the default value of the parameter type.
+		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for <paramref name="i" />, <paramref name="e" />, <paramref name="d" />, <paramref name="f" />, <paramref name="c" />, <paramref name="s" />. It uses the declared default value for <c>st</c>. A <see langword="null" /> or <see langword="default" /> argument stands for the declared default value, as a left-out argument does.
 		/// </remarks>
 		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(-2)]
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForIComprehensiveInterface>.IgnoreParameters WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d, global::Mockolate.ParameterArg<float>? f, global::Mockolate.ParameterArg<char>? c, global::Mockolate.ParameterArg<string?>? s);
@@ -7930,7 +7930,7 @@ internal static partial class Mock
 		///     Verify invocations for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.WithDefaults(int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string, global::Mockolate.Tests.GeneratorCoverage.MyStruct)">WithDefaults(int, MyEnum, decimal, float, char, string, MyStruct)</see> with the given <paramref name="i"/>, <paramref name="e"/>, <paramref name="d"/>, <paramref name="f"/>, <paramref name="c"/>.
 		/// </summary>
 		/// <remarks>
-		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for <paramref name="i" />, <paramref name="e" />, <paramref name="d" />, <paramref name="f" />, <paramref name="c" />. It uses the declared default value for <c>s</c>, <c>st</c>. A <see langword="null" /> or <see langword="default" /> argument stands for the default value of the parameter type.
+		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for <paramref name="i" />, <paramref name="e" />, <paramref name="d" />, <paramref name="f" />, <paramref name="c" />. It uses the declared default value for <c>s</c>, <c>st</c>. A <see langword="null" /> or <see langword="default" /> argument stands for the declared default value, as a left-out argument does.
 		/// </remarks>
 		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(-11)]
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForIComprehensiveInterface>.IgnoreParameters WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d, global::Mockolate.ParameterArg<float>? f, global::Mockolate.ParameterArg<char>? c);
@@ -7939,7 +7939,7 @@ internal static partial class Mock
 		///     Verify invocations for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.WithDefaults(int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string, global::Mockolate.Tests.GeneratorCoverage.MyStruct)">WithDefaults(int, MyEnum, decimal, float, char, string, MyStruct)</see> with the given <paramref name="i"/>, <paramref name="e"/>, <paramref name="d"/>, <paramref name="f"/>.
 		/// </summary>
 		/// <remarks>
-		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for <paramref name="i" />, <paramref name="e" />, <paramref name="d" />, <paramref name="f" />. It uses the declared default value for <c>c</c>, <c>s</c>, <c>st</c>. A <see langword="null" /> or <see langword="default" /> argument stands for the default value of the parameter type.
+		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for <paramref name="i" />, <paramref name="e" />, <paramref name="d" />, <paramref name="f" />. It uses the declared default value for <c>c</c>, <c>s</c>, <c>st</c>. A <see langword="null" /> or <see langword="default" /> argument stands for the declared default value, as a left-out argument does.
 		/// </remarks>
 		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(-20)]
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForIComprehensiveInterface>.IgnoreParameters WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d, global::Mockolate.ParameterArg<float>? f);
@@ -7948,7 +7948,7 @@ internal static partial class Mock
 		///     Verify invocations for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.WithDefaults(int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string, global::Mockolate.Tests.GeneratorCoverage.MyStruct)">WithDefaults(int, MyEnum, decimal, float, char, string, MyStruct)</see> with the given <paramref name="i"/>, <paramref name="e"/>, <paramref name="d"/>.
 		/// </summary>
 		/// <remarks>
-		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for <paramref name="i" />, <paramref name="e" />, <paramref name="d" />. It uses the declared default value for <c>f</c>, <c>c</c>, <c>s</c>, <c>st</c>. A <see langword="null" /> or <see langword="default" /> argument stands for the default value of the parameter type.
+		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for <paramref name="i" />, <paramref name="e" />, <paramref name="d" />. It uses the declared default value for <c>f</c>, <c>c</c>, <c>s</c>, <c>st</c>. A <see langword="null" /> or <see langword="default" /> argument stands for the declared default value, as a left-out argument does.
 		/// </remarks>
 		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(-29)]
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForIComprehensiveInterface>.IgnoreParameters WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e, global::Mockolate.ParameterArg<decimal>? d);
@@ -7957,7 +7957,7 @@ internal static partial class Mock
 		///     Verify invocations for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.WithDefaults(int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string, global::Mockolate.Tests.GeneratorCoverage.MyStruct)">WithDefaults(int, MyEnum, decimal, float, char, string, MyStruct)</see> with the given <paramref name="i"/>, <paramref name="e"/>.
 		/// </summary>
 		/// <remarks>
-		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for <paramref name="i" />, <paramref name="e" />. It uses the declared default value for <c>d</c>, <c>f</c>, <c>c</c>, <c>s</c>, <c>st</c>. A <see langword="null" /> or <see langword="default" /> argument stands for the default value of the parameter type.
+		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for <paramref name="i" />, <paramref name="e" />. It uses the declared default value for <c>d</c>, <c>f</c>, <c>c</c>, <c>s</c>, <c>st</c>. A <see langword="null" /> or <see langword="default" /> argument stands for the declared default value, as a left-out argument does.
 		/// </remarks>
 		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(-38)]
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForIComprehensiveInterface>.IgnoreParameters WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<global::Mockolate.Tests.GeneratorCoverage.MyEnum>? e);
@@ -7966,7 +7966,7 @@ internal static partial class Mock
 		///     Verify invocations for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.WithDefaults(int, global::Mockolate.Tests.GeneratorCoverage.MyEnum, decimal, float, char, string, global::Mockolate.Tests.GeneratorCoverage.MyStruct)">WithDefaults(int, MyEnum, decimal, float, char, string, MyStruct)</see> with the given <paramref name="i"/>.
 		/// </summary>
 		/// <remarks>
-		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for <paramref name="i" />. It uses the declared default value for <c>e</c>, <c>d</c>, <c>f</c>, <c>c</c>, <c>s</c>, <c>st</c>. A <see langword="null" /> or <see langword="default" /> argument stands for the default value of the parameter type.
+		///     This overload accepts an <see cref="global::Mockolate.It">It</see> matcher or a direct value for <paramref name="i" />. It uses the declared default value for <c>e</c>, <c>d</c>, <c>f</c>, <c>c</c>, <c>s</c>, <c>st</c>. A <see langword="null" /> or <see langword="default" /> argument stands for the declared default value, as a left-out argument does.
 		/// </remarks>
 		[global::System.Runtime.CompilerServices.OverloadResolutionPriority(-47)]
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForIComprehensiveInterface>.IgnoreParameters WithDefaults(global::Mockolate.ParameterArg<int>? i);

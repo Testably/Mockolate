@@ -288,7 +288,7 @@ public sealed partial class UnionOverloadTests
 	}
 
 	[Test]
-	public async Task OptionalParameters_ShouldTreatNullAsTheTypeDefault()
+	public async Task OptionalParameters_ShouldTreatNullAsTheDeclaredDefault()
 	{
 		string mock = GenerateMockInUnionMode();
 
@@ -296,8 +296,9 @@ public sealed partial class UnionOverloadTests
 			.Contains(
 				"[global::System.Runtime.CompilerServices.OverloadResolutionPriority(int.MaxValue)]\n\t\tglobal::Mockolate.Setup.IVoidMethodSetupParameterIgnorer<int, string?> WithDefaults(global::Mockolate.ParameterArg<int>? i, global::Mockolate.ParameterArg<string?>? s);")
 			.And
-			.Contains("global::Mockolate.ParameterArg<int> iArg = i ?? default;").And
-			.Contains("global::Mockolate.ParameterArg<string?> sArg = s ?? default;").And
+			.Contains("global::Mockolate.ParameterArg<int> iArg = global::Mockolate.ParameterArg<int>.OrDeclaredDefault(i, (int)(5));").And
+			.Contains("global::Mockolate.ParameterArg<string?> sArg = global::Mockolate.ParameterArg<string?>.OrDeclaredDefault(s, (string?)(null));").And
+			.Contains("global::Mockolate.ParameterArg<int> valueArg = value ?? default;").And
 			.DoesNotContain("ParameterArg<int>? i = null");
 	}
 

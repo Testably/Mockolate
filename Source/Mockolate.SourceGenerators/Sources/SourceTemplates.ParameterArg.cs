@@ -173,6 +173,15 @@ internal static partial class SourceTemplates
 		          		}
 
 		          		/// <summary>
+		          		///     The argument for an optional parameter: <paramref name="argument" />, or the literal
+		          		///     <paramref name="declaredDefault" /> when <paramref name="argument" /> is <see langword="null" />, a
+		          		///     <see langword="null" /> matcher or a <see langword="null" /> value, so that a <see langword="null" />
+		          		///     argument stands for the declared default value, as a left-out argument does.
+		          		/// </summary>
+		          		public static ParameterArg<T> OrDeclaredDefault(ParameterArg<T>? argument, T? declaredDefault)
+		          			=> argument is { } value && value.HasValue ? value : new ParameterArg<T>(declaredDefault);
+
+		          		/// <summary>
 		          		///     The <see cref="global::Mockolate.Parameters.IParameterMatch{T}" /> for this argument: the matcher itself,
 		          		///     or an equality match for the literal value.
 		          		/// </summary>
