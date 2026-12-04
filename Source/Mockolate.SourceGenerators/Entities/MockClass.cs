@@ -309,6 +309,45 @@ internal sealed class MockClass : Class, IEquatable<MockClass>
 		}
 	}
 
+	/// <inheritdoc />
+	internal override bool HasAdapterOf(MockAdapterFeatures features)
+		=> base.HasAdapterOf(features) ||
+		   AdditionalImplementations.Any(implementation => implementation.HasAdapterOf(features)) ||
+		   HiddenBaseInterfaces.Any(hiddenBaseInterface => hiddenBaseInterface.HasAdapterOf(features));
+
+	/// <inheritdoc />
+	private protected override Class CopyWithoutAdapters(MockAdapterFeatures features)
+		=> new MockClass(this, features);
+
+	/// <summary>
+	///     Copies the <paramref name="original" /> without the adapters of the <paramref name="features" />, also in its
+	///     <see cref="AdditionalImplementations" /> and <see cref="HiddenBaseInterfaces" />.
+	/// </summary>
+	private MockClass(MockClass original, MockAdapterFeatures features)
+		: base(original, features)
+	{
+		IsAutoMockable = original.IsAutoMockable;
+		FrameworkNamespace = original.FrameworkNamespace;
+		IsDiscovered = original.IsDiscovered;
+		IdentityKey = original.IdentityKey;
+		Delegate = original.Delegate;
+		Constructors = original.Constructors;
+		ConstructorWithoutArguments = original.ConstructorWithoutArguments;
+		ConstructorWithDependencies = original.ConstructorWithDependencies;
+		ConstructorDependencies = original.ConstructorDependencies;
+		ImplementedMethods = original.ImplementedMethods;
+		ImplementedProperties = original.ImplementedProperties;
+		ImplementedEvents = original.ImplementedEvents;
+		_methodImplementations = original._methodImplementations;
+		_propertyImplementations = original._propertyImplementations;
+		_eventImplementations = original._eventImplementations;
+		AdditionalImplementations = new EquatableArray<Class>(original.AdditionalImplementations
+			.Select(implementation => implementation.WithoutAdapters(features)).ToArray());
+		HiddenBaseInterfaces = new EquatableArray<Class>(original.HiddenBaseInterfaces
+			.Select(hiddenBaseInterface => hiddenBaseInterface.WithoutAdapters(features)).ToArray());
+		_mockSurfaceHash = ComputeMockSurfaceHash();
+	}
+
 	public IEnumerable<Class> AllImplementations()
 	{
 		yield return this;

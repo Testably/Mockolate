@@ -42,7 +42,10 @@ internal sealed record MockAdapter(
 			new MockAdapterMember("BeginScope", MockAdapterMemberKind.Dispatched, "DispatchScope", IsIgnoredByVerifyAll: true),
 		]),
 ClearHook: null, new EquatableArray<string>([]),
-		("ILogger`1", "global::Mockolate.MockolateLogging.CategoryName<{0}>.Value"));
+		("ILogger`1", "global::Mockolate.MockolateLogging.CategoryName<{0}>.Value"))
+	{
+		Feature = MockAdapterFeatures.Logging,
+	};
 
 	internal static MockAdapter LoggerFactory { get; } = new(
 		"Microsoft.Extensions.Logging", "ILoggerFactory", MockAdapterClasses.None, "global::Mockolate.MockolateLogging",
@@ -50,7 +53,10 @@ ClearHook: null, new EquatableArray<string>([]),
 			new MockAdapterMember("CreateLogger", MockAdapterMemberKind.AnsweredWithoutSetup, "CreateLogger", IsIgnoredByVerifyAll: true),
 		]),
 		"ClearFactoryInteractions", new EquatableArray<string>(["CreateLogger",]),
-		ForwardedIgnoredNames: new EquatableArray<string>(["global::Microsoft.Extensions.Logging.ILogger.BeginScope<",]));
+		ForwardedIgnoredNames: new EquatableArray<string>(["global::Microsoft.Extensions.Logging.ILogger.BeginScope<",]))
+	{
+		Feature = MockAdapterFeatures.Logging,
+	};
 
 	internal static MockAdapter MemoryCache { get; } = new(
 		"Microsoft.Extensions.Caching.Memory", "IMemoryCache", MockAdapterClasses.WithAbstractMembers, "global::Mockolate.MockolateCaching",
@@ -60,9 +66,17 @@ ClearHook: null, new EquatableArray<string>([]),
 			new MockAdapterMember("CreateEntry", MockAdapterMemberKind.AnsweredWithoutSetup, "CreateEntry", IsIgnoredByVerifyAll: true, "RecordEntry"),
 			new MockAdapterMember("Remove", MockAdapterMemberKind.AnsweredWithoutSetup, "Remove", IsIgnoredByVerifyAll: false),
 		]),
-		ClearHook: null, new EquatableArray<string>([]));
+		ClearHook: null, new EquatableArray<string>([]))
+	{
+		Feature = MockAdapterFeatures.MemoryCache,
+	};
 
 	internal static MockAdapter[] All { get; } = [Logger, LoggerFactory, MemoryCache,];
+
+	/// <summary>
+	///     The dedicated mocks that this adapter provides, which a build property can turn off.
+	/// </summary>
+	internal MockAdapterFeatures Feature { get; init; }
 
 	/// <summary>
 	///     The fully qualified name of the adapted interface, as members state their containing type.

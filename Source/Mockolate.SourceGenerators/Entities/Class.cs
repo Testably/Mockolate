@@ -296,13 +296,19 @@ internal class Class : IEquatable<Class>
 
 	private Class(Class original, EquatableArray<Method> methods, EquatableArray<Property> properties,
 		EquatableArray<Event> events, EquatableArray<Class> inheritedTypes)
+		: this(original, methods, properties, events, inheritedTypes, original.Adapters)
+	{
+	}
+
+	private Class(Class original, EquatableArray<Method> methods, EquatableArray<Property> properties,
+		EquatableArray<Event> events, EquatableArray<Class> inheritedTypes, EquatableArray<MockAdapterBinding> adapters)
 	{
 		ClassFullName = original.ClassFullName;
 		ClassName = original.ClassName;
 		DisplayString = original.DisplayString;
 		XmlDocReference = original.XmlDocReference;
 		IsInterface = original.IsInterface;
-		Adapters = original.Adapters;
+		Adapters = adapters;
 		HasRequiredMembers = original.HasRequiredMembers;
 		HasInaccessibleRequiredMember = original.HasInaccessibleRequiredMember;
 		ReservedNames = original.ReservedNames;
@@ -423,6 +429,41 @@ internal class Class : IEquatable<Class>
 	///     The adapters of the interfaces that the type is or implements.
 	/// </summary>
 	public EquatableArray<MockAdapterBinding> Adapters { get; }
+
+	/// <summary>
+	///     This type without the adapters of the <paramref name="disabledFeatures" />, so that its mock is generated like
+	///     the mock of any other type.
+	/// </summary>
+	/// <remarks>
+	///     Returns this instance when it has no such adapter, so that nothing changes without a disabled feature.
+	/// </remarks>
+	internal Class WithoutAdapters(MockAdapterFeatures disabledFeatures)
+		=> disabledFeatures == MockAdapterFeatures.None || !HasAdapterOf(disabledFeatures)
+			? this
+			: CopyWithoutAdapters(disabledFeatures);
+
+	/// <summary>
+	///     Whether this type has an adapter of one of the <paramref name="features" />.
+	/// </summary>
+	internal virtual bool HasAdapterOf(MockAdapterFeatures features)
+		=> Adapters.Any(binding => (binding.Adapter.Feature & features) != MockAdapterFeatures.None);
+
+	/// <summary>
+	///     A copy of this type without the adapters of the <paramref name="features" />.
+	/// </summary>
+	private protected virtual Class CopyWithoutAdapters(MockAdapterFeatures features)
+		=> new(this, features);
+
+	/// <summary>
+	///     Copies the <paramref name="original" /> without the adapters of the <paramref name="features" />.
+	/// </summary>
+	private protected Class(Class original, MockAdapterFeatures features)
+		: this(original, original.Methods, original.Properties, original.Events, original.InheritedTypes,
+			new EquatableArray<MockAdapterBinding>(original.Adapters
+				.Where(binding => (binding.Adapter.Feature & features) == MockAdapterFeatures.None)
+				.ToArray()))
+	{
+	}
 
 	public bool HasRequiredMembers { get; }
 	public bool HasInaccessibleRequiredMember { get; }

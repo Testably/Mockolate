@@ -105,6 +105,10 @@ public static class Generator
 
 	public static Assembly CompileAndLoad([StringSyntax("c#-test")] string source, LanguageVersion languageVersion,
 		params Type[] assemblyTypes)
+		=> CompileAndLoad(source, languageVersion, null, assemblyTypes);
+
+	public static Assembly CompileAndLoad([StringSyntax("c#-test")] string source, LanguageVersion languageVersion,
+		IReadOnlyDictionary<string, string>? globalOptions, params Type[] assemblyTypes)
 	{
 		CSharpParseOptions parseOptions = new(languageVersion);
 		CSharpCompilation compilation = CSharpCompilation.Create(
@@ -113,7 +117,8 @@ public static class Generator
 			GetReferences(assemblyTypes),
 			new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary,
 				nullableContextOptions: NullableContextOptions.Enable));
-		CSharpGeneratorDriver.Create([new MockGenerator().AsSourceGenerator(),], [], parseOptions)
+		CSharpGeneratorDriver.Create([new MockGenerator().AsSourceGenerator(),], [], parseOptions,
+				globalOptions is null ? null : new TestAnalyzerConfigOptionsProvider(globalOptions))
 			.RunGeneratorsAndUpdateCompilation(compilation, out Compilation outputCompilation, out _);
 
 		using MemoryStream stream = new();

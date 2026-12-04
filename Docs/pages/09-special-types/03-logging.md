@@ -204,3 +204,15 @@ Only `loggerFactory.Mock.GetLogger(…)` returns the logger mock itself. `logger
 The generic `Setup.Log<TState>(…)` and `Verify.Log<TState>(…)` remain available and only match calls with the given state type. The logging setups and verifications above match the calls of every state type. In the same way, `Setup.BeginScope<TState>(…)` only matches the scopes with the given state type and `SetupGeneric.BeginScope(…)` the scopes of every state type; when several of these setups and `BeginScope()` setups match, the most recently defined one wins.
 
 </details>
+
+## Turning off the logger mocks
+
+To mock `ILogger`, `ILogger<TCategoryName>` and `ILoggerFactory` like any other interface, set the `MockolateDisableLoggingSupport` build property:
+
+```xml
+<PropertyGroup>
+    <MockolateDisableLoggingSupport>true</MockolateDisableLoggingSupport>
+</PropertyGroup>
+```
+
+The logging setups and verifications above are then not available, and these mocks answer like the mocks of any other interface unless they are set up: `IsEnabled` returns `false`, `BeginScope` returns `null`, and `CreateLogger` of a factory mock returns `null`, or a logger mock when `Microsoft.Extensions.Logging` is listed in `MockolateAutoMockingIncludedNamespaces`. Set up and verify the generic `Log<TState>(…)` method instead. Constructor dependencies of these types still get a mock.

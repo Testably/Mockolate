@@ -108,6 +108,13 @@ public class MockGenerator : IIncrementalGenerator
 						ReadNamespaces(options.GlobalOptions, "MockolateAutoMockingExcludedNamespaces"),
 						ReadNamespaces(options.GlobalOptions, "MockolateAutoMockingIncludedNamespaces")));
 
+		// The dedicated mocks of ILogger, ILoggerFactory and IMemoryCache that a build property turns off, so that these
+		// types are mocked like any other interface.
+		IncrementalValueProvider<MockAdapterFeatures> disabledAdapters = context.AnalyzerConfigOptionsProvider
+			.Select(static (options, _) =>
+				(IsTrue(options.GlobalOptions, "MockolateDisableLoggingSupport") ? MockAdapterFeatures.Logging : MockAdapterFeatures.None) |
+				(IsTrue(options.GlobalOptions, "MockolateDisableMemoryCacheSupport") ? MockAdapterFeatures.MemoryCache : MockAdapterFeatures.None));
+
 		IncrementalValueProvider<bool> autoMocking = autoMockingOptions
 			.Select(static (options, _) => options is not null);
 
@@ -144,7 +151,9 @@ public class MockGenerator : IIncrementalGenerator
 			.Combine(sealedCreations.SelectMany(static (creation, _) => creation.Mocks).Collect())
 			.Combine(discoveredMocks)
 			.Select(static (source, _) => Distinct(source.Left.Left.Left,
-				source.Left.Left.Right.Concat(source.Left.Right).Concat(source.Right).ToArray()));
+				source.Left.Left.Right.Concat(source.Left.Right).Concat(source.Right).ToArray()))
+			.Combine(disabledAdapters)
+			.Select(static (source, _) => WithoutAdapters(source.Left, source.Right));
 
 		IncrementalValueProvider<EquatableArray<DataSourceClass>> dataSourceClasses = dataSourceCreations
 			.SelectMany(static (creation, _) => creation.Classes)
@@ -596,6 +605,21 @@ public class MockGenerator : IIncrementalGenerator
 			.Where(@namespace => @namespace.Length > 0)
 			.Distinct(StringComparer.Ordinal)
 			.ToArray());
+
+	private static bool IsTrue(AnalyzerConfigOptions options, string property)
+		=> options.TryGetValue("build_property." + property, out string? value) &&
+		   string.Equals(value.Trim(), "true", StringComparison.OrdinalIgnoreCase);
+
+	/// <summary>
+	///     The <paramref name="mocks" /> without the adapters of the <paramref name="disabledFeatures" />.
+	/// </summary>
+	private static EquatableArray<MockClass> WithoutAdapters(EquatableArray<MockClass> mocks,
+		MockAdapterFeatures disabledFeatures)
+		=> disabledFeatures == MockAdapterFeatures.None
+			? mocks
+			: new EquatableArray<MockClass>(mocks.AsArray()
+				.Select(mock => (MockClass)mock.WithoutAdapters(disabledFeatures))
+				.ToArray());
 
 	/// <summary>
 	///     The entries of the ';'-separated list in the build <paramref name="property" />.
