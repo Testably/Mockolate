@@ -3,6 +3,7 @@ using System.Net.Http;
 using System.Threading;
 using Mockolate.Exceptions;
 using Mockolate.Setup;
+using Mockolate.TestHelpers;
 using Mockolate.Web;
 
 namespace Mockolate.Tests.Web;
@@ -122,5 +123,25 @@ public sealed partial class HttpClientTests
 		}
 
 		await That(Act).DoesNotThrow();
+	}
+
+	[Test]
+	public async Task TrackCallOrder_WithMockAsFirstConstructorArgument_ShouldOnlyTrackItWhenItIsAHandler()
+	{
+		IChocolateDispenser dispenser = IChocolateDispenser.CreateMock();
+		HttpClientWithDispenser httpClient = HttpClientWithDispenser.CreateMock([dispenser,]);
+		using IDisposable _ = dispenser.Mock.TrackCallOrder(IChocolateDispenser.CreateMock().Mock);
+
+		void Act()
+		{
+			httpClient.Mock.TrackCallOrder(IChocolateDispenser.CreateMock().Mock).Dispose();
+		}
+
+		await That(Act).DoesNotThrow();
+	}
+
+	public class HttpClientWithDispenser(IChocolateDispenser dispenser) : HttpClient
+	{
+		public IChocolateDispenser Dispenser { get; } = dispenser;
 	}
 }

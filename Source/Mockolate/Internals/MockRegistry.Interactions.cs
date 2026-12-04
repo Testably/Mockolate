@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Net.Http;
 using System.Reflection;
 using System.Runtime.ExceptionServices;
 using System.Threading;
@@ -103,13 +104,27 @@ public partial class MockRegistry
 	{
 		List<(string Name, MockInteractions Interactions)> mocks = [];
 		Add(mock.ToString(), Interactions);
+		AddHttpMessageHandler(mock);
 		Add(other.ToString(), other.MockRegistry.Interactions);
+		AddHttpMessageHandler(other);
 		foreach (IMock another in more)
 		{
 			Add(another.ToString(), another.MockRegistry.Interactions);
+			AddHttpMessageHandler(another);
 		}
 
 		return CallOrderTracker.Track(mocks);
+
+		// The HTTP verifications of an HttpClient mock read the calls of its HttpMessageHandler mock, which records them
+		// separately when it is a mock of a derived handler type.
+		void AddHttpMessageHandler(IMock tracked)
+		{
+			if (tracked is HttpClient && tracked.MockRegistry.ConstructorParameters is { Length: > 0, } constructorParameters &&
+			    constructorParameters[0] is HttpMessageHandler and IMock httpMessageHandlerMock)
+			{
+				Add(httpMessageHandlerMock.ToString(), httpMessageHandlerMock.MockRegistry.Interactions);
+			}
+		}
 
 		void Add(string name, IMockInteractions interactions)
 		{
