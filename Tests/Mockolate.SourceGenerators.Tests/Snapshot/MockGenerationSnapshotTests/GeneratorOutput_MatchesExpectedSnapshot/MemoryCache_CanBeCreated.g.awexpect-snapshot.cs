@@ -1362,18 +1362,26 @@ internal static partial class MockExtensionsForIMemoryCache
 	extension(global::Mockolate.MockBehavior behavior)
 	{
 		/// <summary>
-		///     Initializes mocks of type <typeparamref name="T" /> with the given <paramref name="setup" />.
+		///     Initializes mocks of <see cref="global::Microsoft.Extensions.Caching.Memory.IMemoryCache">IMemoryCache</see> with the given <paramref name="setup" />.
 		/// </summary>
 		/// <remarks>
-		///     The <paramref name="setup" /> is applied to the mock before the constructor is executed. Calling <c>Initialize</c> again overlays additional setups on top of any previously registered ones.
+		///     The <paramref name="setup" /> applies to the mocks whose setup surface it takes, i.e. to mocks of <see cref="global::Microsoft.Extensions.Caching.Memory.IMemoryCache">IMemoryCache</see> that are created with the returned behavior, also when a mock is extended with <c>Implementing</c>. It does not apply to mocks of types derived from <see cref="global::Microsoft.Extensions.Caching.Memory.IMemoryCache">IMemoryCache</see>, even when <typeparamref name="T" /> names such a type: the type of the <paramref name="setup" /> callback decides which mocks it applies to.<br />
+		///     The <paramref name="setup" /> runs before the setup passed to <c>CreateMock</c> or <c>Implementing</c>. For a class mock created with <c>CreateMock</c>, it runs before the constructor is executed; with <c>Implementing</c>, it runs after the constructor.<br />
+		///     Calling <c>Initialize</c> again for the same mocked type combines the setups: all of them run in the order they were registered, so for the same member a later setup wins. A behavior derived from this one does not change it or other behaviors derived from it.
 		/// </remarks>
-		/// <typeparam name="T">The mockable type derived from <see cref="global::Microsoft.Extensions.Caching.Memory.IMemoryCache">IMemoryCache</see> that this setup should apply to.</typeparam>
-		/// <param name="setup">Callback invoked when a new mock of <typeparamref name="T" /> is created.</param>
+		/// <typeparam name="T">A type assignable to <see cref="global::Microsoft.Extensions.Caching.Memory.IMemoryCache">IMemoryCache</see>. It only selects this overload; the setup applies to mocks of <see cref="global::Microsoft.Extensions.Caching.Memory.IMemoryCache">IMemoryCache</see>.</typeparam>
+		/// <param name="setup">Callback invoked when a new mock of <see cref="global::Microsoft.Extensions.Caching.Memory.IMemoryCache">IMemoryCache</see> is created.</param>
 		/// <returns>A new <see cref="global::Mockolate.MockBehavior">MockBehavior</see> with the registered initializer. The original instance is unchanged.</returns>
 		public global::Mockolate.MockBehavior Initialize<T>(global::System.Action<global::Mockolate.Mock.IMockSetupForIMemoryCache> setup)
 			where T : global::Microsoft.Extensions.Caching.Memory.IMemoryCache
 		{
 			var behaviorAccess = (global::Mockolate.IMockBehaviorAccess)behavior;
+			if (behaviorAccess.TryGet<global::System.Action<global::Mockolate.Mock.IMockSetupForIMemoryCache>>(out var previousSetup))
+			{
+				var nextSetup = setup;
+				setup = s => { previousSetup.Invoke(s); nextSetup.Invoke(s); };
+			}
+
 			return behaviorAccess.Set(setup);
 		}
 	}

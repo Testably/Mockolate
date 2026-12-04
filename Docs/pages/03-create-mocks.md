@@ -165,8 +165,29 @@ The flags can also be set with a `with` expression, e.g. `MockBehavior.Default w
 | `SkippingInteractionRecording()`      | off               | Interactions are not recorded. Setups, return values, callbacks and base class calls still work, but every verification throws a `MockException`. Useful in performance-sensitive scenarios. |
 | `SkippingAutoMocking()`               | off               | Members that return an interface return `null` instead of an auto-mock (see [Auto-mocking](#auto-mocking)).                                                                     |
 | `WithDefaultValueFor<T>(…)`           | sensible defaults | Customizes the default value for type `T` (see below).                                                                                                                          |
-| `Initialize<T>(…)`                    | -                 | Applies the given setups to every mock of type `T` created with this behavior.                                                                                                  |
+| `Initialize<T>(…)`                    | -                 | Applies the given setups to every mock of type `T` created with this behavior (see below).                                                                                      |
 | `UseConstructorParametersFor<T>(…)`   | -                 | Default constructor arguments for mocks of class `T`, used unless you pass explicit arguments to `CreateMock([…])`. The `Func<object?[]>` overload creates them anew for each mock. |
+
+### Initialize mocks of a type
+
+`Initialize<T>(…)` registers setups that apply to every mock of type `T` that is created with the behavior, also to [auto-mocks](#auto-mocking), to the mocked [constructor dependencies](#create-the-class-under-test-with-mocks) and when a mock is extended with `.Implementing<T>()`. Calling it again for the same type adds setups instead of replacing them:
+
+```csharp
+MockBehavior shared = MockBehavior.Default
+    .Initialize<IChocolateDispenser>(setup => setup[It.Is("Dark")].InitializeWith(5));
+MockBehavior behavior = shared
+    .Initialize<IChocolateDispenser>(setup => setup.TotalDispensed.InitializeWith(10));
+
+IChocolateDispenser dispenser = IChocolateDispenser.CreateMock(behavior,
+    setup => setup.Dispense(It.IsAny<string>(), It.IsAny<int>()).Returns(true));
+// dispenser["Dark"] == 5 and dispenser.TotalDispensed == 10
+```
+
+- The setups run in the order they were registered, before the setups that you pass to `CreateMock` or `Implementing`, so for the same member the later setup wins.
+- `shared` is unchanged: a behavior derived from it with `Initialize<T>(…)` affects neither `shared` nor other behaviors derived from it.
+- The setups apply to the mocks whose setup surface the callback takes, i.e. to mocks of the type whose setup interface it is (`IChocolateDispenser` for `Mock.IMockSetupForIChocolateDispenser`). Setups for a base class or base interface do not apply to mocks of a derived type. The type argument does not change this: with `IDerived : IBase`, `Initialize<IDerived>((Mock.IMockSetupForIBase setup) => …)` compiles, but its setups apply to mocks of `IBase` and not to mocks of `IDerived`.
+- The `HttpMessageHandler` that `HttpClient.CreateMock()` creates internally does not get the setups of `Initialize<HttpMessageHandler>(…)`; set it up through the `HttpClient` mock instead, or pass a handler mock created with the behavior, e.g. `HttpClient.CreateMock(HttpMessageHandler.CreateMock(behavior))`.
+- Delegate mocks have no `Initialize<T>(…)`; pass their setups to `CreateMock` instead.
 
 ### Default values
 

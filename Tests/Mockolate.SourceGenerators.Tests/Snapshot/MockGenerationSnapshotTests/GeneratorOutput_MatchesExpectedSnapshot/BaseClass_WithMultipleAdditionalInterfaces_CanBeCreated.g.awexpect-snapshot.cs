@@ -1130,18 +1130,26 @@ internal static partial class MockExtensionsForComprehensiveAbstractClass
 	extension(global::Mockolate.MockBehavior behavior)
 	{
 		/// <summary>
-		///     Initializes mocks of type <typeparamref name="T" /> with the given <paramref name="setup" />.
+		///     Initializes mocks of <see cref="global::Mockolate.Tests.GeneratorCoverage.ComprehensiveAbstractClass">ComprehensiveAbstractClass</see> with the given <paramref name="setup" />.
 		/// </summary>
 		/// <remarks>
-		///     The <paramref name="setup" /> is applied to the mock before the constructor is executed. Calling <c>Initialize</c> again overlays additional setups on top of any previously registered ones.
+		///     The <paramref name="setup" /> applies to the mocks whose setup surface it takes, i.e. to mocks of <see cref="global::Mockolate.Tests.GeneratorCoverage.ComprehensiveAbstractClass">ComprehensiveAbstractClass</see> that are created with the returned behavior, also when a mock is extended with <c>Implementing</c>. It does not apply to mocks of types derived from <see cref="global::Mockolate.Tests.GeneratorCoverage.ComprehensiveAbstractClass">ComprehensiveAbstractClass</see>, even when <typeparamref name="T" /> names such a type: the type of the <paramref name="setup" /> callback decides which mocks it applies to.<br />
+		///     The <paramref name="setup" /> runs before the setup passed to <c>CreateMock</c> or <c>Implementing</c>. For a class mock created with <c>CreateMock</c>, it runs before the constructor is executed; with <c>Implementing</c>, it runs after the constructor.<br />
+		///     Calling <c>Initialize</c> again for the same mocked type combines the setups: all of them run in the order they were registered, so for the same member a later setup wins. A behavior derived from this one does not change it or other behaviors derived from it.
 		/// </remarks>
-		/// <typeparam name="T">The mockable type derived from <see cref="global::Mockolate.Tests.GeneratorCoverage.ComprehensiveAbstractClass">ComprehensiveAbstractClass</see> that this setup should apply to.</typeparam>
-		/// <param name="setup">Callback invoked when a new mock of <typeparamref name="T" /> is created.</param>
+		/// <typeparam name="T">A type assignable to <see cref="global::Mockolate.Tests.GeneratorCoverage.ComprehensiveAbstractClass">ComprehensiveAbstractClass</see>. It only selects this overload; the setup applies to mocks of <see cref="global::Mockolate.Tests.GeneratorCoverage.ComprehensiveAbstractClass">ComprehensiveAbstractClass</see>.</typeparam>
+		/// <param name="setup">Callback invoked when a new mock of <see cref="global::Mockolate.Tests.GeneratorCoverage.ComprehensiveAbstractClass">ComprehensiveAbstractClass</see> is created.</param>
 		/// <returns>A new <see cref="global::Mockolate.MockBehavior">MockBehavior</see> with the registered initializer. The original instance is unchanged.</returns>
 		public global::Mockolate.MockBehavior Initialize<T>(global::System.Action<IMockSetupInitializationForComprehensiveAbstractClass> setup)
 			where T : global::Mockolate.Tests.GeneratorCoverage.ComprehensiveAbstractClass
 		{
 			var behaviorAccess = (global::Mockolate.IMockBehaviorAccess)behavior;
+			if (behaviorAccess.TryGet<global::System.Action<IMockSetupInitializationForComprehensiveAbstractClass>>(out var previousSetup))
+			{
+				var nextSetup = setup;
+				setup = s => { previousSetup.Invoke(s); nextSetup.Invoke(s); };
+			}
+
 			return behaviorAccess.Set(setup);
 		}
 	}
@@ -1751,7 +1759,7 @@ internal static partial class MockExtensionsForComprehensiveAbstractClass__IComb
 		///     The returned instance is a brand-new mock that shares the mock registry (recorded interactions, scenario state, setups) of this one. Cast it to <see cref="global::Mockolate.Tests.GeneratorCoverage.ICombinationMockA">ICombinationMockA</see> to exercise the extra surface or use <c>.Mock.As&lt;ICombinationMockA&gt;()</c> to reach the Setup/Verify surface of the additional interface.
 		/// </remarks>
 		/// <param name="sut">The mock instance to extend.</param>
-		/// <param name="setups">Optional setup callbacks registered on the additional interface before the mock is returned.</param>
+		/// <param name="setups">Optional setup callbacks registered on the additional interface before the mock is returned. They run after the setups registered for the additional interface with <c>MockBehavior.Initialize</c> on the behavior of this mock.</param>
 		/// <returns>A mock of the original type that additionally implements <see cref="global::Mockolate.Tests.GeneratorCoverage.ICombinationMockA">ICombinationMockA</see>.</returns>
 	public static global::Mockolate.Tests.GeneratorCoverage.ComprehensiveAbstractClass Implementing<TInterface>(this global::Mockolate.Tests.GeneratorCoverage.ComprehensiveAbstractClass sut, params global::System.Action<global::Mockolate.Mock.IMockSetupForICombinationMockA>[] setups)
 		where TInterface : global::Mockolate.Tests.GeneratorCoverage.ICombinationMockA
@@ -1791,26 +1799,13 @@ internal static partial class MockExtensionsForComprehensiveAbstractClass__IComb
 			throw new global::Mockolate.Exceptions.MockException($"Could not find any constructor for 'Mockolate.Tests.GeneratorCoverage.ComprehensiveAbstractClass' that matches the {mock.MockRegistry.ConstructorParameters.Length} given parameters ({string.Join(", ", mock.MockRegistry.ConstructorParameters)}).");
 		}
 		IMockBehaviorAccess mockBehaviorAccess = (global::Mockolate.IMockBehaviorAccess)mock.MockRegistry.Behavior;
-		if (mockBehaviorAccess.TryGet<global::System.Action<global::Mockolate.Mock.IMockSetupForICombinationMockA>[]?>(out var additionalSetups))
+		if (mockBehaviorAccess.TryGet<global::System.Action<global::Mockolate.Mock.IMockSetupForICombinationMockA>>(out var additionalSetup))
 		{
-			if (setups.Length > 0)
-			{
-				var concatenatedSetups = new global::System.Action<global::Mockolate.Mock.IMockSetupForICombinationMockA>[additionalSetups.Length + setups.Length];
-				additionalSetups.CopyTo(concatenatedSetups, 0);
-				setups.CopyTo(concatenatedSetups, additionalSetups.Length);
-				setups = concatenatedSetups;
-			}
-			else
-			{
-				setups = additionalSetups;
-			}
+			additionalSetup.Invoke(value);
 		}
-		if (setups.Length > 0)
+		foreach (var setup in setups)
 		{
-			foreach (var setup in setups)
-			{
-				setup.Invoke(value);
-			}
+			setup.Invoke(value);
 		}
 		return value;
 		static bool TryCast<TValue>(object?[] values, int index, global::Mockolate.MockBehavior behavior, out TValue result)
@@ -2556,7 +2551,7 @@ internal static partial class MockExtensionsForComprehensiveAbstractClass__IComb
 		///     The returned instance is a brand-new mock that shares the mock registry (recorded interactions, scenario state, setups) of this one. Cast it to <see cref="global::Mockolate.Tests.GeneratorCoverage.ICombinationMockB">ICombinationMockB</see> to exercise the extra surface or use <c>.Mock.As&lt;ICombinationMockB&gt;()</c> to reach the Setup/Verify surface of the additional interface.
 		/// </remarks>
 		/// <param name="sut">The mock instance to extend.</param>
-		/// <param name="setups">Optional setup callbacks registered on the additional interface before the mock is returned.</param>
+		/// <param name="setups">Optional setup callbacks registered on the additional interface before the mock is returned. They run after the setups registered for the additional interface with <c>MockBehavior.Initialize</c> on the behavior of this mock.</param>
 		/// <returns>A mock of the original type that additionally implements <see cref="global::Mockolate.Tests.GeneratorCoverage.ICombinationMockB">ICombinationMockB</see>.</returns>
 	public static global::Mockolate.Tests.GeneratorCoverage.ComprehensiveAbstractClass Implementing<TInterface>(this global::Mockolate.Tests.GeneratorCoverage.ComprehensiveAbstractClass sut, params global::System.Action<global::Mockolate.Mock.IMockSetupForICombinationMockB>[] setups)
 		where TInterface : global::Mockolate.Tests.GeneratorCoverage.ICombinationMockB
@@ -2596,26 +2591,13 @@ internal static partial class MockExtensionsForComprehensiveAbstractClass__IComb
 			throw new global::Mockolate.Exceptions.MockException($"Could not find any constructor for 'Mockolate.Tests.GeneratorCoverage.ComprehensiveAbstractClass' that matches the {mock.MockRegistry.ConstructorParameters.Length} given parameters ({string.Join(", ", mock.MockRegistry.ConstructorParameters)}).");
 		}
 		IMockBehaviorAccess mockBehaviorAccess = (global::Mockolate.IMockBehaviorAccess)mock.MockRegistry.Behavior;
-		if (mockBehaviorAccess.TryGet<global::System.Action<global::Mockolate.Mock.IMockSetupForICombinationMockB>[]?>(out var additionalSetups))
+		if (mockBehaviorAccess.TryGet<global::System.Action<global::Mockolate.Mock.IMockSetupForICombinationMockB>>(out var additionalSetup))
 		{
-			if (setups.Length > 0)
-			{
-				var concatenatedSetups = new global::System.Action<global::Mockolate.Mock.IMockSetupForICombinationMockB>[additionalSetups.Length + setups.Length];
-				additionalSetups.CopyTo(concatenatedSetups, 0);
-				setups.CopyTo(concatenatedSetups, additionalSetups.Length);
-				setups = concatenatedSetups;
-			}
-			else
-			{
-				setups = additionalSetups;
-			}
+			additionalSetup.Invoke(value);
 		}
-		if (setups.Length > 0)
+		foreach (var setup in setups)
 		{
-			foreach (var setup in setups)
-			{
-				setup.Invoke(value);
-			}
+			setup.Invoke(value);
 		}
 		return value;
 		static bool TryCast<TValue>(object?[] values, int index, global::Mockolate.MockBehavior behavior, out TValue result)
@@ -3265,18 +3247,26 @@ internal static partial class MockExtensionsForICombinationMockA
 	extension(global::Mockolate.MockBehavior behavior)
 	{
 		/// <summary>
-		///     Initializes mocks of type <typeparamref name="T" /> with the given <paramref name="setup" />.
+		///     Initializes mocks of <see cref="global::Mockolate.Tests.GeneratorCoverage.ICombinationMockA">ICombinationMockA</see> with the given <paramref name="setup" />.
 		/// </summary>
 		/// <remarks>
-		///     The <paramref name="setup" /> is applied to the mock before the constructor is executed. Calling <c>Initialize</c> again overlays additional setups on top of any previously registered ones.
+		///     The <paramref name="setup" /> applies to the mocks whose setup surface it takes, i.e. to mocks of <see cref="global::Mockolate.Tests.GeneratorCoverage.ICombinationMockA">ICombinationMockA</see> that are created with the returned behavior, also when a mock is extended with <c>Implementing</c>. It does not apply to mocks of types derived from <see cref="global::Mockolate.Tests.GeneratorCoverage.ICombinationMockA">ICombinationMockA</see>, even when <typeparamref name="T" /> names such a type: the type of the <paramref name="setup" /> callback decides which mocks it applies to.<br />
+		///     The <paramref name="setup" /> runs before the setup passed to <c>CreateMock</c> or <c>Implementing</c>. For a class mock created with <c>CreateMock</c>, it runs before the constructor is executed; with <c>Implementing</c>, it runs after the constructor.<br />
+		///     Calling <c>Initialize</c> again for the same mocked type combines the setups: all of them run in the order they were registered, so for the same member a later setup wins. A behavior derived from this one does not change it or other behaviors derived from it.
 		/// </remarks>
-		/// <typeparam name="T">The mockable type derived from <see cref="global::Mockolate.Tests.GeneratorCoverage.ICombinationMockA">ICombinationMockA</see> that this setup should apply to.</typeparam>
-		/// <param name="setup">Callback invoked when a new mock of <typeparamref name="T" /> is created.</param>
+		/// <typeparam name="T">A type assignable to <see cref="global::Mockolate.Tests.GeneratorCoverage.ICombinationMockA">ICombinationMockA</see>. It only selects this overload; the setup applies to mocks of <see cref="global::Mockolate.Tests.GeneratorCoverage.ICombinationMockA">ICombinationMockA</see>.</typeparam>
+		/// <param name="setup">Callback invoked when a new mock of <see cref="global::Mockolate.Tests.GeneratorCoverage.ICombinationMockA">ICombinationMockA</see> is created.</param>
 		/// <returns>A new <see cref="global::Mockolate.MockBehavior">MockBehavior</see> with the registered initializer. The original instance is unchanged.</returns>
 		public global::Mockolate.MockBehavior Initialize<T>(global::System.Action<global::Mockolate.Mock.IMockSetupForICombinationMockA> setup)
 			where T : global::Mockolate.Tests.GeneratorCoverage.ICombinationMockA
 		{
 			var behaviorAccess = (global::Mockolate.IMockBehaviorAccess)behavior;
+			if (behaviorAccess.TryGet<global::System.Action<global::Mockolate.Mock.IMockSetupForICombinationMockA>>(out var previousSetup))
+			{
+				var nextSetup = setup;
+				setup = s => { previousSetup.Invoke(s); nextSetup.Invoke(s); };
+			}
+
 			return behaviorAccess.Set(setup);
 		}
 	}
@@ -3903,18 +3893,26 @@ internal static partial class MockExtensionsForICombinationMockB
 	extension(global::Mockolate.MockBehavior behavior)
 	{
 		/// <summary>
-		///     Initializes mocks of type <typeparamref name="T" /> with the given <paramref name="setup" />.
+		///     Initializes mocks of <see cref="global::Mockolate.Tests.GeneratorCoverage.ICombinationMockB">ICombinationMockB</see> with the given <paramref name="setup" />.
 		/// </summary>
 		/// <remarks>
-		///     The <paramref name="setup" /> is applied to the mock before the constructor is executed. Calling <c>Initialize</c> again overlays additional setups on top of any previously registered ones.
+		///     The <paramref name="setup" /> applies to the mocks whose setup surface it takes, i.e. to mocks of <see cref="global::Mockolate.Tests.GeneratorCoverage.ICombinationMockB">ICombinationMockB</see> that are created with the returned behavior, also when a mock is extended with <c>Implementing</c>. It does not apply to mocks of types derived from <see cref="global::Mockolate.Tests.GeneratorCoverage.ICombinationMockB">ICombinationMockB</see>, even when <typeparamref name="T" /> names such a type: the type of the <paramref name="setup" /> callback decides which mocks it applies to.<br />
+		///     The <paramref name="setup" /> runs before the setup passed to <c>CreateMock</c> or <c>Implementing</c>. For a class mock created with <c>CreateMock</c>, it runs before the constructor is executed; with <c>Implementing</c>, it runs after the constructor.<br />
+		///     Calling <c>Initialize</c> again for the same mocked type combines the setups: all of them run in the order they were registered, so for the same member a later setup wins. A behavior derived from this one does not change it or other behaviors derived from it.
 		/// </remarks>
-		/// <typeparam name="T">The mockable type derived from <see cref="global::Mockolate.Tests.GeneratorCoverage.ICombinationMockB">ICombinationMockB</see> that this setup should apply to.</typeparam>
-		/// <param name="setup">Callback invoked when a new mock of <typeparamref name="T" /> is created.</param>
+		/// <typeparam name="T">A type assignable to <see cref="global::Mockolate.Tests.GeneratorCoverage.ICombinationMockB">ICombinationMockB</see>. It only selects this overload; the setup applies to mocks of <see cref="global::Mockolate.Tests.GeneratorCoverage.ICombinationMockB">ICombinationMockB</see>.</typeparam>
+		/// <param name="setup">Callback invoked when a new mock of <see cref="global::Mockolate.Tests.GeneratorCoverage.ICombinationMockB">ICombinationMockB</see> is created.</param>
 		/// <returns>A new <see cref="global::Mockolate.MockBehavior">MockBehavior</see> with the registered initializer. The original instance is unchanged.</returns>
 		public global::Mockolate.MockBehavior Initialize<T>(global::System.Action<global::Mockolate.Mock.IMockSetupForICombinationMockB> setup)
 			where T : global::Mockolate.Tests.GeneratorCoverage.ICombinationMockB
 		{
 			var behaviorAccess = (global::Mockolate.IMockBehaviorAccess)behavior;
+			if (behaviorAccess.TryGet<global::System.Action<global::Mockolate.Mock.IMockSetupForICombinationMockB>>(out var previousSetup))
+			{
+				var nextSetup = setup;
+				setup = s => { previousSetup.Invoke(s); nextSetup.Invoke(s); };
+			}
+
 			return behaviorAccess.Set(setup);
 		}
 	}
