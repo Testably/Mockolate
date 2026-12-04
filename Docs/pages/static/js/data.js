@@ -2310,6 +2310,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 11:35:23 2026 \u002B0100",
         "message": "fix: support methods with a parameter of a type parameter that allows ref structs (#1247)"
+      },
+      {
+        "sha": "a2767e7decf25264f7f017ed03d18dd04f60a618",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 12:52:57 2026 \u002B0100",
+        "message": "fix: support properties and indexers that return by reference (#1254)"
       }
     ],
     "labels": [
@@ -2697,7 +2703,8 @@ window.BENCHMARK_DATA = {
       "9b6fa88d",
       "2014795b",
       "bc8c7063",
-      "0629bcf0"
+      "0629bcf0",
+      "a2767e7d"
     ],
     "datasets": [
       {
@@ -3088,7 +3095,8 @@ window.BENCHMARK_DATA = {
           194.68364570822035,
           191.6306269645691,
           165.40101303373064,
-          156.18002258936565
+          156.18002258936565,
+          166.28609619140624
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3417,6 +3425,7 @@ window.BENCHMARK_DATA = {
           800,
           800,
           800,
+          808,
           808,
           808,
           808,
@@ -3883,7 +3892,8 @@ window.BENCHMARK_DATA = {
           77476.75690104166,
           36441.456306966145,
           61796.49921061198,
-          62080.49035644531
+          62080.49035644531,
+          61298.894740513395
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4279,7 +4289,8 @@ window.BENCHMARK_DATA = {
           9056,
           9046,
           9056,
-          9135
+          9135,
+          9056
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4678,7 +4689,8 @@ window.BENCHMARK_DATA = {
           4155.671053568522,
           3215.326067606608,
           3527.0878358568466,
-          3593.7359120686847
+          3593.7359120686847,
+          3522.915406363351
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -4839,6 +4851,7 @@ window.BENCHMARK_DATA = {
           7896,
           7896,
           7896,
+          7864,
           7864,
           7864,
           7864,
@@ -5473,7 +5486,8 @@ window.BENCHMARK_DATA = {
           4000.8492685953775,
           2978.6794830322265,
           3468.12863667806,
-          3564.5621729532877
+          3564.5621729532877,
+          3553.2755233764647
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -5868,6 +5882,7 @@ window.BENCHMARK_DATA = {
           6924,
           6930,
           6924,
+          6930,
           6930,
           6930
         ],
@@ -6268,7 +6283,8 @@ window.BENCHMARK_DATA = {
           195.63342292492206,
           208.85444281651422,
           160.22748472009386,
-          164.66160645484925
+          164.66160645484925,
+          160.06566689809162
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -6434,6 +6450,7 @@ window.BENCHMARK_DATA = {
           736,
           736,
           736,
+          616,
           616,
           616,
           616,
@@ -7063,7 +7080,8 @@ window.BENCHMARK_DATA = {
           245.49135128657022,
           252.00704216957092,
           211.76225840250652,
-          202.3263795216878
+          202.3263795216878,
+          204.68446604410806
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -7437,6 +7455,7 @@ window.BENCHMARK_DATA = {
           1352,
           1352,
           1352,
+          1064,
           1064,
           1064,
           1064,
@@ -9783,6 +9802,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 11:35:23 2026 \u002B0100",
         "message": "fix: support methods with a parameter of a type parameter that allows ref structs (#1247)"
+      },
+      {
+        "sha": "a2767e7decf25264f7f017ed03d18dd04f60a618",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 12:52:57 2026 \u002B0100",
+        "message": "fix: support properties and indexers that return by reference (#1254)"
       }
     ],
     "labels": [
@@ -10170,7 +10195,8 @@ window.BENCHMARK_DATA = {
       "9b6fa88d",
       "2014795b",
       "bc8c7063",
-      "0629bcf0"
+      "0629bcf0",
+      "a2767e7d"
     ],
     "datasets": [
       {
@@ -10561,7 +10587,8 @@ window.BENCHMARK_DATA = {
           97.70487555662791,
           126.2210752328237,
           131.42073591550192,
-          118.22818662439074
+          118.22818662439074,
+          139.07303718158178
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -10890,6 +10917,7 @@ window.BENCHMARK_DATA = {
           712,
           712,
           712,
+          720,
           720,
           720,
           720,
@@ -11356,7 +11384,8 @@ window.BENCHMARK_DATA = {
           7291.8613381019,
           10792.688444010417,
           10768.838505336216,
-          9612.88527738131
+          9612.88527738131,
+          11812.839900716146
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -11750,6 +11779,7 @@ window.BENCHMARK_DATA = {
           12760,
           12761,
           12760,
+          12761,
           12761,
           12761,
           12761
@@ -12151,7 +12181,8 @@ window.BENCHMARK_DATA = {
           2940.5195268484263,
           4392.302890014648,
           4408.944544474284,
-          3786.81997856727
+          3786.81997856727,
+          4543.195830281576
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -12312,6 +12343,7 @@ window.BENCHMARK_DATA = {
           9264,
           9264,
           9264,
+          9192,
           9192,
           9192,
           9192,
@@ -12946,7 +12978,8 @@ window.BENCHMARK_DATA = {
           111494.46126883371,
           196026.4214355469,
           198224.2247233073,
-          105775.05016276041
+          105775.05016276041,
+          222653.24581473213
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -13342,7 +13375,8 @@ window.BENCHMARK_DATA = {
           15619,
           15618,
           15618,
-          15579
+          15579,
+          15618
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -13741,7 +13775,8 @@ window.BENCHMARK_DATA = {
           112.4560260295868,
           145.290953874588,
           151.76515754063925,
-          150.78564393520355
+          150.78564393520355,
+          163.85711913842422
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -13882,6 +13917,7 @@ window.BENCHMARK_DATA = {
           7352,
           7352,
           7352,
+          512,
           512,
           512,
           512,
@@ -14536,7 +14572,8 @@ window.BENCHMARK_DATA = {
           105.56821598325458,
           133.6602050304413,
           123.68475442666274,
-          146.9706396261851
+          146.9706396261851,
+          137.62748010953268
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -14670,6 +14707,7 @@ window.BENCHMARK_DATA = {
           1376,
           1376,
           1376,
+          1392,
           1392,
           1392,
           1392,
@@ -17256,6 +17294,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 11:35:23 2026 \u002B0100",
         "message": "fix: support methods with a parameter of a type parameter that allows ref structs (#1247)"
+      },
+      {
+        "sha": "a2767e7decf25264f7f017ed03d18dd04f60a618",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 12:52:57 2026 \u002B0100",
+        "message": "fix: support properties and indexers that return by reference (#1254)"
       }
     ],
     "labels": [
@@ -17643,7 +17687,8 @@ window.BENCHMARK_DATA = {
       "9b6fa88d",
       "2014795b",
       "bc8c7063",
-      "0629bcf0"
+      "0629bcf0",
+      "a2767e7d"
     ],
     "datasets": [
       {
@@ -18034,7 +18079,8 @@ window.BENCHMARK_DATA = {
           545.2439318021138,
           469.0522050221761,
           496.8487739562988,
-          395.9839923722403
+          395.9839923722403,
+          300.15281340281166
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -18363,6 +18409,7 @@ window.BENCHMARK_DATA = {
           1824,
           1824,
           1840,
+          1848,
           1848,
           1848,
           1848,
@@ -18829,7 +18876,8 @@ window.BENCHMARK_DATA = {
           536537.7043619792,
           527547.2583984375,
           531150.5972005208,
-          406278.084891183
+          406278.084891183,
+          155858.59089006696
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -19225,7 +19273,8 @@ window.BENCHMARK_DATA = {
           39026,
           38635,
           38571,
-          38651
+          38651,
+          38598
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -19624,7 +19673,8 @@ window.BENCHMARK_DATA = {
           216605.4753092448,
           207280.1923452524,
           216214.4928548177,
-          115168.05968424478
+          115168.05968424478,
+          42841.57752685547
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -20020,7 +20070,8 @@ window.BENCHMARK_DATA = {
           28100,
           28100,
           28156,
-          28102
+          28102,
+          28161
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -20419,7 +20470,8 @@ window.BENCHMARK_DATA = {
           251536.68193359376,
           241214.03470052083,
           245055.0405924479,
-          145466.78683035713
+          145466.78683035713,
+          53347.78989955357
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -20815,7 +20867,8 @@ window.BENCHMARK_DATA = {
           30259,
           30259,
           30259,
-          30273
+          30273,
+          30272
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -21214,7 +21267,8 @@ window.BENCHMARK_DATA = {
           365.66231597264607,
           320.5434599876404,
           329.6390428543091,
-          288.6706223147256
+          288.6706223147256,
+          216.79239163398742
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -21610,6 +21664,7 @@ window.BENCHMARK_DATA = {
           1216,
           1216,
           1216,
+          1216,
           1216
         ],
         "borderColor": "#E84393",
@@ -21805,7 +21860,8 @@ window.BENCHMARK_DATA = {
           568.6912364959717,
           541.9911559422811,
           538.2322520256042,
-          420.0867116610209
+          420.0867116610209,
+          341.66657423973083
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -21975,6 +22031,7 @@ window.BENCHMARK_DATA = {
           2208,
           2208,
           2208,
+          1744,
           1744,
           1744,
           1744,
@@ -24321,6 +24378,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 11:35:23 2026 \u002B0100",
         "message": "fix: support methods with a parameter of a type parameter that allows ref structs (#1247)"
+      },
+      {
+        "sha": "a2767e7decf25264f7f017ed03d18dd04f60a618",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 12:52:57 2026 \u002B0100",
+        "message": "fix: support properties and indexers that return by reference (#1254)"
       }
     ],
     "labels": [
@@ -24708,7 +24771,8 @@ window.BENCHMARK_DATA = {
       "9b6fa88d",
       "2014795b",
       "bc8c7063",
-      "0629bcf0"
+      "0629bcf0",
+      "a2767e7d"
     ],
     "datasets": [
       {
@@ -25099,7 +25163,8 @@ window.BENCHMARK_DATA = {
           1338.0557983105,
           1228.402597173055,
           1317.0653909955706,
-          1025.2236310518706
+          1025.2236310518706,
+          895.9455543926784
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -25428,6 +25493,7 @@ window.BENCHMARK_DATA = {
           2760,
           2760,
           2776,
+          2784,
           2784,
           2784,
           2784,
@@ -25894,7 +25960,8 @@ window.BENCHMARK_DATA = {
           548874.658984375,
           535410.2867838541,
           546145.3718449519,
-          419038.5264047476
+          419038.5264047476,
+          166861.42838541666
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -26290,7 +26357,8 @@ window.BENCHMARK_DATA = {
           48598,
           48206,
           48142,
-          48239
+          48239,
+          48200
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -26689,7 +26757,8 @@ window.BENCHMARK_DATA = {
           235751.8196672712,
           227499.30824631912,
           232559.18275960287,
-          130832.40104792669
+          130832.40104792669,
+          52163.88922932943
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -27085,7 +27154,8 @@ window.BENCHMARK_DATA = {
           41215,
           41215,
           41271,
-          41215
+          41215,
+          41269
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -27484,7 +27554,8 @@ window.BENCHMARK_DATA = {
           269601.35281808034,
           263128.82294921874,
           266422.42525809153,
-          162797.24765625
+          162797.24765625,
+          70041.72128092448
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -27880,7 +27951,8 @@ window.BENCHMARK_DATA = {
           49926,
           49926,
           49926,
-          49930
+          49930,
+          49924
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -28279,7 +28351,8 @@ window.BENCHMARK_DATA = {
           861.0341515223186,
           774.5621340091412,
           832.1483536402385,
-          672.9868187586467
+          672.9868187586467,
+          505.53562854131064
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -28675,6 +28748,7 @@ window.BENCHMARK_DATA = {
           2296,
           2296,
           2296,
+          2296,
           2296
         ],
         "borderColor": "#E84393",
@@ -28870,7 +28944,8 @@ window.BENCHMARK_DATA = {
           2443.7688077290854,
           2530.6749468485514,
           2425.1257870992026,
-          2022.5418078104656
+          2022.5418078104656,
+          1583.398320198059
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -29040,6 +29115,7 @@ window.BENCHMARK_DATA = {
           5248,
           5248,
           5248,
+          4808,
           4808,
           4808,
           4808,
@@ -31386,6 +31462,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 11:35:23 2026 \u002B0100",
         "message": "fix: support methods with a parameter of a type parameter that allows ref structs (#1247)"
+      },
+      {
+        "sha": "a2767e7decf25264f7f017ed03d18dd04f60a618",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 12:52:57 2026 \u002B0100",
+        "message": "fix: support properties and indexers that return by reference (#1254)"
       }
     ],
     "labels": [
@@ -31773,7 +31855,8 @@ window.BENCHMARK_DATA = {
       "9b6fa88d",
       "2014795b",
       "bc8c7063",
-      "0629bcf0"
+      "0629bcf0",
+      "a2767e7d"
     ],
     "datasets": [
       {
@@ -32164,7 +32247,8 @@ window.BENCHMARK_DATA = {
           111.85219487349192,
           120.37078874905905,
           109.55766522032874,
-          133.33113816579183
+          133.33113816579183,
+          153.14850843747456
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -32493,6 +32577,7 @@ window.BENCHMARK_DATA = {
           592,
           592,
           592,
+          600,
           600,
           600,
           600,
@@ -32959,7 +33044,8 @@ window.BENCHMARK_DATA = {
           3484.3175394694013,
           3147.113034761869,
           3467.9931117466517,
-          4599.856358119419
+          4599.856358119419,
+          4930.810762677874
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -33320,6 +33406,7 @@ window.BENCHMARK_DATA = {
           6552,
           6552,
           6840,
+          6552,
           6552,
           6552,
           6552,
@@ -33754,7 +33841,8 @@ window.BENCHMARK_DATA = {
           4480.55562693278,
           4265.644904581705,
           4265.226369222005,
-          5707.834047589983
+          5707.834047589983,
+          6350.872589619955
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -34044,6 +34132,7 @@ window.BENCHMARK_DATA = {
           9320,
           9320,
           9320,
+          9816,
           9816,
           9816,
           9816,
@@ -34549,7 +34638,8 @@ window.BENCHMARK_DATA = {
           3521.258124542236,
           2760.7013969421387,
           3410.7229537963867,
-          4538.631290181478
+          4538.631290181478,
+          4879.717654418945
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -34944,6 +35034,7 @@ window.BENCHMARK_DATA = {
           7517,
           7517,
           7509,
+          7517,
           7517,
           7517
         ],
@@ -35344,7 +35435,8 @@ window.BENCHMARK_DATA = {
           158.98779624303182,
           155.32764783272376,
           150.01826801666846,
-          179.1967269863401
+          179.1967269863401,
+          200.90406611987524
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -35634,6 +35726,7 @@ window.BENCHMARK_DATA = {
           728,
           728,
           728,
+          808,
           808,
           808,
           808,
@@ -36139,7 +36232,8 @@ window.BENCHMARK_DATA = {
           206.77427767004286,
           226.14513540267944,
           200.97903170585633,
-          250.86897107533045
+          250.86897107533045,
+          281.5206238542284
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -36513,6 +36607,7 @@ window.BENCHMARK_DATA = {
           1424,
           1424,
           1424,
+          1088,
           1088,
           1088,
           1088,
@@ -38859,6 +38954,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 11:35:23 2026 \u002B0100",
         "message": "fix: support methods with a parameter of a type parameter that allows ref structs (#1247)"
+      },
+      {
+        "sha": "a2767e7decf25264f7f017ed03d18dd04f60a618",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 12:52:57 2026 \u002B0100",
+        "message": "fix: support properties and indexers that return by reference (#1254)"
       }
     ],
     "labels": [
@@ -39246,7 +39347,8 @@ window.BENCHMARK_DATA = {
       "9b6fa88d",
       "2014795b",
       "bc8c7063",
-      "0629bcf0"
+      "0629bcf0",
+      "a2767e7d"
     ],
     "datasets": [
       {
@@ -39637,7 +39739,8 @@ window.BENCHMARK_DATA = {
           291.3025113105774,
           305.3012104034424,
           275.13890405801624,
-          362.09274559021
+          362.09274559021,
+          404.8597383181254
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -39966,6 +40069,7 @@ window.BENCHMARK_DATA = {
           1096,
           1096,
           1096,
+          1104,
           1104,
           1104,
           1104,
@@ -40432,7 +40536,8 @@ window.BENCHMARK_DATA = {
           5173.915769958496,
           4792.750837198893,
           4876.3922780354815,
-          6438.7408645629885
+          6438.7408645629885,
+          7050.466579182943
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -40793,6 +40898,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10824,
+          10536,
           10536,
           10536,
           10536,
@@ -41227,7 +41333,8 @@ window.BENCHMARK_DATA = {
           6703.924858093262,
           6139.79423421224,
           6412.798038228353,
-          8579.90385546003
+          8579.90385546003,
+          9151.882071940105
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -41623,6 +41730,7 @@ window.BENCHMARK_DATA = {
           12840,
           12840,
           12840,
+          12841,
           12841
         ],
         "borderColor": "#5E2750",
@@ -42022,7 +42130,8 @@ window.BENCHMARK_DATA = {
           6073.086735026041,
           5392.322564806257,
           5865.661572592599,
-          8258.745688883464
+          8258.745688883464,
+          8783.615391322544
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -42417,6 +42526,7 @@ window.BENCHMARK_DATA = {
           15754,
           15754,
           15748,
+          15754,
           15754,
           15754
         ],
@@ -42817,7 +42927,8 @@ window.BENCHMARK_DATA = {
           314.6899737040202,
           321.54833285013837,
           300.02200101216636,
-          378.02190106255665
+          378.02190106255665,
+          413.97982001304626
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -43107,6 +43218,7 @@ window.BENCHMARK_DATA = {
           1088,
           1088,
           1088,
+          1168,
           1168,
           1168,
           1168,
@@ -43612,7 +43724,8 @@ window.BENCHMARK_DATA = {
           934.4590337117513,
           1048.9662773425762,
           902.9393878936768,
-          1127.5781600952148
+          1127.5781600952148,
+          1218.5677918752035
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -43986,6 +44099,7 @@ window.BENCHMARK_DATA = {
           3288,
           3288,
           3288,
+          2952,
           2952,
           2952,
           2952,
@@ -46332,6 +46446,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 11:35:23 2026 \u002B0100",
         "message": "fix: support methods with a parameter of a type parameter that allows ref structs (#1247)"
+      },
+      {
+        "sha": "a2767e7decf25264f7f017ed03d18dd04f60a618",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 12:52:57 2026 \u002B0100",
+        "message": "fix: support properties and indexers that return by reference (#1254)"
       }
     ],
     "labels": [
@@ -46719,7 +46839,8 @@ window.BENCHMARK_DATA = {
       "9b6fa88d",
       "2014795b",
       "bc8c7063",
-      "0629bcf0"
+      "0629bcf0",
+      "a2767e7d"
     ],
     "datasets": [
       {
@@ -47110,7 +47231,8 @@ window.BENCHMARK_DATA = {
           268.87356662750244,
           190.07257774897985,
           168.65367475577764,
-          161.03720105611362
+          161.03720105611362,
+          329.75874077479045
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -47439,6 +47561,7 @@ window.BENCHMARK_DATA = {
           920,
           920,
           920,
+          928,
           928,
           928,
           928,
@@ -47905,7 +48028,8 @@ window.BENCHMARK_DATA = {
           10895.403423602764,
           7506.918575032552,
           5783.057079608624,
-          5220.138752528599
+          5220.138752528599,
+          8950.448958333332
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -48301,7 +48425,8 @@ window.BENCHMARK_DATA = {
           10569,
           10568,
           10568,
-          10568
+          10568,
+          10569
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -48700,7 +48825,8 @@ window.BENCHMARK_DATA = {
           7887.760194905599,
           5334.62157029372,
           4272.224630737304,
-          3689.747662353516
+          3689.747662353516,
+          6662.876625061035
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -49074,6 +49200,7 @@ window.BENCHMARK_DATA = {
           11664,
           11664,
           11664,
+          11688,
           11688,
           11688,
           11688,
@@ -49495,7 +49622,8 @@ window.BENCHMARK_DATA = {
           8521.257494099935,
           5338.161158970424,
           4370.155108642578,
-          3828.9611821492513
+          3828.9611821492513,
+          6099.863790239607
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -49891,7 +50019,8 @@ window.BENCHMARK_DATA = {
           11196,
           11196,
           11196,
-          11196
+          11196,
+          11191
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -50290,7 +50419,8 @@ window.BENCHMARK_DATA = {
           162.575592313494,
           132.67181046192462,
           134.44954449335734,
-          104.94489164535815
+          104.94489164535815,
+          216.7083568572998
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -50456,6 +50586,7 @@ window.BENCHMARK_DATA = {
           616,
           616,
           616,
+          672,
           672,
           672,
           672,
@@ -51085,7 +51216,8 @@ window.BENCHMARK_DATA = {
           264.40514984130857,
           203.53974545796711,
           174.60491689046225,
-          159.97106517155964
+          159.97106517155964,
+          336.80148392457227
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -51459,6 +51591,7 @@ window.BENCHMARK_DATA = {
           1464,
           1464,
           1464,
+          1096,
           1096,
           1096,
           1096,
@@ -53805,6 +53938,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 11:35:23 2026 \u002B0100",
         "message": "fix: support methods with a parameter of a type parameter that allows ref structs (#1247)"
+      },
+      {
+        "sha": "a2767e7decf25264f7f017ed03d18dd04f60a618",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 12:52:57 2026 \u002B0100",
+        "message": "fix: support properties and indexers that return by reference (#1254)"
       }
     ],
     "labels": [
@@ -54192,7 +54331,8 @@ window.BENCHMARK_DATA = {
       "9b6fa88d",
       "2014795b",
       "bc8c7063",
-      "0629bcf0"
+      "0629bcf0",
+      "a2767e7d"
     ],
     "datasets": [
       {
@@ -54583,7 +54723,8 @@ window.BENCHMARK_DATA = {
           664.8125012079875,
           481.121752166748,
           460.90312779744465,
-          415.480574464798
+          415.480574464798,
+          771.2858016150338
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -54912,6 +55053,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1792,
           1792,
           1792,
           1792,
@@ -55378,7 +55520,8 @@ window.BENCHMARK_DATA = {
           18124.170564778648,
           12311.494054521832,
           8591.784429277692,
-          8956.885563441685
+          8956.885563441685,
+          15035.706465584892
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -55774,7 +55917,8 @@ window.BENCHMARK_DATA = {
           18505,
           18505,
           18505,
-          18505
+          18505,
+          18504
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -56173,7 +56317,8 @@ window.BENCHMARK_DATA = {
           17783.052163696288,
           12340.038688151042,
           8660.112918308803,
-          8745.917942927434
+          8745.917942927434,
+          15981.970351155598
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -56569,7 +56714,8 @@ window.BENCHMARK_DATA = {
           21553,
           21553,
           21553,
-          21553
+          21553,
+          21552
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -56968,7 +57114,8 @@ window.BENCHMARK_DATA = {
           19140.90913289388,
           13100.409719848632,
           10256.656874593098,
-          9571.065792628697
+          9571.065792628697,
+          16393.227157592773
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -57355,6 +57502,7 @@ window.BENCHMARK_DATA = {
           30780,
           30785,
           30780,
+          30785,
           30785,
           30785,
           30785,
@@ -57763,7 +57911,8 @@ window.BENCHMARK_DATA = {
           333.2442497525896,
           256.3968233426412,
           270.55438397725425,
-          273.0075022061666
+          273.0075022061666,
+          452.67960476875305
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -57929,6 +58078,7 @@ window.BENCHMARK_DATA = {
           904,
           904,
           904,
+          960,
           960,
           960,
           960,
@@ -58558,7 +58708,8 @@ window.BENCHMARK_DATA = {
           1388.963922909328,
           1018.9916676112583,
           889.7201520479642,
-          889.6017151560102
+          889.6017151560102,
+          1541.2009605994592
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -58932,6 +59083,7 @@ window.BENCHMARK_DATA = {
           3600,
           3600,
           3600,
+          3280,
           3280,
           3280,
           3280,
@@ -61278,6 +61430,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 11:35:23 2026 \u002B0100",
         "message": "fix: support methods with a parameter of a type parameter that allows ref structs (#1247)"
+      },
+      {
+        "sha": "a2767e7decf25264f7f017ed03d18dd04f60a618",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 12:52:57 2026 \u002B0100",
+        "message": "fix: support properties and indexers that return by reference (#1254)"
       }
     ],
     "labels": [
@@ -61665,7 +61823,8 @@ window.BENCHMARK_DATA = {
       "9b6fa88d",
       "2014795b",
       "bc8c7063",
-      "0629bcf0"
+      "0629bcf0",
+      "a2767e7d"
     ],
     "datasets": [
       {
@@ -62056,7 +62215,8 @@ window.BENCHMARK_DATA = {
           17.177889879544576,
           17.00397307475408,
           23.002279537916184,
-          17.49787175311492
+          17.49787175311492,
+          15.48997817436854
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -62286,6 +62446,7 @@ window.BENCHMARK_DATA = {
           160,
           160,
           160,
+          136,
           136,
           136,
           136,
@@ -62851,7 +63012,8 @@ window.BENCHMARK_DATA = {
           90.8813933690389,
           88.55425766309102,
           118.62194910049439,
-          96.8974403483527
+          96.8974403483527,
+          85.43850888524737
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -63017,6 +63179,7 @@ window.BENCHMARK_DATA = {
           576,
           576,
           576,
+          504,
           504,
           504,
           504,
@@ -63646,7 +63809,8 @@ window.BENCHMARK_DATA = {
           29.60713673554934,
           26.994661854846136,
           37.77000994284948,
-          28.512515548865
+          28.512515548865,
+          23.97038537689618
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -63780,6 +63944,7 @@ window.BENCHMARK_DATA = {
           200,
           200,
           200,
+          216,
           216,
           216,
           216,
@@ -64441,7 +64606,8 @@ window.BENCHMARK_DATA = {
           1416.0036393574305,
           1301.9477160135905,
           1328.3809520721436,
-          1284.3332959583827
+          1284.3332959583827,
+          853.0019606908162
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -64602,6 +64768,7 @@ window.BENCHMARK_DATA = {
           2096,
           2096,
           2096,
+          2088,
           2088,
           2088,
           2088,
@@ -65236,7 +65403,8 @@ window.BENCHMARK_DATA = {
           1987.727677408854,
           1824.675980504354,
           1961.654936472575,
-          1777.1464864730835
+          1777.1464864730835,
+          1238.4377183278402
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -65397,6 +65565,7 @@ window.BENCHMARK_DATA = {
           5048,
           5048,
           5048,
+          5032,
           5032,
           5032,
           5032,
@@ -66031,7 +66200,8 @@ window.BENCHMARK_DATA = {
           1653.6290307362874,
           1554.9257583618164,
           1668.2590136210124,
-          1548.3154288700648
+          1548.3154288700648,
+          1025.235752105713
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -66427,7 +66597,8 @@ window.BENCHMARK_DATA = {
           2755,
           2755,
           2764,
-          2755
+          2755,
+          2751
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -67653,6 +67824,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 11:35:23 2026 \u002B0100",
         "message": "fix: support methods with a parameter of a type parameter that allows ref structs (#1247)"
+      },
+      {
+        "sha": "a2767e7decf25264f7f017ed03d18dd04f60a618",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 12:52:57 2026 \u002B0100",
+        "message": "fix: support properties and indexers that return by reference (#1254)"
       }
     ],
     "labels": [
@@ -67857,7 +68034,8 @@ window.BENCHMARK_DATA = {
       "9b6fa88d",
       "2014795b",
       "bc8c7063",
-      "0629bcf0"
+      "0629bcf0",
+      "a2767e7d"
     ],
     "datasets": [
       {
@@ -68065,7 +68243,8 @@ window.BENCHMARK_DATA = {
           2220.6796691894533,
           2167.6291558401927,
           2249.0898259480796,
-          1704.2461743672688
+          1704.2461743672688,
+          2190.809040949895
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -68211,6 +68390,7 @@ window.BENCHMARK_DATA = {
           5264,
           5264,
           5264,
+          5296,
           5296,
           5296,
           5296,
@@ -68494,7 +68674,8 @@ window.BENCHMARK_DATA = {
           2339.2042215787446,
           2470.104151044573,
           2496.06872013637,
-          1966.0678057352702
+          1966.0678057352702,
+          2462.5248398414024
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -68707,6 +68888,7 @@ window.BENCHMARK_DATA = {
           7385,
           7384,
           7385,
+          7384,
           7384
         ],
         "borderColor": "#E84393",
@@ -68923,7 +69105,8 @@ window.BENCHMARK_DATA = {
           4253.39560347337,
           4208.070593697684,
           4283.181400044759,
-          3282.2036794026694
+          3282.2036794026694,
+          4165.225599016462
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -69114,6 +69297,7 @@ window.BENCHMARK_DATA = {
           10920,
           10920,
           10920,
+          9864,
           9864,
           9864,
           9864,
@@ -69352,7 +69536,8 @@ window.BENCHMARK_DATA = {
           1407127.0938802084,
           1045377.841936384,
           1413504.209735577,
-          812933.246233259
+          812933.246233259,
+          1078506.9659598214
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -69565,7 +69750,8 @@ window.BENCHMARK_DATA = {
           92333,
           92019,
           92009,
-          92115
+          92115,
+          92259
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -69781,7 +69967,8 @@ window.BENCHMARK_DATA = {
           310724.8504557292,
           338304.1759207589,
           312606.67819010414,
-          257502.65897042412
+          257502.65897042412,
+          341696.5349684495
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -69994,6 +70181,7 @@ window.BENCHMARK_DATA = {
           54382,
           54356,
           54998,
+          54356,
           54356
         ],
         "borderColor": "#5E2750",
@@ -70210,7 +70398,8 @@ window.BENCHMARK_DATA = {
           351600.21051897324,
           378262.61103515624,
           358391.3638997396,
-          290737.22701822914
+          290737.22701822914,
+          382588.95546875
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -70423,7 +70612,8 @@ window.BENCHMARK_DATA = {
           65398,
           65389,
           65479,
-          65589
+          65589,
+          65548
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -71535,6 +71725,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 11:35:23 2026 \u002B0100",
         "message": "fix: support methods with a parameter of a type parameter that allows ref structs (#1247)"
+      },
+      {
+        "sha": "a2767e7decf25264f7f017ed03d18dd04f60a618",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 12:52:57 2026 \u002B0100",
+        "message": "fix: support properties and indexers that return by reference (#1254)"
       }
     ],
     "labels": [
@@ -71720,7 +71916,8 @@ window.BENCHMARK_DATA = {
       "9b6fa88d",
       "2014795b",
       "bc8c7063",
-      "0629bcf0"
+      "0629bcf0",
+      "a2767e7d"
     ],
     "datasets": [
       {
@@ -71909,7 +72106,8 @@ window.BENCHMARK_DATA = {
           20366.477868652342,
           21665.662514822823,
           20449.77764892578,
-          25306.402482096353
+          25306.402482096353,
+          28613.180923461914
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -72036,6 +72234,7 @@ window.BENCHMARK_DATA = {
           56536,
           56536,
           56536,
+          56544,
           56544,
           56544,
           56544,
@@ -72300,7 +72499,8 @@ window.BENCHMARK_DATA = {
           18082.000201416016,
           18201.321134440102,
           18090.725356038412,
-          22271.616621907553
+          22271.616621907553,
+          23682.17286376953
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -72388,6 +72588,7 @@ window.BENCHMARK_DATA = {
           40688,
           40688,
           40688,
+          40768,
           40768,
           40768,
           40768,
@@ -72691,7 +72892,8 @@ window.BENCHMARK_DATA = {
           69064.17609514509,
           82694.79834798178,
           66907.01432291667,
-          81809.22985026041
+          81809.22985026041,
+          88618.98539225261
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -72879,6 +73081,7 @@ window.BENCHMARK_DATA = {
           158241,
           158241,
           158240,
+          158241,
           158241,
           158241,
           158241,
@@ -73082,7 +73285,8 @@ window.BENCHMARK_DATA = {
           155055.0887451172,
           148991.62241908483,
           149949.42991536457,
-          184044.8964669364
+          184044.8964669364,
+          210811.21811523437
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -73275,6 +73479,7 @@ window.BENCHMARK_DATA = {
           423562,
           423563,
           423539,
+          423564,
           423564,
           423564
         ],
@@ -73473,7 +73678,8 @@ window.BENCHMARK_DATA = {
           221396.39680989584,
           183973.08208007814,
           229167.47972005207,
-          261736.0053548177
+          261736.0053548177,
+          289353.2100655692
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -73667,6 +73873,7 @@ window.BENCHMARK_DATA = {
           378535,
           378514,
           378535,
+          378537,
           378537
         ],
         "borderColor": "#5E2750",
@@ -73864,7 +74071,8 @@ window.BENCHMARK_DATA = {
           311582.66585286456,
           282368.47294921876,
           291036.5392503005,
-          390850.77216796874
+          390850.77216796874,
+          419621.3428710938
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -74058,6 +74266,7 @@ window.BENCHMARK_DATA = {
           943722,
           943882,
           943722,
+          943763,
           943763
         ],
         "borderColor": "#4A6FA5",
@@ -75170,6 +75379,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 11:35:23 2026 \u002B0100",
         "message": "fix: support methods with a parameter of a type parameter that allows ref structs (#1247)"
+      },
+      {
+        "sha": "a2767e7decf25264f7f017ed03d18dd04f60a618",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 12:52:57 2026 \u002B0100",
+        "message": "fix: support properties and indexers that return by reference (#1254)"
       }
     ],
     "labels": [
@@ -75355,7 +75570,8 @@ window.BENCHMARK_DATA = {
       "9b6fa88d",
       "2014795b",
       "bc8c7063",
-      "0629bcf0"
+      "0629bcf0",
+      "a2767e7d"
     ],
     "datasets": [
       {
@@ -75544,7 +75760,8 @@ window.BENCHMARK_DATA = {
           40586.62137451172,
           32942.12168666295,
           28440.732060359074,
-          28149.181419959434
+          28149.181419959434,
+          51296.46175711496
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -75671,6 +75888,7 @@ window.BENCHMARK_DATA = {
           96824,
           96824,
           96824,
+          96832,
           96832,
           96832,
           96832,
@@ -75935,7 +76153,8 @@ window.BENCHMARK_DATA = {
           16185.199224853515,
           13175.912372843424,
           16006.77069905599,
-          15600.579272460938
+          15600.579272460938,
+          26695.345411028182
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -76129,7 +76348,8 @@ window.BENCHMARK_DATA = {
           32641,
           32641,
           32641,
-          32641
+          32641,
+          32640
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -76326,7 +76546,8 @@ window.BENCHMARK_DATA = {
           103662.38952636719,
           77860.3299967448,
           80353.56088867187,
-          73565.32702636719
+          73565.32702636719,
+          124334.43842773438
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -76515,6 +76736,7 @@ window.BENCHMARK_DATA = {
           190017,
           190017,
           190016,
+          190017,
           190017,
           190017,
           190017,
@@ -76717,7 +76939,8 @@ window.BENCHMARK_DATA = {
           694513.0825892857,
           516620.8708844866,
           407560.6291155134,
-          375802.89892578125
+          375802.89892578125,
+          568259.0720703125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -76911,7 +77134,8 @@ window.BENCHMARK_DATA = {
           836541,
           836541,
           836536,
-          836537
+          836537,
+          836452
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -77108,7 +77332,8 @@ window.BENCHMARK_DATA = {
           1067874.4231770833,
           774370.537109375,
           632182.5099909856,
-          551652.2729166667
+          551652.2729166667,
+          925732.7472005208
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -77302,7 +77527,8 @@ window.BENCHMARK_DATA = {
           1139728,
           1139725,
           1139721,
-          1139722
+          1139722,
+          1139645
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -77499,7 +77725,8 @@ window.BENCHMARK_DATA = {
           1229141.529017857,
           932740.6306501116,
           731581.1083984375,
-          665329.4067708333
+          665329.4067708333,
+          1072833.2287760417
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -77693,7 +77920,8 @@ window.BENCHMARK_DATA = {
           2194291,
           2194325,
           2194321,
-          2194323
+          2194323,
+          2194291
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -78805,6 +79033,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 11:35:23 2026 \u002B0100",
         "message": "fix: support methods with a parameter of a type parameter that allows ref structs (#1247)"
+      },
+      {
+        "sha": "a2767e7decf25264f7f017ed03d18dd04f60a618",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 12:52:57 2026 \u002B0100",
+        "message": "fix: support properties and indexers that return by reference (#1254)"
       }
     ],
     "labels": [
@@ -78990,7 +79224,8 @@ window.BENCHMARK_DATA = {
       "9b6fa88d",
       "2014795b",
       "bc8c7063",
-      "0629bcf0"
+      "0629bcf0",
+      "a2767e7d"
     ],
     "datasets": [
       {
@@ -79179,7 +79414,8 @@ window.BENCHMARK_DATA = {
           83469.88416399274,
           80269.28356933594,
           85997.91116536458,
-          67595.04202473958
+          67595.04202473958,
+          70623.1379313151
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -79362,6 +79598,7 @@ window.BENCHMARK_DATA = {
           105745,
           105744,
           105744,
+          105745,
           105745,
           105745,
           105745,
@@ -79570,7 +79807,8 @@ window.BENCHMARK_DATA = {
           52228.365470377605,
           50712.36222330729,
           50775.981778971356,
-          44169.77263532366
+          44169.77263532366,
+          31370.2513558524
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -79749,6 +79987,7 @@ window.BENCHMARK_DATA = {
           121101,
           121101,
           121097,
+          121101,
           121101,
           121101,
           121101,
@@ -79961,7 +80200,8 @@ window.BENCHMARK_DATA = {
           1399765.224330357,
           1393515.813671875,
           1387794.5799386161,
-          1098392.3803385417
+          1098392.3803385417,
+          658600.04296875
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -80155,7 +80395,8 @@ window.BENCHMARK_DATA = {
           1048862,
           1048470,
           1048406,
-          1048486
+          1048486,
+          1048426
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -80352,7 +80593,8 @@ window.BENCHMARK_DATA = {
           1943142.0641927083,
           1923489.3483537945,
           1901918.09140625,
-          1429594.5897135416
+          1429594.5897135416,
+          984887.0072115385
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -80546,7 +80788,8 @@ window.BENCHMARK_DATA = {
           1515860,
           1515860,
           1515916,
-          1515860
+          1515860,
+          1515916
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -80743,7 +80986,8 @@ window.BENCHMARK_DATA = {
           1756578.5524739583,
           1769015.3063802083,
           1763172.600716146,
-          1301937.812890625
+          1301937.812890625,
+          905157.0103841146
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -80937,7 +81181,8 @@ window.BENCHMARK_DATA = {
           2221383,
           2221384,
           2221384,
-          2221423
+          2221423,
+          2221398
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -81132,7 +81377,8 @@ window.BENCHMARK_DATA = {
           182002.45741489955,
           177536.4885986328,
           181421.85615234374,
-          154527.8284423828
+          154527.8284423828,
+          120229.49488176618
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -81324,7 +81570,8 @@ window.BENCHMARK_DATA = {
           265345,
           265345,
           265345,
-          265345
+          265345,
+          265344
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -82388,6 +82635,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 11:35:23 2026 \u002B0100",
         "message": "fix: support methods with a parameter of a type parameter that allows ref structs (#1247)"
+      },
+      {
+        "sha": "a2767e7decf25264f7f017ed03d18dd04f60a618",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 12:52:57 2026 \u002B0100",
+        "message": "fix: support properties and indexers that return by reference (#1254)"
       }
     ],
     "labels": [
@@ -82565,7 +82818,8 @@ window.BENCHMARK_DATA = {
       "9b6fa88d",
       "2014795b",
       "bc8c7063",
-      "0629bcf0"
+      "0629bcf0",
+      "a2767e7d"
     ],
     "datasets": [
       {
@@ -82746,7 +83000,8 @@ window.BENCHMARK_DATA = {
           442.787978206362,
           535.6708889007568,
           417.4593102773031,
-          440.999369208018
+          440.999369208018,
+          430.3454337486854
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -82865,6 +83120,7 @@ window.BENCHMARK_DATA = {
           1544,
           1544,
           1560,
+          1568,
           1568,
           1568,
           1568,
@@ -83121,7 +83377,8 @@ window.BENCHMARK_DATA = {
           278.3314142908369,
           311.696204662323,
           246.27622569402058,
-          268.74159825642903
+          268.74159825642903,
+          254.91784976078912
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -83133,6 +83390,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1088,
           1088,
           1088,
           1088,
@@ -83496,7 +83754,8 @@ window.BENCHMARK_DATA = {
           380.92612714767455,
           442.186627131242,
           345.9506391207377,
-          392.73247680664065
+          392.73247680664065,
+          371.3269796712058
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -83660,6 +83919,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1392,
           1392,
           1392,
           1392,
@@ -83871,7 +84131,8 @@ window.BENCHMARK_DATA = {
           37920.339712960376,
           48789.221484375,
           36694.097965494795,
-          116871.65187290737
+          116871.65187290737,
+          114357.2089029948
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -84057,6 +84318,7 @@ window.BENCHMARK_DATA = {
           10009,
           10009,
           10009,
+          10030,
           10030
         ],
         "borderColor": "#A052B0",
@@ -84246,7 +84508,8 @@ window.BENCHMARK_DATA = {
           5724.257154192243,
           6916.739702351888,
           5632.621614583333,
-          7870.05610148112
+          7870.05610148112,
+          7377.06641960144
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -84432,7 +84695,8 @@ window.BENCHMARK_DATA = {
           10248,
           10248,
           10248,
-          10416
+          10416,
+          10248
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -84621,7 +84885,8 @@ window.BENCHMARK_DATA = {
           5144.798986707415,
           5956.848994118826,
           4986.65862604777,
-          7604.549539184571
+          7604.549539184571,
+          7754.183565266927
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -84807,6 +85072,7 @@ window.BENCHMARK_DATA = {
           11848,
           11848,
           11848,
+          11854,
           11854
         ],
         "borderColor": "#4A6FA5",
@@ -85871,6 +86137,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 11:35:23 2026 \u002B0100",
         "message": "fix: support methods with a parameter of a type parameter that allows ref structs (#1247)"
+      },
+      {
+        "sha": "a2767e7decf25264f7f017ed03d18dd04f60a618",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 12:52:57 2026 \u002B0100",
+        "message": "fix: support properties and indexers that return by reference (#1254)"
       }
     ],
     "labels": [
@@ -86048,7 +86320,8 @@ window.BENCHMARK_DATA = {
       "9b6fa88d",
       "2014795b",
       "bc8c7063",
-      "0629bcf0"
+      "0629bcf0",
+      "a2767e7d"
     ],
     "datasets": [
       {
@@ -86229,7 +86502,8 @@ window.BENCHMARK_DATA = {
           1497.4169638315836,
           1813.223669687907,
           1453.0991502126058,
-          1559.7213279179164
+          1559.7213279179164,
+          1528.4365247090657
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -86348,6 +86622,7 @@ window.BENCHMARK_DATA = {
           4016,
           4016,
           4032,
+          4040,
           4040,
           4040,
           4040,
@@ -86604,7 +86879,8 @@ window.BENCHMARK_DATA = {
           936.3763865152995,
           1107.7462019602458,
           866.8437166213989,
-          946.4944089889526
+          946.4944089889526,
+          923.8674200693766
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -86616,6 +86892,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2960,
           2960,
           2960,
           2960,
@@ -86979,7 +87256,8 @@ window.BENCHMARK_DATA = {
           2987.6813670567103,
           3451.173228945051,
           2852.178552500407,
-          3447.36548538208
+          3447.36548538208,
+          3141.9883127848307
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -87143,6 +87421,7 @@ window.BENCHMARK_DATA = {
           8600,
           8600,
           8600,
+          8328,
           8328,
           8328,
           8328,
@@ -87354,7 +87633,8 @@ window.BENCHMARK_DATA = {
           53948.838911946616,
           66282.24143880208,
           52525.42373453776,
-          129925.15515950522
+          129925.15515950522,
+          129130.59521484375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -87540,6 +87820,7 @@ window.BENCHMARK_DATA = {
           25108,
           25109,
           25108,
+          25115,
           25115
         ],
         "borderColor": "#A052B0",
@@ -87729,7 +88010,8 @@ window.BENCHMARK_DATA = {
           15814.4777730306,
           20238.48263113839,
           15792.176381429037,
-          26029.321350097656
+          26029.321350097656,
+          23332.442087809246
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -87915,7 +88197,8 @@ window.BENCHMARK_DATA = {
           23480,
           23480,
           23480,
-          25665
+          25665,
+          23481
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -88104,7 +88387,8 @@ window.BENCHMARK_DATA = {
           21566.72828238351,
           25819.396372477215,
           20825.084844970705,
-          28062.496343994142
+          28062.496343994142,
+          28361.289978027344
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -88290,7 +88574,8 @@ window.BENCHMARK_DATA = {
           55213,
           55213,
           55213,
-          55216
+          55216,
+          55217
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -89354,6 +89639,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 11:35:23 2026 \u002B0100",
         "message": "fix: support methods with a parameter of a type parameter that allows ref structs (#1247)"
+      },
+      {
+        "sha": "a2767e7decf25264f7f017ed03d18dd04f60a618",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 12:52:57 2026 \u002B0100",
+        "message": "fix: support properties and indexers that return by reference (#1254)"
       }
     ],
     "labels": [
@@ -89531,7 +89822,8 @@ window.BENCHMARK_DATA = {
       "9b6fa88d",
       "2014795b",
       "bc8c7063",
-      "0629bcf0"
+      "0629bcf0",
+      "a2767e7d"
     ],
     "datasets": [
       {
@@ -89712,7 +90004,8 @@ window.BENCHMARK_DATA = {
           119506.74406738281,
           153004.7965657552,
           119144.3288655599,
-          124270.58053152902
+          124270.58053152902,
+          123992.17061360677
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -89884,6 +90177,7 @@ window.BENCHMARK_DATA = {
           273320,
           273321,
           273320,
+          273321,
           273321,
           273321,
           273321,
@@ -90087,7 +90381,8 @@ window.BENCHMARK_DATA = {
           76066.48238932292,
           92211.64009195963,
           76362.19694824218,
-          79215.78567068918
+          79215.78567068918,
+          78641.79048665364
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -90273,6 +90568,7 @@ window.BENCHMARK_DATA = {
           208881,
           208881,
           208881,
+          208883,
           208883
         ],
         "borderColor": "#E84393",
@@ -90462,7 +90758,8 @@ window.BENCHMARK_DATA = {
           262690.293359375,
           315967.23138020834,
           264398.8711263021,
-          311205.0106375558
+          311205.0106375558,
+          295604.25525841344
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -90645,6 +90942,7 @@ window.BENCHMARK_DATA = {
           637529,
           637529,
           637529,
+          637530,
           637530,
           637530,
           637530,
@@ -90837,7 +91135,8 @@ window.BENCHMARK_DATA = {
           1061414.8872395833,
           1269807.6184430805,
           1116399.1728515625,
-          1520684.2742745536
+          1520684.2742745536,
+          1549664.930078125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -91023,6 +91322,7 @@ window.BENCHMARK_DATA = {
           1692567,
           1692567,
           1692567,
+          1692680,
           1692680
         ],
         "borderColor": "#A052B0",
@@ -91212,7 +91512,8 @@ window.BENCHMARK_DATA = {
           1099500.2092447917,
           1360324.7196614584,
           1111082.1633649555,
-          1973895.532924107
+          1973895.532924107,
+          1721633.9569010416
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -91398,7 +91699,8 @@ window.BENCHMARK_DATA = {
           1468807,
           1468807,
           1468807,
-          1692911
+          1692911,
+          1468916
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -91587,7 +91889,8 @@ window.BENCHMARK_DATA = {
           2244926.686298077,
           2474198.3643973214,
           2319878.122786458,
-          2878247.47421875
+          2878247.47421875,
+          2882033.1729166666
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -91773,6 +92076,7 @@ window.BENCHMARK_DATA = {
           4803191,
           4803191,
           4803191,
+          4803387,
           4803387
         ],
         "borderColor": "#4A6FA5",
@@ -92633,6 +92937,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 11:35:23 2026 \u002B0100",
         "message": "fix: support methods with a parameter of a type parameter that allows ref structs (#1247)"
+      },
+      {
+        "sha": "a2767e7decf25264f7f017ed03d18dd04f60a618",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 12:52:57 2026 \u002B0100",
+        "message": "fix: support properties and indexers that return by reference (#1254)"
       }
     ],
     "labels": [
@@ -92776,7 +93086,8 @@ window.BENCHMARK_DATA = {
       "9b6fa88d",
       "2014795b",
       "bc8c7063",
-      "0629bcf0"
+      "0629bcf0",
+      "a2767e7d"
     ],
     "datasets": [
       {
@@ -92923,7 +93234,8 @@ window.BENCHMARK_DATA = {
           335.6580716133118,
           336.2911369641622,
           374.30721817016604,
-          363.7760760307312
+          363.7760760307312,
+          329.8879472732544
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -93008,6 +93320,7 @@ window.BENCHMARK_DATA = {
           1024,
           1024,
           1024,
+          1032,
           1032,
           1032,
           1032,
@@ -93230,7 +93543,8 @@ window.BENCHMARK_DATA = {
           458.8768225987752,
           401.4332319259644,
           494.0868410382952,
-          462.21287496273334
+          462.21287496273334,
+          403.33911549250286
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -93242,6 +93556,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1616,
           1616,
           1616,
           1616,
@@ -93537,7 +93852,8 @@ window.BENCHMARK_DATA = {
           628.0186309133258,
           613.0440331776937,
           694.6359679148748,
-          697.3175009409587
+          697.3175009409587,
+          610.1582585334778
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -93667,6 +93983,7 @@ window.BENCHMARK_DATA = {
           2632,
           2632,
           2632,
+          1896,
           1896,
           1896,
           1896,
@@ -93844,7 +94161,8 @@ window.BENCHMARK_DATA = {
           275248.9191545759,
           331928.0994591346,
           144152.89320591517,
-          331925.8650948661
+          331925.8650948661,
+          334272.46707589284
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -93996,7 +94314,8 @@ window.BENCHMARK_DATA = {
           23749,
           23282,
           23246,
-          23282
+          23282,
+          23302
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -94151,7 +94470,8 @@ window.BENCHMARK_DATA = {
           14787.8435740153,
           16285.695284329928,
           13475.905394490559,
-          16921.24230303083
+          16921.24230303083,
+          16377.155143229167
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -94303,6 +94623,7 @@ window.BENCHMARK_DATA = {
           19742,
           19742,
           19515,
+          19554,
           19554
         ],
         "borderColor": "#5E2750",
@@ -94458,7 +94779,8 @@ window.BENCHMARK_DATA = {
           10347.125281778972,
           11863.947618611654,
           8704.66822052002,
-          11886.98354288737
+          11886.98354288737,
+          11416.43290601458
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -94610,6 +94932,7 @@ window.BENCHMARK_DATA = {
           14332,
           14332,
           14324,
+          14332,
           14332
         ],
         "borderColor": "#4A6FA5",
@@ -95470,6 +95793,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 11:35:23 2026 \u002B0100",
         "message": "fix: support methods with a parameter of a type parameter that allows ref structs (#1247)"
+      },
+      {
+        "sha": "a2767e7decf25264f7f017ed03d18dd04f60a618",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 12:52:57 2026 \u002B0100",
+        "message": "fix: support properties and indexers that return by reference (#1254)"
       }
     ],
     "labels": [
@@ -95613,7 +95942,8 @@ window.BENCHMARK_DATA = {
       "9b6fa88d",
       "2014795b",
       "bc8c7063",
-      "0629bcf0"
+      "0629bcf0",
+      "a2767e7d"
     ],
     "datasets": [
       {
@@ -95760,7 +96090,8 @@ window.BENCHMARK_DATA = {
           1559.6531726837159,
           1597.374047088623,
           1578.333437510899,
-          1636.848299153646
+          1636.848299153646,
+          1566.6671951000508
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -95845,6 +96176,7 @@ window.BENCHMARK_DATA = {
           3040,
           3040,
           3040,
+          3048,
           3048,
           3048,
           3048,
@@ -96067,7 +96399,8 @@ window.BENCHMARK_DATA = {
           1503.8794281641642,
           1420.2903198242188,
           1540.0222031519963,
-          1561.1867983500163
+          1561.1867983500163,
+          1418.1746337890625
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -96079,6 +96412,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          3488,
           3488,
           3488,
           3488,
@@ -96374,7 +96708,8 @@ window.BENCHMARK_DATA = {
           4247.665708269392,
           4242.3346036275225,
           4237.9640625,
-          4592.856900787354
+          4592.856900787354,
+          4448.8064205463115
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -96504,6 +96839,7 @@ window.BENCHMARK_DATA = {
           9440,
           9440,
           9440,
+          8528,
           8528,
           8528,
           8528,
@@ -96681,7 +97017,8 @@ window.BENCHMARK_DATA = {
           312576.91172572545,
           373489.1054361979,
           187346.83520507812,
-          375062.17486979166
+          375062.17486979166,
+          374247.47673688614
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -96833,6 +97170,7 @@ window.BENCHMARK_DATA = {
           41602,
           41155,
           41147,
+          41155,
           41155
         ],
         "borderColor": "#A052B0",
@@ -96988,7 +97326,8 @@ window.BENCHMARK_DATA = {
           27972.168520100913,
           30447.090802873885,
           23232.63246976412,
-          29096.940022786457
+          29096.940022786457,
+          29600.75373738607
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -97140,6 +97479,7 @@ window.BENCHMARK_DATA = {
           31336,
           32329,
           30082,
+          30101,
           30101
         ],
         "borderColor": "#5E2750",
@@ -97295,7 +97635,8 @@ window.BENCHMARK_DATA = {
           41829.27403564453,
           46143.127685546875,
           35609.472420247395,
-          44886.86307373047
+          44886.86307373047,
+          44226.812809244795
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -97447,6 +97788,7 @@ window.BENCHMARK_DATA = {
           60496,
           60496,
           60493,
+          60496,
           60496
         ],
         "borderColor": "#4A6FA5",
@@ -98307,6 +98649,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 11:35:23 2026 \u002B0100",
         "message": "fix: support methods with a parameter of a type parameter that allows ref structs (#1247)"
+      },
+      {
+        "sha": "a2767e7decf25264f7f017ed03d18dd04f60a618",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 12:52:57 2026 \u002B0100",
+        "message": "fix: support properties and indexers that return by reference (#1254)"
       }
     ],
     "labels": [
@@ -98450,7 +98798,8 @@ window.BENCHMARK_DATA = {
       "9b6fa88d",
       "2014795b",
       "bc8c7063",
-      "0629bcf0"
+      "0629bcf0",
+      "a2767e7d"
     ],
     "datasets": [
       {
@@ -98597,7 +98946,8 @@ window.BENCHMARK_DATA = {
           144805.848046875,
           140107.15107421874,
           137321.15867396764,
-          144971.1502766927
+          144971.1502766927,
+          143165.12805989583
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -98739,6 +99089,7 @@ window.BENCHMARK_DATA = {
           224809,
           224809,
           224808,
+          224809,
           224809,
           224809,
           224809,
@@ -98904,7 +99255,8 @@ window.BENCHMARK_DATA = {
           116954.66849459134,
           113747.42762858073,
           120081.56081717355,
-          119257.77415364583
+          119257.77415364583,
+          110304.3617640904
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -99050,6 +99402,7 @@ window.BENCHMARK_DATA = {
           209409,
           209409,
           209408,
+          209409,
           209409,
           209409,
           209409,
@@ -99211,7 +99564,8 @@ window.BENCHMARK_DATA = {
           365578.63603515626,
           362795.1983816964,
           365294.2147460937,
-          386124.29537760414
+          386124.29537760414,
+          380583.39222935267
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -99341,6 +99695,7 @@ window.BENCHMARK_DATA = {
           653538,
           653538,
           653538,
+          569234,
           569234,
           569234,
           569234,
@@ -99518,7 +99873,8 @@ window.BENCHMARK_DATA = {
           4262956.162946428,
           4424394.060096154,
           3098799.476862981,
-          4384578.336979167
+          4384578.336979167,
+          4280657.402083334
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -99670,6 +100026,7 @@ window.BENCHMARK_DATA = {
           1936877,
           1936424,
           1936120,
+          1936429,
           1936429
         ],
         "borderColor": "#A052B0",
@@ -99825,7 +100182,8 @@ window.BENCHMARK_DATA = {
           1431877.8240885416,
           1445739.0920572917,
           987373.1263521635,
-          1229852.4366629464
+          1229852.4366629464,
+          1289445.430078125
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -99977,7 +100335,8 @@ window.BENCHMARK_DATA = {
           1231501,
           1343692,
           1117076,
-          1119152
+          1119152,
+          1119044
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -100132,7 +100491,8 @@ window.BENCHMARK_DATA = {
           4110299.9145833333,
           4252036.960379465,
           3356131.04765625,
-          4289063.113541666
+          4289063.113541666,
+          4022786.015066964
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -100284,7 +100644,8 @@ window.BENCHMARK_DATA = {
           5051944,
           5052257,
           5051646,
-          5052257
+          5052257,
+          5051944
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -101144,6 +101505,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 11:35:23 2026 \u002B0100",
         "message": "fix: support methods with a parameter of a type parameter that allows ref structs (#1247)"
+      },
+      {
+        "sha": "a2767e7decf25264f7f017ed03d18dd04f60a618",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 12:52:57 2026 \u002B0100",
+        "message": "fix: support properties and indexers that return by reference (#1254)"
       }
     ],
     "labels": [
@@ -101287,7 +101654,8 @@ window.BENCHMARK_DATA = {
       "9b6fa88d",
       "2014795b",
       "bc8c7063",
-      "0629bcf0"
+      "0629bcf0",
+      "a2767e7d"
     ],
     "datasets": [
       {
@@ -101434,7 +101802,8 @@ window.BENCHMARK_DATA = {
           3336.36741994222,
           2677.0759239196777,
           3278.219945907593,
-          2762.3166496276854
+          2762.3166496276854,
+          2652.794326019287
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -101519,6 +101888,7 @@ window.BENCHMARK_DATA = {
           2288,
           2288,
           2288,
+          2296,
           2296,
           2296,
           2296,
@@ -101741,7 +102111,8 @@ window.BENCHMARK_DATA = {
           3037.995515696208,
           2411.696114676339,
           3018.461807568868,
-          2300.6296647878794
+          2300.6296647878794,
+          2385.2390894208634
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -101753,6 +102124,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2288,
           2288,
           2288,
           2288,
@@ -102048,7 +102420,8 @@ window.BENCHMARK_DATA = {
           3394.355921173096,
           2706.932299041748,
           3359.2369309743244,
-          2649.5518651689804
+          2649.5518651689804,
+          2660.557249341692
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -102178,6 +102551,7 @@ window.BENCHMARK_DATA = {
           2912,
           2912,
           2912,
+          2640,
           2640,
           2640,
           2640,
@@ -102355,7 +102729,8 @@ window.BENCHMARK_DATA = {
           14103.635549272809,
           10516.084016927083,
           14039.642244779146,
-          9893.370952351888
+          9893.370952351888,
+          9716.968617757162
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -102500,6 +102875,7 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11049,
+          11048,
           11048,
           11048,
           11048,
@@ -102662,7 +103038,8 @@ window.BENCHMARK_DATA = {
           12321.43090616862,
           9102.41205068735,
           12575.411331176758,
-          8806.640139770509
+          8806.640139770509,
+          8606.027532958984
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -102814,7 +103191,8 @@ window.BENCHMARK_DATA = {
           14633,
           14633,
           15025,
-          14632
+          14632,
+          14633
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -102969,7 +103347,8 @@ window.BENCHMARK_DATA = {
           13236.320054190499,
           9392.451435969426,
           13134.44319966634,
-          9020.157099405924
+          9020.157099405924,
+          8879.721528116863
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -103121,7 +103500,8 @@ window.BENCHMARK_DATA = {
           14620,
           14620,
           14620,
-          14614
+          14614,
+          14620
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
