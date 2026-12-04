@@ -31,7 +31,7 @@ public sealed partial class ConstructorDependencyTests
 		await That(result.Diagnostics).IsEmpty();
 		await That(result.Sources).ContainsKey("Mock.IDep.g.cs");
 		await That(result.Sources["Mock.Svc.g.cs"])
-			.Contains("global::MyCode.IDep d1 = global::MyCode.IDep.CreateMock(mockRegistry.Behavior);").And
+			.Contains("global::MyCode.IDep d1 = global::Mockolate.Internals.ConstructorDefaultValue.Get(mockRegistry.Behavior, static mockolateBehavior => global::MyCode.IDep.CreateMock(mockolateBehavior));").And
 			.Contains("global::System.Collections.Generic.IEnumerable<int> d2 = global::Mockolate.Internals.ConstructorDefaultValue.Get(mockRegistry.Behavior, static mockolateBehavior => mockolateBehavior.DefaultValue.Generate(default(global::System.Collections.Generic.IEnumerable<int>)!));").And
 			.Contains("string? d3 = default;").And
 			.Contains("string d4 = global::Mockolate.Internals.ConstructorDefaultValue.Get(mockRegistry.Behavior, static mockolateBehavior => mockolateBehavior.DefaultValue.Generate(default(string)!));");
@@ -64,8 +64,8 @@ public sealed partial class ConstructorDependencyTests
 		await That(result.Diagnostics).IsEmpty();
 		await That(result.Sources).ContainsKey("Caching.g.cs");
 		await That(result.Sources["Mock.Svc.g.cs"])
-			.Contains("global::Microsoft.Extensions.Caching.Memory.IMemoryCache d1 = global::Microsoft.Extensions.Caching.Memory.IMemoryCache.CreateMock(mockRegistry.Behavior);").And
-			.Contains("global::Microsoft.Extensions.Logging.ILoggerFactory d2 = global::Microsoft.Extensions.Logging.ILoggerFactory.CreateMock(mockRegistry.Behavior);");
+			.Contains("global::Microsoft.Extensions.Caching.Memory.IMemoryCache d1 = global::Mockolate.Internals.ConstructorDefaultValue.Get(mockRegistry.Behavior, static mockolateBehavior => global::Microsoft.Extensions.Caching.Memory.IMemoryCache.CreateMock(mockolateBehavior));").And
+			.Contains("global::Microsoft.Extensions.Logging.ILoggerFactory d2 = global::Mockolate.Internals.ConstructorDefaultValue.Get(mockRegistry.Behavior, static mockolateBehavior => global::Microsoft.Extensions.Logging.ILoggerFactory.CreateMock(mockolateBehavior));");
 	}
 
 	[Test]

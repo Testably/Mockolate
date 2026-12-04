@@ -25,6 +25,10 @@ public static class ConstructorDefaultValue
 	///     value is looked up first. The <paramref name="typedDefault" /> only runs without one, so that a factory that
 	///     returns a value is called once. It receives the <paramref name="behavior" />, so that the generated code can pass
 	///     a static lambda.
+	///     <para />
+	///     For a mockable constructor parameter, the <paramref name="typedDefault" /> creates the mock, so that a value
+	///     from the default values of the behavior wins over the mock, as it does over an auto-mock, and a
+	///     <see langword="null" /> value still gets the mock.
 	/// </remarks>
 	public static T Get<T>(MockBehavior behavior, Func<MockBehavior, T> typedDefault)
 		=> behavior.DefaultValue.GenerateValue(typeof(T)) is T configured ? configured : typedDefault(behavior);

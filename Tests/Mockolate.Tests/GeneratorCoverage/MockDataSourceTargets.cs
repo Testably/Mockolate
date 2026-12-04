@@ -212,6 +212,9 @@ public static class MockDataSourceTargets
 	public static object Collection(MockDataWithCollection sut, int[] values) => (sut, values);
 
 	[MockData]
+	public static object Items(MockDataWithItems sut) => sut;
+
+	[MockData]
 	public static object?[] Create(MockDataService service, IMockDataDependency dependency,
 		MockDataAbstractDependency abstractDependency, MockDataDelegate @delegate, IServiceProvider serviceProvider,
 		MockDataCycleStart cycle, MockDataRequiredValue requiredValue, MockDataObliviousValue obliviousValue,
@@ -251,4 +254,14 @@ public static class MockDataSourceTargets
 
 		private static IMockDataValueFromOnly ValueFromOnly => null!;
 	}
+}
+
+/// <summary>
+///     A mockable interface that is also a collection is mocked, not filled with an empty collection.
+/// </summary>
+public interface IMockDataItems : System.Collections.Generic.IEnumerable<int>;
+
+public class MockDataWithItems(IMockDataItems items)
+{
+	public IMockDataItems Items { get; } = items;
 }

@@ -56,4 +56,50 @@ internal static partial class MockExtensionsForIEnumerable
 	}
 }
 
+internal static partial class MockExtensionsForIMockDataItems
+{
+	extension(global::Mockolate.Mock.IMockForIEnumerable mock)
+	{
+		/// <summary>
+		///     Reinterprets this mock as a mock of <see cref="global::Mockolate.Tests.GeneratorCoverage.IMockDataItems">IMockDataItems</see> to reach its Setup/Verify/Raise surface.
+		/// </summary>
+		/// <remarks>
+		///     The returned accessor shares the same mock registry as this one - setups and verifications act on the same mocked instance. Use this when the mock implements multiple interfaces via <c>Implementing&lt;T&gt;()</c> and you need to configure or verify members of a different interface than the one the instance is currently typed as.
+		/// </remarks>
+		/// <returns>An <c>IMockFor...</c> accessor targeting <see cref="global::Mockolate.Tests.GeneratorCoverage.IMockDataItems">IMockDataItems</see>.</returns>
+		/// <exception cref="global::Mockolate.Exceptions.MockException">The subject does not implement <see cref="global::Mockolate.Tests.GeneratorCoverage.IMockDataItems">IMockDataItems</see>.</exception>
+		public global::Mockolate.Mock.IMockForIMockDataItems As<T>() where T : global::Mockolate.Tests.GeneratorCoverage.IMockDataItems
+		{
+			if (mock is global::Mockolate.Mock.IMockForIMockDataItems typed)
+			{
+				return typed;
+			}
+			throw new global::Mockolate.Exceptions.MockException($"The subject does not support type {typeof(T)}.");
+		}
+	}
+}
+
+internal static partial class MockExtensionsForIEnumerable
+{
+	extension(global::Mockolate.Mock.IMockForIMockDataItems mock)
+	{
+		/// <summary>
+		///     Reinterprets this mock as a mock of <see cref="global::System.Collections.IEnumerable">IEnumerable</see> to reach its Setup/Verify/Raise surface.
+		/// </summary>
+		/// <remarks>
+		///     The returned accessor shares the same mock registry as this one - setups and verifications act on the same mocked instance. Use this when the mock implements multiple interfaces via <c>Implementing&lt;T&gt;()</c> and you need to configure or verify members of a different interface than the one the instance is currently typed as.
+		/// </remarks>
+		/// <returns>An <c>IMockFor...</c> accessor targeting <see cref="global::System.Collections.IEnumerable">IEnumerable</see>.</returns>
+		/// <exception cref="global::Mockolate.Exceptions.MockException">The subject does not implement <see cref="global::System.Collections.IEnumerable">IEnumerable</see>.</exception>
+		public global::Mockolate.Mock.IMockForIEnumerable As<T>() where T : global::System.Collections.IEnumerable
+		{
+			if (mock is global::Mockolate.Mock.IMockForIEnumerable typed)
+			{
+				return typed;
+			}
+			throw new global::Mockolate.Exceptions.MockException($"The subject does not support type {typeof(T)}.");
+		}
+	}
+}
+
 

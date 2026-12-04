@@ -313,6 +313,16 @@ public sealed partial class MemoryCacheTests
 	}
 
 	[Test]
+	public async Task ConstructorDependency_WithDefaultValueForTheCache_ShouldUseIt()
+	{
+		IMemoryCache cache = IMemoryCache.CreateMock();
+
+		CachingService sut = CachingService.CreateMock(MockBehavior.Default.WithDefaultValueFor(() => cache));
+
+		await That(sut.Cache).IsSameAs(cache);
+	}
+
+	[Test]
 	public async Task ClassWithOverridableMembers_WithSetupGetInScenario_ShouldApplyInScenario()
 	{
 		AbstractMemoryCacheBase cache = AbstractMemoryCacheBase.CreateMock();

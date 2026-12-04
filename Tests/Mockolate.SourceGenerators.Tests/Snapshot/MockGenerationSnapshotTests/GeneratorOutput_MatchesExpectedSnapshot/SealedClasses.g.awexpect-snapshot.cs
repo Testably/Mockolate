@@ -24,7 +24,7 @@ namespace Mockolate
 		extension(global::Mockolate.Tests.GeneratorCoverage.ConstructorDependencyRecord)
 		{
 			/// <summary>
-			///     Creates a real instance of <see cref="global::Mockolate.Tests.GeneratorCoverage.ConstructorDependencyRecord">ConstructorDependencyRecord</see>, which cannot be mocked, with a new mock for every mockable constructor parameter without an argument.
+			///     Creates a real instance of <see cref="global::Mockolate.Tests.GeneratorCoverage.ConstructorDependencyRecord">ConstructorDependencyRecord</see>, which cannot be mocked, with a new mock for every mockable constructor parameter without an argument, unless the default values of the behavior provide one.
 			/// </summary>
 			/// <remarks>
 			///     The <paramref name="constructorArguments" /> return the arguments, so that you can set up and verify the mocks. Other parameters get their default value, or a value from the default values of the behavior.
@@ -32,7 +32,7 @@ namespace Mockolate
 			public static global::Mockolate.Tests.GeneratorCoverage.ConstructorDependencyRecord CreateMock(out global::Mockolate.ConstructorArguments constructorArguments, global::Mockolate.MockBehavior? mockBehavior = null, global::Mockolate.Tests.GeneratorCoverage.IConstructorDependency? dependency = null, string? name = null)
 			{
 				mockBehavior ??= global::Mockolate.MockBehavior.Default;
-				global::Mockolate.Tests.GeneratorCoverage.IConstructorDependency argument0 = dependency ?? global::Mockolate.Tests.GeneratorCoverage.IConstructorDependency.CreateMock(mockBehavior);
+				global::Mockolate.Tests.GeneratorCoverage.IConstructorDependency argument0 = dependency ?? global::Mockolate.Internals.ConstructorDefaultValue.Get(mockBehavior, static mockolateBehavior => global::Mockolate.Tests.GeneratorCoverage.IConstructorDependency.CreateMock(mockolateBehavior));
 				string argument1 = name is { } value1 ? value1 : global::Mockolate.Internals.ConstructorDefaultValue.Get(mockBehavior, static mockolateBehavior => mockolateBehavior.DefaultValue.Generate(default(string)!)) is { } created1 ? created1 : throw new global::Mockolate.Exceptions.MockException("There is no argument for the constructor parameter 'name' of Mockolate.Tests.GeneratorCoverage.ConstructorDependencyRecord. Pass it, or register a default value for its type with WithDefaultValueFor.");
 				constructorArguments = global::Mockolate.MockolateSealedCreation0.Signature.Record(new object?[] { argument0, argument1 });
 				return new global::Mockolate.Tests.GeneratorCoverage.ConstructorDependencyRecord(argument0, argument1);
@@ -52,7 +52,7 @@ namespace Mockolate
 		extension(global::Mockolate.Tests.GeneratorCoverage.ConstructorDependencySealed)
 		{
 			/// <summary>
-			///     Creates a real instance of <see cref="global::Mockolate.Tests.GeneratorCoverage.ConstructorDependencySealed">ConstructorDependencySealed</see>, which cannot be mocked, with a new mock for every mockable constructor parameter without an argument.
+			///     Creates a real instance of <see cref="global::Mockolate.Tests.GeneratorCoverage.ConstructorDependencySealed">ConstructorDependencySealed</see>, which cannot be mocked, with a new mock for every mockable constructor parameter without an argument, unless the default values of the behavior provide one.
 			/// </summary>
 			/// <remarks>
 			///     The <paramref name="constructorArguments" /> return the arguments, so that you can set up and verify the mocks. Other parameters get their default value, or a value from the default values of the behavior.
@@ -60,8 +60,8 @@ namespace Mockolate
 			public static global::Mockolate.Tests.GeneratorCoverage.ConstructorDependencySealed CreateMock(out global::Mockolate.ConstructorArguments constructorArguments, global::Mockolate.MockBehavior? mockBehavior = null, global::Mockolate.Tests.GeneratorCoverage.IConstructorDependency? dependency = null, global::Mockolate.Tests.GeneratorCoverage.IConstructorOtherDependency? other = null, string? text = null, int? number = null, string? description = null, int retries = 3, int[]? values = null)
 			{
 				mockBehavior ??= global::Mockolate.MockBehavior.Default;
-				global::Mockolate.Tests.GeneratorCoverage.IConstructorDependency argument0 = dependency ?? global::Mockolate.Tests.GeneratorCoverage.IConstructorDependency.CreateMock(mockBehavior);
-				global::Mockolate.Tests.GeneratorCoverage.IConstructorOtherDependency argument1 = other ?? global::Mockolate.Tests.GeneratorCoverage.IConstructorOtherDependency.CreateMock(mockBehavior);
+				global::Mockolate.Tests.GeneratorCoverage.IConstructorDependency argument0 = dependency ?? global::Mockolate.Internals.ConstructorDefaultValue.Get(mockBehavior, static mockolateBehavior => global::Mockolate.Tests.GeneratorCoverage.IConstructorDependency.CreateMock(mockolateBehavior));
+				global::Mockolate.Tests.GeneratorCoverage.IConstructorOtherDependency argument1 = other ?? global::Mockolate.Internals.ConstructorDefaultValue.Get(mockBehavior, static mockolateBehavior => global::Mockolate.Tests.GeneratorCoverage.IConstructorOtherDependency.CreateMock(mockolateBehavior));
 				string argument2 = text is { } value2 ? value2 : global::Mockolate.Internals.ConstructorDefaultValue.Get(mockBehavior, static mockolateBehavior => mockolateBehavior.DefaultValue.Generate(default(string)!)) is { } created2 ? created2 : throw new global::Mockolate.Exceptions.MockException("There is no argument for the constructor parameter 'text' of Mockolate.Tests.GeneratorCoverage.ConstructorDependencySealed. Pass it, or register a default value for its type with WithDefaultValueFor.");
 				int argument3 = number is { } value3 ? value3 : global::Mockolate.Internals.ConstructorDefaultValue.Get(mockBehavior, static mockolateBehavior => mockolateBehavior.DefaultValue.Generate(default(int)!)) is { } created3 ? created3 : throw new global::Mockolate.Exceptions.MockException("There is no argument for the constructor parameter 'number' of Mockolate.Tests.GeneratorCoverage.ConstructorDependencySealed. Pass it, or register a default value for its type with WithDefaultValueFor.");
 				string? argument4 = description;
@@ -85,7 +85,7 @@ namespace Mockolate
 		extension(global::Mockolate.Tests.GeneratorCoverage.ConstructorDependencySealedRequired)
 		{
 			/// <summary>
-			///     Creates a real instance of <see cref="global::Mockolate.Tests.GeneratorCoverage.ConstructorDependencySealedRequired">ConstructorDependencySealedRequired</see>, which cannot be mocked, with a new mock for every mockable constructor parameter without an argument.
+			///     Creates a real instance of <see cref="global::Mockolate.Tests.GeneratorCoverage.ConstructorDependencySealedRequired">ConstructorDependencySealedRequired</see>, which cannot be mocked, with a new mock for every mockable constructor parameter without an argument, unless the default values of the behavior provide one.
 			/// </summary>
 			/// <remarks>
 			///     The <paramref name="constructorArguments" /> return the arguments, so that you can set up and verify the mocks. Other parameters get their default value, or a value from the default values of the behavior.

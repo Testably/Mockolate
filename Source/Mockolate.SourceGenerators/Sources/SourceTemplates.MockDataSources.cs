@@ -228,7 +228,8 @@ internal static partial class SourceTemplates
 		{
 			string fallback = parameter switch
 			{
-				{ IsMockable: true, } => $"{parameter.TypeFullName}.CreateMock(behavior ?? global::Mockolate.MockBehavior.Default)",
+				// A value from the default values of the behavior wins over the mock, as it does over an auto-mock.
+				{ IsMockable: true, } => $"global::Mockolate.Internals.ConstructorDefaultValue.Get(behavior ?? global::Mockolate.MockBehavior.Default, static mockolateBehavior => {parameter.TypeFullName}.CreateMock(mockolateBehavior))",
 				{ IsParams: true, } => "[]",
 				// A non-nullable parameter can declare a null! default.
 				{ DefaultValue: "null", } => "default!",
@@ -240,9 +241,11 @@ internal static partial class SourceTemplates
 			{
 				// Only a dependency that can lead back to this class passes the path on: below any other one, no class
 				// of the path can be created again.
+				// A value from the default values of the behavior wins over the created class, as it does over a mock.
+				string defaultValueOr = FormattableString.Invariant($"(behavior ?? global::Mockolate.MockBehavior.Default).DefaultValue.GenerateValue(typeof({parameter.TypeFullName})) is {parameter.TypeFullName} c{index} ? c{index} : ");
 				fallback = cyclicDependencies.Contains((classIndex, dependency))
-					? FormattableString.Invariant($"self.Contains({dependency}) ? {NotCreated(parameter, index, className)} : Create{dependency}(behavior, resolve, self)")
-					: FormattableString.Invariant($"Create{dependency}(behavior, resolve, null)");
+					? FormattableString.Invariant($"self.Contains({dependency}) ? {NotCreated(parameter, index, className)} : {defaultValueOr}Create{dependency}(behavior, resolve, self)")
+					: FormattableString.Invariant($"{defaultValueOr}Create{dependency}(behavior, resolve, null)");
 			}
 
 			return FormattableString.Invariant($"resolve(typeof({parameter.TypeFullName}), \"{parameter.Name}\", out object? v{index}) ? global::Mockolate.Internals.MockDataSourceRegistry.Cast<{parameter.TypeFullName}>(v{index}, \"{parameter.Name}\", \"{className}\") : {fallback}");

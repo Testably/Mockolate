@@ -265,3 +265,13 @@ public class ConstructorDependencyHierarchy(IConstructorDerivedDependency derive
 	public IConstructorDerivedDependency Derived { get; } = derived;
 	public IConstructorBaseDependency Base { get; } = @base;
 }
+
+/// <summary>
+///     A mockable interface that is also a collection is mocked, not filled with an empty collection.
+/// </summary>
+public interface IConstructorItems : IEnumerable<int>;
+
+public class ConstructorDependencyItems(IConstructorItems items)
+{
+	public IConstructorItems Items { get; } = items;
+}
