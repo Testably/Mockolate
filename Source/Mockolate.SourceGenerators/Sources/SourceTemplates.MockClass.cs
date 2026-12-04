@@ -4207,10 +4207,64 @@ internal static partial class SourceTemplates
 		=> $"({parameter.ToNullableType()})({parameter.ExplicitDefaultValue})";
 
 	/// <summary>
+	///     Whether a <see langword="null" /> matcher for <paramref name="parameter" /> stands for its declared default
+	///     value. For an optional parameter, an explicit <see langword="null" /> means the same as a left-out argument,
+	///     independent of the overload it binds to, of the other parameters and of the target framework.
+	/// </summary>
+	private static bool NullMatcherIsDeclaredDefault(MethodParameter parameter)
+		=> parameter.HasExplicitDefaultValue && parameter.CanUseNullableParameterOverload();
+
+	/// <summary>
+	///     Whether a <see langword="null" /> value for <paramref name="parameter" /> has to be replaced by its declared
+	///     default value (see <see cref="NullMatcherIsDeclaredDefault" />): the value slot can hold
+	///     <see langword="null" /> and the declared default value is not <see langword="null" /> itself.
+	/// </summary>
+	private static bool NullValueIsDeclaredDefault(MethodParameter parameter)
+		=> NullMatcherIsDeclaredDefault(parameter) && !parameter.IsParams &&
+		   parameter.ExplicitDefaultValue is not (null or "null" or "default") &&
+		   (!parameter.Type.IsValueType || parameter.ToNullableType().EndsWith("?", StringComparison.Ordinal));
+
+	/// <summary>
+	///     Replaces a <see langword="null" /> argument of an optional parameter with its declared default value, as a
+	///     left-out argument (see <see cref="NullMatcherIsDeclaredDefault" />): a <see langword="null" /> value with the
+	///     value and, with <paramref name="matchers" />, a <see langword="null" /> matcher with a matcher of the value. Only the
+	///     first <paramref name="keptCount" /> parameters are arguments; <paramref name="names" /> are their names.
+	/// </summary>
+	private static void AppendNullArgumentDefaults(StringBuilder sb, string indent, MethodParameter[] parameters,
+		string[] names, bool[]? valueFlags, int keptCount, bool matchers)
+	{
+		for (int i = 0; i < keptCount && i < parameters.Length; i++)
+		{
+			MethodParameter parameter = parameters[i];
+			if (valueFlags?[i] == true)
+			{
+				if (NullValueIsDeclaredDefault(parameter))
+				{
+					sb.Append(indent).Append(names[i]).Append(" ??= ").Append(DeclaredDefaultValue(parameter)).Append(';')
+						.AppendLine();
+				}
+			}
+			else if (matchers && NullMatcherIsDeclaredDefault(parameter))
+			{
+				sb.Append(indent).Append(names[i]).Append(" ??= new global::Mockolate.Internals.LiteralParameterMatch<")
+					.Append(parameter.ToNullableType()).Append(">(").Append(DeclaredDefaultValue(parameter)).Append(");")
+					.AppendLine();
+			}
+		}
+	}
+
+	private static bool HasNullArgumentDefaults(MethodParameter[] parameters, bool[]? valueFlags, int keptCount,
+		bool matchers)
+		=> parameters.Take(keptCount).Select((p, i) => valueFlags?[i] == true
+			? NullValueIsDeclaredDefault(p)
+			: matchers && NullMatcherIsDeclaredDefault(p)).Any(x => x);
+
+	/// <summary>
 	///     The overloads of the classic setup and verify indexers: the matcher and value combinations of the keys, repeated
 	///     for every count of left-out trailing keys from <paramref name="firstOmittable" /> on. As in union mode, a
-	///     left-out key gets its own overload instead of a <c>= null</c> default, so that an explicit <see langword="null" />
-	///     keeps matching <see langword="null" />. The value flags cover every key; a left-out key is not a value.
+	///     left-out key gets its own overload instead of a <c>= null</c> default; an explicit <see langword="null" /> for an
+	///     optional key stands for its declared default value, as a left-out key does. The value flags cover every key; a
+	///     left-out key is not a value.
 	/// </summary>
 	private static IEnumerable<(int KeptCount, bool[]? ValueFlags)> GenerateIndexerOverloads(Property indexer,
 		int firstOmittable)
@@ -4243,7 +4297,7 @@ internal static partial class SourceTemplates
 	/// <summary>
 	///     The count of trailing optional parameters that the classic setup and verify overloads of
 	///     <paramref name="method" /> leave out through overloads of their own instead of <c>= null</c> defaults, as in union
-	///     mode and for indexers, so that an explicit <see langword="null" /> keeps standing for <c>default(T)</c>. Only a
+	///     mode and for indexers. An explicit <see langword="null" /> stands for the declared default value either way. Only a
 	///     single optional parameter qualifies: with more, a call can skip an earlier one by name, which needs its
 	///     <c>= null</c> default. Without overload priorities the shorter overloads would make a lone <see langword="null" />
 	///     ambiguous with the <c>IParameters</c> overload, and a same-named sibling (<paramref name="class" /> is
@@ -4303,8 +4357,7 @@ internal static partial class SourceTemplates
 
 	/// <summary>
 	///     The <c>= null</c> defaults of a classic method overload. With left-out parameters only a slot that cannot leave
-	///     out its parameter keeps one, as in union mode, so that an explicit <see langword="null" /> never stands for the
-	///     declared default value.
+	///     out its parameter keeps one, as in union mode, so that a left-out argument binds the overload without it.
 	/// </summary>
 	private static bool[] ComputeMethodTrailingDefaults(Method method, bool[]? valueFlags, int omittable, int keptCount)
 	{
@@ -4697,7 +4750,9 @@ internal static partial class SourceTemplates
 	///     <see langword="params" /> array. Its <see langword="null" /> then forwards to the call with every argument given
 	///     (<see cref="LoneNullArguments" />). A same-named sibling could capture that call (<paramref name="class" /> is
 	///     <see langword="null" /> for a delegate, which has none), and a classic <see langword="null" /> for a
-	///     non-nullable value type is a matcher rather than a value, so both keep the plain <c>IParameters</c> overload.
+	///     non-nullable value type is a matcher rather than a value, so both keep the plain <c>IParameters</c> overload,
+	///     unless the parameter is optional: its <see langword="null" /> stands for the declared default value, as a
+	///     left-out argument does.
 	///     A <see langword="params" /> array of a type parameter (<see cref="HasParamsMatchers" />) keeps its all-values overload
 	///     unpromoted, so the <c>IParameters</c> overload would take a lone <see langword="null" /> for it, where it stands
 	///     for a <see langword="null" /> array, or a lone <see langword="null" /> or <see langword="default" /> for the
@@ -4729,22 +4784,26 @@ internal static partial class SourceTemplates
 			: parameters.Length - 1;
 		return (!first.IsParams || paramsMatchers) &&
 		       first.CanUseNullableParameterOverload() &&
-		       (useUnionOverloads || !first.Type.IsValueType || first.Type.CanBeNullable || paramsMatchers) &&
+		       (useUnionOverloads || !first.Type.IsValueType || first.Type.CanBeNullable || paramsMatchers ||
+		        first.HasExplicitDefaultValue) &&
 		       (parameters.Length > 1 || first.Type.SpecialType == SpecialType.System_Object ||
-		        MayHoldMatcher(first) || paramsMatchers || besideGenericSibling) &&
+		        MayHoldMatcher(first) || paramsMatchers || besideGenericSibling || first.HasExplicitDefaultValue) &&
 		       parameters.Skip(1).Take(optionalCount)
 			       .All(p => p.HasExplicitDefaultValue && p.CanUseNullableParameterOverload());
 	}
 
 	/// <summary>
-	///     <c>default(T)</c> for the first parameter and the declared default value for the optional ones, each typed, so
+	///     The declared default value of an optional first parameter, or else <c>default(T)</c>, and the declared default
+	///     value for the optional ones, each typed, so
 	///     that the call binds the all-values overload without relying on overload priorities.
 	/// </summary>
 	private static string LoneNullArguments(Method method)
 	{
 		MethodParameter[] parameters = method.Parameters.AsArray();
 		StringBuilder arguments = new();
-		arguments.Append("default(").Append(parameters[0].ToNullableType()).Append(')');
+		arguments.Append(parameters[0].HasExplicitDefaultValue
+			? DeclaredDefaultValue(parameters[0])
+			: $"default({parameters[0].ToNullableType()})");
 		foreach (MethodParameter parameter in parameters.Skip(1).Where(p => !p.IsParams))
 		{
 			arguments.Append(", (").Append(parameter.ToNullableType()).Append(")(")
@@ -5483,7 +5542,7 @@ internal static partial class SourceTemplates
 				{
 					int omittable = OmittableMethodParameterCount(@class, method, hasOverloadResolutionPriority);
 					AppendMethodSetupImplementation(sb, method, mockRegistryName, setupName, useParameters: false,
-						memberIds, memberIdPrefix, scopeExpression: scopeExpression, omittable: omittable);
+						memberIds, memberIdPrefix, scopeExpression: scopeExpression);
 					if (TryGetPerElementParamsParameter(method))
 					{
 						AppendMethodSetupImplementation(sb, method, mockRegistryName, setupName, useParameters: false,
@@ -5502,8 +5561,7 @@ internal static partial class SourceTemplates
 						foreach (bool[] valueFlags in GenerateValueFlagCombinations(method.Parameters))
 						{
 							AppendMethodSetupImplementation(sb, method, mockRegistryName, setupName, useParameters: false,
-								memberIds, memberIdPrefix, valueFlags: valueFlags, scopeExpression: scopeExpression,
-								omittable: omittable);
+								memberIds, memberIdPrefix, valueFlags: valueFlags, scopeExpression: scopeExpression);
 						}
 					}
 					else
@@ -5511,8 +5569,7 @@ internal static partial class SourceTemplates
 						foreach (bool[] valueFlags in GenerateValueFlagsAboveMaxExplicitParameters(method.Parameters))
 						{
 							AppendMethodSetupImplementation(sb, method, mockRegistryName, setupName, useParameters: false,
-								memberIds, memberIdPrefix, valueFlags: valueFlags, scopeExpression: scopeExpression,
-								omittable: omittable);
+								memberIds, memberIdPrefix, valueFlags: valueFlags, scopeExpression: scopeExpression);
 						}
 					}
 
@@ -5520,7 +5577,7 @@ internal static partial class SourceTemplates
 					{
 						AppendMethodSetupImplementation(sb, method, mockRegistryName, setupName, useParameters: false,
 							memberIds, memberIdPrefix, valueFlags: valueFlags, scopeExpression: scopeExpression,
-							omittable: omittable, keptCount: keptCount);
+							keptCount: keptCount);
 					}
 				}
 			}
@@ -5534,7 +5591,7 @@ internal static partial class SourceTemplates
 		bool useParameters, MemberIdTable memberIds, string memberIdPrefix,
 		string? methodNameOverride = null, bool[]? valueFlags = null,
 		string? scopeExpression = null, bool perElementParams = false, bool forwardsLoneNull = false,
-		bool emptyParams = false, int omittable = 0, int? keptCount = null)
+		bool emptyParams = false, int? keptCount = null)
 	{
 		// Setup-side carve-out: methods returning a non-span ref struct and delegates with a ref-struct
 		// parameter have no setup interface declaration (see AppendMethodSetupDefinition), so no
@@ -5691,6 +5748,12 @@ internal static partial class SourceTemplates
 		}
 
 		sb.AppendLine("\t\t{");
+		if (!useParameters)
+		{
+			AppendNullArgumentDefaults(sb, "\t\t\t", method.Parameters.AsArray(),
+				method.Parameters.Select(p => p.Name).ToArray(), valueFlags, method.Parameters.Count, matchers: false);
+		}
+
 		if (emptyParams)
 		{
 			AppendEmptyParamsLocal(sb, method);
@@ -5828,7 +5891,7 @@ internal static partial class SourceTemplates
 				}
 				else
 				{
-					AppendNamedParameter(sb, parameter, nullIsDeclaredDefault: omittable == 0);
+					AppendNamedParameter(sb, parameter);
 				}
 
 				j++;
@@ -6181,6 +6244,8 @@ internal static partial class SourceTemplates
 		sb.Append("\t\t{").AppendLine();
 		sb.Append("\t\t\tget").AppendLine();
 		sb.Append("\t\t\t{").AppendLine();
+		AppendNullArgumentDefaults(sb, "\t\t\t\t", indexer.IndexerParameters.Value.AsArray(), indexerNames, valueFlags,
+			keptCount, matchers: true);
 		sb.Append("\t\t\t\tvar indexerSetup = new global::Mockolate.Setup.IndexerSetup<")
 			.AppendTypeOrWrapper(indexer.Type);
 		foreach (MethodParameter parameter in indexer.IndexerParameters!)
@@ -6562,6 +6627,9 @@ internal static partial class SourceTemplates
 		sb.Append("\t\t{").AppendLine();
 		sb.Append("\t\t\tget").AppendLine();
 		sb.Append("\t\t\t{").AppendLine();
+		// A null key of an optional parameter stands for its declared default value, as a left-out key does.
+		AppendNullArgumentDefaults(sb, "\t\t\t\t", keys, keys.Select(p => p.Name).ToArray(), valueFlags, keptCount,
+			matchers: true);
 		// A left-out key becomes a local matcher of its declared default value, so that the matching and the failure
 		// message treat it like a matcher argument.
 		for (int keyIndex = keptCount; keyIndex < keys.Length; keyIndex++)
@@ -7330,7 +7398,7 @@ internal static partial class SourceTemplates
 				{
 					int omittable = OmittableMethodParameterCount(@class, method, hasOverloadResolutionPriority);
 					AppendMethodVerifyImplementation(sb, method, mockRegistryName, verifyName, useParameters: false,
-						memberIds, memberIdPrefix, useTypedRecords, omittable: omittable);
+						memberIds, memberIdPrefix, useTypedRecords);
 					if (TryGetPerElementParamsParameter(method))
 					{
 						AppendMethodVerifyImplementation(sb, method, mockRegistryName, verifyName, useParameters: false,
@@ -7348,7 +7416,7 @@ internal static partial class SourceTemplates
 						foreach (bool[] valueFlags in GenerateValueFlagCombinations(method.Parameters))
 						{
 							AppendMethodVerifyImplementation(sb, method, mockRegistryName, verifyName, useParameters: false,
-								memberIds, memberIdPrefix, useTypedRecords, valueFlags: valueFlags, omittable: omittable);
+								memberIds, memberIdPrefix, useTypedRecords, valueFlags: valueFlags);
 						}
 					}
 					else
@@ -7356,14 +7424,14 @@ internal static partial class SourceTemplates
 						foreach (bool[] valueFlags in GenerateValueFlagsAboveMaxExplicitParameters(method.Parameters))
 						{
 							AppendMethodVerifyImplementation(sb, method, mockRegistryName, verifyName, useParameters: false,
-								memberIds, memberIdPrefix, useTypedRecords, valueFlags: valueFlags, omittable: omittable);
+								memberIds, memberIdPrefix, useTypedRecords, valueFlags: valueFlags);
 						}
 					}
 
 					foreach ((int keptCount, bool[]? valueFlags) in GenerateOmittedMethodOverloads(method, omittable))
 					{
 						AppendMethodVerifyImplementation(sb, method, mockRegistryName, verifyName, useParameters: false,
-							memberIds, memberIdPrefix, useTypedRecords, valueFlags: valueFlags, omittable: omittable,
+							memberIds, memberIdPrefix, useTypedRecords, valueFlags: valueFlags,
 							keptCount: keptCount);
 					}
 				}
@@ -7411,7 +7479,7 @@ internal static partial class SourceTemplates
 		string verifyName,
 		bool useParameters, MemberIdTable memberIds, string memberIdPrefix, bool useTypedRecords,
 		string? methodNameOverride = null, bool[]? valueFlags = null, bool perElementParams = false,
-		bool forwardsLoneNull = false, bool emptyParams = false, int omittable = 0, int? keptCount = null)
+		bool forwardsLoneNull = false, bool emptyParams = false, int? keptCount = null)
 #pragma warning restore S107
 	{
 		// Mirror the AppendMethodVerifyDefinition short-circuit for ref-struct signatures.
@@ -7525,6 +7593,11 @@ internal static partial class SourceTemplates
 		                         && !HasParamsValueParameter(method, valueFlags)
 		                         && noRefStruct;
 
+		// A null value for an optional parameter stands for its declared default value, as a left-out argument does.
+		MethodParameter[] allParameters = method.Parameters.AsArray();
+		string[] allNames = allParameters.Select(p => p.Name).ToArray();
+		bool hasValueDefaults = !useParameters &&
+		                        HasNullArgumentDefaults(allParameters, valueFlags, allParameters.Length, matchers: false);
 		if (canUseLiteralVerify)
 		{
 			// Bare-value verify path: every parameter is a literal value, so we can route through the
@@ -7532,7 +7605,15 @@ internal static partial class SourceTemplates
 			// allocation) and uses Method{N}LiteralCountSource for the allocation-free fast path. The
 			// memberId may be -1 here when typed recording is off, which the runtime overload handles by
 			// dispatching to the slow predicate-based VerifyMethod.
-			sb.Append("\t\t\t=> this.").Append(mockRegistryName).Append(".VerifyMethod<").Append(verifyName);
+			if (hasValueDefaults)
+			{
+				sb.Append("\t\t{").AppendLine();
+				AppendNullArgumentDefaults(sb, "\t\t\t", allParameters, allNames, valueFlags, allParameters.Length,
+					matchers: false);
+			}
+
+			sb.Append(hasValueDefaults ? "\t\t\treturn this." : "\t\t\t=> this.").Append(mockRegistryName)
+				.Append(".VerifyMethod<").Append(verifyName);
 			foreach (MethodParameter parameter in method.Parameters)
 			{
 				sb.Append(", ").Append(parameter.ToTypeOrWrapper());
@@ -7545,17 +7626,21 @@ internal static partial class SourceTemplates
 			}
 
 			AppendStaticExpectationLambda(sb, method);
+			if (hasValueDefaults)
+			{
+				sb.Append("\t\t}").AppendLine();
+			}
+
 			return;
 		}
 
-		// Without overloads that leave out optional parameters, an omitted one and a null matcher for it stand for the
-		// declared default value, like in the setup, so the matcher is replaced up front and every verify path and the
-		// failure message see the value.
+		// A null matcher for an optional parameter stands for the declared default value, as a left-out argument does
+		// and like in the setup, so the matcher is replaced up front and every verify path and the failure message see
+		// the value.
 		bool[] usesDeclaredDefault = method.Parameters
-			.Select((p, i) => !useParameters && omittable == 0 && valueFlags?[i] != true &&
-			                  p.HasExplicitDefaultValue && p.CanUseNullableParameterOverload())
+			.Select((p, i) => !useParameters && valueFlags?[i] != true && NullMatcherIsDeclaredDefault(p))
 			.ToArray();
-		bool hasDeclaredDefaults = usesDeclaredDefault.Any(x => x);
+		bool hasDeclaredDefaults = usesDeclaredDefault.Any(x => x) || hasValueDefaults;
 
 		if (canUseTypedVerify)
 		{
@@ -7570,7 +7655,7 @@ internal static partial class SourceTemplates
 			if (hasBlockBody)
 			{
 				sb.Append("\t\t{").AppendLine();
-				AppendDeclaredDefaultMatchers(sb, method, usesDeclaredDefault);
+				AppendDeclaredDefaultMatchers(sb, method, usesDeclaredDefault, useParameters ? null : valueFlags);
 				for (int i = 0; i < parameters.Length; i++)
 				{
 					if (literalNames[i] is not null)
@@ -7646,7 +7731,7 @@ internal static partial class SourceTemplates
 		if (usesBlockBody)
 		{
 			sb.Append("\t\t{").AppendLine();
-			AppendDeclaredDefaultMatchers(sb, method, usesDeclaredDefault);
+			AppendDeclaredDefaultMatchers(sb, method, usesDeclaredDefault, useParameters ? null : valueFlags);
 			for (int k = 0; k < slowParameters.Length; k++)
 			{
 				if (matchNames[k] is not null && slowParameters[k].IsParams)
@@ -7823,7 +7908,8 @@ internal static partial class SourceTemplates
 		sb.Append("\t\t\t\t}");
 	}
 
-	private static void AppendDeclaredDefaultMatchers(StringBuilder sb, Method method, bool[] usesDeclaredDefault)
+	private static void AppendDeclaredDefaultMatchers(StringBuilder sb, Method method, bool[] usesDeclaredDefault,
+		bool[]? valueFlags)
 	{
 		MethodParameter[] parameters = method.Parameters.AsArray();
 		for (int i = 0; i < parameters.Length; i++)
@@ -7835,6 +7921,12 @@ internal static partial class SourceTemplates
 					.Append(parameters[i].ToNullableType()).Append(">(").Append(parameters[i].ExplicitDefaultValue)
 					.Append(");").AppendLine();
 			}
+		}
+
+		if (valueFlags is not null)
+		{
+			AppendNullArgumentDefaults(sb, "\t\t\t", parameters, parameters.Select(p => p.Name).ToArray(), valueFlags,
+				parameters.Length, matchers: false);
 		}
 	}
 

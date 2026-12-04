@@ -453,12 +453,10 @@ internal static partial class SourceTemplates
 		=> string.Join(", ", parameters.Select(p => $"{p.RefKind.GetString()}{p.Name}"));
 
 	/// <summary>
-	///     Appends a NamedParameter with nullable handling. With <paramref name="nullIsDeclaredDefault" /> a
-	///     <see langword="null" /> matcher stands for the declared default value, as the <c>= null</c> default of an
-	///     optional parameter does.
+	///     Appends a NamedParameter with nullable handling. A <see langword="null" /> matcher for an optional parameter
+	///     stands for its declared default value, as a left-out argument does.
 	/// </summary>
-	private static void AppendNamedParameter(StringBuilder sb, MethodParameter parameter,
-		bool nullIsDeclaredDefault = true)
+	private static void AppendNamedParameter(StringBuilder sb, MethodParameter parameter)
 	{
 		bool useCovarianceAdapter = parameter.RefKind is RefKind.None or RefKind.In;
 		if (useCovarianceAdapter)
@@ -481,7 +479,7 @@ internal static partial class SourceTemplates
 		sb.Append(parameter.Name);
 		if (parameter.CanUseNullableParameterOverload())
 		{
-			if (parameter.HasExplicitDefaultValue && nullIsDeclaredDefault)
+			if (parameter.HasExplicitDefaultValue)
 			{
 				sb.Append(" ?? global::Mockolate.It.Is<").Append(parameter.ToNullableType()).Append(">(")
 					.Append(parameter.ExplicitDefaultValue).Append(')');

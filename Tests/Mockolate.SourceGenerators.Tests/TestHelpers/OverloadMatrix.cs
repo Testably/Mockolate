@@ -122,7 +122,7 @@ public static class OverloadMatrix
 			string probes = $"Probes{members.IndexOf(member)}";
 			foreach ((string prefix, string kind, string suffix) in new[]
 			         {
-				         ("S", "Setup", ".Returns(1)"), ("V", "Verify", ".Once()"),
+				         ("S", "Setup", ".Returns(1)"), ("V", "Verify", member.VerifySuffix + ".Once()"),
 			         })
 			{
 				string access = member.Name is null ? kind : $"{kind}.{member.Name}";
@@ -181,5 +181,7 @@ public static class OverloadMatrix
 		return bindings;
 	}
 
-	public sealed record Member(string Type, string? Name, (string Label, string Invocation)[] Probes);
+	/// <param name="VerifySuffix">Inserted before <c>.Once()</c> of a verification, e.g. <c>.Got()</c> for an indexer.</param>
+	public sealed record Member(string Type, string? Name, (string Label, string Invocation)[] Probes,
+		string VerifySuffix = "");
 }

@@ -145,11 +145,11 @@ public sealed partial class ClassicVerifyTests
 		string[] messages = (string[])assembly.GetType("MyCode.Scenarios")!.GetMethod("Run")!.Invoke(null, null)!;
 
 		await That(messages).IsEqualTo([
-			"0, 0, 0, 0, 0, 0",
-			"1, 1, 1, 1, 1",
+			"0, 0, 0, 1, 0, 0",
+			"1, 1, 0, 1, 1",
 			"Expected that mock invoked method One(null) at least once, but it never did.",
 			"Expected that mock invoked method Optional(null, 5) at least once, but it never did.",
-			"Expected that mock invoked method OptionalWithNonNullDefault(null, 5) at least once, but it never did.",
+			"no exception",
 			"Expected that mock invoked method WithParams(null, []) at least once, but it never did.",
 			"no exception",
 			"no exception",
@@ -157,7 +157,7 @@ public sealed partial class ClassicVerifyTests
 			"no exception",
 			"no exception",
 			"no exception",
-		]).Because("a lone null literal means the call with a null first argument and the declared defaults, also where it binds to the IParameters overload");
+		]).Because("a lone null literal means the call with a null first argument and the declared defaults, also where it binds to the IParameters overload, and for an optional first parameter its declared default value, as a left-out argument");
 	}
 
 	[Test]

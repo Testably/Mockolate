@@ -113,30 +113,35 @@ public sealed partial class UnionSetupTests
 	}
 
 	[Test]
-	public async Task Setup_WithDefaultForOptionalParameter_ShouldMatchTheTypeDefault()
+	public async Task Setup_WithDefaultForOptionalParameter_ShouldMatchTheDeclaredDefault()
 	{
 		IUnionService sut = IUnionService.CreateMock();
+#pragma warning disable Mockolate0017 // The test checks what a default literal for an optional parameter matches.
 		sut.Mock.Setup.WithDefault(default).Returns(3);
+#pragma warning restore Mockolate0017
+		sut.Mock.Setup.WithDefault(It.Is(0)).Returns(4);
 
 		int forZero = sut.WithDefault(0);
 		int forDeclaredDefault = sut.WithDefault();
 
-		await That(forZero).IsEqualTo(3);
-		await That(forDeclaredDefault).IsEqualTo(0).Because("only an omitted argument stands for the declared default");
+		await That(forZero).IsEqualTo(4);
+		await That(forDeclaredDefault).IsEqualTo(3)
+			.Because("a default literal for an optional parameter stands for the declared default, as an omitted argument does");
 	}
 
 	[Test]
-	public async Task Setup_WithNullForOptionalNullableParameter_ShouldMatchNull()
+	public async Task Setup_WithNullForOptionalNullableParameter_ShouldMatchTheDeclaredDefault()
 	{
 		IUnionService sut = IUnionService.CreateMock();
-		sut.Mock.Setup.Greet(null).Returns("null");
-		sut.Mock.Setup.Greet().Returns("declared");
+		sut.Mock.Setup.Greet(null).Returns("declared");
+		sut.Mock.Setup.Greet(It.IsNull<string?>()).Returns("null");
 
 		string forNull = sut.Greet(null);
 		string forDeclaredDefault = sut.Greet();
 
 		await That(forNull).IsEqualTo("null");
-		await That(forDeclaredDefault).IsEqualTo("declared");
+		await That(forDeclaredDefault).IsEqualTo("declared")
+			.Because("a null literal for an optional parameter stands for the declared default, as an omitted argument does");
 	}
 
 	[Test]
@@ -148,7 +153,10 @@ public sealed partial class UnionSetupTests
 		sut.WithDefault(0);
 
 		await That(sut.Mock.Verify.WithDefault()).Twice();
-		await That(sut.Mock.Verify.WithDefault(default)).Once();
+#pragma warning disable Mockolate0017 // The test checks what a default literal for an optional parameter matches.
+		await That(sut.Mock.Verify.WithDefault(default)).Twice();
+#pragma warning restore Mockolate0017
+		await That(sut.Mock.Verify.WithDefault(It.Is(0))).Once();
 	}
 
 	[Test]
@@ -437,18 +445,19 @@ public sealed partial class UnionSetupTests
 	}
 
 	[Test]
-	public async Task IndexerSetup_WithNullKey_ShouldMatchTheTypeDefault()
+	public async Task IndexerSetup_WithNullKey_ShouldMatchTheDeclaredDefault()
 	{
 		IDefaultKeyIndexer sut = IDefaultKeyIndexer.CreateMock();
-		sut.Mock.Setup[1, null].Returns("default");
+		sut.Mock.Setup[1, null].Returns("declared");
 
 		string forZero = sut[1, 0];
 		string forDeclaredDefault = sut[1];
 
-		await That(forZero).IsEqualTo("default");
-		await That(forDeclaredDefault).IsNotEqualTo("default");
+		await That(forZero).IsNotEqualTo("declared");
+		await That(forDeclaredDefault).IsEqualTo("declared");
 		await That(sut.Mock.Verify[1, null].Got()).Once();
 		await That(sut.Mock.Verify[1, 7].Got()).Once();
+		await That(sut.Mock.Verify[1, It.Is(0)].Got()).Once();
 	}
 
 	[Test]

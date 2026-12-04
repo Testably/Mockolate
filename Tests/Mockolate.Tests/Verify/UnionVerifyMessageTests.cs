@@ -74,7 +74,7 @@ public sealed partial class UnionVerifyMessageTests
 			"Expected that mock invoked method Register(System.Func`2[System.Int32,System.Boolean]) at least once, but it never did.",
 			"Expected that mock invoked method Register(null) at least once, but it never did.",
 			"Expected that mock invoked method WithDefault(1, \"x\") at least once, but it never did.",
-			"Expected that mock invoked method WithDefault(It.IsAny<int>(), null) at least once, but it never did.",
+			"Expected that mock invoked method WithDefault(It.IsAny<int>(), \"x\") at least once, but it never did.",
 			"Expected that mock invoked method WithDefault(x => x > 0, \"x\") at least once, but it never did.",
 			"Expected that mock invoked method Keywords(1, null) at least once, but it never did.",
 			"Expected that mock invoked method Keywords(p => p > 0, v => v == null) at least once, but it never did.",
@@ -82,7 +82,7 @@ public sealed partial class UnionVerifyMessageTests
 			"Expected that mock invoked method Clash(v => v > 0, \"a\", It.IsAny<string>()) at least once, but it never did.",
 			"Expected that mock invoked method Fixed(null, It.IsOut<int>()) at least once, but it never did.",
 			"Expected that mock invoked method Many(1, 2, 3, 4, null) at least once, but it never did.",
-		]).Because("union mode prints a null literal and a null matcher as null and a predicate as its caller expression");
+		]).Because("union mode prints a null literal and a null matcher as null, a null for an optional parameter as its declared default, and a predicate as its caller expression");
 	}
 
 	[Test]

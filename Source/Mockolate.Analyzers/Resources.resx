@@ -172,6 +172,23 @@
 	<data name="Mockolate0005Title" xml:space="preserve">
 		<value>Logging setups and verifications need a mock that intercepts the log calls</value>
 	</data>
+	<data name="Mockolate0017Description" xml:space="preserve">
+		<value>A parameter of a non-nullable value type, such as int, cannot be null, so a null literal for it in Setup or Verify is no null argument: it silently matches the default value of the type, for example 0. For an optional parameter, a null or default literal for a matcher stands for its declared default value, as a left-out argument does, so a default literal does not match the default value of the type when the declared default value differs.</value>
+	</data>
+	<data name="Mockolate0017MessageFormat" xml:space="preserve">
+		<value>'{0}' for the parameter '{1}' matches {2}</value>
+	</data>
+	<data name="Mockolate0017Title" xml:space="preserve">
+		<value>A null or default literal for a value type matches another value</value>
+	</data>
+	<data name="Mockolate0017DefaultValueHint" xml:space="preserve">
+		<value>the default value of '{0}', not a null argument; pass the value or a matcher instead</value>
+		<comment>Completes Mockolate0017MessageFormat for a null literal for a parameter of a non-nullable value type. {0} is the value type.</comment>
+	</data>
+	<data name="Mockolate0017DeclaredDefaultHint" xml:space="preserve">
+		<value>its declared default value {0}, as a left-out argument does, not the default value of '{1}'; pass the value instead</value>
+		<comment>Completes Mockolate0017MessageFormat for a default literal for an optional parameter of a non-nullable value type. {0} is the declared default value, {1} is the value type.</comment>
+	</data>
 	<data name="Mockolate0006Description" xml:space="preserve">
 		<value>A lone null or default literal that binds to an IParameters overload is not a null argument. No parameter of the member can be null there, so the literal means any parameters and the setup or verification matches every call.</value>
 	</data>

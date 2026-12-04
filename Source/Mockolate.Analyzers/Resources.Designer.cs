@@ -798,6 +798,51 @@ namespace Mockolate.Analyzers {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to its declared default value {0}, as a left-out argument does, not the default value of &apos;{1}&apos;; pass the value instead.
+        /// </summary>
+        internal static string Mockolate0017DeclaredDefaultHint {
+            get {
+                return ResourceManager.GetString("Mockolate0017DeclaredDefaultHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to the default value of &apos;{0}&apos;, not a null argument; pass the value or a matcher instead.
+        /// </summary>
+        internal static string Mockolate0017DefaultValueHint {
+            get {
+                return ResourceManager.GetString("Mockolate0017DefaultValueHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A parameter of a non-nullable value type, such as int, cannot be null, so a null literal for it in Setup or Verify is no null argument: it silently matches the default value of the type, for example 0. For an optional parameter, a null or default literal for a matcher stands for its declared default value, as a left-out argument does, so a default literal does not match the default value of the type when the declared default value differs..
+        /// </summary>
+        internal static string Mockolate0017Description {
+            get {
+                return ResourceManager.GetString("Mockolate0017Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to &apos;{0}&apos; for the parameter &apos;{1}&apos; matches {2}.
+        /// </summary>
+        internal static string Mockolate0017MessageFormat {
+            get {
+                return ResourceManager.GetString("Mockolate0017MessageFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A null or default literal for a value type matches another value.
+        /// </summary>
+        internal static string Mockolate0017Title {
+            get {
+                return ResourceManager.GetString("Mockolate0017Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Add the explicit type '{0}'.
         /// </summary>
         internal static string UnionArgumentCodeFixTitle {

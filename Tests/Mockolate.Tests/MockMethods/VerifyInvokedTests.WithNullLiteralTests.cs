@@ -6,6 +6,8 @@ using Mockolate.Verify;
 
 namespace Mockolate.Tests.MockMethods;
 
+#pragma warning disable Mockolate0017 // These tests check what a null literal for a value type matches.
+
 public sealed partial class VerifyInvokedTests
 {
 	public sealed class WithNullLiteralTests
@@ -25,7 +27,7 @@ public sealed partial class VerifyInvokedTests
 			sut.TwoNullableInt(1, 1);
 			sut.OptionalObject("a");
 			sut.OptionalString("a");
-			sut.OptionalWithNonNullDefault("x");
+			sut.OptionalWithNonNullDefault("y");
 			sut.WithParams("a");
 
 			string[] messages =
@@ -57,9 +59,9 @@ public sealed partial class VerifyInvokedTests
 				"Expected that mock invoked method TwoNullableInt(null, 1) exactly once, but it never did.",
 				"Expected that mock invoked method OptionalObject(null, 5) exactly once, but it never did.",
 				"Expected that mock invoked method OptionalString(null, 5) exactly once, but it never did.",
-				"Expected that mock invoked method OptionalWithNonNullDefault(null, 5) exactly once, but it never did.",
+				"Expected that mock invoked method OptionalWithNonNullDefault(\"x\", 5) exactly once, but it never did.",
 				"Expected that mock invoked method WithParams(null, []) exactly once, but it never did.",
-			]).Because("a null literal means that the argument was null, not that any argument matches");
+			]).Because("a null literal means that the argument was null, or the declared default value of an optional parameter, not that any argument matches");
 		}
 
 		[Test]
@@ -151,7 +153,7 @@ public sealed partial class VerifyInvokedTests
 				sut.TwoNullableInt(null, 1),
 				sut.OptionalObject(null),
 				sut.OptionalString(null),
-				sut.OptionalWithNonNullDefault(null),
+				sut.OptionalWithNonNullDefault(),
 				sut.WithParams(null),
 			];
 			int[] forOther =
@@ -170,13 +172,13 @@ public sealed partial class VerifyInvokedTests
 				sut.OptionalString("a"),
 				sut.OptionalObject(null, 6),
 				sut.OptionalString(null, 6),
-				sut.OptionalWithNonNullDefault(),
+				sut.OptionalWithNonNullDefault(null),
 				sut.WithParams("a"),
 				sut.WithParams(null, 1),
 			];
 
 			await That(forNull).All().AreEqualTo(1)
-				.Because("a setup with a null literal matches the calls whose argument was null");
+				.Because("a setup with a null literal matches the calls whose argument was null, or the declared default value of an optional parameter");
 			await That(forOther).All().AreEqualTo(0)
 				.Because("a setup with a null literal must not match a non-null argument");
 		}

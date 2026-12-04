@@ -33,8 +33,8 @@ public sealed partial class VerifyGotIndexerTests
 			await That(sut.Mock.Verify[1].Got()).Once();
 			await That(sut.Mock.Verify[It.IsAny<int>(), 6].Got()).Once();
 			await That(sut.Mock.Verify[It.IsAny<int>(), It.IsNull<int?>()].Got()).Once();
-			await That(sut.Mock.Verify[It.IsAny<int>(), null].Got()).Once()
-				.Because("only a left-out key stands for its declared default");
+			await That(sut.Mock.Verify[It.IsAny<int>(), null].Got()).Twice()
+				.Because("an explicit null key stands for its declared default, as a left-out key");
 		}
 
 		[Test]

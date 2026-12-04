@@ -291,11 +291,27 @@ await That(shelf.Mock.Verify["Dark"].Got()).Once();
 await That(shelf.Mock.Verify["Dark", 2].Got()).Never();
 ```
 
+An explicit `null` for an optional parameter or indexer key means the same as leaving it out: it stands for the declared default value, whether it is a `null` literal, a `null` matcher or a `null` value from a variable. `Restock(It.IsAny<string>(), null)` matches an `amount` of `10`, as `Restock(It.IsAny<string>())` does. Wherever the call compiles, this does not depend on the number of optional parameters, on overloads of the method, on the target framework or on [union mode](#union-parameters-c-15). To match a `null` argument of a nullable optional parameter, use `It.IsNull<T>()`:
+
+```csharp
+public interface IChocolateLabel
+{
+    bool Print(string type, string? flavor = "Dark");
+}
+
+IChocolateLabel label = IChocolateLabel.CreateMock();
+label.Mock.Setup.Print(It.IsAny<string>()).Returns(true);                       // flavor "Dark"
+label.Mock.Setup.Print(It.IsAny<string>(), It.IsNull<string>()).Returns(false); // flavor null
+```
+
+Without `OverloadResolutionPriorityAttribute`, which ships with .NET 9, for example on .NET 8 or .NET Framework, a `null` literal for an optional parameter of a nullable type is often ambiguous between the value and matcher overloads (CS0121), for example `Print(It.IsAny<string>(), null)` or `Print("Dark", null)`, and so is a lone `null` for a method whose only parameter is optional. Leave out the argument, pass the declared default value or a matcher such as `It.IsNull<string>()`, or cast the `null`, for example `(string?)null`, which also stands for the declared default value.
+
 <details>
 <summary>Left-out parameters and keys</summary>
 
-- A left-out parameter or indexer key gets its own overload, so an explicit `null` stands for `default(T)` of the parameter type, not for the declared default value: `Restock(It.IsAny<string>(), null)` matches an `amount` of `0`.
-- Without union mode, a method keeps the declared default value for an explicit `null` when it has more than one optional parameter, so that a call can still skip one by name, when another method of the same type has the same name, or when the project has no `OverloadResolutionPriorityAttribute` (it ships with .NET 9).
+- When the declared default value is `null`, an explicit `null` matches `null`, as a left-out argument does.
+- A `default` literal for a matcher of an optional parameter also stands for the declared default value. For a method, next to values only, such as `Restock("Dark", default)`, it binds to the value overload and matches `default(T)` of the parameter type instead, except in union mode. For an indexer key it always binds the matcher, so `Setup["Dark", default]` matches the declared default value, as `Setup["Dark"]` does. The [Mockolate0017](10-analyzers.md#mockolate0017) analyzer flags a `default` literal that stands for a declared default value other than `default(T)`; pass the value instead.
+- For a parameter of a non-nullable value type that is not optional, such as `int`, a `null` literal cannot be a `null` argument and matches `default(T)`, for example `0`. The [Mockolate0017](10-analyzers.md#mockolate0017) analyzer flags it.
 - When another indexer of the same type has fewer keys, setups and verifications of the indexer need every key. `Setup["Dark"]` then always means the indexer with one key, as `shelf["Dark"]` does.
 
 </details>
@@ -483,7 +499,8 @@ Union mode is enabled automatically when the project compiles with C# 15 or late
 <details>
 <summary>Union parameter semantics</summary>
 
-- `null` and `default` stand for `default(T)` of the parameter type. Leaving out an optional parameter stands for its declared default value.
+- `null` and `default` stand for `default(T)` of the parameter type. For an optional parameter, they stand for its declared default value, as leaving out the argument does.
+- The overloads leave out trailing optional parameters instead of declaring defaults for them, so a setup or verification cannot skip an optional parameter by name: for `Restock(string type, int amount = 10, string? flavor = "Dark")`, `Setup.Restock(It.IsAny<string>(), flavor: It.IsNull<string>())` does not compile (CS1501). Pass the arguments before it instead, for example `null` for the declared default value: `Setup.Restock(It.IsAny<string>(), null, It.IsNull<string>())`.
 - A union-typed parameter does not pass its type on to the argument: a collection expression, a target-typed `new(…)` or a value that relies on a user-defined implicit conversion needs an explicit type, for example `new TimeSpan(0, 0, 5)` or `(ReadOnlyMemory<byte>)bytes`. Alternatively, name the type in a matcher, as in `It.Is<TimeSpan>(new(0, 0, 5))`. A [code fix](10-analyzers.md#explicit-types-for-union-parameters) adds the explicit type.
 - A parameter whose type is a delegate offers the raw delegate instead of a predicate, so a lambda is still matched as a value.
 - For an `object` parameter, a lambda literal is a predicate, while a delegate stored in a variable is a value.
