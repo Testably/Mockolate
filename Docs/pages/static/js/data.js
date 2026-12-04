@@ -2388,6 +2388,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 20:59:00 2026 \u002B0100",
         "message": "fix: implement re-abstracted and ambiguous interface members in mocks (#1262)"
+      },
+      {
+        "sha": "f2e7b78576351dafc034b46903706e22db68103e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 20:59:22 2026 \u002B0100",
+        "message": "feat: let the type of a matcher select the type arguments in SetupGeneric and VerifyGeneric (#1251)"
       }
     ],
     "labels": [
@@ -2788,7 +2794,8 @@ window.BENCHMARK_DATA = {
       "f00f5cd3",
       "3d035d56",
       "8db29bc0",
-      "1210fc34"
+      "1210fc34",
+      "f2e7b785"
     ],
     "datasets": [
       {
@@ -3192,7 +3199,8 @@ window.BENCHMARK_DATA = {
           241.9283682823181,
           198.96585308710735,
           151.85256643295287,
-          175.59571722575598
+          175.59571722575598,
+          160.52568802833557
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3521,6 +3529,7 @@ window.BENCHMARK_DATA = {
           800,
           800,
           800,
+          808,
           808,
           808,
           808,
@@ -4013,7 +4022,8 @@ window.BENCHMARK_DATA = {
           75855.81176757812,
           78378.7407414363,
           60476.1255859375,
-          62796.80215890067
+          62796.80215890067,
+          60194.45925467355
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4422,6 +4432,7 @@ window.BENCHMARK_DATA = {
           9050,
           9056,
           9167,
+          9056,
           9056
         ],
         "borderColor": "#A052B0",
@@ -4834,7 +4845,8 @@ window.BENCHMARK_DATA = {
           4492.311188252767,
           4293.419472914476,
           3203.1074784596763,
-          3634.9251307169598
+          3634.9251307169598,
+          3312.346438271659
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -4995,6 +5007,7 @@ window.BENCHMARK_DATA = {
           7896,
           7896,
           7896,
+          7864,
           7864,
           7864,
           7864,
@@ -5655,7 +5668,8 @@ window.BENCHMARK_DATA = {
           4550.098972027118,
           4088.637620108468,
           3090.650286102295,
-          3586.6678614298503
+          3586.6678614298503,
+          3249.233236694336
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -6062,6 +6076,7 @@ window.BENCHMARK_DATA = {
           6930,
           6924,
           6919,
+          6930,
           6930,
           6930,
           6930
@@ -6476,7 +6491,8 @@ window.BENCHMARK_DATA = {
           232.05211094447546,
           197.55946771915143,
           151.55516437383798,
-          170.50789346694947
+          170.50789346694947,
+          155.29068059580666
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -6642,6 +6658,7 @@ window.BENCHMARK_DATA = {
           736,
           736,
           736,
+          616,
           616,
           616,
           616,
@@ -7297,7 +7314,8 @@ window.BENCHMARK_DATA = {
           331.3866271605858,
           248.54492807388306,
           188.65676558934726,
-          220.928092445646
+          220.928092445646,
+          195.52672979036967
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -7671,6 +7689,7 @@ window.BENCHMARK_DATA = {
           1352,
           1352,
           1352,
+          1064,
           1064,
           1064,
           1064,
@@ -10108,6 +10127,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 20:59:00 2026 \u002B0100",
         "message": "fix: implement re-abstracted and ambiguous interface members in mocks (#1262)"
+      },
+      {
+        "sha": "f2e7b78576351dafc034b46903706e22db68103e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 20:59:22 2026 \u002B0100",
+        "message": "feat: let the type of a matcher select the type arguments in SetupGeneric and VerifyGeneric (#1251)"
       }
     ],
     "labels": [
@@ -10508,7 +10533,8 @@ window.BENCHMARK_DATA = {
       "f00f5cd3",
       "3d035d56",
       "8db29bc0",
-      "1210fc34"
+      "1210fc34",
+      "f2e7b785"
     ],
     "datasets": [
       {
@@ -10912,7 +10938,8 @@ window.BENCHMARK_DATA = {
           119.12402192751567,
           169.7061139901479,
           119.80241448084513,
-          138.8392522017161
+          138.8392522017161,
+          123.42449863751729
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -11241,6 +11268,7 @@ window.BENCHMARK_DATA = {
           712,
           712,
           712,
+          720,
           720,
           720,
           720,
@@ -11733,7 +11761,8 @@ window.BENCHMARK_DATA = {
           10526.235725911458,
           15536.272583007812,
           10533.164838518414,
-          9458.491952749398
+          9458.491952749398,
+          10385.038208007812
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -12142,6 +12171,7 @@ window.BENCHMARK_DATA = {
           12761,
           12761,
           12985,
+          12761,
           12761
         ],
         "borderColor": "#A052B0",
@@ -12554,7 +12584,8 @@ window.BENCHMARK_DATA = {
           4202.242838541667,
           5715.625885554722,
           4079.560386657715,
-          3974.0453896155723
+          3974.0453896155723,
+          4083.8674260457356
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -12715,6 +12746,7 @@ window.BENCHMARK_DATA = {
           9264,
           9264,
           9264,
+          9192,
           9192,
           9192,
           9192,
@@ -13375,7 +13407,8 @@ window.BENCHMARK_DATA = {
           194274.7369854267,
           215985.37775530134,
           194897.53651646205,
-          115772.89609375
+          115772.89609375,
+          194229.6103341239
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -13784,7 +13817,8 @@ window.BENCHMARK_DATA = {
           15619,
           15707,
           15619,
-          15579
+          15579,
+          15619
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -14196,7 +14230,8 @@ window.BENCHMARK_DATA = {
           147.5751131262098,
           184.7407031740461,
           143.13693988323212,
-          159.04169264861517
+          159.04169264861517,
+          142.73239469528198
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -14337,6 +14372,7 @@ window.BENCHMARK_DATA = {
           7352,
           7352,
           7352,
+          512,
           512,
           512,
           512,
@@ -15017,7 +15053,8 @@ window.BENCHMARK_DATA = {
           120.27612274033683,
           192.92787186304727,
           124.70369462966919,
-          171.92117012341816
+          171.92117012341816,
+          122.90958391825357
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -15151,6 +15188,7 @@ window.BENCHMARK_DATA = {
           1376,
           1376,
           1376,
+          1392,
           1392,
           1392,
           1392,
@@ -17828,6 +17866,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 20:59:00 2026 \u002B0100",
         "message": "fix: implement re-abstracted and ambiguous interface members in mocks (#1262)"
+      },
+      {
+        "sha": "f2e7b78576351dafc034b46903706e22db68103e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 20:59:22 2026 \u002B0100",
+        "message": "feat: let the type of a matcher select the type arguments in SetupGeneric and VerifyGeneric (#1251)"
       }
     ],
     "labels": [
@@ -18228,7 +18272,8 @@ window.BENCHMARK_DATA = {
       "f00f5cd3",
       "3d035d56",
       "8db29bc0",
-      "1210fc34"
+      "1210fc34",
+      "f2e7b785"
     ],
     "datasets": [
       {
@@ -18632,7 +18677,8 @@ window.BENCHMARK_DATA = {
           443.75887978076935,
           331.8118156750997,
           467.75531063079836,
-          353.9686057726542
+          353.9686057726542,
+          446.08763078053795
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -18961,6 +19007,7 @@ window.BENCHMARK_DATA = {
           1824,
           1824,
           1840,
+          1848,
           1848,
           1848,
           1848,
@@ -19453,7 +19500,8 @@ window.BENCHMARK_DATA = {
           529849.1312779018,
           179373.1641845703,
           178368.97763671874,
-          406827.48018973216
+          406827.48018973216,
+          526499.3039713542
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -19862,7 +19910,8 @@ window.BENCHMARK_DATA = {
           38379,
           38375,
           38380,
-          38491
+          38491,
+          38651
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -20274,7 +20323,8 @@ window.BENCHMARK_DATA = {
           210780.61000569662,
           46869.8291015625,
           60067.01884765625,
-          115596.00224609375
+          115596.00224609375,
+          210663.10157877606
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -20683,7 +20733,8 @@ window.BENCHMARK_DATA = {
           28156,
           28162,
           28086,
-          28104
+          28104,
+          28100
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -21095,7 +21146,8 @@ window.BENCHMARK_DATA = {
           248095.11787109374,
           60895.79213867187,
           70707.25103352865,
-          143376.41277204241
+          143376.41277204241,
+          248196.07416643415
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -21504,7 +21556,8 @@ window.BENCHMARK_DATA = {
           30273,
           30272,
           30247,
-          30273
+          30273,
+          30354
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -21916,7 +21969,8 @@ window.BENCHMARK_DATA = {
           311.67434848149617,
           250.35609536904556,
           321.1958159128825,
-          277.74934231440227
+          277.74934231440227,
+          313.95527601242065
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -22325,6 +22379,7 @@ window.BENCHMARK_DATA = {
           1216,
           1216,
           1216,
+          1216,
           1216
         ],
         "borderColor": "#E84393",
@@ -22533,7 +22588,8 @@ window.BENCHMARK_DATA = {
           533.5491476694743,
           363.7186061223348,
           483.92316906792774,
-          389.9925133705139
+          389.9925133705139,
+          493.63808987935386
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -22703,6 +22759,7 @@ window.BENCHMARK_DATA = {
           2208,
           2208,
           2208,
+          1744,
           1744,
           1744,
           1744,
@@ -25140,6 +25197,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 20:59:00 2026 \u002B0100",
         "message": "fix: implement re-abstracted and ambiguous interface members in mocks (#1262)"
+      },
+      {
+        "sha": "f2e7b78576351dafc034b46903706e22db68103e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 20:59:22 2026 \u002B0100",
+        "message": "feat: let the type of a matcher select the type arguments in SetupGeneric and VerifyGeneric (#1251)"
       }
     ],
     "labels": [
@@ -25540,7 +25603,8 @@ window.BENCHMARK_DATA = {
       "f00f5cd3",
       "3d035d56",
       "8db29bc0",
-      "1210fc34"
+      "1210fc34",
+      "f2e7b785"
     ],
     "datasets": [
       {
@@ -25944,7 +26008,8 @@ window.BENCHMARK_DATA = {
           1221.7094235738118,
           1030.4387083689371,
           1274.3369078318278,
-          1015.9009215037028
+          1015.9009215037028,
+          1182.824266688029
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -26273,6 +26338,7 @@ window.BENCHMARK_DATA = {
           2760,
           2760,
           2776,
+          2784,
           2784,
           2784,
           2784,
@@ -26765,7 +26831,8 @@ window.BENCHMARK_DATA = {
           538073.0442940848,
           186558.0220214844,
           210856.8501464844,
-          416643.5719517299
+          416643.5719517299,
+          532648.9584960938
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -27174,7 +27241,8 @@ window.BENCHMARK_DATA = {
           46945,
           46971,
           48073,
-          48079
+          48079,
+          48222
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -27586,7 +27654,8 @@ window.BENCHMARK_DATA = {
           231329.55659179686,
           52218.886234537764,
           77423.71704101562,
-          131275.5034702846
+          131275.5034702846,
+          225317.8333646334
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -27995,6 +28064,7 @@ window.BENCHMARK_DATA = {
           41271,
           41269,
           41205,
+          41215,
           41215
         ],
         "borderColor": "#5E2750",
@@ -28407,7 +28477,8 @@ window.BENCHMARK_DATA = {
           266727.64140625,
           64818.04602050781,
           83721.23036295573,
-          163691.04918619792
+          163691.04918619792,
+          271502.01676432294
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -28816,7 +28887,8 @@ window.BENCHMARK_DATA = {
           49926,
           49924,
           49922,
-          49930
+          49930,
+          50008
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -29228,7 +29300,8 @@ window.BENCHMARK_DATA = {
           794.6315347671509,
           581.0876466115316,
           689.025597635905,
-          683.5586980672983
+          683.5586980672983,
+          757.5344463348389
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -29637,6 +29710,7 @@ window.BENCHMARK_DATA = {
           2296,
           2296,
           2296,
+          2296,
           2296
         ],
         "borderColor": "#E84393",
@@ -29845,7 +29919,8 @@ window.BENCHMARK_DATA = {
           2258.2434631347655,
           1674.2045926411947,
           2061.5034815470376,
-          1852.9184583028157
+          1852.9184583028157,
+          2218.126654624939
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -30015,6 +30090,7 @@ window.BENCHMARK_DATA = {
           5248,
           5248,
           5248,
+          4808,
           4808,
           4808,
           4808,
@@ -32452,6 +32528,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 20:59:00 2026 \u002B0100",
         "message": "fix: implement re-abstracted and ambiguous interface members in mocks (#1262)"
+      },
+      {
+        "sha": "f2e7b78576351dafc034b46903706e22db68103e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 20:59:22 2026 \u002B0100",
+        "message": "feat: let the type of a matcher select the type arguments in SetupGeneric and VerifyGeneric (#1251)"
       }
     ],
     "labels": [
@@ -32852,7 +32934,8 @@ window.BENCHMARK_DATA = {
       "f00f5cd3",
       "3d035d56",
       "8db29bc0",
-      "1210fc34"
+      "1210fc34",
+      "f2e7b785"
     ],
     "datasets": [
       {
@@ -33256,7 +33339,8 @@ window.BENCHMARK_DATA = {
           136.55545797348023,
           109.42260567347209,
           108.00905309518178,
-          130.40481741611774
+          130.40481741611774,
+          114.67589393683842
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -33585,6 +33669,7 @@ window.BENCHMARK_DATA = {
           592,
           592,
           592,
+          600,
           600,
           600,
           600,
@@ -34077,7 +34162,8 @@ window.BENCHMARK_DATA = {
           4451.361673208384,
           3453.8845369974774,
           3419.0635384150914,
-          3499.119929722377
+          3499.119929722377,
+          3496.283721923828
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -34438,6 +34524,7 @@ window.BENCHMARK_DATA = {
           6552,
           6552,
           6840,
+          6552,
           6552,
           6552,
           6552,
@@ -34898,7 +34985,8 @@ window.BENCHMARK_DATA = {
           5896.860930809607,
           4414.431248474121,
           4225.786254374186,
-          4747.627317301432
+          4747.627317301432,
+          4412.3813486735025
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -35188,6 +35276,7 @@ window.BENCHMARK_DATA = {
           9320,
           9320,
           9320,
+          9816,
           9816,
           9816,
           9816,
@@ -35719,7 +35808,8 @@ window.BENCHMARK_DATA = {
           4641.819473775228,
           3485.5700172424317,
           3286.1321759905136,
-          3170.9222885131835
+          3170.9222885131835,
+          3494.4964825556826
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -36128,7 +36218,8 @@ window.BENCHMARK_DATA = {
           7517,
           7517,
           7517,
-          7509
+          7509,
+          7517
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -36540,7 +36631,8 @@ window.BENCHMARK_DATA = {
           190.58053825696308,
           152.15027618408203,
           162.1159707069397,
-          168.00276848248072
+          168.00276848248072,
+          156.0175611422612
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -36830,6 +36922,7 @@ window.BENCHMARK_DATA = {
           728,
           728,
           728,
+          808,
           808,
           808,
           808,
@@ -37361,7 +37454,8 @@ window.BENCHMARK_DATA = {
           265.0458250999451,
           203.0691992319547,
           203.2848320858819,
-          249.38092301686603
+          249.38092301686603,
+          199.77713206836157
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -37735,6 +37829,7 @@ window.BENCHMARK_DATA = {
           1424,
           1424,
           1424,
+          1088,
           1088,
           1088,
           1088,
@@ -40172,6 +40267,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 20:59:00 2026 \u002B0100",
         "message": "fix: implement re-abstracted and ambiguous interface members in mocks (#1262)"
+      },
+      {
+        "sha": "f2e7b78576351dafc034b46903706e22db68103e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 20:59:22 2026 \u002B0100",
+        "message": "feat: let the type of a matcher select the type arguments in SetupGeneric and VerifyGeneric (#1251)"
       }
     ],
     "labels": [
@@ -40572,7 +40673,8 @@ window.BENCHMARK_DATA = {
       "f00f5cd3",
       "3d035d56",
       "8db29bc0",
-      "1210fc34"
+      "1210fc34",
+      "f2e7b785"
     ],
     "datasets": [
       {
@@ -40976,7 +41078,8 @@ window.BENCHMARK_DATA = {
           359.4313352266947,
           290.4154220263163,
           287.7684485231127,
-          353.64390255610147
+          353.64390255610147,
+          292.29959610530307
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -41305,6 +41408,7 @@ window.BENCHMARK_DATA = {
           1096,
           1096,
           1096,
+          1104,
           1104,
           1104,
           1104,
@@ -41797,7 +41901,8 @@ window.BENCHMARK_DATA = {
           6413.336953383226,
           5012.302124568394,
           5038.518909454346,
-          5181.410366821289
+          5181.410366821289,
+          5143.31237248012
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -42158,6 +42263,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10824,
+          10536,
           10536,
           10536,
           10536,
@@ -42618,7 +42724,8 @@ window.BENCHMARK_DATA = {
           8938.247787475586,
           6496.857342311314,
           6591.724291665213,
-          7034.192776234945
+          7034.192776234945,
+          6050.696380615234
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -43025,6 +43132,7 @@ window.BENCHMARK_DATA = {
           12841,
           12840,
           12841,
+          12840,
           12840,
           12840,
           12840
@@ -43439,7 +43547,8 @@ window.BENCHMARK_DATA = {
           8297.766839163643,
           6441.275211879185,
           6249.724876403809,
-          6229.049820491246
+          6229.049820491246,
+          5842.235496012369
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -43848,7 +43957,8 @@ window.BENCHMARK_DATA = {
           15754,
           15754,
           15754,
-          15748
+          15748,
+          15754
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -44260,7 +44370,8 @@ window.BENCHMARK_DATA = {
           359.0774540901184,
           302.58336601257326,
           316.41205321039473,
-          359.2199260075887
+          359.2199260075887,
+          315.7426290878883
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -44550,6 +44661,7 @@ window.BENCHMARK_DATA = {
           1088,
           1088,
           1088,
+          1168,
           1168,
           1168,
           1168,
@@ -45081,7 +45193,8 @@ window.BENCHMARK_DATA = {
           1159.8216169993082,
           948.37776222229,
           938.4431367874146,
-          1151.4865013122558
+          1151.4865013122558,
+          931.672596863338
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -45455,6 +45568,7 @@ window.BENCHMARK_DATA = {
           3288,
           3288,
           3288,
+          2952,
           2952,
           2952,
           2952,
@@ -47892,6 +48006,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 20:59:00 2026 \u002B0100",
         "message": "fix: implement re-abstracted and ambiguous interface members in mocks (#1262)"
+      },
+      {
+        "sha": "f2e7b78576351dafc034b46903706e22db68103e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 20:59:22 2026 \u002B0100",
+        "message": "feat: let the type of a matcher select the type arguments in SetupGeneric and VerifyGeneric (#1251)"
       }
     ],
     "labels": [
@@ -48292,7 +48412,8 @@ window.BENCHMARK_DATA = {
       "f00f5cd3",
       "3d035d56",
       "8db29bc0",
-      "1210fc34"
+      "1210fc34",
+      "f2e7b785"
     ],
     "datasets": [
       {
@@ -48696,7 +48817,8 @@ window.BENCHMARK_DATA = {
           276.6136433283488,
           271.92542390823365,
           201.31185795466106,
-          201.99973257382712
+          201.99973257382712,
+          251.97861423492432
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -49025,6 +49147,7 @@ window.BENCHMARK_DATA = {
           920,
           920,
           920,
+          928,
           928,
           928,
           928,
@@ -49517,7 +49640,8 @@ window.BENCHMARK_DATA = {
           8678.859509277343,
           11374.633243815104,
           7689.0746378580725,
-          7849.604259784405
+          7849.604259784405,
+          9715.656280517578
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -49926,7 +50050,8 @@ window.BENCHMARK_DATA = {
           10569,
           10569,
           10569,
-          10568
+          10568,
+          10569
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -50338,7 +50463,8 @@ window.BENCHMARK_DATA = {
           6133.140905253093,
           7644.848425728934,
           5664.458633967808,
-          5809.031750996907
+          5809.031750996907,
+          6784.868206569126
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -50712,6 +50838,7 @@ window.BENCHMARK_DATA = {
           11664,
           11664,
           11664,
+          11688,
           11688,
           11688,
           11688,
@@ -51159,7 +51286,8 @@ window.BENCHMARK_DATA = {
           5608.600836690267,
           8445.233626302082,
           5339.765619913737,
-          5633.869973754883
+          5633.869973754883,
+          6789.24105998448
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -51566,6 +51694,7 @@ window.BENCHMARK_DATA = {
           11196,
           11196,
           11191,
+          11196,
           11196,
           11196,
           11196
@@ -51980,7 +52109,8 @@ window.BENCHMARK_DATA = {
           186.0746544758479,
           167.93096612180983,
           139.0268964426858,
-          138.54272248063768
+          138.54272248063768,
+          170.89122894605
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -52146,6 +52276,7 @@ window.BENCHMARK_DATA = {
           616,
           616,
           616,
+          672,
           672,
           672,
           672,
@@ -52801,7 +52932,8 @@ window.BENCHMARK_DATA = {
           275.4396024850699,
           261.07493314743044,
           213.9819436232249,
-          218.325851726532
+          218.325851726532,
+          263.90516894658407
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -53175,6 +53307,7 @@ window.BENCHMARK_DATA = {
           1464,
           1464,
           1464,
+          1096,
           1096,
           1096,
           1096,
@@ -55612,6 +55745,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 20:59:00 2026 \u002B0100",
         "message": "fix: implement re-abstracted and ambiguous interface members in mocks (#1262)"
+      },
+      {
+        "sha": "f2e7b78576351dafc034b46903706e22db68103e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 20:59:22 2026 \u002B0100",
+        "message": "feat: let the type of a matcher select the type arguments in SetupGeneric and VerifyGeneric (#1251)"
       }
     ],
     "labels": [
@@ -56012,7 +56151,8 @@ window.BENCHMARK_DATA = {
       "f00f5cd3",
       "3d035d56",
       "8db29bc0",
-      "1210fc34"
+      "1210fc34",
+      "f2e7b785"
     ],
     "datasets": [
       {
@@ -56416,7 +56556,8 @@ window.BENCHMARK_DATA = {
           654.3116472108023,
           631.7817246119181,
           506.18438237054005,
-          508.7621622721354
+          508.7621622721354,
+          623.7973660060337
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -56745,6 +56886,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1792,
           1792,
           1792,
           1792,
@@ -57237,7 +57379,8 @@ window.BENCHMARK_DATA = {
           13085.639373270671,
           17593.128979022687,
           12414.355420939128,
-          12573.961410522461
+          12573.961410522461,
+          15790.333193097797
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -57644,6 +57787,7 @@ window.BENCHMARK_DATA = {
           18505,
           18505,
           18504,
+          18505,
           18505,
           18505,
           18505
@@ -58058,7 +58202,8 @@ window.BENCHMARK_DATA = {
           13240.997728787936,
           17570.739666278547,
           12389.538445608956,
-          12931.253869628907
+          12931.253869628907,
+          15855.093353271484
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -58465,6 +58610,7 @@ window.BENCHMARK_DATA = {
           21553,
           21553,
           21552,
+          21553,
           21553,
           21553,
           21553
@@ -58879,7 +59025,8 @@ window.BENCHMARK_DATA = {
           13653.0614024571,
           19762.925763811385,
           13093.991377766926,
-          13391.017067464192
+          13391.017067464192,
+          16262.117419903096
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -59286,6 +59433,7 @@ window.BENCHMARK_DATA = {
           30785,
           30785,
           30780,
+          30785,
           30785,
           30785,
           30785
@@ -59700,7 +59848,8 @@ window.BENCHMARK_DATA = {
           363.65132437433516,
           334.03007850646975,
           262.34047314098905,
-          257.5947360038757
+          257.5947360038757,
+          319.6557496070862
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -59866,6 +60015,7 @@ window.BENCHMARK_DATA = {
           904,
           904,
           904,
+          960,
           960,
           960,
           960,
@@ -60521,7 +60671,8 @@ window.BENCHMARK_DATA = {
           1270.1301844278971,
           1275.1566665649414,
           1007.1552316120693,
-          1059.873944981893
+          1059.873944981893,
+          1285.9651634509746
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -60895,6 +61046,7 @@ window.BENCHMARK_DATA = {
           3600,
           3600,
           3600,
+          3280,
           3280,
           3280,
           3280,
@@ -63332,6 +63484,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 20:59:00 2026 \u002B0100",
         "message": "fix: implement re-abstracted and ambiguous interface members in mocks (#1262)"
+      },
+      {
+        "sha": "f2e7b78576351dafc034b46903706e22db68103e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 20:59:22 2026 \u002B0100",
+        "message": "feat: let the type of a matcher select the type arguments in SetupGeneric and VerifyGeneric (#1251)"
       }
     ],
     "labels": [
@@ -63732,7 +63890,8 @@ window.BENCHMARK_DATA = {
       "f00f5cd3",
       "3d035d56",
       "8db29bc0",
-      "1210fc34"
+      "1210fc34",
+      "f2e7b785"
     ],
     "datasets": [
       {
@@ -64136,7 +64295,8 @@ window.BENCHMARK_DATA = {
           22.079362775598252,
           17.726406697716033,
           16.408731691042583,
-          16.594168853759765
+          16.594168853759765,
+          17.065720882018407
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -64366,6 +64526,7 @@ window.BENCHMARK_DATA = {
           160,
           160,
           160,
+          136,
           136,
           136,
           136,
@@ -64957,7 +65118,8 @@ window.BENCHMARK_DATA = {
           104.59960684776306,
           92.63033551375071,
           88.64087510903677,
-          87.57293446574893
+          87.57293446574893,
+          93.87832601070404
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -65123,6 +65285,7 @@ window.BENCHMARK_DATA = {
           576,
           576,
           576,
+          504,
           504,
           504,
           504,
@@ -65778,7 +65941,8 @@ window.BENCHMARK_DATA = {
           36.35362589756648,
           27.006978704379154,
           25.96109531521797,
-          27.00090754032135
+          27.00090754032135,
+          28.01022790670395
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -65912,6 +66076,7 @@ window.BENCHMARK_DATA = {
           200,
           200,
           200,
+          216,
           216,
           216,
           216,
@@ -66599,7 +66764,8 @@ window.BENCHMARK_DATA = {
           891.6317790985107,
           1310.3965850830077,
           1342.5017618815104,
-          1279.2160438537599
+          1279.2160438537599,
+          1308.6460851522593
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -66760,6 +66926,7 @@ window.BENCHMARK_DATA = {
           2096,
           2096,
           2096,
+          2088,
           2088,
           2088,
           2088,
@@ -67420,7 +67587,8 @@ window.BENCHMARK_DATA = {
           1338.0984450748988,
           1914.7521770183857,
           1884.3088485172816,
-          1878.3168471018473
+          1878.3168471018473,
+          1855.7850173950196
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -67581,6 +67749,7 @@ window.BENCHMARK_DATA = {
           5048,
           5048,
           5048,
+          5032,
           5032,
           5032,
           5032,
@@ -68241,7 +68410,8 @@ window.BENCHMARK_DATA = {
           1059.8264050801595,
           1565.5729312896729,
           1576.1411361694336,
-          1656.6689868654523
+          1656.6689868654523,
+          1570.7553539276123
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -68648,6 +68818,7 @@ window.BENCHMARK_DATA = {
           2755,
           2755,
           2751,
+          2755,
           2755,
           2755,
           2755
@@ -69954,6 +70125,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 20:59:00 2026 \u002B0100",
         "message": "fix: implement re-abstracted and ambiguous interface members in mocks (#1262)"
+      },
+      {
+        "sha": "f2e7b78576351dafc034b46903706e22db68103e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 20:59:22 2026 \u002B0100",
+        "message": "feat: let the type of a matcher select the type arguments in SetupGeneric and VerifyGeneric (#1251)"
       }
     ],
     "labels": [
@@ -70171,7 +70348,8 @@ window.BENCHMARK_DATA = {
       "f00f5cd3",
       "3d035d56",
       "8db29bc0",
-      "1210fc34"
+      "1210fc34",
+      "f2e7b785"
     ],
     "datasets": [
       {
@@ -70392,7 +70570,8 @@ window.BENCHMARK_DATA = {
           2260.781543986003,
           2327.435167948405,
           1639.4270234425862,
-          1740.700570515224
+          1740.700570515224,
+          1435.8436401367187
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -70538,6 +70717,7 @@ window.BENCHMARK_DATA = {
           5264,
           5264,
           5264,
+          5296,
           5296,
           5296,
           5296,
@@ -70847,7 +71027,8 @@ window.BENCHMARK_DATA = {
           2533.680922644479,
           2598.851015472412,
           1946.9899965922039,
-          1944.9209714253743
+          1944.9209714253743,
+          1512.9134497960408
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -71073,7 +71254,8 @@ window.BENCHMARK_DATA = {
           7384,
           7384,
           7385,
-          7384
+          7384,
+          7385
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -71302,7 +71484,8 @@ window.BENCHMARK_DATA = {
           4375.444243367513,
           4331.30795211792,
           3129.3151544424204,
-          3519.958790842692
+          3519.958790842692,
+          2457.267820994059
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -71493,6 +71676,7 @@ window.BENCHMARK_DATA = {
           10920,
           10920,
           10920,
+          9864,
           9864,
           9864,
           9864,
@@ -71757,7 +71941,8 @@ window.BENCHMARK_DATA = {
           1077636.666015625,
           1089977.8352399555,
           1030371.6049479167,
-          920576.6805989583
+          920576.6805989583,
+          689478.0593098958
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -71983,7 +72168,8 @@ window.BENCHMARK_DATA = {
           92059,
           92252,
           92573,
-          92647
+          92647,
+          92838
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -72212,7 +72398,8 @@ window.BENCHMARK_DATA = {
           344980.177734375,
           352200.78033854166,
           273078.2852608817,
-          295177.71650390624
+          295177.71650390624,
+          222349.59583458534
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -72438,7 +72625,8 @@ window.BENCHMARK_DATA = {
           54356,
           54356,
           54382,
-          54356
+          54356,
+          54379
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -72667,7 +72855,8 @@ window.BENCHMARK_DATA = {
           390271.02102864586,
           387409.5900390625,
           304856.1610979353,
-          331606.547781808
+          331606.547781808,
+          261207.38303786056
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -72893,7 +73082,8 @@ window.BENCHMARK_DATA = {
           65589,
           65530,
           65398,
-          65500
+          65500,
+          65397
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -74083,6 +74273,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 20:59:00 2026 \u002B0100",
         "message": "fix: implement re-abstracted and ambiguous interface members in mocks (#1262)"
+      },
+      {
+        "sha": "f2e7b78576351dafc034b46903706e22db68103e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 20:59:22 2026 \u002B0100",
+        "message": "feat: let the type of a matcher select the type arguments in SetupGeneric and VerifyGeneric (#1251)"
       }
     ],
     "labels": [
@@ -74281,7 +74477,8 @@ window.BENCHMARK_DATA = {
       "f00f5cd3",
       "3d035d56",
       "8db29bc0",
-      "1210fc34"
+      "1210fc34",
+      "f2e7b785"
     ],
     "datasets": [
       {
@@ -74483,7 +74680,8 @@ window.BENCHMARK_DATA = {
           24739.165584309896,
           20865.544230869837,
           20609.978915405274,
-          24773.934122721355
+          24773.934122721355,
+          20089.219303676062
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -74610,6 +74808,7 @@ window.BENCHMARK_DATA = {
           56536,
           56536,
           56536,
+          56544,
           56544,
           56544,
           56544,
@@ -74900,7 +75099,8 @@ window.BENCHMARK_DATA = {
           21560.973935808455,
           18369.59973754883,
           18334.527065022787,
-          20181.10742594401
+          20181.10742594401,
+          17784.777585543117
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -74988,6 +75188,7 @@ window.BENCHMARK_DATA = {
           40688,
           40688,
           40688,
+          40768,
           40768,
           40768,
           40768,
@@ -75317,7 +75518,8 @@ window.BENCHMARK_DATA = {
           80911.5291422526,
           73769.03436748798,
           70703.60963541667,
-          89954.21643938337
+          89954.21643938337,
+          65987.40862630209
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -75515,6 +75717,7 @@ window.BENCHMARK_DATA = {
           158241,
           158241,
           158240,
+          158241,
           158241,
           158241,
           158241,
@@ -75734,7 +75937,8 @@ window.BENCHMARK_DATA = {
           181840.88733723958,
           155683.1208292643,
           152677.0959798177,
-          158565.7102922712
+          158565.7102922712,
+          152888.06399739583
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -75941,7 +76145,8 @@ window.BENCHMARK_DATA = {
           423564,
           423564,
           423564,
-          423539
+          423539,
+          423563
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -76151,7 +76356,8 @@ window.BENCHMARK_DATA = {
           298447.14903041295,
           211075.20797293526,
           207484.07676478795,
-          213469.69694010416
+          213469.69694010416,
+          202935.95826822918
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -76358,7 +76564,8 @@ window.BENCHMARK_DATA = {
           378537,
           378536,
           378535,
-          378514
+          378514,
+          378537
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -76568,7 +76775,8 @@ window.BENCHMARK_DATA = {
           389894.83932059153,
           307674.9842354911,
           303610.8035714286,
-          313293.36484375
+          313293.36484375,
+          302263.46393229166
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -76775,7 +76983,8 @@ window.BENCHMARK_DATA = {
           943763,
           943722,
           943722,
-          943883
+          943883,
+          943722
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -77965,6 +78174,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 20:59:00 2026 \u002B0100",
         "message": "fix: implement re-abstracted and ambiguous interface members in mocks (#1262)"
+      },
+      {
+        "sha": "f2e7b78576351dafc034b46903706e22db68103e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 20:59:22 2026 \u002B0100",
+        "message": "feat: let the type of a matcher select the type arguments in SetupGeneric and VerifyGeneric (#1251)"
       }
     ],
     "labels": [
@@ -78163,7 +78378,8 @@ window.BENCHMARK_DATA = {
       "f00f5cd3",
       "3d035d56",
       "8db29bc0",
-      "1210fc34"
+      "1210fc34",
+      "f2e7b785"
     ],
     "datasets": [
       {
@@ -78365,7 +78581,8 @@ window.BENCHMARK_DATA = {
           42950.05466308594,
           40205.551977539064,
           32217.65275355748,
-          32706.44578857422
+          32706.44578857422,
+          42122.044421386716
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -78492,6 +78709,7 @@ window.BENCHMARK_DATA = {
           96824,
           96824,
           96824,
+          96832,
           96832,
           96832,
           96832,
@@ -78782,7 +79000,8 @@ window.BENCHMARK_DATA = {
           23828.441660563152,
           17110.3773050944,
           13253.371322631836,
-          13267.951798502605
+          13267.951798502605,
+          16833.897142682756
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -78987,6 +79206,7 @@ window.BENCHMARK_DATA = {
           32641,
           32641,
           32640,
+          32641,
           32641,
           32641,
           32641
@@ -79199,7 +79419,8 @@ window.BENCHMARK_DATA = {
           113544.92928873698,
           102793.78762207032,
           99291.69912484977,
-          78695.14637102399
+          78695.14637102399,
+          99754.49382324218
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -79388,6 +79609,7 @@ window.BENCHMARK_DATA = {
           190017,
           190017,
           190016,
+          190017,
           190017,
           190017,
           190017,
@@ -79616,7 +79838,8 @@ window.BENCHMARK_DATA = {
           518798.0196614583,
           689304.3165690104,
           519709.42703683034,
-          528921.8339146206
+          528921.8339146206,
+          646183.6320963542
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -79821,6 +80044,7 @@ window.BENCHMARK_DATA = {
           836541,
           836541,
           836452,
+          836541,
           836541,
           836541,
           836541
@@ -80033,7 +80257,8 @@ window.BENCHMARK_DATA = {
           799262.8688151041,
           1080165.7046875,
           797970.2742047991,
-          840903.6108723958
+          840903.6108723958,
+          1022013.6852678572
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -80240,7 +80465,8 @@ window.BENCHMARK_DATA = {
           1139645,
           1139728,
           1139726,
-          1139721
+          1139721,
+          1139727
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -80450,7 +80676,8 @@ window.BENCHMARK_DATA = {
           891995.9744140625,
           1322012.30859375,
           929716.09765625,
-          996906.1403645833
+          996906.1403645833,
+          1196725.185546875
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -80657,7 +80884,8 @@ window.BENCHMARK_DATA = {
           2194285,
           2194291,
           2194325,
-          2194290
+          2194290,
+          2194291
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -81847,6 +82075,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 20:59:00 2026 \u002B0100",
         "message": "fix: implement re-abstracted and ambiguous interface members in mocks (#1262)"
+      },
+      {
+        "sha": "f2e7b78576351dafc034b46903706e22db68103e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 20:59:22 2026 \u002B0100",
+        "message": "feat: let the type of a matcher select the type arguments in SetupGeneric and VerifyGeneric (#1251)"
       }
     ],
     "labels": [
@@ -82045,7 +82279,8 @@ window.BENCHMARK_DATA = {
       "f00f5cd3",
       "3d035d56",
       "8db29bc0",
-      "1210fc34"
+      "1210fc34",
+      "f2e7b785"
     ],
     "datasets": [
       {
@@ -82247,7 +82482,8 @@ window.BENCHMARK_DATA = {
           80274.23487200055,
           72480.14147077288,
           82922.70178222656,
-          67988.01867675781
+          67988.01867675781,
+          78969.68895612445
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -82430,6 +82666,7 @@ window.BENCHMARK_DATA = {
           105745,
           105744,
           105744,
+          105745,
           105745,
           105745,
           105745,
@@ -82664,7 +82901,8 @@ window.BENCHMARK_DATA = {
           49824.9109375,
           32840.43287353516,
           40109.3857014974,
-          43775.96543375651
+          43775.96543375651,
+          48489.577989850724
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -82871,6 +83109,7 @@ window.BENCHMARK_DATA = {
           121101,
           121101,
           121097,
+          121101,
           121101
         ],
         "borderColor": "#E84393",
@@ -83081,7 +83320,8 @@ window.BENCHMARK_DATA = {
           1328362.7252604167,
           683497.7806966145,
           792680.432421875,
-          1065740.5481305805
+          1065740.5481305805,
+          1327068.5088541666
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -83288,7 +83528,8 @@ window.BENCHMARK_DATA = {
           936305,
           936299,
           1048197,
-          1048326
+          1048326,
+          1048486
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -83498,7 +83739,8 @@ window.BENCHMARK_DATA = {
           1826175.8005208333,
           986864.612890625,
           1242030.9657552084,
-          1454502.083203125
+          1454502.083203125,
+          1839572.5458233173
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -83705,6 +83947,7 @@ window.BENCHMARK_DATA = {
           1515916,
           1515914,
           1515722,
+          1515860,
           1515860
         ],
         "borderColor": "#5E2750",
@@ -83915,7 +84158,8 @@ window.BENCHMARK_DATA = {
           1683326.4401292067,
           900634.74765625,
           1037778.2863581731,
-          1267306.337890625
+          1267306.337890625,
+          1790567.0640024038
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -84122,7 +84366,8 @@ window.BENCHMARK_DATA = {
           2221384,
           2221395,
           2221357,
-          2221423
+          2221423,
+          2221471
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -84330,7 +84575,8 @@ window.BENCHMARK_DATA = {
           171784.155796596,
           124080.72882486979,
           137623.7212890625,
-          140152.8833658854
+          140152.8833658854,
+          168963.5738002232
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -84524,6 +84770,7 @@ window.BENCHMARK_DATA = {
           265345,
           265345,
           265344,
+          265345,
           265345,
           265345,
           265345,
@@ -85677,6 +85924,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 20:59:00 2026 \u002B0100",
         "message": "fix: implement re-abstracted and ambiguous interface members in mocks (#1262)"
+      },
+      {
+        "sha": "f2e7b78576351dafc034b46903706e22db68103e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 20:59:22 2026 \u002B0100",
+        "message": "feat: let the type of a matcher select the type arguments in SetupGeneric and VerifyGeneric (#1251)"
       }
     ],
     "labels": [
@@ -85867,7 +86120,8 @@ window.BENCHMARK_DATA = {
       "f00f5cd3",
       "3d035d56",
       "8db29bc0",
-      "1210fc34"
+      "1210fc34",
+      "f2e7b785"
     ],
     "datasets": [
       {
@@ -86061,7 +86315,8 @@ window.BENCHMARK_DATA = {
           362.75541050093517,
           510.63313190142316,
           303.8950546809605,
-          571.811201985677
+          571.811201985677,
+          413.0266002337138
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -86180,6 +86435,7 @@ window.BENCHMARK_DATA = {
           1544,
           1544,
           1560,
+          1568,
           1568,
           1568,
           1568,
@@ -86462,7 +86718,8 @@ window.BENCHMARK_DATA = {
           230.25796459402358,
           303.2036200205485,
           191.7567888021469,
-          211.36292895248957
+          211.36292895248957,
+          253.97478815714518
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -86474,6 +86731,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1088,
           1088,
           1088,
           1088,
@@ -86863,7 +87121,8 @@ window.BENCHMARK_DATA = {
           310.30334993771146,
           437.3125120912279,
           268.372728061676,
-          300.4267792020525
+          300.4267792020525,
+          332.16976226170857
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -87027,6 +87286,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1392,
           1392,
           1392,
           1392,
@@ -87264,7 +87524,8 @@ window.BENCHMARK_DATA = {
           71321.75435965402,
           115056.97347005208,
           33846.05174763998,
-          70295.56721379206
+          70295.56721379206,
+          36862.978198242185
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -87463,7 +87724,8 @@ window.BENCHMARK_DATA = {
           10030,
           10030,
           10031,
-          10030
+          10030,
+          10009
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -87665,7 +87927,8 @@ window.BENCHMARK_DATA = {
           5442.62137298584,
           7670.889163677509,
           4297.963062831333,
-          5253.969272906964
+          5253.969272906964,
+          5555.210437520345
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -87863,6 +88126,7 @@ window.BENCHMARK_DATA = {
           10248,
           10248,
           10416,
+          10248,
           10248,
           10248
         ],
@@ -88066,7 +88330,8 @@ window.BENCHMARK_DATA = {
           5282.742157491049,
           7856.0599802653,
           4188.062029325045,
-          5017.38696492513
+          5017.38696492513,
+          4913.833149210612
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -88265,7 +88530,8 @@ window.BENCHMARK_DATA = {
           11854,
           11854,
           11853,
-          11854
+          11854,
+          11848
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -89407,6 +89673,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 20:59:00 2026 \u002B0100",
         "message": "fix: implement re-abstracted and ambiguous interface members in mocks (#1262)"
+      },
+      {
+        "sha": "f2e7b78576351dafc034b46903706e22db68103e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 20:59:22 2026 \u002B0100",
+        "message": "feat: let the type of a matcher select the type arguments in SetupGeneric and VerifyGeneric (#1251)"
       }
     ],
     "labels": [
@@ -89597,7 +89869,8 @@ window.BENCHMARK_DATA = {
       "f00f5cd3",
       "3d035d56",
       "8db29bc0",
-      "1210fc34"
+      "1210fc34",
+      "f2e7b785"
     ],
     "datasets": [
       {
@@ -89791,7 +90064,8 @@ window.BENCHMARK_DATA = {
           1301.9052960713705,
           1614.3166379292807,
           1204.6012107849122,
-          1240.325762049357
+          1240.325762049357,
+          1442.6768374125163
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -89910,6 +90184,7 @@ window.BENCHMARK_DATA = {
           4016,
           4016,
           4032,
+          4040,
           4040,
           4040,
           4040,
@@ -90192,7 +90467,8 @@ window.BENCHMARK_DATA = {
           830.6588712056478,
           1056.838424173991,
           723.5680503209431,
-          799.5845953623453
+          799.5845953623453,
+          897.4844270070394
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -90204,6 +90480,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2960,
           2960,
           2960,
           2960,
@@ -90593,7 +90870,8 @@ window.BENCHMARK_DATA = {
           2640.2438023885093,
           3437.996359311617,
           2193.8888289133706,
-          2620.7568517831655
+          2620.7568517831655,
+          2988.459433691842
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -90757,6 +91035,7 @@ window.BENCHMARK_DATA = {
           8600,
           8600,
           8600,
+          8328,
           8328,
           8328,
           8328,
@@ -90994,7 +91273,8 @@ window.BENCHMARK_DATA = {
           83310.39895019532,
           128755.95208333334,
           43317.69219156901,
-          82479.99661690848
+          82479.99661690848,
+          53387.80345458984
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -91193,7 +91473,8 @@ window.BENCHMARK_DATA = {
           25114,
           25115,
           25114,
-          25114
+          25114,
+          25108
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -91395,7 +91676,8 @@ window.BENCHMARK_DATA = {
           16383.290802001953,
           24977.275390625,
           13507.254258219402,
-          17499.140673828126
+          17499.140673828126,
+          15801.309350585938
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -91594,7 +91876,8 @@ window.BENCHMARK_DATA = {
           23481,
           25665,
           23481,
-          23481
+          23481,
+          23480
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -91796,7 +92079,8 @@ window.BENCHMARK_DATA = {
           20626.968719482422,
           28133.260687691825,
           17685.367861234226,
-          21710.63316853841
+          21710.63316853841,
+          20999.927935791016
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -91995,7 +92279,8 @@ window.BENCHMARK_DATA = {
           55216,
           55216,
           55216,
-          55216
+          55216,
+          55213
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -93137,6 +93422,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 20:59:00 2026 \u002B0100",
         "message": "fix: implement re-abstracted and ambiguous interface members in mocks (#1262)"
+      },
+      {
+        "sha": "f2e7b78576351dafc034b46903706e22db68103e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 20:59:22 2026 \u002B0100",
+        "message": "feat: let the type of a matcher select the type arguments in SetupGeneric and VerifyGeneric (#1251)"
       }
     ],
     "labels": [
@@ -93327,7 +93618,8 @@ window.BENCHMARK_DATA = {
       "f00f5cd3",
       "3d035d56",
       "8db29bc0",
-      "1210fc34"
+      "1210fc34",
+      "f2e7b785"
     ],
     "datasets": [
       {
@@ -93521,7 +93813,8 @@ window.BENCHMARK_DATA = {
           100088.30196940104,
           129488.74876185825,
           96474.57638784555,
-          100867.74968610491
+          100867.74968610491,
+          118413.07509765626
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -93720,6 +94013,7 @@ window.BENCHMARK_DATA = {
           273320,
           273321,
           273320,
+          273321,
           273321
         ],
         "borderColor": "#63A2AC",
@@ -93922,7 +94216,8 @@ window.BENCHMARK_DATA = {
           66082.28811035157,
           87591.88461914062,
           59915.68356119792,
-          65940.78144182477
+          65940.78144182477,
+          75695.4754313151
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -94121,7 +94416,8 @@ window.BENCHMARK_DATA = {
           208883,
           208883,
           208883,
-          208883
+          208883,
+          208881
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -94323,7 +94619,8 @@ window.BENCHMARK_DATA = {
           246363.3984375,
           305351.58649553574,
           212115.17909458705,
-          251160.33352864583
+          251160.33352864583,
+          263333.9677734375
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -94522,6 +94819,7 @@ window.BENCHMARK_DATA = {
           637530,
           637530,
           637529,
+          637530,
           637530
         ],
         "borderColor": "#FF8C00",
@@ -94724,7 +95022,8 @@ window.BENCHMARK_DATA = {
           1188370.9889787945,
           1536655.7251352163,
           911265.7338169643,
-          1169940.4126674107
+          1169940.4126674107,
+          1036705.4268880208
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -94923,7 +95222,8 @@ window.BENCHMARK_DATA = {
           1692679,
           1692680,
           1692675,
-          1692675
+          1692675,
+          1692567
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -95125,7 +95425,8 @@ window.BENCHMARK_DATA = {
           1215863.1184244792,
           1891517.826171875,
           1045563.2006138393,
-          1280621.8087332589
+          1280621.8087332589,
+          1077893.3095052084
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -95324,7 +95625,8 @@ window.BENCHMARK_DATA = {
           1468915,
           1692895,
           1468916,
-          1468915
+          1468915,
+          1468807
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -95526,7 +95828,8 @@ window.BENCHMARK_DATA = {
           2260337.624609375,
           3058039.5927083334,
           2001785.937109375,
-          2166181.618582589
+          2166181.618582589,
+          2328046.478645833
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -95725,7 +96028,8 @@ window.BENCHMARK_DATA = {
           4803387,
           4803387,
           4803376,
-          4803387
+          4803387,
+          4803191
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -96663,6 +96967,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 20:59:00 2026 \u002B0100",
         "message": "fix: implement re-abstracted and ambiguous interface members in mocks (#1262)"
+      },
+      {
+        "sha": "f2e7b78576351dafc034b46903706e22db68103e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 20:59:22 2026 \u002B0100",
+        "message": "feat: let the type of a matcher select the type arguments in SetupGeneric and VerifyGeneric (#1251)"
       }
     ],
     "labels": [
@@ -96819,7 +97129,8 @@ window.BENCHMARK_DATA = {
       "f00f5cd3",
       "3d035d56",
       "8db29bc0",
-      "1210fc34"
+      "1210fc34",
+      "f2e7b785"
     ],
     "datasets": [
       {
@@ -96979,7 +97290,8 @@ window.BENCHMARK_DATA = {
           248.6401959146772,
           263.66592976025174,
           246.1330739657084,
-          287.21350833347867
+          287.21350833347867,
+          328.4585737546285
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -97064,6 +97376,7 @@ window.BENCHMARK_DATA = {
           1024,
           1024,
           1024,
+          1032,
           1032,
           1032,
           1032,
@@ -97312,7 +97625,8 @@ window.BENCHMARK_DATA = {
           337.7201245014484,
           348.2160747234638,
           326.7858722550528,
-          378.7456730093275
+          378.7456730093275,
+          413.31680488586426
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -97324,6 +97638,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1616,
           1616,
           1616,
           1616,
@@ -97645,7 +97960,8 @@ window.BENCHMARK_DATA = {
           472.7689644949777,
           490.1630247116089,
           453.26019830703734,
-          520.1058829625448
+          520.1058829625448,
+          583.8455549240113
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -97775,6 +98091,7 @@ window.BENCHMARK_DATA = {
           2632,
           2632,
           2632,
+          1896,
           1896,
           1896,
           1896,
@@ -97978,7 +98295,8 @@ window.BENCHMARK_DATA = {
           204280.03041294642,
           202982.71927584134,
           118703.9013671875,
-          117085.25528971355
+          117085.25528971355,
+          133592.59072265626
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -98143,6 +98461,7 @@ window.BENCHMARK_DATA = {
           23302,
           23302,
           23313,
+          23307,
           23307
         ],
         "borderColor": "#A052B0",
@@ -98311,7 +98630,8 @@ window.BENCHMARK_DATA = {
           10702.580721173968,
           11067.858856201172,
           8923.426066807338,
-          10742.22305094401
+          10742.22305094401,
+          11654.775258382162
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -98476,6 +98796,7 @@ window.BENCHMARK_DATA = {
           19742,
           19553,
           19741,
+          19515,
           19515
         ],
         "borderColor": "#5E2750",
@@ -98644,7 +98965,8 @@ window.BENCHMARK_DATA = {
           7505.214505004883,
           8036.969371250698,
           7027.573478190104,
-          6924.173333849226
+          6924.173333849226,
+          7417.515782674153
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -98809,6 +99131,7 @@ window.BENCHMARK_DATA = {
           14332,
           14332,
           14556,
+          14325,
           14325
         ],
         "borderColor": "#4A6FA5",
@@ -99747,6 +100070,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 20:59:00 2026 \u002B0100",
         "message": "fix: implement re-abstracted and ambiguous interface members in mocks (#1262)"
+      },
+      {
+        "sha": "f2e7b78576351dafc034b46903706e22db68103e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 20:59:22 2026 \u002B0100",
+        "message": "feat: let the type of a matcher select the type arguments in SetupGeneric and VerifyGeneric (#1251)"
       }
     ],
     "labels": [
@@ -99903,7 +100232,8 @@ window.BENCHMARK_DATA = {
       "f00f5cd3",
       "3d035d56",
       "8db29bc0",
-      "1210fc34"
+      "1210fc34",
+      "f2e7b785"
     ],
     "datasets": [
       {
@@ -100063,7 +100393,8 @@ window.BENCHMARK_DATA = {
           1182.5961717458872,
           1240.5454658508302,
           1172.7167249407087,
-          1247.0660842895509
+          1247.0660842895509,
+          1392.0957815987724
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -100148,6 +100479,7 @@ window.BENCHMARK_DATA = {
           3040,
           3040,
           3040,
+          3048,
           3048,
           3048,
           3048,
@@ -100396,7 +100728,8 @@ window.BENCHMARK_DATA = {
           1115.438192514273,
           1154.7955683390298,
           1075.7709932963053,
-          1226.8763891855876
+          1226.8763891855876,
+          1375.4513183321271
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -100408,6 +100741,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          3488,
           3488,
           3488,
           3488,
@@ -100729,7 +101063,8 @@ window.BENCHMARK_DATA = {
           3463.91723544781,
           3609.485873903547,
           3011.8486328125,
-          3438.8295728047688
+          3438.8295728047688,
+          3752.895825312688
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -100859,6 +101194,7 @@ window.BENCHMARK_DATA = {
           9440,
           9440,
           9440,
+          8528,
           8528,
           8528,
           8528,
@@ -101062,7 +101398,8 @@ window.BENCHMARK_DATA = {
           236895.4948404948,
           236982.83015950522,
           148889.37522786457,
-          146746.07099260602
+          146746.07099260602,
+          163669.05357947716
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -101227,6 +101564,7 @@ window.BENCHMARK_DATA = {
           41153,
           41153,
           41153,
+          41142,
           41142
         ],
         "borderColor": "#A052B0",
@@ -101395,7 +101733,8 @@ window.BENCHMARK_DATA = {
           19607.443444388253,
           20755.33191571917,
           17435.68979535784,
-          18250.392061505998
+          18250.392061505998,
+          19861.08582716722
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -101560,6 +101899,7 @@ window.BENCHMARK_DATA = {
           31330,
           30101,
           32328,
+          30082,
           30082
         ],
         "borderColor": "#5E2750",
@@ -101728,7 +102068,8 @@ window.BENCHMARK_DATA = {
           29207.755089896065,
           31727.33884277344,
           28324.664830525715,
-          27687.13118693034
+          27687.13118693034,
+          31014.98095703125
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -101893,6 +102234,7 @@ window.BENCHMARK_DATA = {
           60496,
           60496,
           60720,
+          60493,
           60493
         ],
         "borderColor": "#4A6FA5",
@@ -102831,6 +103173,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 20:59:00 2026 \u002B0100",
         "message": "fix: implement re-abstracted and ambiguous interface members in mocks (#1262)"
+      },
+      {
+        "sha": "f2e7b78576351dafc034b46903706e22db68103e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 20:59:22 2026 \u002B0100",
+        "message": "feat: let the type of a matcher select the type arguments in SetupGeneric and VerifyGeneric (#1251)"
       }
     ],
     "labels": [
@@ -102987,7 +103335,8 @@ window.BENCHMARK_DATA = {
       "f00f5cd3",
       "3d035d56",
       "8db29bc0",
-      "1210fc34"
+      "1210fc34",
+      "f2e7b785"
     ],
     "datasets": [
       {
@@ -103147,7 +103496,8 @@ window.BENCHMARK_DATA = {
           103943.70340983073,
           106556.84270368304,
           99403.23325892857,
-          109928.25081961496
+          109928.25081961496,
+          122800.29052734375
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -103289,6 +103639,7 @@ window.BENCHMARK_DATA = {
           224809,
           224809,
           224808,
+          224809,
           224809,
           224809,
           224809,
@@ -103480,7 +103831,8 @@ window.BENCHMARK_DATA = {
           87143.64155069987,
           89564.58137207032,
           84311.79545084636,
-          94495.33655598959
+          94495.33655598959,
+          105331.56611851284
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -103644,6 +103996,7 @@ window.BENCHMARK_DATA = {
           209409,
           209408,
           209408,
+          209409,
           209409,
           209409
         ],
@@ -103813,7 +104166,8 @@ window.BENCHMARK_DATA = {
           304246.3028645833,
           313894.0268930289,
           274588.61798967636,
-          295077.2110501803
+          295077.2110501803,
+          322945.3594098772
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -103973,6 +104327,7 @@ window.BENCHMARK_DATA = {
           569234,
           569234,
           569233,
+          569234,
           569234,
           569234,
           569234,
@@ -104146,7 +104501,8 @@ window.BENCHMARK_DATA = {
           3084846.7708834135,
           3204527.419791667,
           2596209.3683035714,
-          2452811.966238839
+          2452811.966238839,
+          2703555.2393229166
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -104311,7 +104667,8 @@ window.BENCHMARK_DATA = {
           1936409,
           1936410,
           1936400,
-          1936120
+          1936120,
+          1936119
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -104479,7 +104836,8 @@ window.BENCHMARK_DATA = {
           966749.2564453125,
           951270.0668619792,
           958661.9954427084,
-          772741.9220052083
+          772741.9220052083,
+          853634.7774135044
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -104644,7 +105002,8 @@ window.BENCHMARK_DATA = {
           1231480,
           1119114,
           1343692,
-          1117064
+          1117064,
+          1117063
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -104812,7 +105171,8 @@ window.BENCHMARK_DATA = {
           2886443.2390625,
           3064075.0797991073,
           2813573.252511161,
-          2892943.6059895833
+          2892943.6059895833,
+          2991767.9481770834
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -104977,6 +105337,7 @@ window.BENCHMARK_DATA = {
           5051809,
           5052209,
           5052020,
+          5051646,
           5051646
         ],
         "borderColor": "#4A6FA5",
@@ -105915,6 +106276,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 20:59:00 2026 \u002B0100",
         "message": "fix: implement re-abstracted and ambiguous interface members in mocks (#1262)"
+      },
+      {
+        "sha": "f2e7b78576351dafc034b46903706e22db68103e",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 20:59:22 2026 \u002B0100",
+        "message": "feat: let the type of a matcher select the type arguments in SetupGeneric and VerifyGeneric (#1251)"
       }
     ],
     "labels": [
@@ -106071,7 +106438,8 @@ window.BENCHMARK_DATA = {
       "f00f5cd3",
       "3d035d56",
       "8db29bc0",
-      "1210fc34"
+      "1210fc34",
+      "f2e7b785"
     ],
     "datasets": [
       {
@@ -106231,7 +106599,8 @@ window.BENCHMARK_DATA = {
           3059.102209409078,
           3386.0349131266275,
           2037.8139381408691,
-          3381.6174137115477
+          3381.6174137115477,
+          2729.9924052102224
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -106316,6 +106685,7 @@ window.BENCHMARK_DATA = {
           2288,
           2288,
           2288,
+          2296,
           2296,
           2296,
           2296,
@@ -106564,7 +106934,8 @@ window.BENCHMARK_DATA = {
           2484.1636644999185,
           3037.7596148173016,
           1812.6944239934285,
-          3052.5527019500732
+          3052.5527019500732,
+          2482.951451437814
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -106576,6 +106947,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2288,
           2288,
           2288,
           2288,
@@ -106897,7 +107269,8 @@ window.BENCHMARK_DATA = {
           3109.1653638567245,
           3472.8418994903564,
           2129.7503979022686,
-          3424.6663782755536
+          3424.6663782755536,
+          2808.5979153559756
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -107027,6 +107400,7 @@ window.BENCHMARK_DATA = {
           2912,
           2912,
           2912,
+          2640,
           2640,
           2640,
           2640,
@@ -107230,7 +107604,8 @@ window.BENCHMARK_DATA = {
           10381.036098225912,
           14468.991930280414,
           7571.541487630208,
-          14706.420293172201
+          14706.420293172201,
+          10667.37927715595
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -107375,6 +107750,7 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11049,
+          11048,
           11048,
           11048,
           11048,
@@ -107563,7 +107939,8 @@ window.BENCHMARK_DATA = {
           9550.872412545341,
           12681.714255196708,
           6236.946343013218,
-          12597.69635948768
+          12597.69635948768,
+          9566.344463094076
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -107726,6 +108103,7 @@ window.BENCHMARK_DATA = {
           14632,
           14633,
           14632,
+          14633,
           14633,
           14633,
           14633
@@ -107896,7 +108274,8 @@ window.BENCHMARK_DATA = {
           9801.30528150286,
           13421.791165161132,
           6850.945226396833,
-          13420.951973470052
+          13420.951973470052,
+          9743.749647957939
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -108059,6 +108438,7 @@ window.BENCHMARK_DATA = {
           14614,
           14620,
           14614,
+          14620,
           14620,
           14620,
           14620
