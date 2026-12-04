@@ -4,7 +4,7 @@ using Microsoft.CodeAnalysis;
 namespace Mockolate.SourceGenerators.Entities;
 
 [DebuggerDisplay("{ContainingType}.{Name}")]
-internal record Property
+internal sealed record Property
 {
 	public Property(IPropertySymbol propertySymbol, List<Property>? alreadyDefinedProperties, IAssemblySymbol? sourceAssembly = null)
 	{

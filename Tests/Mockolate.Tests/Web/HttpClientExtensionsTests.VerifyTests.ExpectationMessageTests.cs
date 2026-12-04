@@ -135,7 +135,7 @@ public sealed partial class HttpClientExtensionsTests
 				void Act()
 				{
 					httpClient.Mock.Verify
-						.SendAsync(It.IsHttpRequestMessage(HttpMethod.Delete).WhoseUriIs("*api*"), null)
+						.SendAsync(It.IsHttpRequestMessage(HttpMethod.Delete).WhoseUriIs("*api*"), It.IsAny<System.Threading.CancellationToken>())
 						.Once();
 				}
 

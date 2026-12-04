@@ -23,11 +23,8 @@ public partial class MockRegistry
 	public IMockInteractions Interactions => _interactions ?? EnsureInteractions();
 
 	private IMockInteractions EnsureInteractions()
-	{
-		Interlocked.CompareExchange(ref _interactions,
-			new MockInteractions(_interactionMemberCount, Behavior.SkipInteractionRecording), comparand: null);
-		return _interactions!;
-	}
+		=> LazyInitializer.EnsureInitialized(ref _interactions,
+			() => new MockInteractions(_interactionMemberCount, Behavior.SkipInteractionRecording));
 
 	/// <summary>
 	///     Clears all interactions recorded by the mock object.

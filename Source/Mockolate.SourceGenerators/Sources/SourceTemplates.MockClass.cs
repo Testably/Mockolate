@@ -1935,7 +1935,7 @@ internal static partial class SourceTemplates
 		sb.Append(indent).Append("\tglobal::Mockolate.Internals.MockRegistry registry = new global::Mockolate.Internals.MockRegistry(behavior, ").Append(memberCountName).Append(");").AppendLine();
 		if (mockRegistryName is not null)
 		{
-			sb.Append(indent).Append("\t").Append(mockRegistryName).Append("Provider.Value = registry;").AppendLine();
+			sb.Append(indent).Append('\t').Append(mockRegistryName).Append("Provider.Value = registry;").AppendLine();
 		}
 
 		sb.Append(indent).Append("\treturn registry;").AppendLine();

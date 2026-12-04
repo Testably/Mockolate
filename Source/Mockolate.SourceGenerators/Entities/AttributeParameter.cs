@@ -4,7 +4,7 @@ using Microsoft.CodeAnalysis.CSharp;
 
 namespace Mockolate.SourceGenerators.Entities;
 
-internal record AttributeParameter
+internal sealed record AttributeParameter
 {
 	/// <remarks>
 	///     A value for a parameter of type <see langword="object" /> is cast to it, because it would otherwise select

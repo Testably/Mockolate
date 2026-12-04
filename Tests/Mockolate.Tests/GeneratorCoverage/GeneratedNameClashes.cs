@@ -30,10 +30,12 @@ public class GeneratedNameClashesBase
 #pragma warning disable CA1051 // Do not declare visible instance fields
 	public int MemberCount = 1;
 #pragma warning restore CA1051
+#pragma warning disable CA1822 // Mark members as static
 	public int MockRegistry => 2;
 	public static int MockRegistryProvider => 3;
 	public int Mock => 4;
 	public int CreateInteractions() => 5;
+#pragma warning restore CA1822
 
 #pragma warning disable CA1034 // Nested types should not be visible
 	public class MockolateCreateRegistryFromBehavior;
