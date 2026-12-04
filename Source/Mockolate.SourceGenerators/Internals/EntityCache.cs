@@ -117,8 +117,9 @@ internal sealed class EntityCache
 		ImmutableArray<INamedTypeSymbol> attributes =
 			compilation.GetTypesByMetadataName("System.Diagnostics.CodeAnalysis.UnscopedRefAttribute");
 		return attributes.Any(attribute => SymbolEqualityComparer.Default.Equals(attribute.ContainingAssembly, compilation.Assembly)) ||
-		       attributes.Count(attribute => !externAliases.ContainsKey(attribute.ContainingAssembly) &&
-		                                     compilation.IsSymbolAccessibleWithin(attribute, compilation.Assembly)) == 1;
+		       attributes.Where(attribute => !externAliases.ContainsKey(attribute.ContainingAssembly) &&
+		                                     compilation.IsSymbolAccessibleWithin(attribute, compilation.Assembly))
+			       .Take(2).Count() == 1;
 	}
 
 	public readonly struct Scope : IDisposable
