@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Reflection;
 using Mockolate.Internals;
@@ -8,6 +9,10 @@ namespace Mockolate.Setup;
 /// <summary>
 ///     Sets up event subscription and unsubscription callbacks.
 /// </summary>
+/// <remarks>
+///     This type is public only so that generated code can use it; it is not intended to be used directly.
+/// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 [DebuggerDisplay("{ToString()}")]
 #if !DEBUG
 [DebuggerNonUserCode]

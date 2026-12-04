@@ -228,6 +228,15 @@ internal static partial class SourceTemplates
 			? "global::Mockolate.Setup.VoidMethodSetup"
 			: $"global::Mockolate.Setup.VoidMethodSetup<{string.Join(", ", parameterTypes)}>";
 
+	/// <summary>
+	///     The setup class for any type argument that <c>SetupGeneric</c> creates, e.g. <c>GenericMethodSetup</c> or
+	///     <c>GenericMethodSetupWithParameters</c>.
+	/// </summary>
+	private static string GetGenericSetupClass(string className, string[] parameterTypes)
+		=> parameterTypes.Length == 0
+			? $"global::Mockolate.Internals.{className}"
+			: $"global::Mockolate.Internals.{className}<{string.Join(", ", parameterTypes)}>";
+
 	private static string GetGenericSetupInterface(string[] parameterTypes)
 		=> parameterTypes.Length == 0
 			? "global::Mockolate.Setup.IGenericMethodSetup"
@@ -412,7 +421,6 @@ internal static partial class SourceTemplates
 	{
 		foreach ((Method method, string[] parameterTypes, Method[] overloads, string isCallOf) in methods)
 		{
-			string setupType = GetGenericSetupType(parameterTypes);
 			string setupInterface = GetGenericSetupInterface(parameterTypes);
 			string[] memberIdRefs = overloads
 				.Select(overload => memberIdPrefix + memberIds.GetMethodIdentifier(overload))
@@ -425,7 +433,7 @@ internal static partial class SourceTemplates
 					.Append(GetGenericFacadeName(method)).Append("(global::Mockolate.Parameters.IParameters parameters)")
 					.AppendLine();
 				sb.Append("\t\t{").AppendLine();
-				sb.Append("\t\t\tvar methodSetup = new ").Append(setupType).Append(".WithParametersForAnyTypeArguments(this.")
+				sb.Append("\t\t\tvar methodSetup = new ").Append(GetGenericSetupClass("GenericMethodSetupWithParameters", parameterTypes)).Append("(this.")
 					.Append(mockRegistryName).Append(", ").Append(GetGenericSetupName(method)).Append(", ").Append(isCallOf)
 					.Append(", parameters")
 					.Append(GetGenericParameterNames(method)).Append(");").AppendLine();
@@ -452,8 +460,8 @@ internal static partial class SourceTemplates
 				AppendGenericFacadeParameters(sb, method, parameterTypes, matcherTypes);
 				sb.Append(')').AppendLine();
 				sb.Append("\t\t{").AppendLine();
-				sb.Append("\t\t\tvar ").Append(methodSetup).Append(" = new ").Append(setupType)
-					.Append(".WithParameterCollectionForAnyTypeArguments(this.").Append(mockRegistryName).Append(", ")
+				sb.Append("\t\t\tvar ").Append(methodSetup).Append(" = new ").Append(GetGenericSetupClass("GenericMethodSetup", parameterTypes))
+					.Append("(this.").Append(mockRegistryName).Append(", ")
 					.Append(GetGenericSetupName(method));
 				if (method.Parameters.Count > 0)
 				{

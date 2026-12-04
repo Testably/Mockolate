@@ -1,5 +1,6 @@
 #if NET9_0_OR_GREATER
 using System;
+using System.ComponentModel;
 using Mockolate.Interactions;
 using Mockolate.Parameters;
 
@@ -26,6 +27,7 @@ namespace Mockolate.Setup;
 ///         See that type's remarks for design rationale.
 ///     </para>
 /// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [System.Diagnostics.DebuggerNonUserCode]
 #endif
@@ -142,6 +144,10 @@ public sealed class RefStructVoidMethodSetup<T> : MethodSetup, IRefStructVoidMet
 ///     Concrete ref-struct-compatible setup for a <see langword="void" /> method with two
 ///     parameters of which at least one is a ref struct. See <see cref="RefStructVoidMethodSetup{T}" />.
 /// </summary>
+/// <remarks>
+///     This type is public only so that generated code can use it; it is not intended to be used directly.
+/// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [System.Diagnostics.DebuggerNonUserCode]
 #endif
@@ -258,6 +264,10 @@ public sealed class RefStructVoidMethodSetup<T1, T2> : MethodSetup, IRefStructVo
 ///     Concrete ref-struct-compatible setup for a <see langword="void" /> method with three
 ///     parameters of which at least one is a ref struct. See <see cref="RefStructVoidMethodSetup{T}" />.
 /// </summary>
+/// <remarks>
+///     This type is public only so that generated code can use it; it is not intended to be used directly.
+/// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [System.Diagnostics.DebuggerNonUserCode]
 #endif
@@ -387,6 +397,10 @@ public sealed class RefStructVoidMethodSetup<T1, T2, T3> : MethodSetup, IRefStru
 ///     Concrete ref-struct-compatible setup for a <see langword="void" /> method with four
 ///     parameters of which at least one is a ref struct. See <see cref="RefStructVoidMethodSetup{T}" />.
 /// </summary>
+/// <remarks>
+///     This type is public only so that generated code can use it; it is not intended to be used directly.
+/// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [System.Diagnostics.DebuggerNonUserCode]
 #endif

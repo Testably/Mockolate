@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using Mockolate.Exceptions;
@@ -13,6 +14,10 @@ namespace Mockolate.Setup;
 /// <summary>
 ///     Base class for indexer setups.
 /// </summary>
+/// <remarks>
+///     This type is public only so that generated code can use it; it is not intended to be used directly.
+/// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [DebuggerNonUserCode]
 #endif
@@ -131,6 +136,10 @@ public abstract class IndexerSetup : IInteractiveIndexerSetup
 /// <summary>
 ///     Sets up a <typeparamref name="TValue" /> indexer for <typeparamref name="T1" />.
 /// </summary>
+/// <remarks>
+///     This type is public only so that generated code can use it; it is not intended to be used directly.
+/// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [DebuggerNonUserCode]
 #endif
@@ -1076,6 +1085,10 @@ public class IndexerSetup<TValue, T1>(MockRegistry mockRegistry, IParameterMatch
 /// <summary>
 ///     Sets up a <typeparamref name="TValue" /> indexer for <typeparamref name="T1" /> and <typeparamref name="T2" />.
 /// </summary>
+/// <remarks>
+///     This type is public only so that generated code can use it; it is not intended to be used directly.
+/// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [DebuggerNonUserCode]
 #endif
@@ -2031,6 +2044,10 @@ public class IndexerSetup<TValue, T1, T2>(
 ///     Sets up a <typeparamref name="TValue" /> indexer for <typeparamref name="T1" />, <typeparamref name="T2" /> and
 ///     <typeparamref name="T3" />.
 /// </summary>
+/// <remarks>
+///     This type is public only so that generated code can use it; it is not intended to be used directly.
+/// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [DebuggerNonUserCode]
 #endif
@@ -3002,6 +3019,10 @@ public class IndexerSetup<TValue, T1, T2, T3>(
 ///     Sets up a <typeparamref name="TValue" /> indexer for <typeparamref name="T1" />, <typeparamref name="T2" />,
 ///     <typeparamref name="T3" /> and <typeparamref name="T4" />.
 /// </summary>
+/// <remarks>
+///     This type is public only so that generated code can use it; it is not intended to be used directly.
+/// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [DebuggerNonUserCode]
 #endif

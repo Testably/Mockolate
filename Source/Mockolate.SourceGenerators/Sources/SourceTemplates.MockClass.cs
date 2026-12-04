@@ -7964,7 +7964,7 @@ internal static partial class SourceTemplates
 
 	/// <summary>
 	///     Lets the mock create the auto-mocks of this assembly, so that their <c>Mock</c> property works here, and
-	///     with the <c>MockolateSkipAutoMocking</c> build property removes the factory that a behavior of another assembly
+	///     with the <c>MockolateDisableAutoMocking</c> build property removes the factory that a behavior of another assembly
 	///     may carry.
 	/// </summary>
 	private static void AppendUseAutoMockFactory(StringBuilder sb, string indent, string behavior,

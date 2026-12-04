@@ -8,7 +8,7 @@ namespace Mockolate.Internals;
 
 /// <summary>
 ///     Creates the auto-mocks with the factory that the source generator
-///     emits into each assembly that does not set the <c>MockolateSkipAutoMocking</c> build property.
+///     emits into each assembly that does not set the <c>MockolateDisableAutoMocking</c> build property.
 /// </summary>
 /// <remarks>
 ///     The factory creates the mocks of its own assembly with a <see langword="typeof" /> comparison, so creating an
@@ -34,7 +34,7 @@ public static class AutoMocks
 	/// </summary>
 	/// <remarks>
 	///     The generated <c>CreateMock</c> calls this, so that a mock creates the auto-mocks of its own assembly. An
-	///     assembly that sets the <c>MockolateSkipAutoMocking</c> build property passes <see langword="null" />, so
+	///     assembly that sets the <c>MockolateDisableAutoMocking</c> build property passes <see langword="null" />, so
 	///     that a behavior that carries the factory of another assembly returns no auto-mocks there. The <paramref name="behavior" /> is returned
 	///     unchanged when it already has the <paramref name="factory" /> or skips auto-mocking.
 	/// </remarks>

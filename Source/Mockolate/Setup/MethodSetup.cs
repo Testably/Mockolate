@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using Mockolate.Interactions;
 using Mockolate.Internals;
 
@@ -7,6 +8,10 @@ namespace Mockolate.Setup;
 /// <summary>
 ///     Base class for method setups.
 /// </summary>
+/// <remarks>
+///     This type is public only so that generated code can use it; it is not intended to be used directly.
+/// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [System.Diagnostics.DebuggerNonUserCode]
 #endif

@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 
@@ -7,6 +8,10 @@ namespace Mockolate.Setup;
 /// <summary>
 ///     A callback wrapper that allows conditional invocation based on predicates.
 /// </summary>
+/// <remarks>
+///     This type is public only so that generated code can use it; it is not intended to be used directly.
+/// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [System.Diagnostics.DebuggerNonUserCode]
 #endif
@@ -99,6 +104,10 @@ public class Callback
 /// <summary>
 ///     A callback wrapper for the <paramref name="delegate" /> that allows conditional invocation based on predicates.
 /// </summary>
+/// <remarks>
+///     This type is public only so that generated code can use it; it is not intended to be used directly.
+/// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [System.Diagnostics.DebuggerNonUserCode]
 #endif

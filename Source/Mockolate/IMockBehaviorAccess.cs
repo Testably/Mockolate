@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 
 namespace Mockolate;
@@ -5,6 +6,10 @@ namespace Mockolate;
 /// <summary>
 ///     Gives access to the initializations and constructor parameters of a <see cref="MockBehavior" />.
 /// </summary>
+/// <remarks>
+///     This type is public only so that generated code can use it; it is not intended to be used directly.
+/// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IMockBehaviorAccess
 {
 	/// <summary>

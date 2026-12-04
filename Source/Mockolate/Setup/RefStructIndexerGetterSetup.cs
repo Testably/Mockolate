@@ -1,6 +1,7 @@
 #if NET9_0_OR_GREATER
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using Mockolate.Interactions;
 using Mockolate.Internals;
 using Mockolate.Parameters;
@@ -30,6 +31,7 @@ namespace Mockolate.Setup;
 ///         correlation under the projected key.
 ///     </para>
 /// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [System.Diagnostics.DebuggerNonUserCode]
 #endif
@@ -215,6 +217,7 @@ public sealed class RefStructIndexerGetterSetup<TValue, T> : MethodSetup, IRefSt
 ///         storage is not activated — setter writes will not feed back into getter reads.
 ///     </para>
 /// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [System.Diagnostics.DebuggerNonUserCode]
 #endif
@@ -388,6 +391,7 @@ public sealed class RefStructIndexerGetterSetup<TValue, T1, T2> : MethodSetup, I
 /// <remarks>
 ///     <inheritdoc cref="RefStructIndexerGetterSetup{TValue, T1, T2}" path="/remarks" />
 /// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [System.Diagnostics.DebuggerNonUserCode]
 #endif
@@ -563,6 +567,7 @@ public sealed class RefStructIndexerGetterSetup<TValue, T1, T2, T3> : MethodSetu
 /// <remarks>
 ///     <inheritdoc cref="RefStructIndexerGetterSetup{TValue, T1, T2}" path="/remarks" />
 /// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [System.Diagnostics.DebuggerNonUserCode]
 #endif

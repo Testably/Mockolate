@@ -249,5 +249,5 @@ internal static partial class SourceTemplates
 						((global::Mockolate.Setup.IVoidMethodSetupReturnWhenBuilder<T1, T2, T3, T4, T5>)this).Only(times);
 						return this;
 					}
-		""";
+			""";
 }

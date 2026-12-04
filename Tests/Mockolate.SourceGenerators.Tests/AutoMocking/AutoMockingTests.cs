@@ -10,9 +10,9 @@ public sealed partial class AutoMockingTests
 {
 	private static readonly Dictionary<string, string> AutoMockingEnabled = new();
 
-	private static readonly Dictionary<string, string> AutoMockingSkipped = new()
+	private static readonly Dictionary<string, string> AutoMockingDisabled = new()
 	{
-		["build_property.MockolateSkipAutoMocking"] = "true",
+		["build_property.MockolateDisableAutoMocking"] = "true",
 	};
 
 	[Test]
@@ -1500,7 +1500,7 @@ public sealed partial class AutoMockingTests
 	}
 
 	[Test]
-	public async Task WhenSkipAutoMockingIsToggled_ShouldUpdateTheOutput()
+	public async Task WhenDisableAutoMockingIsToggled_ShouldUpdateTheOutput()
 	{
 		CSharpParseOptions parseOptions = new(LanguageVersion.CSharp14);
 		CSharpCompilation compilation = CSharpCompilation.Create("TestAssembly",
@@ -1527,14 +1527,14 @@ public sealed partial class AutoMockingTests
 			Generator.GetReferences([]),
 			new CSharpCompilationOptions(OutputKind.ConsoleApplication));
 		GeneratorDriver driver = CSharpGeneratorDriver.Create([new MockGenerator().AsSourceGenerator(),], [],
-			parseOptions, new TestAnalyzerConfigOptionsProvider(AutoMockingSkipped));
+			parseOptions, new TestAnalyzerConfigOptionsProvider(AutoMockingDisabled));
 
 		driver = driver.RunGenerators(compilation);
 		string[] skipped = GetHintNames(driver);
 		driver = driver.WithUpdatedAnalyzerConfigOptions(new TestAnalyzerConfigOptionsProvider(AutoMockingEnabled))
 			.RunGenerators(compilation);
 		string[] enabled = GetHintNames(driver);
-		driver = driver.WithUpdatedAnalyzerConfigOptions(new TestAnalyzerConfigOptionsProvider(AutoMockingSkipped))
+		driver = driver.WithUpdatedAnalyzerConfigOptions(new TestAnalyzerConfigOptionsProvider(AutoMockingDisabled))
 			.RunGenerators(compilation);
 		string[] skippedAgain = GetHintNames(driver);
 
@@ -1633,7 +1633,7 @@ public sealed partial class AutoMockingTests
 			new CSharpCompilationOptions(OutputKind.ConsoleApplication));
 
 	[Test]
-	public async Task WhenSkippingAutoMocking_ShouldNotReserveTheNameOfTheAutoMockFactory()
+	public async Task WhenAutoMockingIsDisabled_ShouldNotReserveTheNameOfTheAutoMockFactory()
 	{
 		GeneratorResult result = Generator.Run("""
 		                                       using Mockolate;
@@ -1647,7 +1647,7 @@ public sealed partial class AutoMockingTests
 
 		                                           public interface CreateAutoMock { }
 		                                       }
-		                                       """, LanguageVersion.CSharp14, AutoMockingSkipped);
+		                                       """, LanguageVersion.CSharp14, AutoMockingDisabled);
 
 		await That(result.Diagnostics).IsEmpty();
 		await That(result.Sources).ContainsKey("Mock.CreateAutoMock.g.cs")
@@ -1655,7 +1655,7 @@ public sealed partial class AutoMockingTests
 	}
 
 	[Test]
-	public async Task WhenSkippingAutoMocking_ShouldGenerateNoAutoMockingCode()
+	public async Task WhenAutoMockingIsDisabled_ShouldGenerateNoAutoMockingCode()
 	{
 		GeneratorResult result = Generator.Run("""
 		                                       using Mockolate;
@@ -1674,7 +1674,7 @@ public sealed partial class AutoMockingTests
 
 		                                           public interface IMyInterface2 { }
 		                                       }
-		                                       """, LanguageVersion.CSharp14, AutoMockingSkipped);
+		                                       """, LanguageVersion.CSharp14, AutoMockingDisabled);
 
 		await That(result.Diagnostics).IsEmpty();
 		await That(result.Sources).DoesNotContainKey("Mock.IMyInterface2.g.cs");
@@ -1686,7 +1686,7 @@ public sealed partial class AutoMockingTests
 	}
 
 	[Test]
-	public async Task InterfaceProperty_WhenSkippingAutoMocking_ShouldNotRecursivelyCreateMocks()
+	public async Task InterfaceProperty_WhenAutoMockingIsDisabled_ShouldNotRecursivelyCreateMocks()
 	{
 		GeneratorResult result = Generator
 			.Run("""
@@ -1720,7 +1720,7 @@ public sealed partial class AutoMockingTests
 			     }
 
 			     """, LanguageVersion.CSharp14,
-				new Dictionary<string, string> { ["build_property.MockolateSkipAutoMocking"] = "true", });
+				new Dictionary<string, string> { ["build_property.MockolateDisableAutoMocking"] = "true", });
 
 		await That(result.Sources)
 			.ContainsKey("Mock.IMyInterface1.g.cs").And
@@ -1732,7 +1732,7 @@ public sealed partial class AutoMockingTests
 	[Arguments("", true)]
 	[Arguments("false", true)]
 	[Arguments(" True ", false)]
-	public async Task WithSkipAutoMockingValue_ShouldOnlySkipAutoMockingForTrue(string value, bool expectAutoMock)
+	public async Task WithDisableAutoMockingValue_ShouldOnlyDisableAutoMockingForTrue(string value, bool expectAutoMock)
 	{
 		GeneratorResult result = Generator.Run("""
 		                                       using Mockolate;
@@ -1752,7 +1752,7 @@ public sealed partial class AutoMockingTests
 		                                           public interface IMyInterface2 { }
 		                                       }
 		                                       """, LanguageVersion.CSharp14,
-			new Dictionary<string, string> { ["build_property.MockolateSkipAutoMocking"] = value, });
+			new Dictionary<string, string> { ["build_property.MockolateDisableAutoMocking"] = value, });
 
 		await That(result.Diagnostics).IsEmpty();
 		await That(result.Sources.ContainsKey("Mock.IMyInterface2.g.cs")).IsEqualTo(expectAutoMock)

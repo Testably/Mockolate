@@ -243,11 +243,11 @@ await That(shop.GetDispenser().Dispense("Dark", 5)).IsTrue();
 - Setups and `WithDefaultValueFor` factories take precedence over auto-mocks.
 - Opt out per mock with `MockBehavior.Default.SkippingAutoMocking()`.
 
-To turn auto-mocking off for a project, so that the source generator creates no mocks for the returned interfaces, set the `MockolateSkipAutoMocking` build property:
+To turn auto-mocking off for a project, so that the source generator creates no mocks for the returned interfaces, set the `MockolateDisableAutoMocking` build property:
 
 ```xml
 <PropertyGroup>
-    <MockolateSkipAutoMocking>true</MockolateSkipAutoMocking>
+    <MockolateDisableAutoMocking>true</MockolateDisableAutoMocking>
 </PropertyGroup>
 ```
 
@@ -286,7 +286,7 @@ Both lists also apply to the nested namespaces, e.g. listing `Sdk` also covers `
 - A member that returns a tuple, e.g. `(int Stock, IChocolateDispenser Dispenser)` or `Tuple<int, IChocolateDispenser>`, returns an auto-mock for each interface element, also in a nested tuple and in a tuple wrapped in a `Task<T>` or `ValueTask<T>`. Each element has its own auto-mock, also when two elements have the same type. A `WithDefaultValueFor` factory for the tuple type takes precedence over the elements. A nullable value tuple, e.g. `(int, IChocolateDispenser)?`, returns `null`.
 - The base class implementation of a class mock also takes precedence, and `ThrowingWhenNotSetup()` still throws. A `WithDefaultValueFor` factory that returns `null` counts as no value, so the member returns an auto-mock instead.
 - The auto-mock is created when the member computes its default value, so `Initialize<T>(…)` can run for an auto-mock that the member never returns, e.g. when a setup provides the value of a property.
-- The `MockolateSkipAutoMocking` property applies to the project whose `CreateMock` creates the mock: mocks created in a project with the property return no auto-mocks.
+- The `MockolateDisableAutoMocking` property applies to the project whose `CreateMock` creates the mock: mocks created in a project with the property return no auto-mocks.
 - The entries of both namespace lists can also be written on separate lines.
 - An interface that members return in several spellings, e.g. `IRepository<string?>` and `IRepository<string>`, gets one auto-mock whose `Mock` property accepts every spelling, unless the project creates a mock of one spelling with `CreateMock`.
 - The generator skips interfaces whose mock would not compile cleanly, e.g. interfaces that are inaccessible, obsolete or experimental, nested in a generic type, have static abstract members or a member named `CreateMock`, or use pointers or unsupported ref structs. It also skips interfaces in the global namespace, `out` parameters and indexers that return a task. Such members still return `null`, or a task with a `null` result; set them up yourself or register a factory with `WithDefaultValueFor`.

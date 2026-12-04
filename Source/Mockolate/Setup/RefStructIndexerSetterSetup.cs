@@ -1,5 +1,6 @@
 #if NET9_0_OR_GREATER
 using System;
+using System.ComponentModel;
 using Mockolate.Interactions;
 using Mockolate.Parameters;
 
@@ -29,6 +30,7 @@ namespace Mockolate.Setup;
 ///         value back from.
 ///     </para>
 /// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [System.Diagnostics.DebuggerNonUserCode]
 #endif
@@ -149,6 +151,7 @@ public sealed class RefStructIndexerSetterSetup<TValue, T> : MethodSetup, IRefSt
 ///     <see cref="RefStructIndexerSetup{TValue, T1, T2}" /> facade wires
 ///     <see cref="BoundGetter" /> to forward setter writes into the companion getter's storage.
 /// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [System.Diagnostics.DebuggerNonUserCode]
 #endif
@@ -263,6 +266,7 @@ public sealed class RefStructIndexerSetterSetup<TValue, T1, T2> : MethodSetup,
 /// <remarks>
 ///     <inheritdoc cref="RefStructIndexerSetterSetup{TValue, T1, T2}" path="/remarks" />
 /// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [System.Diagnostics.DebuggerNonUserCode]
 #endif
@@ -381,6 +385,7 @@ public sealed class RefStructIndexerSetterSetup<TValue, T1, T2, T3> : MethodSetu
 /// <remarks>
 ///     <inheritdoc cref="RefStructIndexerSetterSetup{TValue, T1, T2}" path="/remarks" />
 /// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 #if !DEBUG
 [System.Diagnostics.DebuggerNonUserCode]
 #endif
