@@ -455,7 +455,7 @@ internal static class Helpers
 	private static bool IsObjectOrDynamic(ITypeSymbol type)
 		=> type.TypeKind == TypeKind.Dynamic || type.SpecialType == SpecialType.System_Object;
 
-	private static bool HasInternalAccess(IAssemblySymbol? containingAssembly, IAssemblySymbol? sourceAssembly)
+	internal static bool HasInternalAccess(IAssemblySymbol? containingAssembly, IAssemblySymbol? sourceAssembly)
 	{
 		if (sourceAssembly is null || containingAssembly is null)
 		{
@@ -597,12 +597,6 @@ internal static class Helpers
 
 			return FormattableString.Invariant($"{name}_{index}");
 		}
-
-		public bool HasReservedName(string candidate)
-			=> @class.AllProperties().Any(p => string.Equals(p.Name, candidate, StringComparison.Ordinal)) ||
-			   @class.AllMethods().Any(m => string.Equals(m.Name, candidate, StringComparison.Ordinal)) ||
-			   @class.AllEvents().Any(e => string.Equals(e.Name, candidate, StringComparison.Ordinal)) ||
-			   @class.ReservedNames.Any(r => string.Equals(r, candidate, StringComparison.Ordinal));
 	}
 
 	extension(ImmutableArray<AttributeData> attributes)

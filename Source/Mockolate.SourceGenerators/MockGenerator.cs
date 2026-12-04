@@ -977,8 +977,12 @@ public class MockGenerator : IIncrementalGenerator
 
 				string baseName = @class.GetClassNameWithoutDots();
 				int suffix = 1;
+				// A class cannot have a member of its name (CS0542): neither a mocked member nor a generated one.
+				// The generated members are the ones this mock declares, a finite set, so the search ends.
 				string actualName = baseName;
-				while (!classNames.Add(actualName))
+				while (@class.HasMockedMemberNamed(actualName) ||
+				       SourceTemplates.DeclaresGeneratedMember(@class, actualName) ||
+				       !classNames.Add(actualName))
 				{
 					actualName = FormattableString.Invariant($"{baseName}_{suffix++}");
 				}
@@ -1018,7 +1022,7 @@ public class MockGenerator : IIncrementalGenerator
 			                      string.Join("__", mc.AdditionalImplementations.Select(t => t.GetClassNameWithoutDots()));
 			int suffix = 1;
 			string actualName = combinedName;
-			while (!classNames.Add(actualName))
+			while (mc.HasMockedMemberNamed(actualName) || !classNames.Add(actualName))
 			{
 				actualName = FormattableString.Invariant($"{combinedName}_{suffix++}");
 			}

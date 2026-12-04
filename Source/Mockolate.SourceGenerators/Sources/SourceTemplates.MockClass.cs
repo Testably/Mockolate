@@ -34,7 +34,9 @@ internal static partial class SourceTemplates
 		bool hasGenericMethods = HasGenericFacadeMethods(@class, MemberType.Public);
 		bool hasProtectedGenericMethods = HasGenericFacadeMethods(@class, MemberType.Protected);
 		string setupType = hasProtectedMembers ? $"IMockSetupInitializationFor{name}" : $"global::Mockolate.Mock.IMockSetupFor{name}";
-		string mockRegistryName = @class.GetUniqueName("MockRegistry", "MockolateMockRegistry");
+		string mockRegistryName = GetMockRegistryName(@class);
+		string createInteractionsName = GetCreateInteractionsName(@class);
+		string createRegistryName = GetCreateRegistryName(@class, constructors);
 		Class[] memberIdClasses = new Class[1 + hiddenBaseInterfaces.Length];
 		memberIdClasses[0] = @class;
 		for (int i = 0; i < hiddenBaseInterfaces.Length; i++)
@@ -157,11 +159,12 @@ internal static partial class SourceTemplates
 		memberIds.Emit(sb, "\t\t", @class is { ClassFullName: "global::System.Net.Http.HttpClient", } ? "global::Mockolate.Mock.HttpMessageHandler.MemberCount" : null);
 		sb.AppendLine();
 
-		AppendCreateInteractions(sb, "\t\t");
+		AppendCreateInteractions(sb, "\t\t", createInteractionsName, memberIds.MemberCountName);
 		sb.AppendLine();
 
 		bool hasMockRegistryProvider = constructors?.Count > 0 || (@class.IsInterface && (hasStaticMembers || hasStaticEvents));
-		AppendCreateRegistryFromBehavior(sb, "\t\t", hasMockRegistryProvider, autoMocking);
+		AppendCreateRegistryFromBehavior(sb, "\t\t", createRegistryName, memberIds.MemberCountName,
+			hasMockRegistryProvider ? mockRegistryName : null, autoMocking);
 		sb.AppendLine();
 
 		sb.Append("\t\t/// <inheritdoc />").AppendLine();
@@ -171,11 +174,23 @@ internal static partial class SourceTemplates
 		{
 			sb.Append("\t\tprivate global::Mockolate.Internals.MockRegistry ").Append(mockRegistryName).AppendLine();
 			sb.Append("\t\t{").AppendLine();
-			sb.Append("\t\t\tget => field ?? MockRegistryProvider.Value;").AppendLine();
+			// A member named `field` makes the keyword ambiguous (CS9258).
+			bool hasFieldMember = @class.HasReservedName("field");
+			if (hasFieldMember)
+			{
+				sb.Append("#pragma warning disable CS9258").AppendLine();
+			}
+
+			sb.Append("\t\t\tget => field ?? ").Append(mockRegistryName).Append("Provider.Value;").AppendLine();
+			if (hasFieldMember)
+			{
+				sb.Append("#pragma warning restore CS9258").AppendLine();
+			}
+
 			sb.Append("\t\t\tset;").AppendLine();
 			sb.Append("\t\t}").AppendLine();
 			sb.Append("\t\t[global::System.Diagnostics.DebuggerBrowsable(global::System.Diagnostics.DebuggerBrowsableState.Never)]").AppendLine();
-			sb.Append("\t\tinternal static readonly global::System.Threading.AsyncLocal<global::Mockolate.Internals.MockRegistry> MockRegistryProvider = new global::System.Threading.AsyncLocal<global::Mockolate.Internals.MockRegistry>();").AppendLine();
+			sb.Append("\t\tinternal static readonly global::System.Threading.AsyncLocal<global::Mockolate.Internals.MockRegistry> ").Append(mockRegistryName).Append("Provider = new global::System.Threading.AsyncLocal<global::Mockolate.Internals.MockRegistry>();").AppendLine();
 		}
 		else
 		{
@@ -183,7 +198,7 @@ internal static partial class SourceTemplates
 			if (hasStaticMembers || hasStaticEvents)
 			{
 				sb.Append("\t\t[global::System.Diagnostics.DebuggerBrowsable(global::System.Diagnostics.DebuggerBrowsableState.Never)]").AppendLine();
-				sb.Append("\t\tinternal static readonly global::System.Threading.AsyncLocal<global::Mockolate.Internals.MockRegistry> MockRegistryProvider = new global::System.Threading.AsyncLocal<global::Mockolate.Internals.MockRegistry>();").AppendLine();
+				sb.Append("\t\tinternal static readonly global::System.Threading.AsyncLocal<global::Mockolate.Internals.MockRegistry> ").Append(mockRegistryName).Append("Provider = new global::System.Threading.AsyncLocal<global::Mockolate.Internals.MockRegistry>();").AppendLine();
 			}
 		}
 
@@ -196,7 +211,7 @@ internal static partial class SourceTemplates
 
 		string[]? adapterIgnoredNames = GetAdapterIgnoredNames([@class,]);
 		string? adapterClearHook = GetAdapterClearHook([@class,]);
-		ImplementMockForInterface(sb, mockRegistryName, name, hasEvents, hasProtectedMembers, hasProtectedEvents, hasStaticMembers, hasStaticEvents, adapterIgnoredNames, adapterClearHook, constructorArgumentsName, @class.DisplayString, hasGenericMethods, hasProtectedGenericMethods);
+		ImplementMockForInterface(sb, mockRegistryName, name, hasEvents, hasProtectedMembers, hasProtectedEvents, hasStaticMembers, hasStaticEvents, adapterIgnoredNames, adapterClearHook, constructorArgumentsName, @class.DisplayString, hasGenericMethods, hasProtectedGenericMethods, GetProtectedSetupName(@class));
 
 		foreach ((string Name, Class Class) hiddenBase in hiddenBaseInterfaces)
 		{
@@ -229,13 +244,13 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			sb.Append("\t\t\tthis.").Append(mockRegistryName).Append(" = mockRegistry;").AppendLine();
 			if (hasStaticMembers || hasStaticEvents)
 			{
-				sb.Append("\t\t\tMockRegistryProvider.Value = mockRegistry;").AppendLine();
+				sb.Append("\t\t\t").Append(mockRegistryName).Append("Provider.Value = mockRegistry;").AppendLine();
 			}
 
 			sb.Append("\t\t}").AppendLine();
 			sb.AppendLine();
 			
-			AppendMockSubject_BehaviorConstructor(sb, name);
+			AppendMockSubject_BehaviorConstructor(sb, name, createRegistryName);
 		}
 		else if (constructors is not null)
 		{
@@ -244,7 +259,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			{
 				AppendMockSubject_BaseClassConstructor(sb, mockRegistryName, name, constructor, @class,
 					recording: GetConstructorRecording(@class, constructorArgumentsName, constructor, constructorIndex++));
-				AppendMockSubject_BehaviorBaseClassConstructor(sb, name, constructor, @class.HasRequiredMembers);
+				AppendMockSubject_BehaviorBaseClassConstructor(sb, name, createRegistryName, constructor, @class.HasRequiredMembers);
 			}
 		}
 
@@ -295,7 +310,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			sb.AppendLine();
 			sb.Append("\t\t#region IMockRaiseOn").Append(name).AppendLine();
 			sb.AppendLine();
-			ImplementRaiseInterface(sb, @class, mockRegistryName, $"IMockRaiseOn{name}", MemberType.Public);
+			ImplementRaiseInterface(sb, @class, mockRegistryName, $"IMockRaiseOn{name}", MemberType.Public, memberIds, memberIdPrefix);
 			sb.Append("\t\t#endregion IMockRaiseOn").Append(name).AppendLine();
 
 		}
@@ -305,7 +320,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			sb.AppendLine();
 			sb.Append("\t\t#region IMockProtectedRaiseOn").Append(name).AppendLine();
 			sb.AppendLine();
-			ImplementRaiseInterface(sb, @class, mockRegistryName, $"IMockProtectedRaiseOn{name}", MemberType.Protected);
+			ImplementRaiseInterface(sb, @class, mockRegistryName, $"IMockProtectedRaiseOn{name}", MemberType.Protected, memberIds, memberIdPrefix);
 			sb.Append("\t\t#endregion IMockProtectedRaiseOn").Append(name).AppendLine();
 		}
 
@@ -314,7 +329,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			sb.AppendLine();
 			sb.Append("\t\t#region IMockStaticRaiseOn").Append(name).AppendLine();
 			sb.AppendLine();
-			ImplementRaiseInterface(sb, @class, mockRegistryName, $"IMockStaticRaiseOn{name}", MemberType.Static);
+			ImplementRaiseInterface(sb, @class, mockRegistryName, $"IMockStaticRaiseOn{name}", MemberType.Static, memberIds, memberIdPrefix);
 			sb.Append("\t\t#endregion IMockStaticRaiseOn").Append(name).AppendLine();
 		}
 		
@@ -325,7 +340,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 				sb.AppendLine();
 				sb.Append("\t\t#region IMockRaiseOn").Append(hiddenBase.Name).AppendLine();
 				sb.AppendLine();
-				ImplementRaiseInterface(sb, hiddenBase.Class, mockRegistryName, $"IMockRaiseOn{hiddenBase.Name}", MemberType.Public);
+				ImplementRaiseInterface(sb, hiddenBase.Class, mockRegistryName, $"IMockRaiseOn{hiddenBase.Name}", MemberType.Public, memberIds, memberIdPrefix);
 				sb.Append("\t\t#endregion IMockRaiseOn").Append(hiddenBase.Name).AppendLine();
 			}
 		}
@@ -1070,7 +1085,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		{
 			sb.Append("\t\t\tglobal::Mockolate.MockBehavior effectiveBehavior = mockBehavior ?? global::Mockolate.MockBehavior.Default;").AppendLine();
 			AppendUseAutoMockFactory(sb, "\t\t\t", "effectiveBehavior", autoMocking);
-			sb.Append("\t\t\tglobal::Mockolate.Internals.MockRegistry mockRegistry = new global::Mockolate.Internals.MockRegistry(effectiveBehavior, global::Mockolate.Mock.").Append(name).Append(".CreateInteractions(effectiveBehavior), constructorParameters);").AppendLine();
+			sb.Append("\t\t\tglobal::Mockolate.Internals.MockRegistry mockRegistry = new global::Mockolate.Internals.MockRegistry(effectiveBehavior, global::Mockolate.Mock.").Append(name).Append('.').Append(createInteractionsName).Append("(effectiveBehavior), constructorParameters);").AppendLine();
 			sb.Append("\t\t\tif (constructorParameters is null)").AppendLine();
 			sb.Append("\t\t\t{").AppendLine();
 			sb.Append("\t\t\t\tconstructorParameters = [new global::Mockolate.Mock.HttpMessageHandler(mockRegistry),];").AppendLine();
@@ -1090,7 +1105,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		{
 			sb.Append("\t\t\tmockBehavior ??= global::Mockolate.MockBehavior.Default;").AppendLine();
 			AppendUseAutoMockFactory(sb, "\t\t\t", "mockBehavior", autoMocking);
-			sb.Append("\t\t\tglobal::Mockolate.Internals.MockRegistry mockRegistry = new global::Mockolate.Internals.MockRegistry(mockBehavior, global::Mockolate.Mock.").Append(name).Append(".MemberCount, constructorParameters);").AppendLine();
+			sb.Append("\t\t\tglobal::Mockolate.Internals.MockRegistry mockRegistry = new global::Mockolate.Internals.MockRegistry(mockBehavior, global::Mockolate.Mock.").Append(name).Append('.').Append(memberIds.MemberCountName).Append(", constructorParameters);").AppendLine();
 		}
 
 		sb.Append("\t\t\treturn CreateMockInstance(mockRegistry, constructorParameters, setup);").AppendLine();
@@ -1105,7 +1120,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			sb.Append("\t\t\t{").AppendLine();
 			if (@class is MockClass { ConstructorWithoutArguments: { } constructorWithoutArguments, })
 			{
-				sb.Append("\t\t\t\tglobal::Mockolate.Mock.").Append(name).Append(".MockRegistryProvider.Value = mockRegistry;").AppendLine();
+				sb.Append("\t\t\t\tglobal::Mockolate.Mock.").Append(name).Append('.').Append(mockRegistryName).Append("Provider.Value = mockRegistry;").AppendLine();
 				sb.Append("\t\t\t\tglobal::Mockolate.MockExtensionsFor").Append(name).Append(".MockSetup? setupTarget = null;").AppendLine();
 				sb.Append("\t\t\t\tif (setup is not null)").AppendLine();
 				sb.Append("\t\t\t\t{").AppendLine();
@@ -1120,7 +1135,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 				Method constructor = constructors.Value.AsArray()[constructorWithDependencies];
 				string arguments = AppendConstructorDependencies(sb, "\t\t\t\t", constructor, dependencies, @class.DisplayString);
 				sb.Append("\t\t\t\tmockRegistry = new global::Mockolate.Internals.MockRegistry(mockRegistry, new object?[] { ").Append(arguments).Append(", });").AppendLine();
-				sb.Append("\t\t\t\tglobal::Mockolate.Mock.").Append(name).Append(".MockRegistryProvider.Value = mockRegistry;").AppendLine();
+				sb.Append("\t\t\t\tglobal::Mockolate.Mock.").Append(name).Append('.').Append(mockRegistryName).Append("Provider.Value = mockRegistry;").AppendLine();
 				sb.Append("\t\t\t\tglobal::Mockolate.MockExtensionsFor").Append(name).Append(".MockSetup? setupTarget = null;").AppendLine();
 				sb.Append("\t\t\t\tif (setup is not null)").AppendLine();
 				sb.Append("\t\t\t\t{").AppendLine();
@@ -1176,7 +1191,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 
 				sb.Append(')').AppendLine();
 				sb.Append("\t\t\t{").AppendLine();
-				sb.Append("\t\t\t\tglobal::Mockolate.Mock.").Append(name).Append(".MockRegistryProvider.Value = mockRegistry;").AppendLine();
+				sb.Append("\t\t\t\tglobal::Mockolate.Mock.").Append(name).Append('.').Append(mockRegistryName).Append("Provider.Value = mockRegistry;").AppendLine();
 				sb.Append("\t\t\t\tglobal::Mockolate.MockExtensionsFor").Append(name).Append(".MockSetup? setupTarget = null;").AppendLine();
 				sb.Append("\t\t\t\tif (setup is not null)").AppendLine();
 				sb.Append("\t\t\t\t{").AppendLine();
@@ -1258,7 +1273,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		sb.Append("\t\t\tif (mock is global::Mockolate.IMock mockInterface)").AppendLine();
 		sb.Append("\t\t\t{").AppendLine();
 		sb.Append("\t\t\t\tglobal::Mockolate.Internals.MockRegistry wrappingRegistry = new global::Mockolate.Internals.MockRegistry(mockInterface.MockRegistry, instance);").AppendLine();
-		sb.Append("\t\t\t\twrappingRegistry = new global::Mockolate.Internals.MockRegistry(wrappingRegistry, global::Mockolate.Mock.").Append(name).Append(".CreateInteractions(wrappingRegistry.Behavior));").AppendLine();
+		sb.Append("\t\t\t\twrappingRegistry = new global::Mockolate.Internals.MockRegistry(wrappingRegistry, global::Mockolate.Mock.").Append(name).Append('.').Append(createInteractionsName).Append("(wrappingRegistry.Behavior));").AppendLine();
 		sb.Append("\t\t\t\treturn CreateMockInstance(wrappingRegistry, mockInterface.MockRegistry.ConstructorParameters, null);").AppendLine();
 		sb.Append("\t\t\t}").AppendLine();
 		sb.Append("\t\t\tthrow new global::Mockolate.Exceptions.MockException(\"The subject is no mock.\");").AppendLine();
@@ -1316,7 +1331,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		if (!@class.IsInterface && constructors?.Count > 0)
 		{
 			#region IMockSetupInitializationForXXX
-			string protectedName = @class.GetUniqueName("Protected", "SetupProtected");
+			string protectedName = GetProtectedSetupName(@class);
 			if (hasProtectedMembers)
 			{
 				sb.Append("\tinternal interface IMockSetupInitializationFor").Append(name).Append(" : global::Mockolate.Mock.IMockSetupFor").Append(name).AppendLine();
@@ -1422,7 +1437,8 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 	private static void ImplementMockForInterface(StringBuilder sb, string mockRegistryName, string name,
 		bool hasEvents, bool hasProtectedMembers, bool hasProtectedEvents, bool hasStaticMembers, bool hasStaticEvents,
 		string[]? adapterIgnoredNames, string? adapterClearHook, string? constructorArgumentsName = null,
-		string? classDisplay = null, bool hasGenericMethods = false, bool hasProtectedGenericMethods = false)
+		string? classDisplay = null, bool hasGenericMethods = false, bool hasProtectedGenericMethods = false,
+		string protectedSetupName = "Protected")
 	{
 		sb.Append("\t\t/// <inheritdoc />").AppendLine();
 		sb.Append("\t\t[global::System.Diagnostics.DebuggerBrowsable(global::System.Diagnostics.DebuggerBrowsableState.Never)]").AppendLine();
@@ -1438,7 +1454,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 
 			sb.Append("\t\t/// <inheritdoc />").AppendLine();
 			sb.Append("\t\t[global::System.Diagnostics.DebuggerBrowsable(global::System.Diagnostics.DebuggerBrowsableState.Never)]").AppendLine();
-			sb.Append("\t\tIMockProtectedSetupFor").Append(name).Append(" global::Mockolate.MockExtensionsFor").Append(name).Append(".IMockSetupInitializationFor").Append(name).Append(".Protected").AppendLine();
+			sb.Append("\t\tIMockProtectedSetupFor").Append(name).Append(" global::Mockolate.MockExtensionsFor").Append(name).Append(".IMockSetupInitializationFor").Append(name).Append('.').Append(protectedSetupName).AppendLine();
 			sb.Append("\t\t\t=> this;").AppendLine();
 		}
 
@@ -1817,7 +1833,8 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		sb.Append("\t\t\tthis.").Append(mockRegistryName).Append(" = ").Append(mockRegistry).Append(';').AppendLine();
 		if (setsMockRegistryProvider)
 		{
-			sb.Append("\t\t\tMockRegistryProvider.Value = ").Append(mockRegistry).Append(';').AppendLine();
+			// Qualified, because a parameter of the constructor can be named like the provider.
+			sb.Append("\t\t\tglobal::Mockolate.Mock.").Append(name).Append('.').Append(mockRegistryName).Append("Provider.Value = ").Append(mockRegistry).Append(';').AppendLine();
 		}
 
 		if (records)
@@ -1836,23 +1853,23 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 	///     Emits a static helper that creates a <c>MockRegistry</c> for the members of the mock from a
 	///     <c>MockBehavior</c>. Used by the generator-emitted <c>(MockBehavior)</c> constructors so
 	///     subclasses of the generated mock can construct from a behavior without bypassing the MockInteractions
-	///     sizing. When <paramref name="setsMockRegistryProvider" /> is true, the helper also primes the
-	///     <c>MockRegistryProvider</c> AsyncLocal so virtual calls during base-class construction can resolve
+	///     sizing. When <paramref name="mockRegistryName" /> is set, the helper also primes the
+	///     registry provider AsyncLocal so virtual calls during base-class construction can resolve
 	///     the registry before the chained constructor body has run.
 	/// </summary>
-	private static void AppendCreateRegistryFromBehavior(StringBuilder sb, string indent,
-		bool setsMockRegistryProvider, AutoMockingOptions? autoMocking)
+	private static void AppendCreateRegistryFromBehavior(StringBuilder sb, string indent, string name,
+		string memberCountName, string? mockRegistryName, AutoMockingOptions? autoMocking)
 	{
 		sb.Append(indent).Append("/// <summary>").AppendLine();
 		sb.Append(indent).Append("///     Builds a <see cref=\"global::Mockolate.Internals.MockRegistry\" /> backed by a ").Append("<see cref=\"global::Mockolate.Internals.MockInteractions\" /> for the members of the mock, from <paramref name=\"behavior\" />.").AppendLine();
 		sb.Append(indent).Append("/// </summary>").AppendLine();
-		sb.Append(indent).Append("private static global::Mockolate.Internals.MockRegistry MockolateCreateRegistryFromBehavior(global::Mockolate.MockBehavior behavior)").AppendLine();
+		sb.Append(indent).Append("private static global::Mockolate.Internals.MockRegistry ").Append(name).Append("(global::Mockolate.MockBehavior behavior)").AppendLine();
 		sb.Append(indent).Append('{').AppendLine();
 		AppendUseAutoMockFactory(sb, indent + "\t", "behavior", autoMocking);
-		sb.Append(indent).Append("\tglobal::Mockolate.Internals.MockRegistry registry = new global::Mockolate.Internals.MockRegistry(behavior, MemberCount);").AppendLine();
-		if (setsMockRegistryProvider)
+		sb.Append(indent).Append("\tglobal::Mockolate.Internals.MockRegistry registry = new global::Mockolate.Internals.MockRegistry(behavior, ").Append(memberCountName).Append(");").AppendLine();
+		if (mockRegistryName is not null)
 		{
-			sb.Append(indent).Append("\tMockRegistryProvider.Value = registry;").AppendLine();
+			sb.Append(indent).Append("\t").Append(mockRegistryName).Append("Provider.Value = registry;").AppendLine();
 		}
 
 		sb.Append(indent).Append("\treturn registry;").AppendLine();
@@ -1864,11 +1881,11 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 	///     targets without detected base-class constructors. Chains via <c>: this(...)</c> to the existing
 	///     <c>(MockRegistry)</c> constructor with a properly-sized registry.
 	/// </summary>
-	private static void AppendMockSubject_BehaviorConstructor(StringBuilder sb, string name)
+	private static void AppendMockSubject_BehaviorConstructor(StringBuilder sb, string name, string createRegistryName)
 	{
 		sb.Append("\t\t/// <inheritdoc cref=\"").Append(name).Append("\" />").AppendLine();
 		sb.Append("\t\tpublic ").Append(name).Append("(global::Mockolate.MockBehavior behavior)").AppendLine();
-		sb.Append("\t\t\t: this(MockolateCreateRegistryFromBehavior(behavior))").AppendLine();
+		sb.Append("\t\t\t: this(").Append(createRegistryName).Append("(behavior))").AppendLine();
 		sb.Append("\t\t{").AppendLine();
 		sb.Append("\t\t}").AppendLine();
 		sb.AppendLine();
@@ -1881,7 +1898,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 	///     chain so virtual calls during base construction resolve the registry.
 	/// </summary>
 	private static void AppendMockSubject_BehaviorBaseClassConstructor(StringBuilder sb, string name,
-		Method constructor, bool hasRequiredMembers)
+		string createRegistryName, Method constructor, bool hasRequiredMembers)
 	{
 		string behavior = CreateUniqueParameterName(constructor.Parameters, "behavior");
 		sb.Append("\t\t/// <inheritdoc cref=\"").Append(name).Append("\" />").AppendLine();
@@ -1908,7 +1925,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		}
 
 		sb.Append(')').AppendLine();
-		sb.Append("\t\t\t: this(MockolateCreateRegistryFromBehavior(").Append(behavior).Append(')');
+		sb.Append("\t\t\t: this(").Append(createRegistryName).Append('(').Append(behavior).Append(')');
 		foreach (MethodParameter parameter in constructor.Parameters)
 		{
 			sb.Append(", ").Append(GetConstructorModifier(parameter)).Append(parameter.Name);
@@ -2007,7 +2024,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		MemberIdTable memberIds, string memberIdPrefix, bool useTypedRecords)
 #pragma warning restore S107
 	{
-		string mockRegistry = @event.IsStatic ? "MockRegistryProvider.Value" : $"this.{mockRegistryName}";
+		string mockRegistry = @event.IsStatic ? $"{mockRegistryName}Provider.Value" : $"this.{mockRegistryName}";
 		bool useTypedRecordsForEvent = useTypedRecords && IsTypedRecordingEligibleEvent(@event);
 		string subscribeIdRef = memberIdPrefix + memberIds.GetEventSubscribeIdentifier(@event);
 		string unsubscribeIdRef = memberIdPrefix + memberIds.GetEventUnsubscribeIdentifier(@event);
@@ -2017,7 +2034,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		string removeCall = useTypedRecordsForEvent
 			? $".RemoveEvent({unsubscribeIdRef}, "
 			: ".RemoveEvent(";
-		string backingFieldName = @event.GetBackingFieldName();
+		string backingFieldName = memberIds.GetEventBackingFieldName(@event);
 		string backingFieldAccess;
 		if (@event.IsStatic)
 		{
@@ -2153,7 +2170,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		MemberIdTable memberIds, string memberIdPrefix, AutoMockingOptions? autoMocking, bool useTypedRecords)
 #pragma warning restore S107
 	{
-		string mockRegistry = property.IsStatic ? "MockRegistryProvider.Value" : $"this.{mockRegistryName}";
+		string mockRegistry = property.IsStatic ? $"{mockRegistryName}Provider.Value" : $"this.{mockRegistryName}";
 		// Interface members are forwarded via their declaring interface: an explicit implementation (hidden
 		// via `new`, or a name collision between sibling interfaces) has a different property type than the
 		// one reachable through the mocked interface (CS0266), and an implicit member declared by several
@@ -2803,7 +2820,8 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		MemberIdTable memberIds, string memberIdPrefix, AutoMockingOptions? autoMocking, bool useTypedRecords = true)
 #pragma warning restore S107
 	{
-		string mockRegistry = method.IsStatic ? "MockRegistryProvider.Value" : $"this.{mockRegistryName}";
+		// Qualified, because a parameter of a static method can be named like a static member of the mock class.
+		string mockRegistry = method.IsStatic ? $"{memberIdPrefix}{mockRegistryName}Provider.Value" : $"this.{mockRegistryName}";
 		string returnRefPrefix = (method.IsRefReturn, method.IsRefReadonlyReturn) switch
 		{
 			(true, _) => "ref ",
@@ -2822,9 +2840,10 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		// type gets a nested class that is generic in the stored type instead.
 		bool hasGenericRefReturnStorage = hasRefReturnStorage && method.UsesTypeParameter(method.ReturnType);
 		string refReturnStorageField = hasRefReturnStorage && !hasGenericRefReturnStorage
-			? "_refReturnStorage_" + new string((method.ContainingType + "_" + method.Name)
-				.Select(c => char.IsLetterOrDigit(c) ? c : '_').ToArray())
+			? memberIds.UniqueFieldName("_refReturnStorage_" + new string((method.ContainingType + "_" + method.Name)
+				.Select(c => char.IsLetterOrDigit(c) ? c : '_').ToArray()))
 			: "";
+		string refReturnStorageAccess = (method.IsStatic ? memberIdPrefix : "this.") + refReturnStorageField;
 		string genericRefReturnStorageSet = "";
 		if (hasGenericRefReturnStorage)
 		{
@@ -2835,7 +2854,12 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		}
 		else if (hasRefReturnStorage)
 		{
-			sb.Append("\t\tprivate ").Append(method.ReturnType.Fullname).Append(' ')
+			if (method.IsStatic)
+			{
+				sb.Append("\t\t[global::System.ThreadStatic]").AppendLine();
+			}
+
+			sb.Append("\t\tprivate ").Append(method.IsStatic ? "static " : "").Append(method.ReturnType.Fullname).Append(' ')
 				.Append(refReturnStorageField).Append(';').AppendLine();
 		}
 
@@ -2974,7 +2998,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		if (method.Parameters.Any(p => p.NeedsRefStructPipeline()))
 		{
 			string? returnedField = hasRefReturnStorage && !hasGenericRefReturnStorage
-				? "this." + refReturnStorageField
+				? refReturnStorageAccess
 				: null;
 			string returnPrefix = "return ";
 			if (hasGenericRefReturnStorage)
@@ -3346,9 +3370,9 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			}
 			else if (isRefReturn)
 			{
-				sb.Append("\t\t\t\tthis.").Append(refReturnStorageField).Append(" = ")
+				sb.Append("\t\t\t\t").Append(refReturnStorageAccess).Append(" = ")
 					.Append(wrappedResult).Append(';').AppendLine();
-				sb.Append("\t\t\t\treturn ref this.").Append(refReturnStorageField).Append(';').AppendLine();
+				sb.Append("\t\t\t\treturn ref ").Append(refReturnStorageAccess).Append(';').AppendLine();
 			}
 			else if (answeringMember is { Member.WrappedResultHook: { } wrappedResultHook, } wrappedAnswering)
 			{
@@ -3369,7 +3393,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			}
 			else if (isRefReturn)
 			{
-				sb.Append("\t\t\tthis.").Append(refReturnStorageField).Append(" = ")
+				sb.Append("\t\t\t").Append(refReturnStorageAccess).Append(" = ")
 					.Append(methodSetup).Append("?.TryGetReturnValue(");
 			}
 			else
@@ -3416,7 +3440,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			sb.Append(hasGenericRefReturnStorage ? ");" : ";").AppendLine();
 			if (isRefReturn && !hasGenericRefReturnStorage)
 			{
-				sb.Append("\t\t\treturn ref this.").Append(refReturnStorageField).Append(';').AppendLine();
+				sb.Append("\t\t\treturn ref ").Append(refReturnStorageAccess).Append(';').AppendLine();
 			}
 		}
 
@@ -6629,17 +6653,18 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 	}
 
 	private static void ImplementRaiseInterface(StringBuilder sb, Class @class, string mockRegistryName,
-		string raiseOnName, MemberType memberType)
+		string raiseOnName, MemberType memberType, MemberIdTable memberIds, string memberIdPrefix)
 	{
 		string mockRegistry =
-			memberType == MemberType.Static ? "MockRegistryProvider.Value" : $"this.{mockRegistryName}";
+			memberType == MemberType.Static ? $"{memberIdPrefix}{mockRegistryName}Provider.Value" : $"this.{mockRegistryName}";
 		Func<Event, bool> predicate = @event => @event.ExplicitImplementation is null &&
 		                                        @event.MemberType == memberType;
 		foreach (Event @event in @class.AllEvents().Where(predicate))
 		{
+			// Qualified, because a parameter of the event can be named like a static member of the mock class.
 			string backingFieldAccess = @event.IsStatic
-				? $"{@event.GetBackingFieldName()}.Value"
-				: $"this.{@event.GetBackingFieldName()}";
+				? $"{memberIdPrefix}{memberIds.GetEventBackingFieldName(@event)}.Value"
+				: $"this.{memberIds.GetEventBackingFieldName(@event)}";
 			sb.Append("\t\t/// <inheritdoc />").AppendLine();
 			sb.Append("\t\tvoid ").Append(raiseOnName).Append('.').Append(@event.Name).Append('(')
 				.Append(FormatParametersWithTypeAndName(@event.Delegate.Parameters))
@@ -6673,9 +6698,10 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 			         .Select(g => g.Single())
 			         .Where(HasDefaultParametersRaiseOverload))
 		{
+			// Qualified, because a parameter of the event can be named like a static member of the mock class.
 			string backingFieldAccess = @event.IsStatic
-				? $"{@event.GetBackingFieldName()}.Value"
-				: $"this.{@event.GetBackingFieldName()}";
+				? $"{memberIdPrefix}{memberIds.GetEventBackingFieldName(@event)}.Value"
+				: $"this.{memberIds.GetEventBackingFieldName(@event)}";
 			sb.Append("\t\t/// <inheritdoc />").AppendLine();
 			sb.Append("\t\tvoid ").Append(raiseOnName).Append('.').Append(@event.Name)
 				.Append("(global::Mockolate.Parameters.IDefaultEventParameters parameters)")
@@ -7685,13 +7711,13 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 
 	#endregion Verify Helpers
 
-	private static void AppendCreateInteractions(StringBuilder sb, string indent)
+	private static void AppendCreateInteractions(StringBuilder sb, string indent, string name, string memberCountName)
 	{
 		sb.Append(indent).Append("/// <summary>").AppendLine();
-		sb.Append(indent).Append("///     Creates a <see cref=\"global::Mockolate.Internals.MockInteractions\" /> sized to ").Append("<see cref=\"MemberCount\" /> for use as the mock's interaction store.").AppendLine();
+		sb.Append(indent).Append("///     Creates a <see cref=\"global::Mockolate.Internals.MockInteractions\" /> sized to ").Append("<see cref=\"").Append(memberCountName).Append("\" /> for use as the mock's interaction store.").AppendLine();
 		sb.Append(indent).Append("/// </summary>").AppendLine();
-		sb.Append(indent).Append("internal static global::Mockolate.Internals.MockInteractions CreateInteractions(global::Mockolate.MockBehavior behavior)").AppendLine();
-		sb.Append(indent).Append("\t=> new global::Mockolate.Internals.MockInteractions(MemberCount, behavior.SkipInteractionRecording);").AppendLine();
+		sb.Append(indent).Append("internal static global::Mockolate.Internals.MockInteractions ").Append(name).Append("(global::Mockolate.MockBehavior behavior)").AppendLine();
+		sb.Append(indent).Append("\t=> new global::Mockolate.Internals.MockInteractions(").Append(memberCountName).Append(", behavior.SkipInteractionRecording);").AppendLine();
 	}
 
 	/// <summary>

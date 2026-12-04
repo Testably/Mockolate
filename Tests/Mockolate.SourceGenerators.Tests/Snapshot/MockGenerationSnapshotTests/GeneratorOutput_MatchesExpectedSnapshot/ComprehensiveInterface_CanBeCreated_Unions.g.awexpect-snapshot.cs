@@ -607,9 +607,9 @@ internal static partial class Mock
 		public static int StaticAbstractMethod()
 		{
 			global::Mockolate.Setup.ReturnMethodSetup<int>? methodSetup = null;
-			if (string.IsNullOrEmpty(MockRegistryProvider.Value.Scenario))
+			if (string.IsNullOrEmpty(global::Mockolate.Mock.IComprehensiveInterface.MockRegistryProvider.Value.Scenario))
 			{
-				global::Mockolate.Setup.MethodSetup[]? snapshot_methodSetup = MockRegistryProvider.Value.GetMethodSetupSnapshot(global::Mockolate.Mock.IComprehensiveInterface.MemberId_StaticAbstractMethod);
+				global::Mockolate.Setup.MethodSetup[]? snapshot_methodSetup = global::Mockolate.Mock.IComprehensiveInterface.MockRegistryProvider.Value.GetMethodSetupSnapshot(global::Mockolate.Mock.IComprehensiveInterface.MemberId_StaticAbstractMethod);
 				if (snapshot_methodSetup is not null)
 				{
 					for (int i_methodSetup = snapshot_methodSetup.Length - 1; i_methodSetup >= 0; i_methodSetup--)
@@ -621,7 +621,7 @@ internal static partial class Mock
 						}
 					}
 				}
-				if (methodSetup is null && MockRegistryProvider.Value.GetFallbackMethodSetups<global::Mockolate.Setup.ReturnMethodSetup<int>>(global::Mockolate.Mock.IComprehensiveInterface.MemberId_StaticAbstractMethod, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.StaticAbstractMethod") is { } fallback_methodSetup)
+				if (methodSetup is null && global::Mockolate.Mock.IComprehensiveInterface.MockRegistryProvider.Value.GetFallbackMethodSetups<global::Mockolate.Setup.ReturnMethodSetup<int>>(global::Mockolate.Mock.IComprehensiveInterface.MemberId_StaticAbstractMethod, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.StaticAbstractMethod") is { } fallback_methodSetup)
 				{
 					foreach (global::Mockolate.Setup.ReturnMethodSetup<int> s_methodSetup in fallback_methodSetup)
 					{
@@ -635,7 +635,7 @@ internal static partial class Mock
 			}
 			else
 			{
-				foreach (global::Mockolate.Setup.ReturnMethodSetup<int> s_methodSetup in MockRegistryProvider.Value.GetMethodSetups<global::Mockolate.Setup.ReturnMethodSetup<int>>("global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.StaticAbstractMethod"))
+				foreach (global::Mockolate.Setup.ReturnMethodSetup<int> s_methodSetup in global::Mockolate.Mock.IComprehensiveInterface.MockRegistryProvider.Value.GetMethodSetups<global::Mockolate.Setup.ReturnMethodSetup<int>>("global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.StaticAbstractMethod"))
 				{
 					if (s_methodSetup.Matches())
 					{
@@ -646,9 +646,9 @@ internal static partial class Mock
 			}
 			bool hasWrappedResult = false;
 			int wrappedResult = default!;
-			if (MockRegistryProvider.Value.Behavior.SkipInteractionRecording == false)
+			if (global::Mockolate.Mock.IComprehensiveInterface.MockRegistryProvider.Value.Behavior.SkipInteractionRecording == false)
 			{
-				global::Mockolate.Internals.MethodRecords.Append((global::Mockolate.Internals.MockInteractions)MockRegistryProvider.Value.Interactions, global::Mockolate.Mock.IComprehensiveInterface.MemberId_StaticAbstractMethod, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.StaticAbstractMethod");
+				global::Mockolate.Internals.MethodRecords.Append((global::Mockolate.Internals.MockInteractions)global::Mockolate.Mock.IComprehensiveInterface.MockRegistryProvider.Value.Interactions, global::Mockolate.Mock.IComprehensiveInterface.MemberId_StaticAbstractMethod, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.StaticAbstractMethod");
 			}
 			try
 			{
@@ -657,7 +657,7 @@ internal static partial class Mock
 			{
 				methodSetup?.TriggerCallbacks();
 			}
-			if (methodSetup is null && !hasWrappedResult && MockRegistryProvider.Value.Behavior.ThrowWhenNotSetup)
+			if (methodSetup is null && !hasWrappedResult && global::Mockolate.Mock.IComprehensiveInterface.MockRegistryProvider.Value.Behavior.ThrowWhenNotSetup)
 			{
 				throw new global::Mockolate.Exceptions.MockNotSetupException("The method 'global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.StaticAbstractMethod()' was invoked without prior setup.");
 			}
@@ -665,7 +665,7 @@ internal static partial class Mock
 			{
 				return wrappedResult;
 			}
-			return methodSetup?.TryGetReturnValue(out var returnValue) == true ? returnValue : MockRegistryProvider.Value.Behavior.DefaultValue.Generate(default(int)!);
+			return methodSetup?.TryGetReturnValue(out var returnValue) == true ? returnValue : global::Mockolate.Mock.IComprehensiveInterface.MockRegistryProvider.Value.Behavior.DefaultValue.Generate(default(int)!);
 		}
 
 		/// <inheritdoc cref="global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.WithModifiers(ref int, out string, in long, int[])" />

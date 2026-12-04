@@ -14,7 +14,7 @@ internal static partial class SourceTemplates
 		string mockRegistryName = @class.GetUniqueName("MockRegistry", "MockolateMockRegistry");
 		int omittable = OmittableMethodParameterCount(@class:null, delegateMethod, hasOverloadResolutionPriority);
 		string classReference = @class.XmlDocReference;
-		MemberIdTable memberIds = new(new MemberAliases());
+		MemberIdTable memberIds = new(new MemberAliases(), @class);
 		memberIds.AddMethod(delegateMethod);
 		string memberIdPrefix = $"global::Mockolate.Mock.{name}.";
 		StringBuilder sb = InitializeBuilder();

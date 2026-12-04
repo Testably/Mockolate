@@ -13,6 +13,7 @@ public interface IStaticAbstractMembers
 	static abstract int AbstractStaticProperty { get; set; }
 	static virtual int VirtualStaticProperty { get; } = 0;
 	static abstract int AbstractStaticMethod();
+	static abstract ref int AbstractStaticRefMethod();
 	static virtual int VirtualStaticMethod() => 0;
 	static abstract event Action<int> AbstractStaticEvent;
 }

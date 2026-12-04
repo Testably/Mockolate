@@ -61,6 +61,10 @@ machine.Mockolate_Mock.Setup.Mock.Returns(4);
 await That(machine.Mock).IsEqualTo(4);
 ```
 
+### The generated mock type has a number suffix
+
+The generated types are named after the mocked type (`Mock.IChocolateDispenser`, `Mock.IMockSetupForIChocolateDispenser`). When that name is already taken, the generator appends a number (`Mock.IChocolateDispenser_1`): for a second mocked type of the same name in another namespace, and for a type whose mock would have a member of its own name, which a class cannot have. That is a type that inherits a member with its own name, or a type that is named like a member the generator adds to the mock (for example `MockRegistry` or `MemberCount`).
+
 ### `.Implementing<T>()` has no effect on my mock
 
 `.Implementing<T>()` returns a new mock and leaves the original one unchanged. Keep the returned reference, and reach the setups of the additional interface with `Mock.As<T>()`. See [Implementing additional interfaces](./03-create-mocks.md#implementing-additional-interfaces).

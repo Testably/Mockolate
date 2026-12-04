@@ -528,24 +528,160 @@ internal static partial class SourceTemplates
 		return usedName;
 	}
 
+	/// <summary>
+	///     The name of the property that holds the <c>MockRegistry</c> of a mock of the <paramref name="class" />.
+	/// </summary>
+	/// <remarks>
+	///     The static registry provider is named after it with a <c>Provider</c> suffix, so both names must differ from
+	///     the members of the class.
+	/// </remarks>
+	private static string GetMockRegistryName(Class @class)
+	{
+		string name = "MockRegistry";
+		if (IsReserved(name))
+		{
+			name = "MockolateMockRegistry";
+		}
+
+		int index = 1;
+		while (IsReserved(name))
+		{
+			name = "MockRegistry_" + index++.ToString(CultureInfo.InvariantCulture);
+		}
+
+		return name;
+
+		bool IsReserved(string candidate)
+			=> @class.HasReservedName(candidate) || @class.HasReservedName(candidate + "Provider");
+	}
+
+	/// <summary>
+	///     The name of the property through which the setup callback of <c>CreateMock</c> reaches the protected members
+	///     of the <paramref name="class" />.
+	/// </summary>
+	/// <remarks>
+	///     The property is declared next to the setups of the public members, so their names are taken, and as before
+	///     the names that the class itself reserves; an inherited member that the mock cannot override keeps the name
+	///     <c>Protected</c> free.
+	/// </remarks>
+	private static string GetProtectedSetupName(Class @class)
+	{
+		string name = "Protected";
+		if (@class.HasSetupMemberNamed(name))
+		{
+			name = "SetupProtected";
+		}
+
+		int index = 1;
+		while (@class.HasSetupMemberNamed(name))
+		{
+			name = "Protected_" + index++.ToString(CultureInfo.InvariantCulture);
+		}
+
+		return name;
+	}
+
+	/// <summary>
+	///     The name of the static method of a mock of the <paramref name="class" /> that creates its interactions.
+	/// </summary>
+	private static string GetCreateInteractionsName(Class @class)
+		=> @class.GetUniqueName("CreateInteractions", "MockolateCreateInteractions");
+
+	/// <summary>
+	///     The name of the static method of a mock of the <paramref name="class" /> that creates its registry.
+	/// </summary>
+	/// <remarks>
+	///     The constructors call it without qualification, so its name must differ from their parameters as well.
+	/// </remarks>
+	private static string GetCreateRegistryName(Class @class, EquatableArray<Method>? constructors)
+	{
+		const string baseName = "MockolateCreateRegistryFromBehavior";
+		string name = baseName;
+		int index = 1;
+		while (@class.HasReservedName(name) || constructors?.Any(constructor => constructor.Parameters.Any(parameter
+			       => string.Equals(parameter.Name.TrimStart('@'), name, StringComparison.Ordinal))) == true)
+		{
+			name = baseName + "_" + index++.ToString(CultureInfo.InvariantCulture);
+		}
+
+		return name;
+	}
+
+	/// <summary>
+	///     Whether a mock class of the <paramref name="class" /> with the <paramref name="name" /> would declare a
+	///     generated member of its own name (CS0542), or be nested in the class of its own name.
+	/// </summary>
+	/// <remarks>
+	///     Compares with the members that this mock declares and not with every name the generator can give a member,
+	///     so that a type keeps the name of its mock whenever that compiles.
+	/// </remarks>
+	internal static bool DeclaresGeneratedMember(Class @class, string name)
+	{
+		if (string.Equals(name, "Mock", StringComparison.Ordinal))
+		{
+			return true;
+		}
+
+		// The names of nearly all types are ruled out here, before the member ids are computed for them.
+		if (name is not ("Object" or "Invoke") &&
+		    !name.StartsWith("MemberCount", StringComparison.Ordinal) &&
+		    !name.StartsWith("CreateInteractions", StringComparison.Ordinal) &&
+		    !name.StartsWith("MockRegistry", StringComparison.Ordinal) &&
+		    !name.StartsWith("Mockolate", StringComparison.Ordinal) &&
+		    !name.StartsWith("MemberId_", StringComparison.Ordinal) &&
+		    !name.StartsWith("PropertyAccess_", StringComparison.Ordinal))
+		{
+			return false;
+		}
+
+		if (@class is MockClass { Delegate: not null, })
+		{
+			return name is "MemberCount" or "MockRegistry" or "Object" or "Invoke" or "MemberId_Invoke";
+		}
+
+		EquatableArray<Method>? constructors = (@class as MockClass)?.Constructors;
+		string mockRegistryName = GetMockRegistryName(@class);
+		bool hasProvider = constructors?.Count > 0 ||
+		                   (@class.IsInterface && (@class.AllMethods().Any(method => method.IsStatic) ||
+		                                           @class.AllProperties().Any(property => property.IsStatic) ||
+		                                           @class.AllEvents().Any(@event => @event.IsStatic)));
+		MemberIdTable memberIds = ComputeMemberIds(@class);
+		return memberIds.Declares(name) ||
+		       string.Equals(name, mockRegistryName, StringComparison.Ordinal) ||
+		       (hasProvider && string.Equals(name, mockRegistryName + "Provider", StringComparison.Ordinal)) ||
+		       string.Equals(name, GetCreateInteractionsName(@class), StringComparison.Ordinal) ||
+		       string.Equals(name, GetCreateRegistryName(@class, constructors), StringComparison.Ordinal) ||
+		       (HasConstructorArguments(@class, constructors) &&
+		        (string.Equals(name, @class.GetUniqueName("MockolateConstructorArguments"), StringComparison.Ordinal) ||
+		         name.StartsWith("MockolateConstructorSignature", StringComparison.Ordinal)));
+	}
+
 	private static string CreateUniquePropertyName(Class @class, string initialValue)
 	{
+		// An extension member cannot have the name of the type it extends (CS9326).
+		int genericStart = @class.ClassName.IndexOf('<');
+		string typeName = genericStart < 0 ? @class.ClassName : @class.ClassName.Substring(0, genericStart);
+		typeName = typeName.Substring(typeName.LastIndexOf('.') + 1);
 		string propertyName = initialValue;
-		if (@class.HasReservedName(propertyName))
+		if (IsTaken(propertyName))
 		{
 			propertyName = $"Mockolate_{initialValue}";
 		}
 
-		if (@class.HasReservedName(propertyName))
+		if (IsTaken(propertyName))
 		{
 			int index = 1;
 			do
 			{
 				propertyName = $"Mockolate_{initialValue}__" + index++.ToString(CultureInfo.InvariantCulture);
-			} while (@class.HasReservedName(propertyName));
+			} while (IsTaken(propertyName));
 		}
 
 		return propertyName;
+
+		bool IsTaken(string candidate)
+			=> @class.HasAccessibleMemberNamed(candidate) ||
+			   string.Equals(candidate, typeName, StringComparison.Ordinal);
 	}
 
 	/// <summary>

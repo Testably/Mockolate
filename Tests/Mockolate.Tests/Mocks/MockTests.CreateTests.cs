@@ -639,6 +639,27 @@ public sealed partial class MockTests
 		}
 
 		[Test]
+		public async Task GeneratedNameClashes_CanBeCreated()
+		{
+			IGeneratedNameClashes sut1 = IGeneratedNameClashes.CreateMock();
+			GeneratedNameClashes sut2 = GeneratedNameClashes.CreateMock();
+			GeneratedNameClashes sut3 = GeneratedNameClashes.CreateMock().Implementing<IGeneratedNameClashes>();
+			IGeneratedNameClashRoot sut4 = IGeneratedNameClashRoot.CreateMock();
+			Parent sut5 = Parent.CreateMock();
+			await That(sut1).IsNotNull();
+			await That(sut2).IsNotNull();
+			await That(sut3).IsNotNull();
+			await That(sut4).IsNotNull();
+			await That(sut5).IsNotNull();
+#if NET10_0_OR_GREATER
+			IStaticGeneratedNameClashes sut6 = IStaticGeneratedNameClashes.CreateMock();
+			// Casts to object instead of `await That(sut6)` because CS8920 forbids interfaces
+			// with unimplemented static abstract members as generic type arguments.
+			await That((object)sut6).IsNotNull();
+#endif
+		}
+
+		[Test]
 		public async Task GenericMethodClosedOverObject_CanBeCreated()
 		{
 			IGenericMethodClosedOverObject sut = IGenericMethodClosedOverObject.CreateMock();

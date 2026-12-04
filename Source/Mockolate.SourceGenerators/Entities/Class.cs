@@ -18,6 +18,10 @@ internal class Class : IEquatable<Class>
 	private List<Method>? _allMethods;
 	private List<Property>? _allProperties;
 	private string? _classNameWithoutDots;
+	private HashSet<string>? _accessibleMemberNames;
+	private HashSet<string>? _implicitMemberNames;
+	private HashSet<string>? _reservedNames;
+	private HashSet<string>? _setupMemberNames;
 
 #pragma warning disable S107 // Methods should not have too many parameters
 	public Class(ITypeSymbol type,
@@ -241,6 +245,7 @@ internal class Class : IEquatable<Class>
 				.ToArray());
 
 		ReservedNames = ComputeReservedNames(type);
+		(MemberNames, AccessibleMemberNames) = ComputeMemberNames(type, sourceAssembly);
 
 		// The mock names the mocked type and every interface it implements, which a pointer type as type argument
 		// only allows in an unsafe context; a base class is only named through the mocked type.
@@ -312,6 +317,8 @@ internal class Class : IEquatable<Class>
 		HasRequiredMembers = original.HasRequiredMembers;
 		HasInaccessibleRequiredMember = original.HasInaccessibleRequiredMember;
 		ReservedNames = original.ReservedNames;
+		MemberNames = original.MemberNames;
+		AccessibleMemberNames = original.AccessibleMemberNames;
 		Methods = methods;
 		Properties = properties;
 		Events = events;
@@ -422,6 +429,8 @@ internal class Class : IEquatable<Class>
 	public EquatableArray<Property> Properties { get; }
 	public EquatableArray<Event> Events { get; }
 	public EquatableArray<string> ReservedNames { get; }
+	public EquatableArray<string> MemberNames { get; }
+	public EquatableArray<string> AccessibleMemberNames { get; }
 
 	public bool IsInterface { get; }
 
@@ -516,6 +525,8 @@ internal class Class : IEquatable<Class>
 		hash = unchecked((hash * 17) + Events.GetHashCode());
 		hash = unchecked((hash * 17) + InheritedTypes.GetHashCode());
 		hash = unchecked((hash * 17) + ReservedNames.GetHashCode());
+		hash = unchecked((hash * 17) + MemberNames.GetHashCode());
+		hash = unchecked((hash * 17) + AccessibleMemberNames.GetHashCode());
 		hash = unchecked((hash * 17) + (IsInterface ? 1 : 0));
 		hash = unchecked((hash * 17) + Adapters.GetHashCode());
 		hash = unchecked((hash * 17) + (HasRequiredMembers ? 1 : 0));
@@ -766,6 +777,114 @@ internal class Class : IEquatable<Class>
 		}
 
 		return new EquatableArray<string>(names.ToArray());
+	}
+
+	/// <summary>
+	///     The names of the non-private members and nested types that the type declares, whether a mock can override
+	///     them or not, and those among them that code in the assembly of the mock can access from outside the type.
+	///     A private member is neither hidden by a member of the mock class nor does it hide one.
+	/// </summary>
+	private static (EquatableArray<string> All, EquatableArray<string> Accessible) ComputeMemberNames(
+		ITypeSymbol type, IAssemblySymbol sourceAssembly)
+	{
+		// Sorted, so that reordering the members does not invalidate the incremental cache.
+		SortedSet<string> names = new(StringComparer.Ordinal);
+		SortedSet<string> accessibleNames = new(StringComparer.Ordinal);
+		foreach (ISymbol member in type.GetMembers())
+		{
+			if (member.DeclaredAccessibility == Accessibility.Private ||
+			    member is not (INamedTypeSymbol or IEventSymbol or IPropertySymbol { IsIndexer: false, }
+				    or IFieldSymbol { IsImplicitlyDeclared: false, } or IMethodSymbol { MethodKind: MethodKind.Ordinary, }))
+			{
+				continue;
+			}
+
+			names.Add(member.Name);
+			if (member.DeclaredAccessibility == Accessibility.Public ||
+			    (member.DeclaredAccessibility is Accessibility.Internal or Accessibility.ProtectedOrInternal &&
+			     Helpers.HasInternalAccess(member.ContainingAssembly, sourceAssembly)))
+			{
+				accessibleNames.Add(member.Name);
+			}
+		}
+
+		return (new EquatableArray<string>(names.ToArray()), new EquatableArray<string>(accessibleNames.ToArray()));
+	}
+
+	/// <summary>
+	///     Whether a generated member of the mock class with the name <paramref name="candidate" /> would clash with
+	///     a member of the type or of a type it inherits from, whether the mock can override that member or not.
+	/// </summary>
+	public bool HasReservedName(string candidate)
+		=> (_reservedNames ??= GetReservedNames(@class => @class.MemberNames)).Contains(candidate);
+
+	/// <summary>
+	///     Whether an extension member with the name <paramref name="candidate" /> would be hidden by a member of the
+	///     type or of a type it inherits from. A member that the mock cannot override and that the calling code
+	///     cannot access does not hide it; the mocked members and the names that the type itself reserves count as
+	///     before.
+	/// </summary>
+	public bool HasAccessibleMemberNamed(string candidate)
+		=> (_accessibleMemberNames ??= GetReservedNames(@class => @class.AccessibleMemberNames)).Contains(candidate);
+
+	private HashSet<string> GetReservedNames(Func<Class, EquatableArray<string>> memberNames)
+	{
+		HashSet<string> names = new(ReservedNames, StringComparer.Ordinal);
+		foreach (Class @class in AllClasses())
+		{
+			foreach (string memberName in memberNames(@class))
+			{
+				names.Add(memberName);
+			}
+		}
+
+		names.UnionWith(GetMockedMemberNames(false));
+		return names;
+	}
+
+	/// <summary>
+	///     Whether the mock class declares a member with the name <paramref name="candidate" />, because it overrides
+	///     or implicitly implements a member of the type. A class cannot have a member of its own name (CS0542).
+	/// </summary>
+	public bool HasMockedMemberNamed(string candidate)
+		=> (_implicitMemberNames ??= GetMockedMemberNames(true)).Contains(candidate);
+
+	/// <summary>
+	///     Whether the setup interface of the type has a member with the name <paramref name="candidate" />, or the
+	///     type itself reserves that name.
+	/// </summary>
+	public bool HasSetupMemberNamed(string candidate)
+		=> (_setupMemberNames ??= new HashSet<string>(GetMockedMemberNames(false).Concat(ReservedNames),
+			StringComparer.Ordinal)).Contains(candidate);
+
+	private HashSet<string> GetMockedMemberNames(bool onlyImplicit)
+	{
+		HashSet<string> names = new(StringComparer.Ordinal);
+		foreach (Method method in AllMethods())
+		{
+			if (!onlyImplicit || method.ExplicitImplementation is null)
+			{
+				names.Add(method.NameWithoutTypeParameters);
+			}
+		}
+
+		foreach (Property property in AllProperties())
+		{
+			if (!onlyImplicit || property.ExplicitImplementation is null)
+			{
+				names.Add(property.Name);
+			}
+		}
+
+		foreach (Event @event in AllEvents())
+		{
+			if (!onlyImplicit || @event.ExplicitImplementation is null)
+			{
+				names.Add(@event.Name);
+			}
+		}
+
+		return names;
 	}
 
 	private string GetTypeName(ITypeSymbol type)

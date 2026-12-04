@@ -115,6 +115,51 @@ public sealed partial class MockClassEqualityTests
 		await That(a.Equals((object?)b)).IsFalse();
 	}
 
+	[Test]
+	public async Task TwoMockClassesOfTheSameType_WhenABaseClassGetsANonOverridableMember_ShouldNotBeEqual()
+	{
+		(Compilation compilationA, INamedTypeSymbol[] symbolsA) = ParseSymbols(
+			"public class MyBase { } public class MyClass : MyBase { }", "MyClass");
+		(Compilation compilationB, INamedTypeSymbol[] symbolsB) = ParseSymbols(
+			"public class MyBase { public int Mock; } public class MyClass : MyBase { }", "MyClass");
+
+		MockClass a = new([symbolsA[0],], compilationA);
+		MockClass b = new([symbolsB[0],], compilationB);
+
+		await That(a.Equals(b)).IsFalse()
+			.Because("the names of the generated members depend on the members that the mock cannot override");
+	}
+
+	[Test]
+	public async Task TwoMockClassesOfTheSameType_WhenNonOverridableMembersAreReordered_ShouldBeEqual()
+	{
+		(Compilation compilationA, INamedTypeSymbol[] symbolsA) = ParseSymbols(
+			"public class MyClass { public void First() { } public void Second() { } }", "MyClass");
+		(Compilation compilationB, INamedTypeSymbol[] symbolsB) = ParseSymbols(
+			"public class MyClass { public void Second() { } public void First() { } }", "MyClass");
+
+		MockClass a = new([symbolsA[0],], compilationA);
+		MockClass b = new([symbolsB[0],], compilationB);
+
+		await That(a.Equals(b)).IsTrue()
+			.Because("the order of members that the mock does not override does not change the generated code");
+	}
+
+	[Test]
+	public async Task TwoMockClassesOfTheSameType_WhenANonOverridableMemberBecomesInaccessible_ShouldNotBeEqual()
+	{
+		(Compilation compilationA, INamedTypeSymbol[] symbolsA) = ParseSymbols(
+			"public class MyBase { public int Mock; } public class MyClass : MyBase { }", "MyClass");
+		(Compilation compilationB, INamedTypeSymbol[] symbolsB) = ParseSymbols(
+			"public class MyBase { protected int Mock; } public class MyClass : MyBase { }", "MyClass");
+
+		MockClass a = new([symbolsA[0],], compilationA);
+		MockClass b = new([symbolsB[0],], compilationB);
+
+		await That(a.Equals(b)).IsFalse()
+			.Because("the name of the mock accessor depends on the members that the test can access");
+	}
+
 	private const string Source = """
 	                              public interface IBase { }
 	                              public interface IExtraA { }
