@@ -379,6 +379,76 @@ public sealed partial class PointerTypeTests
 	}
 
 	[Test]
+	[Arguments("int* MyMember();", "int* IA.MyMember() => null;")]
+	[Arguments("int* MyMember() => null;", "int* IA.MyMember() => null;")]
+	[Arguments("int* MyProperty { get; }", "int* IA.MyProperty => null;")]
+	[Arguments("event PointerHandler MyEvent;", "event PointerHandler IA.MyEvent { add { } remove { } }")]
+	public async Task WithInterface_WhenTwoInheritedInterfacesImplementAMemberThatUsesAPointerType_ShouldNotGenerateAMock(
+		string member, string implementation)
+	{
+		GeneratorResult result = Generator.RunUnsafe(Source("ID", $$"""
+		                                                            public unsafe interface IA
+		                                                            {
+		                                                                {{member}}
+		                                                                int GetCount();
+		                                                            }
+
+		                                                            public unsafe interface IB : IA
+		                                                            {
+		                                                                {{implementation}}
+		                                                            }
+
+		                                                            public unsafe interface IC : IA
+		                                                            {
+		                                                                {{implementation}}
+		                                                            }
+
+		                                                            public interface ID : IB, IC { }
+		                                                            """));
+
+		await That(result.Diagnostics).IsEmpty();
+		await That(result.Sources).DoesNotContainKey("Mock.ID.g.cs");
+	}
+
+	[Test]
+	public async Task WithAdditionalInterface_WhenOnlyTheCombinationRequiresAMemberThatUsesAPointerType_ShouldNotGenerateAMock()
+	{
+		GeneratorResult result = Generator.RunUnsafe("""
+		                                             using Mockolate;
+
+		                                             namespace MyCode;
+
+		                                             public class Program
+		                                             {
+		                                                 public static void Main(string[] args)
+		                                                 {
+		                                                     _ = IB.CreateMock().Implementing<IC>();
+		                                                 }
+		                                             }
+
+		                                             public unsafe interface IA
+		                                             {
+		                                                 int* MyMember() => null;
+		                                                 int GetCount();
+		                                             }
+
+		                                             public unsafe interface IB : IA
+		                                             {
+		                                                 int* IA.MyMember() => null;
+		                                             }
+
+		                                             public unsafe interface IC : IA
+		                                             {
+		                                                 int* IA.MyMember() => null;
+		                                             }
+		                                             """);
+
+		await That(result.Diagnostics).All().Satisfy(diagnostic => !diagnostic.Contains(".g.cs"))
+			.Because("without a mock that implements the combination, only the call to Implementing fails");
+		await That(result.Sources.Keys).None().Satisfy(key => key.Contains("IC"));
+	}
+
+	[Test]
 	public async Task WithClass_WhenOnlyOneAccessorOfAnAbstractPropertyThatUsesAPointerTypeIsOverridden_ShouldNotGenerateAMock()
 	{
 		GeneratorResult result = Generator.RunUnsafe(Source("Foo", """

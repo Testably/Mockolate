@@ -108,6 +108,34 @@ await That(counter.Mock.ConstructorArgument<string>("label")).IsEqualTo("42 piec
 
 </details>
 
+<details>
+<summary>Interface members with a default implementation</summary>
+
+An interface mock implements the public members of the interface, also those with a default implementation, and does not call the default implementation: without a setup, such a member returns the default value like any other member. A non-public member with a default implementation keeps it.
+
+A derived interface can declare an inherited member abstract again, and an interface can inherit two default implementations of the same member, neither of which is more specific than the other. Then there is no default implementation to keep, so the mock implements the member, without calling any of the default implementations:
+
+```csharp
+public interface IChocolateStock
+{
+    int Count() => 0;
+}
+
+public interface IChocolateShelf : IChocolateStock
+{
+    abstract int IChocolateStock.Count();
+}
+
+IChocolateShelf shelf = IChocolateShelf.CreateMock();
+shelf.Mock.Setup.Count().Returns(12);
+
+await That(((IChocolateStock)shelf).Count()).IsEqualTo(12);
+```
+
+A non-public member is implemented explicitly, like an abstract one, and set up and verified as described in [Non-public interface members](08-advanced-features/01-protected-members.md#non-public-interface-members). When your assembly cannot access it, for example an `internal` member of a referenced assembly that does not grant `InternalsVisibleTo`, the type cannot be mocked and [Mockolate0002](10-analyzers.md#mockolate0002) reports it. The same holds for a mock of several types with [`Implementing<T>()`](#implementing-additional-interfaces) when only the combination of the types leaves a non-public member without a default implementation to keep.
+
+</details>
+
 :::note
 
 A class mock overrides the `virtual` and `abstract` members of the class. Non-virtual members cannot be intercepted

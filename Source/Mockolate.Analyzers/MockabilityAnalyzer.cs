@@ -610,6 +610,18 @@ isEnabledByDefault: true,
 			return;
 		}
 
+		if (FindMemberRequiredByCombination(context.SemanticModel, memberAccess, typeArgument) is { } member)
+		{
+			context.ReportDiagnostic(Diagnostic.Create(
+				Rules.MockabilityRule,
+				typeArgumentLocation,
+				typeArgument.ToDisplayString(),
+				FindPointerType(member) is { } pointerType
+					? $"together with the other mocked types, the member '{member.ToDisplayString()}' must be implemented, but its signature uses the type '{pointerType.ToDisplayString()}', and pointer types are not supported"
+					: $"together with the other mocked types, the member '{member.ToDisplayString()}' must be implemented, but it is not public, and a mock of several types cannot implement it"));
+			return;
+		}
+
 		spellings.Add(new MockedSpelling(typeArgument, typeArgumentLocation));
 
 		if (GetImplementingChain(context, memberAccess) is { } chain)
@@ -681,6 +693,50 @@ isEnabledByDefault: true,
 		   mockedType.FindImplementationForInterfaceMember(interfaceMember) is
 			   { ContainingType.TypeKind: not TypeKind.Interface, } implementation &&
 		   IsOverriddenByGenerator(implementation, isInterface: false);
+
+	/// <summary>
+	///     The member that the mock of the types in the <c>Implementing&lt;T&gt;()</c> chain up to
+	///     <paramref name="typeArgument" /> cannot implement, because only adding <paramref name="typeArgument" /> makes it
+	///     required (see <c>InterfaceImplementations.FindMemberRequiredByCombination</c>), or <see langword="null" />.
+	/// </summary>
+	private static ISymbol? FindMemberRequiredByCombination(SemanticModel semanticModel,
+		MemberAccessExpressionSyntax memberAccess, ITypeSymbol typeArgument)
+	{
+		List<ITypeSymbol> types = [typeArgument,];
+		ExpressionSyntax receiver = memberAccess.Expression;
+		while (receiver is InvocationExpressionSyntax
+		       {
+			       Expression: MemberAccessExpressionSyntax
+			       {
+				       Name: GenericNameSyntax { Identifier.ValueText: "Implementing", },
+			       } innerAccess,
+		       } innerInvocation)
+		{
+			if (semanticModel.GetSymbolInfo(innerInvocation).Symbol is not IMethodSymbol innerMethod ||
+			    AnalyzerHelpers.GetSingleInvocationTypeArgumentOrNull(innerMethod) is not { } innerType)
+			{
+				return null;
+			}
+
+			types.Insert(0, innerType);
+			receiver = innerAccess.Expression;
+		}
+
+		if (semanticModel.GetTypeInfo(memberAccess.Expression).Type is not { } mockedType)
+		{
+			return null;
+		}
+
+		types.Insert(0, mockedType);
+		return InterfaceImplementations.FindMemberRequiredByCombination(types, CannotBeCombined) is { } member &&
+		       InterfaceImplementations.FindMemberRequiredByCombination(types.GetRange(0, types.Count - 1),
+			       CannotBeCombined) is null
+			? member
+			: null;
+
+		static bool CannotBeCombined(ISymbol member)
+			=> HasNonPublicPart(member) || FindPointerType(member) is not null;
+	}
 
 	/// <summary>
 	///     Reports every mocked spelling of a type that is also mocked in another spelling, because the generator
@@ -856,11 +912,11 @@ isEnabledByDefault: true,
 		}
 
 		HashSet<string>? filledSlots = null;
+		InterfaceImplementations? interfaceImplementations = null;
 		foreach (ISymbol member in EnumerateImplementedTypes(type).SelectMany(implementedType => implementedType.GetMembers()))
 		{
-			if (IsAbstractMember(member) &&
-			    FindPointerType(member) is { } pointerType &&
-			    !IsFilled(member))
+			if (FindPointerType(member) is { } pointerType &&
+			    IsRequired(member))
 			{
 				return (member, pointerType);
 			}
@@ -868,13 +924,14 @@ isEnabledByDefault: true,
 
 		return null;
 
-		// An abstract explicit implementation declares a member of an inherited interface abstract again.
+		bool IsRequired(ISymbol member)
+			=> type.TypeKind == TypeKind.Interface
+				? (interfaceImplementations ??= new InterfaceImplementations(type)).IsRequired(member)
+				: IsAbstractMember(member) && !IsFilled(member);
+
 		static bool IsAbstractMember(ISymbol member)
 			=> member.IsAbstract &&
-			   member is IMethodSymbol
-			   {
-				   MethodKind: MethodKind.Ordinary or MethodKind.ExplicitInterfaceImplementation,
-			   } or IPropertySymbol or IEventSymbol;
+			   member is IMethodSymbol { MethodKind: MethodKind.Ordinary, } or IPropertySymbol or IEventSymbol;
 
 		// An override can implement a single accessor of a property, which leaves the other one to the mock.
 		bool IsFilled(ISymbol member)
@@ -964,12 +1021,12 @@ isEnabledByDefault: true,
 	private static (IMethodSymbol Method, ITypeParameterSymbol TypeParameter, string First, string Second)?
 		FindUnsatisfiableRequiredMethod(ITypeSymbol type)
 	{
-		HashSet<string> filledSlots = CollectFilledSlots(type);
+		Func<ISymbol, bool> isRequired = CreateIsRequired(type);
 		foreach (ITypeSymbol implementedType in EnumerateImplementedTypes(type))
 		{
 			foreach (IMethodSymbol method in implementedType.GetMembers().OfType<IMethodSymbol>())
 			{
-				if (!method.IsAbstract || filledSlots.Contains(GetSignatureKey(method)))
+				if (!isRequired(method))
 				{
 					continue;
 				}
@@ -1004,21 +1061,32 @@ isEnabledByDefault: true,
 		return filledSlots;
 	}
 
+	/// <summary>
+	///     Whether the mock of <paramref name="type" /> must implement a member: an abstract member of a class that no
+	///     override fills, or an interface member whose most specific implementation is abstract or not unique.
+	///     Mirrors <c>IsRequired</c> in <c>Class.cs</c> in the source generator.
+	/// </summary>
+	private static Func<ISymbol, bool> CreateIsRequired(ITypeSymbol type)
+	{
+		if (type.TypeKind == TypeKind.Interface)
+		{
+			return new InterfaceImplementations(type).IsRequired;
+		}
+
+		HashSet<string> filledSlots = CollectFilledSlots(type);
+		return member => member.IsAbstract && !filledSlots.Contains(GetSignatureKey(member));
+	}
+
 	private static (ISymbol Member, ITypeSymbol? InaccessibleType)? FindInaccessibleRequiredMember(ITypeSymbol type,
 		IAssemblySymbol sourceAssembly)
 	{
-		HashSet<string> filledSlots = CollectFilledSlots(type);
-
+		Func<ISymbol, bool> isRequired = CreateIsRequired(type);
 		foreach (ITypeSymbol implementedType in EnumerateImplementedTypes(type))
 		{
 			foreach (ISymbol member in implementedType.GetMembers())
 			{
-				if (filledSlots.Contains(GetSignatureKey(member)))
-				{
-					continue;
-				}
-
-				if (FindInaccessibleMember(member, sourceAssembly) is { } inaccessibleMember)
+				if (isRequired(member) &&
+				    FindInaccessibleMember(member, sourceAssembly) is { } inaccessibleMember)
 				{
 					return inaccessibleMember;
 				}
@@ -1081,15 +1149,15 @@ isEnabledByDefault: true,
 	{
 		switch (member)
 		{
-			case IMethodSymbol { MethodKind: MethodKind.Ordinary, IsAbstract: true, } method:
+			case IMethodSymbol { MethodKind: MethodKind.Ordinary, } method:
 				return !IsAccessibleFrom(method, sourceAssembly)
 					? (method, null)
 					: Combine(method, FindInaccessibleSignatureType(method, sourceAssembly));
-			case IPropertySymbol { IsAbstract: true, } property:
+			case IPropertySymbol property:
 				return FindInaccessibleAccessor(property, sourceAssembly) is { } accessor
 					? (accessor, null)
 					: Combine(property, FindInaccessibleSignatureType(property, sourceAssembly));
-			case IEventSymbol { IsAbstract: true, } @event:
+			case IEventSymbol @event:
 				return !IsAccessibleFrom(@event, sourceAssembly)
 					? (@event, null)
 					: Combine(@event, FindInaccessibleSignatureType(@event, sourceAssembly));

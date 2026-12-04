@@ -2,6 +2,7 @@ using System.Collections.Immutable;
 using System.Diagnostics;
 using System.Text;
 using Microsoft.CodeAnalysis;
+using Mockolate.SourceGenerators.Internals;
 
 namespace Mockolate.SourceGenerators.Entities;
 
@@ -68,6 +69,7 @@ internal class Class : IEquatable<Class>
 		HasRequiredMembers = ComputeHasRequiredMembers(type);
 
 		ImmutableArray<ISymbol> members = type.GetMembers();
+		InterfaceImplementations? interfaceImplementations = IsInterface ? new InterfaceImplementations(mockedType) : null;
 
 		List<Method> methodIncludes = new();
 		List<Property> propertyIncludes = new();
@@ -84,7 +86,10 @@ internal class Class : IEquatable<Class>
 				propertyFilledCandidates.Add(new Property(partlyReachableSlot, alreadyDefinedProperties: null, sourceAssembly));
 			}
 
-			if (!FillsInaccessibleBaseSlot(member, sourceAssembly))
+			// An interface implementation of a slot that the mock must still implement (a diamond) leaves it required.
+			if (!FillsInaccessibleBaseSlot(member, sourceAssembly) ||
+			    (interfaceImplementations is not null &&
+			     EnumerateFilledSlots(member).Any(interfaceImplementations.IsRequired)))
 			{
 				continue;
 			}
@@ -121,6 +126,13 @@ internal class Class : IEquatable<Class>
 				}
 			}
 
+			// An explicit implementation in an interface is not a member of the mock, and it neither seals nor hides
+			// the member it implements: the mock implements that member through its declaration.
+			if (IsInterface && InterfaceImplementations.IsExplicitImplementation(member))
+			{
+				continue;
+			}
+
 			switch (member)
 			{
 				case IMethodSymbol methodSymbol when methodSymbol.MethodKind is MethodKind.Ordinary:
@@ -130,7 +142,7 @@ internal class Class : IEquatable<Class>
 						{
 							Method method = new(methodSymbol, alreadyDefinedMethods, sourceAssembly)
 							{
-								IsAbstract = IsAbstractIn(methodSymbol, mockedType),
+								IsAbstract = IsRequired(methodSymbol),
 							};
 							if (IsNameTakenByOtherKind(method.Name, methods: null, alreadyDefinedProperties, alreadyDefinedEvents))
 							{
@@ -158,7 +170,7 @@ internal class Class : IEquatable<Class>
 						{
 							Property property = new(propertySymbol, alreadyDefinedProperties, sourceAssembly)
 							{
-								IsAbstract = IsAbstractIn(propertySymbol, mockedType),
+								IsAbstract = IsRequired(propertySymbol),
 							};
 							if (IsNameTakenByOtherKind(property.IsIndexer ? IndexerName : property.Name, alreadyDefinedMethods,
 								    alreadyDefinedProperties?.FindAll(other => other.IsIndexer != property.IsIndexer),
@@ -194,7 +206,7 @@ internal class Class : IEquatable<Class>
 						{
 							Event @event = new(eventSymbol, invoke, alreadyDefinedEvents, sourceAssembly)
 							{
-								IsAbstract = IsAbstractIn(eventSymbol, mockedType),
+								IsAbstract = IsRequired(eventSymbol),
 							};
 							if (IsNameTakenByOtherKind(@event.Name, alreadyDefinedMethods, alreadyDefinedProperties, events: null))
 							{
@@ -251,7 +263,6 @@ internal class Class : IEquatable<Class>
 		// only allows in an unsafe context; a base class is only named through the mocked type.
 		HasInaccessibleRequiredMember = ComputeHasInaccessibleRequiredMember(filledProperties) ||
 		                                ((isMockedType || IsInterface) && Helpers.UsesPointerType(type)) ||
-		                                members.Any(IsReabstractionWithPointer) ||
 		                                InheritedTypes.Any(inherited => inherited.HasInaccessibleRequiredMember);
 
 		// The emitters only read the adapters of the mocked type, not of the types it inherits from.
@@ -273,15 +284,14 @@ internal class Class : IEquatable<Class>
 				return false;
 			}
 
-			bool hasPointerInSignature = Helpers.HasPointerInSignature(member);
-			if (IsAbstractIn(member, mockedType) &&
-			    !(hasPointerInSignature && IsImplementedByInterfaceOf(member, mockedType)))
+			if (IsRequired(member))
 			{
-				// An abstract member is kept even when it cannot be restated;
+				// A required member is kept even when it cannot be restated;
 				// `ComputeHasInaccessibleRequiredMember` then rejects the whole type.
 				return true;
 			}
 
+			bool hasPointerInSignature = Helpers.HasPointerInSignature(member);
 			if (hasPointerInSignature)
 			{
 				// Also for an interface: its default implementation stays in place.
@@ -297,13 +307,18 @@ internal class Class : IEquatable<Class>
 			{
 				// A class can only implement a non-public interface member explicitly, which would replace its default
 				// implementation without a way to call it, so the mock leaves it in place. A sealed, private or non-virtual
-				// static member cannot be implemented at all.
-				return member.IsVirtual && !Helpers.HasNonPublicPart(member);
+				// static member cannot be implemented at all. An abstract member that an inherited interface implements is
+				// implemented again, so that a mock of several interfaces that each implement it compiles (CS8705).
+				return (member.IsVirtual || member is { IsAbstract: true, IsStatic: false, }) &&
+				       !Helpers.HasNonPublicPart(member);
 			}
 
 			return Helpers.IsOverridableFrom(member, sourceAssembly) &&
 			       Helpers.HasAccessibleSignature(member, sourceAssembly);
 		}
+
+		bool IsRequired(ISymbol member)
+			=> interfaceImplementations?.IsRequired(member) ?? IsAbstractIn(member, mockedType);
 	}
 
 	private Class(Class original, EquatableArray<Method> methods, EquatableArray<Property> properties,
@@ -621,33 +636,6 @@ internal class Class : IEquatable<Class>
 		List<ISymbol>? overrides = FindOverridesIn(member, mockedType);
 		return overrides is null || overrides.Count == 0 || overrides[0].IsAbstract;
 	}
-
-	/// <summary>
-	///     Whether the <paramref name="mockedType" /> or an interface it inherits implements the interface
-	///     <paramref name="member" /> explicitly, which gives it a default implementation that
-	///     <see cref="IsAbstractIn" /> does not see.
-	/// </summary>
-	private static bool IsImplementedByInterfaceOf(ISymbol member, ITypeSymbol mockedType)
-		=> member.ContainingType.TypeKind == TypeKind.Interface &&
-		   Enumerable.Repeat(mockedType, 1).Concat(mockedType.AllInterfaces)
-			   .SelectMany(@interface => @interface.GetMembers())
-			   .Any(candidate => EnumerateFilledSlots(candidate)
-				   .Any(slot => SymbolEqualityComparer.Default.Equals(slot, member)));
-
-	/// <summary>
-	///     Whether an interface declares a member with a pointer type in its signature abstract again, as in
-	///     <c>abstract int* IFoo.Get();</c>. The mock leaves such a member alone, so nothing would implement it.
-	/// </summary>
-	private static bool IsReabstractionWithPointer(ISymbol member)
-		=> member.IsAbstract &&
-		   member switch
-		   {
-			   IMethodSymbol method => method.ExplicitInterfaceImplementations.Length > 0,
-			   IPropertySymbol property => property.ExplicitInterfaceImplementations.Length > 0,
-			   IEventSymbol @event => @event.ExplicitInterfaceImplementations.Length > 0,
-			   _ => false,
-		   } &&
-		   Helpers.HasPointerInSignature(member);
 
 	/// <summary>
 	///     Whether a more derived <c>abstract override</c> declares the slot of <paramref name="member" /> again, so that
