@@ -58,7 +58,7 @@ ChocolateDispenserWithCtor classMock = ChocolateDispenserWithCtor.CreateMock(["D
 <details>
 <summary>Constructors with optional or params parameters</summary>
 
-Without constructor arguments, `CreateMock()` calls the constructor that `new T()` would call. Besides a parameterless constructor, this can be one whose parameters are all optional, or one that ends with a `params` array or collection, such as `params ReadOnlySpan<T>` or `params List<T>`. Mockolate passes the declared default values and an empty collection:
+Without constructor arguments, `CreateMock()` calls the constructor that `new T()` would call, unless a constructor is marked with [`[ActivatorUtilitiesConstructor]`](#create-the-class-under-test-with-mocks). Besides a parameterless constructor, this can be one whose parameters are all optional, or one that ends with a `params` array or collection, such as `params ReadOnlySpan<T>` or `params List<T>`. Mockolate passes the declared default values and an empty collection:
 
 ```csharp
 public abstract class ChocolateBox(int capacity = 12, params string[] types)
@@ -69,7 +69,15 @@ public abstract class ChocolateBox(int capacity = 12, params string[] types)
 ChocolateBox box = ChocolateBox.CreateMock(); // calls ChocolateBox(12, [])
 ```
 
-When several constructors qualify, Mockolate follows the C# rules: a parameterless constructor wins, then one whose parameters are all optional, then a `params` constructor. Among `params` constructors, one that needs no default values wins, and then the one with the more specific `params` type, for example a `ReadOnlySpan<T>` over a `T[]`, or a `string[]` over an `object[]`. Where C# reports `new T()` as ambiguous, Mockolate picks the first declared of the ambiguous constructors instead.
+When several constructors qualify and none is marked with `[ActivatorUtilitiesConstructor]`, Mockolate follows the C# rules: a parameterless constructor wins, then one whose parameters are all optional, then a `params` constructor. Among `params` constructors, one that needs no default values wins, and then the one with the more specific `params` type, for example a `ReadOnlySpan<T>` over a `T[]`, or a `string[]` over an `object[]`. Where C# reports `new T()` as ambiguous, Mockolate picks the first declared of the ambiguous constructors instead.
+
+</details>
+
+<a id="which-constructors-a-mock-can-call"></a>
+<details>
+<summary>Which constructors a mock can call</summary>
+
+A class mock derives from the class in your assembly, so it can call the same constructors that a derived class in your assembly could call: `public`, `protected` and `protected internal` constructors, and `internal` and `private protected` constructors when the class is declared in your assembly or its assembly grants yours access with `[InternalsVisibleTo]`. `private` constructors are never called. `CreateMock(out ...)` for [sealed classes and records](#sealed-classes-and-records) calls the constructor with `new`, so it uses the `public` constructors, and the `internal` and `protected internal` ones under the same conditions.
 
 </details>
 
@@ -428,6 +436,22 @@ Every constructor parameter gets an argument, by the first rule that applies:
 - A **nullable parameter** gets `null`.
 - **Any other parameter** gets a value from the [default values](#default-values) of the behavior: a value registered with `WithDefaultValueFor` or a default value generator, for example one backed by a library like AutoFixture, and otherwise `""` for a `string`, an empty collection, a callback that keeps the options for `Func<T, T>` or `Action<T>`, or the default of a value type. Without a value for a reference type, the creation fails with a `MockException`.
 
+A constructor marked with `[ActivatorUtilitiesConstructor]` (from `Microsoft.Extensions.DependencyInjection`) is filled instead, like `ActivatorUtilities` does, even when the class has a constructor that can be called without arguments:
+
+```csharp
+public class VendingMachine
+{
+    public VendingMachine() { }
+
+    [ActivatorUtilitiesConstructor]
+    public VendingMachine(IChocolateDispenser dispenser) { }
+
+    public VendingMachine(IChocolateDispenser dispenser, IPriceList prices) { }
+}
+
+VendingMachine sut = VendingMachine.CreateMock(); // fills VendingMachine(IChocolateDispenser)
+```
+
 To use a hand-written fake or a shared instance for a dependency, register it as the default value of its type:
 
 ```csharp
@@ -466,11 +490,12 @@ The arguments are filled by the same rules. Pass your own by name, and the other
 <summary>Details and limitations</summary>
 
 - A parameter is mockable when its type is an interface outside the global, `System`, `Microsoft` and `Windows` namespaces that the generator can mock without a `CreateMock` call of its own, by the same mockability rules as an auto-mock (see the limitations of [auto-mocking](#auto-mocking)). `ILogger`, `ILogger<T>`, `ILoggerFactory` and `IMemoryCache` are mockable too, because Mockolate has dedicated mocks for [logging](09-special-types/03-logging.md) and the [memory cache](09-special-types/04-memory-cache.md).
-- A class with a constructor that can be called without arguments uses that constructor, so its optional parameters keep their defaults instead of getting mocks.
-- When several constructors share the most parameters, `CreateMock()` fails with a `MockException`; pass the constructor parameters yourself. Constructors with `ref`, `out`, `ref readonly`, pointer or ref struct parameters and obsolete constructors are not filled.
+- A class with a constructor that can be called without arguments uses that constructor, so its optional parameters keep their defaults instead of getting mocks, unless another constructor is marked with `[ActivatorUtilitiesConstructor]`.
+- When several constructors share the most parameters and none is marked with `[ActivatorUtilitiesConstructor]`, `CreateMock()` fails with a `MockException`; pass the constructor parameters yourself. Constructors with `ref`, `out`, `ref readonly`, pointer or ref struct parameters and obsolete constructors are not filled. Like for `ActivatorUtilities`, `[ActivatorUtilitiesConstructor]` only counts on a `public` constructor, or a `protected` or `protected internal` one of an abstract class. It is also ignored on a constructor that Mockolate can neither fill nor call without arguments and on an obsolete constructor, and when several usable constructors carry it, where `ActivatorUtilities` would throw. Constructor parameters that you pass with `CreateMock([...])` are matched first with the constructor that `CreateMock()` fills, so that also `Implementing<T>()` calls it again. The attribute is matched by its full name, so Mockolate needs no reference to the package.
+- Only the constructors that the mock [can call](#which-constructors-a-mock-can-call) are considered: `internal` ones count when the class is declared in your assembly or visible to it with `[InternalsVisibleTo]`, `private` ones never.
 - A class dependency is not created for you: it needs a [default value](#default-values) or an argument.
 - An interface of the `System`, `Microsoft` or `Windows` namespaces, such as `IServiceProvider`, needs a [default value](#default-values) in `CreateMock()`, while `CreateMock(out ...)` creates a mock for it when the default values provide none.
-- `CreateMock(out ...)` is available for sealed classes and records that your assembly can access, with a single accessible constructor with the most parameters that sets all `required` members. They must not be abstract, generic or nested in a generic type, obsolete, file-local, in the `System`, `Microsoft` or `Windows` namespaces, or have a member named `CreateMock` or inherit one that hides the generated one, and [Mockolate0002](10-analyzers.md#mockolate0002) reports the reason at the call. On a class that can be mocked, use `CreateMock()` and `Mock.ConstructorArgument<T>()`.
+- `CreateMock(out ...)` is available for sealed classes and records that your assembly can access, with a single accessible constructor with the most parameters, or one marked with `[ActivatorUtilitiesConstructor]`, that sets all `required` members. They must not be abstract, generic or nested in a generic type, obsolete, file-local, in the `System`, `Microsoft` or `Windows` namespaces, or have a member named `CreateMock` or inherit one that hides the generated one, and [Mockolate0002](10-analyzers.md#mockolate0002) reports the reason at the call. On a class that can be mocked, use `CreateMock()` and `Mock.ConstructorArgument<T>()`.
 - The mocks of the constructor dependencies are shared with mocks that `CreateMock` creates of the same type. With [auto-mocking](#auto-mocking), the generator also creates the auto-mocks of the interfaces that the dependencies return.
 
 </details>

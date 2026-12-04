@@ -1018,42 +1018,22 @@ isEnabledByDefault: true,
 		};
 
 	/// <summary>
-	///     Mirror of <c>MockClass.ConstructorWithoutArguments</c> of the source generator.
+	///     Mirror of <c>MockClass.ConstructorWithoutArguments</c> and <c>MockClass.ConstructorWithDependencies</c> of
+	///     the source generator: <c>CreateMock()</c> calls a constructor without arguments that is not obsolete, or else
+	///     the one that it fills with dependencies.
 	/// </summary>
 	private static bool HasCallableMockConstructor(INamedTypeSymbol type, Compilation compilation)
 	{
-		IMethodSymbol[] constructors = type.Constructors
-			.Where(constructor =>
-				constructor.DeclaredAccessibility is Accessibility.Public or Accessibility.Protected
-					or Accessibility.ProtectedOrInternal &&
-				constructor.Parameters.All(parameter =>
-					MockabilityAnalyzer.IsTypeAccessibleFrom(parameter.Type, compilation.Assembly)))
-			.ToArray();
-		return MockConstructorSelector.FindConstructorWithoutArguments(constructors, compilation) is { } selected
+		IMethodSymbol[] constructors = MockabilityAnalyzer.GetMockConstructors(type, compilation.Assembly);
+		(int? withoutArguments, int? withDependencies) = MockConstructorSelector.SelectMockConstructor(constructors,
+			compilation, constructor => !ConstructorRules.HasUsageDiagnostic(constructor) &&
+			                            constructor.Parameters.All(parameter =>
+				                            parameter.RefKind is RefKind.None or RefKind.In &&
+				                            !parameter.Type.IsRefLikeType),
+			ConstructorRules.HasUsageDiagnostic);
+		return withoutArguments is { } selected
 			? !ConstructorRules.HasUsageDiagnostic(constructors[selected])
-			: HasConstructorWithDependencies(type, compilation.Assembly);
-	}
-
-	/// <summary>
-	///     Mirror of <c>GetDependencyConstructor</c> of the source generator: the single constructor with the most
-	///     parameters that <c>CreateMock()</c> fills, which must not be obsolete.
-	/// </summary>
-	private static bool HasConstructorWithDependencies(INamedTypeSymbol type, IAssemblySymbol sourceAssembly)
-	{
-		IMethodSymbol[] candidates = type.InstanceConstructors
-			.Where(constructor => constructor.DeclaredAccessibility is Accessibility.Public or Accessibility.Protected
-				                      or Accessibility.ProtectedOrInternal &&
-			                      constructor.Parameters.Length > 0 &&
-			                      !ConstructorRules.HasUsageDiagnostic(constructor) &&
-			                      constructor.Parameters.All(parameter =>
-				                      MockabilityAnalyzer.IsTypeAccessibleFrom(parameter.Type, sourceAssembly) &&
-				                      parameter.RefKind is RefKind.None or RefKind.In &&
-				                      !parameter.Type.IsRefLikeType &&
-				                      parameter.Type is not (IPointerTypeSymbol or IFunctionPointerTypeSymbol)))
-			.OrderByDescending(constructor => constructor.Parameters.Length)
-			.ToArray();
-		return candidates.Length > 0 &&
-		       (candidates.Length == 1 || candidates[0].Parameters.Length != candidates[1].Parameters.Length);
+			: withDependencies is not null;
 	}
 
 	private static bool HasStaticAbstractMembers(INamedTypeSymbol type)
@@ -1064,11 +1044,7 @@ isEnabledByDefault: true,
 	///     Mirror of <c>GetSutConstructor</c> of the source generator.
 	/// </summary>
 	private static bool HasSingleLongestConstructor(INamedTypeSymbol type, Compilation compilation)
-	{
-		IMethodSymbol[] constructors = ConstructorRules.GetUsableConstructors(type, compilation);
-		return constructors.Length == 1 ||
-		       (constructors.Length > 1 && constructors[0].Parameters.Length != constructors[1].Parameters.Length);
-	}
+		=> ConstructorRules.GetCreationConstructor(type, compilation) is not null;
 
 	/// <summary>
 	///     The number of values that the <paramref name="attribute" /> supplies for the first parameters: the elements of

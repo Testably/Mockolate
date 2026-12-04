@@ -845,14 +845,25 @@ isEnabledByDefault: true,
 		}
 
 		IMethodSymbol[] constructors = named.InstanceConstructors
-			.Where(constructor => constructor.DeclaredAccessibility is Accessibility.Protected
-				                      or Accessibility.ProtectedOrInternal or Accessibility.Public &&
+			.Where(constructor => MockConstructorSelector.IsCallableFromMock(constructor, sourceAssembly) &&
 			                      constructor.Parameters.All(parameter =>
 				                      IsTypeAccessibleFrom(parameter.Type, sourceAssembly)))
 			.ToArray();
 		return constructors.Length > 0 &&
 		       constructors.All(constructor => constructor.Parameters.Any(parameter => UsesPointerType(parameter.Type)));
 	}
+
+	/// <summary>
+	///     Mirror of <c>MockGeneratorHelpers.GetMockConstructors</c> in the source generator: the constructors of the
+	///     class <paramref name="type" /> that a mock can call.
+	/// </summary>
+	internal static IMethodSymbol[] GetMockConstructors(INamedTypeSymbol type, IAssemblySymbol sourceAssembly)
+		=> type.InstanceConstructors
+			.Where(constructor => MockConstructorSelector.IsCallableFromMock(constructor, sourceAssembly) &&
+			                      constructor.Parameters.All(parameter =>
+				                      IsTypeAccessibleFrom(parameter.Type, sourceAssembly) &&
+				                      !UsesPointerType(parameter.Type)))
+			.ToArray();
 
 	private static (IMethodSymbol Method, ITypeParameterSymbol TypeParameter, string First, string Second)?
 		FindUnsatisfiableRequiredMethod(ITypeSymbol type)

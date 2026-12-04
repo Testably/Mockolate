@@ -158,7 +158,7 @@ Mockolate generates mocks at compile time, so it can only override what C# lets 
 | A type with an abstract member that your assembly cannot access, or whose signature uses a type your assembly cannot access     | [Mockolate0002](./10-analyzers.md#mockolate0002)                                                    |
 | A type with an abstract member whose type parameter has conflicting constraints, such as `where U : class, T` with `T` as `int` | [Mockolate0002](./10-analyzers.md#mockolate0002)                                                    |
 | A class in `.Implementing<T>()`: additional types must be interfaces                                                             | [Mockolate0002](./10-analyzers.md#mockolate0002)                                                    |
-| A class without a `public`, `protected` or `protected internal` constructor whose parameter types your assembly can access      | no diagnostic; the fallback `CreateMock()` throws a [`MockException`](#createmock-returns-mockimockgenerationdidnotrun) |
+| A class without a constructor that a derived class in your assembly can call and whose parameter types your assembly can access | no diagnostic; the fallback `CreateMock()` throws a [`MockException`](#createmock-returns-mockimockgenerationdidnotrun) |
 | A nested type declared `private` or `private protected`                                                                          | no diagnostic; the fallback `CreateMock()` throws a [`MockException`](#createmock-returns-mockimockgenerationdidnotrun) |
 
 ### Members that are not mocked

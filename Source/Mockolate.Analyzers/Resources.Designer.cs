@@ -465,7 +465,7 @@ namespace Mockolate.Analyzers {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to its mock needs an accessible constructor that can be called without arguments, or a single one with the most parameters, which CreateMock() fills.
+        ///   Looks up a localized string similar to its mock needs an accessible constructor marked with [ActivatorUtilitiesConstructor], one that can be called without arguments, or a single one with the most parameters, which CreateMock() fills.
         /// </summary>
         internal static string Mockolate0010ParameterlessConstructorReason {
             get {
@@ -483,7 +483,7 @@ namespace Mockolate.Analyzers {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to it has no single accessible constructor with the most parameters that Mockolate can call.
+        ///   Looks up a localized string similar to it has no single accessible constructor with the most parameters or marked with [ActivatorUtilitiesConstructor] that Mockolate can call.
         /// </summary>
         internal static string Mockolate0010ConstructorReason {
             get {

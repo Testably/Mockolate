@@ -469,7 +469,7 @@ hasProtectedEvents: false /* Interfaces cannot have protected events */,
 			}
 
 			sb.Append("\t\t}").AppendLine();
-			foreach ((int constructorIndex, EquatableArray<MethodParameter> constructorParameters) in GetConstructorsInMatchingOrder(constructors.Value))
+			foreach ((int constructorIndex, EquatableArray<MethodParameter> constructorParameters) in GetConstructorsInMatchingOrder(@class, constructors.Value))
 			{
 				// A ref struct cannot be passed in the object array of constructor parameters.
 				if (constructorParameters.Any(parameter => parameter.Type.IsRefStruct))

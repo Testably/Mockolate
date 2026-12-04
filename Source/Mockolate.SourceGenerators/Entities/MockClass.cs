@@ -41,9 +41,10 @@ internal sealed class MockClass : Class, IEquatable<MockClass>
 		{
 			IMethodSymbol[] constructors = MockGeneratorHelpers.GetMockConstructors(namedTypeSymbol, sourceAssembly);
 			Constructors = new EquatableArray<Method>(constructors.Select(x => new Method(x, alreadyDefinedMethods: null, sourceAssembly)).ToArray());
-			ConstructorWithoutArguments = MockConstructorSelector.FindConstructorWithoutArguments(constructors, compilation);
-			if (ConstructorWithoutArguments is null && namedTypeSymbol.TypeKind == TypeKind.Class &&
-			    MockGeneratorHelpers.GetDependencyConstructor(constructors) is { } dependencyConstructor)
+			(int? withoutArguments, int? withDependencies) =
+				MockGeneratorHelpers.SelectMockConstructor(constructors, compilation);
+			ConstructorWithoutArguments = withoutArguments;
+			if (namedTypeSymbol.TypeKind == TypeKind.Class && withDependencies is { } dependencyConstructor)
 			{
 				ConstructorWithDependencies = dependencyConstructor;
 				ConstructorDependencies = new EquatableArray<ConstructorDependency>(
