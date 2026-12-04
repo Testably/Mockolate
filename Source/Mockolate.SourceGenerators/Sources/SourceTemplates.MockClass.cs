@@ -1307,15 +1307,25 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 
 		#region Initialize
 		
-		sb.AppendXmlSummary("Initializes mocks of type <typeparamref name=\"T\" /> with the given <paramref name=\"setup\" />.");
-		sb.AppendXmlRemarks("The <paramref name=\"setup\" /> is applied to the mock before the constructor is executed. Calling <c>Initialize</c> again overlays additional setups on top of any previously registered ones.");
-		sb.AppendXmlTypeParam("T", $"The mockable type derived from {classReference} that this setup should apply to.");
-		sb.AppendXmlParam("setup", "Callback invoked when a new mock of <typeparamref name=\"T\" /> is created.");
+		sb.AppendXmlSummary($"Initializes mocks of {classReference} with the given <paramref name=\"setup\" />.");
+		sb.AppendXmlRemarks([
+			$"The <paramref name=\"setup\" /> applies to the mocks whose setup surface it takes, i.e. to mocks of {classReference} that are created with the returned behavior, also when a mock is extended with <c>Implementing</c>. It does not apply to mocks of types derived from {classReference}, even when <typeparamref name=\"T\" /> names such a type: the type of the <paramref name=\"setup\" /> callback decides which mocks it applies to.",
+			"The <paramref name=\"setup\" /> runs before the setup passed to <c>CreateMock</c> or <c>Implementing</c>. For a class mock created with <c>CreateMock</c>, it runs before the constructor is executed; with <c>Implementing</c>, it runs after the constructor.",
+			"Calling <c>Initialize</c> again for the same mocked type combines the setups: all of them run in the order they were registered, so for the same member a later setup wins. A behavior derived from this one does not change it or other behaviors derived from it.",
+		]);
+		sb.AppendXmlTypeParam("T", $"A type assignable to {classReference}. It only selects this overload; the setup applies to mocks of {classReference}.");
+		sb.AppendXmlParam("setup", $"Callback invoked when a new mock of {classReference} is created.");
 		sb.AppendXmlReturns("A new <see cref=\"global::Mockolate.MockBehavior\" /> with the registered initializer. The original instance is unchanged.");
 		sb.Append("\t\tpublic global::Mockolate.MockBehavior Initialize<T>(global::System.Action<").Append(setupType).Append("> setup)").AppendLine();
 		sb.Append("\t\t\twhere T : ").Append(@class.ClassFullName).AppendLine();
 		sb.Append("\t\t{").AppendLine();
 		sb.Append("\t\t\tvar behaviorAccess = (global::Mockolate.IMockBehaviorAccess)behavior;").AppendLine();
+		sb.Append("\t\t\tif (behaviorAccess.TryGet<global::System.Action<").Append(setupType).Append(">>(out var previousSetup))").AppendLine();
+		sb.Append("\t\t\t{").AppendLine();
+		sb.Append("\t\t\t\tvar nextSetup = setup;").AppendLine();
+		sb.Append("\t\t\t\tsetup = s => { previousSetup.Invoke(s); nextSetup.Invoke(s); };").AppendLine();
+		sb.Append("\t\t\t}").AppendLine();
+		sb.AppendLine();
 		sb.Append("\t\t\treturn behaviorAccess.Set(setup);").AppendLine();
 		sb.Append("\t\t}").AppendLine();
 

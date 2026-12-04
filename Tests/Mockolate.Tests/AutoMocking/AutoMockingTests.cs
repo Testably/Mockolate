@@ -266,6 +266,21 @@ public sealed partial class AutoMockingTests
 	}
 
 	[Test]
+	public async Task Initialize_WhenCalledMultipleTimes_ShouldApplyAllToAutoMocks()
+	{
+		List<int> calls = [];
+		MockBehavior behavior = MockBehavior.Default
+			.Initialize<IAutoMockChild>((Mock.IMockSetupForIAutoMockChild setup) => setup.GetValue().Returns(5))
+			.Initialize<IAutoMockChild>((Mock.IMockSetupForIAutoMockChild _) => calls.Add(2));
+		IAutoMockRoot sut = IAutoMockRoot.CreateMock(behavior);
+
+		int result = sut.GetChild(1).GetValue();
+
+		await That(result).IsEqualTo(5);
+		await That(calls).IsEqualTo([2,]);
+	}
+
+	[Test]
 	public async Task Method_ShouldReturnTheSameMockForEveryArgumentButNotForOtherMembers()
 	{
 		IAutoMockRoot sut = IAutoMockRoot.CreateMock();

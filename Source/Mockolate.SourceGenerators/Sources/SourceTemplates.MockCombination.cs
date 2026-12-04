@@ -441,7 +441,7 @@ hasProtectedEvents: false /* Interfaces cannot have protected events */,
 		sb.AppendXmlSummary($"Extends this mock so the returned instance also implements {lastInterface.Class.XmlDocReference}.");
 		sb.AppendXmlRemarks([$"The returned instance is a brand-new mock that shares the mock registry (recorded interactions, scenario state, setups) of this one. Cast it to {lastInterface.Class.XmlDocReference} to exercise the extra surface or use <c>.Mock.As&lt;{lastInterface.Class.ClassName.Replace("<", "&lt;").Replace(">", "&gt;")}&gt;()</c> to reach the Setup/Verify surface of the additional interface.",]);
 		sb.AppendXmlParam("sut", "The mock instance to extend.");
-		sb.AppendXmlParam("setups", "Optional setup callbacks registered on the additional interface before the mock is returned.");
+		sb.AppendXmlParam("setups", "Optional setup callbacks registered on the additional interface before the mock is returned. They run after the setups registered for the additional interface with <c>MockBehavior.Initialize</c> on the behavior of this mock.");
 		sb.AppendXmlReturns($"A mock of the original type that additionally implements {lastInterface.Class.XmlDocReference}.");
 		sb.Append("\tpublic static ").Append(@class.ClassFullName).Append(" Implementing<TInterface>(this ").Append(@class.ClassFullName).Append(" sut, params global::System.Action<global::Mockolate.Mock.IMockSetupFor").Append(lastInterface.Name).Append(">[] setups)").AppendLine();
 		sb.Append("\t\twhere TInterface : ").Append(lastInterface.Class.ClassFullName).AppendLine();
@@ -530,26 +530,13 @@ hasProtectedEvents: false /* Interfaces cannot have protected events */,
 		}
 
 		sb.Append("\t\tIMockBehaviorAccess mockBehaviorAccess = (global::Mockolate.IMockBehaviorAccess)mock.MockRegistry.Behavior;").AppendLine();
-		sb.Append("\t\tif (mockBehaviorAccess.TryGet<global::System.Action<global::Mockolate.Mock.IMockSetupFor").Append(lastInterface.Name).Append(">[]?>(out var additionalSetups))").AppendLine();
+		sb.Append("\t\tif (mockBehaviorAccess.TryGet<global::System.Action<global::Mockolate.Mock.IMockSetupFor").Append(lastInterface.Name).Append(">>(out var additionalSetup))").AppendLine();
 		sb.Append("\t\t{").AppendLine();
-		sb.Append("\t\t\tif (setups.Length > 0)").AppendLine();
-		sb.Append("\t\t\t{").AppendLine();
-		sb.Append("\t\t\t\tvar concatenatedSetups = new global::System.Action<global::Mockolate.Mock.IMockSetupFor").Append(lastInterface.Name).Append(">[additionalSetups.Length + setups.Length];").AppendLine();
-		sb.Append("\t\t\t\tadditionalSetups.CopyTo(concatenatedSetups, 0);").AppendLine();
-		sb.Append("\t\t\t\tsetups.CopyTo(concatenatedSetups, additionalSetups.Length);").AppendLine();
-		sb.Append("\t\t\t\tsetups = concatenatedSetups;").AppendLine();
-		sb.Append("\t\t\t}").AppendLine();
-		sb.Append("\t\t\telse").AppendLine();
-		sb.Append("\t\t\t{").AppendLine();
-		sb.Append("\t\t\t\tsetups = additionalSetups;").AppendLine();
-		sb.Append("\t\t\t}").AppendLine();
+		sb.Append("\t\t\tadditionalSetup.Invoke(value);").AppendLine();
 		sb.Append("\t\t}").AppendLine();
-		sb.Append("\t\tif (setups.Length > 0)").AppendLine();
+		sb.Append("\t\tforeach (var setup in setups)").AppendLine();
 		sb.Append("\t\t{").AppendLine();
-		sb.Append("\t\t\tforeach (var setup in setups)").AppendLine();
-		sb.Append("\t\t\t{").AppendLine();
-		sb.Append("\t\t\t\tsetup.Invoke(value);").AppendLine();
-		sb.Append("\t\t\t}").AppendLine();
+		sb.Append("\t\t\tsetup.Invoke(value);").AppendLine();
 		sb.Append("\t\t}").AppendLine();
 		sb.Append("\t\treturn value;").AppendLine();
 		if (useTryCast)
