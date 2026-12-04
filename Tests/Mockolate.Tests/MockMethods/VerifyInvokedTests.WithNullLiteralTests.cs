@@ -6,6 +6,8 @@ using Mockolate.Verify;
 
 namespace Mockolate.Tests.MockMethods;
 
+#pragma warning disable Mockolate0017 // These tests check what a null literal for a value type matches.
+
 public sealed partial class VerifyInvokedTests
 {
 	public sealed class WithNullLiteralTests

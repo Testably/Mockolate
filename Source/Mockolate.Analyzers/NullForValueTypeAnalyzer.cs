@@ -190,13 +190,7 @@ public class NullForValueTypeAnalyzer : DiagnosticAnalyzer
 			IPropertySymbol { IsIndexer: true, } indexer => indexer.Parameters,
 			_ => ImmutableArray<IParameterSymbol>.Empty,
 		};
-		// The trailing parameters of a predicate overload in union mode take the caller argument expressions.
-		int count = slots.Length;
-		while (count > 0 && HasCallerArgumentExpression(slots[count - 1]))
-		{
-			count--;
-		}
-
+		int count = CountMatchedSlots(slots);
 		if (parameter.Ordinal >= count)
 		{
 			return null;
@@ -206,7 +200,7 @@ public class NullForValueTypeAnalyzer : DiagnosticAnalyzer
 		foreach (ImmutableArray<IParameterSymbol> candidate in GetCandidates(member,
 			         mockedTypes.GetOrAdd(member.ContainingType, FindMockedTypes)))
 		{
-			if (!Fits(candidate))
+			if (!Fits(member is IMethodSymbol, slots, count, candidate, typedParameter))
 			{
 				continue;
 			}
@@ -216,39 +210,58 @@ public class NullForValueTypeAnalyzer : DiagnosticAnalyzer
 			{
 				result = mocked;
 			}
-			else if (result.HasExplicitDefaultValue != mocked.HasExplicitDefaultValue ||
-			         (mocked.HasExplicitDefaultValue && !Equals(result.ExplicitDefaultValue, mocked.ExplicitDefaultValue)))
+			else if (!HaveSameDefaultValue(result, mocked))
 			{
 				return null;
 			}
 		}
 
 		return result;
+	}
 
-		bool Fits(ImmutableArray<IParameterSymbol> candidate)
+	/// <summary>
+	///     The number of leading <paramref name="slots" /> that stand for parameters of the mocked member: the trailing
+	///     parameters of a predicate overload in union mode take the caller argument expressions.
+	/// </summary>
+	private static int CountMatchedSlots(ImmutableArray<IParameterSymbol> slots)
+	{
+		int count = slots.Length;
+		while (count > 0 && HasCallerArgumentExpression(slots[count - 1]))
 		{
-			if (candidate.Length < count || candidate.Skip(count).Any(p => !p.IsOptional && !p.IsParams))
+			count--;
+		}
+
+		return count;
+	}
+
+	/// <summary>
+	///     Whether the parameters of a mocked member (<paramref name="candidate" />) start with parameters of the same
+	///     names (for methods) and types as the first <paramref name="count" /> <paramref name="slots" />, and are
+	///     optional after them.
+	/// </summary>
+	private static bool Fits(bool compareNames, ImmutableArray<IParameterSymbol> slots, int count,
+		ImmutableArray<IParameterSymbol> candidate, INamedTypeSymbol typedParameter)
+	{
+		if (candidate.Length < count || candidate.Skip(count).Any(p => !p.IsOptional && !p.IsParams))
+		{
+			return false;
+		}
+
+		for (int i = 0; i < count; i++)
+		{
+			if ((compareNames && !string.Equals(slots[i].Name, candidate[i].Name, StringComparison.Ordinal)) ||
+			    !IsCompatible(slots[i].Type, candidate[i].Type, typedParameter))
 			{
 				return false;
 			}
-
-			for (int i = 0; i < count; i++)
-			{
-				if (member is IMethodSymbol &&
-				    !string.Equals(slots[i].Name, candidate[i].Name, StringComparison.Ordinal))
-				{
-					return false;
-				}
-
-				if (!IsCompatible(slots[i].Type, candidate[i].Type, typedParameter))
-				{
-					return false;
-				}
-			}
-
-			return true;
 		}
+
+		return true;
 	}
+
+	private static bool HaveSameDefaultValue(IParameterSymbol first, IParameterSymbol second)
+		=> first.HasExplicitDefaultValue == second.HasExplicitDefaultValue &&
+		   (!second.HasExplicitDefaultValue || Equals(first.ExplicitDefaultValue, second.ExplicitDefaultValue));
 
 	/// <summary>
 	///     Whether a slot of <paramref name="slotType" /> can stand for a parameter of <paramref name="mockedType" />: a
@@ -321,29 +334,35 @@ public class NullForValueTypeAnalyzer : DiagnosticAnalyzer
 		foreach (INamedTypeSymbol mock in setupOrVerifyType.ContainingType?.GetTypeMembers() ??
 		                                  ImmutableArray<INamedTypeSymbol>.Empty)
 		{
-			if (mock.TypeKind != TypeKind.Class ||
-			    !mock.AllInterfaces.Contains(setupOrVerifyType, SymbolEqualityComparer.Default))
+			if (mock.TypeKind == TypeKind.Class &&
+			    mock.AllInterfaces.Contains(setupOrVerifyType, SymbolEqualityComparer.Default))
 			{
-				continue;
-			}
-
-			for (INamedTypeSymbol? baseType = mock.BaseType;
-			     baseType is not null && baseType.SpecialType != SpecialType.System_Object;
-			     baseType = baseType.BaseType)
-			{
-				result.Add(baseType);
-			}
-
-			foreach (INamedTypeSymbol @interface in mock.AllInterfaces)
-			{
-				if (!IsInMockolateNamespace(@interface))
-				{
-					result.Add(@interface);
-				}
+				AddMockedTypes(mock, result);
 			}
 		}
 
 		return [..result,];
+	}
+
+	/// <summary>
+	///     Adds the base classes and the interfaces outside of Mockolate of the <paramref name="mock" /> class.
+	/// </summary>
+	private static void AddMockedTypes(INamedTypeSymbol mock, HashSet<ITypeSymbol> result)
+	{
+		for (INamedTypeSymbol? baseType = mock.BaseType;
+		     baseType is not null && baseType.SpecialType != SpecialType.System_Object;
+		     baseType = baseType.BaseType)
+		{
+			result.Add(baseType);
+		}
+
+		foreach (INamedTypeSymbol @interface in mock.AllInterfaces)
+		{
+			if (!IsInMockolateNamespace(@interface))
+			{
+				result.Add(@interface);
+			}
+		}
 	}
 
 	private static bool IsInMockolateNamespace(ITypeSymbol type)

@@ -282,11 +282,21 @@ internal static partial class SourceTemplates
 			.Where((_, i) => slots[i] == UnionSlot.Union && parameters[i].HasExplicitDefaultValue)
 			.Select(name => $"<paramref name=\"{name.TrimStart('@')}\" />")
 			.ToArray();
-		string nullArgument = optional.Length == 0
-			? "A <see langword=\"null\" /> or <see langword=\"default\" /> argument stands for the default value of the parameter type."
-			: optional.Length == slots.Count(s => s == UnionSlot.Union)
-				? "A <see langword=\"null\" /> or <see langword=\"default\" /> argument stands for the declared default value, as a left-out argument does."
-				: $"A <see langword=\"null\" /> or <see langword=\"default\" /> argument stands for the default value of the parameter type, and for the declared default value of {string.Join(", ", optional)}, as a left-out argument does.";
+		bool isEveryUnionSlotOptional = Enumerable.Range(0, slots.Length)
+			.All(i => slots[i] != UnionSlot.Union || parameters[i].HasExplicitDefaultValue);
+		string nullArgument;
+		if (optional.Length == 0)
+		{
+			nullArgument = "A <see langword=\"null\" /> or <see langword=\"default\" /> argument stands for the default value of the parameter type.";
+		}
+		else if (isEveryUnionSlotOptional)
+		{
+			nullArgument = "A <see langword=\"null\" /> or <see langword=\"default\" /> argument stands for the declared default value, as a left-out argument does.";
+		}
+		else
+		{
+			nullArgument = $"A <see langword=\"null\" /> or <see langword=\"default\" /> argument stands for the default value of the parameter type, and for the declared default value of {string.Join(", ", optional)}, as a left-out argument does.";
+		}
 		sb.AppendXmlRemarks($"{accepts}{omission}{nullArgument}");
 
 		void AddPart(List<string> target, UnionSlot slot, string format)

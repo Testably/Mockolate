@@ -116,7 +116,9 @@ public sealed partial class UnionSetupTests
 	public async Task Setup_WithDefaultForOptionalParameter_ShouldMatchTheDeclaredDefault()
 	{
 		IUnionService sut = IUnionService.CreateMock();
+#pragma warning disable Mockolate0017 // The test checks what a default literal for an optional parameter matches.
 		sut.Mock.Setup.WithDefault(default).Returns(3);
+#pragma warning restore Mockolate0017
 		sut.Mock.Setup.WithDefault(It.Is(0)).Returns(4);
 
 		int forZero = sut.WithDefault(0);
@@ -151,7 +153,9 @@ public sealed partial class UnionSetupTests
 		sut.WithDefault(0);
 
 		await That(sut.Mock.Verify.WithDefault()).Twice();
+#pragma warning disable Mockolate0017 // The test checks what a default literal for an optional parameter matches.
 		await That(sut.Mock.Verify.WithDefault(default)).Twice();
+#pragma warning restore Mockolate0017
 		await That(sut.Mock.Verify.WithDefault(It.Is(0))).Once();
 	}
 
