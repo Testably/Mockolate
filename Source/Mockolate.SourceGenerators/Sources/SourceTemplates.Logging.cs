@@ -973,7 +973,7 @@ internal static partial class SourceTemplates
 		          				{
 		          					ScopeSetup scopeCandidate => scopeCandidate.MatchesScope(invocation),
 		          					global::Mockolate.Setup.ReturnMethodSetup<global::System.IDisposable?, TState> typedSetup => typedSetup.Name == name && typedSetup.Matches(state),
-		          					global::Mockolate.Setup.VoidMethodSetup<object?> anyTypeCandidate => anyTypeCandidate.Name == anyTypeName && anyTypeCandidate.Matches(state),
+		          					global::Mockolate.Setup.VoidMethodSetup<object?> anyTypeCandidate => anyTypeCandidate.Name == anyTypeName && global::Mockolate.Internals.GenericMethodInvocations.MatchesParameterType(anyTypeCandidate, 0, typeof(TState), global::Mockolate.Internals.ParameterTypeDependency.TypeParameter) && anyTypeCandidate.Matches(state),
 		          					_ => false,
 		          				};
 

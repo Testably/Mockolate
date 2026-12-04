@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using Mockolate.Parameters;
@@ -18,9 +19,12 @@ namespace Mockolate.Internals;
 [System.Diagnostics.DebuggerNonUserCode]
 #endif
 [EditorBrowsable(EditorBrowsableState.Never)]
-public sealed class LiteralParameterMatch<T> : IParameter<T>, IParameterMatch<T>
+public sealed class LiteralParameterMatch<T> : IParameter<T>, IParameterMatch<T>, ITypedParameter
 {
 	private readonly T _value;
+
+	/// <inheritdoc cref="ITypedParameter.ParameterType" />
+	Type ITypedParameter.ParameterType => typeof(T);
 
 	/// <summary>
 	///     Initializes a new <see cref="LiteralParameterMatch{T}" /> for the expected <paramref name="value" />.

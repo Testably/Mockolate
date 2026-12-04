@@ -6,8 +6,9 @@ namespace Mockolate.Tests.GeneratorCoverage;
 
 /// <summary>
 ///     Generic methods of every arity, which <c>SetupGeneric</c> and <c>VerifyGeneric</c> offer for any type argument:
-///     a parameter that depends on a type argument is matched as <see langword="object" />, any other keeps its type, and
-///     constraints do not apply. Above four parameters the setups are generated, also the setup without a return value
+///     a parameter that depends on a type argument takes a matcher of any type, whose type selects the type arguments
+///     of the calls it matches, also of a parameter that only partly depends on a type argument, any other keeps its
+///     type, and constraints do not apply. Above four parameters the setups are generated, also the setup without a return value
 ///     for a method that returns one. Overloads whose counterparts would share a signature are offered once, but not those
 ///     that differ in a nullable value type, and calls of overloads with another number of type parameters are told
 ///     apart, as are overloads with as many type parameters and parameters, by the types of their parameters. Overloads
@@ -56,4 +57,7 @@ public interface IGenericMethodAnyTypeArgument
 	void Described<T>(Exception error);
 	void Listed<T>(T value);
 	void Listed<T>(IEnumerable<int> list);
+	void Enumerated<T>(IEnumerable<T> values);
+	void Maybe<T>(T? value);
+	void NullableOnly<T>(T? value) where T : struct;
 }

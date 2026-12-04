@@ -424,7 +424,7 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Setup.IGenericMethodSetup<object?> IMockGenericSetupForILogger.BeginScope(global::Mockolate.Parameters.IParameter? state)
 		{
-			var methodSetup = new global::Mockolate.Internals.GenericMethodSetup<object?>(this.MockRegistry, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", null, new global::Mockolate.CovariantParameterAdapter<object?>(state ?? global::Mockolate.Internals.Matchers.IsNull<object?>()));
+			var methodSetup = new global::Mockolate.Internals.GenericMethodSetup<object?>(this.MockRegistry, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", null, global::Mockolate.Internals.TypeArgumentParameterMatch.Create(state, global::Mockolate.Internals.ParameterTypeDependency.TypeParameter));
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.ILogger.MemberId_BeginScope_TState_, methodSetup);
 			return methodSetup;
 		}
@@ -432,7 +432,7 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Setup.IGenericMethodSetup<object?> IMockGenericSetupForILogger.BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state)
 		{
-			var methodSetup = new global::Mockolate.Internals.GenericMethodSetup<object?>(this.MockRegistry, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", null, new global::Mockolate.CovariantParameterAdapter<object?>((global::Mockolate.Parameters.IParameter?)state ?? global::Mockolate.Internals.Matchers.IsNull<object?>()));
+			var methodSetup = new global::Mockolate.Internals.GenericMethodSetup<object?>(this.MockRegistry, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", null, global::Mockolate.Internals.TypeArgumentParameterMatch.Create<TState>(state, global::Mockolate.Internals.ParameterTypeDependency.TypeParameter));
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.ILogger.MemberId_BeginScope_TState_, methodSetup);
 			return methodSetup;
 		}
@@ -448,14 +448,14 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForILogger> IMockGenericVerifyForILogger.BeginScope(global::Mockolate.Parameters.IParameter? state)
 		{
-			global::Mockolate.Parameters.IParameterMatch<object?> match1 = new global::Mockolate.CovariantParameterAdapter<object?>(state ?? global::Mockolate.Internals.Matchers.IsNull<object?>());
+			global::Mockolate.Parameters.IParameterMatch<object?> match1 = global::Mockolate.Internals.TypeArgumentParameterMatch.Create(state, global::Mockolate.Internals.ParameterTypeDependency.TypeParameter);
 			return this.MockRegistry.VerifyGenericMethod<IMockVerifyForILogger>(this, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", 1, null, invocation => global::Mockolate.Internals.GenericMethodInvocations.Matches(match1, invocation, 0), () => $"BeginScope<TState>({(global::Mockolate.Internals.ValueFormatter.Format((object?)state))})");
 		}
 
 		/// <inheritdoc />
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForILogger> IMockGenericVerifyForILogger.BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state)
 		{
-			global::Mockolate.Parameters.IParameterMatch<object?> match1 = new global::Mockolate.CovariantParameterAdapter<object?>((global::Mockolate.Parameters.IParameter?)state ?? global::Mockolate.Internals.Matchers.IsNull<object?>());
+			global::Mockolate.Parameters.IParameterMatch<object?> match1 = global::Mockolate.Internals.TypeArgumentParameterMatch.Create<TState>(state, global::Mockolate.Internals.ParameterTypeDependency.TypeParameter);
 			return this.MockRegistry.VerifyGenericMethod<IMockVerifyForILogger>(this, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", 1, null, invocation => global::Mockolate.Internals.GenericMethodInvocations.Matches(match1, invocation, 0), () => $"BeginScope<TState>({(global::Mockolate.Internals.ValueFormatter.Format((object?)state))})");
 		}
 
@@ -580,14 +580,14 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForILogger> IMockGenericVerifyForILogger.BeginScope(global::Mockolate.Parameters.IParameter? state)
 		{
-			global::Mockolate.Parameters.IParameterMatch<object?> match1 = new global::Mockolate.CovariantParameterAdapter<object?>(state ?? global::Mockolate.Internals.Matchers.IsNull<object?>());
+			global::Mockolate.Parameters.IParameterMatch<object?> match1 = global::Mockolate.Internals.TypeArgumentParameterMatch.Create(state, global::Mockolate.Internals.ParameterTypeDependency.TypeParameter);
 			return this.MockRegistry.VerifyGenericMethod<IMockVerifyForILogger>(this, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", 1, null, invocation => global::Mockolate.Internals.GenericMethodInvocations.Matches(match1, invocation, 0), () => $"BeginScope<TState>({(global::Mockolate.Internals.ValueFormatter.Format((object?)state))})");
 		}
 
 		/// <inheritdoc />
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForILogger> IMockGenericVerifyForILogger.BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state)
 		{
-			global::Mockolate.Parameters.IParameterMatch<object?> match1 = new global::Mockolate.CovariantParameterAdapter<object?>((global::Mockolate.Parameters.IParameter?)state ?? global::Mockolate.Internals.Matchers.IsNull<object?>());
+			global::Mockolate.Parameters.IParameterMatch<object?> match1 = global::Mockolate.Internals.TypeArgumentParameterMatch.Create<TState>(state, global::Mockolate.Internals.ParameterTypeDependency.TypeParameter);
 			return this.MockRegistry.VerifyGenericMethod<IMockVerifyForILogger>(this, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", 1, null, invocation => global::Mockolate.Internals.GenericMethodInvocations.Matches(match1, invocation, 0), () => $"BeginScope<TState>({(global::Mockolate.Internals.ValueFormatter.Format((object?)state))})");
 		}
 
@@ -753,7 +753,7 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Setup.IGenericMethodSetup<object?> IMockGenericSetupForILogger.BeginScope(global::Mockolate.Parameters.IParameter? state)
 		{
-			var methodSetup = new global::Mockolate.Internals.GenericMethodSetup<object?>(this.MockRegistry, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", null, new global::Mockolate.CovariantParameterAdapter<object?>(state ?? global::Mockolate.Internals.Matchers.IsNull<object?>()));
+			var methodSetup = new global::Mockolate.Internals.GenericMethodSetup<object?>(this.MockRegistry, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", null, global::Mockolate.Internals.TypeArgumentParameterMatch.Create(state, global::Mockolate.Internals.ParameterTypeDependency.TypeParameter));
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.ILogger.MemberId_BeginScope_TState_, this._scenarioName, methodSetup);
 			return methodSetup;
 		}
@@ -761,7 +761,7 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Setup.IGenericMethodSetup<object?> IMockGenericSetupForILogger.BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state)
 		{
-			var methodSetup = new global::Mockolate.Internals.GenericMethodSetup<object?>(this.MockRegistry, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", null, new global::Mockolate.CovariantParameterAdapter<object?>((global::Mockolate.Parameters.IParameter?)state ?? global::Mockolate.Internals.Matchers.IsNull<object?>()));
+			var methodSetup = new global::Mockolate.Internals.GenericMethodSetup<object?>(this.MockRegistry, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", null, global::Mockolate.Internals.TypeArgumentParameterMatch.Create<TState>(state, global::Mockolate.Internals.ParameterTypeDependency.TypeParameter));
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.ILogger.MemberId_BeginScope_TState_, this._scenarioName, methodSetup);
 			return methodSetup;
 		}
@@ -2823,7 +2823,7 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Setup.IGenericMethodSetup<object?> IMockGenericSetupForILogger_Program.BeginScope(global::Mockolate.Parameters.IParameter? state)
 		{
-			var methodSetup = new global::Mockolate.Internals.GenericMethodSetup<object?>(this.MockRegistry, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", null, new global::Mockolate.CovariantParameterAdapter<object?>(state ?? global::Mockolate.Internals.Matchers.IsNull<object?>()));
+			var methodSetup = new global::Mockolate.Internals.GenericMethodSetup<object?>(this.MockRegistry, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", null, global::Mockolate.Internals.TypeArgumentParameterMatch.Create(state, global::Mockolate.Internals.ParameterTypeDependency.TypeParameter));
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.ILogger_Program.MemberId_BeginScope_TState_, methodSetup);
 			return methodSetup;
 		}
@@ -2831,7 +2831,7 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Setup.IGenericMethodSetup<object?> IMockGenericSetupForILogger_Program.BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state)
 		{
-			var methodSetup = new global::Mockolate.Internals.GenericMethodSetup<object?>(this.MockRegistry, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", null, new global::Mockolate.CovariantParameterAdapter<object?>((global::Mockolate.Parameters.IParameter?)state ?? global::Mockolate.Internals.Matchers.IsNull<object?>()));
+			var methodSetup = new global::Mockolate.Internals.GenericMethodSetup<object?>(this.MockRegistry, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", null, global::Mockolate.Internals.TypeArgumentParameterMatch.Create<TState>(state, global::Mockolate.Internals.ParameterTypeDependency.TypeParameter));
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.ILogger_Program.MemberId_BeginScope_TState_, methodSetup);
 			return methodSetup;
 		}
@@ -2847,14 +2847,14 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForILogger_Program> IMockGenericVerifyForILogger_Program.BeginScope(global::Mockolate.Parameters.IParameter? state)
 		{
-			global::Mockolate.Parameters.IParameterMatch<object?> match1 = new global::Mockolate.CovariantParameterAdapter<object?>(state ?? global::Mockolate.Internals.Matchers.IsNull<object?>());
+			global::Mockolate.Parameters.IParameterMatch<object?> match1 = global::Mockolate.Internals.TypeArgumentParameterMatch.Create(state, global::Mockolate.Internals.ParameterTypeDependency.TypeParameter);
 			return this.MockRegistry.VerifyGenericMethod<IMockVerifyForILogger_Program>(this, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", 1, null, invocation => global::Mockolate.Internals.GenericMethodInvocations.Matches(match1, invocation, 0), () => $"BeginScope<TState>({(global::Mockolate.Internals.ValueFormatter.Format((object?)state))})");
 		}
 
 		/// <inheritdoc />
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForILogger_Program> IMockGenericVerifyForILogger_Program.BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state)
 		{
-			global::Mockolate.Parameters.IParameterMatch<object?> match1 = new global::Mockolate.CovariantParameterAdapter<object?>((global::Mockolate.Parameters.IParameter?)state ?? global::Mockolate.Internals.Matchers.IsNull<object?>());
+			global::Mockolate.Parameters.IParameterMatch<object?> match1 = global::Mockolate.Internals.TypeArgumentParameterMatch.Create<TState>(state, global::Mockolate.Internals.ParameterTypeDependency.TypeParameter);
 			return this.MockRegistry.VerifyGenericMethod<IMockVerifyForILogger_Program>(this, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", 1, null, invocation => global::Mockolate.Internals.GenericMethodInvocations.Matches(match1, invocation, 0), () => $"BeginScope<TState>({(global::Mockolate.Internals.ValueFormatter.Format((object?)state))})");
 		}
 
@@ -2979,14 +2979,14 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForILogger_Program> IMockGenericVerifyForILogger_Program.BeginScope(global::Mockolate.Parameters.IParameter? state)
 		{
-			global::Mockolate.Parameters.IParameterMatch<object?> match1 = new global::Mockolate.CovariantParameterAdapter<object?>(state ?? global::Mockolate.Internals.Matchers.IsNull<object?>());
+			global::Mockolate.Parameters.IParameterMatch<object?> match1 = global::Mockolate.Internals.TypeArgumentParameterMatch.Create(state, global::Mockolate.Internals.ParameterTypeDependency.TypeParameter);
 			return this.MockRegistry.VerifyGenericMethod<IMockVerifyForILogger_Program>(this, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", 1, null, invocation => global::Mockolate.Internals.GenericMethodInvocations.Matches(match1, invocation, 0), () => $"BeginScope<TState>({(global::Mockolate.Internals.ValueFormatter.Format((object?)state))})");
 		}
 
 		/// <inheritdoc />
 		global::Mockolate.Verify.VerificationResult<IMockVerifyForILogger_Program> IMockGenericVerifyForILogger_Program.BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state)
 		{
-			global::Mockolate.Parameters.IParameterMatch<object?> match1 = new global::Mockolate.CovariantParameterAdapter<object?>((global::Mockolate.Parameters.IParameter?)state ?? global::Mockolate.Internals.Matchers.IsNull<object?>());
+			global::Mockolate.Parameters.IParameterMatch<object?> match1 = global::Mockolate.Internals.TypeArgumentParameterMatch.Create<TState>(state, global::Mockolate.Internals.ParameterTypeDependency.TypeParameter);
 			return this.MockRegistry.VerifyGenericMethod<IMockVerifyForILogger_Program>(this, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", 1, null, invocation => global::Mockolate.Internals.GenericMethodInvocations.Matches(match1, invocation, 0), () => $"BeginScope<TState>({(global::Mockolate.Internals.ValueFormatter.Format((object?)state))})");
 		}
 
@@ -3152,7 +3152,7 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Setup.IGenericMethodSetup<object?> IMockGenericSetupForILogger_Program.BeginScope(global::Mockolate.Parameters.IParameter? state)
 		{
-			var methodSetup = new global::Mockolate.Internals.GenericMethodSetup<object?>(this.MockRegistry, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", null, new global::Mockolate.CovariantParameterAdapter<object?>(state ?? global::Mockolate.Internals.Matchers.IsNull<object?>()));
+			var methodSetup = new global::Mockolate.Internals.GenericMethodSetup<object?>(this.MockRegistry, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", null, global::Mockolate.Internals.TypeArgumentParameterMatch.Create(state, global::Mockolate.Internals.ParameterTypeDependency.TypeParameter));
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.ILogger_Program.MemberId_BeginScope_TState_, this._scenarioName, methodSetup);
 			return methodSetup;
 		}
@@ -3160,7 +3160,7 @@ internal static partial class Mock
 		/// <inheritdoc />
 		global::Mockolate.Setup.IGenericMethodSetup<object?> IMockGenericSetupForILogger_Program.BeginScope<TState>(global::Mockolate.Parameters.IParameter<TState>? state)
 		{
-			var methodSetup = new global::Mockolate.Internals.GenericMethodSetup<object?>(this.MockRegistry, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", null, new global::Mockolate.CovariantParameterAdapter<object?>((global::Mockolate.Parameters.IParameter?)state ?? global::Mockolate.Internals.Matchers.IsNull<object?>()));
+			var methodSetup = new global::Mockolate.Internals.GenericMethodSetup<object?>(this.MockRegistry, "global::Microsoft.Extensions.Logging.ILogger.BeginScope<>", null, global::Mockolate.Internals.TypeArgumentParameterMatch.Create<TState>(state, global::Mockolate.Internals.ParameterTypeDependency.TypeParameter));
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.ILogger_Program.MemberId_BeginScope_TState_, this._scenarioName, methodSetup);
 			return methodSetup;
 		}
