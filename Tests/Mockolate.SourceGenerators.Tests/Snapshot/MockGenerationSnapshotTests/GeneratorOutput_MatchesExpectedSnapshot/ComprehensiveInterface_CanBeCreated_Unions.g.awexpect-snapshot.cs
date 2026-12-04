@@ -4630,7 +4630,7 @@ internal static partial class Mock
 		#region IMockGenericSetupForIComprehensiveInterface
 
 		/// <inheritdoc />
-		global::Mockolate.Setup.IVoidMethodSetup IMockGenericSetupForIComprehensiveInterface.G1()
+		global::Mockolate.Setup.IGenericMethodSetup IMockGenericSetupForIComprehensiveInterface.G1()
 		{
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup.WithParameterCollectionForAnyTypeArguments(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G1<>");
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G1_T_, methodSetup);
@@ -4638,7 +4638,7 @@ internal static partial class Mock
 		}
 
 		/// <inheritdoc />
-		global::Mockolate.Setup.IVoidMethodSetup IMockGenericSetupForIComprehensiveInterface.G2()
+		global::Mockolate.Setup.IGenericMethodSetup IMockGenericSetupForIComprehensiveInterface.G2()
 		{
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup.WithParameterCollectionForAnyTypeArguments(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G2<>");
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G2_T_, methodSetup);
@@ -4646,7 +4646,7 @@ internal static partial class Mock
 		}
 
 		/// <inheritdoc />
-		global::Mockolate.Setup.IVoidMethodSetup IMockGenericSetupForIComprehensiveInterface.G3()
+		global::Mockolate.Setup.IGenericMethodSetup IMockGenericSetupForIComprehensiveInterface.G3()
 		{
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup.WithParameterCollectionForAnyTypeArguments(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G3<>");
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G3_T_, methodSetup);
@@ -4654,7 +4654,7 @@ internal static partial class Mock
 		}
 
 		/// <inheritdoc />
-		global::Mockolate.Setup.IVoidMethodSetup IMockGenericSetupForIComprehensiveInterface.G4()
+		global::Mockolate.Setup.IGenericMethodSetup IMockGenericSetupForIComprehensiveInterface.G4()
 		{
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup.WithParameterCollectionForAnyTypeArguments(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G4<>");
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G4_T_, methodSetup);
@@ -4662,7 +4662,7 @@ internal static partial class Mock
 		}
 
 		/// <inheritdoc />
-		global::Mockolate.Setup.IVoidMethodSetup IMockGenericSetupForIComprehensiveInterface.G5()
+		global::Mockolate.Setup.IGenericMethodSetup IMockGenericSetupForIComprehensiveInterface.G5()
 		{
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup.WithParameterCollectionForAnyTypeArguments(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G5<>");
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G5_T_, methodSetup);
@@ -4670,7 +4670,7 @@ internal static partial class Mock
 		}
 
 		/// <inheritdoc />
-		global::Mockolate.Setup.IVoidMethodSetup IMockGenericSetupForIComprehensiveInterface.G6()
+		global::Mockolate.Setup.IGenericMethodSetup IMockGenericSetupForIComprehensiveInterface.G6()
 		{
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup.WithParameterCollectionForAnyTypeArguments(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G6<>");
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G6_T_, methodSetup);
@@ -4678,7 +4678,7 @@ internal static partial class Mock
 		}
 
 		/// <inheritdoc />
-		global::Mockolate.Setup.IVoidMethodSetup IMockGenericSetupForIComprehensiveInterface.G7()
+		global::Mockolate.Setup.IGenericMethodSetup IMockGenericSetupForIComprehensiveInterface.G7()
 		{
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup.WithParameterCollectionForAnyTypeArguments(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G7<>");
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G7_T_, methodSetup);
@@ -6640,7 +6640,7 @@ internal static partial class Mock
 		#region IMockGenericSetupForIComprehensiveInterface
 
 		/// <inheritdoc />
-		global::Mockolate.Setup.IVoidMethodSetup IMockGenericSetupForIComprehensiveInterface.G1()
+		global::Mockolate.Setup.IGenericMethodSetup IMockGenericSetupForIComprehensiveInterface.G1()
 		{
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup.WithParameterCollectionForAnyTypeArguments(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G1<>");
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G1_T_, this._scenarioName, methodSetup);
@@ -6648,7 +6648,7 @@ internal static partial class Mock
 		}
 
 		/// <inheritdoc />
-		global::Mockolate.Setup.IVoidMethodSetup IMockGenericSetupForIComprehensiveInterface.G2()
+		global::Mockolate.Setup.IGenericMethodSetup IMockGenericSetupForIComprehensiveInterface.G2()
 		{
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup.WithParameterCollectionForAnyTypeArguments(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G2<>");
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G2_T_, this._scenarioName, methodSetup);
@@ -6656,7 +6656,7 @@ internal static partial class Mock
 		}
 
 		/// <inheritdoc />
-		global::Mockolate.Setup.IVoidMethodSetup IMockGenericSetupForIComprehensiveInterface.G3()
+		global::Mockolate.Setup.IGenericMethodSetup IMockGenericSetupForIComprehensiveInterface.G3()
 		{
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup.WithParameterCollectionForAnyTypeArguments(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G3<>");
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G3_T_, this._scenarioName, methodSetup);
@@ -6664,7 +6664,7 @@ internal static partial class Mock
 		}
 
 		/// <inheritdoc />
-		global::Mockolate.Setup.IVoidMethodSetup IMockGenericSetupForIComprehensiveInterface.G4()
+		global::Mockolate.Setup.IGenericMethodSetup IMockGenericSetupForIComprehensiveInterface.G4()
 		{
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup.WithParameterCollectionForAnyTypeArguments(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G4<>");
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G4_T_, this._scenarioName, methodSetup);
@@ -6672,7 +6672,7 @@ internal static partial class Mock
 		}
 
 		/// <inheritdoc />
-		global::Mockolate.Setup.IVoidMethodSetup IMockGenericSetupForIComprehensiveInterface.G5()
+		global::Mockolate.Setup.IGenericMethodSetup IMockGenericSetupForIComprehensiveInterface.G5()
 		{
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup.WithParameterCollectionForAnyTypeArguments(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G5<>");
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G5_T_, this._scenarioName, methodSetup);
@@ -6680,7 +6680,7 @@ internal static partial class Mock
 		}
 
 		/// <inheritdoc />
-		global::Mockolate.Setup.IVoidMethodSetup IMockGenericSetupForIComprehensiveInterface.G6()
+		global::Mockolate.Setup.IGenericMethodSetup IMockGenericSetupForIComprehensiveInterface.G6()
 		{
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup.WithParameterCollectionForAnyTypeArguments(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G6<>");
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G6_T_, this._scenarioName, methodSetup);
@@ -6688,7 +6688,7 @@ internal static partial class Mock
 		}
 
 		/// <inheritdoc />
-		global::Mockolate.Setup.IVoidMethodSetup IMockGenericSetupForIComprehensiveInterface.G7()
+		global::Mockolate.Setup.IGenericMethodSetup IMockGenericSetupForIComprehensiveInterface.G7()
 		{
 			var methodSetup = new global::Mockolate.Setup.VoidMethodSetup.WithParameterCollectionForAnyTypeArguments(this.MockRegistry, "global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G7<>");
 			this.MockRegistry.SetupMethod(global::Mockolate.Mock.IComprehensiveInterface.MemberId_G7_T_, this._scenarioName, methodSetup);
@@ -8255,37 +8255,37 @@ internal static partial class Mock
 		/// <summary>
 		///     Setup for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G1{T}()">G1&lt;T&gt;()</see> for any type argument.
 		/// </summary>
-		global::Mockolate.Setup.IVoidMethodSetup G1();
+		global::Mockolate.Setup.IGenericMethodSetup G1();
 
 		/// <summary>
 		///     Setup for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G2{T}()">G2&lt;T&gt;()</see> for any type argument.
 		/// </summary>
-		global::Mockolate.Setup.IVoidMethodSetup G2();
+		global::Mockolate.Setup.IGenericMethodSetup G2();
 
 		/// <summary>
 		///     Setup for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G3{T}()">G3&lt;T&gt;()</see> for any type argument.
 		/// </summary>
-		global::Mockolate.Setup.IVoidMethodSetup G3();
+		global::Mockolate.Setup.IGenericMethodSetup G3();
 
 		/// <summary>
 		///     Setup for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G4{T}()">G4&lt;T&gt;()</see> for any type argument.
 		/// </summary>
-		global::Mockolate.Setup.IVoidMethodSetup G4();
+		global::Mockolate.Setup.IGenericMethodSetup G4();
 
 		/// <summary>
 		///     Setup for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G5{T}()">G5&lt;T&gt;()</see> for any type argument.
 		/// </summary>
-		global::Mockolate.Setup.IVoidMethodSetup G5();
+		global::Mockolate.Setup.IGenericMethodSetup G5();
 
 		/// <summary>
 		///     Setup for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G6{T}()">G6&lt;T&gt;()</see> for any type argument.
 		/// </summary>
-		global::Mockolate.Setup.IVoidMethodSetup G6();
+		global::Mockolate.Setup.IGenericMethodSetup G6();
 
 		/// <summary>
 		///     Setup for the method <see cref="global::Mockolate.Tests.GeneratorCoverage.IComprehensiveInterface.G7{T}()">G7&lt;T&gt;()</see> for any type argument.
 		/// </summary>
-		global::Mockolate.Setup.IVoidMethodSetup G7();
+		global::Mockolate.Setup.IGenericMethodSetup G7();
 
 	}
 	/// <summary>

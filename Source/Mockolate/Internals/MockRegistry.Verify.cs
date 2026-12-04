@@ -180,7 +180,7 @@ public partial class MockRegistry
 			throw new MockException("The setup is not verifiable.");
 		}
 
-		if (methodSetup is IGenericMethodSetup)
+		if (methodSetup is IMethodSetupForAnyTypeArguments)
 		{
 			return new VerificationResult<T>(subject, Interactions, Predicate, InvokedMethodSetupExpectation(methodSetup));
 		}

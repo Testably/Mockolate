@@ -230,8 +230,8 @@ internal static partial class SourceTemplates
 
 	private static string GetGenericSetupInterface(string[] parameterTypes)
 		=> parameterTypes.Length == 0
-			? "global::Mockolate.Setup.IVoidMethodSetup"
-			: $"global::Mockolate.Setup.IVoidMethodSetupWithCallback<{string.Join(", ", parameterTypes)}>";
+			? "global::Mockolate.Setup.IGenericMethodSetup"
+			: $"global::Mockolate.Setup.IGenericMethodSetup<{string.Join(", ", parameterTypes)}>";
 
 	private static (string Type, string MatchArgs)? GetGenericDispatch(Method method)
 	{

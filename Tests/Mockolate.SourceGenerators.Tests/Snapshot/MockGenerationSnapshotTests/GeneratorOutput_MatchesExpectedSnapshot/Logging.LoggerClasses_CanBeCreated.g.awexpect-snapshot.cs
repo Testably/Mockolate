@@ -1412,7 +1412,7 @@ namespace Mockolate
 			}
 		}
 
-		private sealed class LogSetup : global::Mockolate.Setup.VoidMethodSetup<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, string, global::System.Exception?>.WithParameterCollection, global::Mockolate.Internals.IGenericMethodSetup, global::Mockolate.Setup.ILogSetup
+		private sealed class LogSetup : global::Mockolate.Setup.VoidMethodSetup<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, string, global::System.Exception?>.WithParameterCollection, global::Mockolate.Internals.IMethodSetupForAnyTypeArguments, global::Mockolate.Setup.ILogSetup
 		{
 			private readonly LogFilter _filter;
 
@@ -1527,7 +1527,7 @@ namespace Mockolate
 				=> interaction is global::Mockolate.Interactions.ILogInvocation log && _filter.Matches(log);
 		}
 
-		private sealed class ScopeSetup : global::Mockolate.Setup.ReturnMethodSetup<global::System.IDisposable?, string>.WithParameterCollection, global::Mockolate.Internals.IGenericMethodSetup, global::Mockolate.Setup.IScopeSetup
+		private sealed class ScopeSetup : global::Mockolate.Setup.ReturnMethodSetup<global::System.IDisposable?, string>.WithParameterCollection, global::Mockolate.Internals.IMethodSetupForAnyTypeArguments, global::Mockolate.Setup.IScopeSetup
 		{
 			private readonly ScopeFilter _filter;
 

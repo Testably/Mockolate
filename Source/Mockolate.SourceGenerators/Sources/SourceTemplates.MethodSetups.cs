@@ -90,6 +90,34 @@ internal static partial class SourceTemplates
 			            				=> setup.Only(1);
 			            		}
 			            """)).AppendLine();
+			if (item.Item2)
+			{
+				sb.Append(FormattableString.Invariant($$"""
+				            		/// <summary>
+				            		///     Extensions for the callback setup of a generic method with {{item.Item1}} parameters for any type argument.
+				            		/// </summary>
+				            		extension<{{genericParameters}}>(global::Mockolate.Setup.IGenericMethodSetupCallbackWhenBuilder<{{genericParameters}}> setup)
+				            		{
+				            			/// <summary>
+				            			///     Executes the callback only once.
+				            			/// </summary>
+				            			public global::Mockolate.Setup.IGenericMethodSetup<{{genericParameters}}> OnlyOnce()
+				            				=> setup.Only(1);
+				            		}
+
+				            		/// <summary>
+				            		///     Extensions for the setup of a generic method with {{item.Item1}} parameters for any type argument.
+				            		/// </summary>
+				            		extension<{{genericParameters}}>(global::Mockolate.Setup.IGenericMethodSetupReturnWhenBuilder<{{genericParameters}}> setup)
+				            		{
+				            			/// <summary>
+				            			///     Throws only once.
+				            			/// </summary>
+				            			public global::Mockolate.Setup.IGenericMethodSetup<{{genericParameters}}> OnlyOnce()
+				            				=> setup.Only(1);
+				            		}
+				            """)).AppendLine();
+			}
 		}
 
 		sb.Append("""
@@ -384,6 +412,9 @@ internal static partial class SourceTemplates
 		sb.AppendXmlSummary("Replaces the explicit parameter matcher with <see cref=\"Match.AnyParameters()\" />.");
 		sb.Append("\t\tglobal::Mockolate.Setup.IVoidMethodSetup<").Append(typeParams).Append("> AnyParameters();").AppendLine();
 		sb.Append("\t}").AppendLine();
+		sb.AppendLine();
+
+		AppendGenericMethodSetupInterfaces(sb, numberOfParameters);
 		sb.AppendLine();
 
 		sb.AppendXmlSummary(
@@ -860,7 +891,9 @@ internal static partial class SourceTemplates
 			sb.Append("\t\t/// <summary>Setup for a generic method with ").Append(numberOfParameters)
 				.Append(" parameters, for any type argument, ").Append(matching).Append(".</summary>").AppendLine();
 			sb.Append("\t\tinternal class ").Append(className).Append(" : ").Append(baseClassName)
-				.Append(", global::Mockolate.Internals.IGenericMethodSetup").AppendLine();
+				.Append(", global::Mockolate.Internals.IMethodSetupForAnyTypeArguments,").AppendLine();
+			sb.Append("\t\t\tglobal::Mockolate.Setup.IGenericMethodSetupCallbackBuilder<").Append(typeParams)
+				.Append(">, global::Mockolate.Setup.IGenericMethodSetupReturnBuilder<").Append(typeParams).Append('>').AppendLine();
 			sb.Append("\t\t{").AppendLine();
 			sb.Append("\t\t\tprivate readonly global::System.Func<global::Mockolate.Internals.IMethodInvocationParameters, bool>? _isCallOf;").AppendLine();
 			sb.AppendLine();
@@ -887,6 +920,8 @@ internal static partial class SourceTemplates
 			sb.Append(" &&").AppendLine();
 			sb.Append("\t\t\t\t   Matches(").Append(string.Join(", ", Enumerable.Range(1, numberOfParameters).Select(i => FormattableString.Invariant($"p{i}Value"))))
 				.Append(");").AppendLine();
+			sb.AppendLine();
+			AppendGenericMethodSetupImplementation(sb, numberOfParameters);
 			sb.Append("\t\t}").AppendLine();
 			sb.AppendLine();
 		}
