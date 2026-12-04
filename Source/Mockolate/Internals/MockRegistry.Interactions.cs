@@ -396,6 +396,64 @@ public partial class MockRegistry
 		return false;
 	}
 
+	/// <summary>
+	///     Enumerates the method setups of type <typeparamref name="T" /> named <paramref name="methodName" /> or
+	///     <paramref name="alternativeMethodName" /> in the active scenario, newest first, or returns
+	///     <see langword="null" /> when no scenario with setups is active.
+	/// </summary>
+	/// <remarks>
+	///     Together with <see cref="GetDefaultMethodSetups{T}(int, string, string?)" />, it enumerates the setups of
+	///     <see cref="GetMethodSetups{T}(int, string, string?)" /> while a scenario is active, but lets the caller tell
+	///     the scopes apart, e.g. to prefer a setup for a specific type argument over one for any type argument only
+	///     within one scope.
+	/// </remarks>
+	/// <typeparam name="T">The concrete <see cref="MethodSetup" /> subtype to return.</typeparam>
+	/// <param name="methodName">The simple method name.</param>
+	/// <param name="alternativeMethodName">The other accepted method name.</param>
+	/// <returns>A lazy stream of the scenario-scoped setups, or <see langword="null" />.</returns>
+	public IEnumerable<T>? GetScenarioMethodSetups<T>(string methodName, string? alternativeMethodName)
+		where T : MethodSetup
+		=> !string.IsNullOrEmpty(Scenario) && _setups is { } setups &&
+		   setups.TryGetScenario(Scenario, out MockScenarioSetup? scopedBucket)
+			? scopedBucket.Methods.EnumerateByName<T>(methodName, alternativeMethodName)
+			: null;
+
+	/// <summary>
+	///     Enumerates the default-scope method setups of type <typeparamref name="T" /> named
+	///     <paramref name="methodName" /> or <paramref name="alternativeMethodName" />, in the order in which
+	///     <see cref="GetMethodSetups{T}(int, string, string?)" /> enumerates them after the setups of an active scenario.
+	/// </summary>
+	/// <typeparam name="T">The concrete <see cref="MethodSetup" /> subtype to return.</typeparam>
+	/// <param name="memberId">The generator-emitted member id of the called method.</param>
+	/// <param name="methodName">The simple method name.</param>
+	/// <param name="alternativeMethodName">The other accepted method name.</param>
+	/// <returns>A lazy stream of the default-scope setups.</returns>
+	public IEnumerable<T> GetDefaultMethodSetups<T>(int memberId, string methodName, string? alternativeMethodName)
+		where T : MethodSetup
+	{
+		MethodSetup[]?[]? snapshot = Volatile.Read(ref _setupsByMemberId);
+		if (snapshot is not null)
+		{
+			foreach (T setup in EnumerateBucketByName<T>(methodName, alternativeMethodName, snapshot, memberId))
+			{
+				yield return setup;
+			}
+
+			foreach (T setup in EnumerateSnapshotByName<T>(methodName, alternativeMethodName, snapshot, memberId))
+			{
+				yield return setup;
+			}
+		}
+
+		if (_setups is { } setups)
+		{
+			foreach (T setup in setups.Methods.EnumerateByName<T>(methodName, alternativeMethodName))
+			{
+				yield return setup;
+			}
+		}
+	}
+
 	private IEnumerable<T> EnumerateScopedAndGlobalMethodSetups<T>(int memberId, string methodName,
 		string? alternativeMethodName, MockScenarioSetup scopedBucket) where T : MethodSetup
 	{

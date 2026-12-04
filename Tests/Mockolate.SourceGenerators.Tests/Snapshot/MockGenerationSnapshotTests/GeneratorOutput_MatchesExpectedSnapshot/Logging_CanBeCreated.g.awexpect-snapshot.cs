@@ -790,7 +790,7 @@ internal static partial class Mock
 		///     Configures how generic methods of the mock of <see cref="global::Microsoft.Extensions.Logging.ILogger">ILogger</see> respond when invoked with any type argument.
 		/// </summary>
 		/// <remarks>
-		///     Parameters whose type depends on a type argument are matched as <see langword="object" /> against the runtime value. A setup of a specific type argument and a setup for any type argument both apply; the most recently defined matching one wins.
+		///     Parameters whose type depends on a type argument are matched as <see langword="object" /> against the runtime value. A matching setup of a specific type argument wins over a setup for any type argument, whichever was defined first.
 		/// </remarks>
 		IMockGenericSetupForILogger SetupGeneric { get; }
 
@@ -3173,7 +3173,7 @@ internal static partial class Mock
 		///     Configures how generic methods of the mock of <see cref="global::Microsoft.Extensions.Logging.ILogger{TCategoryName}">ILogger&lt;Program&gt;</see> respond when invoked with any type argument.
 		/// </summary>
 		/// <remarks>
-		///     Parameters whose type depends on a type argument are matched as <see langword="object" /> against the runtime value. A setup of a specific type argument and a setup for any type argument both apply; the most recently defined matching one wins.
+		///     Parameters whose type depends on a type argument are matched as <see langword="object" /> against the runtime value. A matching setup of a specific type argument wins over a setup for any type argument, whichever was defined first.
 		/// </remarks>
 		IMockGenericSetupForILogger_Program SetupGeneric { get; }
 

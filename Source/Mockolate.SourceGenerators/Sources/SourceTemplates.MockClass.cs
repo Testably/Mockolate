@@ -525,7 +525,7 @@ hasProtectedEvents: false /* interfaces have no protected events */,
 		if (hasGenericMethods)
 		{
 			sb.AppendXmlSummary($"Configures how generic methods of the mock of {classReference} respond when invoked with any type argument.");
-			sb.AppendXmlRemarks(["Parameters whose type depends on a type argument are matched as <see langword=\"object\" /> against the runtime value. A setup of a specific type argument and a setup for any type argument both apply; the most recently defined matching one wins.",]);
+			sb.AppendXmlRemarks(["Parameters whose type depends on a type argument are matched as <see langword=\"object\" /> against the runtime value. A matching setup of a specific type argument wins over a setup for any type argument, whichever was defined first.",]);
 			sb.Append("\t\tIMockGenericSetupFor").Append(name).Append(" SetupGeneric { get; }").AppendLine();
 			sb.AppendLine();
 		}
