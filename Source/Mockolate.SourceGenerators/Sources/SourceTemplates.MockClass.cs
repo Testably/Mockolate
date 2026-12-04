@@ -3590,7 +3590,9 @@ internal static partial class SourceTemplates
 		while (nameScope.HasReservedName(prefix + candidate) ||
 		       nameScope.AllMethods().Any(m
 			       => string.Equals(m.NameWithoutTypeParameters, prefix + candidate, StringComparison.Ordinal)) ||
-		       (index > 0 && memberIds.HasIdentifier("MemberId_" + candidate)))
+		       (index > 0 && memberIds.HasIdentifier("MemberId_" + candidate)) ||
+		       // Overloads that share a member id would otherwise get the same storage.
+		       !memberIds.TryReserveName(prefix + candidate))
 		{
 			candidate = FormattableString.Invariant($"{identifier}_{++index}");
 		}
@@ -4976,7 +4978,7 @@ internal static partial class SourceTemplates
 
 		bool MethodPredicate(Method method)
 		{
-			return method.ExplicitImplementation is null && method.MemberType == memberType;
+			return method.ExplicitImplementation is null && !method.SharesSurfaceOfOverload && method.MemberType == memberType;
 		}
 
 		List<IGrouping<string, Method>> methodGroups =
@@ -5506,7 +5508,7 @@ internal static partial class SourceTemplates
 
 		bool MethodPredicate(Method method)
 		{
-			return method.ExplicitImplementation is null && method.MemberType == memberType;
+			return method.ExplicitImplementation is null && !method.SharesSurfaceOfOverload && method.MemberType == memberType;
 		}
 
 		List<IGrouping<string, Method>> methodGroups =
@@ -7034,7 +7036,7 @@ internal static partial class SourceTemplates
 
 		bool MethodPredicate(Method method)
 		{
-			return method.ExplicitImplementation is null && method.MemberType == memberType;
+			return method.ExplicitImplementation is null && !method.SharesSurfaceOfOverload && method.MemberType == memberType;
 		}
 
 		List<IGrouping<string, Method>> methodGroups =
@@ -7362,7 +7364,7 @@ internal static partial class SourceTemplates
 
 		bool MethodPredicate(Method method)
 		{
-			return method.ExplicitImplementation is null && method.MemberType == memberType;
+			return method.ExplicitImplementation is null && !method.SharesSurfaceOfOverload && method.MemberType == memberType;
 		}
 
 		List<IGrouping<string, Method>> methodGroups =

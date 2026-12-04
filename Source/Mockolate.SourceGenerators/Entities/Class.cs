@@ -230,6 +230,7 @@ internal class Class : IEquatable<Class>
 		}
 
 		List<Method> methods = ToListExcept(DistinctList(methodIncludes), exceptMethods, Method.ContainingTypeIndependentEqualityComparer);
+		ShareSurfaceOfOverloads(methods);
 		Methods = new EquatableArray<Method>(methods.ToArray());
 
 		List<Property> properties = ToListExcept(DistinctList(propertyIncludes), exceptProperties, Property.ContainingTypeIndependentEqualityComparer);
@@ -1073,15 +1074,54 @@ internal class Class : IEquatable<Class>
 	private protected static bool SignatureMatches(ISymbol a, ISymbol b, bool distinguishRefKinds = true)
 		=> (a, b) switch
 		{
-			(IMethodSymbol ma, IMethodSymbol mb) => ma.TypeParameters.Length == mb.TypeParameters.Length &&
-			                                        ParametersMatch(ma.Parameters, Helpers.GetParametersInTermsOf(mb, ma), distinguishRefKinds),
-			(IPropertySymbol pa, IPropertySymbol pb) => ParametersMatch(pa.Parameters, pb.Parameters, distinguishRefKinds),
+			(IMethodSymbol ma, IMethodSymbol mb) => MethodParametersMatch(ma, mb,
+				distinguishRefKinds ? Method.SameRefKind : Method.SamePassingMode),
+			(IPropertySymbol pa, IPropertySymbol pb) => ParametersMatch(pa.Parameters, pb.Parameters,
+				distinguishRefKinds ? Method.SameRefKind : Method.SamePassingMode),
 			(IEventSymbol, IEventSymbol) => true,
 			_ => false,
 		};
 
+	/// <summary>
+	///     Overloads of one type that would get the same setup and verify members (see
+	///     <see cref="Method.HasSameSurface(Method)" />) cannot be reached through <c>Mock.As&lt;T&gt;()</c>, so all but the
+	///     first one share the setup and verify members of the first one.
+	/// </summary>
+	private static void ShareSurfaceOfOverloads(List<Method> methods)
+	{
+		for (int i = 1; i < methods.Count; i++)
+		{
+			Method method = methods[i];
+			if (method.ExplicitImplementation is null &&
+			    methods.Take(i).Any(overload => overload is { ExplicitImplementation: null, SharesSurfaceOfOverload: false, } &&
+			                                    overload.HasSameSurface(method)))
+			{
+				methods[i] = method with { SharesSurfaceOfOverload = true, };
+			}
+		}
+	}
+
+	/// <inheritdoc cref="Method.HasSameSurface(Method)" />
+	private protected static bool SurfaceMatches(ISymbol a, ISymbol b)
+		=> a is IMethodSymbol ma && b is IMethodSymbol mb &&
+		   ma.IsStatic == mb.IsStatic && IsProtected(ma) == IsProtected(mb) &&
+		   (MethodParametersMatch(ma, mb, Method.SameSetupParameter) ||
+		    (!HasRefReadOnlyRefStructParameter(ma) && !HasRefReadOnlyRefStructParameter(mb) &&
+		     MethodParametersMatch(ma, mb, Method.SameVerifyParameter)));
+
+	private static bool IsProtected(IMethodSymbol method)
+		=> method.DeclaredAccessibility is Accessibility.Protected or Accessibility.ProtectedOrInternal
+			or Accessibility.ProtectedAndInternal;
+
+	private static bool HasRefReadOnlyRefStructParameter(IMethodSymbol method)
+		=> method.Parameters.Any(parameter => parameter is { RefKind: RefKind.RefReadOnlyParameter, Type.IsRefLikeType: true, });
+
+	private static bool MethodParametersMatch(IMethodSymbol a, IMethodSymbol b, Func<RefKind, RefKind, bool> sameRefKind)
+		=> a.TypeParameters.Length == b.TypeParameters.Length &&
+		   ParametersMatch(a.Parameters, Helpers.GetParametersInTermsOf(b, a), sameRefKind);
+
 	private static bool ParametersMatch(ImmutableArray<IParameterSymbol> a, ImmutableArray<IParameterSymbol> b,
-		bool distinguishRefKinds)
+		Func<RefKind, RefKind, bool> sameRefKind)
 	{
 		if (a.Length != b.Length)
 		{
@@ -1090,10 +1130,7 @@ internal class Class : IEquatable<Class>
 
 		for (int i = 0; i < a.Length; i++)
 		{
-			bool sameRefKind = distinguishRefKinds
-				? a[i].RefKind == b[i].RefKind
-				: a[i].RefKind == RefKind.None == (b[i].RefKind == RefKind.None);
-			if (!sameRefKind ||
+			if (!sameRefKind(a[i].RefKind, b[i].RefKind) ||
 			    !Helpers.IsSameEmittedType(a[i].Type, b[i].Type))
 			{
 				return false;
