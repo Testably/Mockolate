@@ -2328,6 +2328,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 13:48:08 2026 \u002B0100",
         "message": "fix: repeat the scoped modifier of parameters in generated mocks (#1256)"
+      },
+      {
+        "sha": "44038df0e410dde355ece17d77a769e1fb1d20ac",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 13:53:56 2026 \u002B0100",
+        "message": "feat: record the type arguments of generic method calls (#1249)"
       }
     ],
     "labels": [
@@ -2718,7 +2724,8 @@ window.BENCHMARK_DATA = {
       "0629bcf0",
       "a2767e7d",
       "c3da980f",
-      "5ced4c12"
+      "5ced4c12",
+      "44038df0"
     ],
     "datasets": [
       {
@@ -3112,7 +3119,8 @@ window.BENCHMARK_DATA = {
           156.18002258936565,
           166.28609619140624,
           248.61617053349812,
-          250.64585937772478
+          250.64585937772478,
+          220.89238326890128
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3441,6 +3449,7 @@ window.BENCHMARK_DATA = {
           800,
           800,
           800,
+          808,
           808,
           808,
           808,
@@ -3913,7 +3922,8 @@ window.BENCHMARK_DATA = {
           62080.49035644531,
           61298.894740513395,
           80472.61772460937,
-          47163.60542515346
+          47163.60542515346,
+          105545.76110026041
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4312,7 +4322,8 @@ window.BENCHMARK_DATA = {
           9135,
           9056,
           9050,
-          9033
+          9033,
+          9056
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4714,7 +4725,8 @@ window.BENCHMARK_DATA = {
           3593.7359120686847,
           3522.915406363351,
           4742.688545227051,
-          4236.518802097866
+          4236.518802097866,
+          4751.174647194998
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -4875,6 +4887,7 @@ window.BENCHMARK_DATA = {
           7896,
           7896,
           7896,
+          7864,
           7864,
           7864,
           7864,
@@ -5515,7 +5528,8 @@ window.BENCHMARK_DATA = {
           3564.5621729532877,
           3553.2755233764647,
           4714.675851088304,
-          3853.4488530476888
+          3853.4488530476888,
+          4550.9382645743235
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -5914,7 +5928,8 @@ window.BENCHMARK_DATA = {
           6930,
           6930,
           6919,
-          6924
+          6924,
+          6930
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -6316,7 +6331,8 @@ window.BENCHMARK_DATA = {
           164.66160645484925,
           160.06566689809162,
           232.6096931866237,
-          247.59545135498047
+          247.59545135498047,
+          206.0417590379715
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -6482,6 +6498,7 @@ window.BENCHMARK_DATA = {
           736,
           736,
           736,
+          616,
           616,
           616,
           616,
@@ -7117,7 +7134,8 @@ window.BENCHMARK_DATA = {
           202.3263795216878,
           204.68446604410806,
           326.2621411005656,
-          340.3867372512817
+          340.3867372512817,
+          256.9302002466642
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -7491,6 +7509,7 @@ window.BENCHMARK_DATA = {
           1352,
           1352,
           1352,
+          1064,
           1064,
           1064,
           1064,
@@ -9858,6 +9877,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 13:48:08 2026 \u002B0100",
         "message": "fix: repeat the scoped modifier of parameters in generated mocks (#1256)"
+      },
+      {
+        "sha": "44038df0e410dde355ece17d77a769e1fb1d20ac",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 13:53:56 2026 \u002B0100",
+        "message": "feat: record the type arguments of generic method calls (#1249)"
       }
     ],
     "labels": [
@@ -10248,7 +10273,8 @@ window.BENCHMARK_DATA = {
       "0629bcf0",
       "a2767e7d",
       "c3da980f",
-      "5ced4c12"
+      "5ced4c12",
+      "44038df0"
     ],
     "datasets": [
       {
@@ -10642,7 +10668,8 @@ window.BENCHMARK_DATA = {
           118.22818662439074,
           139.07303718158178,
           121.973787911733,
-          117.17146231333415
+          117.17146231333415,
+          157.485671043396
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -10971,6 +10998,7 @@ window.BENCHMARK_DATA = {
           712,
           712,
           712,
+          720,
           720,
           720,
           720,
@@ -11443,7 +11471,8 @@ window.BENCHMARK_DATA = {
           9612.88527738131,
           11812.839900716146,
           10336.337510329027,
-          10396.386511230468
+          10396.386511230468,
+          14612.3466796875
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -11842,7 +11871,8 @@ window.BENCHMARK_DATA = {
           12761,
           12761,
           12761,
-          12985
+          12985,
+          12761
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -12244,7 +12274,8 @@ window.BENCHMARK_DATA = {
           3786.81997856727,
           4543.195830281576,
           4021.800730024065,
-          4224.293036905924
+          4224.293036905924,
+          5647.2443923950195
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -12405,6 +12436,7 @@ window.BENCHMARK_DATA = {
           9264,
           9264,
           9264,
+          9192,
           9192,
           9192,
           9192,
@@ -13045,7 +13077,8 @@ window.BENCHMARK_DATA = {
           105775.05016276041,
           222653.24581473213,
           194346.91974283854,
-          196267.38984375
+          196267.38984375,
+          220832.20246233259
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -13444,7 +13477,8 @@ window.BENCHMARK_DATA = {
           15579,
           15618,
           15619,
-          15619
+          15619,
+          15618
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -13846,7 +13880,8 @@ window.BENCHMARK_DATA = {
           150.78564393520355,
           163.85711913842422,
           142.45325451237815,
-          144.8985227425893
+          144.8985227425893,
+          176.50479230880737
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -13987,6 +14022,7 @@ window.BENCHMARK_DATA = {
           7352,
           7352,
           7352,
+          512,
           512,
           512,
           512,
@@ -14647,7 +14683,8 @@ window.BENCHMARK_DATA = {
           146.9706396261851,
           137.62748010953268,
           120.45494968096415,
-          124.40402216570718
+          124.40402216570718,
+          164.45547607966833
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -14781,6 +14818,7 @@ window.BENCHMARK_DATA = {
           1376,
           1376,
           1376,
+          1392,
           1392,
           1392,
           1392,
@@ -17388,6 +17426,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 13:48:08 2026 \u002B0100",
         "message": "fix: repeat the scoped modifier of parameters in generated mocks (#1256)"
+      },
+      {
+        "sha": "44038df0e410dde355ece17d77a769e1fb1d20ac",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 13:53:56 2026 \u002B0100",
+        "message": "feat: record the type arguments of generic method calls (#1249)"
       }
     ],
     "labels": [
@@ -17778,7 +17822,8 @@ window.BENCHMARK_DATA = {
       "0629bcf0",
       "a2767e7d",
       "c3da980f",
-      "5ced4c12"
+      "5ced4c12",
+      "44038df0"
     ],
     "datasets": [
       {
@@ -18172,7 +18217,8 @@ window.BENCHMARK_DATA = {
           395.9839923722403,
           300.15281340281166,
           285.36263966560364,
-          499.45451838175455
+          499.45451838175455,
+          383.82276926721846
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -18501,6 +18547,7 @@ window.BENCHMARK_DATA = {
           1824,
           1824,
           1840,
+          1848,
           1848,
           1848,
           1848,
@@ -18973,7 +19020,8 @@ window.BENCHMARK_DATA = {
           406278.084891183,
           155858.59089006696,
           155878.25518329328,
-          528573.5920572917
+          528573.5920572917,
+          407128.8347516741
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -19372,7 +19420,8 @@ window.BENCHMARK_DATA = {
           38651,
           38598,
           38487,
-          38794
+          38794,
+          38874
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -19774,7 +19823,8 @@ window.BENCHMARK_DATA = {
           115168.05968424478,
           42841.57752685547,
           42618.091536458334,
-          213663.1784016927
+          213663.1784016927,
+          111507.6917630709
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -20173,7 +20223,8 @@ window.BENCHMARK_DATA = {
           28102,
           28161,
           28162,
-          28100
+          28100,
+          28104
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -20575,7 +20626,8 @@ window.BENCHMARK_DATA = {
           145466.78683035713,
           53347.78989955357,
           57983.871346028645,
-          247705.13181966144
+          247705.13181966144,
+          142908.47150065104
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -20974,6 +21026,7 @@ window.BENCHMARK_DATA = {
           30273,
           30272,
           30276,
+          30273,
           30273
         ],
         "borderColor": "#4A6FA5",
@@ -21376,7 +21429,8 @@ window.BENCHMARK_DATA = {
           288.6706223147256,
           216.79239163398742,
           206.63219175338745,
-          335.60457232793175
+          335.60457232793175,
+          275.93568049944366
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -21775,6 +21829,7 @@ window.BENCHMARK_DATA = {
           1216,
           1216,
           1216,
+          1216,
           1216
         ],
         "borderColor": "#E84393",
@@ -21973,7 +22028,8 @@ window.BENCHMARK_DATA = {
           420.0867116610209,
           341.66657423973083,
           335.34956682645355,
-          529.2358922958374
+          529.2358922958374,
+          392.3118267399924
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -22143,6 +22199,7 @@ window.BENCHMARK_DATA = {
           2208,
           2208,
           2208,
+          1744,
           1744,
           1744,
           1744,
@@ -24510,6 +24567,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 13:48:08 2026 \u002B0100",
         "message": "fix: repeat the scoped modifier of parameters in generated mocks (#1256)"
+      },
+      {
+        "sha": "44038df0e410dde355ece17d77a769e1fb1d20ac",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 13:53:56 2026 \u002B0100",
+        "message": "feat: record the type arguments of generic method calls (#1249)"
       }
     ],
     "labels": [
@@ -24900,7 +24963,8 @@ window.BENCHMARK_DATA = {
       "0629bcf0",
       "a2767e7d",
       "c3da980f",
-      "5ced4c12"
+      "5ced4c12",
+      "44038df0"
     ],
     "datasets": [
       {
@@ -25294,7 +25358,8 @@ window.BENCHMARK_DATA = {
           1025.2236310518706,
           895.9455543926784,
           903.7757957322257,
-          1289.1294480641684
+          1289.1294480641684,
+          965.6690262158712
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -25623,6 +25688,7 @@ window.BENCHMARK_DATA = {
           2760,
           2760,
           2776,
+          2784,
           2784,
           2784,
           2784,
@@ -26095,7 +26161,8 @@ window.BENCHMARK_DATA = {
           419038.5264047476,
           166861.42838541666,
           165637.93158830915,
-          540629.6522786458
+          540629.6522786458,
+          418859.7811802455
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -26494,7 +26561,8 @@ window.BENCHMARK_DATA = {
           48239,
           48200,
           48088,
-          48366
+          48366,
+          48462
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -26896,7 +26964,8 @@ window.BENCHMARK_DATA = {
           130832.40104792669,
           52163.88922932943,
           50846.26520714393,
-          230928.0723795573
+          230928.0723795573,
+          130127.13044621394
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -27295,6 +27364,7 @@ window.BENCHMARK_DATA = {
           41215,
           41269,
           41269,
+          41215,
           41215
         ],
         "borderColor": "#5E2750",
@@ -27697,7 +27767,8 @@ window.BENCHMARK_DATA = {
           162797.24765625,
           70041.72128092448,
           67225.84193522135,
-          274722.45099748886
+          274722.45099748886,
+          161271.94988141741
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -28096,7 +28167,8 @@ window.BENCHMARK_DATA = {
           49930,
           49924,
           49924,
-          49926
+          49926,
+          49930
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -28498,7 +28570,8 @@ window.BENCHMARK_DATA = {
           672.9868187586467,
           505.53562854131064,
           501.5657185145787,
-          855.5692397435506
+          855.5692397435506,
+          657.3469343185425
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -28897,6 +28970,7 @@ window.BENCHMARK_DATA = {
           2296,
           2296,
           2296,
+          2296,
           2296
         ],
         "borderColor": "#E84393",
@@ -29095,7 +29169,8 @@ window.BENCHMARK_DATA = {
           2022.5418078104656,
           1583.398320198059,
           1501.6318314870198,
-          2413.9691802978514
+          2413.9691802978514,
+          1843.229168955485
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -29265,6 +29340,7 @@ window.BENCHMARK_DATA = {
           5248,
           5248,
           5248,
+          4808,
           4808,
           4808,
           4808,
@@ -31632,6 +31708,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 13:48:08 2026 \u002B0100",
         "message": "fix: repeat the scoped modifier of parameters in generated mocks (#1256)"
+      },
+      {
+        "sha": "44038df0e410dde355ece17d77a769e1fb1d20ac",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 13:53:56 2026 \u002B0100",
+        "message": "feat: record the type arguments of generic method calls (#1249)"
       }
     ],
     "labels": [
@@ -32022,7 +32104,8 @@ window.BENCHMARK_DATA = {
       "0629bcf0",
       "a2767e7d",
       "c3da980f",
-      "5ced4c12"
+      "5ced4c12",
+      "44038df0"
     ],
     "datasets": [
       {
@@ -32416,7 +32499,8 @@ window.BENCHMARK_DATA = {
           133.33113816579183,
           153.14850843747456,
           109.80065762996674,
-          75.03043907029289
+          75.03043907029289,
+          176.06819549628668
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -32745,6 +32829,7 @@ window.BENCHMARK_DATA = {
           592,
           592,
           592,
+          600,
           600,
           600,
           600,
@@ -33217,7 +33302,8 @@ window.BENCHMARK_DATA = {
           4599.856358119419,
           4930.810762677874,
           3474.9516743977865,
-          2421.247435433524
+          2421.247435433524,
+          4175.342865535191
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -33578,6 +33664,7 @@ window.BENCHMARK_DATA = {
           6552,
           6552,
           6840,
+          6552,
           6552,
           6552,
           6552,
@@ -34018,7 +34105,8 @@ window.BENCHMARK_DATA = {
           5707.834047589983,
           6350.872589619955,
           4430.983430989583,
-          2931.2261744181314
+          2931.2261744181314,
+          5661.691080729167
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -34308,6 +34396,7 @@ window.BENCHMARK_DATA = {
           9320,
           9320,
           9320,
+          9816,
           9816,
           9816,
           9816,
@@ -34819,7 +34908,8 @@ window.BENCHMARK_DATA = {
           4538.631290181478,
           4879.717654418945,
           3491.9457692464193,
-          2435.4429149627686
+          2435.4429149627686,
+          3852.384182269757
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -35218,7 +35308,8 @@ window.BENCHMARK_DATA = {
           7517,
           7517,
           7517,
-          7517
+          7517,
+          7510
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -35620,7 +35711,8 @@ window.BENCHMARK_DATA = {
           179.1967269863401,
           200.90406611987524,
           156.5243058715548,
-          110.74837548732758
+          110.74837548732758,
+          226.06648042996724
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -35910,6 +36002,7 @@ window.BENCHMARK_DATA = {
           728,
           728,
           728,
+          808,
           808,
           808,
           808,
@@ -36421,7 +36514,8 @@ window.BENCHMARK_DATA = {
           250.86897107533045,
           281.5206238542284,
           199.60876763661702,
-          157.49649267196656
+          157.49649267196656,
+          325.4662894884745
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -36795,6 +36889,7 @@ window.BENCHMARK_DATA = {
           1424,
           1424,
           1424,
+          1088,
           1088,
           1088,
           1088,
@@ -39162,6 +39257,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 13:48:08 2026 \u002B0100",
         "message": "fix: repeat the scoped modifier of parameters in generated mocks (#1256)"
+      },
+      {
+        "sha": "44038df0e410dde355ece17d77a769e1fb1d20ac",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 13:53:56 2026 \u002B0100",
+        "message": "feat: record the type arguments of generic method calls (#1249)"
       }
     ],
     "labels": [
@@ -39552,7 +39653,8 @@ window.BENCHMARK_DATA = {
       "0629bcf0",
       "a2767e7d",
       "c3da980f",
-      "5ced4c12"
+      "5ced4c12",
+      "44038df0"
     ],
     "datasets": [
       {
@@ -39946,7 +40048,8 @@ window.BENCHMARK_DATA = {
           362.09274559021,
           404.8597383181254,
           287.056716305869,
-          231.86071098767795
+          231.86071098767795,
+          420.537206808726
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -40275,6 +40378,7 @@ window.BENCHMARK_DATA = {
           1096,
           1096,
           1096,
+          1104,
           1104,
           1104,
           1104,
@@ -40747,7 +40851,8 @@ window.BENCHMARK_DATA = {
           6438.7408645629885,
           7050.466579182943,
           4819.847200246958,
-          3515.921816962106
+          3515.921816962106,
+          6350.209085083008
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -41108,6 +41213,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10824,
+          10536,
           10536,
           10536,
           10536,
@@ -41548,7 +41654,8 @@ window.BENCHMARK_DATA = {
           8579.90385546003,
           9151.882071940105,
           6316.718475341797,
-          4331.8347905476885
+          4331.8347905476885,
+          8044.045482090542
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -41946,6 +42053,7 @@ window.BENCHMARK_DATA = {
           12840,
           12841,
           12841,
+          12840,
           12840,
           12840
         ],
@@ -42349,7 +42457,8 @@ window.BENCHMARK_DATA = {
           8258.745688883464,
           8783.615391322544,
           5879.511608378092,
-          4343.946932656424
+          4343.946932656424,
+          7525.617059834798
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -42748,7 +42857,8 @@ window.BENCHMARK_DATA = {
           15754,
           15754,
           15754,
-          15754
+          15754,
+          15748
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -43150,7 +43260,8 @@ window.BENCHMARK_DATA = {
           378.02190106255665,
           413.97982001304626,
           327.03368260065713,
-          253.24151757558187
+          253.24151757558187,
+          437.94062932332355
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -43440,6 +43551,7 @@ window.BENCHMARK_DATA = {
           1088,
           1088,
           1088,
+          1168,
           1168,
           1168,
           1168,
@@ -43951,7 +44063,8 @@ window.BENCHMARK_DATA = {
           1127.5781600952148,
           1218.5677918752035,
           954.4585266794477,
-          771.9937919207981
+          771.9937919207981,
+          1373.6259315197285
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -44325,6 +44438,7 @@ window.BENCHMARK_DATA = {
           3288,
           3288,
           3288,
+          2952,
           2952,
           2952,
           2952,
@@ -46692,6 +46806,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 13:48:08 2026 \u002B0100",
         "message": "fix: repeat the scoped modifier of parameters in generated mocks (#1256)"
+      },
+      {
+        "sha": "44038df0e410dde355ece17d77a769e1fb1d20ac",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 13:53:56 2026 \u002B0100",
+        "message": "feat: record the type arguments of generic method calls (#1249)"
       }
     ],
     "labels": [
@@ -47082,7 +47202,8 @@ window.BENCHMARK_DATA = {
       "0629bcf0",
       "a2767e7d",
       "c3da980f",
-      "5ced4c12"
+      "5ced4c12",
+      "44038df0"
     ],
     "datasets": [
       {
@@ -47476,7 +47597,8 @@ window.BENCHMARK_DATA = {
           161.03720105611362,
           329.75874077479045,
           232.0584884961446,
-          240.87791637011938
+          240.87791637011938,
+          197.43276352882384
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -47805,6 +47927,7 @@ window.BENCHMARK_DATA = {
           920,
           920,
           920,
+          928,
           928,
           928,
           928,
@@ -48277,7 +48400,8 @@ window.BENCHMARK_DATA = {
           5220.138752528599,
           8950.448958333332,
           7322.5053151448565,
-          10356.163525390624
+          10356.163525390624,
+          5967.931322370257
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -48676,7 +48800,8 @@ window.BENCHMARK_DATA = {
           10568,
           10569,
           10569,
-          10569
+          10569,
+          10568
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -49078,7 +49203,8 @@ window.BENCHMARK_DATA = {
           3689.747662353516,
           6662.876625061035,
           5135.267453329904,
-          7274.9222905085635
+          7274.9222905085635,
+          4135.524785868327
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -49452,6 +49578,7 @@ window.BENCHMARK_DATA = {
           11664,
           11664,
           11664,
+          11688,
           11688,
           11688,
           11688,
@@ -49879,7 +50006,8 @@ window.BENCHMARK_DATA = {
           3828.9611821492513,
           6099.863790239607,
           5068.41144879659,
-          7633.38224995931
+          7633.38224995931,
+          4377.278662363688
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -50277,6 +50405,7 @@ window.BENCHMARK_DATA = {
           11196,
           11196,
           11191,
+          11196,
           11196,
           11196
         ],
@@ -50680,7 +50809,8 @@ window.BENCHMARK_DATA = {
           104.94489164535815,
           216.7083568572998,
           133.65511776719774,
-          154.20336958340235
+          154.20336958340235,
+          127.55988279410771
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -50846,6 +50976,7 @@ window.BENCHMARK_DATA = {
           616,
           616,
           616,
+          672,
           672,
           672,
           672,
@@ -51481,7 +51612,8 @@ window.BENCHMARK_DATA = {
           159.97106517155964,
           336.80148392457227,
           204.1811308009284,
-          243.51338911056519
+          243.51338911056519,
+          184.95685261090597
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -51855,6 +51987,7 @@ window.BENCHMARK_DATA = {
           1464,
           1464,
           1464,
+          1096,
           1096,
           1096,
           1096,
@@ -54222,6 +54355,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 13:48:08 2026 \u002B0100",
         "message": "fix: repeat the scoped modifier of parameters in generated mocks (#1256)"
+      },
+      {
+        "sha": "44038df0e410dde355ece17d77a769e1fb1d20ac",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 13:53:56 2026 \u002B0100",
+        "message": "feat: record the type arguments of generic method calls (#1249)"
       }
     ],
     "labels": [
@@ -54612,7 +54751,8 @@ window.BENCHMARK_DATA = {
       "0629bcf0",
       "a2767e7d",
       "c3da980f",
-      "5ced4c12"
+      "5ced4c12",
+      "44038df0"
     ],
     "datasets": [
       {
@@ -55006,7 +55146,8 @@ window.BENCHMARK_DATA = {
           415.480574464798,
           771.2858016150338,
           497.35086985996793,
-          585.9528261184693
+          585.9528261184693,
+          485.4644524029323
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -55335,6 +55476,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1792,
           1792,
           1792,
           1792,
@@ -55807,7 +55949,8 @@ window.BENCHMARK_DATA = {
           8956.885563441685,
           15035.706465584892,
           12348.04363708496,
-          16842.45276489258
+          16842.45276489258,
+          10017.950100708007
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -56205,6 +56348,7 @@ window.BENCHMARK_DATA = {
           18505,
           18505,
           18504,
+          18505,
           18505,
           18505
         ],
@@ -56608,7 +56752,8 @@ window.BENCHMARK_DATA = {
           8745.917942927434,
           15981.970351155598,
           12679.083079020182,
-          16617.203395589193
+          16617.203395589193,
+          10240.55258433024
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -57006,6 +57151,7 @@ window.BENCHMARK_DATA = {
           21553,
           21553,
           21552,
+          21553,
           21553,
           21553
         ],
@@ -57409,7 +57555,8 @@ window.BENCHMARK_DATA = {
           9571.065792628697,
           16393.227157592773,
           12400.075393676758,
-          18480.6894132174
+          18480.6894132174,
+          10597.775749715169
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -57796,6 +57943,7 @@ window.BENCHMARK_DATA = {
           30780,
           30785,
           30780,
+          30785,
           30785,
           30785,
           30785,
@@ -58210,7 +58358,8 @@ window.BENCHMARK_DATA = {
           273.0075022061666,
           452.67960476875305,
           251.4937447479793,
-          305.7722302436829
+          305.7722302436829,
+          293.17024224599203
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -58376,6 +58525,7 @@ window.BENCHMARK_DATA = {
           904,
           904,
           904,
+          960,
           960,
           960,
           960,
@@ -59011,7 +59161,8 @@ window.BENCHMARK_DATA = {
           889.6017151560102,
           1541.2009605994592,
           989.2138685079722,
-          1212.6149782034067
+          1212.6149782034067,
+          989.3126234327044
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -59385,6 +59536,7 @@ window.BENCHMARK_DATA = {
           3600,
           3600,
           3600,
+          3280,
           3280,
           3280,
           3280,
@@ -61752,6 +61904,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 13:48:08 2026 \u002B0100",
         "message": "fix: repeat the scoped modifier of parameters in generated mocks (#1256)"
+      },
+      {
+        "sha": "44038df0e410dde355ece17d77a769e1fb1d20ac",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 13:53:56 2026 \u002B0100",
+        "message": "feat: record the type arguments of generic method calls (#1249)"
       }
     ],
     "labels": [
@@ -62142,7 +62300,8 @@ window.BENCHMARK_DATA = {
       "0629bcf0",
       "a2767e7d",
       "c3da980f",
-      "5ced4c12"
+      "5ced4c12",
+      "44038df0"
     ],
     "datasets": [
       {
@@ -62536,7 +62695,8 @@ window.BENCHMARK_DATA = {
           17.49787175311492,
           15.48997817436854,
           13.37575413286686,
-          17.897454100847245
+          17.897454100847245,
+          19.755434358119963
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -62766,6 +62926,7 @@ window.BENCHMARK_DATA = {
           160,
           160,
           160,
+          136,
           136,
           136,
           136,
@@ -63337,7 +63498,8 @@ window.BENCHMARK_DATA = {
           96.8974403483527,
           85.43850888524737,
           73.1135138352712,
-          103.08391270270714
+          103.08391270270714,
+          100.63520228862762
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -63503,6 +63665,7 @@ window.BENCHMARK_DATA = {
           576,
           576,
           576,
+          504,
           504,
           504,
           504,
@@ -64138,7 +64301,8 @@ window.BENCHMARK_DATA = {
           28.512515548865,
           23.97038537689618,
           22.830775099141256,
-          29.15922565643604
+          29.15922565643604,
+          30.013953409024648
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -64272,6 +64436,7 @@ window.BENCHMARK_DATA = {
           200,
           200,
           200,
+          216,
           216,
           216,
           216,
@@ -64939,7 +65104,8 @@ window.BENCHMARK_DATA = {
           1284.3332959583827,
           853.0019606908162,
           789.5854687372844,
-          1322.8574609120687
+          1322.8574609120687,
+          1290.8689553397041
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -65100,6 +65266,7 @@ window.BENCHMARK_DATA = {
           2096,
           2096,
           2096,
+          2088,
           2088,
           2088,
           2088,
@@ -65740,7 +65907,8 @@ window.BENCHMARK_DATA = {
           1777.1464864730835,
           1238.4377183278402,
           1105.512919108073,
-          1878.9059917743389
+          1878.9059917743389,
+          1873.0549036661785
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -65901,6 +66069,7 @@ window.BENCHMARK_DATA = {
           5048,
           5048,
           5048,
+          5032,
           5032,
           5032,
           5032,
@@ -66541,7 +66710,8 @@ window.BENCHMARK_DATA = {
           1548.3154288700648,
           1025.235752105713,
           937.7752915162307,
-          1649.6428844451905
+          1649.6428844451905,
+          1581.2106444040935
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -66940,6 +67110,7 @@ window.BENCHMARK_DATA = {
           2755,
           2751,
           2750,
+          2755,
           2755
         ],
         "borderColor": "#4A6FA5",
@@ -68184,6 +68355,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 13:48:08 2026 \u002B0100",
         "message": "fix: repeat the scoped modifier of parameters in generated mocks (#1256)"
+      },
+      {
+        "sha": "44038df0e410dde355ece17d77a769e1fb1d20ac",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 13:53:56 2026 \u002B0100",
+        "message": "feat: record the type arguments of generic method calls (#1249)"
       }
     ],
     "labels": [
@@ -68391,7 +68568,8 @@ window.BENCHMARK_DATA = {
       "0629bcf0",
       "a2767e7d",
       "c3da980f",
-      "5ced4c12"
+      "5ced4c12",
+      "44038df0"
     ],
     "datasets": [
       {
@@ -68602,7 +68780,8 @@ window.BENCHMARK_DATA = {
           1704.2461743672688,
           2190.809040949895,
           2188.907778676351,
-          1299.5800894419351
+          1299.5800894419351,
+          1868.6433877944946
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -68748,6 +68927,7 @@ window.BENCHMARK_DATA = {
           5264,
           5264,
           5264,
+          5296,
           5296,
           5296,
           5296,
@@ -69037,7 +69217,8 @@ window.BENCHMARK_DATA = {
           1966.0678057352702,
           2462.5248398414024,
           2455.8197773524694,
-          1431.1040434156146
+          1431.1040434156146,
+          2219.5639366149903
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -69253,6 +69434,7 @@ window.BENCHMARK_DATA = {
           7384,
           7384,
           7384,
+          7385,
           7385
         ],
         "borderColor": "#E84393",
@@ -69472,7 +69654,8 @@ window.BENCHMARK_DATA = {
           3282.2036794026694,
           4165.225599016462,
           4153.587009684245,
-          2468.502464734591
+          2468.502464734591,
+          3530.430226839506
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -69663,6 +69846,7 @@ window.BENCHMARK_DATA = {
           10920,
           10920,
           10920,
+          9864,
           9864,
           9864,
           9864,
@@ -69907,7 +70091,8 @@ window.BENCHMARK_DATA = {
           812933.246233259,
           1078506.9659598214,
           1042826.8543526785,
-          716011.3981119791
+          716011.3981119791,
+          1032873.9229266827
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -70123,7 +70308,8 @@ window.BENCHMARK_DATA = {
           92115,
           92259,
           92139,
-          92363
+          92363,
+          92164
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -70342,7 +70528,8 @@ window.BENCHMARK_DATA = {
           257502.65897042412,
           341696.5349684495,
           337398.72987583705,
-          224344.61346028646
+          224344.61346028646,
+          272857.3856026786
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -70558,7 +70745,8 @@ window.BENCHMARK_DATA = {
           54356,
           54356,
           54356,
-          54379
+          54379,
+          54382
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -70777,7 +70965,8 @@ window.BENCHMARK_DATA = {
           290737.22701822914,
           382588.95546875,
           379588.7530343192,
-          269937.97776442306
+          269937.97776442306,
+          311356.8021809896
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -70993,6 +71182,7 @@ window.BENCHMARK_DATA = {
           65589,
           65548,
           65468,
+          65398,
           65398
         ],
         "borderColor": "#4A6FA5",
@@ -72123,6 +72313,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 13:48:08 2026 \u002B0100",
         "message": "fix: repeat the scoped modifier of parameters in generated mocks (#1256)"
+      },
+      {
+        "sha": "44038df0e410dde355ece17d77a769e1fb1d20ac",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 13:53:56 2026 \u002B0100",
+        "message": "feat: record the type arguments of generic method calls (#1249)"
       }
     ],
     "labels": [
@@ -72311,7 +72507,8 @@ window.BENCHMARK_DATA = {
       "0629bcf0",
       "a2767e7d",
       "c3da980f",
-      "5ced4c12"
+      "5ced4c12",
+      "44038df0"
     ],
     "datasets": [
       {
@@ -72503,7 +72700,8 @@ window.BENCHMARK_DATA = {
           25306.402482096353,
           28613.180923461914,
           20392.610470581054,
-          15518.270770733174
+          15518.270770733174,
+          29154.532340494792
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -72630,6 +72828,7 @@ window.BENCHMARK_DATA = {
           56536,
           56536,
           56536,
+          56544,
           56544,
           56544,
           56544,
@@ -72900,7 +73099,8 @@ window.BENCHMARK_DATA = {
           22271.616621907553,
           23682.17286376953,
           18029.69765799386,
-          13380.216071495643
+          13380.216071495643,
+          23961.26363881429
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -72988,6 +73188,7 @@ window.BENCHMARK_DATA = {
           40688,
           40688,
           40688,
+          40768,
           40768,
           40768,
           40768,
@@ -73297,7 +73498,8 @@ window.BENCHMARK_DATA = {
           81809.22985026041,
           88618.98539225261,
           65931.42537144253,
-          60984.286904471264
+          60984.286904471264,
+          106028.98376464844
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -73494,7 +73696,8 @@ window.BENCHMARK_DATA = {
           158241,
           158241,
           158241,
-          158240
+          158240,
+          158241
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -73694,7 +73897,8 @@ window.BENCHMARK_DATA = {
           184044.8964669364,
           210811.21811523437,
           151430.14754231772,
-          107368.89723714192
+          107368.89723714192,
+          198507.8959263393
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -73891,7 +74095,8 @@ window.BENCHMARK_DATA = {
           423564,
           423564,
           423564,
-          423563
+          423563,
+          423539
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -74091,7 +74296,8 @@ window.BENCHMARK_DATA = {
           261736.0053548177,
           289353.2100655692,
           213143.87925502233,
-          141215.46071370444
+          141215.46071370444,
+          238068.57459309895
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -74288,7 +74494,8 @@ window.BENCHMARK_DATA = {
           378537,
           378537,
           378537,
-          378536
+          378536,
+          378514
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -74488,7 +74695,8 @@ window.BENCHMARK_DATA = {
           390850.77216796874,
           419621.3428710938,
           301130.90130208334,
-          211319.0708705357
+          211319.0708705357,
+          391370.90869140625
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -74685,7 +74893,8 @@ window.BENCHMARK_DATA = {
           943763,
           943763,
           943722,
-          943740
+          943740,
+          943883
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -75815,6 +76024,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 13:48:08 2026 \u002B0100",
         "message": "fix: repeat the scoped modifier of parameters in generated mocks (#1256)"
+      },
+      {
+        "sha": "44038df0e410dde355ece17d77a769e1fb1d20ac",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 13:53:56 2026 \u002B0100",
+        "message": "feat: record the type arguments of generic method calls (#1249)"
       }
     ],
     "labels": [
@@ -76003,7 +76218,8 @@ window.BENCHMARK_DATA = {
       "0629bcf0",
       "a2767e7d",
       "c3da980f",
-      "5ced4c12"
+      "5ced4c12",
+      "44038df0"
     ],
     "datasets": [
       {
@@ -76195,7 +76411,8 @@ window.BENCHMARK_DATA = {
           28149.181419959434,
           51296.46175711496,
           33177.29479510967,
-          38792.24407552083
+          38792.24407552083,
+          30061.859662737166
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -76322,6 +76539,7 @@ window.BENCHMARK_DATA = {
           96824,
           96824,
           96824,
+          96832,
           96832,
           96832,
           96832,
@@ -76592,7 +76810,8 @@ window.BENCHMARK_DATA = {
           15600.579272460938,
           26695.345411028182,
           13022.892589569092,
-          16050.052309163411
+          16050.052309163411,
+          16417.62199519231
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -76788,6 +77007,7 @@ window.BENCHMARK_DATA = {
           32641,
           32641,
           32640,
+          32641,
           32641,
           32641
         ],
@@ -76989,7 +77209,8 @@ window.BENCHMARK_DATA = {
           73565.32702636719,
           124334.43842773438,
           77658.0319998605,
-          98019.01628417968
+          98019.01628417968,
+          78639.15024507963
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -77178,6 +77399,7 @@ window.BENCHMARK_DATA = {
           190017,
           190017,
           190016,
+          190017,
           190017,
           190017,
           190017,
@@ -77386,7 +77608,8 @@ window.BENCHMARK_DATA = {
           375802.89892578125,
           568259.0720703125,
           506864.8321063702,
-          657729.3903459822
+          657729.3903459822,
+          391458.46489257814
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -77583,7 +77806,8 @@ window.BENCHMARK_DATA = {
           836537,
           836452,
           836541,
-          836541
+          836541,
+          836536
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -77783,7 +78007,8 @@ window.BENCHMARK_DATA = {
           551652.2729166667,
           925732.7472005208,
           793608.6672175481,
-          992459.353125
+          992459.353125,
+          631907.7918619792
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -77980,7 +78205,8 @@ window.BENCHMARK_DATA = {
           1139722,
           1139645,
           1139726,
-          1139727
+          1139727,
+          1139725
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -78180,7 +78406,8 @@ window.BENCHMARK_DATA = {
           665329.4067708333,
           1072833.2287760417,
           908525.482421875,
-          1251718.9457310268
+          1251718.9457310268,
+          706765.6902204241
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -78377,7 +78604,8 @@ window.BENCHMARK_DATA = {
           2194323,
           2194291,
           2194325,
-          2194291
+          2194291,
+          2194322
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -79507,6 +79735,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 13:48:08 2026 \u002B0100",
         "message": "fix: repeat the scoped modifier of parameters in generated mocks (#1256)"
+      },
+      {
+        "sha": "44038df0e410dde355ece17d77a769e1fb1d20ac",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 13:53:56 2026 \u002B0100",
+        "message": "feat: record the type arguments of generic method calls (#1249)"
       }
     ],
     "labels": [
@@ -79695,7 +79929,8 @@ window.BENCHMARK_DATA = {
       "0629bcf0",
       "a2767e7d",
       "c3da980f",
-      "5ced4c12"
+      "5ced4c12",
+      "44038df0"
     ],
     "datasets": [
       {
@@ -79887,7 +80122,8 @@ window.BENCHMARK_DATA = {
           67595.04202473958,
           70623.1379313151,
           68121.8563639323,
-          83210.68062046597
+          83210.68062046597,
+          68302.29503522601
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -80070,6 +80306,7 @@ window.BENCHMARK_DATA = {
           105745,
           105744,
           105744,
+          105745,
           105745,
           105745,
           105745,
@@ -80284,7 +80521,8 @@ window.BENCHMARK_DATA = {
           44169.77263532366,
           31370.2513558524,
           29022.54032796224,
-          55890.36443277995
+          55890.36443277995,
+          44510.394287109375
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -80463,6 +80701,7 @@ window.BENCHMARK_DATA = {
           121101,
           121101,
           121097,
+          121101,
           121101,
           121101,
           121101,
@@ -80681,7 +80920,8 @@ window.BENCHMARK_DATA = {
           1098392.3803385417,
           658600.04296875,
           639352.312890625,
-          1378142.0313802084
+          1378142.0313802084,
+          1071333.1921223958
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -80878,7 +81118,8 @@ window.BENCHMARK_DATA = {
           1048486,
           1048426,
           1048313,
-          1048630
+          1048630,
+          1048710
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -81078,7 +81319,8 @@ window.BENCHMARK_DATA = {
           1429594.5897135416,
           984887.0072115385,
           965865.8013392857,
-          1947432.3877604166
+          1947432.3877604166,
+          1406545.6666917067
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -81275,7 +81517,8 @@ window.BENCHMARK_DATA = {
           1515860,
           1515916,
           1515915,
-          1515871
+          1515871,
+          1515860
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -81475,7 +81718,8 @@ window.BENCHMARK_DATA = {
           1301937.812890625,
           905157.0103841146,
           825529.20078125,
-          1760875.5378255208
+          1760875.5378255208,
+          1268714.4602864583
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -81672,7 +81916,8 @@ window.BENCHMARK_DATA = {
           2221423,
           2221398,
           2221397,
-          2221384
+          2221384,
+          2221423
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -81870,7 +82115,8 @@ window.BENCHMARK_DATA = {
           154527.8284423828,
           120229.49488176618,
           115485.90770670572,
-          179886.10621861048
+          179886.10621861048,
+          141243.57789713543
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -82064,6 +82310,7 @@ window.BENCHMARK_DATA = {
           265345,
           265345,
           265344,
+          265345,
           265345,
           265345
         ],
@@ -83147,6 +83394,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 13:48:08 2026 \u002B0100",
         "message": "fix: repeat the scoped modifier of parameters in generated mocks (#1256)"
+      },
+      {
+        "sha": "44038df0e410dde355ece17d77a769e1fb1d20ac",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 13:53:56 2026 \u002B0100",
+        "message": "feat: record the type arguments of generic method calls (#1249)"
       }
     ],
     "labels": [
@@ -83327,7 +83580,8 @@ window.BENCHMARK_DATA = {
       "0629bcf0",
       "a2767e7d",
       "c3da980f",
-      "5ced4c12"
+      "5ced4c12",
+      "44038df0"
     ],
     "datasets": [
       {
@@ -83511,7 +83765,8 @@ window.BENCHMARK_DATA = {
           440.999369208018,
           430.3454337486854,
           384.50823542049955,
-          342.9575514426598
+          342.9575514426598,
+          501.60125269208635
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -83630,6 +83885,7 @@ window.BENCHMARK_DATA = {
           1544,
           1544,
           1560,
+          1568,
           1568,
           1568,
           1568,
@@ -83892,7 +84148,8 @@ window.BENCHMARK_DATA = {
           268.74159825642903,
           254.91784976078912,
           233.776136471675,
-          214.2519307613373
+          214.2519307613373,
+          278.95670740944996
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -83904,6 +84161,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1088,
           1088,
           1088,
           1088,
@@ -84273,7 +84531,8 @@ window.BENCHMARK_DATA = {
           392.73247680664065,
           371.3269796712058,
           333.0259278842381,
-          296.3438824244908
+          296.3438824244908,
+          393.5912239074707
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -84437,6 +84696,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1392,
           1392,
           1392,
           1392,
@@ -84654,7 +84914,8 @@ window.BENCHMARK_DATA = {
           116871.65187290737,
           114357.2089029948,
           69856.73580729167,
-          69960.29153878348
+          69960.29153878348,
+          113870.31874302456
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -84840,6 +85101,7 @@ window.BENCHMARK_DATA = {
           10009,
           10009,
           10009,
+          10030,
           10030,
           10030,
           10030,
@@ -85035,7 +85297,8 @@ window.BENCHMARK_DATA = {
           7870.05610148112,
           7377.06641960144,
           5752.635166422526,
-          5239.363775400015
+          5239.363775400015,
+          7996.878354899089
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -85222,6 +85485,7 @@ window.BENCHMARK_DATA = {
           10248,
           10248,
           10416,
+          10248,
           10248,
           10248,
           10248
@@ -85416,7 +85680,8 @@ window.BENCHMARK_DATA = {
           7604.549539184571,
           7754.183565266927,
           5816.301589457194,
-          4934.68613243103
+          4934.68613243103,
+          7723.996307373047
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -85602,6 +85867,7 @@ window.BENCHMARK_DATA = {
           11848,
           11848,
           11848,
+          11854,
           11854,
           11854,
           11854,
@@ -86687,6 +86953,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 13:48:08 2026 \u002B0100",
         "message": "fix: repeat the scoped modifier of parameters in generated mocks (#1256)"
+      },
+      {
+        "sha": "44038df0e410dde355ece17d77a769e1fb1d20ac",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 13:53:56 2026 \u002B0100",
+        "message": "feat: record the type arguments of generic method calls (#1249)"
       }
     ],
     "labels": [
@@ -86867,7 +87139,8 @@ window.BENCHMARK_DATA = {
       "0629bcf0",
       "a2767e7d",
       "c3da980f",
-      "5ced4c12"
+      "5ced4c12",
+      "44038df0"
     ],
     "datasets": [
       {
@@ -87051,7 +87324,8 @@ window.BENCHMARK_DATA = {
           1559.7213279179164,
           1528.4365247090657,
           1399.5795584360758,
-          1243.9314677374703
+          1243.9314677374703,
+          1623.6941612243652
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -87170,6 +87444,7 @@ window.BENCHMARK_DATA = {
           4016,
           4016,
           4032,
+          4040,
           4040,
           4040,
           4040,
@@ -87432,7 +87707,8 @@ window.BENCHMARK_DATA = {
           946.4944089889526,
           923.8674200693766,
           878.0644424438476,
-          794.0803897721427
+          794.0803897721427,
+          967.0030750274658
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -87444,6 +87720,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2960,
           2960,
           2960,
           2960,
@@ -87813,7 +88090,8 @@ window.BENCHMARK_DATA = {
           3447.36548538208,
           3141.9883127848307,
           2743.5612564086914,
-          2685.3231060321514
+          2685.3231060321514,
+          3343.3252634684245
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -87977,6 +88255,7 @@ window.BENCHMARK_DATA = {
           8600,
           8600,
           8600,
+          8328,
           8328,
           8328,
           8328,
@@ -88194,7 +88473,8 @@ window.BENCHMARK_DATA = {
           129925.15515950522,
           129130.59521484375,
           82355.52842494419,
-          81827.55775553385
+          81827.55775553385,
+          129203.15779622395
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -88383,7 +88663,8 @@ window.BENCHMARK_DATA = {
           25115,
           25115,
           25114,
-          25114
+          25114,
+          25115
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -88575,7 +88856,8 @@ window.BENCHMARK_DATA = {
           26029.321350097656,
           23332.442087809246,
           18246.340818277993,
-          15926.918902587891
+          15926.918902587891,
+          25542.043518066406
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -88764,7 +89046,8 @@ window.BENCHMARK_DATA = {
           25665,
           23481,
           23481,
-          23481
+          23481,
+          25497
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -88956,7 +89239,8 @@ window.BENCHMARK_DATA = {
           28062.496343994142,
           28361.289978027344,
           22724.863362630207,
-          19535.833696637834
+          19535.833696637834,
+          27775.07677968343
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -89144,6 +89428,7 @@ window.BENCHMARK_DATA = {
           55213,
           55216,
           55217,
+          55216,
           55216,
           55216
         ],
@@ -90227,6 +90512,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 13:48:08 2026 \u002B0100",
         "message": "fix: repeat the scoped modifier of parameters in generated mocks (#1256)"
+      },
+      {
+        "sha": "44038df0e410dde355ece17d77a769e1fb1d20ac",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 13:53:56 2026 \u002B0100",
+        "message": "feat: record the type arguments of generic method calls (#1249)"
       }
     ],
     "labels": [
@@ -90407,7 +90698,8 @@ window.BENCHMARK_DATA = {
       "0629bcf0",
       "a2767e7d",
       "c3da980f",
-      "5ced4c12"
+      "5ced4c12",
+      "44038df0"
     ],
     "datasets": [
       {
@@ -90591,7 +90883,8 @@ window.BENCHMARK_DATA = {
           124270.58053152902,
           123992.17061360677,
           103432.79189046223,
-          97609.89688546317
+          97609.89688546317,
+          122855.05207707331
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -90763,6 +91056,7 @@ window.BENCHMARK_DATA = {
           273320,
           273321,
           273320,
+          273321,
           273321,
           273321,
           273321,
@@ -90972,7 +91266,8 @@ window.BENCHMARK_DATA = {
           79215.78567068918,
           78641.79048665364,
           68335.86343819754,
-          65830.79465157645
+          65830.79465157645,
+          78681.0799235026
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -91158,6 +91453,7 @@ window.BENCHMARK_DATA = {
           208881,
           208881,
           208881,
+          208883,
           208883,
           208883,
           208883,
@@ -91353,7 +91649,8 @@ window.BENCHMARK_DATA = {
           311205.0106375558,
           295604.25525841344,
           251810.59957449776,
-          263806.75
+          263806.75,
+          307493.4302734375
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -91536,6 +91833,7 @@ window.BENCHMARK_DATA = {
           637529,
           637529,
           637529,
+          637530,
           637530,
           637530,
           637530,
@@ -91734,7 +92032,8 @@ window.BENCHMARK_DATA = {
           1520684.2742745536,
           1549664.930078125,
           1211341.891015625,
-          1188270.0891276042
+          1188270.0891276042,
+          1573501.1796875
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -91923,6 +92222,7 @@ window.BENCHMARK_DATA = {
           1692680,
           1692680,
           1692672,
+          1692680,
           1692680
         ],
         "borderColor": "#A052B0",
@@ -92115,7 +92415,8 @@ window.BENCHMARK_DATA = {
           1973895.532924107,
           1721633.9569010416,
           1351700.451450893,
-          1189048.8688802083
+          1189048.8688802083,
+          1881006.000751202
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -92304,7 +92605,8 @@ window.BENCHMARK_DATA = {
           1692911,
           1468916,
           1468915,
-          1468913
+          1468913,
+          1692727
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -92496,7 +92798,8 @@ window.BENCHMARK_DATA = {
           2878247.47421875,
           2882033.1729166666,
           2434072.315848214,
-          2174279.6786458334
+          2174279.6786458334,
+          2912754.4135416667
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -92685,6 +92988,7 @@ window.BENCHMARK_DATA = {
           4803387,
           4803387,
           4803385,
+          4803387,
           4803387
         ],
         "borderColor": "#4A6FA5",
@@ -93563,6 +93867,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 13:48:08 2026 \u002B0100",
         "message": "fix: repeat the scoped modifier of parameters in generated mocks (#1256)"
+      },
+      {
+        "sha": "44038df0e410dde355ece17d77a769e1fb1d20ac",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 13:53:56 2026 \u002B0100",
+        "message": "feat: record the type arguments of generic method calls (#1249)"
       }
     ],
     "labels": [
@@ -93709,7 +94019,8 @@ window.BENCHMARK_DATA = {
       "0629bcf0",
       "a2767e7d",
       "c3da980f",
-      "5ced4c12"
+      "5ced4c12",
+      "44038df0"
     ],
     "datasets": [
       {
@@ -93859,7 +94170,8 @@ window.BENCHMARK_DATA = {
           363.7760760307312,
           329.8879472732544,
           272.6471370288304,
-          378.4413247426351
+          378.4413247426351,
+          308.60062414805094
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -93944,6 +94256,7 @@ window.BENCHMARK_DATA = {
           1024,
           1024,
           1024,
+          1032,
           1032,
           1032,
           1032,
@@ -94172,7 +94485,8 @@ window.BENCHMARK_DATA = {
           462.21287496273334,
           403.33911549250286,
           368.1632709185282,
-          505.39745095570885
+          505.39745095570885,
+          391.2517778532846
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -94184,6 +94498,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1616,
           1616,
           1616,
           1616,
@@ -94485,7 +94800,8 @@ window.BENCHMARK_DATA = {
           697.3175009409587,
           610.1582585334778,
           525.2197403540978,
-          702.4195707184928
+          702.4195707184928,
+          556.519418557485
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -94615,6 +94931,7 @@ window.BENCHMARK_DATA = {
           2632,
           2632,
           2632,
+          1896,
           1896,
           1896,
           1896,
@@ -94798,7 +95115,8 @@ window.BENCHMARK_DATA = {
           331925.8650948661,
           334272.46707589284,
           205828.55641526444,
-          142474.87245396205
+          142474.87245396205,
+          117293.04321289062
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -94953,7 +95271,8 @@ window.BENCHMARK_DATA = {
           23282,
           23302,
           23302,
-          23358
+          23358,
+          23307
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -95111,7 +95430,8 @@ window.BENCHMARK_DATA = {
           16921.24230303083,
           16377.155143229167,
           11822.758481706891,
-          13493.8029491718
+          13493.8029491718,
+          10712.173217773438
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -95266,6 +95586,7 @@ window.BENCHMARK_DATA = {
           19554,
           19554,
           19853,
+          19515,
           19515
         ],
         "borderColor": "#5E2750",
@@ -95424,7 +95745,8 @@ window.BENCHMARK_DATA = {
           11886.98354288737,
           11416.43290601458,
           8402.641159057617,
-          8904.785763331822
+          8904.785763331822,
+          6740.109778340658
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -95579,7 +95901,8 @@ window.BENCHMARK_DATA = {
           14332,
           14332,
           14332,
-          14324
+          14324,
+          14325
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -96457,6 +96780,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 13:48:08 2026 \u002B0100",
         "message": "fix: repeat the scoped modifier of parameters in generated mocks (#1256)"
+      },
+      {
+        "sha": "44038df0e410dde355ece17d77a769e1fb1d20ac",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 13:53:56 2026 \u002B0100",
+        "message": "feat: record the type arguments of generic method calls (#1249)"
       }
     ],
     "labels": [
@@ -96603,7 +96932,8 @@ window.BENCHMARK_DATA = {
       "0629bcf0",
       "a2767e7d",
       "c3da980f",
-      "5ced4c12"
+      "5ced4c12",
+      "44038df0"
     ],
     "datasets": [
       {
@@ -96753,7 +97083,8 @@ window.BENCHMARK_DATA = {
           1636.848299153646,
           1566.6671951000508,
           1290.4625176021032,
-          1600.551956312997
+          1600.551956312997,
+          1236.7240865071615
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -96838,6 +97169,7 @@ window.BENCHMARK_DATA = {
           3040,
           3040,
           3040,
+          3048,
           3048,
           3048,
           3048,
@@ -97066,7 +97398,8 @@ window.BENCHMARK_DATA = {
           1561.1867983500163,
           1418.1746337890625,
           1205.7333302815755,
-          1553.4312032063801
+          1553.4312032063801,
+          1126.1911245492788
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -97078,6 +97411,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          3488,
           3488,
           3488,
           3488,
@@ -97379,7 +97713,8 @@ window.BENCHMARK_DATA = {
           4592.856900787354,
           4448.8064205463115,
           3501.289101664225,
-          4354.77657623291
+          4354.77657623291,
+          3286.861033630371
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -97509,6 +97844,7 @@ window.BENCHMARK_DATA = {
           9440,
           9440,
           9440,
+          8528,
           8528,
           8528,
           8528,
@@ -97692,7 +98028,8 @@ window.BENCHMARK_DATA = {
           375062.17486979166,
           374247.47673688614,
           238008.29825846353,
-          187453.4550606864
+          187453.4550606864,
+          144728.53986002604
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -97847,7 +98184,8 @@ window.BENCHMARK_DATA = {
           41155,
           41155,
           41153,
-          41259
+          41259,
+          41139
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -98005,7 +98343,8 @@ window.BENCHMARK_DATA = {
           29096.940022786457,
           29600.75373738607,
           21334.999572753906,
-          23292.366768973214
+          23292.366768973214,
+          17819.902071439305
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -98160,6 +98499,7 @@ window.BENCHMARK_DATA = {
           30101,
           30101,
           31439,
+          30082,
           30082
         ],
         "borderColor": "#5E2750",
@@ -98318,7 +98658,8 @@ window.BENCHMARK_DATA = {
           44886.86307373047,
           44226.812809244795,
           33206.05092773437,
-          36815.363065279445
+          36815.363065279445,
+          26858.406349690755
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -98473,6 +98814,7 @@ window.BENCHMARK_DATA = {
           60496,
           60496,
           60496,
+          60493,
           60493
         ],
         "borderColor": "#4A6FA5",
@@ -99351,6 +99693,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 13:48:08 2026 \u002B0100",
         "message": "fix: repeat the scoped modifier of parameters in generated mocks (#1256)"
+      },
+      {
+        "sha": "44038df0e410dde355ece17d77a769e1fb1d20ac",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 13:53:56 2026 \u002B0100",
+        "message": "feat: record the type arguments of generic method calls (#1249)"
       }
     ],
     "labels": [
@@ -99497,7 +99845,8 @@ window.BENCHMARK_DATA = {
       "0629bcf0",
       "a2767e7d",
       "c3da980f",
-      "5ced4c12"
+      "5ced4c12",
+      "44038df0"
     ],
     "datasets": [
       {
@@ -99647,7 +99996,8 @@ window.BENCHMARK_DATA = {
           144971.1502766927,
           143165.12805989583,
           109484.45924595425,
-          141130.63505859376
+          141130.63505859376,
+          106055.90675455729
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -99789,6 +100139,7 @@ window.BENCHMARK_DATA = {
           224809,
           224809,
           224808,
+          224809,
           224809,
           224809,
           224809,
@@ -99960,7 +100311,8 @@ window.BENCHMARK_DATA = {
           119257.77415364583,
           110304.3617640904,
           87586.83358328683,
-          120670.73866373698
+          120670.73866373698,
+          92221.09261067708
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -100106,6 +100458,7 @@ window.BENCHMARK_DATA = {
           209409,
           209409,
           209408,
+          209409,
           209409,
           209409,
           209409,
@@ -100273,7 +100626,8 @@ window.BENCHMARK_DATA = {
           386124.29537760414,
           380583.39222935267,
           279000.9676920573,
-          377703.0087890625
+          377703.0087890625,
+          288211.03922526044
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -100403,6 +100757,7 @@ window.BENCHMARK_DATA = {
           653538,
           653538,
           653538,
+          569234,
           569234,
           569234,
           569234,
@@ -100586,7 +100941,8 @@ window.BENCHMARK_DATA = {
           4384578.336979167,
           4280657.402083334,
           3125260.4544270835,
-          3179491.660481771
+          3179491.660481771,
+          2471524.7901141825
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -100741,7 +101097,8 @@ window.BENCHMARK_DATA = {
           1936429,
           1936429,
           1936409,
-          1936232
+          1936232,
+          1936120
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -100899,7 +101256,8 @@ window.BENCHMARK_DATA = {
           1229852.4366629464,
           1289445.430078125,
           991642.115094866,
-          986660.889453125
+          986660.889453125,
+          785336.2113932292
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -101054,7 +101412,8 @@ window.BENCHMARK_DATA = {
           1119152,
           1119044,
           1231610,
-          1117075
+          1117075,
+          1117064
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -101212,7 +101571,8 @@ window.BENCHMARK_DATA = {
           4289063.113541666,
           4022786.015066964,
           2983566.0123697915,
-          3542403.57890625
+          3542403.57890625,
+          2940564.208203125
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -101367,6 +101727,7 @@ window.BENCHMARK_DATA = {
           5052257,
           5051944,
           5052209,
+          5051646,
           5051646
         ],
         "borderColor": "#4A6FA5",
@@ -102245,6 +102606,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 13:48:08 2026 \u002B0100",
         "message": "fix: repeat the scoped modifier of parameters in generated mocks (#1256)"
+      },
+      {
+        "sha": "44038df0e410dde355ece17d77a769e1fb1d20ac",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Dec 4 13:53:56 2026 \u002B0100",
+        "message": "feat: record the type arguments of generic method calls (#1249)"
       }
     ],
     "labels": [
@@ -102391,7 +102758,8 @@ window.BENCHMARK_DATA = {
       "0629bcf0",
       "a2767e7d",
       "c3da980f",
-      "5ced4c12"
+      "5ced4c12",
+      "44038df0"
     ],
     "datasets": [
       {
@@ -102541,7 +102909,8 @@ window.BENCHMARK_DATA = {
           2762.3166496276854,
           2652.794326019287,
           3386.6467566856973,
-          3464.19478225708
+          3464.19478225708,
+          3496.8148068019323
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -102626,6 +102995,7 @@ window.BENCHMARK_DATA = {
           2288,
           2288,
           2288,
+          2296,
           2296,
           2296,
           2296,
@@ -102854,7 +103224,8 @@ window.BENCHMARK_DATA = {
           2300.6296647878794,
           2385.2390894208634,
           3108.3780416761124,
-          3145.2652285257977
+          3145.2652285257977,
+          3254.99800153879
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -102866,6 +103237,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2288,
           2288,
           2288,
           2288,
@@ -103167,7 +103539,8 @@ window.BENCHMARK_DATA = {
           2649.5518651689804,
           2660.557249341692,
           3554.9729319981166,
-          3571.9331390380858
+          3571.9331390380858,
+          3545.314667020525
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -103297,6 +103670,7 @@ window.BENCHMARK_DATA = {
           2912,
           2912,
           2912,
+          2640,
           2640,
           2640,
           2640,
@@ -103480,7 +103854,8 @@ window.BENCHMARK_DATA = {
           9893.370952351888,
           9716.968617757162,
           14456.439362589519,
-          14394.991840907505
+          14394.991840907505,
+          14530.858499145508
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -103625,6 +104000,7 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11049,
+          11048,
           11048,
           11048,
           11048,
@@ -103793,7 +104169,8 @@ window.BENCHMARK_DATA = {
           8806.640139770509,
           8606.027532958984,
           12935.550373957707,
-          13066.47154017857
+          13066.47154017857,
+          12809.140910557338
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -103948,7 +104325,8 @@ window.BENCHMARK_DATA = {
           14632,
           14633,
           14633,
-          14633
+          14633,
+          15025
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -104106,7 +104484,8 @@ window.BENCHMARK_DATA = {
           9020.157099405924,
           8879.721528116863,
           13624.70539855957,
-          13402.788432820638
+          13402.788432820638,
+          13556.20629272461
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -104259,6 +104638,7 @@ window.BENCHMARK_DATA = {
           14620,
           14620,
           14614,
+          14620,
           14620,
           14620,
           14620
