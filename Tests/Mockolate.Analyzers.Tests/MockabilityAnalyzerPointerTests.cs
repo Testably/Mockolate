@@ -145,9 +145,9 @@ public sealed partial class MockabilityAnalyzerPointerTests
 				         """));
 
 	[Test]
-	[Arguments("abstract int* MyBaseType.MyMember();", "MyNamespace.MyAbstractType.MyNamespace.MyBaseType.MyMember()")]
-	[Arguments("abstract int* MyBaseType.MyProperty { get; }", "MyNamespace.MyAbstractType.MyNamespace.MyBaseType.MyProperty")]
-	[Arguments("abstract event PointerHandler MyBaseType.MyEvent;", "MyNamespace.MyAbstractType.MyNamespace.MyBaseType.MyEvent")]
+	[Arguments("abstract int* MyBaseType.MyMember();", "MyNamespace.MyBaseType.MyMember()")]
+	[Arguments("abstract int* MyBaseType.MyProperty { get; }", "MyNamespace.MyBaseType.MyProperty")]
+	[Arguments("abstract event PointerHandler MyBaseType.MyEvent;", "MyNamespace.MyBaseType.MyEvent")]
 	public async Task WhenInterfaceMemberWithAPointerTypeIsDeclaredAbstractAgainByAnInheritedInterface_ShouldBeFlagged(
 		string member, string reportedMember)
 		=> await Verifier
@@ -166,6 +166,42 @@ public sealed partial class MockabilityAnalyzerPointerTests
 				         }
 
 				         public interface MyType : MyAbstractType
+				         {
+				         }
+				         """),
+				Verifier.Diagnostic(Rules.MockabilityRule)
+					.WithLocation(0)
+					.WithArguments("MyNamespace.MyType",
+						$"the member '{reportedMember}' must be implemented, but its signature uses the type 'int*', and pointer types are not supported")
+			);
+
+	[Test]
+	[Arguments("int* MyMember();", "int* MyBaseType.MyMember() => null;", "MyNamespace.MyBaseType.MyMember()")]
+	[Arguments("int* MyMember() => null;", "int* MyBaseType.MyMember() => null;", "MyNamespace.MyBaseType.MyMember()")]
+	[Arguments("int* MyProperty { get; }", "int* MyBaseType.MyProperty => null;", "MyNamespace.MyBaseType.MyProperty")]
+	[Arguments("event PointerHandler MyEvent;", "event PointerHandler MyBaseType.MyEvent { add { } remove { } }",
+		"MyNamespace.MyBaseType.MyEvent")]
+	public async Task WhenInterfaceMemberWithAPointerTypeHasTwoMostSpecificImplementations_ShouldBeFlagged(
+		string baseMember, string implementation, string reportedMember)
+		=> await Verifier
+			.VerifyAnalyzerAsync(
+				Source($$"""
+				         public unsafe interface MyBaseType
+				         {
+				         	{{baseMember}}
+				         }
+
+				         public unsafe interface MyFirstType : MyBaseType
+				         {
+				         	{{implementation}}
+				         }
+
+				         public unsafe interface MySecondType : MyBaseType
+				         {
+				         	{{implementation}}
+				         }
+
+				         public interface MyType : MyFirstType, MySecondType
 				         {
 				         }
 				         """),
@@ -374,6 +410,56 @@ public sealed partial class MockabilityAnalyzerPointerTests
 				.WithLocation(0)
 				.WithArguments("MyNamespace.MyType",
 					"the member 'MyNamespace.MyType.MyMember()' must be implemented, but its signature uses the type 'int*', and pointer types are not supported")
+		);
+
+	[Test]
+	public async Task WhenOnlyTheCombinationRequiresAMemberThatUsesAPointerType_ShouldBeFlagged() => await Verifier
+		.VerifyAnalyzerAsync(
+			"""
+			namespace Mockolate
+			{
+				internal static partial class MockExtensionsForIMyLeft
+				{
+					extension(MyNamespace.IMyLeft mock)
+					{
+						public static MyNamespace.IMyLeft CreateMock() => default!;
+						public MyNamespace.IMyLeft Implementing<TInterface>() => default!;
+					}
+				}
+			}
+
+			namespace MyNamespace
+			{
+				using Mockolate;
+
+				public unsafe interface IMyBase
+				{
+					int* MyMember() => null;
+				}
+
+				public unsafe interface IMyLeft : IMyBase
+				{
+					int* IMyBase.MyMember() => null;
+				}
+
+				public unsafe interface IMyRight : IMyBase
+				{
+					int* IMyBase.MyMember() => null;
+				}
+
+				public class MyClass
+				{
+					public void MyTest()
+					{
+						_ = IMyLeft.CreateMock().Implementing<{|#0:IMyRight|}>();
+					}
+				}
+			}
+			""",
+			Verifier.Diagnostic(Rules.MockabilityRule)
+				.WithLocation(0)
+				.WithArguments("MyNamespace.IMyRight",
+					"together with the other mocked types, the member 'MyNamespace.IMyBase.MyMember()' must be implemented, but its signature uses the type 'int*', and pointer types are not supported")
 		);
 
 	private static string Source(string declarations, string mockedType = "MyType")

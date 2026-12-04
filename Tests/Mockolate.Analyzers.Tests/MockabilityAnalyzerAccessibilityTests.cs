@@ -138,6 +138,121 @@ public sealed partial class MockabilityAnalyzerAccessibilityTests
 			""");
 
 	[Test]
+	[Arguments("internal void MyMember() { }", "abstract void IMyBaseType.MyMember();", "Ext.IMyBaseType.MyMember()")]
+	[Arguments("internal int MyMember => 1;", "abstract int IMyBaseType.MyMember { get; }", "Ext.IMyBaseType.MyMember.get")]
+	[Arguments("int MyMember { get => 1; internal set { } }", "abstract int IMyBaseType.MyMember { get; set; }",
+		"Ext.IMyBaseType.MyMember.set")]
+	[Arguments("internal event System.EventHandler MyMember { add { } remove { } }",
+		"abstract event System.EventHandler IMyBaseType.MyMember;", "Ext.IMyBaseType.MyMember")]
+	public async Task WhenInaccessibleInterfaceMemberIsDeclaredAbstractAgain_ShouldBeFlagged(string baseMember,
+		string reabstraction, string reportedMember) => await Verifier
+		.VerifyAnalyzerWithReferencedProjectAsync(
+			MockCreation,
+			$$"""
+			  namespace Ext
+			  {
+			  	public interface IMyBaseType
+			  	{
+			  		{{baseMember}}
+			  	}
+
+			  	public interface MyExternalType : IMyBaseType
+			  	{
+			  		{{reabstraction}}
+			  	}
+			  }
+			  """,
+			Verifier.Diagnostic(Rules.MockabilityRule)
+				.WithLocation(0)
+				.WithArguments("Ext.MyExternalType",
+					$"the member '{reportedMember}' must be implemented, but it is not accessible from this assembly")
+		);
+
+	[Test]
+	public async Task WhenInaccessibleInterfaceMemberHasTwoMostSpecificImplementations_ShouldBeFlagged() => await Verifier
+		.VerifyAnalyzerWithReferencedProjectAsync(
+			MockCreation,
+			"""
+			namespace Ext
+			{
+				public interface IMyBaseType
+				{
+					internal void MyMember();
+				}
+
+				public interface IMyFirstType : IMyBaseType
+				{
+					void IMyBaseType.MyMember() { }
+				}
+
+				public interface IMySecondType : IMyBaseType
+				{
+					void IMyBaseType.MyMember() { }
+				}
+
+				public interface MyExternalType : IMyFirstType, IMySecondType
+				{
+				}
+			}
+			""",
+			Verifier.Diagnostic(Rules.MockabilityRule)
+				.WithLocation(0)
+				.WithArguments("Ext.MyExternalType",
+					"the member 'Ext.IMyBaseType.MyMember()' must be implemented, but it is not accessible from this assembly")
+		);
+
+	[Test]
+	[Arguments("protected void MyMember() { }", false)]
+	[Arguments("internal void MyMember() { }", true)]
+	public async Task WhenInterfaceMemberThatIsDeclaredAbstractAgainIsAccessible_ShouldNotBeFlagged(string baseMember,
+		bool internalsVisibleToTestProject) => await Verifier
+		.VerifyAnalyzerWithReferencedProjectAsync(
+			MockCreation,
+			$$"""
+			  {{(internalsVisibleToTestProject ? """[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("TestProject")]""" : "")}}
+			  namespace Ext
+			  {
+			  	public interface IMyBaseType
+			  	{
+			  		{{baseMember}}
+			  	}
+
+			  	public interface MyExternalType : IMyBaseType
+			  	{
+			  		abstract void IMyBaseType.MyMember();
+			  	}
+			  }
+			  """);
+
+	[Test]
+	public async Task WhenInaccessibleInterfaceMemberHasOneMostSpecificImplementation_ShouldNotBeFlagged() => await Verifier
+		.VerifyAnalyzerWithReferencedProjectAsync(
+			MockCreation,
+			"""
+			namespace Ext
+			{
+				public interface IMyBaseType
+				{
+					internal void MyMember();
+				}
+
+				public interface IMyFirstType : IMyBaseType
+				{
+					void IMyBaseType.MyMember() { }
+				}
+
+				public interface IMySecondType : IMyFirstType
+				{
+					void IMyBaseType.MyMember() { }
+				}
+
+				public interface MyExternalType : IMyFirstType, IMySecondType
+				{
+				}
+			}
+			""");
+
+	[Test]
 	public async Task WhenInaccessibleAbstractMemberIsReDeclaredAsAbstract_ShouldBeFlagged() => await Verifier
 		.VerifyAnalyzerWithReferencedProjectAsync(
 			MockCreation,

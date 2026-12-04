@@ -66,6 +66,121 @@ public sealed partial class MockabilityAnalyzerTests
 		);
 
 	[Test]
+	public async Task WhenImplementingAnInterfaceThatAddsASecondDefaultImplementationOfANonPublicMember_ShouldBeFlagged() => await Verifier
+		.VerifyAnalyzerAsync(
+			$$"""
+			  {{GeneratedPrefix("MyNamespace.IMyLeft", true)}}
+
+			  namespace MyNamespace
+			  {
+			  	using Mockolate;
+
+			  	public interface IMyBase
+			  	{
+			  		protected int Get() => 0;
+			  	}
+
+			  	public interface IMyLeft : IMyBase
+			  	{
+			  		int IMyBase.Get() => 1;
+			  	}
+
+			  	public interface IMyRight : IMyBase
+			  	{
+			  		int IMyBase.Get() => 2;
+			  	}
+
+			  	public class MyClass
+			  	{
+			  		public void MyTest()
+			  		{
+			  			IMyLeft.CreateMock().Implementing<{|#0:IMyRight|}>();
+			  		}
+			  	}
+			  }
+			  """,
+			Verifier.Diagnostic(Rules.MockabilityRule)
+				.WithLocation(0)
+				.WithArguments("MyNamespace.IMyRight",
+					"together with the other mocked types, the member 'MyNamespace.IMyBase.Get()' must be implemented, but it is not public, and a mock of several types cannot implement it")
+		);
+
+	[Test]
+	public async Task WhenImplementingAnInterfaceThatMakesAPublicMemberRequired_ShouldNotBeFlagged() => await Verifier
+		.VerifyAnalyzerAsync(
+			$$"""
+			  {{GeneratedPrefix("MyNamespace.IMyBase", true)}}
+
+			  namespace MyNamespace
+			  {
+			  	using Mockolate;
+
+			  	public interface IMyBase
+			  	{
+			  		int Get() => 0;
+			  	}
+
+			  	public interface IMyDerived : IMyBase
+			  	{
+			  		abstract int IMyBase.Get();
+			  	}
+
+			  	public class MyClass
+			  	{
+			  		public void MyTest()
+			  		{
+			  			IMyBase.CreateMock().Implementing<IMyDerived>();
+			  		}
+			  	}
+			  }
+			  """
+		);
+
+	[Test]
+	[Arguments("IMyBase", "IMyDerived")]
+	[Arguments("IMyOther", "IMyDerived")]
+	[Arguments("IMyDerived", "IMyOther")]
+	[Arguments("MyBaseClass", "IMyDerived")]
+	public async Task WhenImplementingAnInterfaceThatDeclaresANonPublicMemberAbstractAgain_ShouldNotBeFlagged(
+		string mockedType, string additionalType) => await Verifier
+		.VerifyAnalyzerAsync(
+			$$"""
+			  {{GeneratedPrefix($"MyNamespace.{mockedType}", true)}}
+
+			  namespace MyNamespace
+			  {
+			  	using Mockolate;
+
+			  	public interface IMyBase
+			  	{
+			  		protected int Get() => 0;
+			  	}
+
+			  	public interface IMyDerived : IMyBase
+			  	{
+			  		abstract int IMyBase.Get();
+			  	}
+
+			  	public interface IMyOther : IMyBase
+			  	{
+			  	}
+
+			  	public class MyBaseClass : IMyBase
+			  	{
+			  	}
+
+			  	public class MyClass
+			  	{
+			  		public void MyTest()
+			  		{
+			  			{{mockedType}}.CreateMock().Implementing<{{additionalType}}>();
+			  		}
+			  	}
+			  }
+			  """
+		);
+
+	[Test]
 	public async Task WhenInvocationIsNotMemberAccess_ShouldNotBeFlagged() => await Verifier
 		.VerifyAnalyzerAsync(
 			"""

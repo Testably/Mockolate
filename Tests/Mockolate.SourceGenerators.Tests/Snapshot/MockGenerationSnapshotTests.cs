@@ -620,6 +620,14 @@ public sealed partial class MockGenerationSnapshotTests
             """,
             []),
         new(
+            "ReabstractedAndDiamondMembers_CanBeCreated",
+            ["IReabstractedAndDiamondMembers.cs",],
+            """
+            IReabstractedMembers sut1 = IReabstractedMembers.CreateMock();
+            IDiamondMembers sut2 = IDiamondMembers.CreateMock();
+            """,
+            []),
+        new(
             "RefReturnDelegates_CanBeCreated",
             ["RefReturnDelegates.cs",],
             """

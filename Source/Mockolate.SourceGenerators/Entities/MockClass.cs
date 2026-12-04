@@ -20,6 +20,8 @@ internal sealed class MockClass : Class, IEquatable<MockClass>
 			type.ToDisplayString(IdentityFormat) + "@" + string.Join(",", GetAssemblyNames(type))));
 		AdditionalImplementations = new EquatableArray<Class>(
 			types.Skip(1).Select(x => new Class(x, sourceAssembly)).ToArray());
+		HasMemberRequiredByCombination = InterfaceImplementations.FindMemberRequiredByCombination(types,
+			member => Helpers.HasNonPublicPart(member) || Helpers.HasPointerInSignature(member)) is not null;
 
 		(EquatableArray<ImplementedMember<Method>> implementedMethods,
 			EquatableArray<ImplementedMember<Property>> implementedProperties,
@@ -62,6 +64,13 @@ internal sealed class MockClass : Class, IEquatable<MockClass>
 
 		_mockSurfaceHash = ComputeMockSurfaceHash();
 	}
+
+	/// <summary>
+	///     Whether the combined types re-abstract a non-public member or one with a pointer type, or inherit two default
+	///     implementations of it, while each interface that inherits it keeps a default implementation on its own.
+	///     The combination mock cannot implement such a member, so it is not generated.
+	/// </summary>
+	public bool HasMemberRequiredByCombination { get; }
 
 	/// <summary>
 	///     Whether this mock can be returned as an auto-mock (see <see cref="Type.IsAutoMockable" />).
@@ -328,6 +337,7 @@ internal sealed class MockClass : Class, IEquatable<MockClass>
 		: base(original, features)
 	{
 		IsAutoMockable = original.IsAutoMockable;
+		HasMemberRequiredByCombination = original.HasMemberRequiredByCombination;
 		FrameworkNamespace = original.FrameworkNamespace;
 		IsDiscovered = original.IsDiscovered;
 		IdentityKey = original.IdentityKey;
@@ -371,6 +381,7 @@ internal sealed class MockClass : Class, IEquatable<MockClass>
 		hash = unchecked((hash * 17) + ImplementedProperties.GetHashCode());
 		hash = unchecked((hash * 17) + ImplementedEvents.GetHashCode());
 		hash = unchecked((hash * 17) + HiddenBaseInterfaces.GetHashCode());
+		hash = unchecked((hash * 17) + (HasMemberRequiredByCombination ? 1 : 0));
 		if (Constructors is { } constructors)
 		{
 			hash = unchecked((hash * 17) + constructors.GetHashCode());
