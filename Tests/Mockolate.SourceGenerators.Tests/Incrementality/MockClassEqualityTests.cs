@@ -87,6 +87,36 @@ public sealed partial class MockClassEqualityTests
 	}
 
 	[Test]
+	public async Task TwoMockClassesWithMethodsThatDifferInUnscopedRef_ShouldNotBeEqual()
+	{
+		(Compilation scopedCompilation, INamedTypeSymbol[] scoped) = ParseSymbols(
+			"public interface IRef { ref int Get(ref int value); }", "IRef");
+		(Compilation unscopedCompilation, INamedTypeSymbol[] unscoped) = ParseSymbols(
+			"public interface IRef { ref int Get([System.Diagnostics.CodeAnalysis.UnscopedRef] ref int value); }", "IRef");
+
+		MockClass a = new([scoped[0],], scopedCompilation);
+		MockClass b = new([unscoped[0],], unscopedCompilation);
+
+		await That(a.Equals(b)).IsFalse()
+			.Because("the mock repeats the attribute");
+	}
+
+	[Test]
+	public async Task TwoMockClassesWithIndexersThatDifferInTheRefKindOfTheirKey_ShouldNotBeEqual()
+	{
+		(Compilation inCompilation, INamedTypeSymbol[] inKey) = ParseSymbols(
+			"public interface IKeyed { int this[in int key] { get; } }", "IKeyed");
+		(Compilation refReadOnlyCompilation, INamedTypeSymbol[] refReadOnlyKey) = ParseSymbols(
+			"public interface IKeyed { int this[ref readonly int key] { get; } }", "IKeyed");
+
+		MockClass a = new([inKey[0],], inCompilation);
+		MockClass b = new([refReadOnlyKey[0],], refReadOnlyCompilation);
+
+		await That(a.Equals(b)).IsFalse()
+			.Because("both keys are set up alike, but the mock repeats the declared modifier");
+	}
+
+	[Test]
 	public async Task TwoMockClassesWithDifferentConstructorsWithoutArguments_ShouldNotBeEqual()
 	{
 		(Compilation unrelatedCompilation, INamedTypeSymbol[] unrelated) = ParseSymbols(

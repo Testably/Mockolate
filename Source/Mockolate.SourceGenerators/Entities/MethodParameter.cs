@@ -70,13 +70,28 @@ internal readonly record struct MethodParameter
 	public bool IsNullableAnnotated { get; }
 	public Type Type { get; }
 	public string Name { get; }
-	public RefKind RefKind { get; }
+	public RefKind RefKind { get; private init; }
 
 	/// <summary>
-	///     Whether the parameter is passed by reference and marked with a public <c>[UnscopedRef]</c>, which a mock
-	///     constructor repeats to pass the parameter on to the base constructor.
+	///     Whether the indexer key is declared <c>ref readonly</c>. <see cref="AsIndexerKey" /> sets up and verifies such
+	///     a key like an <see langword="in" /> key, while the declaration of the indexer repeats the modifier.
+	/// </summary>
+	public bool IsRefReadOnlyIndexerKey { get; private init; }
+
+	/// <summary>
+	///     Whether the parameter is passed by reference and marked with a public <c>[UnscopedRef]</c>, which a
+	///     declaration matching the original signature repeats.
 	/// </summary>
 	public bool IsUnscopedRef { get; }
+
+	/// <summary>
+	///     The parameter as an indexer key: the indexer setups have no slot for a by-reference matcher, so a
+	///     <c>ref readonly</c> key outside the ref-struct pipeline is set up and verified like an <see langword="in" /> key.
+	/// </summary>
+	internal MethodParameter AsIndexerKey()
+		=> RefKind == RefKind.RefReadOnlyParameter && !Type.IsRefStruct
+			? this with { RefKind = RefKind.In, IsRefReadOnlyIndexerKey = true, }
+			: this;
 
 	internal static MethodParameter From(IParameterSymbol symbol)
 	{

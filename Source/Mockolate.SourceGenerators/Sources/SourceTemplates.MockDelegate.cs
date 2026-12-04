@@ -70,7 +70,7 @@ internal static partial class SourceTemplates
 		};
 		sb.Append("\t\tprivate ").Append(returnRefPrefix)
 			.Append(delegateMethod.ReturnType == Type.Void ? "void" : delegateMethod.ReturnType.Fullname).Append(" Invoke(")
-			.Append(string.Join(", ", delegateMethod.Parameters.Select(p => $"{p.GetScopedModifier()}{p.RefKind.GetString()}{p.Type.Fullname} {p.Name}"))).Append(')').AppendLine();
+			.Append(string.Join(", ", delegateMethod.Parameters.Select(p => $"{p.GetUnscopedRefAttribute()}{p.GetScopedModifier()}{p.RefKind.GetString()}{p.Type.Fullname} {p.Name}"))).Append(')').AppendLine();
 		sb.Append("\t\t{").AppendLine();
 		AppendMockDelegateInvokeBody(sb, delegateMethod, mockRegistryName, memberIds, memberIdPrefix, autoMocking);
 		sb.Append("\t\t}").AppendLine();
