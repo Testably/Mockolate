@@ -2418,6 +2418,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 23:17:57 2026 \u002B0100",
         "message": "fix: repeat \u0060[UnscopedRef]\u0060 also when the mocked assembly polyfills it internally (#1265)"
+      },
+      {
+        "sha": "44fae07e9a1a201a21ebf4a9f715217dc50ced77",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 5 01:09:19 2026 \u002B0100",
+        "message": "fix: track the handler mock of an HttpClient mock in TrackCallOrder (#1269)"
       }
     ],
     "labels": [
@@ -2823,7 +2829,8 @@ window.BENCHMARK_DATA = {
       "bd8e1874",
       "8d34665b",
       "df784130",
-      "6e73f88b"
+      "6e73f88b",
+      "44fae07e"
     ],
     "datasets": [
       {
@@ -3232,7 +3239,8 @@ window.BENCHMARK_DATA = {
           223.61324011484783,
           210.45196139017742,
           155.05995937756128,
-          129.73237220446268
+          129.73237220446268,
+          196.09828351338703
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3561,6 +3569,7 @@ window.BENCHMARK_DATA = {
           800,
           800,
           800,
+          808,
           808,
           808,
           808,
@@ -4063,7 +4072,8 @@ window.BENCHMARK_DATA = {
           105196.71775716146,
           106185.7443359375,
           35356.90179036458,
-          31454.011662409855
+          31454.011662409855,
+          36166.321813964845
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4477,7 +4487,8 @@ window.BENCHMARK_DATA = {
           9056,
           9135,
           9046,
-          9055
+          9055,
+          9126
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4894,7 +4905,8 @@ window.BENCHMARK_DATA = {
           4698.435344441732,
           4444.065345177283,
           3098.295432027181,
-          2492.919689687093
+          2492.919689687093,
+          3524.201010131836
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5055,6 +5067,7 @@ window.BENCHMARK_DATA = {
           7896,
           7896,
           7896,
+          7864,
           7864,
           7864,
           7864,
@@ -5725,7 +5738,8 @@ window.BENCHMARK_DATA = {
           4598.796524047852,
           4462.19649810791,
           2722.3322797921987,
-          2524.026708920797
+          2524.026708920797,
+          2997.895495859782
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -6139,7 +6153,8 @@ window.BENCHMARK_DATA = {
           6930,
           6930,
           6924,
-          6930
+          6930,
+          6924
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -6556,7 +6571,8 @@ window.BENCHMARK_DATA = {
           205.13352969487508,
           202.57594579458237,
           175.3724476337433,
-          137.43549880614648
+          137.43549880614648,
+          189.1974217380796
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -6722,6 +6738,7 @@ window.BENCHMARK_DATA = {
           736,
           736,
           736,
+          616,
           616,
           616,
           616,
@@ -7387,7 +7404,8 @@ window.BENCHMARK_DATA = {
           256.5001436233521,
           252.35802777608237,
           213.31987913449606,
-          183.07159786957962
+          183.07159786957962,
+          251.28992630640667
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -7761,6 +7779,7 @@ window.BENCHMARK_DATA = {
           1352,
           1352,
           1352,
+          1064,
           1064,
           1064,
           1064,
@@ -10233,6 +10252,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 23:17:57 2026 \u002B0100",
         "message": "fix: repeat \u0060[UnscopedRef]\u0060 also when the mocked assembly polyfills it internally (#1265)"
+      },
+      {
+        "sha": "44fae07e9a1a201a21ebf4a9f715217dc50ced77",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 5 01:09:19 2026 \u002B0100",
+        "message": "fix: track the handler mock of an HttpClient mock in TrackCallOrder (#1269)"
       }
     ],
     "labels": [
@@ -10638,7 +10663,8 @@ window.BENCHMARK_DATA = {
       "bd8e1874",
       "8d34665b",
       "df784130",
-      "6e73f88b"
+      "6e73f88b",
+      "44fae07e"
     ],
     "datasets": [
       {
@@ -11047,7 +11073,8 @@ window.BENCHMARK_DATA = {
           118.55130038942609,
           185.58677320480348,
           160.86972078255243,
-          194.09485727090103
+          194.09485727090103,
+          152.9430557568868
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -11376,6 +11403,7 @@ window.BENCHMARK_DATA = {
           712,
           712,
           712,
+          720,
           720,
           720,
           720,
@@ -11878,7 +11906,8 @@ window.BENCHMARK_DATA = {
           10903.33934733073,
           12643.905517578125,
           13776.319181169782,
-          12803.660994466145
+          12803.660994466145,
+          14724.475106375558
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -12292,7 +12321,8 @@ window.BENCHMARK_DATA = {
           12761,
           12761,
           12760,
-          12761
+          12761,
+          12922
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -12709,7 +12739,8 @@ window.BENCHMARK_DATA = {
           4302.373476664226,
           5198.501442500523,
           5149.616910298665,
-          5294.836648050944
+          5294.836648050944,
+          5868.357312520345
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -12870,6 +12901,7 @@ window.BENCHMARK_DATA = {
           9264,
           9264,
           9264,
+          9192,
           9192,
           9192,
           9192,
@@ -13540,7 +13572,8 @@ window.BENCHMARK_DATA = {
           195081.22814127605,
           159083.15042550224,
           237664.7930733817,
-          158611.58684430804
+          158611.58684430804,
+          223266.48268229168
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -13954,7 +13987,8 @@ window.BENCHMARK_DATA = {
           15619,
           15579,
           15586,
-          15578
+          15578,
+          15618
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -14371,7 +14405,8 @@ window.BENCHMARK_DATA = {
           147.19980800151825,
           214.8808584042958,
           187.21719322885787,
-          217.43447754933283
+          217.43447754933283,
+          169.19809894902366
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -14512,6 +14547,7 @@ window.BENCHMARK_DATA = {
           7352,
           7352,
           7352,
+          512,
           512,
           512,
           512,
@@ -15202,7 +15238,8 @@ window.BENCHMARK_DATA = {
           124.88580308641706,
           183.76978085835773,
           154.20110080923354,
-          247.16000429789224
+          247.16000429789224,
+          154.6181369304657
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -15336,6 +15373,7 @@ window.BENCHMARK_DATA = {
           1376,
           1376,
           1376,
+          1392,
           1392,
           1392,
           1392,
@@ -18048,6 +18086,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 23:17:57 2026 \u002B0100",
         "message": "fix: repeat \u0060[UnscopedRef]\u0060 also when the mocked assembly polyfills it internally (#1265)"
+      },
+      {
+        "sha": "44fae07e9a1a201a21ebf4a9f715217dc50ced77",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 5 01:09:19 2026 \u002B0100",
+        "message": "fix: track the handler mock of an HttpClient mock in TrackCallOrder (#1269)"
       }
     ],
     "labels": [
@@ -18453,7 +18497,8 @@ window.BENCHMARK_DATA = {
       "bd8e1874",
       "8d34665b",
       "df784130",
-      "6e73f88b"
+      "6e73f88b",
+      "44fae07e"
     ],
     "datasets": [
       {
@@ -18862,7 +18907,8 @@ window.BENCHMARK_DATA = {
           341.3520271380742,
           571.0417174611773,
           487.1985511779785,
-          599.4023235956828
+          599.4023235956828,
+          480.93805115563526
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -19191,6 +19237,7 @@ window.BENCHMARK_DATA = {
           1824,
           1824,
           1840,
+          1848,
           1848,
           1848,
           1848,
@@ -19693,7 +19740,8 @@ window.BENCHMARK_DATA = {
           402493.7748046875,
           246890.48157552083,
           530988.369547526,
-          522318.7329477164
+          522318.7329477164,
+          526968.9930138221
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -20107,6 +20155,7 @@ window.BENCHMARK_DATA = {
           38491,
           38577,
           38603,
+          38491,
           38491
         ],
         "borderColor": "#A052B0",
@@ -20524,7 +20573,8 @@ window.BENCHMARK_DATA = {
           113535.02922712054,
           79224.48568289621,
           209232.1854329427,
-          208205.65940755207
+          208205.65940755207,
+          206038.8130821815
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -20937,6 +20987,7 @@ window.BENCHMARK_DATA = {
           28100,
           28104,
           28086,
+          28156,
           28156,
           28156
         ],
@@ -21355,7 +21406,8 @@ window.BENCHMARK_DATA = {
           138721.0236328125,
           91992.9432047526,
           242049.20384114582,
-          239117.75060096153
+          239117.75060096153,
+          241185.47337239582
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -21769,7 +21821,8 @@ window.BENCHMARK_DATA = {
           30273,
           30247,
           30595,
-          30273
+          30273,
+          30597
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -22186,7 +22239,8 @@ window.BENCHMARK_DATA = {
           260.07982994959906,
           416.27869187082564,
           322.7224473953247,
-          326.4661318143209
+          326.4661318143209,
+          325.9282623437735
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -22600,6 +22654,7 @@ window.BENCHMARK_DATA = {
           1216,
           1216,
           1216,
+          1216,
           1216
         ],
         "borderColor": "#E84393",
@@ -22813,7 +22868,8 @@ window.BENCHMARK_DATA = {
           384.8166681607564,
           595.933324593764,
           528.8807500430515,
-          525.1944494247437
+          525.1944494247437,
+          513.1177042643229
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -22983,6 +23039,7 @@ window.BENCHMARK_DATA = {
           2208,
           2208,
           2208,
+          1744,
           1744,
           1744,
           1744,
@@ -25455,6 +25512,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 23:17:57 2026 \u002B0100",
         "message": "fix: repeat \u0060[UnscopedRef]\u0060 also when the mocked assembly polyfills it internally (#1265)"
+      },
+      {
+        "sha": "44fae07e9a1a201a21ebf4a9f715217dc50ced77",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 5 01:09:19 2026 \u002B0100",
+        "message": "fix: track the handler mock of an HttpClient mock in TrackCallOrder (#1269)"
       }
     ],
     "labels": [
@@ -25860,7 +25923,8 @@ window.BENCHMARK_DATA = {
       "bd8e1874",
       "8d34665b",
       "df784130",
-      "6e73f88b"
+      "6e73f88b",
+      "44fae07e"
     ],
     "datasets": [
       {
@@ -26269,7 +26333,8 @@ window.BENCHMARK_DATA = {
           940.3393500191825,
           1563.3692540486654,
           1182.7865035193306,
-          1256.9665924072265
+          1256.9665924072265,
+          1226.7135206858318
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -26598,6 +26663,7 @@ window.BENCHMARK_DATA = {
           2760,
           2760,
           2776,
+          2784,
           2784,
           2784,
           2784,
@@ -27100,7 +27166,8 @@ window.BENCHMARK_DATA = {
           411709.0196358817,
           275027.8298828125,
           531290.4485909598,
-          527056.9360727164
+          527056.9360727164,
+          535489.7543619792
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -27514,6 +27581,7 @@ window.BENCHMARK_DATA = {
           48079,
           47261,
           48174,
+          48063,
           48063
         ],
         "borderColor": "#A052B0",
@@ -27931,7 +27999,8 @@ window.BENCHMARK_DATA = {
           129284.08899864784,
           103118.40044759115,
           226431.84345703124,
-          229936.78979492188
+          229936.78979492188,
+          225118.5275065104
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -28344,6 +28413,7 @@ window.BENCHMARK_DATA = {
           41215,
           41215,
           41209,
+          41271,
           41271,
           41271
         ],
@@ -28762,7 +28832,8 @@ window.BENCHMARK_DATA = {
           156707.80916341147,
           111976.66445486886,
           265205.63450520835,
-          260913.52236328126
+          260913.52236328126,
+          264397.73189871653
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -29176,7 +29247,8 @@ window.BENCHMARK_DATA = {
           49930,
           49922,
           50262,
-          49926
+          49926,
+          50263
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -29593,7 +29665,8 @@ window.BENCHMARK_DATA = {
           632.9026767185757,
           868.3419862111409,
           766.4950446401324,
-          807.5119761784871
+          807.5119761784871,
+          791.2089399337768
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -30007,6 +30080,7 @@ window.BENCHMARK_DATA = {
           2296,
           2296,
           2296,
+          2296,
           2296
         ],
         "borderColor": "#E84393",
@@ -30220,7 +30294,8 @@ window.BENCHMARK_DATA = {
           1730.8475676218668,
           2624.0822898864744,
           2215.6575529915945,
-          2280.6786954243976
+          2280.6786954243976,
+          2316.1509211222333
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -30390,6 +30465,7 @@ window.BENCHMARK_DATA = {
           5248,
           5248,
           5248,
+          4808,
           4808,
           4808,
           4808,
@@ -32862,6 +32938,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 23:17:57 2026 \u002B0100",
         "message": "fix: repeat \u0060[UnscopedRef]\u0060 also when the mocked assembly polyfills it internally (#1265)"
+      },
+      {
+        "sha": "44fae07e9a1a201a21ebf4a9f715217dc50ced77",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 5 01:09:19 2026 \u002B0100",
+        "message": "fix: track the handler mock of an HttpClient mock in TrackCallOrder (#1269)"
       }
     ],
     "labels": [
@@ -33267,7 +33349,8 @@ window.BENCHMARK_DATA = {
       "bd8e1874",
       "8d34665b",
       "df784130",
-      "6e73f88b"
+      "6e73f88b",
+      "44fae07e"
     ],
     "datasets": [
       {
@@ -33676,7 +33759,8 @@ window.BENCHMARK_DATA = {
           176.62473223890578,
           88.96815120256863,
           85.5922820965449,
-          139.5940456390381
+          139.5940456390381,
+          82.21441873311997
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -34005,6 +34089,7 @@ window.BENCHMARK_DATA = {
           592,
           592,
           592,
+          600,
           600,
           600,
           600,
@@ -34507,7 +34592,8 @@ window.BENCHMARK_DATA = {
           4381.702314104353,
           2662.8960459572927,
           2659.1941182454425,
-          4450.850779215495
+          4450.850779215495,
+          2717.3964438805215
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -34868,6 +34954,7 @@ window.BENCHMARK_DATA = {
           6552,
           6552,
           6840,
+          6552,
           6552,
           6552,
           6552,
@@ -35338,7 +35425,8 @@ window.BENCHMARK_DATA = {
           6027.691402728741,
           3330.5155187334335,
           3246.910246785482,
-          5965.623503464919
+          5965.623503464919,
+          3317.141289520264
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -35628,6 +35716,7 @@ window.BENCHMARK_DATA = {
           9320,
           9320,
           9320,
+          9816,
           9816,
           9816,
           9816,
@@ -36169,7 +36258,8 @@ window.BENCHMARK_DATA = {
           4837.4277796427405,
           2747.694515546163,
           2633.141360727946,
-          4526.866080729166
+          4526.866080729166,
+          2881.2521896362305
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -36581,6 +36671,7 @@ window.BENCHMARK_DATA = {
           7509,
           7517,
           7504,
+          7517,
           7517,
           7517,
           7517
@@ -37000,7 +37091,8 @@ window.BENCHMARK_DATA = {
           222.1801973660787,
           125.72631646905627,
           119.47584161758422,
-          174.48912474314372
+          174.48912474314372,
+          124.90586504936218
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -37290,6 +37382,7 @@ window.BENCHMARK_DATA = {
           728,
           728,
           728,
+          808,
           808,
           808,
           808,
@@ -37831,7 +37924,8 @@ window.BENCHMARK_DATA = {
           325.150436265128,
           173.3454785346985,
           182.21263252894084,
-          253.73924371174402
+          253.73924371174402,
+          170.35457999706267
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -38205,6 +38299,7 @@ window.BENCHMARK_DATA = {
           1424,
           1424,
           1424,
+          1088,
           1088,
           1088,
           1088,
@@ -40677,6 +40772,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 23:17:57 2026 \u002B0100",
         "message": "fix: repeat \u0060[UnscopedRef]\u0060 also when the mocked assembly polyfills it internally (#1265)"
+      },
+      {
+        "sha": "44fae07e9a1a201a21ebf4a9f715217dc50ced77",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 5 01:09:19 2026 \u002B0100",
+        "message": "fix: track the handler mock of an HttpClient mock in TrackCallOrder (#1269)"
       }
     ],
     "labels": [
@@ -41082,7 +41183,8 @@ window.BENCHMARK_DATA = {
       "bd8e1874",
       "8d34665b",
       "df784130",
-      "6e73f88b"
+      "6e73f88b",
+      "44fae07e"
     ],
     "datasets": [
       {
@@ -41491,7 +41593,8 @@ window.BENCHMARK_DATA = {
           436.97414629799977,
           256.11332060740546,
           258.131927558354,
-          359.43914489746095
+          359.43914489746095,
+          249.1238943508693
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -41820,6 +41923,7 @@ window.BENCHMARK_DATA = {
           1096,
           1096,
           1096,
+          1104,
           1104,
           1104,
           1104,
@@ -42322,7 +42426,8 @@ window.BENCHMARK_DATA = {
           6451.079665120443,
           3990.5261432102748,
           3891.654860863319,
-          6708.016705104283
+          6708.016705104283,
+          3855.3169484819687
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -42683,6 +42788,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10824,
+          10536,
           10536,
           10536,
           10536,
@@ -43153,7 +43259,8 @@ window.BENCHMARK_DATA = {
           8839.659924098423,
           4814.503461020334,
           4856.831356302897,
-          9126.635343933105
+          9126.635343933105,
+          5122.0888112386065
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -43567,7 +43674,8 @@ window.BENCHMARK_DATA = {
           12840,
           12840,
           12840,
-          12841
+          12841,
+          12840
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -43984,7 +44092,8 @@ window.BENCHMARK_DATA = {
           8736.98135884603,
           4817.338079724993,
           4846.886466435024,
-          8362.142284938267
+          8362.142284938267,
+          4765.820572662354
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -44394,6 +44503,7 @@ window.BENCHMARK_DATA = {
           15754,
           15754,
           15748,
+          15754,
           15754,
           15754,
           15754,
@@ -44815,7 +44925,8 @@ window.BENCHMARK_DATA = {
           462.4012229601542,
           273.072463952578,
           283.42548100153607,
-          375.67663945470537
+          375.67663945470537,
+          276.7662145410265
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -45105,6 +45216,7 @@ window.BENCHMARK_DATA = {
           1088,
           1088,
           1088,
+          1168,
           1168,
           1168,
           1168,
@@ -45646,7 +45758,8 @@ window.BENCHMARK_DATA = {
           1415.6070544379097,
           853.56984601702,
           863.9541467030843,
-          1160.7045003450835
+          1160.7045003450835,
+          839.7794748624166
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -46020,6 +46133,7 @@ window.BENCHMARK_DATA = {
           3288,
           3288,
           3288,
+          2952,
           2952,
           2952,
           2952,
@@ -48492,6 +48606,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 23:17:57 2026 \u002B0100",
         "message": "fix: repeat \u0060[UnscopedRef]\u0060 also when the mocked assembly polyfills it internally (#1265)"
+      },
+      {
+        "sha": "44fae07e9a1a201a21ebf4a9f715217dc50ced77",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 5 01:09:19 2026 \u002B0100",
+        "message": "fix: track the handler mock of an HttpClient mock in TrackCallOrder (#1269)"
       }
     ],
     "labels": [
@@ -48897,7 +49017,8 @@ window.BENCHMARK_DATA = {
       "bd8e1874",
       "8d34665b",
       "df784130",
-      "6e73f88b"
+      "6e73f88b",
+      "44fae07e"
     ],
     "datasets": [
       {
@@ -49306,7 +49427,8 @@ window.BENCHMARK_DATA = {
           197.37376194000245,
           254.61252520879108,
           204.98241952487402,
-          217.8667434533437
+          217.8667434533437,
+          158.7837766647339
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -49635,6 +49757,7 @@ window.BENCHMARK_DATA = {
           920,
           920,
           920,
+          928,
           928,
           928,
           928,
@@ -50137,7 +50260,8 @@ window.BENCHMARK_DATA = {
           7841.721048990886,
           11289.326633998326,
           7467.405391148159,
-          7928.747763497488
+          7928.747763497488,
+          5262.818438720703
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -50551,7 +50675,8 @@ window.BENCHMARK_DATA = {
           10569,
           10569,
           10457,
-          10569
+          10569,
+          10568
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -50968,7 +51093,8 @@ window.BENCHMARK_DATA = {
           5640.981826782227,
           7579.2845458984375,
           5276.231924203726,
-          5396.2918085734045
+          5396.2918085734045,
+          3949.681746673584
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -51342,6 +51468,7 @@ window.BENCHMARK_DATA = {
           11664,
           11664,
           11664,
+          11688,
           11688,
           11688,
           11688,
@@ -51799,7 +51926,8 @@ window.BENCHMARK_DATA = {
           5195.8909383138025,
           8046.638169424875,
           5204.861609867641,
-          5596.031470235189
+          5596.031470235189,
+          3741.037703450521
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -52213,7 +52341,8 @@ window.BENCHMARK_DATA = {
           11196,
           11196,
           11196,
-          11196
+          11196,
+          11276
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -52630,7 +52759,8 @@ window.BENCHMARK_DATA = {
           137.073952124669,
           160.93989431063335,
           133.53945490519206,
-          138.8043997923533
+          138.8043997923533,
+          106.16836644808451
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -52796,6 +52926,7 @@ window.BENCHMARK_DATA = {
           616,
           616,
           616,
+          672,
           672,
           672,
           672,
@@ -53461,7 +53592,8 @@ window.BENCHMARK_DATA = {
           222.89594442049662,
           260.8383703549703,
           205.73933114324296,
-          228.24410711924236
+          228.24410711924236,
+          160.27446882541363
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -53835,6 +53967,7 @@ window.BENCHMARK_DATA = {
           1464,
           1464,
           1464,
+          1096,
           1096,
           1096,
           1096,
@@ -56307,6 +56440,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 23:17:57 2026 \u002B0100",
         "message": "fix: repeat \u0060[UnscopedRef]\u0060 also when the mocked assembly polyfills it internally (#1265)"
+      },
+      {
+        "sha": "44fae07e9a1a201a21ebf4a9f715217dc50ced77",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 5 01:09:19 2026 \u002B0100",
+        "message": "fix: track the handler mock of an HttpClient mock in TrackCallOrder (#1269)"
       }
     ],
     "labels": [
@@ -56712,7 +56851,8 @@ window.BENCHMARK_DATA = {
       "bd8e1874",
       "8d34665b",
       "df784130",
-      "6e73f88b"
+      "6e73f88b",
+      "44fae07e"
     ],
     "datasets": [
       {
@@ -57121,7 +57261,8 @@ window.BENCHMARK_DATA = {
           483.29732091086254,
           618.6041702270508,
           512.2133650461833,
-          597.6689740498861
+          597.6689740498861,
+          434.6558305422465
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -57450,6 +57591,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1792,
           1792,
           1792,
           1792,
@@ -57952,7 +58094,8 @@ window.BENCHMARK_DATA = {
           12513.461268107096,
           17971.659623209634,
           12459.15945325579,
-          12520.548300170898
+          12520.548300170898,
+          8740.31023864746
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -58366,6 +58509,7 @@ window.BENCHMARK_DATA = {
           18505,
           18505,
           17385,
+          18505,
           18505
         ],
         "borderColor": "#A052B0",
@@ -58783,7 +58927,8 @@ window.BENCHMARK_DATA = {
           12460.551854451498,
           17645.716443743026,
           13074.077245076498,
-          12208.384807332357
+          12208.384807332357,
+          8715.630748203823
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -59190,6 +59335,7 @@ window.BENCHMARK_DATA = {
           21553,
           21553,
           21552,
+          21553,
           21553,
           21553,
           21553,
@@ -59614,7 +59760,8 @@ window.BENCHMARK_DATA = {
           13094.993364606586,
           19455.470485142298,
           12727.87231680063,
-          13390.724467976888
+          13390.724467976888,
+          9191.00607808431
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -60028,7 +60175,8 @@ window.BENCHMARK_DATA = {
           30785,
           30785,
           30785,
-          30785
+          30785,
+          30866
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -60445,7 +60593,8 @@ window.BENCHMARK_DATA = {
           240.39065091950553,
           315.3500675201416,
           251.4742725690206,
-          254.36522150039673
+          254.36522150039673,
+          253.76187280019124
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -60611,6 +60760,7 @@ window.BENCHMARK_DATA = {
           904,
           904,
           904,
+          960,
           960,
           960,
           960,
@@ -61276,7 +61426,8 @@ window.BENCHMARK_DATA = {
           984.8444978078206,
           1291.1345228830974,
           989.4730274493878,
-          1026.1514779408774
+          1026.1514779408774,
+          870.9925235112509
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -61650,6 +61801,7 @@ window.BENCHMARK_DATA = {
           3600,
           3600,
           3600,
+          3280,
           3280,
           3280,
           3280,
@@ -64122,6 +64274,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 23:17:57 2026 \u002B0100",
         "message": "fix: repeat \u0060[UnscopedRef]\u0060 also when the mocked assembly polyfills it internally (#1265)"
+      },
+      {
+        "sha": "44fae07e9a1a201a21ebf4a9f715217dc50ced77",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 5 01:09:19 2026 \u002B0100",
+        "message": "fix: track the handler mock of an HttpClient mock in TrackCallOrder (#1269)"
       }
     ],
     "labels": [
@@ -64527,7 +64685,8 @@ window.BENCHMARK_DATA = {
       "bd8e1874",
       "8d34665b",
       "df784130",
-      "6e73f88b"
+      "6e73f88b",
+      "44fae07e"
     ],
     "datasets": [
       {
@@ -64936,7 +65095,8 @@ window.BENCHMARK_DATA = {
           17.361810038487118,
           15.883693507739476,
           18.44256996909777,
-          17.919837764898936
+          17.919837764898936,
+          17.903628347317376
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -65166,6 +65326,7 @@ window.BENCHMARK_DATA = {
           160,
           160,
           160,
+          136,
           136,
           136,
           136,
@@ -65767,7 +65928,8 @@ window.BENCHMARK_DATA = {
           90.6171721475465,
           84.75711979184833,
           91.0582907597224,
-          83.07360929250717
+          83.07360929250717,
+          92.89044267336527
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -65933,6 +66095,7 @@ window.BENCHMARK_DATA = {
           576,
           576,
           576,
+          504,
           504,
           504,
           504,
@@ -66598,7 +66761,8 @@ window.BENCHMARK_DATA = {
           27.463969792638505,
           25.211856351296106,
           27.330440127849577,
-          26.227905472119648
+          26.227905472119648,
+          27.731408293430622
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -66732,6 +66896,7 @@ window.BENCHMARK_DATA = {
           200,
           200,
           200,
+          216,
           216,
           216,
           216,
@@ -67429,7 +67594,8 @@ window.BENCHMARK_DATA = {
           1286.7706451416016,
           1238.5986628214519,
           1341.5901978810627,
-          869.659944670541
+          869.659944670541,
+          1341.8604704538982
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -67590,6 +67756,7 @@ window.BENCHMARK_DATA = {
           2096,
           2096,
           2096,
+          2088,
           2088,
           2088,
           2088,
@@ -68260,7 +68427,8 @@ window.BENCHMARK_DATA = {
           1886.287033589681,
           1751.0719182150704,
           1880.461009979248,
-          1243.3528755187988
+          1243.3528755187988,
+          1925.477959950765
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -68421,6 +68589,7 @@ window.BENCHMARK_DATA = {
           5048,
           5048,
           5048,
+          5032,
           5032,
           5032,
           5032,
@@ -69091,7 +69260,8 @@ window.BENCHMARK_DATA = {
           1548.9928128560384,
           1502.5365894862584,
           1570.1351566314697,
-          1048.5000860850016
+          1048.5000860850016,
+          1636.74564743042
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -69505,7 +69675,8 @@ window.BENCHMARK_DATA = {
           2755,
           2755,
           2755,
-          2751
+          2751,
+          2755
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -70839,6 +71010,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 23:17:57 2026 \u002B0100",
         "message": "fix: repeat \u0060[UnscopedRef]\u0060 also when the mocked assembly polyfills it internally (#1265)"
+      },
+      {
+        "sha": "44fae07e9a1a201a21ebf4a9f715217dc50ced77",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 5 01:09:19 2026 \u002B0100",
+        "message": "fix: track the handler mock of an HttpClient mock in TrackCallOrder (#1269)"
       }
     ],
     "labels": [
@@ -71061,7 +71238,8 @@ window.BENCHMARK_DATA = {
       "bd8e1874",
       "8d34665b",
       "df784130",
-      "6e73f88b"
+      "6e73f88b",
+      "44fae07e"
     ],
     "datasets": [
       {
@@ -71287,7 +71465,8 @@ window.BENCHMARK_DATA = {
           2278.284238179525,
           1856.5407878330775,
           1477.9566668192545,
-          1737.7515886942545
+          1737.7515886942545,
+          1729.5158330281577
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -71433,6 +71612,7 @@ window.BENCHMARK_DATA = {
           5264,
           5264,
           5264,
+          5296,
           5296,
           5296,
           5296,
@@ -71752,7 +71932,8 @@ window.BENCHMARK_DATA = {
           2324.3185062408447,
           2175.4789006369456,
           1665.4864596684774,
-          1955.400809733073
+          1955.400809733073,
+          1985.291296641032
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -71983,7 +72164,8 @@ window.BENCHMARK_DATA = {
           7385,
           7385,
           7385,
-          7385
+          7385,
+          7384
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -72217,7 +72399,8 @@ window.BENCHMARK_DATA = {
           4316.054564666748,
           3432.967139816284,
           2706.9760513305664,
-          3122.3180608113607
+          3122.3180608113607,
+          3259.508009338379
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -72408,6 +72591,7 @@ window.BENCHMARK_DATA = {
           10920,
           10920,
           10920,
+          9864,
           9864,
           9864,
           9864,
@@ -72682,7 +72866,8 @@ window.BENCHMARK_DATA = {
           1420098.974330357,
           1026487.3996930803,
           730006.3782552084,
-          1017402.8796875
+          1017402.8796875,
+          826655.118359375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -72913,7 +73098,8 @@ window.BENCHMARK_DATA = {
           92360,
           92021,
           92416,
-          92405
+          92405,
+          93101
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -73147,7 +73333,8 @@ window.BENCHMARK_DATA = {
           316091.55777994794,
           271423.15498860675,
           229510.5936279297,
-          271554.99051339284
+          271554.99051339284,
+          251723.32412109376
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -73378,7 +73565,8 @@ window.BENCHMARK_DATA = {
           54382,
           54382,
           54379,
-          54382
+          54382,
+          54355
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -73612,7 +73800,8 @@ window.BENCHMARK_DATA = {
           361469.5595703125,
           305879.3378342849,
           283602.1824869792,
-          305203.11637369794
+          305203.11637369794,
+          288275.5991861979
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -73843,7 +74032,8 @@ window.BENCHMARK_DATA = {
           65913,
           65481,
           65396,
-          65560
+          65560,
+          65628
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -75063,6 +75253,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 23:17:57 2026 \u002B0100",
         "message": "fix: repeat \u0060[UnscopedRef]\u0060 also when the mocked assembly polyfills it internally (#1265)"
+      },
+      {
+        "sha": "44fae07e9a1a201a21ebf4a9f715217dc50ced77",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 5 01:09:19 2026 \u002B0100",
+        "message": "fix: track the handler mock of an HttpClient mock in TrackCallOrder (#1269)"
       }
     ],
     "labels": [
@@ -75266,7 +75462,8 @@ window.BENCHMARK_DATA = {
       "bd8e1874",
       "8d34665b",
       "df784130",
-      "6e73f88b"
+      "6e73f88b",
+      "44fae07e"
     ],
     "datasets": [
       {
@@ -75473,7 +75670,8 @@ window.BENCHMARK_DATA = {
           28651.88547007243,
           16836.24099949428,
           17421.765840657554,
-          24901.098940022788
+          24901.098940022788,
+          17052.38666381836
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -75600,6 +75798,7 @@ window.BENCHMARK_DATA = {
           56536,
           56536,
           56536,
+          56544,
           56544,
           56544,
           56544,
@@ -75900,7 +76099,8 @@ window.BENCHMARK_DATA = {
           24899.664672851562,
           14355.231925377479,
           14368.523184204101,
-          21774.010483805338
+          21774.010483805338,
+          14067.705047607422
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -75988,6 +76188,7 @@ window.BENCHMARK_DATA = {
           40688,
           40688,
           40688,
+          40768,
           40768,
           40768,
           40768,
@@ -76327,7 +76528,8 @@ window.BENCHMARK_DATA = {
           105932.6911315918,
           66795.12385441706,
           65060.17430826823,
-          82609.05864606585
+          82609.05864606585,
+          67405.01998197116
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -76525,6 +76727,7 @@ window.BENCHMARK_DATA = {
           158241,
           158241,
           158240,
+          158241,
           158241,
           158241,
           158241,
@@ -76754,7 +76957,8 @@ window.BENCHMARK_DATA = {
           200873.012890625,
           119628.27354213169,
           116798.8931640625,
-          183641.4899983724
+          183641.4899983724,
+          112820.30909075055
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -76966,7 +77170,8 @@ window.BENCHMARK_DATA = {
           423559,
           423562,
           423562,
-          423564
+          423564,
+          423563
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -77181,7 +77386,8 @@ window.BENCHMARK_DATA = {
           271237.2538085937,
           155605.48081752233,
           159476.80434570313,
-          278255.4560872396
+          278255.4560872396,
+          162308.28645833334
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -77393,6 +77599,7 @@ window.BENCHMARK_DATA = {
           378534,
           378537,
           378535,
+          378537,
           378537
         ],
         "borderColor": "#5E2750",
@@ -77608,7 +77815,8 @@ window.BENCHMARK_DATA = {
           439889.53046875,
           239808.3655657087,
           237472.59606119792,
-          393381.16097005206
+          393381.16097005206,
+          227114.68349609376
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -77820,7 +78028,8 @@ window.BENCHMARK_DATA = {
           943762,
           943741,
           943741,
-          943763
+          943763,
+          943722
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -79040,6 +79249,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 23:17:57 2026 \u002B0100",
         "message": "fix: repeat \u0060[UnscopedRef]\u0060 also when the mocked assembly polyfills it internally (#1265)"
+      },
+      {
+        "sha": "44fae07e9a1a201a21ebf4a9f715217dc50ced77",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 5 01:09:19 2026 \u002B0100",
+        "message": "fix: track the handler mock of an HttpClient mock in TrackCallOrder (#1269)"
       }
     ],
     "labels": [
@@ -79243,7 +79458,8 @@ window.BENCHMARK_DATA = {
       "bd8e1874",
       "8d34665b",
       "df784130",
-      "6e73f88b"
+      "6e73f88b",
+      "44fae07e"
     ],
     "datasets": [
       {
@@ -79450,7 +79666,8 @@ window.BENCHMARK_DATA = {
           32735.27130998884,
           40386.67290039062,
           33913.49355061849,
-          34691.5439453125
+          34691.5439453125,
+          28452.694445800782
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -79577,6 +79794,7 @@ window.BENCHMARK_DATA = {
           96824,
           96824,
           96824,
+          96832,
           96832,
           96832,
           96832,
@@ -79877,7 +80095,8 @@ window.BENCHMARK_DATA = {
           13037.050729370118,
           16709.19925333659,
           13294.803597005208,
-          13717.479692586263
+          13717.479692586263,
+          14624.78993733724
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -80082,6 +80301,7 @@ window.BENCHMARK_DATA = {
           32641,
           32641,
           32640,
+          32641,
           32641,
           32641,
           32641,
@@ -80304,7 +80524,8 @@ window.BENCHMARK_DATA = {
           81674.19743129185,
           103688.4485921224,
           77244.50552571614,
-          78215.44450495794
+          78215.44450495794,
+          68426.21068464007
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -80516,7 +80737,8 @@ window.BENCHMARK_DATA = {
           190017,
           190017,
           190017,
-          190017
+          190017,
+          190016
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -80731,7 +80953,8 @@ window.BENCHMARK_DATA = {
           544939.7370256697,
           709245.4222005209,
           513024.4617047991,
-          545028.5149972098
+          545028.5149972098,
+          340976.570703125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -80943,6 +81166,7 @@ window.BENCHMARK_DATA = {
           836541,
           836541,
           724509,
+          836536,
           836536
         ],
         "borderColor": "#A052B0",
@@ -81158,7 +81382,8 @@ window.BENCHMARK_DATA = {
           815345.5345703125,
           1127983.595703125,
           839782.1251953125,
-          799776.3834635416
+          799776.3834635416,
+          505713.5711588542
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -81369,6 +81594,7 @@ window.BENCHMARK_DATA = {
           1139727,
           1139723,
           1139728,
+          1139726,
           1139726,
           1139726
         ],
@@ -81585,7 +81811,8 @@ window.BENCHMARK_DATA = {
           1072291.8125,
           1313576.1645833333,
           964357.918359375,
-          1050570.0805989583
+          1050570.0805989583,
+          645498.0095402644
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -81797,7 +82024,8 @@ window.BENCHMARK_DATA = {
           2194290,
           2194291,
           2194325,
-          2194291
+          2194291,
+          2194573
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -83017,6 +83245,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 23:17:57 2026 \u002B0100",
         "message": "fix: repeat \u0060[UnscopedRef]\u0060 also when the mocked assembly polyfills it internally (#1265)"
+      },
+      {
+        "sha": "44fae07e9a1a201a21ebf4a9f715217dc50ced77",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 5 01:09:19 2026 \u002B0100",
+        "message": "fix: track the handler mock of an HttpClient mock in TrackCallOrder (#1269)"
       }
     ],
     "labels": [
@@ -83220,7 +83454,8 @@ window.BENCHMARK_DATA = {
       "bd8e1874",
       "8d34665b",
       "df784130",
-      "6e73f88b"
+      "6e73f88b",
+      "44fae07e"
     ],
     "datasets": [
       {
@@ -83427,7 +83662,8 @@ window.BENCHMARK_DATA = {
           65976.74828229632,
           112978.89740862165,
           79109.6233694894,
-          81865.11955566406
+          81865.11955566406,
+          80341.76627604167
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -83610,6 +83846,7 @@ window.BENCHMARK_DATA = {
           105745,
           105744,
           105744,
+          105745,
           105745,
           105745,
           105745,
@@ -83854,7 +84091,8 @@ window.BENCHMARK_DATA = {
           43034.250252278645,
           53666.803122965495,
           49392.46767171224,
-          51013.15177815755
+          51013.15177815755,
+          50709.77481515067
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -84065,6 +84303,7 @@ window.BENCHMARK_DATA = {
           121101,
           121101,
           121097,
+          121101,
           121101,
           121101
         ],
@@ -84281,7 +84520,8 @@ window.BENCHMARK_DATA = {
           1052855.8290364584,
           1016469.3391927084,
           1336873.7361778845,
-          1340388.4139322916
+          1340388.4139322916,
+          1334588.5180288462
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -84493,6 +84733,7 @@ window.BENCHMARK_DATA = {
           1048326,
           936496,
           1048438,
+          1048326,
           1048326
         ],
         "borderColor": "#A052B0",
@@ -84708,7 +84949,8 @@ window.BENCHMARK_DATA = {
           1463438.8992745536,
           1670286.174107143,
           1772973.2845552885,
-          1923516.2177734375
+          1923516.2177734375,
+          1770376.621372768
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -84919,6 +85161,7 @@ window.BENCHMARK_DATA = {
           1515860,
           1515860,
           1515719,
+          1515916,
           1515916,
           1515916
         ],
@@ -85135,7 +85378,8 @@ window.BENCHMARK_DATA = {
           1220446.661328125,
           1467766.881673177,
           1656666.2966145833,
-          1631047.7329799107
+          1631047.7329799107,
+          1775437.980189732
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -85347,7 +85591,8 @@ window.BENCHMARK_DATA = {
           2221424,
           2221357,
           2221720,
-          2221384
+          2221384,
+          2221727
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -85560,7 +85805,8 @@ window.BENCHMARK_DATA = {
           134165.56166992188,
           195790.2768391927,
           171275.02595402644,
-          170577.9014047476
+          170577.9014047476,
+          177680.55893179087
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -85754,6 +86000,7 @@ window.BENCHMARK_DATA = {
           265345,
           265345,
           265344,
+          265345,
           265345,
           265345,
           265345,
@@ -86942,6 +87189,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 23:17:57 2026 \u002B0100",
         "message": "fix: repeat \u0060[UnscopedRef]\u0060 also when the mocked assembly polyfills it internally (#1265)"
+      },
+      {
+        "sha": "44fae07e9a1a201a21ebf4a9f715217dc50ced77",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 5 01:09:19 2026 \u002B0100",
+        "message": "fix: track the handler mock of an HttpClient mock in TrackCallOrder (#1269)"
       }
     ],
     "labels": [
@@ -87137,7 +87390,8 @@ window.BENCHMARK_DATA = {
       "bd8e1874",
       "8d34665b",
       "df784130",
-      "6e73f88b"
+      "6e73f88b",
+      "44fae07e"
     ],
     "datasets": [
       {
@@ -87336,7 +87590,8 @@ window.BENCHMARK_DATA = {
           474.63095982869464,
           584.2249086924961,
           278.41799456732616,
-          329.1290014584859
+          329.1290014584859,
+          492.3433020909627
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -87455,6 +87710,7 @@ window.BENCHMARK_DATA = {
           1544,
           1544,
           1560,
+          1568,
           1568,
           1568,
           1568,
@@ -87747,7 +88003,8 @@ window.BENCHMARK_DATA = {
           277.12995515550887,
           219.5219016710917,
           180.29775498594557,
-          218.67142435709636
+          218.67142435709636,
+          271.1836966446468
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -87759,6 +88016,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1088,
           1088,
           1088,
           1088,
@@ -88158,7 +88416,8 @@ window.BENCHMARK_DATA = {
           415.10311393737794,
           296.75026950836184,
           254.0804670538221,
-          295.22269608179727
+          295.22269608179727,
+          395.60138364938587
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -88322,6 +88581,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1392,
           1392,
           1392,
           1392,
@@ -88569,7 +88829,8 @@ window.BENCHMARK_DATA = {
           114978.92790876116,
           71684.36391601563,
           32571.10556640625,
-          69378.14046223958
+          69378.14046223958,
+          114627.99548339844
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -88773,6 +89034,7 @@ window.BENCHMARK_DATA = {
           10030,
           10030,
           10031,
+          10030,
           10030
         ],
         "borderColor": "#A052B0",
@@ -88980,7 +89242,8 @@ window.BENCHMARK_DATA = {
           7763.587180582682,
           5436.6113291422525,
           4044.396254221598,
-          5228.610215994028
+          5228.610215994028,
+          7475.472024645124
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -89178,6 +89441,7 @@ window.BENCHMARK_DATA = {
           10248,
           10248,
           10416,
+          10248,
           10248,
           10248,
           10248,
@@ -89391,7 +89655,8 @@ window.BENCHMARK_DATA = {
           7697.596249389649,
           5058.59289855957,
           4173.879453277588,
-          5105.435998099191
+          5105.435998099191,
+          7710.3908238728845
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -89595,6 +89860,7 @@ window.BENCHMARK_DATA = {
           11854,
           11854,
           11853,
+          11854,
           11854
         ],
         "borderColor": "#4A6FA5",
@@ -90767,6 +91033,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 23:17:57 2026 \u002B0100",
         "message": "fix: repeat \u0060[UnscopedRef]\u0060 also when the mocked assembly polyfills it internally (#1265)"
+      },
+      {
+        "sha": "44fae07e9a1a201a21ebf4a9f715217dc50ced77",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 5 01:09:19 2026 \u002B0100",
+        "message": "fix: track the handler mock of an HttpClient mock in TrackCallOrder (#1269)"
       }
     ],
     "labels": [
@@ -90962,7 +91234,8 @@ window.BENCHMARK_DATA = {
       "bd8e1874",
       "8d34665b",
       "df784130",
-      "6e73f88b"
+      "6e73f88b",
+      "44fae07e"
     ],
     "datasets": [
       {
@@ -91161,7 +91434,8 @@ window.BENCHMARK_DATA = {
           1663.607045037406,
           1262.0552339553833,
           1082.2280217684233,
-          1210.7246483394078
+          1210.7246483394078,
+          1672.1918856302898
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -91280,6 +91554,7 @@ window.BENCHMARK_DATA = {
           4016,
           4016,
           4032,
+          4040,
           4040,
           4040,
           4040,
@@ -91572,7 +91847,8 @@ window.BENCHMARK_DATA = {
           1034.0960346857707,
           809.3911567052205,
           646.3792090098063,
-          791.6890362330845
+          791.6890362330845,
+          994.81625289917
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -91584,6 +91860,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2960,
           2960,
           2960,
           2960,
@@ -91983,7 +92260,8 @@ window.BENCHMARK_DATA = {
           3411.5511372884116,
           2532.2998014177597,
           2036.0274917057582,
-          2532.7188667297364
+          2532.7188667297364,
+          3349.0612094585713
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -92147,6 +92425,7 @@ window.BENCHMARK_DATA = {
           8600,
           8600,
           8600,
+          8328,
           8328,
           8328,
           8328,
@@ -92394,7 +92673,8 @@ window.BENCHMARK_DATA = {
           130801.93136160714,
           83008.18671123798,
           39793.527439662386,
-          80879.81213378906
+          80879.81213378906,
+          128766.54910714286
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -92598,7 +92878,8 @@ window.BENCHMARK_DATA = {
           25115,
           25114,
           25114,
-          25114
+          25114,
+          25115
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -92805,7 +93086,8 @@ window.BENCHMARK_DATA = {
           24375.32146199544,
           16527.94281441825,
           12295.606884765624,
-          16743.850616455078
+          16743.850616455078,
+          24000.01566205706
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -93006,6 +93288,7 @@ window.BENCHMARK_DATA = {
           23481,
           23481,
           23480,
+          23481,
           23481,
           23481,
           23481,
@@ -93216,7 +93499,8 @@ window.BENCHMARK_DATA = {
           29076.178342692056,
           19759.205926748422,
           15811.835534232003,
-          19261.40306208684
+          19261.40306208684,
+          29926.350158691406
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -93417,6 +93701,7 @@ window.BENCHMARK_DATA = {
           55216,
           55216,
           55213,
+          55216,
           55216,
           55216,
           55216,
@@ -94592,6 +94877,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 23:17:57 2026 \u002B0100",
         "message": "fix: repeat \u0060[UnscopedRef]\u0060 also when the mocked assembly polyfills it internally (#1265)"
+      },
+      {
+        "sha": "44fae07e9a1a201a21ebf4a9f715217dc50ced77",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 5 01:09:19 2026 \u002B0100",
+        "message": "fix: track the handler mock of an HttpClient mock in TrackCallOrder (#1269)"
       }
     ],
     "labels": [
@@ -94787,7 +95078,8 @@ window.BENCHMARK_DATA = {
       "bd8e1874",
       "8d34665b",
       "df784130",
-      "6e73f88b"
+      "6e73f88b",
+      "44fae07e"
     ],
     "datasets": [
       {
@@ -94986,7 +95278,8 @@ window.BENCHMARK_DATA = {
           127765.80419921875,
           100975.20376790364,
           89897.83960832868,
-          97328.69886067709
+          97328.69886067709,
+          131377.23901367188
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -95185,6 +95478,7 @@ window.BENCHMARK_DATA = {
           273320,
           273321,
           273320,
+          273321,
           273321,
           273321,
           273321,
@@ -95397,7 +95691,8 @@ window.BENCHMARK_DATA = {
           83618.02752278646,
           67252.82002476284,
           55573.51048496791,
-          66215.1745779855
+          66215.1745779855,
+          82448.40762765067
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -95598,6 +95893,7 @@ window.BENCHMARK_DATA = {
           208883,
           208883,
           208881,
+          208883,
           208883,
           208883,
           208883,
@@ -95808,7 +96104,8 @@ window.BENCHMARK_DATA = {
           320420.7092122396,
           232853.1226900541,
           192151.18540039062,
-          242568.59942157453
+          242568.59942157453,
+          308470.32405598956
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -96012,6 +96309,7 @@ window.BENCHMARK_DATA = {
           637530,
           637529,
           637529,
+          637530,
           637530
         ],
         "borderColor": "#FF8C00",
@@ -96219,7 +96517,8 @@ window.BENCHMARK_DATA = {
           1607236.6926618305,
           1159342.1376953125,
           840075.5237955729,
-          1125562.99921875
+          1125562.99921875,
+          1504548.8587239583
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -96423,7 +96722,8 @@ window.BENCHMARK_DATA = {
           1692680,
           1692674,
           1692675,
-          1692678
+          1692678,
+          1692680
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -96630,7 +96930,8 @@ window.BENCHMARK_DATA = {
           1811436.9024739584,
           1227483.0249720982,
           889352.8191080729,
-          1281900.3731971155
+          1281900.3731971155,
+          1939075.6376302084
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -96834,6 +97135,7 @@ window.BENCHMARK_DATA = {
           1468916,
           1468916,
           1468908,
+          1468916,
           1468916
         ],
         "borderColor": "#5E2750",
@@ -97041,7 +97343,8 @@ window.BENCHMARK_DATA = {
           2975861.78046875,
           2150921.228645833,
           1853192.992252604,
-          2115198.890625
+          2115198.890625,
+          3062221.150948661
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -97245,7 +97548,8 @@ window.BENCHMARK_DATA = {
           4803387,
           4803387,
           4803374,
-          4803384
+          4803384,
+          4803387
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -98213,6 +98517,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 23:17:57 2026 \u002B0100",
         "message": "fix: repeat \u0060[UnscopedRef]\u0060 also when the mocked assembly polyfills it internally (#1265)"
+      },
+      {
+        "sha": "44fae07e9a1a201a21ebf4a9f715217dc50ced77",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 5 01:09:19 2026 \u002B0100",
+        "message": "fix: track the handler mock of an HttpClient mock in TrackCallOrder (#1269)"
       }
     ],
     "labels": [
@@ -98374,7 +98684,8 @@ window.BENCHMARK_DATA = {
       "bd8e1874",
       "8d34665b",
       "df784130",
-      "6e73f88b"
+      "6e73f88b",
+      "44fae07e"
     ],
     "datasets": [
       {
@@ -98539,7 +98850,8 @@ window.BENCHMARK_DATA = {
           277.8100982983907,
           252.66553834279378,
           257.31729933420814,
-          264.1246253331502
+          264.1246253331502,
+          367.2194140298026
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -98624,6 +98936,7 @@ window.BENCHMARK_DATA = {
           1024,
           1024,
           1024,
+          1032,
           1032,
           1032,
           1032,
@@ -98882,7 +99195,8 @@ window.BENCHMARK_DATA = {
           363.0699157714844,
           346.43440570831297,
           338.06505352656046,
-          337.5038551012675
+          337.5038551012675,
+          416.6665512720744
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -98894,6 +99208,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1616,
           1616,
           1616,
           1616,
@@ -99225,7 +99540,8 @@ window.BENCHMARK_DATA = {
           501.15206166676114,
           469.1109304087503,
           467.82695751190187,
-          460.3330147947584
+          460.3330147947584,
+          632.1960129102071
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -99355,6 +99671,7 @@ window.BENCHMARK_DATA = {
           2632,
           2632,
           2632,
+          1896,
           1896,
           1896,
           1896,
@@ -99568,7 +99885,8 @@ window.BENCHMARK_DATA = {
           207608.0196940104,
           203388.08857421874,
           205480.11701311384,
-          208885.04244791667
+          208885.04244791667,
+          331725.54820033483
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -99738,7 +100056,8 @@ window.BENCHMARK_DATA = {
           23302,
           23302,
           23302,
-          23302
+          23302,
+          23426
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -99911,7 +100230,8 @@ window.BENCHMARK_DATA = {
           11497.386505126953,
           10989.883481539213,
           10737.657762654622,
-          10473.888656616211
+          10473.888656616211,
+          16398.453873697916
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -100081,7 +100401,8 @@ window.BENCHMARK_DATA = {
           19553,
           19742,
           19553,
-          19553
+          19553,
+          19742
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -100254,7 +100575,8 @@ window.BENCHMARK_DATA = {
           8262.210357666016,
           7729.678288777669,
           7777.277764456613,
-          7684.308847699846
+          7684.308847699846,
+          11809.388228352864
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -100421,6 +100743,7 @@ window.BENCHMARK_DATA = {
           14556,
           14325,
           14325,
+          14332,
           14332,
           14332,
           14332,
@@ -101392,6 +101715,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 23:17:57 2026 \u002B0100",
         "message": "fix: repeat \u0060[UnscopedRef]\u0060 also when the mocked assembly polyfills it internally (#1265)"
+      },
+      {
+        "sha": "44fae07e9a1a201a21ebf4a9f715217dc50ced77",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 5 01:09:19 2026 \u002B0100",
+        "message": "fix: track the handler mock of an HttpClient mock in TrackCallOrder (#1269)"
       }
     ],
     "labels": [
@@ -101553,7 +101882,8 @@ window.BENCHMARK_DATA = {
       "bd8e1874",
       "8d34665b",
       "df784130",
-      "6e73f88b"
+      "6e73f88b",
+      "44fae07e"
     ],
     "datasets": [
       {
@@ -101718,7 +102048,8 @@ window.BENCHMARK_DATA = {
           1261.7387728009905,
           1182.6415537516275,
           1208.1317682266235,
-          1228.715106455485
+          1228.715106455485,
+          1629.167982228597
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -101803,6 +102134,7 @@ window.BENCHMARK_DATA = {
           3040,
           3040,
           3040,
+          3048,
           3048,
           3048,
           3048,
@@ -102061,7 +102393,8 @@ window.BENCHMARK_DATA = {
           1203.2532130021316,
           1169.409661356608,
           1152.0134825025286,
-          1137.5506370544433
+          1137.5506370544433,
+          1419.6244975498744
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -102073,6 +102406,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          3488,
           3488,
           3488,
           3488,
@@ -102404,7 +102738,8 @@ window.BENCHMARK_DATA = {
           3833.046355656215,
           3430.1160247802736,
           3194.783351604755,
-          3506.9042335510253
+          3506.9042335510253,
+          4277.791059875488
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -102534,6 +102869,7 @@ window.BENCHMARK_DATA = {
           9440,
           9440,
           9440,
+          8528,
           8528,
           8528,
           8528,
@@ -102747,7 +103083,8 @@ window.BENCHMARK_DATA = {
           240443.23747370794,
           236443.0419747489,
           236198.07788085938,
-          234678.3423339844
+          234678.3423339844,
+          371975.77020733175
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -102917,7 +103254,8 @@ window.BENCHMARK_DATA = {
           41153,
           41153,
           41153,
-          41153
+          41153,
+          41299
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -103090,7 +103428,8 @@ window.BENCHMARK_DATA = {
           20592.45321858724,
           21286.46974836077,
           19048.624938964844,
-          20306.2174601237
+          20306.2174601237,
+          29367.600867638223
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -103260,7 +103599,8 @@ window.BENCHMARK_DATA = {
           30101,
           31330,
           30101,
-          30101
+          30101,
+          32329
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -103433,7 +103773,8 @@ window.BENCHMARK_DATA = {
           32691.47941371373,
           30304.79165884165,
           30802.87160382952,
-          31363.303641764323
+          31363.303641764323,
+          44138.66440022786
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -103600,6 +103941,7 @@ window.BENCHMARK_DATA = {
           60720,
           60493,
           60493,
+          60496,
           60496,
           60496,
           60496,
@@ -104571,6 +104913,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 23:17:57 2026 \u002B0100",
         "message": "fix: repeat \u0060[UnscopedRef]\u0060 also when the mocked assembly polyfills it internally (#1265)"
+      },
+      {
+        "sha": "44fae07e9a1a201a21ebf4a9f715217dc50ced77",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 5 01:09:19 2026 \u002B0100",
+        "message": "fix: track the handler mock of an HttpClient mock in TrackCallOrder (#1269)"
       }
     ],
     "labels": [
@@ -104732,7 +105080,8 @@ window.BENCHMARK_DATA = {
       "bd8e1874",
       "8d34665b",
       "df784130",
-      "6e73f88b"
+      "6e73f88b",
+      "44fae07e"
     ],
     "datasets": [
       {
@@ -104897,7 +105246,8 @@ window.BENCHMARK_DATA = {
           108199.51033238003,
           104891.10252278646,
           104940.33061335637,
-          105656.9035970052
+          105656.9035970052,
+          140640.47219238282
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -105039,6 +105389,7 @@ window.BENCHMARK_DATA = {
           224809,
           224809,
           224808,
+          224809,
           224809,
           224809,
           224809,
@@ -105240,7 +105591,8 @@ window.BENCHMARK_DATA = {
           90841.4282836914,
           87906.4030436198,
           87165.00583321707,
-          86792.9948904855
+          86792.9948904855,
+          113421.22045491537
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -105404,6 +105756,7 @@ window.BENCHMARK_DATA = {
           209409,
           209408,
           209408,
+          209409,
           209409,
           209409,
           209409,
@@ -105583,7 +105936,8 @@ window.BENCHMARK_DATA = {
           334685.1696079799,
           303075.23323567706,
           277576.1558268229,
-          312403.28922526044
+          312403.28922526044,
+          366489.5518880208
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -105743,6 +106097,7 @@ window.BENCHMARK_DATA = {
           569234,
           569234,
           569233,
+          569234,
           569234,
           569234,
           569234,
@@ -105926,7 +106281,8 @@ window.BENCHMARK_DATA = {
           3233930.261160714,
           3161804.49765625,
           3136479.7879464286,
-          3214542.4018229167
+          3214542.4018229167,
+          4248327.94921875
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -106096,7 +106452,8 @@ window.BENCHMARK_DATA = {
           1936409,
           1936401,
           1936410,
-          1936410
+          1936410,
+          1936571
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -106269,7 +106626,8 @@ window.BENCHMARK_DATA = {
           925668.2172851562,
           1046232.1735026041,
           896462.4437779018,
-          950906.2903180803
+          950906.2903180803,
+          1359930.2119140625
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -106439,7 +106797,8 @@ window.BENCHMARK_DATA = {
           1119114,
           1231500,
           1119051,
-          1119114
+          1119114,
+          1343692
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -106612,7 +106971,8 @@ window.BENCHMARK_DATA = {
           3189101.181901042,
           3083218.151785714,
           3017585.5301339286,
-          3039443.8170072115
+          3039443.8170072115,
+          4083734.0125
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -106782,7 +107142,8 @@ window.BENCHMARK_DATA = {
           5051809,
           5051810,
           5051810,
-          5052251
+          5052251,
+          5051944
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -107750,6 +108111,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 4 23:17:57 2026 \u002B0100",
         "message": "fix: repeat \u0060[UnscopedRef]\u0060 also when the mocked assembly polyfills it internally (#1265)"
+      },
+      {
+        "sha": "44fae07e9a1a201a21ebf4a9f715217dc50ced77",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sat Dec 5 01:09:19 2026 \u002B0100",
+        "message": "fix: track the handler mock of an HttpClient mock in TrackCallOrder (#1269)"
       }
     ],
     "labels": [
@@ -107911,7 +108278,8 @@ window.BENCHMARK_DATA = {
       "bd8e1874",
       "8d34665b",
       "df784130",
-      "6e73f88b"
+      "6e73f88b",
+      "44fae07e"
     ],
     "datasets": [
       {
@@ -108076,7 +108444,8 @@ window.BENCHMARK_DATA = {
           3381.0313843318395,
           3476.8108400617325,
           3454.279113497053,
-          2680.9388465881348
+          2680.9388465881348,
+          2675.1127386826734
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -108161,6 +108530,7 @@ window.BENCHMARK_DATA = {
           2288,
           2288,
           2288,
+          2296,
           2296,
           2296,
           2296,
@@ -108419,7 +108789,8 @@ window.BENCHMARK_DATA = {
           3082.4216331481935,
           3159.707899533785,
           3084.2273109436037,
-          2445.3107122274546
+          2445.3107122274546,
+          2293.421874455043
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -108431,6 +108802,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2288,
           2288,
           2288,
           2288,
@@ -108762,7 +109134,8 @@ window.BENCHMARK_DATA = {
           3440.4935953957693,
           3496.6386272723857,
           3419.1136954171316,
-          2812.821488244193
+          2812.821488244193,
+          2598.4765464237757
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -108892,6 +109265,7 @@ window.BENCHMARK_DATA = {
           2912,
           2912,
           2912,
+          2640,
           2640,
           2640,
           2640,
@@ -109105,7 +109479,8 @@ window.BENCHMARK_DATA = {
           14469.336921183269,
           14567.31585184733,
           14279.318373616536,
-          10268.357075617863
+          10268.357075617863,
+          9840.078516642252
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -109250,6 +109625,7 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11049,
+          11048,
           11048,
           11048,
           11048,
@@ -109448,7 +109824,8 @@ window.BENCHMARK_DATA = {
           12601.244268564078,
           12871.816768391927,
           12633.46070098877,
-          9146.973180498395
+          9146.973180498395,
+          8949.928350830078
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -109618,7 +109995,8 @@ window.BENCHMARK_DATA = {
           14633,
           14633,
           15025,
-          14633
+          14633,
+          14632
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -109791,7 +110169,8 @@ window.BENCHMARK_DATA = {
           13382.749282836914,
           13076.910668945313,
           13231.271602376302,
-          9568.740524291992
+          9568.740524291992,
+          9170.226279703777
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -109961,7 +110340,8 @@ window.BENCHMARK_DATA = {
           14620,
           14620,
           14620,
-          14620
+          14620,
+          14614
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
