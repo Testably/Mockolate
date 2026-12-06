@@ -1160,95 +1160,74 @@ internal class Class : IEquatable<Class>
 
 	/// <remarks>
 	///     A class is only adapted when the mock overrides the members that <see cref="MockAdapter.Classes" /> requires,
-	///     so that they call the hooks.
+	///     so that they call the hooks. No type is adapted when the adapted interface or the types around it do not have
+	///     the shape that the generated code of the adapter relies on (see <see cref="MockAdapter.HasExpectedShape" />).
 	/// </remarks>
 	private IEnumerable<MockAdapterBinding> GetAdapterBindings(ITypeSymbol type, IAssemblySymbol sourceAssembly)
 	{
 		foreach (MockAdapter adapter in MockAdapter.All)
 		{
-			if (adapter.FindTarget(type) is not { } target)
+			if (adapter.FindTarget(type) is not { } target || !adapter.HasExpectedShape(target))
 			{
 				continue;
 			}
 
-			MockAdapterClassMember[] classMembers = type is INamedTypeSymbol { TypeKind: TypeKind.Class, } namedType
+			MockAdapterBoundMember[] members = type is INamedTypeSymbol { TypeKind: TypeKind.Class, } namedType
 				? GetAdapterClassMembers(adapter, target, namedType, sourceAssembly)
-				: [];
+				: GetAdapterInterfaceMembers(adapter, target, sourceAssembly);
 			if (type.TypeKind == TypeKind.Class && adapter.Members.Any(member =>
 				    (member.Kind == MockAdapterMemberKind.Intercepted || adapter.Classes == MockAdapterClasses.WithAbstractMembers) &&
-				    classMembers.All(classMember => !string.Equals(classMember.Member, member.Name, StringComparison.Ordinal))))
+				    members.All(boundMember => !string.Equals(boundMember.Member, member.Name, StringComparison.Ordinal))))
 			{
 				continue;
 			}
 
 			yield return new MockAdapterBinding(adapter, adapter.GetContext(type),
-				new EquatableArray<MockAdapterClassMember>(classMembers));
+				new EquatableArray<MockAdapterBoundMember>(members));
 		}
+	}
+
+	/// <summary>
+	///     The members of the adapted interface <paramref name="target" /> with the expected signatures.
+	/// </summary>
+	private static MockAdapterBoundMember[] GetAdapterInterfaceMembers(MockAdapter adapter, INamedTypeSymbol target,
+		IAssemblySymbol sourceAssembly)
+	{
+		List<MockAdapterBoundMember> members = [];
+		foreach (MockAdapterMember member in adapter.Members)
+		{
+			if (AdapterShapes.FindMethod(target, member.Signature) is { } interfaceMember)
+			{
+				members.Add(new MockAdapterBoundMember(member.Name, new Method(interfaceMember, alreadyDefinedMethods: null, sourceAssembly)));
+			}
+		}
+
+		return members.ToArray();
 	}
 
 	/// <remarks>
 	///     Decided on the mocked <paramref name="type" />, because a base class can declare the method that only the
 	///     mocked type uses to implement the adapted interface. Only the methods that the mock overrides are kept.
 	/// </remarks>
-	private MockAdapterClassMember[] GetAdapterClassMembers(MockAdapter adapter, INamedTypeSymbol target,
+	private MockAdapterBoundMember[] GetAdapterClassMembers(MockAdapter adapter, INamedTypeSymbol target,
 		INamedTypeSymbol type, IAssemblySymbol sourceAssembly)
 	{
-		List<MockAdapterClassMember> classMembers = [];
+		List<MockAdapterBoundMember> classMembers = [];
 		foreach (MockAdapterMember member in adapter.Members)
 		{
-			if (target.GetMembers(member.Name).OfType<IMethodSymbol>().FirstOrDefault() is { } interfaceMember &&
-			    type.FindImplementationForInterfaceMember(interfaceMember) is IMethodSymbol implementation &&
-			    GetMostDerivedOverride(type, implementation) is { MethodKind: MethodKind.Ordinary, IsSealed: false, } mostDerived &&
-			    (mostDerived.IsAbstract || adapter.Classes != MockAdapterClasses.WithAbstractMembers) &&
-			    GetDeclaration(mostDerived) is { } declaration)
+			if (AdapterShapes.FindMethod(target, member.Signature) is { } interfaceMember &&
+			    AdapterShapes.FindOverridableImplementation(type, interfaceMember,
+				    adapter.Classes == MockAdapterClasses.WithAbstractMembers) is { } declaration)
 			{
 				Method method = new(declaration, alreadyDefinedMethods: null, sourceAssembly);
 				if (AllMethods().Any(candidate => Method.EqualityComparer.Equals(candidate, method)))
 				{
-					classMembers.Add(new MockAdapterClassMember(member.Name, method));
+					classMembers.Add(new MockAdapterBoundMember(member.Name, method));
 				}
 			}
 		}
 
 		return classMembers.ToArray();
-	}
-
-	/// <summary>
-	///     The declaration that represents the overridable slot of the <paramref name="method" /> in
-	///     <see cref="Methods" />: an <see langword="override" /> is not listed there, but the virtual or abstract method it
-	///     overrides is.
-	/// </summary>
-	private static IMethodSymbol? GetDeclaration(IMethodSymbol method)
-	{
-		for (IMethodSymbol? candidate = method; candidate is not null; candidate = candidate.OverriddenMethod)
-		{
-			if (candidate.IsVirtual || candidate.IsAbstract)
-			{
-				return candidate;
-			}
-		}
-
-		return null;
-	}
-
-	private static IMethodSymbol GetMostDerivedOverride(INamedTypeSymbol type, IMethodSymbol implementation)
-	{
-		for (INamedTypeSymbol? current = type; current is not null; current = current.BaseType)
-		{
-			foreach (IMethodSymbol candidate in current.GetMembers(implementation.Name).OfType<IMethodSymbol>())
-			{
-				for (IMethodSymbol? overridden = candidate; overridden is not null; overridden = overridden.OverriddenMethod)
-				{
-					if (SymbolEqualityComparer.Default.Equals(overridden.OriginalDefinition,
-						    implementation.OriginalDefinition))
-					{
-						return candidate;
-					}
-				}
-			}
-		}
-
-		return implementation;
 	}
 
 	public static IEnumerable<ITypeSymbol> GetInheritedTypes(ITypeSymbol type)

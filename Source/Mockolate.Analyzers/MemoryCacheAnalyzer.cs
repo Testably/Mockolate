@@ -5,6 +5,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Diagnostics;
+using Mockolate.SourceGenerators.Internals;
 
 namespace Mockolate.Analyzers;
 
@@ -20,7 +21,10 @@ namespace Mockolate.Analyzers;
 [DiagnosticAnalyzer(LanguageNames.CSharp)]
 public class MemoryCacheAnalyzer : DiagnosticAnalyzer
 {
-	private static readonly string[] s_cacheMembers = ["TryGetValue", "CreateEntry", "Remove",];
+	private static readonly AdapterMemberSignature[] s_cacheMembers =
+	[
+		AdapterShapes.MemoryCacheTryGetValue, AdapterShapes.MemoryCacheCreateEntry, AdapterShapes.MemoryCacheRemove,
+	];
 
 	private static readonly DiagnosticDescriptor s_memoryCacheRule = new(
 		"Mockolate0015",
@@ -96,8 +100,8 @@ public class MemoryCacheAnalyzer : DiagnosticAnalyzer
 			return false;
 		}
 
-		return s_cacheMembers.Any(name =>
-			memoryCache.GetMembers(name).OfType<IMethodSymbol>().FirstOrDefault() is not { } member ||
+		return s_cacheMembers.Any(signature =>
+			AdapterShapes.FindMethod(memoryCache, signature) is not { } member ||
 			mockedClass.FindImplementationForInterfaceMember(member) is not IMethodSymbol implementation ||
 			LoggingAnalyzer.GetMostDerivedOverride(mockedClass, implementation) is not
 			{

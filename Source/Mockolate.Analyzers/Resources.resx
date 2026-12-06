@@ -181,6 +181,16 @@
 	<data name="Mockolate0017Title" xml:space="preserve">
 		<value>A null or default literal for a value type matches another value</value>
 	</data>
+	<data name="Mockolate0018Description" xml:space="preserve">
+		<value>Mockolate generates dedicated mocks of ILogger, ILoggerFactory and IMemoryCache, whose generated code implements and calls members of the referenced Microsoft.Extensions.Logging.Abstractions or Microsoft.Extensions.Caching.Abstractions. When the referenced version lacks such a member or has an additional one, e.g. an ICacheEntry without Size in the 1.x versions, the dedicated mock is skipped, so that the project still compiles: the type is mocked like any other type, without the logging or cache behavior, setups and verifications.</value>
+	</data>
+	<data name="Mockolate0018MessageFormat" xml:space="preserve">
+		<value>The dedicated mock of '{0}' is skipped, because the referenced '{1}' has an unexpected shape, so it is mocked like any other type</value>
+		<comment>{0} is the adapted interface, e.g. IMemoryCache, {1} is the name and version of the assembly that declares it.</comment>
+	</data>
+	<data name="Mockolate0018Title" xml:space="preserve">
+		<value>A dedicated mock is skipped, because the referenced package has an unexpected shape</value>
+	</data>
 	<data name="Mockolate0017DefaultValueHint" xml:space="preserve">
 		<value>the default value of '{0}', not a null argument; pass the value or a matcher instead</value>
 		<comment>Completes Mockolate0017MessageFormat for a null literal for a parameter of a non-nullable value type. {0} is the value type.</comment>

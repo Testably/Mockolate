@@ -4,7 +4,7 @@ description: Mock IMemoryCache with Mockolate, set up the values of its keys and
 
 # Memory cache
 
-Mockolate supports mocking `IMemoryCache` from `Microsoft.Extensions.Caching.Memory` without any configuration when the project references `Microsoft.Extensions.Caching.Abstractions` 2.1 or later. Without a setup, the mock behaves like a cache: the `Set(…)` and `GetOrCreate(…)` extension methods store an entry, `Get(…)` and `TryGetValue(…)` read it and `Remove(…)` deletes it. The cache setups and verifications work with the extension methods, which call the corresponding `TryGetValue`, `CreateEntry` or `Remove` members of the cache.
+Mockolate supports mocking `IMemoryCache` from `Microsoft.Extensions.Caching.Memory` without any configuration when the project references `Microsoft.Extensions.Caching.Abstractions` 2.0 or later. Without a setup, the mock behaves like a cache: the `Set(…)` and `GetOrCreate(…)` extension methods store an entry, `Get(…)` and `TryGetValue(…)` read it and `Remove(…)` deletes it. The cache setups and verifications work with the extension methods, which call the corresponding `TryGetValue`, `CreateEntry` or `Remove` members of the cache.
 
 ```csharp
 IMemoryCache cache = IMemoryCache.CreateMock();
@@ -99,6 +99,16 @@ await That(cache.Mock.Verify.Remove("price-Dark")).Never();
 A mock that [wraps](../03-create-mocks.md#wrapping-existing-instances) a cache reads and stores the entries in the wrapped cache and still records them for `Verify.Get(…)` and `Verify.Set(…)`. `Verify.Set(…)` counts the entries passed to the wrapped cache, also when it does not store them, e.g. because of a size limit. Set start values in the wrapped cache, as `InitializeWith(…)` throws on the wrapping mock and start values set before `Wrapping(…)` have no effect.
 
 A mock of a class that implements `IMemoryCache` behaves like a cache when `TryGetValue`, `CreateEntry` and `Remove` are abstract. Otherwise the mock calls the base implementations, and [Mockolate0015](../10-analyzers.md#mockolate0015) reports the cache setups and verifications.
+
+## Supported versions
+
+The generated cache code implements `ICacheEntry` and calls the members of `IMemoryCache`, so the cache mock needs the shape that `Microsoft.Extensions.Caching.Abstractions` has had since version 2.0:
+
+- `IMemoryCache` declares `bool TryGetValue(object key, out object? value)`, `ICacheEntry CreateEntry(object key)` and `void Remove(object key)`. Only these members behave like a cache: another overload, e.g. a `Remove(string key)` of a later version, is mocked like any other member.
+- `ICacheEntry` has exactly the members `Key`, `Value`, `AbsoluteExpiration`, `AbsoluteExpirationRelativeToNow`, `SlidingExpiration`, `ExpirationTokens`, `PostEvictionCallbacks`, `Priority` and `Size`, with their types and setters, besides `Dispose()`.
+- `MemoryCacheEntryOptions` has the expirations, `Size` and `Priority`.
+
+When the referenced version has another shape, e.g. a 1.x version without `Size` or a newer one with an additional member of `ICacheEntry`, `IMemoryCache` is mocked like any other interface, as with [`MockolateDisableMemoryCacheSupport`](#turning-off-the-cache-mock), so that the project still compiles. [Mockolate0018](../10-analyzers.md#mockolate0018) reports the `CreateMock()` and `Implementing<IMemoryCache>()` calls then. Mocks that Mockolate creates without such a call, e.g. constructor dependencies, auto-mocked return values or `[AutoMockArguments]` parameters, lose the cache behavior silently. Set the build property to mock the cache like any other interface on purpose, which also silences the rule.
 
 ## Turning off the cache mock
 

@@ -214,6 +214,10 @@ The generic `Setup.Log<TState>(…)` and `Verify.Log<TState>(…)` remain availa
 
 </details>
 
+## Supported versions
+
+The generated logging code calls the members of `ILogger` and implements `ILoggerFactory`, so the logger mocks need their shape in `Microsoft.Extensions.Logging.Abstractions`: `ILogger` declares `Log<TState>(LogLevel, EventId, TState, Exception?, Func<TState, Exception?, string>)`, `IsEnabled(LogLevel)` and `BeginScope<TState>(TState)`, `ILogger<TCategoryName>` adds no members, `ILoggerFactory` has exactly the members `CreateLogger(string)`, `AddProvider(ILoggerProvider)` and `Dispose()`, and the package declares `Logger<T>` with a constructor that takes an `ILoggerFactory` and `Microsoft.Extensions.Logging.Abstractions.NullLogger`. Version 1.0 is therefore not supported, as it declares `NullLogger` in another namespace. Only these members are intercepted: another overload with the same name is mocked like any other member. When the referenced version has another shape, the logger and logger factory mocks are mocked like any other interface, as with `MockolateDisableLoggingSupport` below, and [Mockolate0018](../10-analyzers.md#mockolate0018) reports their `CreateMock()` and `Implementing<T>()` calls. Mocks that Mockolate creates without such a call, e.g. constructor dependencies, auto-mocked return values or `[AutoMockArguments]` parameters, lose the logging behavior silently.
+
 ## Turning off the logger mocks
 
 To mock `ILogger`, `ILogger<TCategoryName>` and `ILoggerFactory` like any other interface, set the `MockolateDisableLoggingSupport` build property:
