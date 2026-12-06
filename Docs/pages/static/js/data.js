@@ -2436,6 +2436,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 5 01:52:43 2026 \u002B0100",
         "message": "docs: name the current types of the generated code infrastructure in the v4 migration guide (#1271)"
+      },
+      {
+        "sha": "92d1fc2e60b759c340bcc7c3e44d5abdea919771",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Dec 6 08:33:15 2026 \u002B0100",
+        "message": "fix: post the release comments one request at a time (#1273)"
       }
     ],
     "labels": [
@@ -2844,7 +2850,8 @@ window.BENCHMARK_DATA = {
       "6e73f88b",
       "44fae07e",
       "ed7ea418",
-      "0cf718b4"
+      "0cf718b4",
+      "92d1fc2e"
     ],
     "datasets": [
       {
@@ -3256,7 +3263,8 @@ window.BENCHMARK_DATA = {
           129.73237220446268,
           196.09828351338703,
           179.3504517396291,
-          148.02470618883768
+          148.02470618883768,
+          134.41050718511855
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3585,6 +3593,7 @@ window.BENCHMARK_DATA = {
           800,
           800,
           800,
+          808,
           808,
           808,
           808,
@@ -4093,7 +4102,8 @@ window.BENCHMARK_DATA = {
           31454.011662409855,
           36166.321813964845,
           35849.28026471819,
-          35811.69223632813
+          35811.69223632813,
+          31219.605765206474
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4510,7 +4520,8 @@ window.BENCHMARK_DATA = {
           9055,
           9126,
           9046,
-          9046
+          9046,
+          9055
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4930,7 +4941,8 @@ window.BENCHMARK_DATA = {
           2492.919689687093,
           3524.201010131836,
           3446.9685348510743,
-          2684.05925486638
+          2684.05925486638,
+          2479.5558667500813
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5091,6 +5103,7 @@ window.BENCHMARK_DATA = {
           7896,
           7896,
           7896,
+          7864,
           7864,
           7864,
           7864,
@@ -5767,7 +5780,8 @@ window.BENCHMARK_DATA = {
           2524.026708920797,
           2997.895495859782,
           2931.506646982829,
-          2345.740470299354
+          2345.740470299354,
+          2481.0101675306046
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -6184,7 +6198,8 @@ window.BENCHMARK_DATA = {
           6930,
           6924,
           7004,
-          6924
+          6924,
+          6930
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -6604,7 +6619,8 @@ window.BENCHMARK_DATA = {
           137.43549880614648,
           189.1974217380796,
           182.20074135462443,
-          158.74770282109577
+          158.74770282109577,
+          133.12257566054663
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -6770,6 +6786,7 @@ window.BENCHMARK_DATA = {
           736,
           736,
           736,
+          616,
           616,
           616,
           616,
@@ -7441,7 +7458,8 @@ window.BENCHMARK_DATA = {
           183.07159786957962,
           251.28992630640667,
           252.4006438891093,
-          210.08825397491455
+          210.08825397491455,
+          176.15345045725505
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -7815,6 +7833,7 @@ window.BENCHMARK_DATA = {
           1352,
           1352,
           1352,
+          1064,
           1064,
           1064,
           1064,
@@ -10308,6 +10327,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 5 01:52:43 2026 \u002B0100",
         "message": "docs: name the current types of the generated code infrastructure in the v4 migration guide (#1271)"
+      },
+      {
+        "sha": "92d1fc2e60b759c340bcc7c3e44d5abdea919771",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Dec 6 08:33:15 2026 \u002B0100",
+        "message": "fix: post the release comments one request at a time (#1273)"
       }
     ],
     "labels": [
@@ -10716,7 +10741,8 @@ window.BENCHMARK_DATA = {
       "6e73f88b",
       "44fae07e",
       "ed7ea418",
-      "0cf718b4"
+      "0cf718b4",
+      "92d1fc2e"
     ],
     "datasets": [
       {
@@ -11128,7 +11154,8 @@ window.BENCHMARK_DATA = {
           194.09485727090103,
           152.9430557568868,
           116.60379838943481,
-          118.62820638020834
+          118.62820638020834,
+          95.82212746994836
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -11457,6 +11484,7 @@ window.BENCHMARK_DATA = {
           712,
           712,
           712,
+          720,
           720,
           720,
           720,
@@ -11965,7 +11993,8 @@ window.BENCHMARK_DATA = {
           12803.660994466145,
           14724.475106375558,
           10349.671844482422,
-          10394.123649088542
+          10394.123649088542,
+          7577.7294250488285
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -12382,7 +12411,8 @@ window.BENCHMARK_DATA = {
           12761,
           12922,
           12761,
-          12761
+          12761,
+          12760
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -12802,7 +12832,8 @@ window.BENCHMARK_DATA = {
           5294.836648050944,
           5868.357312520345,
           3954.4034549168177,
-          4017.4734176635743
+          4017.4734176635743,
+          3014.604168192546
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -12963,6 +12994,7 @@ window.BENCHMARK_DATA = {
           9264,
           9264,
           9264,
+          9192,
           9192,
           9192,
           9192,
@@ -13639,7 +13671,8 @@ window.BENCHMARK_DATA = {
           158611.58684430804,
           223266.48268229168,
           193927.1501139323,
-          195652.80157877604
+          195652.80157877604,
+          110689.83118614784
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -14055,6 +14088,7 @@ window.BENCHMARK_DATA = {
           15586,
           15578,
           15618,
+          15619,
           15619,
           15619
         ],
@@ -14476,7 +14510,8 @@ window.BENCHMARK_DATA = {
           217.43447754933283,
           169.19809894902366,
           142.58702957630157,
-          140.87240026547357
+          140.87240026547357,
+          116.3156384740557
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -14617,6 +14652,7 @@ window.BENCHMARK_DATA = {
           7352,
           7352,
           7352,
+          512,
           512,
           512,
           512,
@@ -15313,7 +15349,8 @@ window.BENCHMARK_DATA = {
           247.16000429789224,
           154.6181369304657,
           119.42507026990255,
-          122.04935576234546
+          122.04935576234546,
+          105.28932256698609
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -15447,6 +15484,7 @@ window.BENCHMARK_DATA = {
           1376,
           1376,
           1376,
+          1392,
           1392,
           1392,
           1392,
@@ -18180,6 +18218,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 5 01:52:43 2026 \u002B0100",
         "message": "docs: name the current types of the generated code infrastructure in the v4 migration guide (#1271)"
+      },
+      {
+        "sha": "92d1fc2e60b759c340bcc7c3e44d5abdea919771",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Dec 6 08:33:15 2026 \u002B0100",
+        "message": "fix: post the release comments one request at a time (#1273)"
       }
     ],
     "labels": [
@@ -18588,7 +18632,8 @@ window.BENCHMARK_DATA = {
       "6e73f88b",
       "44fae07e",
       "ed7ea418",
-      "0cf718b4"
+      "0cf718b4",
+      "92d1fc2e"
     ],
     "datasets": [
       {
@@ -19000,7 +19045,8 @@ window.BENCHMARK_DATA = {
           599.4023235956828,
           480.93805115563526,
           256.42814846833545,
-          395.70109122140065
+          395.70109122140065,
+          571.8814225878034
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -19329,6 +19375,7 @@ window.BENCHMARK_DATA = {
           1824,
           1824,
           1840,
+          1848,
           1848,
           1848,
           1848,
@@ -19837,7 +19884,8 @@ window.BENCHMARK_DATA = {
           522318.7329477164,
           526968.9930138221,
           141148.93642578126,
-          404625.8807291667
+          404625.8807291667,
+          245187.47325721153
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -20254,7 +20302,8 @@ window.BENCHMARK_DATA = {
           38491,
           38491,
           38454,
-          38490
+          38490,
+          38464
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -20674,7 +20723,8 @@ window.BENCHMARK_DATA = {
           208205.65940755207,
           206038.8130821815,
           36114.53522135417,
-          117096.71179199219
+          117096.71179199219,
+          78837.94533865793
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -21091,7 +21141,8 @@ window.BENCHMARK_DATA = {
           28156,
           28156,
           28162,
-          28104
+          28104,
+          28086
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -21511,7 +21562,8 @@ window.BENCHMARK_DATA = {
           239117.75060096153,
           241185.47337239582,
           48280.965767415364,
-          147773.20472005208
+          147773.20472005208,
+          89771.00205775669
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -21928,7 +21980,8 @@ window.BENCHMARK_DATA = {
           30273,
           30597,
           30276,
-          30273
+          30273,
+          30247
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -22348,7 +22401,8 @@ window.BENCHMARK_DATA = {
           326.4661318143209,
           325.9282623437735,
           185.8795164482934,
-          277.5146822248186
+          277.5146822248186,
+          392.3067466190883
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -22765,6 +22819,7 @@ window.BENCHMARK_DATA = {
           1216,
           1216,
           1216,
+          1216,
           1216
         ],
         "borderColor": "#E84393",
@@ -22981,7 +23036,8 @@ window.BENCHMARK_DATA = {
           525.1944494247437,
           513.1177042643229,
           286.85698536464145,
-          419.31286538441975
+          419.31286538441975,
+          606.5379317147391
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -23151,6 +23207,7 @@ window.BENCHMARK_DATA = {
           2208,
           2208,
           2208,
+          1744,
           1744,
           1744,
           1744,
@@ -25644,6 +25701,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 5 01:52:43 2026 \u002B0100",
         "message": "docs: name the current types of the generated code infrastructure in the v4 migration guide (#1271)"
+      },
+      {
+        "sha": "92d1fc2e60b759c340bcc7c3e44d5abdea919771",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Dec 6 08:33:15 2026 \u002B0100",
+        "message": "fix: post the release comments one request at a time (#1273)"
       }
     ],
     "labels": [
@@ -26052,7 +26115,8 @@ window.BENCHMARK_DATA = {
       "6e73f88b",
       "44fae07e",
       "ed7ea418",
-      "0cf718b4"
+      "0cf718b4",
+      "92d1fc2e"
     ],
     "datasets": [
       {
@@ -26464,7 +26528,8 @@ window.BENCHMARK_DATA = {
           1256.9665924072265,
           1226.7135206858318,
           822.5488431113107,
-          1042.5358912604195
+          1042.5358912604195,
+          1586.5831648508708
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -26793,6 +26858,7 @@ window.BENCHMARK_DATA = {
           2760,
           2760,
           2776,
+          2784,
           2784,
           2784,
           2784,
@@ -27301,7 +27367,8 @@ window.BENCHMARK_DATA = {
           527056.9360727164,
           535489.7543619792,
           147839.5439278739,
-          418565.555851863
+          418565.555851863,
+          273276.82890625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -27718,7 +27785,8 @@ window.BENCHMARK_DATA = {
           48063,
           48063,
           47049,
-          48079
+          48079,
+          48155
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -28138,7 +28206,8 @@ window.BENCHMARK_DATA = {
           229936.78979492188,
           225118.5275065104,
           43279.45076497396,
-          132647.6424153646
+          132647.6424153646,
+          102820.21154785156
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -28555,7 +28624,8 @@ window.BENCHMARK_DATA = {
           41271,
           41271,
           41269,
-          41215
+          41215,
+          41209
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -28975,7 +29045,8 @@ window.BENCHMARK_DATA = {
           260913.52236328126,
           264397.73189871653,
           56811.89920654297,
-          166058.31018880208
+          166058.31018880208,
+          110694.44603620257
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -29392,7 +29463,8 @@ window.BENCHMARK_DATA = {
           49926,
           50263,
           49924,
-          49930
+          49930,
+          49922
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -29812,7 +29884,8 @@ window.BENCHMARK_DATA = {
           807.5119761784871,
           791.2089399337768,
           439.940254007067,
-          687.3705425898235
+          687.3705425898235,
+          876.9781811053937
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -30229,6 +30302,7 @@ window.BENCHMARK_DATA = {
           2296,
           2296,
           2296,
+          2296,
           2296
         ],
         "borderColor": "#E84393",
@@ -30445,7 +30519,8 @@ window.BENCHMARK_DATA = {
           2280.6786954243976,
           2316.1509211222333,
           1366.8078835805256,
-          1885.8442134857178
+          1885.8442134857178,
+          2540.279008718637
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -30615,6 +30690,7 @@ window.BENCHMARK_DATA = {
           5248,
           5248,
           5248,
+          4808,
           4808,
           4808,
           4808,
@@ -33108,6 +33184,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 5 01:52:43 2026 \u002B0100",
         "message": "docs: name the current types of the generated code infrastructure in the v4 migration guide (#1271)"
+      },
+      {
+        "sha": "92d1fc2e60b759c340bcc7c3e44d5abdea919771",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Dec 6 08:33:15 2026 \u002B0100",
+        "message": "fix: post the release comments one request at a time (#1273)"
       }
     ],
     "labels": [
@@ -33516,7 +33598,8 @@ window.BENCHMARK_DATA = {
       "6e73f88b",
       "44fae07e",
       "ed7ea418",
-      "0cf718b4"
+      "0cf718b4",
+      "92d1fc2e"
     ],
     "datasets": [
       {
@@ -33928,7 +34011,8 @@ window.BENCHMARK_DATA = {
           139.5940456390381,
           82.21441873311997,
           160.41478463808696,
-          74.4114885965983
+          74.4114885965983,
+          168.12167594983026
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -34257,6 +34341,7 @@ window.BENCHMARK_DATA = {
           592,
           592,
           592,
+          600,
           600,
           600,
           600,
@@ -34765,7 +34850,8 @@ window.BENCHMARK_DATA = {
           4450.850779215495,
           2717.3964438805215,
           3859.949491373698,
-          2451.426701863607
+          2451.426701863607,
+          4161.291918945312
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -35126,6 +35212,7 @@ window.BENCHMARK_DATA = {
           6552,
           6552,
           6840,
+          6552,
           6552,
           6552,
           6552,
@@ -35602,7 +35689,8 @@ window.BENCHMARK_DATA = {
           5965.623503464919,
           3317.141289520264,
           5345.878625597273,
-          2847.6624371210733
+          2847.6624371210733,
+          5577.290999779334
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -35892,6 +35980,7 @@ window.BENCHMARK_DATA = {
           9320,
           9320,
           9320,
+          9816,
           9816,
           9816,
           9816,
@@ -36439,7 +36528,8 @@ window.BENCHMARK_DATA = {
           4526.866080729166,
           2881.2521896362305,
           3554.445762379964,
-          2330.5462748209634
+          2330.5462748209634,
+          3798.131276957194
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -36856,7 +36946,8 @@ window.BENCHMARK_DATA = {
           7517,
           7517,
           7509,
-          7517
+          7517,
+          7509
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -37276,7 +37367,8 @@ window.BENCHMARK_DATA = {
           174.48912474314372,
           124.90586504936218,
           201.72789087295533,
-          110.47169667085012
+          110.47169667085012,
+          216.90823691685995
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -37566,6 +37658,7 @@ window.BENCHMARK_DATA = {
           728,
           728,
           728,
+          808,
           808,
           808,
           808,
@@ -38113,7 +38206,8 @@ window.BENCHMARK_DATA = {
           253.73924371174402,
           170.35457999706267,
           293.20470171708325,
-          156.18004725774128
+          156.18004725774128,
+          317.4715311686198
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -38487,6 +38581,7 @@ window.BENCHMARK_DATA = {
           1424,
           1424,
           1424,
+          1088,
           1088,
           1088,
           1088,
@@ -40980,6 +41075,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 5 01:52:43 2026 \u002B0100",
         "message": "docs: name the current types of the generated code infrastructure in the v4 migration guide (#1271)"
+      },
+      {
+        "sha": "92d1fc2e60b759c340bcc7c3e44d5abdea919771",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Dec 6 08:33:15 2026 \u002B0100",
+        "message": "fix: post the release comments one request at a time (#1273)"
       }
     ],
     "labels": [
@@ -41388,7 +41489,8 @@ window.BENCHMARK_DATA = {
       "6e73f88b",
       "44fae07e",
       "ed7ea418",
-      "0cf718b4"
+      "0cf718b4",
+      "92d1fc2e"
     ],
     "datasets": [
       {
@@ -41800,7 +41902,8 @@ window.BENCHMARK_DATA = {
           359.43914489746095,
           249.1238943508693,
           401.3688357035319,
-          236.49255536283766
+          236.49255536283766,
+          421.6260625765874
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -42129,6 +42232,7 @@ window.BENCHMARK_DATA = {
           1096,
           1096,
           1096,
+          1104,
           1104,
           1104,
           1104,
@@ -42637,7 +42741,8 @@ window.BENCHMARK_DATA = {
           6708.016705104283,
           3855.3169484819687,
           5942.154357910156,
-          3339.8606320894683
+          3339.8606320894683,
+          6322.011870066325
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -42998,6 +43103,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10824,
+          10536,
           10536,
           10536,
           10536,
@@ -43474,7 +43580,8 @@ window.BENCHMARK_DATA = {
           9126.635343933105,
           5122.0888112386065,
           7642.849816542405,
-          4273.155843098958
+          4273.155843098958,
+          8004.313323974609
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -43889,6 +43996,7 @@ window.BENCHMARK_DATA = {
           12840,
           12840,
           12841,
+          12840,
           12840,
           12840,
           12840
@@ -44311,7 +44419,8 @@ window.BENCHMARK_DATA = {
           8362.142284938267,
           4765.820572662354,
           7100.764138793946,
-          4217.821794237409
+          4217.821794237409,
+          7396.3813929239905
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -44728,7 +44837,8 @@ window.BENCHMARK_DATA = {
           15754,
           15754,
           15748,
-          15754
+          15754,
+          15748
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -45148,7 +45258,8 @@ window.BENCHMARK_DATA = {
           375.67663945470537,
           276.7662145410265,
           404.31763550213407,
-          260.50656863621305
+          260.50656863621305,
+          431.0380661010742
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -45438,6 +45549,7 @@ window.BENCHMARK_DATA = {
           1088,
           1088,
           1088,
+          1168,
           1168,
           1168,
           1168,
@@ -45985,7 +46097,8 @@ window.BENCHMARK_DATA = {
           1160.7045003450835,
           839.7794748624166,
           1370.1656634012859,
-          777.3066713968913
+          777.3066713968913,
+          1366.9946137837
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -46359,6 +46472,7 @@ window.BENCHMARK_DATA = {
           3288,
           3288,
           3288,
+          2952,
           2952,
           2952,
           2952,
@@ -48852,6 +48966,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 5 01:52:43 2026 \u002B0100",
         "message": "docs: name the current types of the generated code infrastructure in the v4 migration guide (#1271)"
+      },
+      {
+        "sha": "92d1fc2e60b759c340bcc7c3e44d5abdea919771",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Dec 6 08:33:15 2026 \u002B0100",
+        "message": "fix: post the release comments one request at a time (#1273)"
       }
     ],
     "labels": [
@@ -49260,7 +49380,8 @@ window.BENCHMARK_DATA = {
       "6e73f88b",
       "44fae07e",
       "ed7ea418",
-      "0cf718b4"
+      "0cf718b4",
+      "92d1fc2e"
     ],
     "datasets": [
       {
@@ -49672,7 +49793,8 @@ window.BENCHMARK_DATA = {
           217.8667434533437,
           158.7837766647339,
           259.74682874679564,
-          156.76398366292318
+          156.76398366292318,
+          263.25697841644285
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -50001,6 +50123,7 @@ window.BENCHMARK_DATA = {
           920,
           920,
           920,
+          928,
           928,
           928,
           928,
@@ -50509,7 +50632,8 @@ window.BENCHMARK_DATA = {
           7928.747763497488,
           5262.818438720703,
           7121.368513997396,
-          5083.010690542368
+          5083.010690542368,
+          10685.793710561898
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -50926,7 +51050,8 @@ window.BENCHMARK_DATA = {
           10569,
           10568,
           10568,
-          10600
+          10600,
+          10458
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -51346,7 +51471,8 @@ window.BENCHMARK_DATA = {
           5396.2918085734045,
           3949.681746673584,
           5364.530035909017,
-          3590.5994066874187
+          3590.5994066874187,
+          7421.487275187174
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -51720,6 +51846,7 @@ window.BENCHMARK_DATA = {
           11664,
           11664,
           11664,
+          11688,
           11688,
           11688,
           11688,
@@ -52183,7 +52310,8 @@ window.BENCHMARK_DATA = {
           5596.031470235189,
           3741.037703450521,
           4916.971924336752,
-          3594.669744491577
+          3594.669744491577,
+          7829.99168748122
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -52600,6 +52728,7 @@ window.BENCHMARK_DATA = {
           11196,
           11276,
           11191,
+          11196,
           11196
         ],
         "borderColor": "#4A6FA5",
@@ -53020,7 +53149,8 @@ window.BENCHMARK_DATA = {
           138.8043997923533,
           106.16836644808451,
           169.39051018442427,
-          107.51444041728973
+          107.51444041728973,
+          159.568394780159
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -53186,6 +53316,7 @@ window.BENCHMARK_DATA = {
           616,
           616,
           616,
+          672,
           672,
           672,
           672,
@@ -53857,7 +53988,8 @@ window.BENCHMARK_DATA = {
           228.24410711924236,
           160.27446882541363,
           261.24833927154543,
-          171.4228085041046
+          171.4228085041046,
+          255.56464026769
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -54231,6 +54363,7 @@ window.BENCHMARK_DATA = {
           1464,
           1464,
           1464,
+          1096,
           1096,
           1096,
           1096,
@@ -56724,6 +56857,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 5 01:52:43 2026 \u002B0100",
         "message": "docs: name the current types of the generated code infrastructure in the v4 migration guide (#1271)"
+      },
+      {
+        "sha": "92d1fc2e60b759c340bcc7c3e44d5abdea919771",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Dec 6 08:33:15 2026 \u002B0100",
+        "message": "fix: post the release comments one request at a time (#1273)"
       }
     ],
     "labels": [
@@ -57132,7 +57271,8 @@ window.BENCHMARK_DATA = {
       "6e73f88b",
       "44fae07e",
       "ed7ea418",
-      "0cf718b4"
+      "0cf718b4",
+      "92d1fc2e"
     ],
     "datasets": [
       {
@@ -57544,7 +57684,8 @@ window.BENCHMARK_DATA = {
           597.6689740498861,
           434.6558305422465,
           631.9177620961116,
-          406.8686665807451
+          406.8686665807451,
+          619.8237734476726
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -57873,6 +58014,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1792,
           1792,
           1792,
           1792,
@@ -58381,7 +58523,8 @@ window.BENCHMARK_DATA = {
           12520.548300170898,
           8740.31023864746,
           11694.367091587612,
-          8273.218120029995
+          8273.218120029995,
+          17030.36592610677
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -58798,7 +58941,8 @@ window.BENCHMARK_DATA = {
           18505,
           18505,
           17496,
-          17528
+          17528,
+          17385
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -59218,7 +59362,8 @@ window.BENCHMARK_DATA = {
           12208.384807332357,
           8715.630748203823,
           11942.151119995116,
-          8424.411069742839
+          8424.411069742839,
+          17400.636605398995
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -59635,6 +59780,7 @@ window.BENCHMARK_DATA = {
           21553,
           21553,
           21552,
+          21553,
           21553
         ],
         "borderColor": "#5E2750",
@@ -60055,7 +60201,8 @@ window.BENCHMARK_DATA = {
           13390.724467976888,
           9191.00607808431,
           12696.966942342122,
-          8700.267211914062
+          8700.267211914062,
+          19183.06623186384
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -60472,6 +60619,7 @@ window.BENCHMARK_DATA = {
           30785,
           30866,
           30780,
+          30785,
           30785
         ],
         "borderColor": "#4A6FA5",
@@ -60892,7 +61040,8 @@ window.BENCHMARK_DATA = {
           254.36522150039673,
           253.76187280019124,
           351.71181096349443,
-          240.32674853006998
+          240.32674853006998,
+          320.50485836664836
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -61058,6 +61207,7 @@ window.BENCHMARK_DATA = {
           904,
           904,
           904,
+          960,
           960,
           960,
           960,
@@ -61729,7 +61879,8 @@ window.BENCHMARK_DATA = {
           1026.1514779408774,
           870.9925235112509,
           1193.5624800364176,
-          803.1215948377337
+          803.1215948377337,
+          1287.788121922811
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -62103,6 +62254,7 @@ window.BENCHMARK_DATA = {
           3600,
           3600,
           3600,
+          3280,
           3280,
           3280,
           3280,
@@ -64596,6 +64748,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 5 01:52:43 2026 \u002B0100",
         "message": "docs: name the current types of the generated code infrastructure in the v4 migration guide (#1271)"
+      },
+      {
+        "sha": "92d1fc2e60b759c340bcc7c3e44d5abdea919771",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Dec 6 08:33:15 2026 \u002B0100",
+        "message": "fix: post the release comments one request at a time (#1273)"
       }
     ],
     "labels": [
@@ -65004,7 +65162,8 @@ window.BENCHMARK_DATA = {
       "6e73f88b",
       "44fae07e",
       "ed7ea418",
-      "0cf718b4"
+      "0cf718b4",
+      "92d1fc2e"
     ],
     "datasets": [
       {
@@ -65416,7 +65575,8 @@ window.BENCHMARK_DATA = {
           17.919837764898936,
           17.903628347317376,
           13.648985226239477,
-          13.826374445970242
+          13.826374445970242,
+          17.209134282668433
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -65646,6 +65806,7 @@ window.BENCHMARK_DATA = {
           160,
           160,
           160,
+          136,
           136,
           136,
           136,
@@ -66253,7 +66414,8 @@ window.BENCHMARK_DATA = {
           83.07360929250717,
           92.89044267336527,
           76.95274158035006,
-          82.61215092738469
+          82.61215092738469,
+          97.12674493056078
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -66419,6 +66581,7 @@ window.BENCHMARK_DATA = {
           576,
           576,
           576,
+          504,
           504,
           504,
           504,
@@ -67090,7 +67253,8 @@ window.BENCHMARK_DATA = {
           26.227905472119648,
           27.731408293430622,
           22.70604277082852,
-          23.226040118932723
+          23.226040118932723,
+          27.713545803512847
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -67224,6 +67388,7 @@ window.BENCHMARK_DATA = {
           200,
           200,
           200,
+          216,
           216,
           216,
           216,
@@ -67927,7 +68092,8 @@ window.BENCHMARK_DATA = {
           869.659944670541,
           1341.8604704538982,
           969.8869901803823,
-          1035.930815916795
+          1035.930815916795,
+          1237.275912284851
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -68088,6 +68254,7 @@ window.BENCHMARK_DATA = {
           2096,
           2096,
           2096,
+          2088,
           2088,
           2088,
           2088,
@@ -68764,7 +68931,8 @@ window.BENCHMARK_DATA = {
           1243.3528755187988,
           1925.477959950765,
           1389.0653929392497,
-          1493.0470841725667
+          1493.0470841725667,
+          1742.3598232269287
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -68925,6 +69093,7 @@ window.BENCHMARK_DATA = {
           5048,
           5048,
           5048,
+          5032,
           5032,
           5032,
           5032,
@@ -69601,7 +69770,8 @@ window.BENCHMARK_DATA = {
           1048.5000860850016,
           1636.74564743042,
           1205.7235555648804,
-          1411.0019401550294
+          1411.0019401550294,
+          1520.868310546875
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -70016,6 +70186,7 @@ window.BENCHMARK_DATA = {
           2755,
           2755,
           2751,
+          2755,
           2755,
           2755,
           2755
@@ -71370,6 +71541,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 5 01:52:43 2026 \u002B0100",
         "message": "docs: name the current types of the generated code infrastructure in the v4 migration guide (#1271)"
+      },
+      {
+        "sha": "92d1fc2e60b759c340bcc7c3e44d5abdea919771",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Dec 6 08:33:15 2026 \u002B0100",
+        "message": "fix: post the release comments one request at a time (#1273)"
       }
     ],
     "labels": [
@@ -71595,7 +71772,8 @@ window.BENCHMARK_DATA = {
       "6e73f88b",
       "44fae07e",
       "ed7ea418",
-      "0cf718b4"
+      "0cf718b4",
+      "92d1fc2e"
     ],
     "datasets": [
       {
@@ -71824,7 +72002,8 @@ window.BENCHMARK_DATA = {
           1737.7515886942545,
           1729.5158330281577,
           2441.6632254464284,
-          1527.5482606252035
+          1527.5482606252035,
+          1737.896538925171
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -71970,6 +72149,7 @@ window.BENCHMARK_DATA = {
           5264,
           5264,
           5264,
+          5296,
           5296,
           5296,
           5296,
@@ -72295,7 +72475,8 @@ window.BENCHMARK_DATA = {
           1955.400809733073,
           1985.291296641032,
           2463.4369893391927,
-          1661.126477400462
+          1661.126477400462,
+          2005.5826937357585
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -72529,6 +72710,7 @@ window.BENCHMARK_DATA = {
           7385,
           7384,
           7385,
+          7384,
           7384
         ],
         "borderColor": "#E84393",
@@ -72766,7 +72948,8 @@ window.BENCHMARK_DATA = {
           3122.3180608113607,
           3259.508009338379,
           4625.593462117513,
-          2764.311876678467
+          2764.311876678467,
+          3338.0731053670247
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -72957,6 +73140,7 @@ window.BENCHMARK_DATA = {
           10920,
           10920,
           10920,
+          9864,
           9864,
           9864,
           9864,
@@ -73237,7 +73421,8 @@ window.BENCHMARK_DATA = {
           1017402.8796875,
           826655.118359375,
           1423021.4751674107,
-          782513.840625
+          782513.840625,
+          809274.2002604167
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -73471,7 +73656,8 @@ window.BENCHMARK_DATA = {
           92405,
           93101,
           92325,
-          92197
+          92197,
+          92741
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -73708,7 +73894,8 @@ window.BENCHMARK_DATA = {
           271554.99051339284,
           251723.32412109376,
           313550.4142717634,
-          241431.86244419642
+          241431.86244419642,
+          251962.20826822918
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -73942,6 +74129,7 @@ window.BENCHMARK_DATA = {
           54382,
           54355,
           54382,
+          54356,
           54356
         ],
         "borderColor": "#5E2750",
@@ -74179,7 +74367,8 @@ window.BENCHMARK_DATA = {
           305203.11637369794,
           288275.5991861979,
           354952.8807896205,
-          277582.70542689733
+          277582.70542689733,
+          288779.22520228795
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -74413,7 +74602,8 @@ window.BENCHMARK_DATA = {
           65560,
           65628,
           65397,
-          65628
+          65628,
+          65389
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -75651,6 +75841,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 5 01:52:43 2026 \u002B0100",
         "message": "docs: name the current types of the generated code infrastructure in the v4 migration guide (#1271)"
+      },
+      {
+        "sha": "92d1fc2e60b759c340bcc7c3e44d5abdea919771",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Dec 6 08:33:15 2026 \u002B0100",
+        "message": "fix: post the release comments one request at a time (#1273)"
       }
     ],
     "labels": [
@@ -75857,7 +76053,8 @@ window.BENCHMARK_DATA = {
       "6e73f88b",
       "44fae07e",
       "ed7ea418",
-      "0cf718b4"
+      "0cf718b4",
+      "92d1fc2e"
     ],
     "datasets": [
       {
@@ -76067,7 +76264,8 @@ window.BENCHMARK_DATA = {
           24901.098940022788,
           17052.38666381836,
           27632.94405110677,
-          16206.90465436663
+          16206.90465436663,
+          28646.21377127511
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -76194,6 +76392,7 @@ window.BENCHMARK_DATA = {
           56536,
           56536,
           56536,
+          56544,
           56544,
           56544,
           56544,
@@ -76500,7 +76699,8 @@ window.BENCHMARK_DATA = {
           21774.010483805338,
           14067.705047607422,
           23073.477693830217,
-          12968.390766398112
+          12968.390766398112,
+          23909.455590384347
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -76588,6 +76788,7 @@ window.BENCHMARK_DATA = {
           40688,
           40688,
           40688,
+          40768,
           40768,
           40768,
           40768,
@@ -76933,7 +77134,8 @@ window.BENCHMARK_DATA = {
           82609.05864606585,
           67405.01998197116,
           109480.87074497768,
-          60073.64213867187
+          60073.64213867187,
+          105867.93168422153
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -77148,7 +77350,8 @@ window.BENCHMARK_DATA = {
           158241,
           158241,
           158241,
-          158240
+          158240,
+          158241
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -77366,7 +77569,8 @@ window.BENCHMARK_DATA = {
           183641.4899983724,
           112820.30909075055,
           193868.0474330357,
-          112020.31518554688
+          112020.31518554688,
+          197485.2192220052
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -77581,7 +77785,8 @@ window.BENCHMARK_DATA = {
           423564,
           423563,
           423539,
-          423562
+          423562,
+          423539
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -77799,7 +78004,8 @@ window.BENCHMARK_DATA = {
           278255.4560872396,
           162308.28645833334,
           226662.32388070913,
-          141733.00415039062
+          141733.00415039062,
+          240943.56068638392
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -78014,7 +78220,8 @@ window.BENCHMARK_DATA = {
           378537,
           378537,
           378514,
-          378536
+          378536,
+          378514
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -78232,7 +78439,8 @@ window.BENCHMARK_DATA = {
           393381.16097005206,
           227114.68349609376,
           376422.5457938058,
-          214187.3559733073
+          214187.3559733073,
+          381537.8026297433
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -78447,7 +78655,8 @@ window.BENCHMARK_DATA = {
           943763,
           943722,
           943883,
-          943741
+          943741,
+          943883
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -79685,6 +79894,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 5 01:52:43 2026 \u002B0100",
         "message": "docs: name the current types of the generated code infrastructure in the v4 migration guide (#1271)"
+      },
+      {
+        "sha": "92d1fc2e60b759c340bcc7c3e44d5abdea919771",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Dec 6 08:33:15 2026 \u002B0100",
+        "message": "fix: post the release comments one request at a time (#1273)"
       }
     ],
     "labels": [
@@ -79891,7 +80106,8 @@ window.BENCHMARK_DATA = {
       "6e73f88b",
       "44fae07e",
       "ed7ea418",
-      "0cf718b4"
+      "0cf718b4",
+      "92d1fc2e"
     ],
     "datasets": [
       {
@@ -80101,7 +80317,8 @@ window.BENCHMARK_DATA = {
           34691.5439453125,
           28452.694445800782,
           40015.07809244792,
-          27801.766220092773
+          27801.766220092773,
+          40589.35859026228
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -80228,6 +80445,7 @@ window.BENCHMARK_DATA = {
           96824,
           96824,
           96824,
+          96832,
           96832,
           96832,
           96832,
@@ -80534,7 +80752,8 @@ window.BENCHMARK_DATA = {
           13717.479692586263,
           14624.78993733724,
           19682.25452677409,
-          14849.5881892613
+          14849.5881892613,
+          16430.03975423177
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -80749,6 +80968,7 @@ window.BENCHMARK_DATA = {
           32641,
           32641,
           32640,
+          32641,
           32641
         ],
         "borderColor": "#E84393",
@@ -80967,7 +81187,8 @@ window.BENCHMARK_DATA = {
           78215.44450495794,
           68426.21068464007,
           93923.77722167969,
-          69032.30474446615
+          69032.30474446615,
+          101784.96737905648
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -81181,6 +81402,7 @@ window.BENCHMARK_DATA = {
           190017,
           190017,
           190016,
+          190017,
           190017,
           190017
         ],
@@ -81400,7 +81622,8 @@ window.BENCHMARK_DATA = {
           545028.5149972098,
           340976.570703125,
           437936.16585286456,
-          348199.2659830729
+          348199.2659830729,
+          664764.5626502404
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -81615,7 +81838,8 @@ window.BENCHMARK_DATA = {
           836536,
           836536,
           724556,
-          724649
+          724649,
+          724511
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -81833,7 +82057,8 @@ window.BENCHMARK_DATA = {
           799776.3834635416,
           505713.5711588542,
           701154.9759114584,
-          561554.5871744792
+          561554.5871744792,
+          1099013.626953125
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -82048,7 +82273,8 @@ window.BENCHMARK_DATA = {
           1139726,
           1139726,
           1139645,
-          1139721
+          1139721,
+          1139728
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -82266,7 +82492,8 @@ window.BENCHMARK_DATA = {
           1050570.0805989583,
           645498.0095402644,
           864926.0543619791,
-          646244.18984375
+          646244.18984375,
+          1306879.0588541667
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -82481,7 +82708,8 @@ window.BENCHMARK_DATA = {
           2194291,
           2194573,
           2194285,
-          2194323
+          2194323,
+          2194291
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -83719,6 +83947,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 5 01:52:43 2026 \u002B0100",
         "message": "docs: name the current types of the generated code infrastructure in the v4 migration guide (#1271)"
+      },
+      {
+        "sha": "92d1fc2e60b759c340bcc7c3e44d5abdea919771",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Dec 6 08:33:15 2026 \u002B0100",
+        "message": "fix: post the release comments one request at a time (#1273)"
       }
     ],
     "labels": [
@@ -83925,7 +84159,8 @@ window.BENCHMARK_DATA = {
       "6e73f88b",
       "44fae07e",
       "ed7ea418",
-      "0cf718b4"
+      "0cf718b4",
+      "92d1fc2e"
     ],
     "datasets": [
       {
@@ -84135,7 +84370,8 @@ window.BENCHMARK_DATA = {
           81865.11955566406,
           80341.76627604167,
           63817.64405110677,
-          68624.8893385667
+          68624.8893385667,
+          115147.75889369419
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -84318,6 +84554,7 @@ window.BENCHMARK_DATA = {
           105745,
           105744,
           105744,
+          105745,
           105745,
           105745,
           105745,
@@ -84568,7 +84805,8 @@ window.BENCHMARK_DATA = {
           51013.15177815755,
           50709.77481515067,
           27575.383548990885,
-          43372.01417643229
+          43372.01417643229,
+          54420.90986515926
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -84783,7 +85021,8 @@ window.BENCHMARK_DATA = {
           121101,
           121101,
           121101,
-          121101
+          121101,
+          121097
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -85001,7 +85240,8 @@ window.BENCHMARK_DATA = {
           1340388.4139322916,
           1334588.5180288462,
           538865.8994140625,
-          1064311.662935697
+          1064311.662935697,
+          1045285.018359375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -85216,7 +85456,8 @@ window.BENCHMARK_DATA = {
           1048326,
           1048326,
           936379,
-          1048326
+          1048326,
+          1048286
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -85434,7 +85675,8 @@ window.BENCHMARK_DATA = {
           1923516.2177734375,
           1770376.621372768,
           848140.6999699519,
-          1402021.6413411458
+          1402021.6413411458,
+          1626099.582421875
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -85649,7 +85891,8 @@ window.BENCHMARK_DATA = {
           1515916,
           1515916,
           1515916,
-          1515860
+          1515860,
+          1515722
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -85867,7 +86110,8 @@ window.BENCHMARK_DATA = {
           1631047.7329799107,
           1775437.980189732,
           725243.9167131697,
-          1282920.593359375
+          1282920.593359375,
+          1442128.1875
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -86082,7 +86326,8 @@ window.BENCHMARK_DATA = {
           2221384,
           2221727,
           2221398,
-          2221423
+          2221423,
+          2221357
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -86298,7 +86543,8 @@ window.BENCHMARK_DATA = {
           170577.9014047476,
           177680.55893179087,
           106651.0276936849,
-          143787.6548039363
+          143787.6548039363,
+          190020.0648763021
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -86492,6 +86738,7 @@ window.BENCHMARK_DATA = {
           265345,
           265345,
           265344,
+          265345,
           265345,
           265345,
           265345,
@@ -87701,6 +87948,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 5 01:52:43 2026 \u002B0100",
         "message": "docs: name the current types of the generated code infrastructure in the v4 migration guide (#1271)"
+      },
+      {
+        "sha": "92d1fc2e60b759c340bcc7c3e44d5abdea919771",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Dec 6 08:33:15 2026 \u002B0100",
+        "message": "fix: post the release comments one request at a time (#1273)"
       }
     ],
     "labels": [
@@ -87899,7 +88152,8 @@ window.BENCHMARK_DATA = {
       "6e73f88b",
       "44fae07e",
       "ed7ea418",
-      "0cf718b4"
+      "0cf718b4",
+      "92d1fc2e"
     ],
     "datasets": [
       {
@@ -88101,7 +88355,8 @@ window.BENCHMARK_DATA = {
           329.1290014584859,
           492.3433020909627,
           426.8762811422348,
-          332.03168483575183
+          332.03168483575183,
+          347.4883103688558
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -88220,6 +88475,7 @@ window.BENCHMARK_DATA = {
           1544,
           1544,
           1560,
+          1568,
           1568,
           1568,
           1568,
@@ -88518,7 +88774,8 @@ window.BENCHMARK_DATA = {
           218.67142435709636,
           271.1836966446468,
           321.35359086990354,
-          224.00397985776266
+          224.00397985776266,
+          232.45404640833536
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -88530,6 +88787,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1088,
           1088,
           1088,
           1088,
@@ -88935,7 +89193,8 @@ window.BENCHMARK_DATA = {
           295.22269608179727,
           395.60138364938587,
           358.47908548208386,
-          300.6311940193176
+          300.6311940193176,
+          299.5414911338261
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -89099,6 +89358,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1392,
           1392,
           1392,
           1392,
@@ -89352,7 +89612,8 @@ window.BENCHMARK_DATA = {
           69378.14046223958,
           114627.99548339844,
           113859.81896158853,
-          70092.36850210336
+          70092.36850210336,
+          71477.25505719866
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -89556,6 +89817,7 @@ window.BENCHMARK_DATA = {
           10030,
           10030,
           10031,
+          10030,
           10030,
           10030,
           10030,
@@ -89769,7 +90031,8 @@ window.BENCHMARK_DATA = {
           5228.610215994028,
           7475.472024645124,
           7571.993013654436,
-          5589.121842956543
+          5589.121842956543,
+          5577.634195454915
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -89976,6 +90239,7 @@ window.BENCHMARK_DATA = {
           10248,
           10248,
           10416,
+          10248,
           10248
         ],
         "borderColor": "#5E2750",
@@ -90186,7 +90450,8 @@ window.BENCHMARK_DATA = {
           5105.435998099191,
           7710.3908238728845,
           7642.931522914341,
-          5278.683101109096
+          5278.683101109096,
+          5368.678490193685
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -90390,6 +90655,7 @@ window.BENCHMARK_DATA = {
           11854,
           11854,
           11853,
+          11854,
           11854,
           11854,
           11854,
@@ -91583,6 +91849,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 5 01:52:43 2026 \u002B0100",
         "message": "docs: name the current types of the generated code infrastructure in the v4 migration guide (#1271)"
+      },
+      {
+        "sha": "92d1fc2e60b759c340bcc7c3e44d5abdea919771",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Dec 6 08:33:15 2026 \u002B0100",
+        "message": "fix: post the release comments one request at a time (#1273)"
       }
     ],
     "labels": [
@@ -91781,7 +92053,8 @@ window.BENCHMARK_DATA = {
       "6e73f88b",
       "44fae07e",
       "ed7ea418",
-      "0cf718b4"
+      "0cf718b4",
+      "92d1fc2e"
     ],
     "datasets": [
       {
@@ -91983,7 +92256,8 @@ window.BENCHMARK_DATA = {
           1210.7246483394078,
           1672.1918856302898,
           1508.6096654256185,
-          1280.8259463677039
+          1280.8259463677039,
+          1282.6970261165075
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -92102,6 +92376,7 @@ window.BENCHMARK_DATA = {
           4016,
           4016,
           4032,
+          4040,
           4040,
           4040,
           4040,
@@ -92400,7 +92675,8 @@ window.BENCHMARK_DATA = {
           791.6890362330845,
           994.81625289917,
           1034.843170038859,
-          808.5639971324375
+          808.5639971324375,
+          833.7618511835734
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -92412,6 +92688,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2960,
           2960,
           2960,
           2960,
@@ -92817,7 +93094,8 @@ window.BENCHMARK_DATA = {
           2532.7188667297364,
           3349.0612094585713,
           3146.791421508789,
-          2532.296822865804
+          2532.296822865804,
+          2508.8804066975913
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -92981,6 +93259,7 @@ window.BENCHMARK_DATA = {
           8600,
           8600,
           8600,
+          8328,
           8328,
           8328,
           8328,
@@ -93234,7 +93513,8 @@ window.BENCHMARK_DATA = {
           80879.81213378906,
           128766.54910714286,
           128139.02850811298,
-          81400.5178141276
+          81400.5178141276,
+          83209.56302315848
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -93441,6 +93721,7 @@ window.BENCHMARK_DATA = {
           25114,
           25115,
           25115,
+          25114,
           25114
         ],
         "borderColor": "#A052B0",
@@ -93651,7 +93932,8 @@ window.BENCHMARK_DATA = {
           16743.850616455078,
           24000.01566205706,
           24852.113082885742,
-          18944.970225016277
+          18944.970225016277,
+          16807.712173461914
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -93858,7 +94140,8 @@ window.BENCHMARK_DATA = {
           23481,
           23481,
           25665,
-          25497
+          25497,
+          23481
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -94068,7 +94351,8 @@ window.BENCHMARK_DATA = {
           19261.40306208684,
           29926.350158691406,
           27652.722047932944,
-          20078.834885660806
+          20078.834885660806,
+          21194.181319173178
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -94269,6 +94553,7 @@ window.BENCHMARK_DATA = {
           55216,
           55216,
           55213,
+          55216,
           55216,
           55216,
           55216,
@@ -95465,6 +95750,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 5 01:52:43 2026 \u002B0100",
         "message": "docs: name the current types of the generated code infrastructure in the v4 migration guide (#1271)"
+      },
+      {
+        "sha": "92d1fc2e60b759c340bcc7c3e44d5abdea919771",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Dec 6 08:33:15 2026 \u002B0100",
+        "message": "fix: post the release comments one request at a time (#1273)"
       }
     ],
     "labels": [
@@ -95663,7 +95954,8 @@ window.BENCHMARK_DATA = {
       "6e73f88b",
       "44fae07e",
       "ed7ea418",
-      "0cf718b4"
+      "0cf718b4",
+      "92d1fc2e"
     ],
     "datasets": [
       {
@@ -95865,7 +96157,8 @@ window.BENCHMARK_DATA = {
           97328.69886067709,
           131377.23901367188,
           118745.37387520926,
-          97194.38830566406
+          97194.38830566406,
+          98875.45251464844
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -96064,6 +96357,7 @@ window.BENCHMARK_DATA = {
           273320,
           273321,
           273320,
+          273321,
           273321,
           273321,
           273321,
@@ -96282,7 +96576,8 @@ window.BENCHMARK_DATA = {
           66215.1745779855,
           82448.40762765067,
           82269.86015625,
-          66614.3845296224
+          66614.3845296224,
+          68005.0625
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -96483,6 +96778,7 @@ window.BENCHMARK_DATA = {
           208883,
           208883,
           208881,
+          208883,
           208883,
           208883,
           208883,
@@ -96699,7 +96995,8 @@ window.BENCHMARK_DATA = {
           242568.59942157453,
           308470.32405598956,
           298779.52283653844,
-          232195.64710286458
+          232195.64710286458,
+          245417.43400065103
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -96906,6 +97203,7 @@ window.BENCHMARK_DATA = {
           637530,
           637530,
           637530,
+          637529,
           637529
         ],
         "borderColor": "#FF8C00",
@@ -97116,7 +97414,8 @@ window.BENCHMARK_DATA = {
           1125562.99921875,
           1504548.8587239583,
           1586224.4625,
-          1144943.8055989584
+          1144943.8055989584,
+          1180370.7347935268
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -97323,7 +97622,8 @@ window.BENCHMARK_DATA = {
           1692678,
           1692680,
           1692680,
-          1692677
+          1692677,
+          1692680
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -97533,7 +97833,8 @@ window.BENCHMARK_DATA = {
           1281900.3731971155,
           1939075.6376302084,
           1816715.6800130208,
-          1419762.9381510417
+          1419762.9381510417,
+          1267392.064174107
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -97740,7 +98041,8 @@ window.BENCHMARK_DATA = {
           1468916,
           1468916,
           1692895,
-          1692727
+          1692727,
+          1468916
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -97950,7 +98252,8 @@ window.BENCHMARK_DATA = {
           2115198.890625,
           3062221.150948661,
           2745625.3154947916,
-          2137667.232291667
+          2137667.232291667,
+          2428197.704296875
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -98157,7 +98460,8 @@ window.BENCHMARK_DATA = {
           4803384,
           4803387,
           4803387,
-          4803387
+          4803387,
+          4803385
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -99143,6 +99447,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 5 01:52:43 2026 \u002B0100",
         "message": "docs: name the current types of the generated code infrastructure in the v4 migration guide (#1271)"
+      },
+      {
+        "sha": "92d1fc2e60b759c340bcc7c3e44d5abdea919771",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Dec 6 08:33:15 2026 \u002B0100",
+        "message": "fix: post the release comments one request at a time (#1273)"
       }
     ],
     "labels": [
@@ -99307,7 +99617,8 @@ window.BENCHMARK_DATA = {
       "6e73f88b",
       "44fae07e",
       "ed7ea418",
-      "0cf718b4"
+      "0cf718b4",
+      "92d1fc2e"
     ],
     "datasets": [
       {
@@ -99475,7 +99786,8 @@ window.BENCHMARK_DATA = {
           264.1246253331502,
           367.2194140298026,
           742.8230674607413,
-          334.6857969601949
+          334.6857969601949,
+          354.23501668657576
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -99560,6 +99872,7 @@ window.BENCHMARK_DATA = {
           1024,
           1024,
           1024,
+          1032,
           1032,
           1032,
           1032,
@@ -99824,7 +100137,8 @@ window.BENCHMARK_DATA = {
           337.5038551012675,
           416.6665512720744,
           399.4640458424886,
-          407.916463692983
+          407.916463692983,
+          470.9743443171183
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -99836,6 +100150,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1616,
           1616,
           1616,
           1616,
@@ -100173,7 +100488,8 @@ window.BENCHMARK_DATA = {
           460.3330147947584,
           632.1960129102071,
           626.874599647522,
-          628.1765516916911
+          628.1765516916911,
+          699.0300289154053
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -100303,6 +100619,7 @@ window.BENCHMARK_DATA = {
           2632,
           2632,
           2632,
+          1896,
           1896,
           1896,
           1896,
@@ -100522,7 +100839,8 @@ window.BENCHMARK_DATA = {
           208885.04244791667,
           331725.54820033483,
           331499.7755998884,
-          332855.36097935267
+          332855.36097935267,
+          338763.4783203125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -100694,6 +101012,7 @@ window.BENCHMARK_DATA = {
           23302,
           23302,
           23426,
+          23282,
           23282,
           23282
         ],
@@ -100871,7 +101190,8 @@ window.BENCHMARK_DATA = {
           10473.888656616211,
           16398.453873697916,
           16982.517026628768,
-          16422.607395717077
+          16422.607395717077,
+          16981.05699157715
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -101043,6 +101363,7 @@ window.BENCHMARK_DATA = {
           19553,
           19553,
           19742,
+          19554,
           19554,
           19554
         ],
@@ -101220,7 +101541,8 @@ window.BENCHMARK_DATA = {
           7684.308847699846,
           11809.388228352864,
           11946.542818196614,
-          11788.323840332032
+          11788.323840332032,
+          12120.562133789062
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -101393,7 +101715,8 @@ window.BENCHMARK_DATA = {
           14332,
           14332,
           14332,
-          14492
+          14492,
+          14332
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -102379,6 +102702,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 5 01:52:43 2026 \u002B0100",
         "message": "docs: name the current types of the generated code infrastructure in the v4 migration guide (#1271)"
+      },
+      {
+        "sha": "92d1fc2e60b759c340bcc7c3e44d5abdea919771",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Dec 6 08:33:15 2026 \u002B0100",
+        "message": "fix: post the release comments one request at a time (#1273)"
       }
     ],
     "labels": [
@@ -102543,7 +102872,8 @@ window.BENCHMARK_DATA = {
       "6e73f88b",
       "44fae07e",
       "ed7ea418",
-      "0cf718b4"
+      "0cf718b4",
+      "92d1fc2e"
     ],
     "datasets": [
       {
@@ -102711,7 +103041,8 @@ window.BENCHMARK_DATA = {
           1228.715106455485,
           1629.167982228597,
           1592.3998468944005,
-          1616.156403096517
+          1616.156403096517,
+          1690.6630098978678
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -102796,6 +103127,7 @@ window.BENCHMARK_DATA = {
           3040,
           3040,
           3040,
+          3048,
           3048,
           3048,
           3048,
@@ -103060,7 +103392,8 @@ window.BENCHMARK_DATA = {
           1137.5506370544433,
           1419.6244975498744,
           1409.4205586360051,
-          1405.5375448862712
+          1405.5375448862712,
+          1549.8498091379802
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -103072,6 +103405,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          3488,
           3488,
           3488,
           3488,
@@ -103409,7 +103743,8 @@ window.BENCHMARK_DATA = {
           3506.9042335510253,
           4277.791059875488,
           4880.361581929525,
-          4303.105452401297
+          4303.105452401297,
+          4862.062486775716
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -103539,6 +103874,7 @@ window.BENCHMARK_DATA = {
           9440,
           9440,
           9440,
+          8528,
           8528,
           8528,
           8528,
@@ -103758,7 +104094,8 @@ window.BENCHMARK_DATA = {
           234678.3423339844,
           371975.77020733175,
           375829.9185133714,
-          374998.11202566966
+          374998.11202566966,
+          380989.5376352164
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -103930,6 +104267,7 @@ window.BENCHMARK_DATA = {
           41153,
           41153,
           41299,
+          41155,
           41155,
           41155
         ],
@@ -104107,7 +104445,8 @@ window.BENCHMARK_DATA = {
           20306.2174601237,
           29367.600867638223,
           30870.735626220703,
-          29839.913841834434
+          29839.913841834434,
+          29881.16388643705
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -104280,6 +104619,7 @@ window.BENCHMARK_DATA = {
           30101,
           32329,
           30118,
+          30101,
           30101
         ],
         "borderColor": "#5E2750",
@@ -104456,7 +104796,8 @@ window.BENCHMARK_DATA = {
           31363.303641764323,
           44138.66440022786,
           44885.27818196615,
-          43832.77446289062
+          43832.77446289062,
+          46844.454162597656
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -104629,7 +104970,8 @@ window.BENCHMARK_DATA = {
           60496,
           60496,
           60496,
-          60658
+          60658,
+          60496
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -105615,6 +105957,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 5 01:52:43 2026 \u002B0100",
         "message": "docs: name the current types of the generated code infrastructure in the v4 migration guide (#1271)"
+      },
+      {
+        "sha": "92d1fc2e60b759c340bcc7c3e44d5abdea919771",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Dec 6 08:33:15 2026 \u002B0100",
+        "message": "fix: post the release comments one request at a time (#1273)"
       }
     ],
     "labels": [
@@ -105779,7 +106127,8 @@ window.BENCHMARK_DATA = {
       "6e73f88b",
       "44fae07e",
       "ed7ea418",
-      "0cf718b4"
+      "0cf718b4",
+      "92d1fc2e"
     ],
     "datasets": [
       {
@@ -105947,7 +106296,8 @@ window.BENCHMARK_DATA = {
           105656.9035970052,
           140640.47219238282,
           138137.7985514323,
-          141944.04679361978
+          141944.04679361978,
+          148631.77841796874
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -106089,6 +106439,7 @@ window.BENCHMARK_DATA = {
           224809,
           224809,
           224808,
+          224809,
           224809,
           224809,
           224809,
@@ -106296,7 +106647,8 @@ window.BENCHMARK_DATA = {
           86792.9948904855,
           113421.22045491537,
           110100.32951136997,
-          110212.34734235491
+          110212.34734235491,
+          116766.13619791667
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -106460,6 +106812,7 @@ window.BENCHMARK_DATA = {
           209409,
           209408,
           209408,
+          209409,
           209409,
           209409,
           209409,
@@ -106645,7 +106998,8 @@ window.BENCHMARK_DATA = {
           312403.28922526044,
           366489.5518880208,
           439762.9377441406,
-          366963.47799246653
+          366963.47799246653,
+          411522.0719517299
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -106805,6 +107159,7 @@ window.BENCHMARK_DATA = {
           569234,
           569234,
           569233,
+          569234,
           569234,
           569234,
           569234,
@@ -106994,7 +107349,8 @@ window.BENCHMARK_DATA = {
           3214542.4018229167,
           4248327.94921875,
           4260891.628605769,
-          4420024.447916667
+          4420024.447916667,
+          4589379.590625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -107166,6 +107522,7 @@ window.BENCHMARK_DATA = {
           1936410,
           1936410,
           1936571,
+          1936429,
           1936429,
           1936429
         ],
@@ -107343,7 +107700,8 @@ window.BENCHMARK_DATA = {
           950906.2903180803,
           1359930.2119140625,
           1291098.2758091518,
-          1243993.8197544643
+          1243993.8197544643,
+          1239440.4764322916
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -107515,6 +107873,7 @@ window.BENCHMARK_DATA = {
           1119051,
           1119114,
           1343692,
+          1119153,
           1119153,
           1119153
         ],
@@ -107692,7 +108051,8 @@ window.BENCHMARK_DATA = {
           3039443.8170072115,
           4083734.0125,
           3973927.573958333,
-          3940408.625
+          3940408.625,
+          4139634.1848958335
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -107865,7 +108225,8 @@ window.BENCHMARK_DATA = {
           5052251,
           5051944,
           5051944,
-          5052303
+          5052303,
+          5051944
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -108851,6 +109212,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 5 01:52:43 2026 \u002B0100",
         "message": "docs: name the current types of the generated code infrastructure in the v4 migration guide (#1271)"
+      },
+      {
+        "sha": "92d1fc2e60b759c340bcc7c3e44d5abdea919771",
+        "author": "Valentin Breu\u00DF",
+        "date": "Sun Dec 6 08:33:15 2026 \u002B0100",
+        "message": "fix: post the release comments one request at a time (#1273)"
       }
     ],
     "labels": [
@@ -109015,7 +109382,8 @@ window.BENCHMARK_DATA = {
       "6e73f88b",
       "44fae07e",
       "ed7ea418",
-      "0cf718b4"
+      "0cf718b4",
+      "92d1fc2e"
     ],
     "datasets": [
       {
@@ -109183,7 +109551,8 @@ window.BENCHMARK_DATA = {
           2680.9388465881348,
           2675.1127386826734,
           2620.70019048055,
-          1978.064501698812
+          1978.064501698812,
+          3404.739557999831
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -109268,6 +109637,7 @@ window.BENCHMARK_DATA = {
           2288,
           2288,
           2288,
+          2296,
           2296,
           2296,
           2296,
@@ -109532,7 +109902,8 @@ window.BENCHMARK_DATA = {
           2445.3107122274546,
           2293.421874455043,
           2373.9629581996373,
-          1808.345427831014
+          1808.345427831014,
+          3085.340530649821
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -109544,6 +109915,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2288,
           2288,
           2288,
           2288,
@@ -109881,7 +110253,8 @@ window.BENCHMARK_DATA = {
           2812.821488244193,
           2598.4765464237757,
           2716.1173182169596,
-          2044.877242224557
+          2044.877242224557,
+          3489.4996332441056
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -110011,6 +110384,7 @@ window.BENCHMARK_DATA = {
           2912,
           2912,
           2912,
+          2640,
           2640,
           2640,
           2640,
@@ -110230,7 +110604,8 @@ window.BENCHMARK_DATA = {
           10268.357075617863,
           9840.078516642252,
           9840.593603515625,
-          7424.260524749756
+          7424.260524749756,
+          14350.742783766527
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -110375,6 +110750,7 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11049,
+          11048,
           11048,
           11048,
           11048,
@@ -110579,7 +110955,8 @@ window.BENCHMARK_DATA = {
           9146.973180498395,
           8949.928350830078,
           8479.782585652669,
-          6567.5015553065705
+          6567.5015553065705,
+          13050.149917602539
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -110752,6 +111129,7 @@ window.BENCHMARK_DATA = {
           14633,
           14632,
           14633,
+          15025,
           15025
         ],
         "borderColor": "#5E2750",
@@ -110928,7 +111306,8 @@ window.BENCHMARK_DATA = {
           9568.740524291992,
           9170.226279703777,
           8898.58988571167,
-          7023.950186157226
+          7023.950186157226,
+          13794.06491960798
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -111100,6 +111479,7 @@ window.BENCHMARK_DATA = {
           14620,
           14620,
           14614,
+          14620,
           14620,
           14620
         ],
