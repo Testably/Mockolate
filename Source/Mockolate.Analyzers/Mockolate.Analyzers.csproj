@@ -27,6 +27,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<Compile Include="..\Mockolate.SourceGenerators\Internals\AdapterShapes.cs" Link="AdapterShapes.cs"/>
 		<Compile Include="..\Mockolate.SourceGenerators\Internals\ConstraintConflicts.cs" Link="ConstraintConflicts.cs"/>
 		<Compile Include="..\Mockolate.SourceGenerators\Internals\InterfaceImplementations.cs" Link="InterfaceImplementations.cs"/>
 		<Compile Include="..\Mockolate.SourceGenerators\Internals\MockConstructorSelector.cs" Link="MockConstructorSelector.cs"/>

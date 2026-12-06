@@ -5,6 +5,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Diagnostics;
+using Mockolate.SourceGenerators.Internals;
 
 namespace Mockolate.Analyzers;
 
@@ -120,13 +121,14 @@ isEnabledByDefault: true,
 			return false;
 		}
 
-		return CannotOverride(mockedClass, logger, "Log") ||
-		       (isScopeMember && CannotOverride(mockedClass, logger, "BeginScope"));
+		return CannotOverride(mockedClass, logger, AdapterShapes.LoggerLog) ||
+		       (isScopeMember && CannotOverride(mockedClass, logger, AdapterShapes.LoggerBeginScope));
 	}
 
-	private static bool CannotOverride(INamedTypeSymbol mockedClass, INamedTypeSymbol logger, string memberName)
+	private static bool CannotOverride(INamedTypeSymbol mockedClass, INamedTypeSymbol logger,
+		AdapterMemberSignature signature)
 	{
-		if (logger.GetMembers(memberName).OfType<IMethodSymbol>().FirstOrDefault() is not { } member)
+		if (AdapterShapes.FindMethod(logger, signature) is not { } member)
 		{
 			return false;
 		}

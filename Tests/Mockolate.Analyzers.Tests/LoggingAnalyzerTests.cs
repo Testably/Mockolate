@@ -17,9 +17,13 @@ public sealed partial class LoggingAnalyzerTests
 
 	                              namespace Microsoft.Extensions.Logging
 	                              {
+	                              	public enum LogLevel { Information, }
+
+	                              	public readonly struct EventId { }
+
 	                              	public interface ILogger
 	                              	{
-	                              		void Log<TState>(int logLevel, TState state);
+	                              		void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter);
 	                              		IDisposable? BeginScope<TState>(TState state) => null;
 	                              	}
 
@@ -69,7 +73,7 @@ public sealed partial class LoggingAnalyzerTests
 			         {
 			         	public class MyLogger : ILogger
 			         	{
-			         		public void Log<TState>(int logLevel, TState state) { }
+			         		public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter) { }
 			         	}
 
 			         	public class MyClass
@@ -95,7 +99,7 @@ public sealed partial class LoggingAnalyzerTests
 			         {
 			         	public class MyLogger : ILogger
 			         	{
-			         		public void Log<TState>(int logLevel, TState state) { }
+			         		public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter) { }
 			         	}
 
 			         	public class MyClass
@@ -143,8 +147,8 @@ public sealed partial class LoggingAnalyzerTests
 			         {
 			         	public class MyLogger : ILogger
 			         	{
-			         		void ILogger.Log<TState>(int logLevel, TState state) => Log(logLevel, state);
-			         		public virtual void Log<TState>(int logLevel, TState state) { }
+			         		void ILogger.Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter) => Log(logLevel, eventId, state, exception, formatter);
+			         		public virtual void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter) { }
 			         	}
 
 			         	public class MyClass
@@ -167,7 +171,7 @@ public sealed partial class LoggingAnalyzerTests
 			         {
 			         	public class MyLogger : ILogger
 			         	{
-			         		void ILogger.Log<TState>(int logLevel, TState state) { }
+			         		void ILogger.Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter) { }
 			         	}
 
 			         	public class MyClass
@@ -190,12 +194,12 @@ public sealed partial class LoggingAnalyzerTests
 			         {
 			         	public abstract class LoggerBase : ILogger
 			         	{
-			         		public abstract void Log<TState>(int logLevel, TState state);
+			         		public abstract void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter);
 			         	}
 
 			         	public class MyLogger : LoggerBase
 			         	{
-			         		public sealed override void Log<TState>(int logLevel, TState state) { }
+			         		public sealed override void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter) { }
 			         	}
 
 			         	public class MyClass
@@ -218,22 +222,22 @@ public sealed partial class LoggingAnalyzerTests
 			         {
 			         	public abstract class AbstractLogger : ILogger
 			         	{
-			         		public abstract void Log<TState>(int logLevel, TState state);
+			         		public abstract void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter);
 			         	}
 
 			         	public class VirtualLogger : ILogger
 			         	{
-			         		public virtual void Log<TState>(int logLevel, TState state) { }
+			         		public virtual void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter) { }
 			         	}
 
 			         	public class OverridingLogger : AbstractLogger
 			         	{
-			         		public override void Log<TState>(int logLevel, TState state) { }
+			         		public override void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter) { }
 			         	}
 
 			         	public class NonLoggerBase
 			         	{
-			         		public virtual void Log<TState>(int logLevel, TState state) { }
+			         		public virtual void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter) { }
 			         	}
 
 			         	public class LoggerWithLogFromNonLoggerBase : NonLoggerBase, ILogger
@@ -264,7 +268,7 @@ public sealed partial class LoggingAnalyzerTests
 			         {
 			         	public class MyLogger : ILogger
 			         	{
-			         		public virtual void Log<TState>(int logLevel, TState state) { }
+			         		public virtual void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter) { }
 			         		public IDisposable? BeginScope<TState>(TState state) => null;
 			         	}
 
@@ -292,7 +296,7 @@ public sealed partial class LoggingAnalyzerTests
 			         {
 			         	public class MyLogger : ILogger
 			         	{
-			         		public virtual void Log<TState>(int logLevel, TState state) { }
+			         		public virtual void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter) { }
 			         		public virtual IDisposable? BeginScope<TState>(TState state) => null;
 			         	}
 

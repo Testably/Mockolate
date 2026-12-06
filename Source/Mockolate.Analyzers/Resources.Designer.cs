@@ -841,6 +841,33 @@ namespace Mockolate.Analyzers {
                 return ResourceManager.GetString("Mockolate0017Title", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mockolate generates dedicated mocks of ILogger, ILoggerFactory and IMemoryCache, whose generated code implements and calls members of the referenced Microsoft.Extensions.Logging.Abstractions or Microsoft.Extensions.Caching.Abstractions. When the referenced version lacks such a member or has an additional one, e.g. an ICacheEntry without Size in the 1.x versions, the dedicated mock is skipped, so that the project still compiles: the type is mocked like any other type, without the logging or cache behavior, setups and verifications..
+        /// </summary>
+        internal static string Mockolate0018Description {
+            get {
+                return ResourceManager.GetString("Mockolate0018Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The dedicated mock of &apos;{0}&apos; is skipped, because the referenced &apos;{1}&apos; has an unexpected shape, so it is mocked like any other type.
+        /// </summary>
+        internal static string Mockolate0018MessageFormat {
+            get {
+                return ResourceManager.GetString("Mockolate0018MessageFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A dedicated mock is skipped, because the referenced package has an unexpected shape.
+        /// </summary>
+        internal static string Mockolate0018Title {
+            get {
+                return ResourceManager.GetString("Mockolate0018Title", resourceCulture);
+            }
+        }
 
         /// <summary>
         ///   Looks up a localized string similar to Add the explicit type '{0}'.

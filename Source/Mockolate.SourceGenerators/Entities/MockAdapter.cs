@@ -1,4 +1,5 @@
 using Microsoft.CodeAnalysis;
+using Mockolate.SourceGenerators.Internals;
 
 namespace Mockolate.SourceGenerators.Entities;
 
@@ -37,9 +38,9 @@ internal sealed record MockAdapter(
 	internal static MockAdapter Logger { get; } = new(
 		"Microsoft.Extensions.Logging", "ILogger", MockAdapterClasses.WithInterceptedMembers, "global::Mockolate.MockolateLogging",
 		new EquatableArray<MockAdapterMember>([
-			new MockAdapterMember("Log", MockAdapterMemberKind.Intercepted, "DispatchLog", IsIgnoredByVerifyAll: false),
-			new MockAdapterMember("IsEnabled", MockAdapterMemberKind.AnsweredWithoutSetup, "IsEnabled", IsIgnoredByVerifyAll: true),
-			new MockAdapterMember("BeginScope", MockAdapterMemberKind.Dispatched, "DispatchScope", IsIgnoredByVerifyAll: true),
+			new MockAdapterMember(AdapterShapes.LoggerLog, MockAdapterMemberKind.Intercepted, "DispatchLog", IsIgnoredByVerifyAll: false),
+			new MockAdapterMember(AdapterShapes.LoggerIsEnabled, MockAdapterMemberKind.AnsweredWithoutSetup, "IsEnabled", IsIgnoredByVerifyAll: true),
+			new MockAdapterMember(AdapterShapes.LoggerBeginScope, MockAdapterMemberKind.Dispatched, "DispatchScope", IsIgnoredByVerifyAll: true),
 		]),
 ClearHook: null, new EquatableArray<string>([]),
 		("ILogger`1", "global::Mockolate.MockolateLogging.CategoryName<{0}>.Value"))
@@ -50,7 +51,7 @@ ClearHook: null, new EquatableArray<string>([]),
 	internal static MockAdapter LoggerFactory { get; } = new(
 		"Microsoft.Extensions.Logging", "ILoggerFactory", MockAdapterClasses.None, "global::Mockolate.MockolateLogging",
 		new EquatableArray<MockAdapterMember>([
-			new MockAdapterMember("CreateLogger", MockAdapterMemberKind.AnsweredWithoutSetup, "CreateLogger", IsIgnoredByVerifyAll: true),
+			new MockAdapterMember(AdapterShapes.LoggerFactoryCreateLogger, MockAdapterMemberKind.AnsweredWithoutSetup, "CreateLogger", IsIgnoredByVerifyAll: true),
 		]),
 		"ClearFactoryInteractions", new EquatableArray<string>(["CreateLogger",]),
 		ForwardedIgnoredNames: new EquatableArray<string>(["global::Microsoft.Extensions.Logging.ILogger.BeginScope<",]))
@@ -61,10 +62,10 @@ ClearHook: null, new EquatableArray<string>([]),
 	internal static MockAdapter MemoryCache { get; } = new(
 		"Microsoft.Extensions.Caching.Memory", "IMemoryCache", MockAdapterClasses.WithAbstractMembers, "global::Mockolate.MockolateCaching",
 		new EquatableArray<MockAdapterMember>([
-			new MockAdapterMember("TryGetValue", MockAdapterMemberKind.AnsweredWithoutSetup, "TryGetValue", IsIgnoredByVerifyAll: false,
+			new MockAdapterMember(AdapterShapes.MemoryCacheTryGetValue, MockAdapterMemberKind.AnsweredWithoutSetup, "TryGetValue", IsIgnoredByVerifyAll: false,
 				HookReceivesWhetherSetupMatched: true),
-			new MockAdapterMember("CreateEntry", MockAdapterMemberKind.AnsweredWithoutSetup, "CreateEntry", IsIgnoredByVerifyAll: true, "RecordEntry"),
-			new MockAdapterMember("Remove", MockAdapterMemberKind.AnsweredWithoutSetup, "Remove", IsIgnoredByVerifyAll: false),
+			new MockAdapterMember(AdapterShapes.MemoryCacheCreateEntry, MockAdapterMemberKind.AnsweredWithoutSetup, "CreateEntry", IsIgnoredByVerifyAll: true, "RecordEntry"),
+			new MockAdapterMember(AdapterShapes.MemoryCacheRemove, MockAdapterMemberKind.AnsweredWithoutSetup, "Remove", IsIgnoredByVerifyAll: false),
 		]),
 		ClearHook: null, new EquatableArray<string>([]))
 	{
@@ -90,6 +91,19 @@ ClearHook: null, new EquatableArray<string>([]),
 		=> type.TypeKind == TypeKind.Interface || (type.TypeKind == TypeKind.Class && Classes != MockAdapterClasses.None)
 			? FindInterface(type, TargetMetadataName)
 			: null;
+
+	/// <summary>
+	///     Whether the adapted <paramref name="target" /> and the types around it have the shape that the hooks and the
+	///     generated code of the adapter rely on, e.g. not an older or newer version of the package with other members.
+	///     Otherwise, the adapter does not apply and the type is mocked like any other type.
+	/// </summary>
+	internal bool HasExpectedShape(INamedTypeSymbol target)
+		=> Feature switch
+		{
+			MockAdapterFeatures.Logging => AdapterShapes.HasExpectedLoggingShape(target),
+			MockAdapterFeatures.MemoryCache => AdapterShapes.HasExpectedMemoryCacheShape(target),
+			_ => true,
+		};
 
 	/// <summary>
 	///     The context of the intercepting hooks for a mock of the <paramref name="type" />, if any.

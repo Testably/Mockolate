@@ -16,10 +16,12 @@ public sealed partial class MemoryCacheAnalyzerTests
 
 	                              namespace Microsoft.Extensions.Caching.Memory
 	                              {
+	                              	public interface ICacheEntry { }
+
 	                              	public interface IMemoryCache
 	                              	{
 	                              		bool TryGetValue(object key, out object? value);
-	                              		object CreateEntry(object key);
+	                              		ICacheEntry CreateEntry(object key);
 	                              		void Remove(object key);
 	                              	}
 	                              }
@@ -57,7 +59,7 @@ public sealed partial class MemoryCacheAnalyzerTests
 			         	public class MyCache : IMemoryCache
 			         	{
 			         		public virtual bool TryGetValue(object key, out object? value) { value = null; return false; }
-			         		public virtual object CreateEntry(object key) => null!;
+			         		public virtual ICacheEntry CreateEntry(object key) => null!;
 			         		public virtual void Remove(object key) { }
 			         	}
 
@@ -85,7 +87,7 @@ public sealed partial class MemoryCacheAnalyzerTests
 			         	public abstract class MyCache : IMemoryCache
 			         	{
 			         		public abstract bool TryGetValue(object key, out object? value);
-			         		public abstract object CreateEntry(object key);
+			         		public abstract ICacheEntry CreateEntry(object key);
 			         		public virtual void Remove(object key) { }
 			         	}
 
@@ -110,7 +112,7 @@ public sealed partial class MemoryCacheAnalyzerTests
 			         	public abstract class MyCacheBase : IMemoryCache
 			         	{
 			         		public abstract bool TryGetValue(object key, out object? value);
-			         		public abstract object CreateEntry(object key);
+			         		public abstract ICacheEntry CreateEntry(object key);
 			         		public abstract void Remove(object key);
 			         	}
 
@@ -140,7 +142,32 @@ public sealed partial class MemoryCacheAnalyzerTests
 			         	public abstract class MyCache : IMemoryCache
 			         	{
 			         		public abstract bool TryGetValue(object key, out object? value);
-			         		public abstract object CreateEntry(object key);
+			         		public abstract ICacheEntry CreateEntry(object key);
+			         		public abstract void Remove(object key);
+			         	}
+
+			         	public class MyClass
+			         	{
+			         		public void MyTest(ISetup<MyCache> setup, IVerify<MyCache> verify)
+			         		{
+			         			_ = setup.Get("key");
+			         			_ = verify.Set("key", null);
+			         		}
+			         	}
+			         }
+			         """);
+
+	[Test]
+	public async Task WhenOnlyTheAdaptedOverloadsAreAbstract_ShouldNotBeFlagged() => await Verifier
+		.VerifyAnalyzerAsync(
+			Prefix.Replace("void Remove(object key);", "void Remove(string key);\n\t\tvoid Remove(object key);") + """
+			         namespace MyCode
+			         {
+			         	public abstract class MyCache : IMemoryCache
+			         	{
+			         		public virtual void Remove(string key) { }
+			         		public abstract bool TryGetValue(object key, out object? value);
+			         		public abstract ICacheEntry CreateEntry(object key);
 			         		public abstract void Remove(object key);
 			         	}
 
@@ -166,7 +193,7 @@ public sealed partial class MemoryCacheAnalyzerTests
 			         	public abstract class MyCache : IMemoryCache
 			         	{
 			         		public abstract bool TryGetValue(object key, out object? value);
-			         		public abstract object CreateEntry(object key);
+			         		public abstract ICacheEntry CreateEntry(object key);
 			         		public abstract void Remove(object key);
 			         	}
 
@@ -193,7 +220,7 @@ public sealed partial class MemoryCacheAnalyzerTests
 			         	public class MyCache : IMemoryCache
 			         	{
 			         		public virtual bool TryGetValue(object key, out object? value) { value = null; return false; }
-			         		public virtual object CreateEntry(object key) => null!;
+			         		public virtual ICacheEntry CreateEntry(object key) => null!;
 			         		public virtual void Remove(object key) { }
 			         	}
 
@@ -223,7 +250,7 @@ public sealed partial class MemoryCacheAnalyzerTests
 			         	public class MyCache : IMemoryCache
 			         	{
 			         		public virtual bool TryGetValue(object key, out object? value) { value = null; return false; }
-			         		public virtual object CreateEntry(object key) => null!;
+			         		public virtual ICacheEntry CreateEntry(object key) => null!;
 			         		public virtual void Remove(object key) { }
 			         	}
 

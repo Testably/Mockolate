@@ -431,6 +431,19 @@ shelf.Mock.Setup.Refill(It.IsAny<string>(), default).Returns(true);
 
 Pass the value, e.g. `0` or `It.Is(0)`, or a matcher such as `It.IsAny<int>()` instead. A `null` for an optional parameter is not reported, because it means the same as leaving the argument out. The rule also reports a `null` literal for the value of `Set` in a verification of a property or indexer of a value type.
 
+## Mockolate0018
+
+**A dedicated mock is skipped, because the referenced package has an unexpected shape.**
+
+The dedicated mocks of [`ILogger`, `ILoggerFactory`](09-special-types/03-logging.md#supported-versions) and [`IMemoryCache`](09-special-types/04-memory-cache.md#supported-versions) implement and call members of the referenced `Microsoft.Extensions.Logging.Abstractions` and `Microsoft.Extensions.Caching.Abstractions`. When the referenced version lacks such a member or has an additional one, e.g. an `ICacheEntry` without `Size` in the 1.x versions, Mockolate skips the dedicated mock, so that the project still compiles, and mocks the type like any other interface. The rule reports the `CreateMock()` and `Implementing<T>()` calls of these types, as an information. Mocks that Mockolate creates without such a call, e.g. constructor dependencies, auto-mocked return values or `[AutoMockArguments]` parameters, are not reported, although they lose the behavior as well:
+
+```csharp
+// Mockolate0018: The dedicated mock of 'IMemoryCache' is skipped, because the referenced 'Microsoft.Extensions.Caching.Abstractions 1.1.2.0' has an unexpected shape, so it is mocked like any other type
+IMemoryCache cache = IMemoryCache.CreateMock();
+```
+
+The cache or logging setups and verifications are not available then. Reference a supported version of the package, or set `MockolateDisableMemoryCacheSupport` or `MockolateDisableLoggingSupport` to mock the type like any other interface on purpose, which also turns off the rule.
+
 ## Mockolate1001
 
 **IDE0060 is suppressed for an `[AsDefault]`, `[ValueFrom]` or value provider parameter.**
