@@ -87,21 +87,26 @@ internal sealed class CallOrderTracker : IDisposable
 
 		int after = 0;
 		string? error = null;
+		OrderedVerification ordered = new();
+		MockVerificationTimeoutException? timeoutException = null;
 		for (int i = 0; i < steps.Length && error is null; i++)
 		{
-			error = tracker.VerifyStep(steps[i], stepMocks[i], ref after);
+			error = tracker.VerifyStep(steps[i], stepMocks[i], ref after, ordered, ref timeoutException);
 		}
 
 		if (error is not null)
 		{
 			string expectations = string.Join(", then ",
 				steps.Select((step, i) => $"{stepMocks[i].Name} {step.Expectation}"));
-			throw new MockVerificationException(
-				$"Expected that {expectations} in order, but {error}.{tracker.DescribeRecordedOrder()}");
+			string message = $"Expected that {expectations} in order, but {error}.{tracker.DescribeRecordedOrder()}";
+			throw timeoutException is null
+				? new MockVerificationException(message)
+				: new MockVerificationException(message, timeoutException);
 		}
 	}
 
-	private string? VerifyStep(IVerificationResult step, TrackedMock mock, ref int after)
+	private string? VerifyStep(IVerificationResult step, TrackedMock mock, ref int after, OrderedVerification ordered,
+		ref MockVerificationTimeoutException? timeoutException)
 	{
 		int previous = after;
 		bool hasMatches = false;
@@ -109,7 +114,7 @@ internal sealed class CallOrderTracker : IDisposable
 		int found = 0;
 		try
 		{
-			if (step.Verify(matching =>
+			if (ordered.VerifyStep(step, matching =>
 			    {
 				    hasMatches = matching.Length > 0;
 				    found = FindFirstAfter(mock, matching, previous, out hasTrackedMatches);
@@ -120,9 +125,16 @@ internal sealed class CallOrderTracker : IDisposable
 				return null;
 			}
 		}
-		catch (MockVerificationTimeoutException timeoutException)
+		catch (MockVerificationTimeoutException exception)
 		{
-			return $"{timeoutException.Message} waiting until {mock.Name} {step.Expectation}";
+			timeoutException = exception;
+			string hint = (hasMatches, hasTrackedMatches) switch
+			{
+				(_, true) => " (a matching call was recorded too early)",
+				(true, false) => " (a matching call was not recorded while the call order was tracked)",
+				_ => "",
+			};
+			return $"{exception.Message} waiting until {mock.Name} {step.Expectation}{hint}";
 		}
 
 		string reason = (hasMatches, hasTrackedMatches) switch

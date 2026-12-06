@@ -418,6 +418,100 @@ public sealed partial class TrackCallOrderTests
 	}
 
 	[Test]
+	public async Task Then_WithTrackedMocksAndTimeoutOnlyOnTheFirstStep_ShouldAlsoWaitForTheFollowingSteps()
+	{
+		IChocolateWarehouse warehouse = IChocolateWarehouse.CreateMock();
+		IChocolateDispenser dispenser = IChocolateDispenser.CreateMock();
+		using IDisposable _ = warehouse.Mock.TrackCallOrder(dispenser.Mock);
+
+		Task background = Task.Run(async () =>
+		{
+			await Task.Delay(50, CancellationToken.None);
+			warehouse.Restock("Dark", 5);
+			await Task.Delay(50, CancellationToken.None);
+			dispenser.Dispense("Dark", 1);
+		}, CancellationToken.None);
+
+		void Act()
+		{
+			warehouse.Mock.Verify.Restock("Dark", 5).Within(30.Seconds())
+				.Then(dispenser.Mock.Verify.Dispense("Dark", 1));
+		}
+
+		await That(Act).DoesNotThrow();
+		await background;
+	}
+
+	[Test]
+	public async Task Then_WithTrackedMocks_WhenInheritedWithinTimesOut_ShouldKeepTheTimeoutAsInnerException()
+	{
+		IChocolateWarehouse warehouse = IChocolateWarehouse.CreateMock();
+		IChocolateDispenser dispenser = IChocolateDispenser.CreateMock();
+		using IDisposable _ = warehouse.Mock.TrackCallOrder(dispenser.Mock);
+
+		warehouse.Restock("Dark", 5);
+
+		void Act()
+		{
+			warehouse.Mock.Verify.Restock("Dark", 5).Within(50.Milliseconds())
+				.Then(dispenser.Mock.Verify.Dispense("Dark", 1));
+		}
+
+		await That(Act).Throws<MockVerificationException>()
+			.WithMessage("""
+			             Expected that Mockolate.Tests.Verify.TrackCallOrderTests.IChocolateWarehouse mock invoked method Restock("Dark", 5), then Mockolate.TestHelpers.IChocolateDispenser mock invoked method Dispense("Dark", 1) in order, but it timed out after 00:00:00.0500000 waiting until Mockolate.TestHelpers.IChocolateDispenser mock invoked method Dispense("Dark", 1).
+			             Recorded order:
+			               1. Mockolate.Tests.Verify.TrackCallOrderTests.IChocolateWarehouse mock: invoke method Restock("Dark", 5)
+			             """).IgnoringNewlineStyle()
+			.And.WithInner<MockVerificationTimeoutException>();
+	}
+
+	[Test]
+	public async Task Then_WithTrackedMocks_WhenWithinTimesOutAndAMatchingCallWasTooEarly_ShouldMentionIt()
+	{
+		IChocolateWarehouse warehouse = IChocolateWarehouse.CreateMock();
+		IChocolateDispenser dispenser = IChocolateDispenser.CreateMock();
+		using IDisposable _ = warehouse.Mock.TrackCallOrder(dispenser.Mock);
+
+		dispenser.Dispense("Dark", 1);
+		warehouse.Restock("Dark", 5);
+
+		void Act()
+		{
+			warehouse.Mock.Verify.Restock("Dark", 5)
+				.Then(dispenser.Mock.Verify.Dispense("Dark", 1).Within(50.Milliseconds()));
+		}
+
+		await That(Act).Throws<MockVerificationException>()
+			.WithMessage("""
+			             Expected that Mockolate.Tests.Verify.TrackCallOrderTests.IChocolateWarehouse mock invoked method Restock("Dark", 5), then Mockolate.TestHelpers.IChocolateDispenser mock invoked method Dispense("Dark", 1) in order, but it timed out after 00:00:00.0500000 waiting until Mockolate.TestHelpers.IChocolateDispenser mock invoked method Dispense("Dark", 1) (a matching call was recorded too early).
+			             Recorded order:
+			               1. Mockolate.TestHelpers.IChocolateDispenser mock: invoke method Dispense("Dark", 1)
+			               2. Mockolate.Tests.Verify.TrackCallOrderTests.IChocolateWarehouse mock: invoke method Restock("Dark", 5)
+			             """).IgnoringNewlineStyle();
+	}
+
+	[Test]
+	public async Task Then_WithTrackedMocks_WhenWithinTimesOutAndAMatchingCallWasNotTracked_ShouldMentionIt()
+	{
+		IChocolateWarehouse warehouse = IChocolateWarehouse.CreateMock();
+		IChocolateDispenser dispenser = IChocolateDispenser.CreateMock();
+		dispenser.Dispense("Dark", 1);
+		using IDisposable _ = warehouse.Mock.TrackCallOrder(dispenser.Mock);
+
+		warehouse.Restock("Dark", 5);
+
+		void Act()
+		{
+			warehouse.Mock.Verify.Restock("Dark", 5)
+				.Then(dispenser.Mock.Verify.Dispense("Dark", 1).Within(50.Milliseconds()));
+		}
+
+		await That(Act).Throws<MockVerificationException>()
+			.WithMessage("*but it timed out after 00:00:00.0500000 waiting until Mockolate.TestHelpers.IChocolateDispenser mock invoked method Dispense(\"Dark\", 1) (a matching call was not recorded while the call order was tracked).*").AsWildcard();
+	}
+
+	[Test]
 	public async Task Then_WithMocksOfTheSameTypeTrackedSeparately_ShouldNameBothMocks()
 	{
 		IChocolateDispenser first = IChocolateDispenser.CreateMock();

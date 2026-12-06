@@ -111,6 +111,17 @@ dispenser.Mock.Verify.Dispense("Dark", 1).Then(
 
 If the order is different or a call is missing, a `MockVerificationException` is thrown.
 
+To wait for calls from a background thread, add [`Within(TimeSpan)`](#waiting-for-background-calls) to the
+verification of the call that may arrive late:
+
+```csharp
+dispenser.Mock.Verify.Dispense("Dark", 1)
+    .Then(m => m.Dispense("Milk", 2).Within(TimeSpan.FromSeconds(1)));
+```
+
+A `Within` on an earlier verification also applies to the following ones: they share its deadline, unless they have
+their own `Within` or `WithCancellation`.
+
 ### Across mocks
 
 To verify the order of calls on different mocks, track their call order with `TrackCallOrder` before the calls, and pass the verifications of the other mocks to `Then`:
@@ -136,7 +147,7 @@ Only the calls until the scope is disposed are compared, so calls made before `T
 - Recording the order of calls on several mocks has a cost, so a mock only records it while it is tracked. `Then` throws a `MockException` when the verifications belong to mocks whose call order was not tracked together.
 - A mock can only be tracked by one scope at a time. After the scope is disposed, it can be tracked again; the calls of different scopes are never compared.
 - Verifications of the same mock can also be passed to `Then` directly, e.g. `dispenser.Mock.Verify.Dispense("Dark", 1).Then(dispenser.Mock.Verify.Dispense("Milk", 2))`. Within one mock, no tracking is needed.
-- To wait for calls from a background thread, add `Within(TimeSpan)` to each verification whose call can still arrive, as described [below](#waiting-for-background-calls), and verify while the scope is open, e.g. with a `using` declaration instead of a `using` block, because calls after the scope do not count.
+- To wait for calls from a background thread, add `Within(TimeSpan)` to the verification of the late call, as described [above](#call-order), and verify while the scope is open, e.g. with a `using` declaration instead of a `using` block, because calls after the scope do not count.
 - The HTTP verifications (`GetAsync`, `PostAsync`, ...) of an [`HttpClient` mock](09-special-types/02-httpclient.md) that was created with a handler mock of another type than `HttpMessageHandler` itself, e.g. of a derived class, check the calls recorded by that handler mock. Tracking the `HttpClient` mock therefore also tracks the handler mock, which can then not be tracked by another scope at the same time. Because the calls are recorded on two mocks, combining these verifications with `SendAsync` verifications of the same `HttpClient` mock in `Then` also needs tracking, e.g. `httpClient.Mock.TrackCallOrder(handler.Mock)`, and the verifications have to be passed to `Then` directly instead of through a callback.
 - Verifications on a [monitor](08-advanced-features/04-monitor-interactions.md) (`monitor.Verify`) cannot be combined with other verifications in `Then`, not even with those of the monitored mock, because a monitor keeps its own copy of the calls.
 
@@ -170,7 +181,9 @@ Use `WithCancellation(CancellationToken)` to wait until the token is canceled in
 `Within`, both the timeout and the token are respected.
 
 Both block the test until the expected interactions occurred, or throw a `MockVerificationException` when the time is
-up.
+up. In a [call order](#call-order) verification with `Then`, each step waits for a matching call after the previous
+step. A step without its own `Within` or `WithCancellation` shares the deadline of the step before it, so a `Within` on
+the first verification limits the time for the whole chain, while a step with its own `Within` starts a new deadline.
 
 :::tip
 
