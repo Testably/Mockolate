@@ -40,12 +40,12 @@ public class AdapterShapeAnalyzer : DiagnosticAnalyzer
 	private static readonly AdaptedInterface[] s_adaptedInterfaces =
 	[
 		new("Microsoft.Extensions.Logging.ILogger", "MockolateDisableLoggingSupport",
-			[AdapterShapes.LoggerLog,], false, AdapterShapes.HasExpectedLoggingShape),
+			[AdapterShapes.LoggerLog,], requireAbstract: false, AdapterShapes.HasExpectedLoggingShape),
 		new("Microsoft.Extensions.Logging.ILoggerFactory", "MockolateDisableLoggingSupport",
-			null, false, AdapterShapes.HasExpectedLoggingShape),
+			classMembers: null, requireAbstract: false, AdapterShapes.HasExpectedLoggingShape),
 		new("Microsoft.Extensions.Caching.Memory.IMemoryCache", "MockolateDisableMemoryCacheSupport",
 			[AdapterShapes.MemoryCacheTryGetValue, AdapterShapes.MemoryCacheCreateEntry, AdapterShapes.MemoryCacheRemove,],
-			true, AdapterShapes.HasExpectedMemoryCacheShape),
+			requireAbstract: true, AdapterShapes.HasExpectedMemoryCacheShape),
 	];
 
 	/// <inheritdoc cref="DiagnosticAnalyzer.SupportedDiagnostics" />
