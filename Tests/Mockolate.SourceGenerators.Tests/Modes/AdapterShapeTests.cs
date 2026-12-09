@@ -314,7 +314,7 @@ public sealed class AdapterShapeTests
 	                                      """;
 
 	private static int Count(string source, string value)
-		=> Regex.Matches(source, Regex.Escape(value)).Count;
+		=> Regex.Count(source, Regex.Escape(value));
 
 	private static string CachingPackage(string cacheEntryMembers = "", bool withSize = true, bool withKey = true,
 		string memoryCacheMembers = "", string? replacedMember = null, bool? withOptionsSize = null)

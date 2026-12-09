@@ -20,7 +20,7 @@ internal sealed class AdapterMemberSignature
 
 	/// <param name="name">The name of the member, without type parameters.</param>
 	/// <param name="typeParameters">The names of the type parameters of the member.</param>
-	/// <param name="returnType">The return type, or <c>void</c>.</param>
+	/// <param name="returnType">The return type, or <see langword="void" />.</param>
 	/// <param name="parameters">The parameter types, with the ref kind as prefix, e.g. <c>out object</c>.</param>
 	public AdapterMemberSignature(string name, string[] typeParameters, string returnType, params string[] parameters)
 	{
@@ -41,7 +41,7 @@ internal sealed class AdapterMemberSignature
 	public string[] TypeParameters { get; }
 
 	/// <summary>
-	///     The return type, or <c>void</c>.
+	///     The return type, or <see langword="void" />.
 	/// </summary>
 	public string ReturnType { get; }
 
