@@ -2472,6 +2472,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 9 00:15:00 2026 \u002B0000",
         "message": "chore: Bump Microsoft.Extensions.Caching.Abstractions from 11.0.0 to 11.0.1 (#1278)"
+      },
+      {
+        "sha": "1079e104157c277bfbb009a47063d1b4bc5beb40",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 21:29:53 2026 \u002B0100",
+        "message": "refactor: fix SonarCloud issues (#1282)"
       }
     ],
     "labels": [
@@ -2886,7 +2892,8 @@ window.BENCHMARK_DATA = {
       "28e634f9",
       "e7e9ce92",
       "756fe620",
-      "7b7d1735"
+      "7b7d1735",
+      "1079e104"
     ],
     "datasets": [
       {
@@ -3304,7 +3311,8 @@ window.BENCHMARK_DATA = {
           214.1306879043579,
           191.2471388022105,
           128.11817814509075,
-          175.5606741428375
+          175.5606741428375,
+          170.0311462720235
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3633,6 +3641,7 @@ window.BENCHMARK_DATA = {
           800,
           800,
           800,
+          808,
           808,
           808,
           808,
@@ -4153,7 +4162,8 @@ window.BENCHMARK_DATA = {
           64125.11193033854,
           17215.8705078125,
           13846.715759277344,
-          29442.700517926896
+          29442.700517926896,
+          27759.66899762835
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4575,6 +4585,7 @@ window.BENCHMARK_DATA = {
           9199,
           9167,
           9046,
+          9056,
           9056,
           9056
         ],
@@ -5002,7 +5013,8 @@ window.BENCHMARK_DATA = {
           4828.628525797526,
           3295.2774673461913,
           2455.9011429377965,
-          3390.2742666516983
+          3390.2742666516983,
+          3408.953297932943
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5163,6 +5175,7 @@ window.BENCHMARK_DATA = {
           7896,
           7896,
           7896,
+          7864,
           7864,
           7864,
           7864,
@@ -5851,7 +5864,8 @@ window.BENCHMARK_DATA = {
           4750.836601765951,
           2903.6728225708007,
           2418.1641476949058,
-          3291.732960764567
+          3291.732960764567,
+          3220.3895329793295
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -6273,6 +6287,7 @@ window.BENCHMARK_DATA = {
           6930,
           6930,
           6924,
+          6930,
           6930,
           6930
         ],
@@ -6700,7 +6715,8 @@ window.BENCHMARK_DATA = {
           204.4284339427948,
           186.81557353337607,
           131.73879340489705,
-          167.82783830165863
+          167.82783830165863,
+          168.9695940176646
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -6866,6 +6882,7 @@ window.BENCHMARK_DATA = {
           736,
           736,
           736,
+          616,
           616,
           616,
           616,
@@ -7549,7 +7566,8 @@ window.BENCHMARK_DATA = {
           263.0338358145494,
           253.2742753982544,
           175.7541247010231,
-          205.47553579012552
+          205.47553579012552,
+          199.43407832659207
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -7923,6 +7941,7 @@ window.BENCHMARK_DATA = {
           1352,
           1352,
           1352,
+          1064,
           1064,
           1064,
           1064,
@@ -10458,6 +10477,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 9 00:15:00 2026 \u002B0000",
         "message": "chore: Bump Microsoft.Extensions.Caching.Abstractions from 11.0.0 to 11.0.1 (#1278)"
+      },
+      {
+        "sha": "1079e104157c277bfbb009a47063d1b4bc5beb40",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 21:29:53 2026 \u002B0100",
+        "message": "refactor: fix SonarCloud issues (#1282)"
       }
     ],
     "labels": [
@@ -10872,7 +10897,8 @@ window.BENCHMARK_DATA = {
       "28e634f9",
       "e7e9ce92",
       "756fe620",
-      "7b7d1735"
+      "7b7d1735",
+      "1079e104"
     ],
     "datasets": [
       {
@@ -11290,7 +11316,8 @@ window.BENCHMARK_DATA = {
           123.94474153518676,
           170.41611048380534,
           133.38471546173096,
-          128.3721945285797
+          128.3721945285797,
+          157.38316197395324
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -11619,6 +11646,7 @@ window.BENCHMARK_DATA = {
           712,
           712,
           712,
+          720,
           720,
           720,
           720,
@@ -12139,7 +12167,8 @@ window.BENCHMARK_DATA = {
           10762.543619791666,
           13646.048100062779,
           11080.980590820312,
-          11600.048400878906
+          11600.048400878906,
+          15204.160135904947
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -12562,7 +12591,8 @@ window.BENCHMARK_DATA = {
           12761,
           12761,
           12761,
-          12921
+          12921,
+          12761
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -12988,7 +13018,8 @@ window.BENCHMARK_DATA = {
           4224.197493998209,
           5344.589620150053,
           4356.9134653727215,
-          4622.448913065592
+          4622.448913065592,
+          5543.8747416178385
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -13149,6 +13180,7 @@ window.BENCHMARK_DATA = {
           9264,
           9264,
           9264,
+          9192,
           9192,
           9192,
           9192,
@@ -13837,7 +13869,8 @@ window.BENCHMARK_DATA = {
           195422.88709309895,
           236914.26331380208,
           195838.87231445312,
-          195900.41853841147
+          195900.41853841147,
+          225485.0375413161
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -14260,7 +14293,8 @@ window.BENCHMARK_DATA = {
           15619,
           15586,
           15619,
-          15619
+          15619,
+          15618
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -14686,7 +14720,8 @@ window.BENCHMARK_DATA = {
           148.45214022122897,
           191.56443099975587,
           149.79658431666238,
-          151.0710632984455
+          151.0710632984455,
+          176.8913551228387
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -14827,6 +14862,7 @@ window.BENCHMARK_DATA = {
           7352,
           7352,
           7352,
+          512,
           512,
           512,
           512,
@@ -15535,7 +15571,8 @@ window.BENCHMARK_DATA = {
           122.58297032576341,
           160.4190577507019,
           125.28155794143677,
-          129.6631270136152
+          129.6631270136152,
+          160.80874360402424
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -15669,6 +15706,7 @@ window.BENCHMARK_DATA = {
           1376,
           1376,
           1376,
+          1392,
           1392,
           1392,
           1392,
@@ -18444,6 +18482,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 9 00:15:00 2026 \u002B0000",
         "message": "chore: Bump Microsoft.Extensions.Caching.Abstractions from 11.0.0 to 11.0.1 (#1278)"
+      },
+      {
+        "sha": "1079e104157c277bfbb009a47063d1b4bc5beb40",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 21:29:53 2026 \u002B0100",
+        "message": "refactor: fix SonarCloud issues (#1282)"
       }
     ],
     "labels": [
@@ -18858,7 +18902,8 @@ window.BENCHMARK_DATA = {
       "28e634f9",
       "e7e9ce92",
       "756fe620",
-      "7b7d1735"
+      "7b7d1735",
+      "1079e104"
     ],
     "datasets": [
       {
@@ -19276,7 +19321,8 @@ window.BENCHMARK_DATA = {
           573.0454952875773,
           495.6924434343974,
           543.0031028111775,
-          444.9552929878235
+          444.9552929878235,
+          373.87060341468225
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -19605,6 +19651,7 @@ window.BENCHMARK_DATA = {
           1824,
           1824,
           1840,
+          1848,
           1848,
           1848,
           1848,
@@ -20125,7 +20172,8 @@ window.BENCHMARK_DATA = {
           593839.0857872596,
           590522.3393880208,
           592322.0336914062,
-          466400.9300130208
+          466400.9300130208,
+          464509.8595052083
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -20548,7 +20596,8 @@ window.BENCHMARK_DATA = {
           38491,
           38603,
           38491,
-          38651
+          38651,
+          38379
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -20974,7 +21023,8 @@ window.BENCHMARK_DATA = {
           214217.35960286457,
           208518.30388997396,
           210396.06770833334,
-          112580.44199916294
+          112580.44199916294,
+          115060.47873159555
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -21397,6 +21447,7 @@ window.BENCHMARK_DATA = {
           28156,
           28100,
           28100,
+          28104,
           28104
         ],
         "borderColor": "#5E2750",
@@ -21823,7 +21874,8 @@ window.BENCHMARK_DATA = {
           246715.06549479166,
           244162.97877720423,
           244931.49295479912,
-          144199.04139927455
+          144199.04139927455,
+          144307.476171875
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -22246,6 +22298,7 @@ window.BENCHMARK_DATA = {
           30259,
           30273,
           30272,
+          30273,
           30273
         ],
         "borderColor": "#4A6FA5",
@@ -22672,7 +22725,8 @@ window.BENCHMARK_DATA = {
           356.78870182037355,
           331.40971306654126,
           323.6167929172516,
-          292.2705679257711
+          292.2705679257711,
+          287.61350396701266
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -23095,6 +23149,7 @@ window.BENCHMARK_DATA = {
           1216,
           1216,
           1216,
+          1216,
           1216
         ],
         "borderColor": "#E84393",
@@ -23317,7 +23372,8 @@ window.BENCHMARK_DATA = {
           541.1254818598429,
           525.6727256139119,
           517.9963048526218,
-          431.5232480934688
+          431.5232480934688,
+          554.5579603830973
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -23487,6 +23543,7 @@ window.BENCHMARK_DATA = {
           2208,
           2208,
           2208,
+          1744,
           1744,
           1744,
           1744,
@@ -26022,6 +26079,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 9 00:15:00 2026 \u002B0000",
         "message": "chore: Bump Microsoft.Extensions.Caching.Abstractions from 11.0.0 to 11.0.1 (#1278)"
+      },
+      {
+        "sha": "1079e104157c277bfbb009a47063d1b4bc5beb40",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 21:29:53 2026 \u002B0100",
+        "message": "refactor: fix SonarCloud issues (#1282)"
       }
     ],
     "labels": [
@@ -26436,7 +26499,8 @@ window.BENCHMARK_DATA = {
       "28e634f9",
       "e7e9ce92",
       "756fe620",
-      "7b7d1735"
+      "7b7d1735",
+      "1079e104"
     ],
     "datasets": [
       {
@@ -26854,7 +26918,8 @@ window.BENCHMARK_DATA = {
           1295.850704056876,
           1266.4263982137045,
           1249.421700668335,
-          1015.6483502021202
+          1015.6483502021202,
+          1013.1354367574056
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -27183,6 +27248,7 @@ window.BENCHMARK_DATA = {
           2760,
           2760,
           2776,
+          2784,
           2784,
           2784,
           2784,
@@ -27703,7 +27769,8 @@ window.BENCHMARK_DATA = {
           606446.8397786458,
           595008.0466496394,
           596722.4424579327,
-          472790.354422433
+          472790.354422433,
+          475687.5053059896
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -28126,7 +28193,8 @@ window.BENCHMARK_DATA = {
           48063,
           48174,
           48063,
-          48239
+          48239,
+          46962
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -28552,7 +28620,8 @@ window.BENCHMARK_DATA = {
           232803.04258510045,
           227736.4221516927,
           227103.6612079327,
-          128992.81770833333
+          128992.81770833333,
+          129113.74759347098
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -28973,6 +29042,7 @@ window.BENCHMARK_DATA = {
           41209,
           41213,
           41773,
+          41215,
           41215,
           41215,
           41215
@@ -29401,7 +29471,8 @@ window.BENCHMARK_DATA = {
           265516.32743326825,
           266971.55494791665,
           266849.3986467634,
-          165094.62403971356
+          165094.62403971356,
+          163435.5584309896
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -29824,6 +29895,7 @@ window.BENCHMARK_DATA = {
           49926,
           49926,
           49926,
+          49930,
           49930
         ],
         "borderColor": "#4A6FA5",
@@ -30250,7 +30322,8 @@ window.BENCHMARK_DATA = {
           853.3923411687215,
           812.4827874728611,
           786.3117711385091,
-          705.5772043636867
+          705.5772043636867,
+          672.7926146189371
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -30673,6 +30746,7 @@ window.BENCHMARK_DATA = {
           2296,
           2296,
           2296,
+          2296,
           2296
         ],
         "borderColor": "#E84393",
@@ -30895,7 +30969,8 @@ window.BENCHMARK_DATA = {
           2408.255973815918,
           2345.366070967454,
           2307.905312093099,
-          2054.7720824650355
+          2054.7720824650355,
+          1788.299702835083
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -31065,6 +31140,7 @@ window.BENCHMARK_DATA = {
           5248,
           5248,
           5248,
+          4808,
           4808,
           4808,
           4808,
@@ -33600,6 +33676,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 9 00:15:00 2026 \u002B0000",
         "message": "chore: Bump Microsoft.Extensions.Caching.Abstractions from 11.0.0 to 11.0.1 (#1278)"
+      },
+      {
+        "sha": "1079e104157c277bfbb009a47063d1b4bc5beb40",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 21:29:53 2026 \u002B0100",
+        "message": "refactor: fix SonarCloud issues (#1282)"
       }
     ],
     "labels": [
@@ -34014,7 +34096,8 @@ window.BENCHMARK_DATA = {
       "28e634f9",
       "e7e9ce92",
       "756fe620",
-      "7b7d1735"
+      "7b7d1735",
+      "1079e104"
     ],
     "datasets": [
       {
@@ -34432,7 +34515,8 @@ window.BENCHMARK_DATA = {
           78.35194120957301,
           72.561425892512,
           114.02965077559153,
-          117.39914063044957
+          117.39914063044957,
+          150.21303464571636
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -34761,6 +34845,7 @@ window.BENCHMARK_DATA = {
           592,
           592,
           592,
+          600,
           600,
           600,
           600,
@@ -35281,7 +35366,8 @@ window.BENCHMARK_DATA = {
           2595.060579572405,
           2299.737065633138,
           3468.878393173218,
-          3470.847108968099
+          3470.847108968099,
+          5071.729540143694
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -35642,6 +35728,7 @@ window.BENCHMARK_DATA = {
           6552,
           6552,
           6840,
+          6552,
           6552,
           6552,
           6552,
@@ -36130,7 +36217,8 @@ window.BENCHMARK_DATA = {
           3136.1325686136884,
           2742.9787587483725,
           4534.20673421224,
-          4143.1146321977885
+          4143.1146321977885,
+          6280.394701821463
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -36420,6 +36508,7 @@ window.BENCHMARK_DATA = {
           9320,
           9320,
           9320,
+          9816,
           9816,
           9816,
           9816,
@@ -36979,7 +37068,8 @@ window.BENCHMARK_DATA = {
           2551.407952444894,
           2210.9307057307315,
           3482.217861175537,
-          3278.8179485614482
+          3278.8179485614482,
+          5065.790391540528
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -37399,6 +37489,7 @@ window.BENCHMARK_DATA = {
           7517,
           7509,
           7509,
+          7517,
           7517,
           7517,
           7517,
@@ -37828,7 +37919,8 @@ window.BENCHMARK_DATA = {
           125.01432085037231,
           107.5192757504327,
           162.76598087946573,
-          151.98456010451685
+          151.98456010451685,
+          201.48915492693584
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -38118,6 +38210,7 @@ window.BENCHMARK_DATA = {
           728,
           728,
           728,
+          808,
           808,
           808,
           808,
@@ -38677,7 +38770,8 @@ window.BENCHMARK_DATA = {
           170.79965041478474,
           143.77739686232346,
           220.8253687063853,
-          196.1092335627629
+          196.1092335627629,
+          268.0232010621291
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -39051,6 +39145,7 @@ window.BENCHMARK_DATA = {
           1424,
           1424,
           1424,
+          1088,
           1088,
           1088,
           1088,
@@ -41586,6 +41681,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 9 00:15:00 2026 \u002B0000",
         "message": "chore: Bump Microsoft.Extensions.Caching.Abstractions from 11.0.0 to 11.0.1 (#1278)"
+      },
+      {
+        "sha": "1079e104157c277bfbb009a47063d1b4bc5beb40",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 21:29:53 2026 \u002B0100",
+        "message": "refactor: fix SonarCloud issues (#1282)"
       }
     ],
     "labels": [
@@ -42000,7 +42101,8 @@ window.BENCHMARK_DATA = {
       "28e634f9",
       "e7e9ce92",
       "756fe620",
-      "7b7d1735"
+      "7b7d1735",
+      "1079e104"
     ],
     "datasets": [
       {
@@ -42418,7 +42520,8 @@ window.BENCHMARK_DATA = {
           251.755255762736,
           214.7304895401001,
           285.0191912651062,
-          279.72645301818847
+          279.72645301818847,
+          390.18889624731884
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -42747,6 +42850,7 @@ window.BENCHMARK_DATA = {
           1096,
           1096,
           1096,
+          1104,
           1104,
           1104,
           1104,
@@ -43267,7 +43371,8 @@ window.BENCHMARK_DATA = {
           3611.7269714900426,
           3279.4922518412272,
           5115.212898799351,
-          4796.769585829515
+          4796.769585829515,
+          6946.757194010416
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -43628,6 +43733,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10824,
+          10536,
           10536,
           10536,
           10536,
@@ -44116,7 +44222,8 @@ window.BENCHMARK_DATA = {
           4643.65397644043,
           4037.3535334269204,
           6760.737483433315,
-          6468.857752663748
+          6468.857752663748,
+          9453.445505269368
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -44539,7 +44646,8 @@ window.BENCHMARK_DATA = {
           12840,
           12840,
           12840,
-          12840
+          12840,
+          12841
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -44965,7 +45073,8 @@ window.BENCHMARK_DATA = {
           4498.789048512776,
           3883.9047241210938,
           6610.41168321882,
-          5862.174822671072
+          5862.174822671072,
+          8833.234554835728
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -45385,6 +45494,7 @@ window.BENCHMARK_DATA = {
           15754,
           15748,
           15748,
+          15754,
           15754,
           15754,
           15754,
@@ -45814,7 +45924,8 @@ window.BENCHMARK_DATA = {
           277.39489641189573,
           237.56021888439471,
           321.3719175974528,
-          300.2321736262395
+          300.2321736262395,
+          399.59811166354586
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -46104,6 +46215,7 @@ window.BENCHMARK_DATA = {
           1088,
           1088,
           1088,
+          1168,
           1168,
           1168,
           1168,
@@ -46663,7 +46775,8 @@ window.BENCHMARK_DATA = {
           800.5430124722994,
           711.1401096071515,
           944.5652088165283,
-          887.1605985005697
+          887.1605985005697,
+          1224.8830004374186
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -47037,6 +47150,7 @@ window.BENCHMARK_DATA = {
           3288,
           3288,
           3288,
+          2952,
           2952,
           2952,
           2952,
@@ -49572,6 +49686,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 9 00:15:00 2026 \u002B0000",
         "message": "chore: Bump Microsoft.Extensions.Caching.Abstractions from 11.0.0 to 11.0.1 (#1278)"
+      },
+      {
+        "sha": "1079e104157c277bfbb009a47063d1b4bc5beb40",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 21:29:53 2026 \u002B0100",
+        "message": "refactor: fix SonarCloud issues (#1282)"
       }
     ],
     "labels": [
@@ -49986,7 +50106,8 @@ window.BENCHMARK_DATA = {
       "28e634f9",
       "e7e9ce92",
       "756fe620",
-      "7b7d1735"
+      "7b7d1735",
+      "1079e104"
     ],
     "datasets": [
       {
@@ -50404,7 +50525,8 @@ window.BENCHMARK_DATA = {
           195.84696556971625,
           157.03077845573426,
           324.5868192085853,
-          264.2389100619725
+          264.2389100619725,
+          247.3090270360311
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -50827,7 +50949,8 @@ window.BENCHMARK_DATA = {
           928,
           928,
           928,
-          976
+          976,
+          928
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -51253,7 +51376,8 @@ window.BENCHMARK_DATA = {
           7526.4028887067525,
           5046.72900797526,
           8876.393498347355,
-          7134.893031819662
+          7134.893031819662,
+          7042.196175130209
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -51676,7 +51800,8 @@ window.BENCHMARK_DATA = {
           10569,
           10568,
           10649,
-          10568
+          10568,
+          10456
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -52102,7 +52227,8 @@ window.BENCHMARK_DATA = {
           5268.2551411946615,
           3508.3865359170095,
           6590.315775944637,
-          5396.86038853572
+          5396.86038853572,
+          5366.315501621792
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -52476,6 +52602,7 @@ window.BENCHMARK_DATA = {
           11664,
           11664,
           11664,
+          11688,
           11688,
           11688,
           11688,
@@ -52951,7 +53078,8 @@ window.BENCHMARK_DATA = {
           5132.735291617258,
           3480.4827505258413,
           6057.193476540701,
-          5107.172174580892
+          5107.172174580892,
+          4770.744835989816
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -53373,6 +53501,7 @@ window.BENCHMARK_DATA = {
           11196,
           11196,
           11196,
+          11191,
           11191,
           11191
         ],
@@ -53800,7 +53929,8 @@ window.BENCHMARK_DATA = {
           137.13285519679388,
           106.23323577183943,
           217.23710757891337,
-          177.20295519488198
+          177.20295519488198,
+          164.69393023422785
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -53966,6 +54096,7 @@ window.BENCHMARK_DATA = {
           616,
           616,
           616,
+          672,
           672,
           672,
           672,
@@ -54649,7 +54780,8 @@ window.BENCHMARK_DATA = {
           209.34001885141646,
           166.0265155519758,
           330.0223966378432,
-          275.66005522410074
+          275.66005522410074,
+          254.92548809051513
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -55023,6 +55155,7 @@ window.BENCHMARK_DATA = {
           1464,
           1464,
           1464,
+          1096,
           1096,
           1096,
           1096,
@@ -57558,6 +57691,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 9 00:15:00 2026 \u002B0000",
         "message": "chore: Bump Microsoft.Extensions.Caching.Abstractions from 11.0.0 to 11.0.1 (#1278)"
+      },
+      {
+        "sha": "1079e104157c277bfbb009a47063d1b4bc5beb40",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 21:29:53 2026 \u002B0100",
+        "message": "refactor: fix SonarCloud issues (#1282)"
       }
     ],
     "labels": [
@@ -57972,7 +58111,8 @@ window.BENCHMARK_DATA = {
       "28e634f9",
       "e7e9ce92",
       "756fe620",
-      "7b7d1735"
+      "7b7d1735",
+      "1079e104"
     ],
     "datasets": [
       {
@@ -58390,7 +58530,8 @@ window.BENCHMARK_DATA = {
           508.7150265829904,
           403.7615267208644,
           765.9187475351187,
-          614.6788539152878
+          614.6788539152878,
+          576.2757410685222
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -58813,7 +58954,8 @@ window.BENCHMARK_DATA = {
           1792,
           1792,
           1792,
-          1840
+          1840,
+          1792
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -59239,7 +59381,8 @@ window.BENCHMARK_DATA = {
           12003.317922973632,
           8201.781379699707,
           14711.5249710083,
-          11819.026686350504
+          11819.026686350504,
+          11793.139743041993
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -59662,7 +59805,8 @@ window.BENCHMARK_DATA = {
           18505,
           18505,
           18584,
-          18504
+          18504,
+          17384
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -60088,7 +60232,8 @@ window.BENCHMARK_DATA = {
           12665.19328894982,
           8011.459744966947,
           15044.36368001302,
-          11996.281861441475
+          11996.281861441475,
+          11934.975622558593
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -60510,6 +60655,7 @@ window.BENCHMARK_DATA = {
           21553,
           21553,
           21553,
+          21552,
           21552,
           21552
         ],
@@ -60937,7 +61083,8 @@ window.BENCHMARK_DATA = {
           12867.625513349261,
           8573.77393468221,
           15902.020832606724,
-          13356.676387532552
+          13356.676387532552,
+          12798.704425048829
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -61360,6 +61507,7 @@ window.BENCHMARK_DATA = {
           30785,
           30785,
           30785,
+          30780,
           30780
         ],
         "borderColor": "#4A6FA5",
@@ -61786,7 +61934,8 @@ window.BENCHMARK_DATA = {
           251.85752395483163,
           248.71632124582928,
           446.4825318540846,
-          379.81486756985004
+          379.81486756985004,
+          330.9445902188619
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -61952,6 +62101,7 @@ window.BENCHMARK_DATA = {
           904,
           904,
           904,
+          960,
           960,
           960,
           960,
@@ -62635,7 +62785,8 @@ window.BENCHMARK_DATA = {
           999.8083102886493,
           849.136678314209,
           1510.9109972440278,
-          1374.2427234649658
+          1374.2427234649658,
+          1195.0614573160808
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -63009,6 +63160,7 @@ window.BENCHMARK_DATA = {
           3600,
           3600,
           3600,
+          3280,
           3280,
           3280,
           3280,
@@ -65544,6 +65696,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 9 00:15:00 2026 \u002B0000",
         "message": "chore: Bump Microsoft.Extensions.Caching.Abstractions from 11.0.0 to 11.0.1 (#1278)"
+      },
+      {
+        "sha": "1079e104157c277bfbb009a47063d1b4bc5beb40",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 21:29:53 2026 \u002B0100",
+        "message": "refactor: fix SonarCloud issues (#1282)"
       }
     ],
     "labels": [
@@ -65958,7 +66116,8 @@ window.BENCHMARK_DATA = {
       "28e634f9",
       "e7e9ce92",
       "756fe620",
-      "7b7d1735"
+      "7b7d1735",
+      "1079e104"
     ],
     "datasets": [
       {
@@ -66376,7 +66535,8 @@ window.BENCHMARK_DATA = {
           14.160595351031848,
           14.194654671209198,
           19.001527231931686,
-          25.6647097574813
+          25.6647097574813,
+          22.134475453694662
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -66606,6 +66766,7 @@ window.BENCHMARK_DATA = {
           160,
           160,
           160,
+          136,
           136,
           136,
           136,
@@ -67225,7 +67386,8 @@ window.BENCHMARK_DATA = {
           79.65676128012794,
           81.95902511903218,
           97.38483190536499,
-          126.0831550280253
+          126.0831550280253,
+          109.25045565196446
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -67391,6 +67553,7 @@ window.BENCHMARK_DATA = {
           576,
           576,
           576,
+          504,
           504,
           504,
           504,
@@ -68074,7 +68237,8 @@ window.BENCHMARK_DATA = {
           22.438541847467423,
           23.067879532392208,
           28.05217801332474,
-          39.7782111008962
+          39.7782111008962,
+          36.465015983581544
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -68208,6 +68372,7 @@ window.BENCHMARK_DATA = {
           200,
           200,
           200,
+          216,
           216,
           216,
           216,
@@ -68923,7 +69088,8 @@ window.BENCHMARK_DATA = {
           968.7017890930176,
           1033.7234260559082,
           1414.3889335632325,
-          1357.6376939137776
+          1357.6376939137776,
+          1340.7791076660155
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -69084,6 +69250,7 @@ window.BENCHMARK_DATA = {
           2096,
           2096,
           2096,
+          2088,
           2088,
           2088,
           2088,
@@ -69772,7 +69939,8 @@ window.BENCHMARK_DATA = {
           1454.5574909845989,
           1553.3300778071086,
           1948.9386125292096,
-          1991.351180443397
+          1991.351180443397,
+          1991.3833432878766
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -69933,6 +70101,7 @@ window.BENCHMARK_DATA = {
           5048,
           5048,
           5048,
+          5032,
           5032,
           5032,
           5032,
@@ -70621,7 +70790,8 @@ window.BENCHMARK_DATA = {
           1248.415974299113,
           1327.724616731916,
           1651.1322298049927,
-          1716.1749564579554
+          1716.1749564579554,
+          1648.4468275705974
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -71044,6 +71214,7 @@ window.BENCHMARK_DATA = {
           2755,
           2755,
           2755,
+          2764,
           2764
         ],
         "borderColor": "#4A6FA5",
@@ -72432,6 +72603,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 9 00:15:00 2026 \u002B0000",
         "message": "chore: Bump Microsoft.Extensions.Caching.Abstractions from 11.0.0 to 11.0.1 (#1278)"
+      },
+      {
+        "sha": "1079e104157c277bfbb009a47063d1b4bc5beb40",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 21:29:53 2026 \u002B0100",
+        "message": "refactor: fix SonarCloud issues (#1282)"
       }
     ],
     "labels": [
@@ -72663,7 +72840,8 @@ window.BENCHMARK_DATA = {
       "28e634f9",
       "e7e9ce92",
       "756fe620",
-      "7b7d1735"
+      "7b7d1735",
+      "1079e104"
     ],
     "datasets": [
       {
@@ -72898,7 +73076,8 @@ window.BENCHMARK_DATA = {
           1797.7917752583821,
           1687.570055448092,
           2439.941556549072,
-          1975.159035546439
+          1975.159035546439,
+          2173.4005720955984
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -73044,6 +73223,7 @@ window.BENCHMARK_DATA = {
           5264,
           5264,
           5264,
+          5296,
           5296,
           5296,
           5296,
@@ -73381,7 +73561,8 @@ window.BENCHMARK_DATA = {
           2000.8423990522112,
           1936.4446544647217,
           2356.882713045393,
-          2212.020205906459
+          2212.020205906459,
+          2536.701763153076
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -73621,7 +73802,8 @@ window.BENCHMARK_DATA = {
           7385,
           7385,
           7385,
-          7385
+          7385,
+          7384
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -73864,7 +74046,8 @@ window.BENCHMARK_DATA = {
           3297.556714278001,
           3435.5164723714192,
           4359.025219217936,
-          3549.7613166809083
+          3549.7613166809083,
+          4267.351263318743
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -74055,6 +74238,7 @@ window.BENCHMARK_DATA = {
           10920,
           10920,
           10920,
+          9864,
           9864,
           9864,
           9864,
@@ -74347,7 +74531,8 @@ window.BENCHMARK_DATA = {
           771418.4981770833,
           741891.8903645833,
           1051299.28984375,
-          735017.3974609375
+          735017.3974609375,
+          820723.4893973215
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -74587,7 +74772,8 @@ window.BENCHMARK_DATA = {
           93305,
           92810,
           92711,
-          92469
+          92469,
+          93205
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -74830,7 +75016,8 @@ window.BENCHMARK_DATA = {
           263481.01119791664,
           262999.97509765625,
           299254.4961914063,
-          266141.2237374442
+          266141.2237374442,
+          309282.1799153646
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -75070,7 +75257,8 @@ window.BENCHMARK_DATA = {
           54998,
           54382,
           54382,
-          54382
+          54382,
+          54356
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -75313,7 +75501,8 @@ window.BENCHMARK_DATA = {
           301294.8213867188,
           297877.9822265625,
           347973.57395833335,
-          298266.9188151042
+          298266.9188151042,
+          353201.0819614955
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -75553,7 +75742,8 @@ window.BENCHMARK_DATA = {
           65397,
           65560,
           65479,
-          65511
+          65511,
+          65820
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -76827,6 +77017,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 9 00:15:00 2026 \u002B0000",
         "message": "chore: Bump Microsoft.Extensions.Caching.Abstractions from 11.0.0 to 11.0.1 (#1278)"
+      },
+      {
+        "sha": "1079e104157c277bfbb009a47063d1b4bc5beb40",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 21:29:53 2026 \u002B0100",
+        "message": "refactor: fix SonarCloud issues (#1282)"
       }
     ],
     "labels": [
@@ -77039,7 +77235,8 @@ window.BENCHMARK_DATA = {
       "28e634f9",
       "e7e9ce92",
       "756fe620",
-      "7b7d1735"
+      "7b7d1735",
+      "1079e104"
     ],
     "datasets": [
       {
@@ -77255,7 +77452,8 @@ window.BENCHMARK_DATA = {
           16456.109985351562,
           14772.310050964355,
           20807.14807739258,
-          20607.04619547526
+          20607.04619547526,
+          27306.77994181315
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -77382,6 +77580,7 @@ window.BENCHMARK_DATA = {
           56536,
           56536,
           56536,
+          56544,
           56544,
           56544,
           56544,
@@ -77700,7 +77899,8 @@ window.BENCHMARK_DATA = {
           14050.462109375,
           12536.431315104166,
           18709.943557739258,
-          18110.87101963588
+          18110.87101963588,
+          23495.224283854168
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -77788,6 +77988,7 @@ window.BENCHMARK_DATA = {
           40688,
           40688,
           40688,
+          40768,
           40768,
           40768,
           40768,
@@ -78145,7 +78346,8 @@ window.BENCHMARK_DATA = {
           63536.582622821516,
           57977.789707438154,
           71457.85439453126,
-          65276.397564227766
+          65276.397564227766,
+          87591.82879231771
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -78365,6 +78567,7 @@ window.BENCHMARK_DATA = {
           158241,
           158241,
           158240,
+          158241,
           158241,
           158241
         ],
@@ -78590,7 +78793,8 @@ window.BENCHMARK_DATA = {
           113966.98575846355,
           99165.75861409506,
           163407.6654924665,
-          149917.11059570312
+          149917.11059570312,
+          206184.55256347655
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -78810,6 +79014,7 @@ window.BENCHMARK_DATA = {
           423539,
           423562,
           423563,
+          423564,
           423564,
           423564
         ],
@@ -79035,7 +79240,8 @@ window.BENCHMARK_DATA = {
           156337.04428710937,
           129958.61301967075,
           215809.7379499163,
-          237761.53268229167
+          237761.53268229167,
+          309506.185563151
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -79256,7 +79462,8 @@ window.BENCHMARK_DATA = {
           378536,
           378535,
           378535,
-          378537
+          378537,
+          378539
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -79480,7 +79687,8 @@ window.BENCHMARK_DATA = {
           215793.81570870537,
           198054.95597330728,
           315683.75419921876,
-          293867.6081891741
+          293867.6081891741,
+          418933.5871769832
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -79701,7 +79909,8 @@ window.BENCHMARK_DATA = {
           943741,
           943741,
           943722,
-          943722
+          943722,
+          943763
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -80975,6 +81184,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 9 00:15:00 2026 \u002B0000",
         "message": "chore: Bump Microsoft.Extensions.Caching.Abstractions from 11.0.0 to 11.0.1 (#1278)"
+      },
+      {
+        "sha": "1079e104157c277bfbb009a47063d1b4bc5beb40",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 21:29:53 2026 \u002B0100",
+        "message": "refactor: fix SonarCloud issues (#1282)"
       }
     ],
     "labels": [
@@ -81187,7 +81402,8 @@ window.BENCHMARK_DATA = {
       "28e634f9",
       "e7e9ce92",
       "756fe620",
-      "7b7d1735"
+      "7b7d1735",
+      "1079e104"
     ],
     "datasets": [
       {
@@ -81403,7 +81619,8 @@ window.BENCHMARK_DATA = {
           35246.15867732121,
           27438.938692533055,
           51448.04866379958,
-          39212.81268717448
+          39212.81268717448,
+          40019.67325032552
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -81624,7 +81841,8 @@ window.BENCHMARK_DATA = {
           96832,
           96832,
           96832,
-          96880
+          96880,
+          96832
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -81848,7 +82066,8 @@ window.BENCHMARK_DATA = {
           12835.818914140973,
           14464.624065144857,
           26064.359957181492,
-          20655.797666422524
+          20655.797666422524,
+          18822.336465018136
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -82068,6 +82287,7 @@ window.BENCHMARK_DATA = {
           32641,
           32641,
           32641,
+          32640,
           32640,
           32640
         ],
@@ -82293,7 +82513,8 @@ window.BENCHMARK_DATA = {
           77275.51759690505,
           68129.6311279297,
           122048.65291654147,
-          93710.77435302734
+          93710.77435302734,
+          94126.40112304688
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -82507,6 +82728,7 @@ window.BENCHMARK_DATA = {
           190017,
           190017,
           190016,
+          190017,
           190017,
           190017,
           190017,
@@ -82738,7 +82960,8 @@ window.BENCHMARK_DATA = {
           499608.5593610491,
           337154.75458233175,
           571953.7586495535,
-          463947.253117488
+          463947.253117488,
+          446079.21348353795
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -82959,7 +83182,8 @@ window.BENCHMARK_DATA = {
           836541,
           836538,
           836532,
-          836449
+          836449,
+          724445
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -83183,7 +83407,8 @@ window.BENCHMARK_DATA = {
           801726.176171875,
           503291.4258510045,
           892786.8833705357,
-          714837.3011300223
+          714837.3011300223,
+          702257.9660807292
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -83404,6 +83629,7 @@ window.BENCHMARK_DATA = {
           1139725,
           1139725,
           1139644,
+          1139645,
           1139645
         ],
         "borderColor": "#5E2750",
@@ -83628,7 +83854,8 @@ window.BENCHMARK_DATA = {
           911596.8801618303,
           625380.3159179688,
           1089632.684407552,
-          934026.6955078125
+          934026.6955078125,
+          911436.5399088542
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -83849,6 +84076,7 @@ window.BENCHMARK_DATA = {
           2194325,
           2194325,
           2194291,
+          2194285,
           2194285
         ],
         "borderColor": "#4A6FA5",
@@ -85123,6 +85351,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 9 00:15:00 2026 \u002B0000",
         "message": "chore: Bump Microsoft.Extensions.Caching.Abstractions from 11.0.0 to 11.0.1 (#1278)"
+      },
+      {
+        "sha": "1079e104157c277bfbb009a47063d1b4bc5beb40",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 21:29:53 2026 \u002B0100",
+        "message": "refactor: fix SonarCloud issues (#1282)"
       }
     ],
     "labels": [
@@ -85335,7 +85569,8 @@ window.BENCHMARK_DATA = {
       "28e634f9",
       "e7e9ce92",
       "756fe620",
-      "7b7d1735"
+      "7b7d1735",
+      "1079e104"
     ],
     "datasets": [
       {
@@ -85551,7 +85786,8 @@ window.BENCHMARK_DATA = {
           82355.64840494792,
           80094.46174839565,
           80107.21752115885,
-          68015.915788923
+          68015.915788923,
+          66913.42685546874
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -85734,6 +85970,7 @@ window.BENCHMARK_DATA = {
           105745,
           105744,
           105744,
+          105745,
           105745,
           105745,
           105745,
@@ -85996,7 +86233,8 @@ window.BENCHMARK_DATA = {
           55576.046557617185,
           53693.35534871419,
           50781.647024972095,
-          46048.8983576848
+          46048.8983576848,
+          43304.78848501352
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -86213,6 +86451,7 @@ window.BENCHMARK_DATA = {
           121101,
           121101,
           121097,
+          121101,
           121101,
           121101,
           121101,
@@ -86441,7 +86680,8 @@ window.BENCHMARK_DATA = {
           1429493.460658482,
           1397627.5393629808,
           1404175.4119466145,
-          1131941.1608072917
+          1131941.1608072917,
+          1092660.3909505208
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -86662,7 +86902,8 @@ window.BENCHMARK_DATA = {
           1048326,
           1048438,
           1048326,
-          1048484
+          1048484,
+          936304
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -86886,7 +87127,8 @@ window.BENCHMARK_DATA = {
           2006492.4193638393,
           1840846.2110770089,
           1803021.3705729167,
-          1375026.2377232143
+          1375026.2377232143,
+          1400403.0754743305
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -87105,6 +87347,7 @@ window.BENCHMARK_DATA = {
           1515722,
           1515854,
           1571862,
+          1515860,
           1515860,
           1515860,
           1515860
@@ -87331,7 +87574,8 @@ window.BENCHMARK_DATA = {
           1685558.111328125,
           1703985.556705729,
           1679981.9402901786,
-          1260091.217075893
+          1260091.217075893,
+          1237868.3999720982
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -87552,6 +87796,7 @@ window.BENCHMARK_DATA = {
           2221384,
           2221384,
           2221384,
+          2221424,
           2221424
         ],
         "borderColor": "#4A6FA5",
@@ -87774,7 +88019,8 @@ window.BENCHMARK_DATA = {
           184216.32022530693,
           177322.79055989583,
           171872.70875651043,
-          155904.64161095253
+          155904.64161095253,
+          137828.05669294085
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -87993,6 +88239,7 @@ window.BENCHMARK_DATA = {
           265345,
           265345,
           265344,
+          265345,
           265345
         ],
         "borderColor": "#FF8C00",
@@ -89219,6 +89466,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 9 00:15:00 2026 \u002B0000",
         "message": "chore: Bump Microsoft.Extensions.Caching.Abstractions from 11.0.0 to 11.0.1 (#1278)"
+      },
+      {
+        "sha": "1079e104157c277bfbb009a47063d1b4bc5beb40",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 21:29:53 2026 \u002B0100",
+        "message": "refactor: fix SonarCloud issues (#1282)"
       }
     ],
     "labels": [
@@ -89423,7 +89676,8 @@ window.BENCHMARK_DATA = {
       "28e634f9",
       "e7e9ce92",
       "756fe620",
-      "7b7d1735"
+      "7b7d1735",
+      "1079e104"
     ],
     "datasets": [
       {
@@ -89631,7 +89885,8 @@ window.BENCHMARK_DATA = {
           504.7318870104276,
           558.0856750352042,
           430.45047872407093,
-          548.1085269110544
+          548.1085269110544,
+          488.7123190072867
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -89750,6 +90005,7 @@ window.BENCHMARK_DATA = {
           1544,
           1544,
           1560,
+          1568,
           1568,
           1568,
           1568,
@@ -90060,7 +90316,8 @@ window.BENCHMARK_DATA = {
           268.41521325478186,
           303.97994290865387,
           269.45254173278806,
-          330.8880873460036
+          330.8880873460036,
+          270.20381331443787
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -90072,6 +90329,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1088,
           1088,
           1088,
           1088,
@@ -90489,7 +90747,8 @@ window.BENCHMARK_DATA = {
           387.23768407957897,
           450.94130414326986,
           376.2213278134664,
-          455.53104301861356
+          455.53104301861356,
+          414.79287468592327
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -90653,6 +90912,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1392,
           1392,
           1392,
           1392,
@@ -90918,7 +91178,8 @@ window.BENCHMARK_DATA = {
           72774.65035807292,
           49114.11824253627,
           19644.88669026693,
-          22525.209322415867
+          22525.209322415867,
+          73435.98248697916
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -91131,7 +91392,8 @@ window.BENCHMARK_DATA = {
           10030,
           10031,
           10021,
-          10121
+          10121,
+          10030
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -91347,7 +91609,8 @@ window.BENCHMARK_DATA = {
           7445.233180119441,
           7931.561285654705,
           5780.094839913504,
-          7284.962919108073
+          7284.962919108073,
+          8292.877958170573
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -91554,6 +91817,7 @@ window.BENCHMARK_DATA = {
           10248,
           10248,
           10416,
+          10248,
           10248,
           10248,
           10248,
@@ -91776,7 +92040,8 @@ window.BENCHMARK_DATA = {
           7585.982433064779,
           7905.96121098445,
           5199.666174825033,
-          6279.387957981655
+          6279.387957981655,
+          7927.832010904948
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -91989,7 +92254,8 @@ window.BENCHMARK_DATA = {
           11854,
           11863,
           11848,
-          11848
+          11848,
+          11854
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -93215,6 +93481,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 9 00:15:00 2026 \u002B0000",
         "message": "chore: Bump Microsoft.Extensions.Caching.Abstractions from 11.0.0 to 11.0.1 (#1278)"
+      },
+      {
+        "sha": "1079e104157c277bfbb009a47063d1b4bc5beb40",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 21:29:53 2026 \u002B0100",
+        "message": "refactor: fix SonarCloud issues (#1282)"
       }
     ],
     "labels": [
@@ -93419,7 +93691,8 @@ window.BENCHMARK_DATA = {
       "28e634f9",
       "e7e9ce92",
       "756fe620",
-      "7b7d1735"
+      "7b7d1735",
+      "1079e104"
     ],
     "datasets": [
       {
@@ -93627,7 +93900,8 @@ window.BENCHMARK_DATA = {
           1699.4894796098981,
           1932.7319172450475,
           1492.0704391479492,
-          1887.1912885393415
+          1887.1912885393415,
+          1624.5443074362618
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -93746,6 +94020,7 @@ window.BENCHMARK_DATA = {
           4016,
           4016,
           4032,
+          4040,
           4040,
           4040,
           4040,
@@ -94056,7 +94331,8 @@ window.BENCHMARK_DATA = {
           1041.2351514180502,
           1154.2960748672485,
           939.9993542989095,
-          1154.4712575765757
+          1154.4712575765757,
+          1032.893327585856
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -94068,6 +94344,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2960,
           2960,
           2960,
           2960,
@@ -94485,7 +94762,8 @@ window.BENCHMARK_DATA = {
           3353.0833255222865,
           3875.778776550293,
           2980.097401936849,
-          3667.6194049290248
+          3667.6194049290248,
+          3427.669692720686
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -94649,6 +94927,7 @@ window.BENCHMARK_DATA = {
           8600,
           8600,
           8600,
+          8328,
           8328,
           8328,
           8328,
@@ -94914,7 +95193,8 @@ window.BENCHMARK_DATA = {
           87242.98642578124,
           61944.909990583146,
           34514.81369890486,
-          42106.5201979417
+          42106.5201979417,
+          88542.76021634616
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -95127,7 +95407,8 @@ window.BENCHMARK_DATA = {
           25114,
           25114,
           25108,
-          25220
+          25220,
+          25114
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -95343,7 +95624,8 @@ window.BENCHMARK_DATA = {
           23511.827107747395,
           22557.48491007487,
           16251.100158691406,
-          20628.556876046317
+          20628.556876046317,
+          23799.413271390476
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -95556,7 +95838,8 @@ window.BENCHMARK_DATA = {
           23481,
           23481,
           23480,
-          23480
+          23480,
+          23481
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -95772,7 +96055,8 @@ window.BENCHMARK_DATA = {
           28294.376831054688,
           30111.608138020834,
           21657.136448160807,
-          26436.45741373698
+          26436.45741373698,
+          29167.222229003906
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -95985,7 +96269,8 @@ window.BENCHMARK_DATA = {
           55216,
           55216,
           55213,
-          55213
+          55213,
+          55216
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -97211,6 +97496,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 9 00:15:00 2026 \u002B0000",
         "message": "chore: Bump Microsoft.Extensions.Caching.Abstractions from 11.0.0 to 11.0.1 (#1278)"
+      },
+      {
+        "sha": "1079e104157c277bfbb009a47063d1b4bc5beb40",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 21:29:53 2026 \u002B0100",
+        "message": "refactor: fix SonarCloud issues (#1282)"
       }
     ],
     "labels": [
@@ -97415,7 +97706,8 @@ window.BENCHMARK_DATA = {
       "28e634f9",
       "e7e9ce92",
       "756fe620",
-      "7b7d1735"
+      "7b7d1735",
+      "1079e104"
     ],
     "datasets": [
       {
@@ -97623,7 +97915,8 @@ window.BENCHMARK_DATA = {
           137130.38783772787,
           159857.87384905134,
           120509.37377929688,
-          154119.1191030649
+          154119.1191030649,
+          128221.40374348959
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -97822,6 +98115,7 @@ window.BENCHMARK_DATA = {
           273320,
           273321,
           273320,
+          273321,
           273321,
           273321,
           273321,
@@ -98052,7 +98346,8 @@ window.BENCHMARK_DATA = {
           86368.36911621093,
           97521.85388997397,
           77072.53096516927,
-          96819.04238656852
+          96819.04238656852,
+          90660.04682617188
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -98265,7 +98560,8 @@ window.BENCHMARK_DATA = {
           208883,
           208882,
           208881,
-          208881
+          208881,
+          208883
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -98481,7 +98777,8 @@ window.BENCHMARK_DATA = {
           313080.9427083333,
           350464.66770833335,
           266881.43223353795,
-          332020.3337402344
+          332020.3337402344,
+          324138.14397321426
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -98690,6 +98987,7 @@ window.BENCHMARK_DATA = {
           637530,
           637529,
           637529,
+          637530,
           637530,
           637530,
           637530,
@@ -98910,7 +99208,8 @@ window.BENCHMARK_DATA = {
           1470046.536830357,
           1605359.036263021,
           1030378.9091045673,
-          1287755.6577148438
+          1287755.6577148438,
+          1612040.8694010417
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -99123,6 +99422,7 @@ window.BENCHMARK_DATA = {
           1692680,
           1692633,
           1692567,
+          1692679,
           1692679
         ],
         "borderColor": "#A052B0",
@@ -99339,7 +99639,8 @@ window.BENCHMARK_DATA = {
           1756577.3794642857,
           1630162.8580078124,
           1132812.2069010416,
-          1427324.8330729166
+          1427324.8330729166,
+          1746474.4079427083
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -99552,7 +99853,8 @@ window.BENCHMARK_DATA = {
           1468916,
           1468879,
           1468807,
-          1468807
+          1468807,
+          1468916
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -99768,7 +100070,8 @@ window.BENCHMARK_DATA = {
           2935814.38828125,
           3284535.7726004464,
           2301106.4364583334,
-          2843674.08359375
+          2843674.08359375,
+          3181520.847916667
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -99981,7 +100284,8 @@ window.BENCHMARK_DATA = {
           4803387,
           4803307,
           4803191,
-          4803191
+          4803191,
+          4803387
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -101003,6 +101307,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 9 00:15:00 2026 \u002B0000",
         "message": "chore: Bump Microsoft.Extensions.Caching.Abstractions from 11.0.0 to 11.0.1 (#1278)"
+      },
+      {
+        "sha": "1079e104157c277bfbb009a47063d1b4bc5beb40",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 21:29:53 2026 \u002B0100",
+        "message": "refactor: fix SonarCloud issues (#1282)"
       }
     ],
     "labels": [
@@ -101173,7 +101483,8 @@ window.BENCHMARK_DATA = {
       "28e634f9",
       "e7e9ce92",
       "756fe620",
-      "7b7d1735"
+      "7b7d1735",
+      "1079e104"
     ],
     "datasets": [
       {
@@ -101347,7 +101658,8 @@ window.BENCHMARK_DATA = {
           487.5842414583479,
           210.96573644024986,
           367.20783764975414,
-          679.4256228719439
+          679.4256228719439,
+          191.4027853352683
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -101432,6 +101744,7 @@ window.BENCHMARK_DATA = {
           1024,
           1024,
           1024,
+          1032,
           1032,
           1032,
           1032,
@@ -101708,7 +102021,8 @@ window.BENCHMARK_DATA = {
           364.826817205974,
           299.4722072283427,
           468.1900630633036,
-          410.1980539639791
+          410.1980539639791,
+          289.25858094142035
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -101720,6 +102034,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1616,
           1616,
           1616,
           1616,
@@ -102069,7 +102384,8 @@ window.BENCHMARK_DATA = {
           489.5289623260498,
           424.9243919508798,
           673.7659561793009,
-          607.5002723693848
+          607.5002723693848,
+          403.8897923151652
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -102199,6 +102515,7 @@ window.BENCHMARK_DATA = {
           2632,
           2632,
           2632,
+          1896,
           1896,
           1896,
           1896,
@@ -102430,7 +102747,8 @@ window.BENCHMARK_DATA = {
           108863.05981445312,
           50326.22937011719,
           205537.59853515626,
-          202916.5809500558
+          202916.5809500558,
+          46747.30920410156
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -102609,7 +102927,8 @@ window.BENCHMARK_DATA = {
           23313,
           23318,
           23302,
-          23302
+          23302,
+          23318
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -102791,7 +103110,8 @@ window.BENCHMARK_DATA = {
           11427.974271647136,
           8488.969130295973,
           17057.916548665366,
-          16085.699927193778
+          16085.699927193778,
+          8279.033410644532
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -102970,7 +103290,8 @@ window.BENCHMARK_DATA = {
           19553,
           19742,
           19554,
-          19554
+          19554,
+          19553
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -103152,7 +103473,8 @@ window.BENCHMARK_DATA = {
           8674.650544230144,
           5818.339025878906,
           11819.44223429362,
-          12032.227362060547
+          12032.227362060547,
+          5996.954602922712
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -103328,6 +103650,7 @@ window.BENCHMARK_DATA = {
           14492,
           14332,
           14325,
+          14332,
           14332,
           14332,
           14332,
@@ -104353,6 +104676,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 9 00:15:00 2026 \u002B0000",
         "message": "chore: Bump Microsoft.Extensions.Caching.Abstractions from 11.0.0 to 11.0.1 (#1278)"
+      },
+      {
+        "sha": "1079e104157c277bfbb009a47063d1b4bc5beb40",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 21:29:53 2026 \u002B0100",
+        "message": "refactor: fix SonarCloud issues (#1282)"
       }
     ],
     "labels": [
@@ -104523,7 +104852,8 @@ window.BENCHMARK_DATA = {
       "28e634f9",
       "e7e9ce92",
       "756fe620",
-      "7b7d1735"
+      "7b7d1735",
+      "1079e104"
     ],
     "datasets": [
       {
@@ -104697,7 +105027,8 @@ window.BENCHMARK_DATA = {
           1237.0789470672607,
           931.7774139404297,
           1620.1380209241595,
-          1548.9981092306284
+          1548.9981092306284,
+          974.5384219033377
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -104782,6 +105113,7 @@ window.BENCHMARK_DATA = {
           3040,
           3040,
           3040,
+          3048,
           3048,
           3048,
           3048,
@@ -105058,7 +105390,8 @@ window.BENCHMARK_DATA = {
           1194.4716287612914,
           892.2336186681475,
           1494.8389255523682,
-          1390.9651269276937
+          1390.9651269276937,
+          928.7923504756047
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -105070,6 +105403,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          3488,
           3488,
           3488,
           3488,
@@ -105419,7 +105753,8 @@ window.BENCHMARK_DATA = {
           3610.3548365275064,
           2592.7029510498046,
           4758.776135508219,
-          4300.357287480281
+          4300.357287480281,
+          2699.2535659790037
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -105549,6 +105884,7 @@ window.BENCHMARK_DATA = {
           9440,
           9440,
           9440,
+          8528,
           8528,
           8528,
           8528,
@@ -105780,7 +106116,8 @@ window.BENCHMARK_DATA = {
           138363.82485351563,
           63295.14649454752,
           245260.61328125,
-          244110.67325265068
+          244110.67325265068,
+          62204.88426106771
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -105959,7 +106296,8 @@ window.BENCHMARK_DATA = {
           41153,
           41151,
           41153,
-          41153
+          41153,
+          41152
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -106141,7 +106479,8 @@ window.BENCHMARK_DATA = {
           20096.25980268206,
           16472.998668125696,
           31083.069962565103,
-          27411.881233215332
+          27411.881233215332,
+          15041.710084181566
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -106320,7 +106659,8 @@ window.BENCHMARK_DATA = {
           30101,
           32329,
           30118,
-          30101
+          30101,
+          30095
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -106502,7 +106842,8 @@ window.BENCHMARK_DATA = {
           31492.506225585938,
           24014.294407145182,
           43854.8834350586,
-          42924.99541015625
+          42924.99541015625,
+          23630.26851763044
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -106678,6 +107019,7 @@ window.BENCHMARK_DATA = {
           60658,
           60496,
           60493,
+          60496,
           60496,
           60496,
           60496,
@@ -107703,6 +108045,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 9 00:15:00 2026 \u002B0000",
         "message": "chore: Bump Microsoft.Extensions.Caching.Abstractions from 11.0.0 to 11.0.1 (#1278)"
+      },
+      {
+        "sha": "1079e104157c277bfbb009a47063d1b4bc5beb40",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 21:29:53 2026 \u002B0100",
+        "message": "refactor: fix SonarCloud issues (#1282)"
       }
     ],
     "labels": [
@@ -107873,7 +108221,8 @@ window.BENCHMARK_DATA = {
       "28e634f9",
       "e7e9ce92",
       "756fe620",
-      "7b7d1735"
+      "7b7d1735",
+      "1079e104"
     ],
     "datasets": [
       {
@@ -108047,7 +108396,8 @@ window.BENCHMARK_DATA = {
           105188.42770996093,
           85075.71589355469,
           138964.9926595052,
-          135282.08769880023
+          135282.08769880023,
+          86311.45080566406
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -108225,6 +108575,7 @@ window.BENCHMARK_DATA = {
           224809,
           224809,
           224808,
+          224809,
           224809,
           224809
         ],
@@ -108408,7 +108759,8 @@ window.BENCHMARK_DATA = {
           86754.67147391183,
           72909.62192382812,
           118701.36538085938,
-          109232.80596923828
+          109232.80596923828,
+          73351.20840219352
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -108587,7 +108939,8 @@ window.BENCHMARK_DATA = {
           209408,
           209408,
           209409,
-          209409
+          209409,
+          209408
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -108769,7 +109122,8 @@ window.BENCHMARK_DATA = {
           304989.9766927083,
           226122.5642578125,
           411084.5339518229,
-          376347.573828125
+          376347.573828125,
+          238141.9662109375
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -108948,7 +109302,8 @@ window.BENCHMARK_DATA = {
           569234,
           569233,
           569234,
-          569234
+          569234,
+          569233
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -109130,7 +109485,8 @@ window.BENCHMARK_DATA = {
           3031053.814903846,
           2062192.6255580357,
           4014880.816105769,
-          4162129.3973214286
+          4162129.3973214286,
+          2105797.0497395834
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -109309,7 +109665,8 @@ window.BENCHMARK_DATA = {
           1936410,
           1936392,
           1936429,
-          1936429
+          1936429,
+          1936392
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -109491,7 +109848,8 @@ window.BENCHMARK_DATA = {
           926527.5226004465,
           792104.9898856027,
           1264877.5458984375,
-          1147654.7661830357
+          1147654.7661830357,
+          721652.5376953125
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -109670,7 +110028,8 @@ window.BENCHMARK_DATA = {
           1119114,
           1343654,
           1119153,
-          1119044
+          1119044,
+          1119112
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -109852,7 +110211,8 @@ window.BENCHMARK_DATA = {
           3226526.757552083,
           2451571.8825334823,
           4094470.7708333335,
-          3900975.5927083334
+          3900975.5927083334,
+          2264523.603125
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -110031,7 +110391,8 @@ window.BENCHMARK_DATA = {
           5051808,
           5051802,
           5051944,
-          5052257
+          5052257,
+          5051797
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -111053,6 +111414,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Wed Dec 9 00:15:00 2026 \u002B0000",
         "message": "chore: Bump Microsoft.Extensions.Caching.Abstractions from 11.0.0 to 11.0.1 (#1278)"
+      },
+      {
+        "sha": "1079e104157c277bfbb009a47063d1b4bc5beb40",
+        "author": "Valentin Breu\u00DF",
+        "date": "Wed Dec 9 21:29:53 2026 \u002B0100",
+        "message": "refactor: fix SonarCloud issues (#1282)"
       }
     ],
     "labels": [
@@ -111223,7 +111590,8 @@ window.BENCHMARK_DATA = {
       "28e634f9",
       "e7e9ce92",
       "756fe620",
-      "7b7d1735"
+      "7b7d1735",
+      "1079e104"
     ],
     "datasets": [
       {
@@ -111397,7 +111765,8 @@ window.BENCHMARK_DATA = {
           3447.0128546494702,
           2821.9149607340496,
           2033.860792704991,
-          3414.9745338439943
+          3414.9745338439943,
+          2751.9199873606362
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -111482,6 +111851,7 @@ window.BENCHMARK_DATA = {
           2288,
           2288,
           2288,
+          2296,
           2296,
           2296,
           2296,
@@ -111758,7 +112128,8 @@ window.BENCHMARK_DATA = {
           3126.079978125436,
           2330.0476155962265,
           1880.0597131093343,
-          3092.6540035247804
+          3092.6540035247804,
+          2310.5274235861643
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -111770,6 +112141,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2288,
           2288,
           2288,
           2288,
@@ -112119,7 +112491,8 @@ window.BENCHMARK_DATA = {
           3486.387314932687,
           2703.96558543614,
           2107.6364133199054,
-          3519.4292894999185
+          3519.4292894999185,
+          2625.5512510935464
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -112249,6 +112622,7 @@ window.BENCHMARK_DATA = {
           2912,
           2912,
           2912,
+          2640,
           2640,
           2640,
           2640,
@@ -112480,7 +112854,8 @@ window.BENCHMARK_DATA = {
           15175.548907688686,
           10034.235822237455,
           7861.834874834333,
-          12775.533713785808
+          12775.533713785808,
+          10162.915843418667
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -112625,6 +113000,7 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11049,
+          11048,
           11048,
           11048,
           11048,
@@ -112841,7 +113217,8 @@ window.BENCHMARK_DATA = {
           13052.771591186523,
           9275.078527178082,
           6797.866215632512,
-          11633.47139630999
+          11633.47139630999,
+          9084.693481445312
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -113020,7 +113397,8 @@ window.BENCHMARK_DATA = {
           14633,
           14632,
           14633,
-          14633
+          14633,
+          14632
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -113202,7 +113580,8 @@ window.BENCHMARK_DATA = {
           13427.860014851887,
           9599.586210123698,
           7068.98988870474,
-          11565.308279418945
+          11565.308279418945,
+          9627.843788655598
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -113381,7 +113760,8 @@ window.BENCHMARK_DATA = {
           14620,
           14614,
           14620,
-          14620
+          14620,
+          14614
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
