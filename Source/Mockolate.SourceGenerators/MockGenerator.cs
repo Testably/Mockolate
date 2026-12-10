@@ -37,7 +37,7 @@ public class MockGenerator : IIncrementalGenerator
 		IncrementalValuesProvider<MockCreation> creations = context.SyntaxProvider
 			.CreateSyntaxProvider(
 				static (s, _) => s.IsCreateMethodInvocation(),
-				static (ctx, _) =>
+				static (ctx, cancellationToken) =>
 				{
 					// Set the per-compilation EntityCache as ambient state for this transform
 					// invocation so Type / MethodParameter constructors deduplicate identical
@@ -47,7 +47,7 @@ public class MockGenerator : IIncrementalGenerator
 					using EntityCache.Scope scope = EntityCache.EnterScope(cache);
 					return new MockCreation(
 						new EquatableArray<MockClass>(ctx.Node
-							.ExtractMockOrMockFactoryCreateSyntaxOrDefault(ctx.SemanticModel)
+							.ExtractMockOrMockFactoryCreateSyntaxOrDefault(ctx.SemanticModel, cancellationToken)
 							.ToArray()),
 						new CreateMockLocation(ctx.Node.SyntaxTree.FilePath, ctx.Node.Span.Start, ctx.Node.Span.Length));
 				});
@@ -711,7 +711,7 @@ public class MockGenerator : IIncrementalGenerator
 				}
 				else if (node.IsCreateMethodInvocation())
 				{
-					mockedTypes.AddRange(node.ExtractMockedTypes(semanticModel).SelectMany(types =>
+					mockedTypes.AddRange(node.ExtractMockedTypes(semanticModel, cancellationToken).SelectMany(types =>
 						MockGeneratorHelpers.GetConstructorDependencyMockTypes(types[0], compilation)
 							.Select(type => new[] { type, })
 							.Prepend(types)));
