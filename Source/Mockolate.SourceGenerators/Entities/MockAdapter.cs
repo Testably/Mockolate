@@ -33,7 +33,7 @@ internal sealed record MockAdapter(
 	string? ClearHook,
 	EquatableArray<string> MockedReturnTypesOf,
 	(string MetadataName, string Expression)? Context = null,
-	EquatableArray<string> ForwardedIgnoredNames = default)
+	EquatableArray<string>? ForwardedIgnoredNames = null)
 {
 	internal static MockAdapter Logger { get; } = new(
 		"Microsoft.Extensions.Logging", "ILogger", MockAdapterClasses.WithInterceptedMembers, "global::Mockolate.MockolateLogging",

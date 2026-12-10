@@ -511,7 +511,7 @@ internal static partial class SourceTemplates
 			sb.Append("\t\t{").AppendLine();
 			if (@class is MockClass { ConstructorWithoutArguments: { } constructorWithoutArguments, })
 			{
-				string arguments = AppendArgumentsWithoutConstructorParameters(sb, "\t\t\t", constructors.Value, constructorWithoutArguments);
+				string arguments = AppendArgumentsWithoutConstructorParameters(sb, "\t\t\t", constructors, constructorWithoutArguments);
 				sb.Append("\t\t\tvalue = new global::Mockolate.Mock.").Append(fileName).Append("(mock.MockRegistry").Append(arguments).Append(");").AppendLine();
 			}
 			else
@@ -520,7 +520,7 @@ internal static partial class SourceTemplates
 			}
 
 			sb.Append("\t\t}").AppendLine();
-			foreach ((int constructorIndex, EquatableArray<MethodParameter> constructorParameters) in GetConstructorsInMatchingOrder(@class, constructors.Value))
+			foreach ((int constructorIndex, EquatableArray<MethodParameter> constructorParameters) in GetConstructorsInMatchingOrder(@class, constructors))
 			{
 				// A ref struct cannot be passed in the object array of constructor parameters.
 				if (constructorParameters.Any(parameter => parameter.Type.IsRefStruct))

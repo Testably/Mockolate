@@ -64,7 +64,7 @@ internal static partial class SourceTemplates
 			sb.Append("\t/// </summary>").AppendLine();
 			sb.Append("\tinternal static object? CreateAutoMock(global::System.Type type, global::Mockolate.MockBehavior behavior)").AppendLine();
 			sb.Append("\t{").AppendLine();
-			foreach (string autoMockableType in autoMockableTypes.Value)
+			foreach (string autoMockableType in autoMockableTypes)
 			{
 				sb.Append("\t\tif (type == typeof(").Append(autoMockableType).Append("))").AppendLine();
 				sb.Append("\t\t{").AppendLine();

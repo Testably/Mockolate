@@ -393,13 +393,13 @@ internal static partial class SourceTemplates
 
 		private static string BuildIndexerSignatureSuffix(Property indexer)
 		{
-			if (indexer.IndexerParameters is null || indexer.IndexerParameters.Value.Count == 0)
+			if (indexer.IndexerParameters is null || indexer.IndexerParameters.Count == 0)
 			{
 				return string.Empty;
 			}
 
 			StringBuilder sb = new();
-			foreach (MethodParameter parameter in indexer.IndexerParameters.Value)
+			foreach (MethodParameter parameter in indexer.IndexerParameters)
 			{
 				sb.Append('_').Append(Sanitize(parameter.Type.Fullname));
 			}

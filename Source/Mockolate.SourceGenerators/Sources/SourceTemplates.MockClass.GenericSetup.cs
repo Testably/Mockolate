@@ -94,7 +94,7 @@ internal static partial class SourceTemplates
 	private static string? GetGenericOverloadRecognitionInBody(Method overload, Method method)
 	{
 		MethodParameter[] parameters = method.Parameters.AsArray();
-		GenericParameter[] typeParameters = method.GenericParameters!.Value.AsArray();
+		GenericParameter[] typeParameters = method.GenericParameters!.AsArray();
 		bool isFalse = false;
 		List<string> checks = GetGenericOverloadChecks(overload,
 			(index, type) =>
@@ -138,7 +138,7 @@ internal static partial class SourceTemplates
 	private static List<string> GetGenericOverloadChecks(Method overload, Func<int, Entities.Type, string> isType,
 		Func<int, int, bool, string> isTypeArgument)
 	{
-		GenericParameter[] genericParameters = overload.GenericParameters!.Value.AsArray();
+		GenericParameter[] genericParameters = overload.GenericParameters!.AsArray();
 		List<string> checks = [];
 		int index = 0;
 		foreach (MethodParameter parameter in overload.Parameters)
@@ -440,7 +440,7 @@ internal static partial class SourceTemplates
 	///     choose differently.
 	/// </remarks>
 	private static string GetGenericSetupName(Method method)
-		=> $"\"{method.ContainingType}.{GetGenericFacadeName(method)}<{new string(',', method.GenericParameters!.Value.Count - 1)}>\"";
+		=> $"\"{method.ContainingType}.{GetGenericFacadeName(method)}<{new string(',', method.GenericParameters!.Count - 1)}>\"";
 
 	private static string GetGenericSetupType(string[] parameterTypes)
 		=> parameterTypes.Length == 0

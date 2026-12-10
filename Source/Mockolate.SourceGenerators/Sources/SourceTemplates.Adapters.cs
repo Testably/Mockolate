@@ -44,7 +44,7 @@ internal static partial class SourceTemplates
 			}
 
 			names ??= [];
-			names.AddRange(@class.Adapters.SelectMany(binding => binding.Adapter.ForwardedIgnoredNames));
+			names.AddRange(@class.Adapters.SelectMany(binding => binding.Adapter.ForwardedIgnoredNames ?? EquatableArray<string>.Empty));
 			foreach (Method method in @class.AllMethods())
 			{
 				if (FindAdapterMember(@class, method) is { Member: { IsIgnoredByVerifyAll: true, } member, })

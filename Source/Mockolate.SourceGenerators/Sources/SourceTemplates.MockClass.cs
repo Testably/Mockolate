@@ -1089,7 +1089,7 @@ internal static partial class SourceTemplates
 			sb.Append("\t\t\t=> CreateMock(null, setup, constructorParameters);").AppendLine();
 			sb.AppendLine();
 
-			AppendTypedCreateMockOverloads(sb, @class, constructors!.Value, setupType, classReference, createMockReturns);
+			AppendTypedCreateMockOverloads(sb, @class, constructors!, setupType, classReference, createMockReturns);
 		}
 
 		sb.AppendXmlSummary($"Creates a new mock of {classReference} using the given <paramref name=\"mockBehavior\" />, applying the given <paramref name=\"setup\" /> immediately, using the given <paramref name=\"constructorParameters\" />.");
@@ -1172,12 +1172,12 @@ internal static partial class SourceTemplates
 				sb.Append("\t\t\t\t\tsetupTarget ??= new(mockRegistry);").AppendLine();
 				sb.Append("\t\t\t\t\tsetup.Invoke(setupTarget);").AppendLine();
 				sb.Append("\t\t\t\t}").AppendLine();
-				string arguments = AppendArgumentsWithoutConstructorParameters(sb, "\t\t\t\t", constructors.Value, constructorWithoutArguments);
+				string arguments = AppendArgumentsWithoutConstructorParameters(sb, "\t\t\t\t", constructors, constructorWithoutArguments);
 				sb.Append("\t\t\t\treturn new global::Mockolate.Mock.").Append(name).Append("(mockRegistry").Append(arguments).Append(");").AppendLine();
 			}
 			else if (@class is MockClass { ConstructorWithDependencies: { } constructorWithDependencies, ConstructorDependencies: { } dependencies, })
 			{
-				Method constructor = constructors.Value.AsArray()[constructorWithDependencies];
+				Method constructor = constructors.AsArray()[constructorWithDependencies];
 				string arguments = AppendConstructorDependencies(sb, "\t\t\t\t", constructor, dependencies, @class.DisplayString);
 				sb.Append("\t\t\t\tmockRegistry = new global::Mockolate.Internals.MockRegistry(mockRegistry, new object?[] { ").Append(arguments).Append(", });").AppendLine();
 				sb.Append("\t\t\t\tglobal::Mockolate.Mock.").Append(name).Append('.').Append(mockRegistryName).Append("Provider.Value = mockRegistry;").AppendLine();
@@ -1200,7 +1200,7 @@ internal static partial class SourceTemplates
 			sb.Append("\t\t\t}").AppendLine();
 			bool useTryCast = false;
 			bool useTryCastWithDefaultValue = false;
-			foreach ((int constructorIndex, EquatableArray<MethodParameter> constructorParameters) in GetConstructorsInMatchingOrder(@class, constructors.Value))
+			foreach ((int constructorIndex, EquatableArray<MethodParameter> constructorParameters) in GetConstructorsInMatchingOrder(@class, constructors))
 			{
 				// A ref struct cannot be passed in the object array of constructor parameters.
 				if (constructorParameters.Any(parameter => parameter.Type.IsRefStruct))
@@ -2051,7 +2051,7 @@ internal static partial class SourceTemplates
 					                      (property.ExplicitImplementation ?? "") + "::" +
 					                      property.Type.Fullname + "->|" +
 					                      string.Join("|",
-						                      property.IndexerParameters.Value.Select(p
+						                      property.IndexerParameters.Select(p
 							                      => p.RefKind + " " + p.Type.Fullname));
 					if (!signatureIndices.TryGetValue(signatureKey, out signatureIndex))
 					{
@@ -2254,9 +2254,9 @@ internal static partial class SourceTemplates
 			? memberIdPrefix + memberIds.GetIndexerSetIdentifier(property)
 			: string.Empty;
 		bool typedIndexerGet = property.IndexerParameters is not null &&
-		                       UsesTypedIndexerDispatch(property.IndexerParameters.Value, useTypedRecordsForIndexer);
+		                       UsesTypedIndexerDispatch(property.IndexerParameters, useTypedRecordsForIndexer);
 		bool typedIndexerSet = property.IndexerParameters is not null &&
-		                       UsesTypedIndexerDispatch(property.IndexerParameters.Value, useTypedRecordsForIndexer);
+		                       UsesTypedIndexerDispatch(property.IndexerParameters, useTypedRecordsForIndexer);
 		string refReturnPrefix = (property.IsRefReturn, property.IsRefReadonlyReturn) switch
 		{
 			(true, _) => "ref ",
@@ -2304,7 +2304,7 @@ internal static partial class SourceTemplates
 			{
 				AppendReturn(indent);
 				AppendTypedIndexerCall(sb, mockRegistry, "GetIndexer", setupVarName, property.Type,
-					property.IndexerParameters!.Value, defaultValueGenerator, signatureIndex);
+					property.IndexerParameters!, defaultValueGenerator, signatureIndex);
 				sb.Append(';').AppendLine();
 				AppendReturnReference(indent);
 				return;
@@ -2330,7 +2330,7 @@ internal static partial class SourceTemplates
 			if (typedIndexerGet)
 			{
 				AppendTypedIndexerCall(sb, mockRegistry, "GetIndexer", setupVarName, property.Type,
-					property.IndexerParameters!.Value, baseResultVarName, signatureIndex);
+					property.IndexerParameters!, baseResultVarName, signatureIndex);
 			}
 			else
 			{
@@ -2349,7 +2349,7 @@ internal static partial class SourceTemplates
 			if (typedIndexerSet)
 			{
 				AppendTypedIndexerCall(sb, mockRegistry, "SetIndexer", setupVarName, property.Type,
-					property.IndexerParameters!.Value, "value", signatureIndex);
+					property.IndexerParameters!, "value", signatureIndex);
 			}
 			else
 			{
@@ -2381,7 +2381,7 @@ internal static partial class SourceTemplates
 			sb.Append(property.IsStatic ? "\t\tstatic " : "\t\t").Append(refReturnPrefix).Append(property.Type.Fullname)
 				.Append(' ').Append(property.ContainingType).Append('.').Append(property.IndexerParameters is not null
 					? property.Name.Replace("[]",
-						$"[{string.Join(", ", property.IndexerParameters.Value.Select(p => $"{p.GetIndexerKeyModifiers()}{p.Type.Fullname} {p.Name}"))}]")
+						$"[{string.Join(", ", property.IndexerParameters.Select(p => $"{p.GetIndexerKeyModifiers()}{p.Type.Fullname} {p.Name}"))}]")
 					: property.Name).AppendLine();
 		}
 		else
@@ -2420,7 +2420,7 @@ internal static partial class SourceTemplates
 
 			sb.Append(property.IndexerParameters is not null
 				? property.Name.Replace("[]",
-					$"[{string.Join(", ", property.IndexerParameters.Value.Select(p => $"{p.GetIndexerKeyModifiers()}{p.Type.Fullname} {p.Name}"))}]")
+					$"[{string.Join(", ", property.IndexerParameters.Select(p => $"{p.GetIndexerKeyModifiers()}{p.Type.Fullname} {p.Name}"))}]")
 				: property.Name).AppendLine();
 		}
 
@@ -2430,7 +2430,7 @@ internal static partial class SourceTemplates
 		// is #if NET9_0_OR_GREATER-gated; below it the emitted body is an #error and the analyzer
 		// reports the declaration.
 		bool isRefStructIndexer = property is { IsIndexer: true, IndexerParameters: not null, } &&
-		                          property.IndexerParameters.Value.Any(p => p.NeedsRefStructPipeline());
+		                          property.IndexerParameters.Any(p => p.NeedsRefStructPipeline());
 
 		// A non-span ref-struct property or indexer value has no setup surface either (see
 		// Helpers.NeedsRefStructPipeline). A virtual class member still has a real implementation
@@ -2449,10 +2449,10 @@ internal static partial class SourceTemplates
 		                                         };
 		string unsupportedWrapsVarName = property.IndexerParameters is null
 			? "wraps"
-			: Helpers.GetUniqueLocalVariableName("wraps", property.IndexerParameters.Value);
+			: Helpers.GetUniqueLocalVariableName("wraps", property.IndexerParameters);
 		string unsupportedMemberAccess = property.IndexerParameters is null
 			? "." + property.Name
-			: "[" + FormatIndexerParametersAsNames(property.IndexerParameters.Value) + "]";
+			: "[" + FormatIndexerParametersAsNames(property.IndexerParameters) + "]";
 
 		void AppendUnsupportedRefStructValueThrow()
 			=> sb.Append("\t\t\t\tthrow new global::System.NotSupportedException(\"Mockolate: ")
@@ -2539,16 +2539,16 @@ internal static partial class SourceTemplates
 				if (property is { IsIndexer: true, IndexerParameters: not null, })
 				{
 					string accessVarName =
-						Helpers.GetUniqueLocalVariableName("access", property.IndexerParameters.Value);
+						Helpers.GetUniqueLocalVariableName("access", property.IndexerParameters);
 					string setupVarName =
-						Helpers.GetUniqueLocalVariableName("setup", property.IndexerParameters.Value);
+						Helpers.GetUniqueLocalVariableName("setup", property.IndexerParameters);
 					string baseResultVarName =
-						Helpers.GetUniqueLocalVariableName("baseResult", property.IndexerParameters.Value);
+						Helpers.GetUniqueLocalVariableName("baseResult", property.IndexerParameters);
 					string wrapsVarName =
-						Helpers.GetUniqueLocalVariableName("wraps", property.IndexerParameters.Value);
+						Helpers.GetUniqueLocalVariableName("wraps", property.IndexerParameters);
 
 					EmitIndexerGetterAccessAndSetup(sb, "\t\t\t\t", mockRegistry, accessVarName, setupVarName,
-						property.Type, property.IndexerParameters.Value, useTypedRecordsForIndexer,
+						property.Type, property.IndexerParameters, useTypedRecordsForIndexer,
 						useTypedRecordsForIndexer ? indexerGetIdRef : null);
 					sb.Append("\t\t\t\tif (").Append(mockRegistry).Append(".Wraps is not ").Append(wrapsType)
 						.Append(' ').Append(wrapsVarName).Append(')').AppendLine();
@@ -2557,7 +2557,7 @@ internal static partial class SourceTemplates
 					sb.Append("\t\t\t\t}").AppendLine();
 					sb.Append("\t\t\t\t").AppendTypeOrWrapper(property.Type).Append(' ').Append(baseResultVarName)
 						.Append(" = ").Append(wrapsVarName).Append('[')
-						.Append(FormatIndexerParametersAsNames(property.IndexerParameters.Value)).Append("];")
+						.Append(FormatIndexerParametersAsNames(property.IndexerParameters)).Append("];")
 						.AppendLine();
 					AppendIndexerGetWithBaseReturn("\t\t\t\t", accessVarName, setupVarName, baseResultVarName);
 				}
@@ -2627,16 +2627,16 @@ internal static partial class SourceTemplates
 				if (property is { IsIndexer: true, IndexerParameters: not null, })
 				{
 					string accessVarName =
-						Helpers.GetUniqueLocalVariableName("access", property.IndexerParameters.Value);
+						Helpers.GetUniqueLocalVariableName("access", property.IndexerParameters);
 					string setupVarName =
-						Helpers.GetUniqueLocalVariableName("setup", property.IndexerParameters.Value);
+						Helpers.GetUniqueLocalVariableName("setup", property.IndexerParameters);
 					string baseResultVarName =
-						Helpers.GetUniqueLocalVariableName("baseResult", property.IndexerParameters.Value);
+						Helpers.GetUniqueLocalVariableName("baseResult", property.IndexerParameters);
 					string wrapsVarName =
-						Helpers.GetUniqueLocalVariableName("wraps", property.IndexerParameters.Value);
+						Helpers.GetUniqueLocalVariableName("wraps", property.IndexerParameters);
 
 					EmitIndexerGetterAccessAndSetup(sb, "\t\t\t\t", mockRegistry, accessVarName, setupVarName,
-						property.Type, property.IndexerParameters.Value, useTypedRecordsForIndexer,
+						property.Type, property.IndexerParameters, useTypedRecordsForIndexer,
 						useTypedRecordsForIndexer ? indexerGetIdRef : null);
 					sb.Append("\t\t\t\tif (!(").Append(setupVarName).Append("?.SkipBaseClass() ?? ")
 						.Append(mockRegistry).Append(".Behavior.SkipBaseClass))").AppendLine();
@@ -2648,16 +2648,16 @@ internal static partial class SourceTemplates
 							.Append(mockRegistryName)
 							.Append(".Wraps is ").Append(wrapsType).Append(' ').Append(wrapsVarName).Append(" ? ")
 							.Append(wrapsVarName).Append('[')
-							.Append(FormatIndexerParametersAsNames(property.IndexerParameters.Value))
+							.Append(FormatIndexerParametersAsNames(property.IndexerParameters))
 							.Append("] : base[")
-							.Append(FormatIndexerParametersAsNames(property.IndexerParameters.Value)).Append("];")
+							.Append(FormatIndexerParametersAsNames(property.IndexerParameters)).Append("];")
 							.AppendLine();
 					}
 					else
 					{
 						sb.Append("\t\t\t\t\t").AppendTypeOrWrapper(property.Type).Append(' ')
 							.Append(baseResultVarName).Append(" = base[")
-							.Append(FormatIndexerParametersAsNames(property.IndexerParameters.Value)).Append("];")
+							.Append(FormatIndexerParametersAsNames(property.IndexerParameters)).Append("];")
 							.AppendLine();
 					}
 
@@ -2718,12 +2718,12 @@ internal static partial class SourceTemplates
 			else if (property is { IsIndexer: true, IndexerParameters: not null, })
 			{
 				string accessVarName =
-					Helpers.GetUniqueLocalVariableName("access", property.IndexerParameters.Value);
+					Helpers.GetUniqueLocalVariableName("access", property.IndexerParameters);
 				string setupVarName =
-					Helpers.GetUniqueLocalVariableName("setup", property.IndexerParameters.Value);
+					Helpers.GetUniqueLocalVariableName("setup", property.IndexerParameters);
 
 				EmitIndexerGetterAccessAndSetup(sb, "\t\t\t\t", mockRegistry, accessVarName, setupVarName,
-					property.Type, property.IndexerParameters.Value, useTypedRecordsForIndexer,
+					property.Type, property.IndexerParameters, useTypedRecordsForIndexer,
 					useTypedRecordsForIndexer ? indexerGetIdRef : null);
 				AppendIndexerGetReturn("\t\t\t\t", accessVarName, setupVarName);
 			}
@@ -2785,14 +2785,14 @@ internal static partial class SourceTemplates
 				if (property is { IsIndexer: true, IndexerParameters: not null, })
 				{
 					string accessVarName =
-						Helpers.GetUniqueLocalVariableName("access", property.IndexerParameters.Value);
+						Helpers.GetUniqueLocalVariableName("access", property.IndexerParameters);
 					string setupVarName =
-						Helpers.GetUniqueLocalVariableName("setup", property.IndexerParameters.Value);
+						Helpers.GetUniqueLocalVariableName("setup", property.IndexerParameters);
 					string wrapsVarName =
-						Helpers.GetUniqueLocalVariableName("wraps", property.IndexerParameters.Value);
+						Helpers.GetUniqueLocalVariableName("wraps", property.IndexerParameters);
 
 					EmitIndexerSetterAccessAndSetup(sb, "\t\t\t\t", mockRegistry, accessVarName, setupVarName,
-						property.Type, property.IndexerParameters.Value, useTypedRecordsForIndexer,
+						property.Type, property.IndexerParameters, useTypedRecordsForIndexer,
 						useTypedRecordsForIndexer ? indexerSetIdRef : null,
 						useTypedRecordsForIndexer ? indexerGetIdRef : null);
 					AppendIndexerSetCall("\t\t\t\t", ";", accessVarName, setupVarName);
@@ -2801,7 +2801,7 @@ internal static partial class SourceTemplates
 						.Append(' ').Append(wrapsVarName).Append(')').AppendLine();
 					sb.Append("\t\t\t\t{").AppendLine();
 					sb.Append("\t\t\t\t\t").Append(wrapsVarName).Append('[')
-						.Append(FormatIndexerParametersAsNames(property.IndexerParameters.Value))
+						.Append(FormatIndexerParametersAsNames(property.IndexerParameters))
 						.AppendLine("] = value;");
 					sb.Append("\t\t\t\t}").AppendLine();
 				}
@@ -2836,16 +2836,16 @@ internal static partial class SourceTemplates
 			else if (property is { IsIndexer: true, IndexerParameters: not null, })
 			{
 				string accessVarName =
-					Helpers.GetUniqueLocalVariableName("access", property.IndexerParameters.Value);
+					Helpers.GetUniqueLocalVariableName("access", property.IndexerParameters);
 				string setupVarName =
-					Helpers.GetUniqueLocalVariableName("setup", property.IndexerParameters.Value);
+					Helpers.GetUniqueLocalVariableName("setup", property.IndexerParameters);
 				string wrapsVarName =
-					Helpers.GetUniqueLocalVariableName("wraps", property.IndexerParameters.Value);
+					Helpers.GetUniqueLocalVariableName("wraps", property.IndexerParameters);
 
 				if (!isClassInterface && !property.IsAbstract)
 				{
 					EmitIndexerSetterAccessAndSetup(sb, "\t\t\t\t", mockRegistry, accessVarName, setupVarName,
-						property.Type, property.IndexerParameters.Value, useTypedRecordsForIndexer,
+						property.Type, property.IndexerParameters, useTypedRecordsForIndexer,
 						useTypedRecordsForIndexer ? indexerSetIdRef : null,
 						useTypedRecordsForIndexer ? indexerGetIdRef : null);
 					AppendIndexerSetCall("\t\t\t\tif (!", ")", accessVarName, setupVarName);
@@ -2856,20 +2856,20 @@ internal static partial class SourceTemplates
 							.Append(' ').Append(wrapsVarName).Append(')').AppendLine();
 						sb.Append("\t\t\t\t\t{").AppendLine();
 						sb.Append("\t\t\t\t\t\t").Append(wrapsVarName).Append('[')
-							.Append(FormatIndexerParametersAsNames(property.IndexerParameters.Value))
+							.Append(FormatIndexerParametersAsNames(property.IndexerParameters))
 							.AppendLine("] = value;");
 						sb.Append("\t\t\t\t\t}").AppendLine();
 						sb.Append("\t\t\t\t\telse").AppendLine();
 						sb.Append("\t\t\t\t\t{").AppendLine();
 						sb.Append("\t\t\t\t\t\tbase[")
-							.Append(FormatIndexerParametersAsNames(property.IndexerParameters.Value))
+							.Append(FormatIndexerParametersAsNames(property.IndexerParameters))
 							.AppendLine("] = value;");
 						sb.Append("\t\t\t\t\t}").AppendLine();
 					}
 					else
 					{
 						sb.Append("\t\t\t\t\tbase[")
-							.Append(FormatIndexerParametersAsNames(property.IndexerParameters.Value))
+							.Append(FormatIndexerParametersAsNames(property.IndexerParameters))
 							.AppendLine("] = value;");
 					}
 
@@ -2878,7 +2878,7 @@ internal static partial class SourceTemplates
 				else
 				{
 					EmitIndexerSetterAccessAndSetup(sb, "\t\t\t\t", mockRegistry, accessVarName, setupVarName,
-						property.Type, property.IndexerParameters.Value, useTypedRecordsForIndexer,
+						property.Type, property.IndexerParameters, useTypedRecordsForIndexer,
 						useTypedRecordsForIndexer ? indexerSetIdRef : null,
 						useTypedRecordsForIndexer ? indexerGetIdRef : null);
 					AppendIndexerSetCall("\t\t\t\t", ";", accessVarName, setupVarName);
@@ -3077,7 +3077,7 @@ internal static partial class SourceTemplates
 		}
 
 		sb.Append(')');
-		if (method.GenericParameters is not null && method.GenericParameters.Value.Count > 0)
+		if (method.GenericParameters is not null && method.GenericParameters.Count > 0)
 		{
 			bool isOverride = !isClassInterface && method.UseOverride;
 			bool isExplicitImplementation = explicitInterfaceImplementation ||
@@ -3085,7 +3085,7 @@ internal static partial class SourceTemplates
 			                                method.ExplicitImplementation is not null;
 			bool inheritsConstraints = isExplicitImplementation || isOverride || method.IsEquals() ||
 			                           method.IsGetHashCode() || method.IsToString();
-			foreach (GenericParameter gp in method.GenericParameters.Value)
+			foreach (GenericParameter gp in method.GenericParameters)
 			{
 				gp.AppendWhereConstraint(sb, "\t\t\t", inheritsConstraints, isExplicitImplementation || isOverride);
 			}
@@ -3202,7 +3202,7 @@ internal static partial class SourceTemplates
 		}
 
 		string memberIdRef = memberIdPrefix + memberIds.GetMethodIdentifier(method);
-		bool isGeneric = method.GenericParameters is not null && method.GenericParameters.Value.Count > 0;
+		bool isGeneric = method.GenericParameters is not null && method.GenericParameters.Count > 0;
 		(string Type, string MatchArgs, (int Index, string Type)[] ParameterTypes)? genericDispatch = isGeneric ? GetGenericDispatch(@class, method) : null;
 		string? genericSetup = genericDispatch is null
 			? null
@@ -3864,18 +3864,18 @@ internal static partial class SourceTemplates
 		sb.Append("#if NET9_0_OR_GREATER").AppendLine();
 
 		string typeParams = string.Join(", ",
-			property.IndexerParameters!.Value.Select(p => p.Type.Fullname));
+			property.IndexerParameters!.Select(p => p.Type.Fullname));
 		string setupType =
 			$"global::Mockolate.Setup.RefStructIndexerGetterSetup<{property.Type.ToTypeOrWrapper()}, {typeParams}>";
 		string displayName =
-			$"{property.ContainingType}.this[{string.Join(", ", property.IndexerParameters!.Value.Select(p => p.Type.DisplayName))}]";
+			$"{property.ContainingType}.this[{string.Join(", ", property.IndexerParameters!.Select(p => p.Type.DisplayName))}]";
 		string indexerName = $"\"{property.ContainingType}.get_Item\"";
 
 		// Record the invocation — names only, no values. The ref-struct keys stay on the stack.
 		sb.Append("\t\t\t\t").Append(mockRegistry)
 			.Append(".RegisterInteraction(new global::Mockolate.Interactions.RefStructMethodInvocation(")
 			.Append(indexerName);
-		foreach (MethodParameter p in property.IndexerParameters.Value)
+		foreach (MethodParameter p in property.IndexerParameters!)
 		{
 			sb.Append(", \"").Append(p.Name).Append('"');
 		}
@@ -3883,8 +3883,8 @@ internal static partial class SourceTemplates
 		sb.Append("));").AppendLine();
 
 		// Iterate setups in latest-registered-first order; stop on the first matching setup.
-		string paramNames = string.Join(", ", property.IndexerParameters.Value.Select(p => p.Name));
-		string setupVar = Helpers.GetUniqueLocalVariableName("setup", property.IndexerParameters.Value);
+		string paramNames = string.Join(", ", property.IndexerParameters.Select(p => p.Name));
+		string setupVar = Helpers.GetUniqueLocalVariableName("setup", property.IndexerParameters);
 		sb.Append("\t\t\t\tforeach (").Append(setupType).Append(' ').Append(setupVar).Append(" in ")
 			.Append(mockRegistry)
 			.Append(".GetMethodSetups<").Append(setupType).Append(">(").Append(indexerName).Append("))")
@@ -3899,9 +3899,9 @@ internal static partial class SourceTemplates
 		// Build a comma-separated raw-key list for arity 2+ that pre-boxes non-ref-struct slots
 		// (ref-struct slots receive null and use their projection). At arity 1 no raw keys are
 		// passed — the arity-1 setup owns its own projection dispatch via the matcher.
-		string rawKeysArgs = property.IndexerParameters!.Value.Count >= 2
+		string rawKeysArgs = property.IndexerParameters!.Count >= 2
 			? ", " + string.Join(", ",
-				property.IndexerParameters!.Value.Select(p =>
+				property.IndexerParameters!.Select(p =>
 					p.NeedsRefStructPipeline() ? "null" : $"(object){p.Name}"))
 			: string.Empty;
 
@@ -3960,7 +3960,7 @@ internal static partial class SourceTemplates
 		sb.Append("#if NET9_0_OR_GREATER").AppendLine();
 
 		string typeParams = string.Join(", ",
-			property.IndexerParameters!.Value.Select(p => p.Type.Fullname));
+			property.IndexerParameters!.Select(p => p.Type.Fullname));
 		string setupType =
 			$"global::Mockolate.Setup.RefStructIndexerSetterSetup<{property.Type.ToTypeOrWrapper()}, {typeParams}>";
 		string indexerName = $"\"{property.ContainingType}.set_Item\"";
@@ -3970,7 +3970,7 @@ internal static partial class SourceTemplates
 		sb.Append("\t\t\t\t").Append(mockRegistry)
 			.Append(".RegisterInteraction(new global::Mockolate.Interactions.RefStructMethodInvocation(")
 			.Append(indexerName);
-		foreach (MethodParameter p in property.IndexerParameters.Value)
+		foreach (MethodParameter p in property.IndexerParameters!)
 		{
 			sb.Append(", \"").Append(p.Name).Append('"');
 		}
@@ -3980,17 +3980,17 @@ internal static partial class SourceTemplates
 		// Iterate setter setups latest-first; first match wins. The setter's Invoke handles the
 		// OnSet callback and any configured throw, plus projection-keyed storage forwarding to
 		// the companion getter (when both accessors form a combined setup).
-		string keyNames = string.Join(", ", property.IndexerParameters.Value.Select(p => p.Name));
+		string keyNames = string.Join(", ", property.IndexerParameters.Select(p => p.Name));
 
 		// Build a comma-separated raw-key list for arity 2+ that pre-boxes non-ref-struct slots.
 		// At arity 1 no raw keys are passed — the arity-1 setup owns its own projection dispatch.
-		string rawKeysArgs = property.IndexerParameters.Value.Count >= 2
+		string rawKeysArgs = property.IndexerParameters.Count >= 2
 			? ", " + string.Join(", ",
-				property.IndexerParameters.Value.Select(p =>
+				property.IndexerParameters.Select(p =>
 					p.NeedsRefStructPipeline() ? "null" : $"(object){p.Name}"))
 			: string.Empty;
 
-		string setupVar = Helpers.GetUniqueLocalVariableName("setup", property.IndexerParameters.Value);
+		string setupVar = Helpers.GetUniqueLocalVariableName("setup", property.IndexerParameters);
 		sb.Append("\t\t\t\tforeach (").Append(setupType).Append(' ').Append(setupVar).Append(" in ")
 			.Append(mockRegistry)
 			.Append(".GetMethodSetups<").Append(setupType).Append(">(").Append(indexerName).Append("))")
@@ -4185,7 +4185,7 @@ internal static partial class SourceTemplates
 	/// </summary>
 	private static int FirstOmittableIndexerKey(Class @class, Property indexer)
 	{
-		MethodParameter[] parameters = indexer.IndexerParameters!.Value.AsArray();
+		MethodParameter[] parameters = indexer.IndexerParameters!.AsArray();
 		if (parameters.Any(p => p.NeedsRefStructPipeline()) ||
 		    @class.AllProperties().Any(p => p is { IsIndexer: true, ExplicitImplementation: null, } &&
 		                                    p.MemberType == indexer.MemberType &&
@@ -4273,7 +4273,7 @@ internal static partial class SourceTemplates
 	private static IEnumerable<(int KeptCount, bool[]? ValueFlags)> GenerateIndexerOverloads(Property indexer,
 		int firstOmittable)
 	{
-		MethodParameter[] parameters = indexer.IndexerParameters!.Value.AsArray();
+		MethodParameter[] parameters = indexer.IndexerParameters!.AsArray();
 		for (int keptCount = parameters.Length; keptCount >= firstOmittable; keptCount--)
 		{
 			yield return (keptCount, null);
@@ -4772,7 +4772,7 @@ internal static partial class SourceTemplates
 	private static bool ForwardsLoneNull(Class? @class, Method method, bool useUnionOverloads)
 	{
 		MethodParameter[] parameters = method.Parameters.AsArray();
-		bool isGeneric = method.GenericParameters is not null && method.GenericParameters.Value.Count > 0;
+		bool isGeneric = method.GenericParameters is not null && method.GenericParameters.Count > 0;
 		bool besideGenericSibling = !isGeneric && @class is not null && HasSiblingThatMayHoldMatcher(@class, method);
 		bool paramsMatchers = isGeneric && @class is not null && HasParamsMatchers(@class, method);
 		if (parameters.Length == 0 ||
@@ -4893,7 +4893,7 @@ internal static partial class SourceTemplates
 		{
 			case PropertyAccessors.GetOnly:
 				sb.Append("global::Mockolate.Verify.VerificationIndexerGetterResult<").Append(verifyName);
-				foreach (MethodParameter parameter in indexer.IndexerParameters!.Value)
+				foreach (MethodParameter parameter in indexer.IndexerParameters!)
 				{
 					sb.Append(", ").AppendTypeOrWrapper(parameter.Type);
 				}
@@ -4902,7 +4902,7 @@ internal static partial class SourceTemplates
 				break;
 			case PropertyAccessors.SetOnly:
 				sb.Append("global::Mockolate.Verify.VerificationIndexerSetterResult<").Append(verifyName);
-				foreach (MethodParameter parameter in indexer.IndexerParameters!.Value)
+				foreach (MethodParameter parameter in indexer.IndexerParameters!)
 				{
 					sb.Append(", ").AppendTypeOrWrapper(parameter.Type);
 				}
@@ -5398,9 +5398,9 @@ internal static partial class SourceTemplates
 			sb.Append(')');
 		}
 
-		if (method.GenericParameters is not null && method.GenericParameters.Value.Count > 0)
+		if (method.GenericParameters is not null && method.GenericParameters.Count > 0)
 		{
-			foreach (GenericParameter gp in method.GenericParameters.Value)
+			foreach (GenericParameter gp in method.GenericParameters)
 			{
 				gp.AppendWhereConstraint(sb, "\t\t\t");
 			}
@@ -5733,9 +5733,9 @@ internal static partial class SourceTemplates
 			sb.Append(')');
 		}
 
-		if (method.GenericParameters is not null && method.GenericParameters.Value.Count > 0)
+		if (method.GenericParameters is not null && method.GenericParameters.Count > 0)
 		{
-			foreach (GenericParameter gp in method.GenericParameters.Value)
+			foreach (GenericParameter gp in method.GenericParameters)
 			{
 				gp.AppendWhereConstraint(sb, "\t\t\t", inheritsConstraints: true, isExplicitInterfaceImpl: true);
 			}
@@ -5995,7 +5995,7 @@ internal static partial class SourceTemplates
 		sb.Append(')');
 		if (method.GenericParameters is not null)
 		{
-			foreach (GenericParameter gp in method.GenericParameters.Value)
+			foreach (GenericParameter gp in method.GenericParameters)
 			{
 				gp.AppendWhereConstraint(sb, "\t\t\t");
 			}
@@ -6057,7 +6057,7 @@ internal static partial class SourceTemplates
 		sb.Append(')');
 		if (method.GenericParameters is not null)
 		{
-			foreach (GenericParameter gp in method.GenericParameters.Value)
+			foreach (GenericParameter gp in method.GenericParameters)
 			{
 				gp.AppendWhereConstraint(sb, "\t\t\t", inheritsConstraints: true, isExplicitInterfaceImpl: true);
 			}
@@ -6096,7 +6096,7 @@ internal static partial class SourceTemplates
 		//   - get + set    -> IRefStructIndexerSetup<TValue, T1..Tn> (combined)
 		// Ref-struct setups take IParameter<T>? for every key (no by-value overloads), so only
 		// the valueFlags==null caller emits; subsequent variant-flag calls are skipped.
-		if (indexer.IndexerParameters!.Value.Any(p => p.NeedsRefStructPipeline()))
+		if (indexer.IndexerParameters!.Any(p => p.NeedsRefStructPipeline()))
 		{
 			if (valueFlags is not null)
 			{
@@ -6121,7 +6121,7 @@ internal static partial class SourceTemplates
 
 		sb.AppendXmlSummary(
 			$"Setup for the {indexer.Type.Fullname.EscapeForXmlDoc()} indexer {indexer.XmlDocReference}");
-		string[] indexerNames = Enumerable.Range(1, indexer.IndexerParameters!.Value.Count)
+		string[] indexerNames = Enumerable.Range(1, indexer.IndexerParameters!.Count)
 			.Select(i => FormattableString.Invariant($"parameter{i}")).ToArray();
 		AppendIndexerOverloadRemark(sb, indexerNames, keptCount, valueFlags, isVerify: false);
 		if (hasOverloadResolutionPriority)
@@ -6169,7 +6169,7 @@ internal static partial class SourceTemplates
 	private static void AppendIndexerKeyParameters(StringBuilder sb, Property indexer, string[] names, int keptCount,
 		bool[]? valueFlags)
 	{
-		MethodParameter[] parameters = indexer.IndexerParameters!.Value.AsArray();
+		MethodParameter[] parameters = indexer.IndexerParameters!.AsArray();
 		for (int i = 0; i < keptCount; i++)
 		{
 			if (i > 0)
@@ -6203,7 +6203,7 @@ internal static partial class SourceTemplates
 	{
 		// Mirror AppendIndexerSetupDefinition: dispatch to the appropriate ref-struct facade
 		// implementation depending on whether the indexer has a getter, a setter, or both.
-		if (indexer.IndexerParameters!.Value.Any(p => p.NeedsRefStructPipeline()))
+		if (indexer.IndexerParameters!.Any(p => p.NeedsRefStructPipeline()))
 		{
 			if (valueFlags is not null)
 			{
@@ -6241,14 +6241,14 @@ internal static partial class SourceTemplates
 		}
 
 		sb.Append("> global::Mockolate.Mock.").Append(setupName).Append(".this[");
-		string[] indexerNames = Enumerable.Range(1, indexer.IndexerParameters!.Value.Count)
+		string[] indexerNames = Enumerable.Range(1, indexer.IndexerParameters!.Count)
 			.Select(i => FormattableString.Invariant($"parameter{i}")).ToArray();
 		AppendIndexerKeyParameters(sb, indexer, indexerNames, keptCount, valueFlags);
 		sb.Append(']').AppendLine();
 		sb.Append("\t\t{").AppendLine();
 		sb.Append("\t\t\tget").AppendLine();
 		sb.Append("\t\t\t{").AppendLine();
-		AppendNullArgumentDefaults(sb, "\t\t\t\t", indexer.IndexerParameters.Value.AsArray(), indexerNames, valueFlags,
+		AppendNullArgumentDefaults(sb, "\t\t\t\t", indexer.IndexerParameters.AsArray(), indexerNames, valueFlags,
 			keptCount, matchers: true);
 		sb.Append("\t\t\t\tvar indexerSetup = new global::Mockolate.Setup.IndexerSetup<")
 			.AppendTypeOrWrapper(indexer.Type);
@@ -6259,7 +6259,7 @@ internal static partial class SourceTemplates
 
 		sb.Append(">(").Append(mockRegistryName);
 		int j = 0;
-		foreach (MethodParameter parameter in indexer.IndexerParameters.Value)
+		foreach (MethodParameter parameter in indexer.IndexerParameters)
 		{
 			sb.Append(", ");
 
@@ -6312,14 +6312,14 @@ internal static partial class SourceTemplates
 			" — narrow setup surface (Returns / Throws / SkippingBaseClass).");
 		sb.Append("\t\tglobal::Mockolate.Setup.IRefStructIndexerGetterSetup<")
 			.Append(indexer.Type.ToTypeOrWrapper());
-		foreach (MethodParameter p in indexer.IndexerParameters!.Value)
+		foreach (MethodParameter p in indexer.IndexerParameters!)
 		{
 			sb.Append(", ").Append(p.Type.Fullname);
 		}
 
 		sb.Append("> this[");
 		int i = 0;
-		foreach (MethodParameter parameter in indexer.IndexerParameters.Value)
+		foreach (MethodParameter parameter in indexer.IndexerParameters)
 		{
 			if (i++ > 0)
 			{
@@ -6345,7 +6345,7 @@ internal static partial class SourceTemplates
 		string? scopeExpression)
 	{
 		string scopePrefix = scopeExpression is null ? "" : scopeExpression + ", ";
-		string typeParams = string.Join(", ", indexer.IndexerParameters!.Value.Select(p => p.Type.Fullname));
+		string typeParams = string.Join(", ", indexer.IndexerParameters!.Select(p => p.Type.Fullname));
 		string iface =
 			$"global::Mockolate.Setup.IRefStructIndexerGetterSetup<{indexer.Type.ToTypeOrWrapper()}, {typeParams}>";
 		string concrete =
@@ -6356,7 +6356,7 @@ internal static partial class SourceTemplates
 		sb.Append("\t\t/// <inheritdoc />").AppendLine();
 		sb.Append("\t\t").Append(iface).Append(" global::Mockolate.Mock.").Append(setupName).Append(".this[");
 		int i = 0;
-		foreach (MethodParameter parameter in indexer.IndexerParameters.Value)
+		foreach (MethodParameter parameter in indexer.IndexerParameters!)
 		{
 			if (i++ > 0)
 			{
@@ -6373,7 +6373,7 @@ internal static partial class SourceTemplates
 		sb.Append("\t\t\t{").AppendLine();
 		sb.Append("\t\t\t\tvar indexerSetup = new ").Append(concrete).Append('(').Append(indexerName);
 		int k = 0;
-		foreach (MethodParameter keyParam in indexer.IndexerParameters.Value)
+		foreach (MethodParameter keyParam in indexer.IndexerParameters)
 		{
 			k++;
 			sb.Append(", (global::Mockolate.Parameters.IParameterMatch<")
@@ -6405,14 +6405,14 @@ internal static partial class SourceTemplates
 			" — narrow setter surface (OnSet / Throws / SkippingBaseClass).");
 		sb.Append("\t\tglobal::Mockolate.Setup.IRefStructIndexerSetterSetup<")
 			.Append(indexer.Type.ToTypeOrWrapper());
-		foreach (MethodParameter p in indexer.IndexerParameters!.Value)
+		foreach (MethodParameter p in indexer.IndexerParameters!)
 		{
 			sb.Append(", ").Append(p.Type.Fullname);
 		}
 
 		sb.Append("> this[");
 		int i = 0;
-		foreach (MethodParameter parameter in indexer.IndexerParameters.Value)
+		foreach (MethodParameter parameter in indexer.IndexerParameters)
 		{
 			if (i++ > 0)
 			{
@@ -6433,7 +6433,7 @@ internal static partial class SourceTemplates
 		string? scopeExpression)
 	{
 		string scopePrefix = scopeExpression is null ? "" : scopeExpression + ", ";
-		string typeParams = string.Join(", ", indexer.IndexerParameters!.Value.Select(p => p.Type.Fullname));
+		string typeParams = string.Join(", ", indexer.IndexerParameters!.Select(p => p.Type.Fullname));
 		string iface =
 			$"global::Mockolate.Setup.IRefStructIndexerSetterSetup<{indexer.Type.ToTypeOrWrapper()}, {typeParams}>";
 		string concrete =
@@ -6444,7 +6444,7 @@ internal static partial class SourceTemplates
 		sb.Append("\t\t/// <inheritdoc />").AppendLine();
 		sb.Append("\t\t").Append(iface).Append(" global::Mockolate.Mock.").Append(setupName).Append(".this[");
 		int i = 0;
-		foreach (MethodParameter parameter in indexer.IndexerParameters.Value)
+		foreach (MethodParameter parameter in indexer.IndexerParameters!)
 		{
 			if (i++ > 0)
 			{
@@ -6461,7 +6461,7 @@ internal static partial class SourceTemplates
 		sb.Append("\t\t\t{").AppendLine();
 		sb.Append("\t\t\t\tvar indexerSetup = new ").Append(concrete).Append('(').Append(indexerName);
 		int k = 0;
-		foreach (MethodParameter keyParam in indexer.IndexerParameters.Value)
+		foreach (MethodParameter keyParam in indexer.IndexerParameters)
 		{
 			k++;
 			sb.Append(", (global::Mockolate.Parameters.IParameterMatch<")
@@ -6491,14 +6491,14 @@ internal static partial class SourceTemplates
 			" — combined getter/setter facade.");
 		sb.Append("\t\tglobal::Mockolate.Setup.IRefStructIndexerSetup<")
 			.Append(indexer.Type.ToTypeOrWrapper());
-		foreach (MethodParameter p in indexer.IndexerParameters!.Value)
+		foreach (MethodParameter p in indexer.IndexerParameters!)
 		{
 			sb.Append(", ").Append(p.Type.Fullname);
 		}
 
 		sb.Append("> this[");
 		int i = 0;
-		foreach (MethodParameter parameter in indexer.IndexerParameters.Value)
+		foreach (MethodParameter parameter in indexer.IndexerParameters)
 		{
 			if (i++ > 0)
 			{
@@ -6519,7 +6519,7 @@ internal static partial class SourceTemplates
 		string? scopeExpression)
 	{
 		string scopePrefix = scopeExpression is null ? "" : scopeExpression + ", ";
-		string typeParams = string.Join(", ", indexer.IndexerParameters!.Value.Select(p => p.Type.Fullname));
+		string typeParams = string.Join(", ", indexer.IndexerParameters!.Select(p => p.Type.Fullname));
 		string iface =
 			$"global::Mockolate.Setup.IRefStructIndexerSetup<{indexer.Type.ToTypeOrWrapper()}, {typeParams}>";
 		string concrete =
@@ -6531,7 +6531,7 @@ internal static partial class SourceTemplates
 		sb.Append("\t\t/// <inheritdoc />").AppendLine();
 		sb.Append("\t\t").Append(iface).Append(" global::Mockolate.Mock.").Append(setupName).Append(".this[");
 		int i = 0;
-		foreach (MethodParameter parameter in indexer.IndexerParameters.Value)
+		foreach (MethodParameter parameter in indexer.IndexerParameters!)
 		{
 			if (i++ > 0)
 			{
@@ -6549,7 +6549,7 @@ internal static partial class SourceTemplates
 		sb.Append("\t\t\t\tvar indexerSetup = new ").Append(concrete).Append('(').Append(getterName)
 			.Append(", ").Append(setterName);
 		int k = 0;
-		foreach (MethodParameter keyParam in indexer.IndexerParameters.Value)
+		foreach (MethodParameter keyParam in indexer.IndexerParameters)
 		{
 			k++;
 			sb.Append(", (global::Mockolate.Parameters.IParameterMatch<")
@@ -6576,14 +6576,14 @@ internal static partial class SourceTemplates
 		int keptCount, bool[]? valueFlags = null, bool hasOverloadResolutionPriority = false)
 	{
 		// Ref-struct-keyed indexers: no Verify surface — same rationale as the setup path.
-		if (indexer.IndexerParameters!.Value.Any(p => p.NeedsRefStructPipeline()))
+		if (indexer.IndexerParameters!.Any(p => p.NeedsRefStructPipeline()))
 		{
 			return;
 		}
 
 		sb.AppendXmlSummary(
 			$"Verify interactions with the {indexer.Type.Fullname.EscapeForXmlDoc()} indexer {indexer.XmlDocReference}.");
-		string[] names = indexer.IndexerParameters!.Value.Select(p => p.Name).ToArray();
+		string[] names = indexer.IndexerParameters!.Select(p => p.Name).ToArray();
 		AppendIndexerOverloadRemark(sb, names, keptCount, valueFlags, isVerify: true);
 		if (hasOverloadResolutionPriority)
 		{
@@ -6605,7 +6605,7 @@ internal static partial class SourceTemplates
 		bool[]? valueFlags = null)
 #pragma warning restore S107
 	{
-		if (indexer.IndexerParameters!.Value.Any(p => p.NeedsRefStructPipeline()))
+		if (indexer.IndexerParameters!.Any(p => p.NeedsRefStructPipeline()))
 		{
 			return;
 		}
@@ -6625,7 +6625,7 @@ internal static partial class SourceTemplates
 		sb.Append("\t\t");
 		AppendIndexerVerifyType(sb, indexer, verifyName);
 		sb.Append(' ').Append(verifyName).Append(".this[");
-		MethodParameter[] keys = indexer.IndexerParameters!.Value.AsArray();
+		MethodParameter[] keys = indexer.IndexerParameters!.AsArray();
 		AppendIndexerKeyParameters(sb, indexer, keys.Select(p => p.Name).ToArray(), keptCount, valueFlags);
 		sb.Append(']').AppendLine();
 		sb.Append("\t\t{").AppendLine();
@@ -6644,7 +6644,7 @@ internal static partial class SourceTemplates
 				.Append(");").AppendLine();
 		}
 
-		bool useTypedVerify = indexer.IndexerParameters.Value.Count is >= 1 and <= 4;
+		bool useTypedVerify = indexer.IndexerParameters.Count is >= 1 and <= 4;
 		if (useTypedVerify)
 		{
 			PropertyAccessors interceptedAccessors = GetInterceptedAccessors(indexer);
@@ -6663,7 +6663,7 @@ internal static partial class SourceTemplates
 			};
 			sb.Append("\t\t\t\treturn new global::Mockolate.Verify.").Append(typedVerifyType).Append('<')
 				.Append(verifyName);
-			foreach (MethodParameter parameter in indexer.IndexerParameters.Value)
+			foreach (MethodParameter parameter in indexer.IndexerParameters)
 			{
 				sb.Append(", ").AppendTypeOrWrapper(parameter.Type);
 			}
@@ -6677,7 +6677,7 @@ internal static partial class SourceTemplates
 			sb.Append(">(this, this.").Append(mockRegistryName)
 				.Append(", ").Append(verifyMemberIds).Append(',').AppendLine();
 
-			AppendIndexerVerifyTypedMatches(sb, indexer.IndexerParameters.Value, keptCount, valueFlags);
+			AppendIndexerVerifyTypedMatches(sb, indexer.IndexerParameters, keptCount, valueFlags);
 		}
 		else
 		{
@@ -6688,7 +6688,7 @@ internal static partial class SourceTemplates
 				case PropertyAccessors.GetOnly:
 					sb.Append("\t\t\t\treturn new global::Mockolate.Verify.VerificationIndexerGetterResult<")
 						.Append(verifyName);
-					foreach (MethodParameter parameter in indexer.IndexerParameters.Value)
+					foreach (MethodParameter parameter in indexer.IndexerParameters)
 					{
 						sb.Append(", ").AppendTypeOrWrapper(parameter.Type);
 					}
@@ -6699,7 +6699,7 @@ internal static partial class SourceTemplates
 				case PropertyAccessors.SetOnly:
 					sb.Append("\t\t\t\treturn new global::Mockolate.Verify.VerificationIndexerSetterResult<")
 						.Append(verifyName);
-					foreach (MethodParameter parameter in indexer.IndexerParameters.Value)
+					foreach (MethodParameter parameter in indexer.IndexerParameters)
 					{
 						sb.Append(", ").AppendTypeOrWrapper(parameter.Type);
 					}
@@ -6718,7 +6718,7 @@ internal static partial class SourceTemplates
 			{
 				sb.Append("\t\t\t\t\tinteraction => interaction is global::Mockolate.Interactions.IndexerGetterAccess<");
 				int ti = 0;
-				foreach (MethodParameter parameter in indexer.IndexerParameters.Value)
+				foreach (MethodParameter parameter in indexer.IndexerParameters)
 				{
 					if (ti > 0)
 					{
@@ -6730,7 +6730,7 @@ internal static partial class SourceTemplates
 				}
 
 				sb.Append("> g");
-				AppendIndexerVerifyParameterMatches(sb, indexer.IndexerParameters.Value, keptCount, valueFlags, "g");
+				AppendIndexerVerifyParameterMatches(sb, indexer.IndexerParameters, keptCount, valueFlags, "g");
 				sb.Append(',').AppendLine();
 			}
 
@@ -6738,20 +6738,20 @@ internal static partial class SourceTemplates
 			{
 				sb.Append(
 					"\t\t\t\t\t(interaction, value) => interaction is global::Mockolate.Interactions.IndexerSetterAccess<");
-				foreach (MethodParameter parameter in indexer.IndexerParameters.Value)
+				foreach (MethodParameter parameter in indexer.IndexerParameters)
 				{
 					sb.AppendTypeOrWrapper(parameter.Type).Append(", ");
 				}
 
 				sb.AppendTypeOrWrapper(indexer.Type).Append("> s");
-				AppendIndexerVerifyParameterMatches(sb, indexer.IndexerParameters.Value, keptCount, valueFlags, "s");
+				AppendIndexerVerifyParameterMatches(sb, indexer.IndexerParameters, keptCount, valueFlags, "s");
 				sb.Append(" && value.Matches(s.TypedValue),").AppendLine();
 			}
 		}
 
 		sb.Append("\t\t\t\t\t() => global::System.String.Format(\"[");
 
-		for (int k = 0; k < indexer.IndexerParameters.Value.Count; k++)
+		for (int k = 0; k < indexer.IndexerParameters.Count; k++)
 		{
 			if (k > 0)
 			{
@@ -6762,7 +6762,7 @@ internal static partial class SourceTemplates
 		}
 
 		sb.Append("]\"");
-		foreach (string? parameterName in indexer.IndexerParameters.Value.Select(p => p.Name))
+		foreach (string? parameterName in indexer.IndexerParameters.Select(p => p.Name))
 		{
 			sb.Append(", global::Mockolate.Internals.ValueFormatter.Format((object?)").Append(parameterName).Append(')');
 		}
@@ -7274,9 +7274,9 @@ internal static partial class SourceTemplates
 		}
 
 		sb.Append(')');
-		if (method.GenericParameters is not null && method.GenericParameters.Value.Count > 0)
+		if (method.GenericParameters is not null && method.GenericParameters.Count > 0)
 		{
-			foreach (GenericParameter gp in method.GenericParameters.Value)
+			foreach (GenericParameter gp in method.GenericParameters)
 			{
 				gp.AppendWhereConstraint(sb, "\t\t\t");
 			}
@@ -7558,9 +7558,9 @@ internal static partial class SourceTemplates
 		}
 
 		sb.Append(')');
-		if (method.GenericParameters is not null && method.GenericParameters.Value.Count > 0)
+		if (method.GenericParameters is not null && method.GenericParameters.Count > 0)
 		{
-			foreach (GenericParameter gp in method.GenericParameters.Value)
+			foreach (GenericParameter gp in method.GenericParameters)
 			{
 				gp.AppendWhereConstraint(sb, "\t\t\t", inheritsConstraints: true, isExplicitInterfaceImpl: true);
 			}
@@ -7579,7 +7579,7 @@ internal static partial class SourceTemplates
 			   p.RefKind == RefKind.RefReadOnlyParameter);
 		bool baseEligible = !useParameters
 		                    && method.Parameters.Count is > 0 and <= 4
-		                    && (method.GenericParameters is null || method.GenericParameters.Value.Count == 0)
+		                    && (method.GenericParameters is null || method.GenericParameters.Count == 0)
 		                    && noRefStruct;
 
 		bool canUseLiteralVerify = baseEligible &&
@@ -7593,7 +7593,7 @@ internal static partial class SourceTemplates
 		                         && useTypedRecordsForMethod
 		                         && !useParameters
 		                         && method.Parameters.Count <= 4
-		                         && (method.GenericParameters is null || method.GenericParameters.Value.Count == 0)
+		                         && (method.GenericParameters is null || method.GenericParameters.Count == 0)
 		                         && !HasParamsValueParameter(method, valueFlags)
 		                         && noRefStruct;
 
@@ -7994,14 +7994,14 @@ internal static partial class SourceTemplates
 	{
 		if (indexer.IsStatic ||
 		    indexer.IndexerParameters is null ||
-		    indexer.IndexerParameters.Value.Count == 0 ||
-		    indexer.IndexerParameters.Value.Count > 4 ||
+		    indexer.IndexerParameters.Count == 0 ||
+		    indexer.IndexerParameters.Count > 4 ||
 		    indexer.Type.NeedsRefStructPipeline())
 		{
 			return false;
 		}
 
-		foreach (MethodParameter parameter in indexer.IndexerParameters.Value)
+		foreach (MethodParameter parameter in indexer.IndexerParameters)
 		{
 			if (parameter.NeedsRefStructPipeline())
 			{
@@ -8078,7 +8078,7 @@ internal static partial class SourceTemplates
 	/// </summary>
 	private static bool IsTypedRecordingEligibleMethod(Method method)
 	{
-		if (method.GenericParameters is not null && method.GenericParameters.Value.Count > 0)
+		if (method.GenericParameters is not null && method.GenericParameters.Count > 0)
 		{
 			return false;
 		}
@@ -8115,7 +8115,7 @@ internal static partial class SourceTemplates
 	/// </summary>
 	private static bool ShouldStripNullableGenericReturnAnnotation(Method method)
 	{
-		if (method.GenericParameters is null || method.GenericParameters.Value.Count == 0)
+		if (method.GenericParameters is null || method.GenericParameters.Count == 0)
 		{
 			return false;
 		}
@@ -8127,7 +8127,7 @@ internal static partial class SourceTemplates
 		}
 
 		string raw = fullname.Substring(0, fullname.Length - 1);
-		foreach (GenericParameter gp in method.GenericParameters.Value)
+		foreach (GenericParameter gp in method.GenericParameters)
 		{
 			if (string.Equals(gp.Name, raw, StringComparison.Ordinal))
 			{

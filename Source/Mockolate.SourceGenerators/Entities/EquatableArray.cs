@@ -11,12 +11,20 @@ namespace Mockolate.SourceGenerators.Entities;
 ///         href="https://github.com/andrewlock/blog-examples/blob/master/NetEscapades.EnumGenerators/src/NetEscapades.EnumGenerators/EquatableArray.cs" />
 ///     ,<br />
 ///     <see href="https://andrewlock.net/creating-a-source-generator-part-1-creating-an-incremental-source-generator/" />
+///     <br />
+///     A class rather than a struct: the runtime shares generic code only across reference-type arguments, so as a
+///     struct every incremental pipeline stage carrying it made the compiler JIT its own copy of Roslyn's node code.
 /// </remarks>
 /// <typeparam name="T">The type of values in the array.</typeparam>
 [ExcludeFromCodeCoverage]
-public readonly struct EquatableArray<T> : IEquatable<EquatableArray<T>>, IEnumerable<T>
+public sealed class EquatableArray<T> : IEquatable<EquatableArray<T>>, IEnumerable<T>
 	where T : IEquatable<T>
 {
+	/// <summary>
+	///     An empty array.
+	/// </summary>
+	public static EquatableArray<T> Empty { get; } = new([]);
+
 	private readonly T[]? _array;
 
 	/// <see cref="EquatableArray{T}" />
@@ -36,8 +44,13 @@ public readonly struct EquatableArray<T> : IEquatable<EquatableArray<T>>, IEnume
 	/// <param name="left">The first <see cref="EquatableArray{T}" /> value.</param>
 	/// <param name="right">The second <see cref="EquatableArray{T}" /> value.</param>
 	/// <returns>Whether <paramref name="left" /> and <paramref name="right" /> are equal.</returns>
-	public static bool operator ==(EquatableArray<T> left, EquatableArray<T> right)
+	public static bool operator ==(EquatableArray<T>? left, EquatableArray<T>? right)
 	{
+		if (left is null || right is null)
+		{
+			return ReferenceEquals(left, right);
+		}
+
 		return left.Equals(right);
 	}
 
@@ -47,13 +60,14 @@ public readonly struct EquatableArray<T> : IEquatable<EquatableArray<T>>, IEnume
 	/// <param name="left">The first <see cref="EquatableArray{T}" /> value.</param>
 	/// <param name="right">The second <see cref="EquatableArray{T}" /> value.</param>
 	/// <returns>Whether <paramref name="left" /> and <paramref name="right" /> are not equal.</returns>
-	public static bool operator !=(EquatableArray<T> left, EquatableArray<T> right)
+	public static bool operator !=(EquatableArray<T>? left, EquatableArray<T>? right)
 	{
-		return !left.Equals(right);
+		return !(left == right);
 	}
 
 	/// <inheritdoc />
-	public bool Equals(EquatableArray<T> array) => AsSpan().SequenceEqual(array.AsSpan());
+	public bool Equals(EquatableArray<T>? array)
+		=> array is not null && (ReferenceEquals(this, array) || AsSpan().SequenceEqual(array.AsSpan()));
 
 	/// <inheritdoc />
 	public override bool Equals(object? obj) => obj is EquatableArray<T> array && Equals(array);
