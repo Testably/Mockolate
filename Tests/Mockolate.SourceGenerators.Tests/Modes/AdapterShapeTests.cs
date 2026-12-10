@@ -6,10 +6,12 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Emit;
 using Microsoft.CodeAnalysis.Text;
 using Mockolate.Analyzers;
+using Mockolate.SourceGenerators.Internals;
 
 namespace Mockolate.SourceGenerators.Tests.Modes;
 
@@ -200,6 +202,26 @@ public sealed class AdapterShapeTests
 	}
 
 	[Test]
+	public async Task LoggingFacadeMembers_ShouldBeTheMembersOfTheGeneratedLoggingExtensions()
+	{
+		Output output = await Run(LoggingPackage(), LoggingProgram, assemblyName: "Microsoft.Extensions.Logging.Abstractions");
+
+		await That(GetFacadeMembers(output.Sources["Logging.g.cs"], "MockolateLogging", "MockolateLoggerFactoryLogging"))
+			.IsEqualTo(AdapterShapes.LoggingFacadeMembers).InAnyOrder()
+			.Because("the logging analyzer only binds invocations of these names");
+	}
+
+	[Test]
+	public async Task MemoryCacheFacadeMembers_ShouldBeTheMembersOfTheGeneratedCachingExtensions()
+	{
+		Output output = await Run(CachingPackage(), CacheProgram);
+
+		await That(GetFacadeMembers(output.Sources["Caching.g.cs"], "MockolateCaching"))
+			.IsEqualTo(AdapterShapes.MemoryCacheFacadeMembers).InAnyOrder()
+			.Because("the memory cache analyzer only binds invocations of these names");
+	}
+
+	[Test]
 	[Arguments("void AddProvider(ILoggerProvider provider, string name);", "")]
 	[Arguments("", "void Log(LogLevel logLevel, string message);")]
 	public async Task Logging_WithAnUnexpectedShape_ShouldMockLoggersLikeAnyOtherInterface(string factoryMember,
@@ -295,6 +317,17 @@ public sealed class AdapterShapeTests
 				.StartsWith("Mockolate0018 (Info) at 25:31: The dedicated mock of 'ILogger' is skipped");
 		}
 	}
+
+	private static string[] GetFacadeMembers(string source, params string[] classNames)
+		=> CSharpSyntaxTree.ParseText(source).GetRoot().DescendantNodes()
+			.OfType<ClassDeclarationSyntax>()
+			.Where(declaration => classNames.Contains(declaration.Identifier.ValueText))
+			.SelectMany(declaration => declaration.Members.OfType<ExtensionBlockDeclarationSyntax>())
+			.SelectMany(extension => extension.Members.OfType<MethodDeclarationSyntax>())
+			.Where(method => !method.Modifiers.Any(SyntaxKind.StaticKeyword))
+			.Select(method => method.Identifier.ValueText)
+			.Distinct()
+			.ToArray();
 
 	private const string LoggingProgram = """
 	                                      using Microsoft.Extensions.Logging;

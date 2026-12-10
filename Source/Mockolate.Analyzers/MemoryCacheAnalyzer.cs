@@ -54,6 +54,7 @@ public class MemoryCacheAnalyzer : DiagnosticAnalyzer
 	private static void AnalyzeInvocation(SyntaxNodeAnalysisContext context)
 	{
 		if (context.Node is not InvocationExpressionSyntax { Expression: MemberAccessExpressionSyntax memberAccess, } invocation ||
+		    !AdapterShapes.MemoryCacheFacadeMembers.Contains(memberAccess.Name.Identifier.ValueText) ||
 		    context.SemanticModel.GetSymbolInfo(invocation, context.CancellationToken).Symbol is not IMethodSymbol method ||
 		    !IsCacheMember(method) ||
 		    context.SemanticModel.GetTypeInfo(memberAccess.Expression, context.CancellationToken).Type is not { } receiverType ||
