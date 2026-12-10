@@ -2514,6 +2514,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 12:50:39 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (#1276)"
+      },
+      {
+        "sha": "1ef32f11b38ea8bbb0f96a9048d5406f6f4c54be",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
+        "message": "perf: keep generator pipeline stages on reference types (#1288)"
       }
     ],
     "labels": [
@@ -2935,7 +2941,8 @@ window.BENCHMARK_DATA = {
       "e7a7ca6b",
       "7aa48e27",
       "06de17f3",
-      "d89448ad"
+      "d89448ad",
+      "1ef32f11"
     ],
     "datasets": [
       {
@@ -3360,7 +3367,8 @@ window.BENCHMARK_DATA = {
           159.641175365448,
           161.27090198653084,
           199.04403285980226,
-          271.8413219792502
+          271.8413219792502,
+          174.85390378634136
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3689,6 +3697,7 @@ window.BENCHMARK_DATA = {
           800,
           800,
           800,
+          808,
           808,
           808,
           808,
@@ -4223,7 +4232,8 @@ window.BENCHMARK_DATA = {
           29135.444571940105,
           28486.56570638021,
           63778.384057617186,
-          39825.45988246373
+          39825.45988246373,
+          30775.968296595984
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4650,6 +4660,7 @@ window.BENCHMARK_DATA = {
           9056,
           9056,
           9050,
+          9056,
           9056,
           9056,
           9056,
@@ -5086,7 +5097,8 @@ window.BENCHMARK_DATA = {
           3324.8541732788085,
           3292.355864388602,
           4916.4430526733395,
-          5017.929828937237
+          5017.929828937237,
+          3742.1363737923757
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5247,6 +5259,7 @@ window.BENCHMARK_DATA = {
           7896,
           7896,
           7896,
+          7864,
           7864,
           7864,
           7864,
@@ -5949,7 +5962,8 @@ window.BENCHMARK_DATA = {
           3320.72988480788,
           3256.1120200523965,
           4368.140435282389,
-          4949.346202850342
+          4949.346202850342,
+          3646.601064300537
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -6376,6 +6390,7 @@ window.BENCHMARK_DATA = {
           6930,
           6930,
           6919,
+          6930,
           6930,
           6930,
           6930,
@@ -6812,7 +6827,8 @@ window.BENCHMARK_DATA = {
           224.94634849230448,
           162.98934707274805,
           197.4274030648745,
-          280.67883882522585
+          280.67883882522585,
+          165.83186081250508
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -6978,6 +6994,7 @@ window.BENCHMARK_DATA = {
           736,
           736,
           736,
+          616,
           616,
           616,
           616,
@@ -7675,7 +7692,8 @@ window.BENCHMARK_DATA = {
           199.1369765440623,
           193.70679676532745,
           249.18903109005518,
-          347.259641456604
+          347.259641456604,
+          208.49740738868712
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -8049,6 +8067,7 @@ window.BENCHMARK_DATA = {
           1352,
           1352,
           1352,
+          1064,
           1064,
           1064,
           1064,
@@ -10633,6 +10652,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 12:50:39 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (#1276)"
+      },
+      {
+        "sha": "1ef32f11b38ea8bbb0f96a9048d5406f6f4c54be",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
+        "message": "perf: keep generator pipeline stages on reference types (#1288)"
       }
     ],
     "labels": [
@@ -11054,7 +11079,8 @@ window.BENCHMARK_DATA = {
       "e7a7ca6b",
       "7aa48e27",
       "06de17f3",
-      "d89448ad"
+      "d89448ad",
+      "1ef32f11"
     ],
     "datasets": [
       {
@@ -11479,7 +11505,8 @@ window.BENCHMARK_DATA = {
           161.64102977116903,
           132.81831037203472,
           195.41377230790945,
-          134.1772322825023
+          134.1772322825023,
+          159.87171506881714
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -11808,6 +11835,7 @@ window.BENCHMARK_DATA = {
           712,
           712,
           712,
+          720,
           720,
           720,
           720,
@@ -12342,7 +12370,8 @@ window.BENCHMARK_DATA = {
           15718.495380108174,
           10762.179931640625,
           12968.65855189732,
-          11276.044913155692
+          11276.044913155692,
+          15329.423319498697
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -12766,6 +12795,7 @@ window.BENCHMARK_DATA = {
           12761,
           12761,
           12921,
+          12761,
           12761,
           12761,
           12761,
@@ -13205,7 +13235,8 @@ window.BENCHMARK_DATA = {
           5950.486935424805,
           4097.956871541342,
           5393.3526128133135,
-          4484.439982822963
+          4484.439982822963,
+          5832.336614168607
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -13366,6 +13397,7 @@ window.BENCHMARK_DATA = {
           9264,
           9264,
           9264,
+          9192,
           9192,
           9192,
           9192,
@@ -14068,7 +14100,8 @@ window.BENCHMARK_DATA = {
           225299.02169363838,
           196685.0167061942,
           155667.81760951452,
-          195650.78833007812
+          195650.78833007812,
+          230308.85631510417
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -14498,7 +14531,8 @@ window.BENCHMARK_DATA = {
           15618,
           15700,
           15579,
-          15618
+          15618,
+          15620
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -14931,7 +14965,8 @@ window.BENCHMARK_DATA = {
           183.49622559547424,
           158.6345722583624,
           215.53916433652242,
-          159.69900510861322
+          159.69900510861322,
+          181.8402865330378
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -15072,6 +15107,7 @@ window.BENCHMARK_DATA = {
           7352,
           7352,
           7352,
+          512,
           512,
           512,
           512,
@@ -15794,7 +15830,8 @@ window.BENCHMARK_DATA = {
           176.4016971417836,
           126.19530533154806,
           248.4206132888794,
-          140.0757734934489
+          140.0757734934489,
+          170.95397491455077
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -15928,6 +15965,7 @@ window.BENCHMARK_DATA = {
           1376,
           1376,
           1376,
+          1392,
           1392,
           1392,
           1392,
@@ -18752,6 +18790,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 12:50:39 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (#1276)"
+      },
+      {
+        "sha": "1ef32f11b38ea8bbb0f96a9048d5406f6f4c54be",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
+        "message": "perf: keep generator pipeline stages on reference types (#1288)"
       }
     ],
     "labels": [
@@ -19173,7 +19217,8 @@ window.BENCHMARK_DATA = {
       "e7a7ca6b",
       "7aa48e27",
       "06de17f3",
-      "d89448ad"
+      "d89448ad",
+      "1ef32f11"
     ],
     "datasets": [
       {
@@ -19598,7 +19643,8 @@ window.BENCHMARK_DATA = {
           550.8432905197144,
           399.26960207621255,
           458.15512919425964,
-          315.0208426952362
+          315.0208426952362,
+          571.118820630587
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -19927,6 +19973,7 @@ window.BENCHMARK_DATA = {
           1824,
           1824,
           1840,
+          1848,
           1848,
           1848,
           1848,
@@ -20461,7 +20508,8 @@ window.BENCHMARK_DATA = {
           601694.835546875,
           462211.67713341344,
           597782.9389973958,
-          228358.49973958332
+          228358.49973958332,
+          319876.6395182292
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -20891,7 +20939,8 @@ window.BENCHMARK_DATA = {
           38571,
           38491,
           38491,
-          38646
+          38646,
+          38272
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -21324,7 +21373,8 @@ window.BENCHMARK_DATA = {
           216289.98831380208,
           115310.4229329427,
           210355.23075358072,
-          45240.14301845006
+          45240.14301845006,
+          78551.61259242466
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -21754,7 +21804,8 @@ window.BENCHMARK_DATA = {
           28156,
           28160,
           28100,
-          28162
+          28162,
+          28086
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -22187,7 +22238,8 @@ window.BENCHMARK_DATA = {
           246120.4662434896,
           144516.20841471353,
           246374.11840820312,
-          58522.47801106771
+          58522.47801106771,
+          87596.71450195313
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -22617,7 +22669,8 @@ window.BENCHMARK_DATA = {
           30259,
           30273,
           30273,
-          30276
+          30276,
+          30247
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -23050,7 +23103,8 @@ window.BENCHMARK_DATA = {
           355.30006108965193,
           285.771470228831,
           319.686436857496,
-          220.36735086781638
+          220.36735086781638,
+          386.92123675346375
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -23480,6 +23534,7 @@ window.BENCHMARK_DATA = {
           1216,
           1216,
           1216,
+          1216,
           1216
         ],
         "borderColor": "#E84393",
@@ -23709,7 +23764,8 @@ window.BENCHMARK_DATA = {
           522.6340585708618,
           402.95728527704875,
           513.3266681943621,
-          347.07955827031816
+          347.07955827031816,
+          593.4277006149292
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -23879,6 +23935,7 @@ window.BENCHMARK_DATA = {
           2208,
           2208,
           2208,
+          1744,
           1744,
           1744,
           1744,
@@ -26463,6 +26520,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 12:50:39 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (#1276)"
+      },
+      {
+        "sha": "1ef32f11b38ea8bbb0f96a9048d5406f6f4c54be",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
+        "message": "perf: keep generator pipeline stages on reference types (#1288)"
       }
     ],
     "labels": [
@@ -26884,7 +26947,8 @@ window.BENCHMARK_DATA = {
       "e7a7ca6b",
       "7aa48e27",
       "06de17f3",
-      "d89448ad"
+      "d89448ad",
+      "1ef32f11"
     ],
     "datasets": [
       {
@@ -27309,7 +27373,8 @@ window.BENCHMARK_DATA = {
           1251.3095085144043,
           1010.8917626698811,
           1216.0975082104023,
-          980.9136203765869
+          980.9136203765869,
+          1552.1668757120767
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -27638,6 +27703,7 @@ window.BENCHMARK_DATA = {
           2760,
           2760,
           2776,
+          2784,
           2784,
           2784,
           2784,
@@ -28172,7 +28238,8 @@ window.BENCHMARK_DATA = {
           607578.696890024,
           474273.1318359375,
           604133.240373884,
-          238110.3442570613
+          238110.3442570613,
+          356126.63829627406
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -28602,7 +28669,8 @@ window.BENCHMARK_DATA = {
           48142,
           48079,
           48063,
-          48248
+          48248,
+          46957
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -29035,7 +29103,8 @@ window.BENCHMARK_DATA = {
           235716.17830403647,
           133295.05116489955,
           229476.28383789063,
-          49258.59070638021
+          49258.59070638021,
+          102918.21801757812
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -29465,7 +29534,8 @@ window.BENCHMARK_DATA = {
           41271,
           41271,
           41215,
-          41269
+          41269,
+          41209
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -29898,7 +29968,8 @@ window.BENCHMARK_DATA = {
           269437.68870192306,
           162525.64378138952,
           265387.6415608724,
-          61420.61442683293
+          61420.61442683293,
+          108206.46921212332
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -30328,7 +30399,8 @@ window.BENCHMARK_DATA = {
           49926,
           49930,
           49926,
-          49924
+          49924,
+          49922
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -30761,7 +30833,8 @@ window.BENCHMARK_DATA = {
           840.4426324208578,
           679.8730395180838,
           788.0592627843221,
-          543.0732882181803
+          543.0732882181803,
+          883.7595532099406
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -31191,6 +31264,7 @@ window.BENCHMARK_DATA = {
           2296,
           2296,
           2296,
+          2296,
           2296
         ],
         "borderColor": "#E84393",
@@ -31420,7 +31494,8 @@ window.BENCHMARK_DATA = {
           2502.7851096561976,
           1891.1163696289063,
           2346.4168008657603,
-          1597.5157002669114
+          1597.5157002669114,
+          2570.5030568440757
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -31590,6 +31665,7 @@ window.BENCHMARK_DATA = {
           5248,
           5248,
           5248,
+          4808,
           4808,
           4808,
           4808,
@@ -34174,6 +34250,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 12:50:39 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (#1276)"
+      },
+      {
+        "sha": "1ef32f11b38ea8bbb0f96a9048d5406f6f4c54be",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
+        "message": "perf: keep generator pipeline stages on reference types (#1288)"
       }
     ],
     "labels": [
@@ -34595,7 +34677,8 @@ window.BENCHMARK_DATA = {
       "e7a7ca6b",
       "7aa48e27",
       "06de17f3",
-      "d89448ad"
+      "d89448ad",
+      "1ef32f11"
     ],
     "datasets": [
       {
@@ -35020,7 +35103,8 @@ window.BENCHMARK_DATA = {
           87.67416468461354,
           109.80899045467376,
           175.64383322851998,
-          86.09177383581797
+          86.09177383581797,
+          163.4836939402989
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -35349,6 +35433,7 @@ window.BENCHMARK_DATA = {
           592,
           592,
           592,
+          600,
           600,
           600,
           600,
@@ -35883,7 +35968,8 @@ window.BENCHMARK_DATA = {
           2725.023427327474,
           3368.6584462483725,
           4266.046061197917,
-          2778.2283571683442
+          2778.2283571683442,
+          5009.48406110491
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -36244,6 +36330,7 @@ window.BENCHMARK_DATA = {
           6552,
           6552,
           6840,
+          6552,
           6552,
           6552,
           6552,
@@ -36746,7 +36833,8 @@ window.BENCHMARK_DATA = {
           3303.410869870867,
           4206.7679127284455,
           5838.284537760416,
-          3500.1386912209646
+          3500.1386912209646,
+          6437.258293660482
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -37036,6 +37124,7 @@ window.BENCHMARK_DATA = {
           9320,
           9320,
           9320,
+          9816,
           9816,
           9816,
           9816,
@@ -37609,7 +37698,8 @@ window.BENCHMARK_DATA = {
           2759.734964643206,
           3282.1135897318522,
           3876.9423095703123,
-          2861.641201899602
+          2861.641201899602,
+          5107.459651692709
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -38039,6 +38129,7 @@ window.BENCHMARK_DATA = {
           7517,
           7517,
           7510,
+          7517,
           7517
         ],
         "borderColor": "#4A6FA5",
@@ -38472,7 +38563,8 @@ window.BENCHMARK_DATA = {
           132.95974682172138,
           153.41129572574908,
           234.80194069789007,
-          127.09075435570308
+          127.09075435570308,
+          216.12880427042643
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -38762,6 +38854,7 @@ window.BENCHMARK_DATA = {
           728,
           728,
           728,
+          808,
           808,
           808,
           808,
@@ -39335,7 +39428,8 @@ window.BENCHMARK_DATA = {
           182.54728295252875,
           194.73875083242143,
           329.2620918750763,
-          180.35468783378602
+          180.35468783378602,
+          298.56344035466515
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -39709,6 +39803,7 @@ window.BENCHMARK_DATA = {
           1424,
           1424,
           1424,
+          1088,
           1088,
           1088,
           1088,
@@ -42293,6 +42388,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 12:50:39 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (#1276)"
+      },
+      {
+        "sha": "1ef32f11b38ea8bbb0f96a9048d5406f6f4c54be",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
+        "message": "perf: keep generator pipeline stages on reference types (#1288)"
       }
     ],
     "labels": [
@@ -42714,7 +42815,8 @@ window.BENCHMARK_DATA = {
       "e7a7ca6b",
       "7aa48e27",
       "06de17f3",
-      "d89448ad"
+      "d89448ad",
+      "1ef32f11"
     ],
     "datasets": [
       {
@@ -43139,7 +43241,8 @@ window.BENCHMARK_DATA = {
           252.27464068730671,
           286.7166472434998,
           431.3920855181558,
-          265.93193101882935
+          265.93193101882935,
+          406.1295450846354
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -43468,6 +43571,7 @@ window.BENCHMARK_DATA = {
           1096,
           1096,
           1096,
+          1104,
           1104,
           1104,
           1104,
@@ -44002,7 +44106,8 @@ window.BENCHMARK_DATA = {
           4000.8108193533762,
           4906.453231811523,
           6353.505031585693,
-          4015.5341802743765
+          4015.5341802743765,
+          7057.08251789638
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -44363,6 +44468,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10824,
+          10536,
           10536,
           10536,
           10536,
@@ -44865,7 +44971,8 @@ window.BENCHMARK_DATA = {
           4970.668239339193,
           6296.809456961496,
           8364.560898917061,
-          4939.2277415348935
+          4939.2277415348935,
+          9529.081577845982
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -45295,7 +45402,8 @@ window.BENCHMARK_DATA = {
           12840,
           12840,
           12840,
-          12840
+          12840,
+          12841
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -45728,7 +45836,8 @@ window.BENCHMARK_DATA = {
           4992.900173187256,
           5704.785540654109,
           7562.5692383902415,
-          5025.911465571477
+          5025.911465571477,
+          9293.482623291016
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -46158,6 +46267,7 @@ window.BENCHMARK_DATA = {
           15754,
           15754,
           15748,
+          15754,
           15754
         ],
         "borderColor": "#4A6FA5",
@@ -46591,7 +46701,8 @@ window.BENCHMARK_DATA = {
           283.73217087525586,
           306.5256335054125,
           444.7859093592717,
-          298.24271174839566
+          298.24271174839566,
+          422.07068087259927
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -46881,6 +46992,7 @@ window.BENCHMARK_DATA = {
           1088,
           1088,
           1088,
+          1168,
           1168,
           1168,
           1168,
@@ -47454,7 +47566,8 @@ window.BENCHMARK_DATA = {
           876.6443515777588,
           884.6406239191691,
           1392.0701836177282,
-          874.7055061976115
+          874.7055061976115,
+          1260.1969195774623
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -47828,6 +47941,7 @@ window.BENCHMARK_DATA = {
           3288,
           3288,
           3288,
+          2952,
           2952,
           2952,
           2952,
@@ -50412,6 +50526,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 12:50:39 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (#1276)"
+      },
+      {
+        "sha": "1ef32f11b38ea8bbb0f96a9048d5406f6f4c54be",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
+        "message": "perf: keep generator pipeline stages on reference types (#1288)"
       }
     ],
     "labels": [
@@ -50833,7 +50953,8 @@ window.BENCHMARK_DATA = {
       "e7a7ca6b",
       "7aa48e27",
       "06de17f3",
-      "d89448ad"
+      "d89448ad",
+      "1ef32f11"
     ],
     "datasets": [
       {
@@ -51258,7 +51379,8 @@ window.BENCHMARK_DATA = {
           275.7158178647359,
           213.25189752578734,
           273.22913811757013,
-          275.05419629414877
+          275.05419629414877,
+          213.9806313832601
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -51682,6 +51804,7 @@ window.BENCHMARK_DATA = {
           928,
           928,
           976,
+          928,
           928,
           928,
           928,
@@ -52121,7 +52244,8 @@ window.BENCHMARK_DATA = {
           11366.210876464844,
           7986.012904575893,
           7963.158412388393,
-          11310.144287109375
+          11310.144287109375,
+          7714.475
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -52551,6 +52675,7 @@ window.BENCHMARK_DATA = {
           10569,
           10569,
           10457,
+          10569,
           10569
         ],
         "borderColor": "#A052B0",
@@ -52984,7 +53109,8 @@ window.BENCHMARK_DATA = {
           8380.834318033854,
           5763.0347615559895,
           5658.370286051432,
-          7859.2910298665365
+          7859.2910298665365,
+          5479.2851287841795
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -53358,6 +53484,7 @@ window.BENCHMARK_DATA = {
           11664,
           11664,
           11664,
+          11688,
           11688,
           11688,
           11688,
@@ -53847,7 +53974,8 @@ window.BENCHMARK_DATA = {
           8296.481729125977,
           5854.167590005057,
           5797.453206888835,
-          8103.82748819987
+          8103.82748819987,
+          5592.258389790853
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -54273,6 +54401,7 @@ window.BENCHMARK_DATA = {
           11191,
           11191,
           11191,
+          11196,
           11196,
           11196,
           11196,
@@ -54710,7 +54839,8 @@ window.BENCHMARK_DATA = {
           175.53637221881323,
           142.2584221680959,
           146.6542189972741,
-          172.87787103652954
+          172.87787103652954,
+          142.12887674967448
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -54876,6 +55006,7 @@ window.BENCHMARK_DATA = {
           616,
           616,
           616,
+          672,
           672,
           672,
           672,
@@ -55573,7 +55704,8 @@ window.BENCHMARK_DATA = {
           281.4811719258626,
           242.02417742411296,
           229.6863200823466,
-          272.29016335805255
+          272.29016335805255,
+          228.87823122342428
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -55947,6 +56079,7 @@ window.BENCHMARK_DATA = {
           1464,
           1464,
           1464,
+          1096,
           1096,
           1096,
           1096,
@@ -58531,6 +58664,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 12:50:39 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (#1276)"
+      },
+      {
+        "sha": "1ef32f11b38ea8bbb0f96a9048d5406f6f4c54be",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
+        "message": "perf: keep generator pipeline stages on reference types (#1288)"
       }
     ],
     "labels": [
@@ -58952,7 +59091,8 @@ window.BENCHMARK_DATA = {
       "e7a7ca6b",
       "7aa48e27",
       "06de17f3",
-      "d89448ad"
+      "d89448ad",
+      "1ef32f11"
     ],
     "datasets": [
       {
@@ -59377,7 +59517,8 @@ window.BENCHMARK_DATA = {
           666.3397994995117,
           548.2537081582205,
           564.8779366175334,
-          675.4181385040283
+          675.4181385040283,
+          537.4058582305909
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -59801,6 +59942,7 @@ window.BENCHMARK_DATA = {
           1792,
           1792,
           1840,
+          1792,
           1792,
           1792,
           1792,
@@ -60240,7 +60382,8 @@ window.BENCHMARK_DATA = {
           18042.694727579754,
           12996.106845092774,
           12907.759173583985,
-          18214.34896036784
+          18214.34896036784,
+          12835.811698913574
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -60670,6 +60813,7 @@ window.BENCHMARK_DATA = {
           18505,
           18505,
           17385,
+          18505,
           18505
         ],
         "borderColor": "#A052B0",
@@ -61103,7 +61247,8 @@ window.BENCHMARK_DATA = {
           18220.705036417643,
           13346.94621863732,
           13283.852255014273,
-          17794.06459917341
+          17794.06459917341,
+          13206.035875447591
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -61529,6 +61674,7 @@ window.BENCHMARK_DATA = {
           21552,
           21552,
           21552,
+          21553,
           21553,
           21553,
           21553,
@@ -61966,7 +62112,8 @@ window.BENCHMARK_DATA = {
           20342.115689958846,
           13800.34097290039,
           14085.820569719586,
-          19418.295669555664
+          19418.295669555664,
+          14046.548922729493
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -62392,6 +62539,7 @@ window.BENCHMARK_DATA = {
           30780,
           30780,
           30780,
+          30785,
           30785,
           30785,
           30785,
@@ -62829,7 +62977,8 @@ window.BENCHMARK_DATA = {
           337.80270484288536,
           265.2336537996928,
           264.1951702435811,
-          324.3287727038066
+          324.3287727038066,
+          265.2518505414327
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -62995,6 +63144,7 @@ window.BENCHMARK_DATA = {
           904,
           904,
           904,
+          960,
           960,
           960,
           960,
@@ -63692,7 +63842,8 @@ window.BENCHMARK_DATA = {
           1359.4967880249023,
           1113.1711339216965,
           1100.828736965473,
-          1307.0103215437668
+          1307.0103215437668,
+          1091.0327672322592
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -64066,6 +64217,7 @@ window.BENCHMARK_DATA = {
           3600,
           3600,
           3600,
+          3280,
           3280,
           3280,
           3280,
@@ -66650,6 +66802,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 12:50:39 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (#1276)"
+      },
+      {
+        "sha": "1ef32f11b38ea8bbb0f96a9048d5406f6f4c54be",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
+        "message": "perf: keep generator pipeline stages on reference types (#1288)"
       }
     ],
     "labels": [
@@ -67071,7 +67229,8 @@ window.BENCHMARK_DATA = {
       "e7a7ca6b",
       "7aa48e27",
       "06de17f3",
-      "d89448ad"
+      "d89448ad",
+      "1ef32f11"
     ],
     "datasets": [
       {
@@ -67496,7 +67655,8 @@ window.BENCHMARK_DATA = {
           14.650418847799301,
           11.185939238468807,
           10.039473098057966,
-          13.804730641345182
+          13.804730641345182,
+          20.71492055853208
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -67726,6 +67886,7 @@ window.BENCHMARK_DATA = {
           160,
           160,
           160,
+          136,
           136,
           136,
           136,
@@ -68359,7 +68520,8 @@ window.BENCHMARK_DATA = {
           83.584428693567,
           63.47923826254331,
           62.617418162027995,
-          79.54980023090656
+          79.54980023090656,
+          108.2914938767751
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -68525,6 +68687,7 @@ window.BENCHMARK_DATA = {
           576,
           576,
           576,
+          504,
           504,
           504,
           504,
@@ -69222,7 +69385,8 @@ window.BENCHMARK_DATA = {
           23.57616545458635,
           19.367163433631262,
           17.653985785586492,
-          22.636787098646163
+          22.636787098646163,
+          32.8964080731074
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -69356,6 +69520,7 @@ window.BENCHMARK_DATA = {
           200,
           200,
           200,
+          216,
           216,
           216,
           216,
@@ -70085,7 +70250,8 @@ window.BENCHMARK_DATA = {
           1079.6601687211257,
           856.794785295214,
           788.0564912160238,
-          989.3094290324619
+          989.3094290324619,
+          1388.671994781494
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -70246,6 +70412,7 @@ window.BENCHMARK_DATA = {
           2096,
           2096,
           2096,
+          2088,
           2088,
           2088,
           2088,
@@ -70948,7 +71115,8 @@ window.BENCHMARK_DATA = {
           1621.3707630974907,
           1193.1658208847045,
           1068.9359227498373,
-          1329.8582002094813
+          1329.8582002094813,
+          2108.9271013895673
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -71109,6 +71277,7 @@ window.BENCHMARK_DATA = {
           5048,
           5048,
           5048,
+          5032,
           5032,
           5032,
           5032,
@@ -71811,7 +71980,8 @@ window.BENCHMARK_DATA = {
           1341.2525792439778,
           901.3548590796335,
           947.1138618469238,
-          1153.9526991162982
+          1153.9526991162982,
+          1797.050789642334
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -72237,6 +72407,7 @@ window.BENCHMARK_DATA = {
           2764,
           2764,
           2751,
+          2755,
           2755,
           2755,
           2755,
@@ -73671,6 +73842,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 12:50:39 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (#1276)"
+      },
+      {
+        "sha": "1ef32f11b38ea8bbb0f96a9048d5406f6f4c54be",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
+        "message": "perf: keep generator pipeline stages on reference types (#1288)"
       }
     ],
     "labels": [
@@ -73909,7 +74086,8 @@ window.BENCHMARK_DATA = {
       "e7a7ca6b",
       "7aa48e27",
       "06de17f3",
-      "d89448ad"
+      "d89448ad",
+      "1ef32f11"
     ],
     "datasets": [
       {
@@ -74151,7 +74329,8 @@ window.BENCHMARK_DATA = {
           1629.490503692627,
           1689.6989359174456,
           2531.6998636881513,
-          1749.6871341705323
+          1749.6871341705323,
+          1984.6444323403496
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -74297,6 +74476,7 @@ window.BENCHMARK_DATA = {
           5264,
           5264,
           5264,
+          5296,
           5296,
           5296,
           5296,
@@ -74648,7 +74828,8 @@ window.BENCHMARK_DATA = {
           1951.208578236898,
           1915.5322525024415,
           2469.7417727152506,
-          2043.1610698699951
+          2043.1610698699951,
+          2256.1967631748744
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -74895,7 +75076,8 @@ window.BENCHMARK_DATA = {
           7384,
           7384,
           7385,
-          7384
+          7384,
+          7385
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -75145,7 +75327,8 @@ window.BENCHMARK_DATA = {
           3365.1498222351074,
           3210.659176127116,
           4364.327674865723,
-          3365.194088236491
+          3365.194088236491,
+          3582.6242825826007
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -75336,6 +75519,7 @@ window.BENCHMARK_DATA = {
           10920,
           10920,
           10920,
+          9864,
           9864,
           9864,
           9864,
@@ -75642,7 +75826,8 @@ window.BENCHMARK_DATA = {
           623802.050390625,
           682964.1938802083,
           1068732.1188802083,
-          658927.8904296875
+          658927.8904296875,
+          796806.453125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -75889,7 +76074,8 @@ window.BENCHMARK_DATA = {
           92716,
           92417,
           92477,
-          92010
+          92010,
+          92562
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -76139,7 +76325,8 @@ window.BENCHMARK_DATA = {
           237041.59270833334,
           231214.71955217634,
           305845.859375,
-          241679.58655598958
+          241679.58655598958,
+          270114.1152669271
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -76386,7 +76573,8 @@ window.BENCHMARK_DATA = {
           54971,
           54356,
           54382,
-          54356
+          54356,
+          54382
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -76636,7 +76824,8 @@ window.BENCHMARK_DATA = {
           273702.9182128906,
           273598.4198091947,
           346722.2465169271,
-          275093.25946514425
+          275093.25946514425,
+          314474.15673828125
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -76883,7 +77072,8 @@ window.BENCHMARK_DATA = {
           65508,
           65389,
           65631,
-          65508
+          65508,
+          65631
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -78199,6 +78389,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 12:50:39 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (#1276)"
+      },
+      {
+        "sha": "1ef32f11b38ea8bbb0f96a9048d5406f6f4c54be",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
+        "message": "perf: keep generator pipeline stages on reference types (#1288)"
       }
     ],
     "labels": [
@@ -78418,7 +78614,8 @@ window.BENCHMARK_DATA = {
       "e7a7ca6b",
       "7aa48e27",
       "06de17f3",
-      "d89448ad"
+      "d89448ad",
+      "1ef32f11"
     ],
     "datasets": [
       {
@@ -78641,7 +78838,8 @@ window.BENCHMARK_DATA = {
           17044.512361798967,
           19954.728452410018,
           28825.143768310547,
-          17267.10980660575
+          17267.10980660575,
+          27893.649772135417
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -78768,6 +78966,7 @@ window.BENCHMARK_DATA = {
           56536,
           56536,
           56536,
+          56544,
           56544,
           56544,
           56544,
@@ -79100,7 +79299,8 @@ window.BENCHMARK_DATA = {
           14194.793517049153,
           18134.802055358887,
           23992.475207519532,
-          14400.430564880371
+          14400.430564880371,
+          23932.208876546225
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -79188,6 +79388,7 @@ window.BENCHMARK_DATA = {
           40688,
           40688,
           40688,
+          40768,
           40768,
           40768,
           40768,
@@ -79559,7 +79760,8 @@ window.BENCHMARK_DATA = {
           65321.2766019381,
           65223.12887573242,
           105419.71080525716,
-          64894.972298758374
+          64894.972298758374,
+          87339.12051595052
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -79786,6 +79988,7 @@ window.BENCHMARK_DATA = {
           158240,
           158241,
           158240,
+          158241,
           158241,
           158241
         ],
@@ -80018,7 +80221,8 @@ window.BENCHMARK_DATA = {
           117295.3635172526,
           146449.40309244793,
           200240.00270298548,
-          119820.24314662388
+          119820.24314662388,
+          207293.84575195314
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -80246,7 +80450,8 @@ window.BENCHMARK_DATA = {
           423563,
           423564,
           423539,
-          423563
+          423563,
+          423564
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -80477,7 +80682,8 @@ window.BENCHMARK_DATA = {
           135329.598042806,
           219801.18740234376,
           250537.68481445312,
-          155044.9886997768
+          155044.9886997768,
+          307883.80995396205
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -80705,7 +80911,8 @@ window.BENCHMARK_DATA = {
           378536,
           378535,
           378516,
-          378534
+          378534,
+          378537
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -80936,7 +81143,8 @@ window.BENCHMARK_DATA = {
           235685.69217623197,
           294846.60801478795,
           392794.0463491586,
-          219077.12939453125
+          219077.12939453125,
+          432635.16545758926
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -81164,7 +81372,8 @@ window.BENCHMARK_DATA = {
           943741,
           943722,
           943883,
-          943740
+          943740,
+          943763
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -82480,6 +82689,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 12:50:39 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (#1276)"
+      },
+      {
+        "sha": "1ef32f11b38ea8bbb0f96a9048d5406f6f4c54be",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
+        "message": "perf: keep generator pipeline stages on reference types (#1288)"
       }
     ],
     "labels": [
@@ -82699,7 +82914,8 @@ window.BENCHMARK_DATA = {
       "e7a7ca6b",
       "7aa48e27",
       "06de17f3",
-      "d89448ad"
+      "d89448ad",
+      "1ef32f11"
     ],
     "datasets": [
       {
@@ -82922,7 +83138,8 @@ window.BENCHMARK_DATA = {
           45176.425113932295,
           36405.32779541016,
           37095.96517944336,
-          42933.21310628255
+          42933.21310628255,
+          36371.74252319336
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -83144,6 +83361,7 @@ window.BENCHMARK_DATA = {
           96832,
           96832,
           96880,
+          96832,
           96832,
           96832,
           96832,
@@ -83381,7 +83599,8 @@ window.BENCHMARK_DATA = {
           17546.737068684895,
           13456.380081176758,
           13703.582593645368,
-          16771.025597708565
+          16771.025597708565,
+          13423.705082702636
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -83605,6 +83824,7 @@ window.BENCHMARK_DATA = {
           32640,
           32640,
           32640,
+          32641,
           32641,
           32641,
           32641,
@@ -83840,7 +84060,8 @@ window.BENCHMARK_DATA = {
           110615.0972249349,
           81175.68377278646,
           82021.39118840144,
-          105876.5495279948
+          105876.5495279948,
+          79256.16901855469
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -84054,6 +84275,7 @@ window.BENCHMARK_DATA = {
           190017,
           190017,
           190016,
+          190017,
           190017,
           190017,
           190017,
@@ -84299,7 +84521,8 @@ window.BENCHMARK_DATA = {
           690173.069921875,
           551090.8090494792,
           495714.49260602676,
-          708461.1950520833
+          708461.1950520833,
+          533213.0974469866
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -84527,6 +84750,7 @@ window.BENCHMARK_DATA = {
           836541,
           836540,
           724507,
+          836541,
           836541
         ],
         "borderColor": "#A052B0",
@@ -84758,7 +84982,8 @@ window.BENCHMARK_DATA = {
           1063221.1345052083,
           837169.721875,
           829774.0122821515,
-          1105563.0135416666
+          1105563.0135416666,
+          810430.9427083334
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -84986,7 +85211,8 @@ window.BENCHMARK_DATA = {
           1139728,
           1139726,
           1139725,
-          1139728
+          1139728,
+          1139726
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -85217,7 +85443,8 @@ window.BENCHMARK_DATA = {
           1374425.4638020834,
           1033219.3971354166,
           1005111.6772135417,
-          1295909.787109375
+          1295909.787109375,
+          930271.6513671875
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -85445,7 +85672,8 @@ window.BENCHMARK_DATA = {
           2194290,
           2194291,
           2194290,
-          2194291
+          2194291,
+          2194325
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -86761,6 +86989,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 12:50:39 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (#1276)"
+      },
+      {
+        "sha": "1ef32f11b38ea8bbb0f96a9048d5406f6f4c54be",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
+        "message": "perf: keep generator pipeline stages on reference types (#1288)"
       }
     ],
     "labels": [
@@ -86980,7 +87214,8 @@ window.BENCHMARK_DATA = {
       "e7a7ca6b",
       "7aa48e27",
       "06de17f3",
-      "d89448ad"
+      "d89448ad",
+      "1ef32f11"
     ],
     "datasets": [
       {
@@ -87203,7 +87438,8 @@ window.BENCHMARK_DATA = {
           80781.03417029747,
           68272.71404559795,
           78703.55754394531,
-          65217.23974609375
+          65217.23974609375,
+          111694.19042029747
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -87427,6 +87663,7 @@ window.BENCHMARK_DATA = {
           105745,
           105745,
           105749,
+          105745,
           105745,
           105745,
           105745,
@@ -87662,7 +87899,8 @@ window.BENCHMARK_DATA = {
           51838.390337262834,
           46857.176049804686,
           50850.03223964146,
-          30379.983112880163
+          30379.983112880163,
+          56477.82604980469
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -87890,7 +88128,8 @@ window.BENCHMARK_DATA = {
           121101,
           121101,
           121101,
-          121101
+          121101,
+          121097
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -88121,7 +88360,8 @@ window.BENCHMARK_DATA = {
           1405972.2509114584,
           1140795.6167689732,
           1413838.4461495536,
-          637605.6864536831
+          637605.6864536831,
+          1129334.23203125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -88349,7 +88589,8 @@ window.BENCHMARK_DATA = {
           1048406,
           1048326,
           1048326,
-          1048475
+          1048475,
+          936191
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -88580,7 +88821,8 @@ window.BENCHMARK_DATA = {
           1949502.220982143,
           1457706.849609375,
           1824272.1435546875,
-          870432.8910757211
+          870432.8910757211,
+          1632085.0452223558
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -88808,7 +89050,8 @@ window.BENCHMARK_DATA = {
           1515927,
           1515916,
           1515860,
-          1515912
+          1515912,
+          1515721
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -89039,7 +89282,8 @@ window.BENCHMARK_DATA = {
           1783072.3817708334,
           1260125.4329427083,
           1649130.7751302083,
-          749374.668001302
+          749374.668001302,
+          1405336.2892127405
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -89267,7 +89511,8 @@ window.BENCHMARK_DATA = {
           2221384,
           2221424,
           2221384,
-          2221395
+          2221395,
+          2221357
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -89496,7 +89741,8 @@ window.BENCHMARK_DATA = {
           195662.63551432293,
           141126.84318659856,
           178586.2931315104,
-          109844.40563092913
+          109844.40563092913,
+          187998.45569661458
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -89722,7 +89968,8 @@ window.BENCHMARK_DATA = {
           265345,
           265345,
           265345,
-          265344
+          265344,
+          265345
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -90990,6 +91237,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 12:50:39 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (#1276)"
+      },
+      {
+        "sha": "1ef32f11b38ea8bbb0f96a9048d5406f6f4c54be",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
+        "message": "perf: keep generator pipeline stages on reference types (#1288)"
       }
     ],
     "labels": [
@@ -91201,7 +91454,8 @@ window.BENCHMARK_DATA = {
       "e7a7ca6b",
       "7aa48e27",
       "06de17f3",
-      "d89448ad"
+      "d89448ad",
+      "1ef32f11"
     ],
     "datasets": [
       {
@@ -91416,7 +91670,8 @@ window.BENCHMARK_DATA = {
           347.83245560328163,
           280.6355622609456,
           521.381196085612,
-          511.70802300316944
+          511.70802300316944,
+          593.7043986002604
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -91535,6 +91790,7 @@ window.BENCHMARK_DATA = {
           1544,
           1544,
           1560,
+          1568,
           1568,
           1568,
           1568,
@@ -91859,7 +92115,8 @@ window.BENCHMARK_DATA = {
           222.33723534856523,
           184.67053848902384,
           286.45796518325807,
-          303.72535001314606
+          303.72535001314606,
+          329.30953833262123
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -91871,6 +92128,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1088,
           1088,
           1088,
           1088,
@@ -92302,7 +92560,8 @@ window.BENCHMARK_DATA = {
           303.1158704076494,
           253.6742808818817,
           392.72373183568317,
-          417.38915157318115
+          417.38915157318115,
+          492.6271997179304
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -92466,6 +92725,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1392,
           1392,
           1392,
           1392,
@@ -92745,7 +93005,8 @@ window.BENCHMARK_DATA = {
           36322.59393717448,
           15086.291078839984,
           73157.6474609375,
-          22685.937740071615
+          22685.937740071615,
+          51209.46512545072
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -92965,7 +93226,8 @@ window.BENCHMARK_DATA = {
           10029,
           10032,
           10030,
-          10133
+          10133,
+          10031
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -93188,7 +93450,8 @@ window.BENCHMARK_DATA = {
           5608.998184204102,
           3829.502581787109,
           7542.981852722168,
-          6588.427018846784
+          6588.427018846784,
+          7727.135518755232
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -93395,6 +93658,7 @@ window.BENCHMARK_DATA = {
           10248,
           10248,
           10416,
+          10248,
           10248,
           10248,
           10248,
@@ -93631,7 +93895,8 @@ window.BENCHMARK_DATA = {
           5120.461387125651,
           3790.022953796387,
           7851.587916782924,
-          5748.083708699544
+          5748.083708699544,
+          7864.954478963216
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -93851,7 +94116,8 @@ window.BENCHMARK_DATA = {
           11854,
           11853,
           11854,
-          11848
+          11848,
+          11863
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -95119,6 +95385,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 12:50:39 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (#1276)"
+      },
+      {
+        "sha": "1ef32f11b38ea8bbb0f96a9048d5406f6f4c54be",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
+        "message": "perf: keep generator pipeline stages on reference types (#1288)"
       }
     ],
     "labels": [
@@ -95330,7 +95602,8 @@ window.BENCHMARK_DATA = {
       "e7a7ca6b",
       "7aa48e27",
       "06de17f3",
-      "d89448ad"
+      "d89448ad",
+      "1ef32f11"
     ],
     "datasets": [
       {
@@ -95545,7 +95818,8 @@ window.BENCHMARK_DATA = {
           1246.0220537821451,
           1070.117530186971,
           1623.0609807332357,
-          1740.3097295761108
+          1740.3097295761108,
+          1981.5515594482422
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -95664,6 +95938,7 @@ window.BENCHMARK_DATA = {
           4016,
           4016,
           4032,
+          4040,
           4040,
           4040,
           4040,
@@ -95988,7 +96263,8 @@ window.BENCHMARK_DATA = {
           823.449584643046,
           639.6785925351656,
           1013.6680745442708,
-          1069.4387738364082
+          1069.4387738364082,
+          1214.1863570894513
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -96000,6 +96276,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2960,
           2960,
           2960,
           2960,
@@ -96431,7 +96708,8 @@ window.BENCHMARK_DATA = {
           2486.053066253662,
           2117.212365286691,
           3312.964371999105,
-          3485.415360514323
+          3485.415360514323,
+          3982.2151555379232
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -96595,6 +96873,7 @@ window.BENCHMARK_DATA = {
           8600,
           8600,
           8600,
+          8328,
           8328,
           8328,
           8328,
@@ -96874,7 +97153,8 @@ window.BENCHMARK_DATA = {
           47575.87495640346,
           22712.536134847007,
           88590.48379720052,
-          38473.97491455078
+          38473.97491455078,
+          64327.00240071615
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -97094,7 +97374,8 @@ window.BENCHMARK_DATA = {
           25114,
           25114,
           25114,
-          25220
+          25220,
+          25113
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -97317,7 +97598,8 @@ window.BENCHMARK_DATA = {
           17963.67941538493,
           13464.030416635367,
           23160.16958618164,
-          18470.508341471355
+          18470.508341471355,
+          23392.355640956335
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -97537,7 +97819,8 @@ window.BENCHMARK_DATA = {
           25497,
           23481,
           23481,
-          23480
+          23480,
+          23481
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -97760,7 +98043,8 @@ window.BENCHMARK_DATA = {
           20088.843271891277,
           17596.68107386998,
           29399.24833170573,
-          24248.572331355168
+          24248.572331355168,
+          30994.96778564453
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -97980,7 +98264,8 @@ window.BENCHMARK_DATA = {
           55216,
           55216,
           55216,
-          55213
+          55213,
+          55219
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -99248,6 +99533,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 12:50:39 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (#1276)"
+      },
+      {
+        "sha": "1ef32f11b38ea8bbb0f96a9048d5406f6f4c54be",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
+        "message": "perf: keep generator pipeline stages on reference types (#1288)"
       }
     ],
     "labels": [
@@ -99459,7 +99750,8 @@ window.BENCHMARK_DATA = {
       "e7a7ca6b",
       "7aa48e27",
       "06de17f3",
-      "d89448ad"
+      "d89448ad",
+      "1ef32f11"
     ],
     "datasets": [
       {
@@ -99674,7 +99966,8 @@ window.BENCHMARK_DATA = {
           97568.51051432292,
           92791.63239746094,
           128218.85115559895,
-          147834.30563151042
+          147834.30563151042,
+          163577.9231282552
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -99873,6 +100166,7 @@ window.BENCHMARK_DATA = {
           273320,
           273321,
           273320,
+          273321,
           273321,
           273321,
           273321,
@@ -100117,7 +100411,8 @@ window.BENCHMARK_DATA = {
           67946.5300048828,
           56173.57100736178,
           85125.04235839844,
-          93718.3180094401
+          93718.3180094401,
+          100879.19391276041
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -100337,7 +100632,8 @@ window.BENCHMARK_DATA = {
           208883,
           208883,
           208883,
-          208881
+          208881,
+          208882
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -100560,7 +100856,8 @@ window.BENCHMARK_DATA = {
           231093.59453473773,
           200939.7543422154,
           315013.88619791664,
-          322318.67584635416
+          322318.67584635416,
+          355293.4598632812
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -100779,6 +101076,7 @@ window.BENCHMARK_DATA = {
           637530,
           637529,
           637529,
+          637530,
           637530,
           637530
         ],
@@ -101003,7 +101301,8 @@ window.BENCHMARK_DATA = {
           1146311.1940755208,
           806477.8592447917,
           1515617.2740384615,
-          1141256.6232421875
+          1141256.6232421875,
+          1641312.6059895833
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -101223,7 +101522,8 @@ window.BENCHMARK_DATA = {
           1692680,
           1692674,
           1692677,
-          1692678
+          1692678,
+          1692633
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -101446,7 +101746,8 @@ window.BENCHMARK_DATA = {
           1385687.4008463542,
           906287.7469308035,
           1707403.196484375,
-          1258781.7377604167
+          1258781.7377604167,
+          1726287.3828125
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -101666,7 +101967,8 @@ window.BENCHMARK_DATA = {
           1692725,
           1468908,
           1468916,
-          1468807
+          1468807,
+          1468879
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -101889,7 +102191,8 @@ window.BENCHMARK_DATA = {
           2167432.848046875,
           1585845.6838541667,
           3142043.5513020833,
-          2634328.01796875
+          2634328.01796875,
+          3758756.880989583
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -102109,7 +102412,8 @@ window.BENCHMARK_DATA = {
           4803387,
           4803371,
           4803387,
-          4803190
+          4803190,
+          4803303
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -103173,6 +103477,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 12:50:39 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (#1276)"
+      },
+      {
+        "sha": "1ef32f11b38ea8bbb0f96a9048d5406f6f4c54be",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
+        "message": "perf: keep generator pipeline stages on reference types (#1288)"
       }
     ],
     "labels": [
@@ -103350,7 +103660,8 @@ window.BENCHMARK_DATA = {
       "e7a7ca6b",
       "7aa48e27",
       "06de17f3",
-      "d89448ad"
+      "d89448ad",
+      "1ef32f11"
     ],
     "datasets": [
       {
@@ -103531,7 +103842,8 @@ window.BENCHMARK_DATA = {
           213.94667072296141,
           364.5599000453949,
           262.714227326711,
-          311.44697694778444
+          311.44697694778444,
+          272.1574652671814
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -103616,6 +103928,7 @@ window.BENCHMARK_DATA = {
           1024,
           1024,
           1024,
+          1032,
           1032,
           1032,
           1032,
@@ -103906,7 +104219,8 @@ window.BENCHMARK_DATA = {
           303.48094771703086,
           451.14591315587364,
           347.9565013249715,
-          419.7263999303182
+          419.7263999303182,
+          374.4343916819646
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -103918,6 +104232,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1616,
           1616,
           1616,
           1616,
@@ -104281,7 +104596,8 @@ window.BENCHMARK_DATA = {
           426.3117313067118,
           657.2700916699001,
           479.82170988718667,
-          552.74864421572
+          552.74864421572,
+          490.7468718210856
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -104411,6 +104727,7 @@ window.BENCHMARK_DATA = {
           2632,
           2632,
           2632,
+          1896,
           1896,
           1896,
           1896,
@@ -104656,7 +104973,8 @@ window.BENCHMARK_DATA = {
           51561.35452473958,
           209543.14952674278,
           60057.002189127605,
-          61142.87376051683
+          61142.87376051683,
+          105681.64468149039
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -104842,7 +105160,8 @@ window.BENCHMARK_DATA = {
           23318,
           23302,
           23306,
-          23307
+          23307,
+          23302
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -105031,7 +105350,8 @@ window.BENCHMARK_DATA = {
           8989.118743896484,
           16405.064915248327,
           10280.092695871988,
-          10787.557303795447
+          10787.557303795447,
+          11373.547103881836
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -105217,7 +105537,8 @@ window.BENCHMARK_DATA = {
           19553,
           19554,
           19850,
-          19738
+          19738,
+          19553
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -105406,7 +105727,8 @@ window.BENCHMARK_DATA = {
           6147.767924245199,
           11905.955153401692,
           6588.149052429199,
-          7064.083303833007
+          7064.083303833007,
+          8296.822708129883
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -105592,7 +105914,8 @@ window.BENCHMARK_DATA = {
           14332,
           14557,
           14325,
-          14325
+          14325,
+          14332
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -106656,6 +106979,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 12:50:39 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (#1276)"
+      },
+      {
+        "sha": "1ef32f11b38ea8bbb0f96a9048d5406f6f4c54be",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
+        "message": "perf: keep generator pipeline stages on reference types (#1288)"
       }
     ],
     "labels": [
@@ -106833,7 +107162,8 @@ window.BENCHMARK_DATA = {
       "e7a7ca6b",
       "7aa48e27",
       "06de17f3",
-      "d89448ad"
+      "d89448ad",
+      "1ef32f11"
     ],
     "datasets": [
       {
@@ -107014,7 +107344,8 @@ window.BENCHMARK_DATA = {
           990.0391301472981,
           1605.2789677937826,
           1202.6676971435547,
-          1257.4167702538628
+          1257.4167702538628,
+          1258.4450730641684
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -107099,6 +107430,7 @@ window.BENCHMARK_DATA = {
           3040,
           3040,
           3040,
+          3048,
           3048,
           3048,
           3048,
@@ -107389,7 +107721,8 @@ window.BENCHMARK_DATA = {
           959.9497682026455,
           1467.8113133748373,
           1197.9393692016602,
-          1268.242839540754
+          1268.242839540754,
+          1187.2295656204224
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -107401,6 +107734,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          3488,
           3488,
           3488,
           3488,
@@ -107764,7 +108098,8 @@ window.BENCHMARK_DATA = {
           2977.283901723226,
           4495.372175089518,
           3146.931204732259,
-          3344.2857507978165
+          3344.2857507978165,
+          3472.3424201378457
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -107894,6 +108229,7 @@ window.BENCHMARK_DATA = {
           9440,
           9440,
           9440,
+          8528,
           8528,
           8528,
           8528,
@@ -108139,7 +108475,8 @@ window.BENCHMARK_DATA = {
           69740.71819661459,
           251921.30196940104,
           88699.88116048177,
-          91525.03142903646
+          91525.03142903646,
+          139899.9722330729
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -108325,7 +108662,8 @@ window.BENCHMARK_DATA = {
           41152,
           41155,
           41139,
-          41143
+          41143,
+          41152
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -108514,7 +108852,8 @@ window.BENCHMARK_DATA = {
           14978.753563435872,
           29530.221028645832,
           18672.96694946289,
-          18918.58982195173
+          18918.58982195173,
+          20206.62977701823
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -108700,7 +109039,8 @@ window.BENCHMARK_DATA = {
           30101,
           30118,
           31432,
-          32322
+          32322,
+          30101
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -108889,7 +109229,8 @@ window.BENCHMARK_DATA = {
           25221.99869995117,
           44440.479357038224,
           26853.06244913737,
-          28545.74460042318
+          28545.74460042318,
+          32636.076920572916
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -109075,7 +109416,8 @@ window.BENCHMARK_DATA = {
           60496,
           60719,
           60493,
-          60493
+          60493,
+          60495
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -110139,6 +110481,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 12:50:39 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (#1276)"
+      },
+      {
+        "sha": "1ef32f11b38ea8bbb0f96a9048d5406f6f4c54be",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
+        "message": "perf: keep generator pipeline stages on reference types (#1288)"
       }
     ],
     "labels": [
@@ -110316,7 +110664,8 @@ window.BENCHMARK_DATA = {
       "e7a7ca6b",
       "7aa48e27",
       "06de17f3",
-      "d89448ad"
+      "d89448ad",
+      "1ef32f11"
     ],
     "datasets": [
       {
@@ -110497,7 +110846,8 @@ window.BENCHMARK_DATA = {
           90096.24265834263,
           139330.34068080358,
           107367.6965657552,
-          109294.4905843099
+          109294.4905843099,
+          108719.41990309495
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -110675,6 +111025,7 @@ window.BENCHMARK_DATA = {
           224809,
           224809,
           224808,
+          224809,
           224809,
           224809,
           224809,
@@ -110872,7 +111223,8 @@ window.BENCHMARK_DATA = {
           79954.70445905413,
           114545.33494466146,
           94474.89698893229,
-          96256.074025472
+          96256.074025472,
+          89791.56334577288
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -111058,7 +111410,8 @@ window.BENCHMARK_DATA = {
           209409,
           209409,
           209409,
-          209409
+          209409,
+          209408
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -111247,7 +111600,8 @@ window.BENCHMARK_DATA = {
           253359.95849609375,
           392893.94123186386,
           282747.732421875,
-          288591.6764322917
+          288591.6764322917,
+          298213.92861703725
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -111428,6 +111782,7 @@ window.BENCHMARK_DATA = {
           569234,
           569234,
           569233,
+          569234,
           569234,
           569234,
           569234,
@@ -111622,7 +111977,8 @@ window.BENCHMARK_DATA = {
           2347234.755729167,
           4479458.46484375,
           2410362.5864583333,
-          2414380.5630208333
+          2414380.5630208333,
+          3121673.110546875
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -111808,7 +112164,8 @@ window.BENCHMARK_DATA = {
           1936396,
           1936429,
           1936120,
-          1936120
+          1936120,
+          1936409
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -111997,7 +112354,8 @@ window.BENCHMARK_DATA = {
           714181.3483072916,
           1196101.8549107143,
           839190.0126953125,
-          853911.0402994792
+          853911.0402994792,
+          930975.5447126116
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -112183,7 +112541,8 @@ window.BENCHMARK_DATA = {
           1119052,
           1119169,
           1229364,
-          1341165
+          1341165,
+          1119052
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -112372,7 +112731,8 @@ window.BENCHMARK_DATA = {
           2668547.7313058036,
           4069742.744010417,
           2705793.0794270835,
-          2980920.7799479165
+          2980920.7799479165,
+          3245542.7208533655
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -112558,7 +112918,8 @@ window.BENCHMARK_DATA = {
           5051808,
           5052111,
           5051646,
-          5051631
+          5051631,
+          5051806
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -113622,6 +113983,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 12:50:39 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (#1276)"
+      },
+      {
+        "sha": "1ef32f11b38ea8bbb0f96a9048d5406f6f4c54be",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
+        "message": "perf: keep generator pipeline stages on reference types (#1288)"
       }
     ],
     "labels": [
@@ -113799,7 +114166,8 @@ window.BENCHMARK_DATA = {
       "e7a7ca6b",
       "7aa48e27",
       "06de17f3",
-      "d89448ad"
+      "d89448ad",
+      "1ef32f11"
     ],
     "datasets": [
       {
@@ -113980,7 +114348,8 @@ window.BENCHMARK_DATA = {
           3810.236293029785,
           1993.6566825866698,
           1920.5035002572197,
-          3489.0962928771974
+          3489.0962928771974,
+          3434.8835060119627
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -114065,6 +114434,7 @@ window.BENCHMARK_DATA = {
           2288,
           2288,
           2288,
+          2296,
           2296,
           2296,
           2296,
@@ -114355,7 +114725,8 @@ window.BENCHMARK_DATA = {
           3184.5689332144602,
           1826.4782876968384,
           1779.9603242874146,
-          3105.8464778019834
+          3105.8464778019834,
+          3143.376463317871
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -114367,6 +114738,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2288,
           2288,
           2288,
           2288,
@@ -114730,7 +115102,8 @@ window.BENCHMARK_DATA = {
           3699.164044243949,
           2032.8714556012835,
           2012.5890508379255,
-          3488.3039333636943
+          3488.3039333636943,
+          3491.7328837076825
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -114860,6 +115233,7 @@ window.BENCHMARK_DATA = {
           2912,
           2912,
           2912,
+          2640,
           2640,
           2640,
           2640,
@@ -115105,7 +115479,8 @@ window.BENCHMARK_DATA = {
           13129.340440877279,
           7344.001352945964,
           7264.794952392578,
-          14814.037363324847
+          14814.037363324847,
+          14667.706376211983
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -115250,6 +115625,7 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11049,
+          11048,
           11048,
           11048,
           11048,
@@ -115480,7 +115856,8 @@ window.BENCHMARK_DATA = {
           11804.767689005534,
           6670.487081255232,
           6294.744470868792,
-          12970.438728919396
+          12970.438728919396,
+          13221.74696451823
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -115664,6 +116041,7 @@ window.BENCHMARK_DATA = {
           14632,
           14632,
           14632,
+          14633,
           14633,
           14633,
           14633
@@ -115855,7 +116233,8 @@ window.BENCHMARK_DATA = {
           12286.537199910481,
           6925.088728332519,
           7022.338956197103,
-          13522.120101928711
+          13522.120101928711,
+          13810.028450012207
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -116039,6 +116418,7 @@ window.BENCHMARK_DATA = {
           14614,
           14614,
           14614,
+          14620,
           14620,
           14620,
           14620
