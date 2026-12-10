@@ -2520,6 +2520,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
         "message": "perf: keep generator pipeline stages on reference types (#1288)"
+      },
+      {
+        "sha": "2e03b5253bf930ad62647c8b348f0e9838d6bb3b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:41 2026 \u002B0100",
+        "message": "perf: filter logging and memory cache invocations by name before binding (#1287)"
       }
     ],
     "labels": [
@@ -2942,7 +2948,8 @@ window.BENCHMARK_DATA = {
       "7aa48e27",
       "06de17f3",
       "d89448ad",
-      "1ef32f11"
+      "1ef32f11",
+      "2e03b525"
     ],
     "datasets": [
       {
@@ -3368,7 +3375,8 @@ window.BENCHMARK_DATA = {
           161.27090198653084,
           199.04403285980226,
           271.8413219792502,
-          174.85390378634136
+          174.85390378634136,
+          243.9911033630371
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3697,6 +3705,7 @@ window.BENCHMARK_DATA = {
           800,
           800,
           800,
+          808,
           808,
           808,
           808,
@@ -4233,7 +4242,8 @@ window.BENCHMARK_DATA = {
           28486.56570638021,
           63778.384057617186,
           39825.45988246373,
-          30775.968296595984
+          30775.968296595984,
+          65553.03717912946
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4660,6 +4670,7 @@ window.BENCHMARK_DATA = {
           9056,
           9056,
           9050,
+          9056,
           9056,
           9056,
           9056,
@@ -5098,7 +5109,8 @@ window.BENCHMARK_DATA = {
           3292.355864388602,
           4916.4430526733395,
           5017.929828937237,
-          3742.1363737923757
+          3742.1363737923757,
+          4687.064776493953
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5259,6 +5271,7 @@ window.BENCHMARK_DATA = {
           7896,
           7896,
           7896,
+          7864,
           7864,
           7864,
           7864,
@@ -5963,7 +5976,8 @@ window.BENCHMARK_DATA = {
           3256.1120200523965,
           4368.140435282389,
           4949.346202850342,
-          3646.601064300537
+          3646.601064300537,
+          4806.687889099121
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -6390,6 +6404,7 @@ window.BENCHMARK_DATA = {
           6930,
           6930,
           6919,
+          6930,
           6930,
           6930,
           6930,
@@ -6828,7 +6843,8 @@ window.BENCHMARK_DATA = {
           162.98934707274805,
           197.4274030648745,
           280.67883882522585,
-          165.83186081250508
+          165.83186081250508,
+          224.12283862431843
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -6994,6 +7010,7 @@ window.BENCHMARK_DATA = {
           736,
           736,
           736,
+          616,
           616,
           616,
           616,
@@ -7693,7 +7710,8 @@ window.BENCHMARK_DATA = {
           193.70679676532745,
           249.18903109005518,
           347.259641456604,
-          208.49740738868712
+          208.49740738868712,
+          285.48920239721025
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -8067,6 +8085,7 @@ window.BENCHMARK_DATA = {
           1352,
           1352,
           1352,
+          1064,
           1064,
           1064,
           1064,
@@ -10658,6 +10677,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
         "message": "perf: keep generator pipeline stages on reference types (#1288)"
+      },
+      {
+        "sha": "2e03b5253bf930ad62647c8b348f0e9838d6bb3b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:41 2026 \u002B0100",
+        "message": "perf: filter logging and memory cache invocations by name before binding (#1287)"
       }
     ],
     "labels": [
@@ -11080,7 +11105,8 @@ window.BENCHMARK_DATA = {
       "7aa48e27",
       "06de17f3",
       "d89448ad",
-      "1ef32f11"
+      "1ef32f11",
+      "2e03b525"
     ],
     "datasets": [
       {
@@ -11506,7 +11532,8 @@ window.BENCHMARK_DATA = {
           132.81831037203472,
           195.41377230790945,
           134.1772322825023,
-          159.87171506881714
+          159.87171506881714,
+          147.8925899664561
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -11835,6 +11862,7 @@ window.BENCHMARK_DATA = {
           712,
           712,
           712,
+          720,
           720,
           720,
           720,
@@ -12371,7 +12399,8 @@ window.BENCHMARK_DATA = {
           10762.179931640625,
           12968.65855189732,
           11276.044913155692,
-          15329.423319498697
+          15329.423319498697,
+          10067.254002162388
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -12795,6 +12824,7 @@ window.BENCHMARK_DATA = {
           12761,
           12761,
           12921,
+          12761,
           12761,
           12761,
           12761,
@@ -13236,7 +13266,8 @@ window.BENCHMARK_DATA = {
           4097.956871541342,
           5393.3526128133135,
           4484.439982822963,
-          5832.336614168607
+          5832.336614168607,
+          4087.015798441569
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -13397,6 +13428,7 @@ window.BENCHMARK_DATA = {
           9264,
           9264,
           9264,
+          9192,
           9192,
           9192,
           9192,
@@ -14101,7 +14133,8 @@ window.BENCHMARK_DATA = {
           196685.0167061942,
           155667.81760951452,
           195650.78833007812,
-          230308.85631510417
+          230308.85631510417,
+          106784.20141601562
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -14532,7 +14565,8 @@ window.BENCHMARK_DATA = {
           15700,
           15579,
           15618,
-          15620
+          15620,
+          15579
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -14966,7 +15000,8 @@ window.BENCHMARK_DATA = {
           158.6345722583624,
           215.53916433652242,
           159.69900510861322,
-          181.8402865330378
+          181.8402865330378,
+          164.2101838906606
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -15107,6 +15142,7 @@ window.BENCHMARK_DATA = {
           7352,
           7352,
           7352,
+          512,
           512,
           512,
           512,
@@ -15831,7 +15867,8 @@ window.BENCHMARK_DATA = {
           126.19530533154806,
           248.4206132888794,
           140.0757734934489,
-          170.95397491455077
+          170.95397491455077,
+          164.55986881256104
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -15965,6 +16002,7 @@ window.BENCHMARK_DATA = {
           1376,
           1376,
           1376,
+          1392,
           1392,
           1392,
           1392,
@@ -18796,6 +18834,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
         "message": "perf: keep generator pipeline stages on reference types (#1288)"
+      },
+      {
+        "sha": "2e03b5253bf930ad62647c8b348f0e9838d6bb3b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:41 2026 \u002B0100",
+        "message": "perf: filter logging and memory cache invocations by name before binding (#1287)"
       }
     ],
     "labels": [
@@ -19218,7 +19262,8 @@ window.BENCHMARK_DATA = {
       "7aa48e27",
       "06de17f3",
       "d89448ad",
-      "1ef32f11"
+      "1ef32f11",
+      "2e03b525"
     ],
     "datasets": [
       {
@@ -19644,7 +19689,8 @@ window.BENCHMARK_DATA = {
           399.26960207621255,
           458.15512919425964,
           315.0208426952362,
-          571.118820630587
+          571.118820630587,
+          442.4988160133362
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -19973,6 +20019,7 @@ window.BENCHMARK_DATA = {
           1824,
           1824,
           1840,
+          1848,
           1848,
           1848,
           1848,
@@ -20509,7 +20556,8 @@ window.BENCHMARK_DATA = {
           462211.67713341344,
           597782.9389973958,
           228358.49973958332,
-          319876.6395182292
+          319876.6395182292,
+          237946.38763020834
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -20940,7 +20988,8 @@ window.BENCHMARK_DATA = {
           38491,
           38491,
           38646,
-          38272
+          38272,
+          38384
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -21374,7 +21423,8 @@ window.BENCHMARK_DATA = {
           115310.4229329427,
           210355.23075358072,
           45240.14301845006,
-          78551.61259242466
+          78551.61259242466,
+          61276.19775390625
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -21805,6 +21855,7 @@ window.BENCHMARK_DATA = {
           28160,
           28100,
           28162,
+          28086,
           28086
         ],
         "borderColor": "#5E2750",
@@ -22239,7 +22290,8 @@ window.BENCHMARK_DATA = {
           144516.20841471353,
           246374.11840820312,
           58522.47801106771,
-          87596.71450195313
+          87596.71450195313,
+          65250.7510811942
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -22670,6 +22722,7 @@ window.BENCHMARK_DATA = {
           30273,
           30273,
           30276,
+          30247,
           30247
         ],
         "borderColor": "#4A6FA5",
@@ -23104,7 +23157,8 @@ window.BENCHMARK_DATA = {
           285.771470228831,
           319.686436857496,
           220.36735086781638,
-          386.92123675346375
+          386.92123675346375,
+          317.2039950052897
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -23535,6 +23589,7 @@ window.BENCHMARK_DATA = {
           1216,
           1216,
           1216,
+          1216,
           1216
         ],
         "borderColor": "#E84393",
@@ -23765,7 +23820,8 @@ window.BENCHMARK_DATA = {
           402.95728527704875,
           513.3266681943621,
           347.07955827031816,
-          593.4277006149292
+          593.4277006149292,
+          484.4809197743734
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -23935,6 +23991,7 @@ window.BENCHMARK_DATA = {
           2208,
           2208,
           2208,
+          1744,
           1744,
           1744,
           1744,
@@ -26526,6 +26583,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
         "message": "perf: keep generator pipeline stages on reference types (#1288)"
+      },
+      {
+        "sha": "2e03b5253bf930ad62647c8b348f0e9838d6bb3b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:41 2026 \u002B0100",
+        "message": "perf: filter logging and memory cache invocations by name before binding (#1287)"
       }
     ],
     "labels": [
@@ -26948,7 +27011,8 @@ window.BENCHMARK_DATA = {
       "7aa48e27",
       "06de17f3",
       "d89448ad",
-      "1ef32f11"
+      "1ef32f11",
+      "2e03b525"
     ],
     "datasets": [
       {
@@ -27374,7 +27438,8 @@ window.BENCHMARK_DATA = {
           1010.8917626698811,
           1216.0975082104023,
           980.9136203765869,
-          1552.1668757120767
+          1552.1668757120767,
+          1291.302725982666
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -27703,6 +27768,7 @@ window.BENCHMARK_DATA = {
           2760,
           2760,
           2776,
+          2784,
           2784,
           2784,
           2784,
@@ -28239,7 +28305,8 @@ window.BENCHMARK_DATA = {
           474273.1318359375,
           604133.240373884,
           238110.3442570613,
-          356126.63829627406
+          356126.63829627406,
+          265983.1258463542
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -28670,7 +28737,8 @@ window.BENCHMARK_DATA = {
           48079,
           48063,
           48248,
-          46957
+          46957,
+          48075
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -29104,7 +29172,8 @@ window.BENCHMARK_DATA = {
           133295.05116489955,
           229476.28383789063,
           49258.59070638021,
-          102918.21801757812
+          102918.21801757812,
+          81923.2395345052
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -29535,7 +29604,8 @@ window.BENCHMARK_DATA = {
           41271,
           41215,
           41269,
-          41209
+          41209,
+          41204
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -29969,7 +30039,8 @@ window.BENCHMARK_DATA = {
           162525.64378138952,
           265387.6415608724,
           61420.61442683293,
-          108206.46921212332
+          108206.46921212332,
+          83848.38959147135
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -30400,7 +30471,8 @@ window.BENCHMARK_DATA = {
           49930,
           49926,
           49924,
-          49922
+          49922,
+          49921
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -30834,7 +30906,8 @@ window.BENCHMARK_DATA = {
           679.8730395180838,
           788.0592627843221,
           543.0732882181803,
-          883.7595532099406
+          883.7595532099406,
+          721.1355449040731
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -31265,6 +31338,7 @@ window.BENCHMARK_DATA = {
           2296,
           2296,
           2296,
+          2296,
           2296
         ],
         "borderColor": "#E84393",
@@ -31495,7 +31569,8 @@ window.BENCHMARK_DATA = {
           1891.1163696289063,
           2346.4168008657603,
           1597.5157002669114,
-          2570.5030568440757
+          2570.5030568440757,
+          1998.6861934661865
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -31665,6 +31740,7 @@ window.BENCHMARK_DATA = {
           5248,
           5248,
           5248,
+          4808,
           4808,
           4808,
           4808,
@@ -34256,6 +34332,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
         "message": "perf: keep generator pipeline stages on reference types (#1288)"
+      },
+      {
+        "sha": "2e03b5253bf930ad62647c8b348f0e9838d6bb3b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:41 2026 \u002B0100",
+        "message": "perf: filter logging and memory cache invocations by name before binding (#1287)"
       }
     ],
     "labels": [
@@ -34678,7 +34760,8 @@ window.BENCHMARK_DATA = {
       "7aa48e27",
       "06de17f3",
       "d89448ad",
-      "1ef32f11"
+      "1ef32f11",
+      "2e03b525"
     ],
     "datasets": [
       {
@@ -35104,7 +35187,8 @@ window.BENCHMARK_DATA = {
           109.80899045467376,
           175.64383322851998,
           86.09177383581797,
-          163.4836939402989
+          163.4836939402989,
+          150.2733465830485
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -35433,6 +35517,7 @@ window.BENCHMARK_DATA = {
           592,
           592,
           592,
+          600,
           600,
           600,
           600,
@@ -35969,7 +36054,8 @@ window.BENCHMARK_DATA = {
           3368.6584462483725,
           4266.046061197917,
           2778.2283571683442,
-          5009.48406110491
+          5009.48406110491,
+          4658.802771432059
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -36330,6 +36416,7 @@ window.BENCHMARK_DATA = {
           6552,
           6552,
           6840,
+          6552,
           6552,
           6552,
           6552,
@@ -36834,7 +36921,8 @@ window.BENCHMARK_DATA = {
           4206.7679127284455,
           5838.284537760416,
           3500.1386912209646,
-          6437.258293660482
+          6437.258293660482,
+          5999.0521723429365
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -37124,6 +37212,7 @@ window.BENCHMARK_DATA = {
           9320,
           9320,
           9320,
+          9816,
           9816,
           9816,
           9816,
@@ -37699,7 +37788,8 @@ window.BENCHMARK_DATA = {
           3282.1135897318522,
           3876.9423095703123,
           2861.641201899602,
-          5107.459651692709
+          5107.459651692709,
+          4917.8719350179035
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -38129,6 +38219,7 @@ window.BENCHMARK_DATA = {
           7517,
           7517,
           7510,
+          7517,
           7517,
           7517
         ],
@@ -38564,7 +38655,8 @@ window.BENCHMARK_DATA = {
           153.41129572574908,
           234.80194069789007,
           127.09075435570308,
-          216.12880427042643
+          216.12880427042643,
+          185.4007409731547
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -38854,6 +38946,7 @@ window.BENCHMARK_DATA = {
           728,
           728,
           728,
+          808,
           808,
           808,
           808,
@@ -39429,7 +39522,8 @@ window.BENCHMARK_DATA = {
           194.73875083242143,
           329.2620918750763,
           180.35468783378602,
-          298.56344035466515
+          298.56344035466515,
+          274.60911689485823
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -39803,6 +39897,7 @@ window.BENCHMARK_DATA = {
           1424,
           1424,
           1424,
+          1088,
           1088,
           1088,
           1088,
@@ -42394,6 +42489,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
         "message": "perf: keep generator pipeline stages on reference types (#1288)"
+      },
+      {
+        "sha": "2e03b5253bf930ad62647c8b348f0e9838d6bb3b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:41 2026 \u002B0100",
+        "message": "perf: filter logging and memory cache invocations by name before binding (#1287)"
       }
     ],
     "labels": [
@@ -42816,7 +42917,8 @@ window.BENCHMARK_DATA = {
       "7aa48e27",
       "06de17f3",
       "d89448ad",
-      "1ef32f11"
+      "1ef32f11",
+      "2e03b525"
     ],
     "datasets": [
       {
@@ -43242,7 +43344,8 @@ window.BENCHMARK_DATA = {
           286.7166472434998,
           431.3920855181558,
           265.93193101882935,
-          406.1295450846354
+          406.1295450846354,
+          376.8930229504903
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -43571,6 +43674,7 @@ window.BENCHMARK_DATA = {
           1096,
           1096,
           1096,
+          1104,
           1104,
           1104,
           1104,
@@ -44107,7 +44211,8 @@ window.BENCHMARK_DATA = {
           4906.453231811523,
           6353.505031585693,
           4015.5341802743765,
-          7057.08251789638
+          7057.08251789638,
+          6471.548961639404
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -44468,6 +44573,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10824,
+          10536,
           10536,
           10536,
           10536,
@@ -44972,7 +45078,8 @@ window.BENCHMARK_DATA = {
           6296.809456961496,
           8364.560898917061,
           4939.2277415348935,
-          9529.081577845982
+          9529.081577845982,
+          8670.46998160226
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -45403,6 +45510,7 @@ window.BENCHMARK_DATA = {
           12840,
           12840,
           12840,
+          12841,
           12841
         ],
         "borderColor": "#5E2750",
@@ -45837,7 +45945,8 @@ window.BENCHMARK_DATA = {
           5704.785540654109,
           7562.5692383902415,
           5025.911465571477,
-          9293.482623291016
+          9293.482623291016,
+          8495.48958638509
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -46267,6 +46376,7 @@ window.BENCHMARK_DATA = {
           15754,
           15754,
           15748,
+          15754,
           15754,
           15754
         ],
@@ -46702,7 +46812,8 @@ window.BENCHMARK_DATA = {
           306.5256335054125,
           444.7859093592717,
           298.24271174839566,
-          422.07068087259927
+          422.07068087259927,
+          374.9049869219462
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -46992,6 +47103,7 @@ window.BENCHMARK_DATA = {
           1088,
           1088,
           1088,
+          1168,
           1168,
           1168,
           1168,
@@ -47567,7 +47679,8 @@ window.BENCHMARK_DATA = {
           884.6406239191691,
           1392.0701836177282,
           874.7055061976115,
-          1260.1969195774623
+          1260.1969195774623,
+          1182.3057889302572
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -47941,6 +48054,7 @@ window.BENCHMARK_DATA = {
           3288,
           3288,
           3288,
+          2952,
           2952,
           2952,
           2952,
@@ -50532,6 +50646,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
         "message": "perf: keep generator pipeline stages on reference types (#1288)"
+      },
+      {
+        "sha": "2e03b5253bf930ad62647c8b348f0e9838d6bb3b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:41 2026 \u002B0100",
+        "message": "perf: filter logging and memory cache invocations by name before binding (#1287)"
       }
     ],
     "labels": [
@@ -50954,7 +51074,8 @@ window.BENCHMARK_DATA = {
       "7aa48e27",
       "06de17f3",
       "d89448ad",
-      "1ef32f11"
+      "1ef32f11",
+      "2e03b525"
     ],
     "datasets": [
       {
@@ -51380,7 +51501,8 @@ window.BENCHMARK_DATA = {
           213.25189752578734,
           273.22913811757013,
           275.05419629414877,
-          213.9806313832601
+          213.9806313832601,
+          191.21214638437544
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -51804,6 +51926,7 @@ window.BENCHMARK_DATA = {
           928,
           928,
           976,
+          928,
           928,
           928,
           928,
@@ -52245,7 +52368,8 @@ window.BENCHMARK_DATA = {
           7986.012904575893,
           7963.158412388393,
           11310.144287109375,
-          7714.475
+          7714.475,
+          5837.761260986328
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -52676,7 +52800,8 @@ window.BENCHMARK_DATA = {
           10569,
           10457,
           10569,
-          10569
+          10569,
+          10568
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -53110,7 +53235,8 @@ window.BENCHMARK_DATA = {
           5763.0347615559895,
           5658.370286051432,
           7859.2910298665365,
-          5479.2851287841795
+          5479.2851287841795,
+          4252.917933146159
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -53484,6 +53610,7 @@ window.BENCHMARK_DATA = {
           11664,
           11664,
           11664,
+          11688,
           11688,
           11688,
           11688,
@@ -53975,7 +54102,8 @@ window.BENCHMARK_DATA = {
           5854.167590005057,
           5797.453206888835,
           8103.82748819987,
-          5592.258389790853
+          5592.258389790853,
+          4335.578685506185
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -54401,6 +54529,7 @@ window.BENCHMARK_DATA = {
           11191,
           11191,
           11191,
+          11196,
           11196,
           11196,
           11196,
@@ -54840,7 +54969,8 @@ window.BENCHMARK_DATA = {
           142.2584221680959,
           146.6542189972741,
           172.87787103652954,
-          142.12887674967448
+          142.12887674967448,
+          130.37820372214685
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -55006,6 +55136,7 @@ window.BENCHMARK_DATA = {
           616,
           616,
           616,
+          672,
           672,
           672,
           672,
@@ -55705,7 +55836,8 @@ window.BENCHMARK_DATA = {
           242.02417742411296,
           229.6863200823466,
           272.29016335805255,
-          228.87823122342428
+          228.87823122342428,
+          186.16890621185303
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -56079,6 +56211,7 @@ window.BENCHMARK_DATA = {
           1464,
           1464,
           1464,
+          1096,
           1096,
           1096,
           1096,
@@ -58670,6 +58803,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
         "message": "perf: keep generator pipeline stages on reference types (#1288)"
+      },
+      {
+        "sha": "2e03b5253bf930ad62647c8b348f0e9838d6bb3b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:41 2026 \u002B0100",
+        "message": "perf: filter logging and memory cache invocations by name before binding (#1287)"
       }
     ],
     "labels": [
@@ -59092,7 +59231,8 @@ window.BENCHMARK_DATA = {
       "7aa48e27",
       "06de17f3",
       "d89448ad",
-      "1ef32f11"
+      "1ef32f11",
+      "2e03b525"
     ],
     "datasets": [
       {
@@ -59518,7 +59658,8 @@ window.BENCHMARK_DATA = {
           548.2537081582205,
           564.8779366175334,
           675.4181385040283,
-          537.4058582305909
+          537.4058582305909,
+          474.29146456718445
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -59942,6 +60083,7 @@ window.BENCHMARK_DATA = {
           1792,
           1792,
           1840,
+          1792,
           1792,
           1792,
           1792,
@@ -60383,7 +60525,8 @@ window.BENCHMARK_DATA = {
           12996.106845092774,
           12907.759173583985,
           18214.34896036784,
-          12835.811698913574
+          12835.811698913574,
+          9459.283496311733
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -60813,6 +60956,7 @@ window.BENCHMARK_DATA = {
           18505,
           18505,
           17385,
+          18505,
           18505,
           18505
         ],
@@ -61248,7 +61392,8 @@ window.BENCHMARK_DATA = {
           13346.94621863732,
           13283.852255014273,
           17794.06459917341,
-          13206.035875447591
+          13206.035875447591,
+          9093.722412109375
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -61674,6 +61819,7 @@ window.BENCHMARK_DATA = {
           21552,
           21552,
           21552,
+          21553,
           21553,
           21553,
           21553,
@@ -62113,7 +62259,8 @@ window.BENCHMARK_DATA = {
           13800.34097290039,
           14085.820569719586,
           19418.295669555664,
-          14046.548922729493
+          14046.548922729493,
+          9892.533010210309
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -62539,6 +62686,7 @@ window.BENCHMARK_DATA = {
           30780,
           30780,
           30780,
+          30785,
           30785,
           30785,
           30785,
@@ -62978,7 +63126,8 @@ window.BENCHMARK_DATA = {
           265.2336537996928,
           264.1951702435811,
           324.3287727038066,
-          265.2518505414327
+          265.2518505414327,
+          277.18365100224815
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -63144,6 +63293,7 @@ window.BENCHMARK_DATA = {
           904,
           904,
           904,
+          960,
           960,
           960,
           960,
@@ -63843,7 +63993,8 @@ window.BENCHMARK_DATA = {
           1113.1711339216965,
           1100.828736965473,
           1307.0103215437668,
-          1091.0327672322592
+          1091.0327672322592,
+          910.8925166496864
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -64217,6 +64368,7 @@ window.BENCHMARK_DATA = {
           3600,
           3600,
           3600,
+          3280,
           3280,
           3280,
           3280,
@@ -66808,6 +66960,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
         "message": "perf: keep generator pipeline stages on reference types (#1288)"
+      },
+      {
+        "sha": "2e03b5253bf930ad62647c8b348f0e9838d6bb3b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:41 2026 \u002B0100",
+        "message": "perf: filter logging and memory cache invocations by name before binding (#1287)"
       }
     ],
     "labels": [
@@ -67230,7 +67388,8 @@ window.BENCHMARK_DATA = {
       "7aa48e27",
       "06de17f3",
       "d89448ad",
-      "1ef32f11"
+      "1ef32f11",
+      "2e03b525"
     ],
     "datasets": [
       {
@@ -67656,7 +67815,8 @@ window.BENCHMARK_DATA = {
           11.185939238468807,
           10.039473098057966,
           13.804730641345182,
-          20.71492055853208
+          20.71492055853208,
+          16.93102114200592
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -67886,6 +68046,7 @@ window.BENCHMARK_DATA = {
           160,
           160,
           160,
+          136,
           136,
           136,
           136,
@@ -68521,7 +68682,8 @@ window.BENCHMARK_DATA = {
           63.47923826254331,
           62.617418162027995,
           79.54980023090656,
-          108.2914938767751
+          108.2914938767751,
+          90.6963294652792
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -68687,6 +68849,7 @@ window.BENCHMARK_DATA = {
           576,
           576,
           576,
+          504,
           504,
           504,
           504,
@@ -69386,7 +69549,8 @@ window.BENCHMARK_DATA = {
           19.367163433631262,
           17.653985785586492,
           22.636787098646163,
-          32.8964080731074
+          32.8964080731074,
+          26.807239333788555
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -69520,6 +69684,7 @@ window.BENCHMARK_DATA = {
           200,
           200,
           200,
+          216,
           216,
           216,
           216,
@@ -70251,7 +70416,8 @@ window.BENCHMARK_DATA = {
           856.794785295214,
           788.0564912160238,
           989.3094290324619,
-          1388.671994781494
+          1388.671994781494,
+          1335.5697969289927
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -70412,6 +70578,7 @@ window.BENCHMARK_DATA = {
           2096,
           2096,
           2096,
+          2088,
           2088,
           2088,
           2088,
@@ -71116,7 +71283,8 @@ window.BENCHMARK_DATA = {
           1193.1658208847045,
           1068.9359227498373,
           1329.8582002094813,
-          2108.9271013895673
+          2108.9271013895673,
+          1860.6666904176984
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -71277,6 +71445,7 @@ window.BENCHMARK_DATA = {
           5048,
           5048,
           5048,
+          5032,
           5032,
           5032,
           5032,
@@ -71981,7 +72150,8 @@ window.BENCHMARK_DATA = {
           901.3548590796335,
           947.1138618469238,
           1153.9526991162982,
-          1797.050789642334
+          1797.050789642334,
+          1564.1507305145265
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -72407,6 +72577,7 @@ window.BENCHMARK_DATA = {
           2764,
           2764,
           2751,
+          2755,
           2755,
           2755,
           2755,
@@ -73848,6 +74019,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
         "message": "perf: keep generator pipeline stages on reference types (#1288)"
+      },
+      {
+        "sha": "2e03b5253bf930ad62647c8b348f0e9838d6bb3b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:41 2026 \u002B0100",
+        "message": "perf: filter logging and memory cache invocations by name before binding (#1287)"
       }
     ],
     "labels": [
@@ -74087,7 +74264,8 @@ window.BENCHMARK_DATA = {
       "7aa48e27",
       "06de17f3",
       "d89448ad",
-      "1ef32f11"
+      "1ef32f11",
+      "2e03b525"
     ],
     "datasets": [
       {
@@ -74330,7 +74508,8 @@ window.BENCHMARK_DATA = {
           1689.6989359174456,
           2531.6998636881513,
           1749.6871341705323,
-          1984.6444323403496
+          1984.6444323403496,
+          1480.666010284424
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -74476,6 +74655,7 @@ window.BENCHMARK_DATA = {
           5264,
           5264,
           5264,
+          5296,
           5296,
           5296,
           5296,
@@ -74829,7 +75009,8 @@ window.BENCHMARK_DATA = {
           1915.5322525024415,
           2469.7417727152506,
           2043.1610698699951,
-          2256.1967631748744
+          2256.1967631748744,
+          1559.901134300232
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -75077,6 +75258,7 @@ window.BENCHMARK_DATA = {
           7384,
           7385,
           7384,
+          7385,
           7385
         ],
         "borderColor": "#E84393",
@@ -75328,7 +75510,8 @@ window.BENCHMARK_DATA = {
           3210.659176127116,
           4364.327674865723,
           3365.194088236491,
-          3582.6242825826007
+          3582.6242825826007,
+          2606.2165728977748
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -75519,6 +75702,7 @@ window.BENCHMARK_DATA = {
           10920,
           10920,
           10920,
+          9864,
           9864,
           9864,
           9864,
@@ -75827,7 +76011,8 @@ window.BENCHMARK_DATA = {
           682964.1938802083,
           1068732.1188802083,
           658927.8904296875,
-          796806.453125
+          796806.453125,
+          529874.3380998884
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -76075,7 +76260,8 @@ window.BENCHMARK_DATA = {
           92417,
           92477,
           92010,
-          92562
+          92562,
+          92670
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -76326,7 +76512,8 @@ window.BENCHMARK_DATA = {
           231214.71955217634,
           305845.859375,
           241679.58655598958,
-          270114.1152669271
+          270114.1152669271,
+          215917.19065638952
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -76574,7 +76761,8 @@ window.BENCHMARK_DATA = {
           54356,
           54382,
           54356,
-          54382
+          54382,
+          54379
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -76825,7 +77013,8 @@ window.BENCHMARK_DATA = {
           273598.4198091947,
           346722.2465169271,
           275093.25946514425,
-          314474.15673828125
+          314474.15673828125,
+          253596.90361328126
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -77073,7 +77262,8 @@ window.BENCHMARK_DATA = {
           65389,
           65631,
           65508,
-          65631
+          65631,
+          65638
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -78395,6 +78585,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
         "message": "perf: keep generator pipeline stages on reference types (#1288)"
+      },
+      {
+        "sha": "2e03b5253bf930ad62647c8b348f0e9838d6bb3b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:41 2026 \u002B0100",
+        "message": "perf: filter logging and memory cache invocations by name before binding (#1287)"
       }
     ],
     "labels": [
@@ -78615,7 +78811,8 @@ window.BENCHMARK_DATA = {
       "7aa48e27",
       "06de17f3",
       "d89448ad",
-      "1ef32f11"
+      "1ef32f11",
+      "2e03b525"
     ],
     "datasets": [
       {
@@ -78839,7 +79036,8 @@ window.BENCHMARK_DATA = {
           19954.728452410018,
           28825.143768310547,
           17267.10980660575,
-          27893.649772135417
+          27893.649772135417,
+          26597.27067871094
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -78966,6 +79164,7 @@ window.BENCHMARK_DATA = {
           56536,
           56536,
           56536,
+          56544,
           56544,
           56544,
           56544,
@@ -79300,7 +79499,8 @@ window.BENCHMARK_DATA = {
           18134.802055358887,
           23992.475207519532,
           14400.430564880371,
-          23932.208876546225
+          23932.208876546225,
+          22960.745777675085
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -79388,6 +79588,7 @@ window.BENCHMARK_DATA = {
           40688,
           40688,
           40688,
+          40768,
           40768,
           40768,
           40768,
@@ -79761,7 +79962,8 @@ window.BENCHMARK_DATA = {
           65223.12887573242,
           105419.71080525716,
           64894.972298758374,
-          87339.12051595052
+          87339.12051595052,
+          83985.22325788226
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -79988,6 +80190,7 @@ window.BENCHMARK_DATA = {
           158240,
           158241,
           158240,
+          158241,
           158241,
           158241,
           158241
@@ -80222,7 +80425,8 @@ window.BENCHMARK_DATA = {
           146449.40309244793,
           200240.00270298548,
           119820.24314662388,
-          207293.84575195314
+          207293.84575195314,
+          196772.53139648438
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -80451,6 +80655,7 @@ window.BENCHMARK_DATA = {
           423564,
           423539,
           423563,
+          423564,
           423564
         ],
         "borderColor": "#A052B0",
@@ -80683,7 +80888,8 @@ window.BENCHMARK_DATA = {
           219801.18740234376,
           250537.68481445312,
           155044.9886997768,
-          307883.80995396205
+          307883.80995396205,
+          275331.1799153646
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -80912,7 +81118,8 @@ window.BENCHMARK_DATA = {
           378535,
           378516,
           378534,
-          378537
+          378537,
+          378539
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -81144,7 +81351,8 @@ window.BENCHMARK_DATA = {
           294846.60801478795,
           392794.0463491586,
           219077.12939453125,
-          432635.16545758926
+          432635.16545758926,
+          437984.5853515625
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -81373,7 +81581,8 @@ window.BENCHMARK_DATA = {
           943722,
           943883,
           943740,
-          943763
+          943763,
+          943762
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -82695,6 +82904,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
         "message": "perf: keep generator pipeline stages on reference types (#1288)"
+      },
+      {
+        "sha": "2e03b5253bf930ad62647c8b348f0e9838d6bb3b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:41 2026 \u002B0100",
+        "message": "perf: filter logging and memory cache invocations by name before binding (#1287)"
       }
     ],
     "labels": [
@@ -82915,7 +83130,8 @@ window.BENCHMARK_DATA = {
       "7aa48e27",
       "06de17f3",
       "d89448ad",
-      "1ef32f11"
+      "1ef32f11",
+      "2e03b525"
     ],
     "datasets": [
       {
@@ -83139,7 +83355,8 @@ window.BENCHMARK_DATA = {
           36405.32779541016,
           37095.96517944336,
           42933.21310628255,
-          36371.74252319336
+          36371.74252319336,
+          31212.31484767369
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -83361,6 +83578,7 @@ window.BENCHMARK_DATA = {
           96832,
           96832,
           96880,
+          96832,
           96832,
           96832,
           96832,
@@ -83600,7 +83818,8 @@ window.BENCHMARK_DATA = {
           13456.380081176758,
           13703.582593645368,
           16771.025597708565,
-          13423.705082702636
+          13423.705082702636,
+          15546.708713238057
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -83824,6 +84043,7 @@ window.BENCHMARK_DATA = {
           32640,
           32640,
           32640,
+          32641,
           32641,
           32641,
           32641,
@@ -84061,7 +84281,8 @@ window.BENCHMARK_DATA = {
           81175.68377278646,
           82021.39118840144,
           105876.5495279948,
-          79256.16901855469
+          79256.16901855469,
+          78474.13175746372
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -84275,6 +84496,7 @@ window.BENCHMARK_DATA = {
           190017,
           190017,
           190016,
+          190017,
           190017,
           190017,
           190017,
@@ -84522,7 +84744,8 @@ window.BENCHMARK_DATA = {
           551090.8090494792,
           495714.49260602676,
           708461.1950520833,
-          533213.0974469866
+          533213.0974469866,
+          393598.81961495534
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -84751,7 +84974,8 @@ window.BENCHMARK_DATA = {
           836540,
           724507,
           836541,
-          836541
+          836541,
+          836537
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -84983,7 +85207,8 @@ window.BENCHMARK_DATA = {
           837169.721875,
           829774.0122821515,
           1105563.0135416666,
-          810430.9427083334
+          810430.9427083334,
+          603278.5404146635
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -85212,7 +85437,8 @@ window.BENCHMARK_DATA = {
           1139726,
           1139725,
           1139728,
-          1139726
+          1139726,
+          1139721
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -85444,7 +85670,8 @@ window.BENCHMARK_DATA = {
           1033219.3971354166,
           1005111.6772135417,
           1295909.787109375,
-          930271.6513671875
+          930271.6513671875,
+          745051.3375901442
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -85673,7 +85900,8 @@ window.BENCHMARK_DATA = {
           2194291,
           2194290,
           2194291,
-          2194325
+          2194325,
+          2194324
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -86995,6 +87223,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
         "message": "perf: keep generator pipeline stages on reference types (#1288)"
+      },
+      {
+        "sha": "2e03b5253bf930ad62647c8b348f0e9838d6bb3b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:41 2026 \u002B0100",
+        "message": "perf: filter logging and memory cache invocations by name before binding (#1287)"
       }
     ],
     "labels": [
@@ -87215,7 +87449,8 @@ window.BENCHMARK_DATA = {
       "7aa48e27",
       "06de17f3",
       "d89448ad",
-      "1ef32f11"
+      "1ef32f11",
+      "2e03b525"
     ],
     "datasets": [
       {
@@ -87439,7 +87674,8 @@ window.BENCHMARK_DATA = {
           68272.71404559795,
           78703.55754394531,
           65217.23974609375,
-          111694.19042029747
+          111694.19042029747,
+          85865.92510986328
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -87663,6 +87899,7 @@ window.BENCHMARK_DATA = {
           105745,
           105745,
           105749,
+          105745,
           105745,
           105745,
           105745,
@@ -87900,7 +88137,8 @@ window.BENCHMARK_DATA = {
           46857.176049804686,
           50850.03223964146,
           30379.983112880163,
-          56477.82604980469
+          56477.82604980469,
+          45028.14420979818
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -88129,6 +88367,7 @@ window.BENCHMARK_DATA = {
           121101,
           121101,
           121101,
+          121097,
           121097
         ],
         "borderColor": "#E84393",
@@ -88361,7 +88600,8 @@ window.BENCHMARK_DATA = {
           1140795.6167689732,
           1413838.4461495536,
           637605.6864536831,
-          1129334.23203125
+          1129334.23203125,
+          936619.9067382812
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -88590,7 +88830,8 @@ window.BENCHMARK_DATA = {
           1048326,
           1048326,
           1048475,
-          936191
+          936191,
+          1048197
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -88822,7 +89063,8 @@ window.BENCHMARK_DATA = {
           1457706.849609375,
           1824272.1435546875,
           870432.8910757211,
-          1632085.0452223558
+          1632085.0452223558,
+          1349280.4761117788
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -89051,7 +89293,8 @@ window.BENCHMARK_DATA = {
           1515916,
           1515860,
           1515912,
-          1515721
+          1515721,
+          1515722
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -89283,7 +89526,8 @@ window.BENCHMARK_DATA = {
           1260125.4329427083,
           1649130.7751302083,
           749374.668001302,
-          1405336.2892127405
+          1405336.2892127405,
+          1198682.6299579327
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -89512,6 +89756,7 @@ window.BENCHMARK_DATA = {
           2221424,
           2221384,
           2221395,
+          2221357,
           2221357
         ],
         "borderColor": "#4A6FA5",
@@ -89742,7 +89987,8 @@ window.BENCHMARK_DATA = {
           141126.84318659856,
           178586.2931315104,
           109844.40563092913,
-          187998.45569661458
+          187998.45569661458,
+          145551.24400916466
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -89969,6 +90215,7 @@ window.BENCHMARK_DATA = {
           265345,
           265345,
           265344,
+          265345,
           265345
         ],
         "borderColor": "#FF8C00",
@@ -91243,6 +91490,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
         "message": "perf: keep generator pipeline stages on reference types (#1288)"
+      },
+      {
+        "sha": "2e03b5253bf930ad62647c8b348f0e9838d6bb3b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:41 2026 \u002B0100",
+        "message": "perf: filter logging and memory cache invocations by name before binding (#1287)"
       }
     ],
     "labels": [
@@ -91455,7 +91708,8 @@ window.BENCHMARK_DATA = {
       "7aa48e27",
       "06de17f3",
       "d89448ad",
-      "1ef32f11"
+      "1ef32f11",
+      "2e03b525"
     ],
     "datasets": [
       {
@@ -91671,7 +91925,8 @@ window.BENCHMARK_DATA = {
           280.6355622609456,
           521.381196085612,
           511.70802300316944,
-          593.7043986002604
+          593.7043986002604,
+          269.00254407295813
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -91790,6 +92045,7 @@ window.BENCHMARK_DATA = {
           1544,
           1544,
           1560,
+          1568,
           1568,
           1568,
           1568,
@@ -92116,7 +92372,8 @@ window.BENCHMARK_DATA = {
           184.67053848902384,
           286.45796518325807,
           303.72535001314606,
-          329.30953833262123
+          329.30953833262123,
+          169.9101686477661
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -92128,6 +92385,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1088,
           1088,
           1088,
           1088,
@@ -92561,7 +92819,8 @@ window.BENCHMARK_DATA = {
           253.6742808818817,
           392.72373183568317,
           417.38915157318115,
-          492.6271997179304
+          492.6271997179304,
+          240.8143432378769
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -92725,6 +92984,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1392,
           1392,
           1392,
           1392,
@@ -93006,7 +93266,8 @@ window.BENCHMARK_DATA = {
           15086.291078839984,
           73157.6474609375,
           22685.937740071615,
-          51209.46512545072
+          51209.46512545072,
+          14661.599548339844
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -93227,7 +93488,8 @@ window.BENCHMARK_DATA = {
           10032,
           10030,
           10133,
-          10031
+          10031,
+          10032
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -93451,7 +93713,8 @@ window.BENCHMARK_DATA = {
           3829.502581787109,
           7542.981852722168,
           6588.427018846784,
-          7727.135518755232
+          7727.135518755232,
+          3953.350274658203
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -93658,6 +93921,7 @@ window.BENCHMARK_DATA = {
           10248,
           10248,
           10416,
+          10248,
           10248,
           10248,
           10248,
@@ -93896,7 +94160,8 @@ window.BENCHMARK_DATA = {
           3790.022953796387,
           7851.587916782924,
           5748.083708699544,
-          7864.954478963216
+          7864.954478963216,
+          3881.9209929874964
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -94117,7 +94382,8 @@ window.BENCHMARK_DATA = {
           11853,
           11854,
           11848,
-          11863
+          11863,
+          11853
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -95391,6 +95657,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
         "message": "perf: keep generator pipeline stages on reference types (#1288)"
+      },
+      {
+        "sha": "2e03b5253bf930ad62647c8b348f0e9838d6bb3b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:41 2026 \u002B0100",
+        "message": "perf: filter logging and memory cache invocations by name before binding (#1287)"
       }
     ],
     "labels": [
@@ -95603,7 +95875,8 @@ window.BENCHMARK_DATA = {
       "7aa48e27",
       "06de17f3",
       "d89448ad",
-      "1ef32f11"
+      "1ef32f11",
+      "2e03b525"
     ],
     "datasets": [
       {
@@ -95819,7 +96092,8 @@ window.BENCHMARK_DATA = {
           1070.117530186971,
           1623.0609807332357,
           1740.3097295761108,
-          1981.5515594482422
+          1981.5515594482422,
+          1118.6718453089395
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -95938,6 +96212,7 @@ window.BENCHMARK_DATA = {
           4016,
           4016,
           4032,
+          4040,
           4040,
           4040,
           4040,
@@ -96264,7 +96539,8 @@ window.BENCHMARK_DATA = {
           639.6785925351656,
           1013.6680745442708,
           1069.4387738364082,
-          1214.1863570894513
+          1214.1863570894513,
+          661.3293468475342
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -96276,6 +96552,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2960,
           2960,
           2960,
           2960,
@@ -96709,7 +96986,8 @@ window.BENCHMARK_DATA = {
           2117.212365286691,
           3312.964371999105,
           3485.415360514323,
-          3982.2151555379232
+          3982.2151555379232,
+          2135.2023162841797
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -96873,6 +97151,7 @@ window.BENCHMARK_DATA = {
           8600,
           8600,
           8600,
+          8328,
           8328,
           8328,
           8328,
@@ -97154,7 +97433,8 @@ window.BENCHMARK_DATA = {
           22712.536134847007,
           88590.48379720052,
           38473.97491455078,
-          64327.00240071615
+          64327.00240071615,
+          23153.326422119142
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -97375,7 +97655,8 @@ window.BENCHMARK_DATA = {
           25114,
           25114,
           25220,
-          25113
+          25113,
+          25114
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -97599,7 +97880,8 @@ window.BENCHMARK_DATA = {
           13464.030416635367,
           23160.16958618164,
           18470.508341471355,
-          23392.355640956335
+          23392.355640956335,
+          13179.343151855468
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -97820,6 +98102,7 @@ window.BENCHMARK_DATA = {
           23481,
           23481,
           23480,
+          23481,
           23481
         ],
         "borderColor": "#5E2750",
@@ -98044,7 +98327,8 @@ window.BENCHMARK_DATA = {
           17596.68107386998,
           29399.24833170573,
           24248.572331355168,
-          30994.96778564453
+          30994.96778564453,
+          15197.71063701923
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -98265,7 +98549,8 @@ window.BENCHMARK_DATA = {
           55216,
           55216,
           55213,
-          55219
+          55219,
+          55216
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -99539,6 +99824,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
         "message": "perf: keep generator pipeline stages on reference types (#1288)"
+      },
+      {
+        "sha": "2e03b5253bf930ad62647c8b348f0e9838d6bb3b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:41 2026 \u002B0100",
+        "message": "perf: filter logging and memory cache invocations by name before binding (#1287)"
       }
     ],
     "labels": [
@@ -99751,7 +100042,8 @@ window.BENCHMARK_DATA = {
       "7aa48e27",
       "06de17f3",
       "d89448ad",
-      "1ef32f11"
+      "1ef32f11",
+      "2e03b525"
     ],
     "datasets": [
       {
@@ -99967,7 +100259,8 @@ window.BENCHMARK_DATA = {
           92791.63239746094,
           128218.85115559895,
           147834.30563151042,
-          163577.9231282552
+          163577.9231282552,
+          90608.9740600586
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -100166,6 +100459,7 @@ window.BENCHMARK_DATA = {
           273320,
           273321,
           273320,
+          273321,
           273321,
           273321,
           273321,
@@ -100412,7 +100706,8 @@ window.BENCHMARK_DATA = {
           56173.57100736178,
           85125.04235839844,
           93718.3180094401,
-          100879.19391276041
+          100879.19391276041,
+          56373.28612409319
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -100633,7 +100928,8 @@ window.BENCHMARK_DATA = {
           208883,
           208883,
           208881,
-          208882
+          208882,
+          208883
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -100857,7 +101153,8 @@ window.BENCHMARK_DATA = {
           200939.7543422154,
           315013.88619791664,
           322318.67584635416,
-          355293.4598632812
+          355293.4598632812,
+          195707.78119365984
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -101078,7 +101375,8 @@ window.BENCHMARK_DATA = {
           637529,
           637530,
           637530,
-          637530
+          637530,
+          637529
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -101302,7 +101600,8 @@ window.BENCHMARK_DATA = {
           806477.8592447917,
           1515617.2740384615,
           1141256.6232421875,
-          1641312.6059895833
+          1641312.6059895833,
+          787463.8263811384
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -101523,7 +101822,8 @@ window.BENCHMARK_DATA = {
           1692674,
           1692677,
           1692678,
-          1692633
+          1692633,
+          1692671
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -101747,7 +102047,8 @@ window.BENCHMARK_DATA = {
           906287.7469308035,
           1707403.196484375,
           1258781.7377604167,
-          1726287.3828125
+          1726287.3828125,
+          937988.4451171875
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -101968,7 +102269,8 @@ window.BENCHMARK_DATA = {
           1468908,
           1468916,
           1468807,
-          1468879
+          1468879,
+          1468910
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -102192,7 +102494,8 @@ window.BENCHMARK_DATA = {
           1585845.6838541667,
           3142043.5513020833,
           2634328.01796875,
-          3758756.880989583
+          3758756.880989583,
+          1685333.7615885416
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -102413,7 +102716,8 @@ window.BENCHMARK_DATA = {
           4803371,
           4803387,
           4803190,
-          4803303
+          4803303,
+          4803375
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -103483,6 +103787,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
         "message": "perf: keep generator pipeline stages on reference types (#1288)"
+      },
+      {
+        "sha": "2e03b5253bf930ad62647c8b348f0e9838d6bb3b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:41 2026 \u002B0100",
+        "message": "perf: filter logging and memory cache invocations by name before binding (#1287)"
       }
     ],
     "labels": [
@@ -103661,7 +103971,8 @@ window.BENCHMARK_DATA = {
       "7aa48e27",
       "06de17f3",
       "d89448ad",
-      "1ef32f11"
+      "1ef32f11",
+      "2e03b525"
     ],
     "datasets": [
       {
@@ -103843,7 +104154,8 @@ window.BENCHMARK_DATA = {
           364.5599000453949,
           262.714227326711,
           311.44697694778444,
-          272.1574652671814
+          272.1574652671814,
+          372.5745698724474
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -103928,6 +104240,7 @@ window.BENCHMARK_DATA = {
           1024,
           1024,
           1024,
+          1032,
           1032,
           1032,
           1032,
@@ -104220,7 +104533,8 @@ window.BENCHMARK_DATA = {
           451.14591315587364,
           347.9565013249715,
           419.7263999303182,
-          374.4343916819646
+          374.4343916819646,
+          509.51835397084557
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -104232,6 +104546,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1616,
           1616,
           1616,
           1616,
@@ -104597,7 +104912,8 @@ window.BENCHMARK_DATA = {
           657.2700916699001,
           479.82170988718667,
           552.74864421572,
-          490.7468718210856
+          490.7468718210856,
+          703.2089692433675
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -104727,6 +105043,7 @@ window.BENCHMARK_DATA = {
           2632,
           2632,
           2632,
+          1896,
           1896,
           1896,
           1896,
@@ -104974,7 +105291,8 @@ window.BENCHMARK_DATA = {
           209543.14952674278,
           60057.002189127605,
           61142.87376051683,
-          105681.64468149039
+          105681.64468149039,
+          75737.1008626302
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -105161,7 +105479,8 @@ window.BENCHMARK_DATA = {
           23302,
           23306,
           23307,
-          23302
+          23302,
+          23307
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -105351,7 +105670,8 @@ window.BENCHMARK_DATA = {
           16405.064915248327,
           10280.092695871988,
           10787.557303795447,
-          11373.547103881836
+          11373.547103881836,
+          13276.028234209332
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -105538,7 +105858,8 @@ window.BENCHMARK_DATA = {
           19554,
           19850,
           19738,
-          19553
+          19553,
+          19515
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -105728,7 +106049,8 @@ window.BENCHMARK_DATA = {
           11905.955153401692,
           6588.149052429199,
           7064.083303833007,
-          8296.822708129883
+          8296.822708129883,
+          8674.679492405483
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -105915,7 +106237,8 @@ window.BENCHMARK_DATA = {
           14557,
           14325,
           14325,
-          14332
+          14332,
+          14324
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -106985,6 +107308,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
         "message": "perf: keep generator pipeline stages on reference types (#1288)"
+      },
+      {
+        "sha": "2e03b5253bf930ad62647c8b348f0e9838d6bb3b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:41 2026 \u002B0100",
+        "message": "perf: filter logging and memory cache invocations by name before binding (#1287)"
       }
     ],
     "labels": [
@@ -107163,7 +107492,8 @@ window.BENCHMARK_DATA = {
       "7aa48e27",
       "06de17f3",
       "d89448ad",
-      "1ef32f11"
+      "1ef32f11",
+      "2e03b525"
     ],
     "datasets": [
       {
@@ -107345,7 +107675,8 @@ window.BENCHMARK_DATA = {
           1605.2789677937826,
           1202.6676971435547,
           1257.4167702538628,
-          1258.4450730641684
+          1258.4450730641684,
+          1598.131229654948
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -107430,6 +107761,7 @@ window.BENCHMARK_DATA = {
           3040,
           3040,
           3040,
+          3048,
           3048,
           3048,
           3048,
@@ -107722,7 +108054,8 @@ window.BENCHMARK_DATA = {
           1467.8113133748373,
           1197.9393692016602,
           1268.242839540754,
-          1187.2295656204224
+          1187.2295656204224,
+          1555.579008102417
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -107734,6 +108067,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          3488,
           3488,
           3488,
           3488,
@@ -108099,7 +108433,8 @@ window.BENCHMARK_DATA = {
           4495.372175089518,
           3146.931204732259,
           3344.2857507978165,
-          3472.3424201378457
+          3472.3424201378457,
+          4292.691901143392
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -108229,6 +108564,7 @@ window.BENCHMARK_DATA = {
           9440,
           9440,
           9440,
+          8528,
           8528,
           8528,
           8528,
@@ -108476,7 +108812,8 @@ window.BENCHMARK_DATA = {
           251921.30196940104,
           88699.88116048177,
           91525.03142903646,
-          139899.9722330729
+          139899.9722330729,
+          114708.30607386997
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -108663,7 +109000,8 @@ window.BENCHMARK_DATA = {
           41155,
           41139,
           41143,
-          41152
+          41152,
+          41146
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -108853,7 +109191,8 @@ window.BENCHMARK_DATA = {
           29530.221028645832,
           18672.96694946289,
           18918.58982195173,
-          20206.62977701823
+          20206.62977701823,
+          23280.960095214843
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -109040,7 +109379,8 @@ window.BENCHMARK_DATA = {
           30118,
           31432,
           32322,
-          30101
+          30101,
+          30082
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -109230,7 +109570,8 @@ window.BENCHMARK_DATA = {
           44440.479357038224,
           26853.06244913737,
           28545.74460042318,
-          32636.076920572916
+          32636.076920572916,
+          36775.25337001256
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -109417,7 +109758,8 @@ window.BENCHMARK_DATA = {
           60719,
           60493,
           60493,
-          60495
+          60495,
+          60493
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -110487,6 +110829,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
         "message": "perf: keep generator pipeline stages on reference types (#1288)"
+      },
+      {
+        "sha": "2e03b5253bf930ad62647c8b348f0e9838d6bb3b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:41 2026 \u002B0100",
+        "message": "perf: filter logging and memory cache invocations by name before binding (#1287)"
       }
     ],
     "labels": [
@@ -110665,7 +111013,8 @@ window.BENCHMARK_DATA = {
       "7aa48e27",
       "06de17f3",
       "d89448ad",
-      "1ef32f11"
+      "1ef32f11",
+      "2e03b525"
     ],
     "datasets": [
       {
@@ -110847,7 +111196,8 @@ window.BENCHMARK_DATA = {
           139330.34068080358,
           107367.6965657552,
           109294.4905843099,
-          108719.41990309495
+          108719.41990309495,
+          141141.29917689733
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -111025,6 +111375,7 @@ window.BENCHMARK_DATA = {
           224809,
           224809,
           224808,
+          224809,
           224809,
           224809,
           224809,
@@ -111224,7 +111575,8 @@ window.BENCHMARK_DATA = {
           114545.33494466146,
           94474.89698893229,
           96256.074025472,
-          89791.56334577288
+          89791.56334577288,
+          118507.2574898856
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -111411,7 +111763,8 @@ window.BENCHMARK_DATA = {
           209409,
           209409,
           209409,
-          209408
+          209408,
+          209409
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -111601,7 +111954,8 @@ window.BENCHMARK_DATA = {
           392893.94123186386,
           282747.732421875,
           288591.6764322917,
-          298213.92861703725
+          298213.92861703725,
+          370213.11832682294
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -111782,6 +112136,7 @@ window.BENCHMARK_DATA = {
           569234,
           569234,
           569233,
+          569234,
           569234,
           569234,
           569234,
@@ -111978,7 +112333,8 @@ window.BENCHMARK_DATA = {
           4479458.46484375,
           2410362.5864583333,
           2414380.5630208333,
-          3121673.110546875
+          3121673.110546875,
+          3148544.2380022323
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -112165,7 +112521,8 @@ window.BENCHMARK_DATA = {
           1936429,
           1936120,
           1936120,
-          1936409
+          1936409,
+          1936120
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -112355,7 +112712,8 @@ window.BENCHMARK_DATA = {
           1196101.8549107143,
           839190.0126953125,
           853911.0402994792,
-          930975.5447126116
+          930975.5447126116,
+          1006997.7032752404
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -112542,7 +112900,8 @@ window.BENCHMARK_DATA = {
           1119169,
           1229364,
           1341165,
-          1119052
+          1119052,
+          1117076
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -112732,7 +113091,8 @@ window.BENCHMARK_DATA = {
           4069742.744010417,
           2705793.0794270835,
           2980920.7799479165,
-          3245542.7208533655
+          3245542.7208533655,
+          3674312.8234375
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -112919,7 +113279,8 @@ window.BENCHMARK_DATA = {
           5052111,
           5051646,
           5051631,
-          5051806
+          5051806,
+          5051646
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -113989,6 +114350,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 13:55:17 2026 \u002B0100",
         "message": "perf: keep generator pipeline stages on reference types (#1288)"
+      },
+      {
+        "sha": "2e03b5253bf930ad62647c8b348f0e9838d6bb3b",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:55:41 2026 \u002B0100",
+        "message": "perf: filter logging and memory cache invocations by name before binding (#1287)"
       }
     ],
     "labels": [
@@ -114167,7 +114534,8 @@ window.BENCHMARK_DATA = {
       "7aa48e27",
       "06de17f3",
       "d89448ad",
-      "1ef32f11"
+      "1ef32f11",
+      "2e03b525"
     ],
     "datasets": [
       {
@@ -114349,7 +114717,8 @@ window.BENCHMARK_DATA = {
           1993.6566825866698,
           1920.5035002572197,
           3489.0962928771974,
-          3434.8835060119627
+          3434.8835060119627,
+          2664.5658877054852
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -114434,6 +114803,7 @@ window.BENCHMARK_DATA = {
           2288,
           2288,
           2288,
+          2296,
           2296,
           2296,
           2296,
@@ -114726,7 +115096,8 @@ window.BENCHMARK_DATA = {
           1826.4782876968384,
           1779.9603242874146,
           3105.8464778019834,
-          3143.376463317871
+          3143.376463317871,
+          2470.5119822365896
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -114738,6 +115109,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2288,
           2288,
           2288,
           2288,
@@ -115103,7 +115475,8 @@ window.BENCHMARK_DATA = {
           2032.8714556012835,
           2012.5890508379255,
           3488.3039333636943,
-          3491.7328837076825
+          3491.7328837076825,
+          2771.4086100260415
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -115233,6 +115606,7 @@ window.BENCHMARK_DATA = {
           2912,
           2912,
           2912,
+          2640,
           2640,
           2640,
           2640,
@@ -115480,7 +115854,8 @@ window.BENCHMARK_DATA = {
           7344.001352945964,
           7264.794952392578,
           14814.037363324847,
-          14667.706376211983
+          14667.706376211983,
+          10409.612694373498
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -115625,6 +116000,7 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11049,
+          11048,
           11048,
           11048,
           11048,
@@ -115857,7 +116233,8 @@ window.BENCHMARK_DATA = {
           6670.487081255232,
           6294.744470868792,
           12970.438728919396,
-          13221.74696451823
+          13221.74696451823,
+          9005.945073054387
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -116041,6 +116418,7 @@ window.BENCHMARK_DATA = {
           14632,
           14632,
           14632,
+          14633,
           14633,
           14633,
           14633,
@@ -116234,7 +116612,8 @@ window.BENCHMARK_DATA = {
           6925.088728332519,
           7022.338956197103,
           13522.120101928711,
-          13810.028450012207
+          13810.028450012207,
+          9459.15983428955
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -116418,6 +116797,7 @@ window.BENCHMARK_DATA = {
           14614,
           14614,
           14614,
+          14620,
           14620,
           14620,
           14620,
