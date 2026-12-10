@@ -479,7 +479,7 @@ internal static partial class MockGeneratorHelpers
 	{
 		Compilation compilation = semanticModel.Compilation;
 		if (node is not InvocationExpressionSyntax { Expression: MemberAccessExpressionSyntax memberAccess, } ||
-		    semanticModel.GetSymbolInfo(memberAccess.Expression, cancellationToken).Symbol is not INamedTypeSymbol type ||
+		    ResolveReceiverAsType(semanticModel, memberAccess.Expression) is not { } type ||
 		    !(type.IsSealed || type.IsRecord) ||
 		    !IsConstructibleSut(type, compilation) ||
 		    IsFrameworkNamespace(type.ContainingNamespace) ||

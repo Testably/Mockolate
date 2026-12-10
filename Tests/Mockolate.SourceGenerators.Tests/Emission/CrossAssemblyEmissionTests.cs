@@ -798,6 +798,44 @@ public sealed partial class CrossAssemblyEmissionTests
 		                            }
 		                            """);
 
+	[Test]
+	public async Task ReferencedAssemblyMockingTheSameType_ShouldNotConflict()
+	{
+		MetadataReference external = Generator.CompileWithGenerator("""
+		                                                             using Mockolate;
+
+		                                                             namespace Ext;
+
+		                                                             public interface IRemoteClock
+		                                                             {
+		                                                             	int Now();
+		                                                             }
+
+		                                                             public static class Factory
+		                                                             {
+		                                                             	public static IRemoteClock Create() => IRemoteClock.CreateMock();
+		                                                             }
+		                                                             """);
+
+		GeneratorResult result = Generator.RunWithReferences("""
+		                                                     using Mockolate;
+
+		                                                     namespace MyCode;
+
+		                                                     public class Program
+		                                                     {
+		                                                         public static void Main(string[] args)
+		                                                         {
+		                                                             Ext.IRemoteClock sut = Ext.IRemoteClock.CreateMock();
+		                                                             sut.Mock.Setup.Now().Returns(1);
+		                                                         }
+		                                                     }
+		                                                     """, [external,]);
+
+		await That(result.Diagnostics).IsEmpty()
+			.Because("the mocks of the referenced assembly are internal, so the consumer only sees its own");
+	}
+
 	private static MetadataReference CompileClientBaseAssembly(bool grantsInternalsVisibleTo)
 	{
 		string internalsVisibleTo = grantsInternalsVisibleTo

@@ -144,6 +144,36 @@ public static class Generator
 	}
 
 	/// <summary>
+	///     Compiles the <paramref name="source" /> with the generator into an in-memory library named
+	///     <paramref name="assemblyName" /> and returns a reference to it.
+	/// </summary>
+	public static MetadataReference CompileWithGenerator([StringSyntax("c#-test")] string source,
+		string assemblyName = "ExternalAssembly")
+	{
+		CSharpParseOptions parseOptions = new(LanguageVersion.CSharp14);
+		CSharpCompilation compilation = CSharpCompilation.Create(
+			assemblyName,
+			[CSharpSyntaxTree.ParseText(source, parseOptions),],
+			GetReferences([]),
+			new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary,
+				nullableContextOptions: NullableContextOptions.Enable));
+		CSharpGeneratorDriver.Create([new MockGenerator().AsSourceGenerator(),], [], parseOptions)
+			.RunGeneratorsAndUpdateCompilation(compilation, out Compilation outputCompilation, out _);
+
+		using MemoryStream stream = new();
+		EmitResult emitResult = outputCompilation.Emit(stream);
+		if (!emitResult.Success)
+		{
+			throw new InvalidOperationException(string.Join(Environment.NewLine, emitResult.Diagnostics
+				.Where(diagnostic => diagnostic.Severity == DiagnosticSeverity.Error)
+				.Select(diagnostic => diagnostic.ToString())));
+		}
+
+		stream.Position = 0;
+		return MetadataReference.CreateFromStream(stream);
+	}
+
+	/// <summary>
 	///     Runs the generator and then <paramref name="analyzer" /> on the compilation with the generated sources, as
 	///     in a build, and returns the compiler and analyzer diagnostics as <c>Id: message</c>.
 	/// </summary>

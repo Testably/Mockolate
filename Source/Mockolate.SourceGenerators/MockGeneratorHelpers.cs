@@ -60,9 +60,9 @@ internal static partial class MockGeneratorHelpers
 	}
 
 	internal static IEnumerable<MockClass> ExtractMockOrMockFactoryCreateSyntaxOrDefault(
-		this SyntaxNode syntaxNode, SemanticModel semanticModel)
+		this SyntaxNode syntaxNode, SemanticModel semanticModel, CancellationToken cancellationToken)
 	{
-		foreach (ITypeSymbol[] types in syntaxNode.ExtractMockedTypes(semanticModel))
+		foreach (ITypeSymbol[] types in syntaxNode.ExtractMockedTypes(semanticModel, cancellationToken))
 		{
 			yield return CreateMockClass(semanticModel.Compilation, types);
 			if (types.Length == 1 && GetHttpMessageHandler(types[0]) is { } httpMessageHandlerType)
@@ -88,12 +88,18 @@ internal static partial class MockGeneratorHelpers
 	///     The types of the mocks that a <c>CreateMock</c> call or an <c>Implementing&lt;T&gt;</c> chain creates.
 	/// </summary>
 	internal static IEnumerable<ITypeSymbol[]> ExtractMockedTypes(this SyntaxNode syntaxNode,
-		SemanticModel semanticModel)
+		SemanticModel semanticModel, CancellationToken cancellationToken)
 	{
 		// Static extension methods
 		if (syntaxNode is InvocationExpressionSyntax invocation && !syntaxNode.IsSealedCreateMockInvocation())
 		{
-			SymbolInfo symbolInfo = semanticModel.GetSymbolInfo(invocation);
+			if (TryGetMockedTypesWithoutBinding(invocation, semanticModel, cancellationToken, out ITypeSymbol[] mockedTypes))
+			{
+				yield return mockedTypes;
+				yield break;
+			}
+
+			SymbolInfo symbolInfo = semanticModel.GetSymbolInfo(invocation, cancellationToken);
 			IMethodSymbol? methodSymbol = symbolInfo.Symbol as IMethodSymbol ?? symbolInfo.CandidateSymbols.OfType<IMethodSymbol>().FirstOrDefault();
 			if (methodSymbol is not null && symbolInfo.IsCreateMockInvocation())
 			{
@@ -117,7 +123,7 @@ internal static partial class MockGeneratorHelpers
 
 				while (true)
 				{
-					symbolInfo = semanticModel.GetSymbolInfo(currentInvocation);
+					symbolInfo = semanticModel.GetSymbolInfo(currentInvocation, cancellationToken);
 					methodSymbol = symbolInfo.Symbol as IMethodSymbol
 					               ?? symbolInfo.CandidateSymbols.OfType<IMethodSymbol>().FirstOrDefault();
 
@@ -150,12 +156,12 @@ internal static partial class MockGeneratorHelpers
 				if (chainRootExpression != null)
 				{
 					// For instance receiver: variable/field/property -> type via TypeInfo
-					rootType = semanticModel.GetTypeInfo(chainRootExpression).Type;
+					rootType = semanticModel.GetTypeInfo(chainRootExpression, cancellationToken).Type;
 
 					// For static receiver: type name like "MyService" -> symbol is INamedTypeSymbol
 					if (rootType == null)
 					{
-						ISymbol? rootSymbol = semanticModel.GetSymbolInfo(chainRootExpression).Symbol;
+						ISymbol? rootSymbol = semanticModel.GetSymbolInfo(chainRootExpression, cancellationToken).Symbol;
 						rootType = rootSymbol as ITypeSymbol;
 					}
 				}
