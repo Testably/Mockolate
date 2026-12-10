@@ -50,6 +50,7 @@ isEnabledByDefault: true,
 	private static void AnalyzeInvocation(SyntaxNodeAnalysisContext context)
 	{
 		if (context.Node is not InvocationExpressionSyntax { Expression: MemberAccessExpressionSyntax memberAccess, } invocation ||
+		    !AdapterShapes.LoggingFacadeMembers.Contains(memberAccess.Name.Identifier.ValueText) ||
 		    context.SemanticModel.GetSymbolInfo(invocation, context.CancellationToken).Symbol is not IMethodSymbol method ||
 		    GetLoggingClass(method) is not { } loggingClass ||
 		    context.SemanticModel.GetTypeInfo(memberAccess.Expression, context.CancellationToken).Type is not { } receiverType ||

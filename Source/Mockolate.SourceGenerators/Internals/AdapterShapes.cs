@@ -122,6 +122,29 @@ internal static class AdapterShapes
 	public static AdapterMemberSignature MemoryCacheRemove { get; } = new("Remove", [], "void", "object");
 
 	/// <summary>
+	///     The names of the members that the generated <c>MockolateLogging</c> and <c>MockolateLoggerFactoryLogging</c>
+	///     classes add to the setup and verify facades.
+	/// </summary>
+	/// <remarks>
+	///     Lets the analyzers skip binding every other invocation.
+	/// </remarks>
+	public static HashSet<string> LoggingFacadeMembers { get; } = new(StringComparer.Ordinal)
+	{
+		"BeginScope", "Log", "LogTrace", "LogDebug", "LogInformation", "LogWarning", "LogError", "LogCritical",
+	};
+
+	/// <summary>
+	///     The names of the members that the generated <c>MockolateCaching</c> class adds to the setup and verify facades.
+	/// </summary>
+	/// <remarks>
+	///     Lets the analyzers skip binding every other invocation.
+	/// </remarks>
+	public static HashSet<string> MemoryCacheFacadeMembers { get; } = new(StringComparer.Ordinal)
+	{
+		"Get", "Set",
+	};
+
+	/// <summary>
 	///     The properties of <c>ICacheEntry</c> that the generated cache entries implement, with their types and whether
 	///     they have a setter. <c>ICacheEntry</c> must have exactly these abstract members, besides
 	///     <see cref="IDisposable.Dispose" />.
