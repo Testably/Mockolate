@@ -318,15 +318,7 @@ public class VerificationResult<TVerify> : IVerificationResult<TVerify>, IVerifi
 		/// <inheritdoc cref="IVerificationWait.WaitUntil(IMockInteractions, Func{bool}, TimeSpan)" />
 		bool IVerificationWait.WaitUntil(IMockInteractions interactions, Func<bool> check, TimeSpan elapsed)
 		{
-			TimeSpan? remaining = null;
-			if (_timeout is not null)
-			{
-				// An infinite timeout (Timeout.InfiniteTimeSpan) stays infinite.
-				remaining = _timeout.Value < TimeSpan.Zero ? _timeout.Value
-					: _timeout.Value > elapsed ? _timeout.Value - elapsed
-					: TimeSpan.Zero;
-			}
-
+			TimeSpan? remaining = _timeout is null ? null : OrderedVerification.GetRemaining(_timeout.Value, elapsed);
 			return WaitUntilAsync(interactions, check, CancellationToken.None, remaining)
 				.ConfigureAwait(false).GetAwaiter().GetResult();
 		}

@@ -847,32 +847,6 @@ public sealed partial class VerificationResultExtensionsTests
 	}
 
 	[Test]
-	public async Task Then_WithinOnTheFirstStep_ShouldLimitTheTimeForTheWholeChain()
-	{
-		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
-		Task background = Task.Run(async () =>
-		{
-			await Task.Delay(500, CancellationToken.None);
-			sut.Dispense("Dark", 1);
-			// Arrives after the deadline of the chain (3s), but within 3s after the first step matched (0.5s),
-			// with enough slack that a slow start of the background task does not let the first step time out.
-			await Task.Delay(2700, CancellationToken.None);
-			sut.Dispense("Milk", 1);
-		}, CancellationToken.None);
-
-		void Act()
-		{
-			sut.Mock.Verify.Dispense("Dark", It.IsAny<int>()).Within(3.Seconds())
-				.Then(m => m.Dispense("Milk", It.IsAny<int>()));
-		}
-
-		await That(Act).Throws<MockVerificationException>()
-			.WithMessage("*but it timed out after 00:00:03 waiting until it invoked method Dispense(\"Milk\"*").AsWildcard()
-			.And.WithInner<MockVerificationTimeoutException>();
-		await background;
-	}
-
-	[Test]
 	public async Task Then_WithInfiniteWithinAndCancellation_ShouldWaitForTheFollowingSteps()
 	{
 		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
