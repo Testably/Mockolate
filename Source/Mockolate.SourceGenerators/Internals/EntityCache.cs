@@ -33,6 +33,8 @@ internal sealed class EntityCache
 
 	private readonly ConcurrentDictionary<ITypeSymbol, MockClass> _discoveredMock = new(SymbolEqualityComparer.Default);
 
+	private readonly ConcurrentDictionary<ITypeSymbol[], MockClass[]> _createdMocks = new(TypesComparer.Instance);
+
 	private readonly Dictionary<IAssemblySymbol, string> _externAliases;
 
 	private EntityCache(Compilation compilation)
@@ -69,6 +71,13 @@ internal sealed class EntityCache
 	/// </summary>
 	public MockClass GetOrAddDiscoveredMock(INamedTypeSymbol symbol, Func<INamedTypeSymbol, MockClass> factory)
 		=> _discoveredMock.GetOrAdd(symbol, s => factory((INamedTypeSymbol)s));
+
+	/// <summary>
+	///     The mocks that a <c>CreateMock</c> call of the <paramref name="types" /> creates, shared by all calls of the same
+	///     types, so that a type mocked in many places is modelled only once.
+	/// </summary>
+	public MockClass[] GetOrAddCreatedMocks(ITypeSymbol[] types, Func<ITypeSymbol[], MockClass[]> factory)
+		=> _createdMocks.GetOrAdd(types, factory);
 
 	public MethodParameter GetOrAddParameter(IParameterSymbol symbol, Func<IParameterSymbol, MethodParameter> factory)
 		=> _parameters.GetOrAdd(symbol, factory);
@@ -120,6 +129,26 @@ internal sealed class EntityCache
 		       attributes.Where(attribute => !externAliases.ContainsKey(attribute.ContainingAssembly) &&
 		                                     compilation.IsSymbolAccessibleWithin(attribute, compilation.Assembly))
 			       .Take(2).Count() == 1;
+	}
+
+	private sealed class TypesComparer : IEqualityComparer<ITypeSymbol[]>
+	{
+		public static TypesComparer Instance { get; } = new();
+
+		public bool Equals(ITypeSymbol[]? x, ITypeSymbol[]? y)
+			=> x is not null && y is not null &&
+			   x.SequenceEqual(y, SymbolEqualityComparer.IncludeNullability);
+
+		public int GetHashCode(ITypeSymbol[] types)
+		{
+			int hashCode = types.Length;
+			foreach (ITypeSymbol type in types)
+			{
+				hashCode = unchecked((hashCode * 17) + SymbolEqualityComparer.IncludeNullability.GetHashCode(type));
+			}
+
+			return hashCode;
+		}
 	}
 
 	public readonly struct Scope : IDisposable

@@ -62,26 +62,36 @@ internal static partial class MockGeneratorHelpers
 	internal static IEnumerable<MockClass> ExtractMockOrMockFactoryCreateSyntaxOrDefault(
 		this SyntaxNode syntaxNode, SemanticModel semanticModel, CancellationToken cancellationToken)
 	{
+		Compilation compilation = semanticModel.Compilation;
 		foreach (ITypeSymbol[] types in syntaxNode.ExtractMockedTypes(semanticModel, cancellationToken))
 		{
-			yield return CreateMockClass(semanticModel.Compilation, types);
-			if (types.Length == 1 && GetHttpMessageHandler(types[0]) is { } httpMessageHandlerType)
+			MockClass[] mocks = EntityCache.Current is { } cache
+				? cache.GetOrAddCreatedMocks(types, mockedTypes => CreateMockClasses(mockedTypes, compilation))
+				: CreateMockClasses(types, compilation);
+			foreach (MockClass mock in mocks)
 			{
-				// When using HttpClient as a mock, we also have to create a mock of the HttpMessageHandler, that can be used as constructor parameter.
-				yield return new MockClass([httpMessageHandlerType,], semanticModel.Compilation);
-			}
-
-			foreach (ITypeSymbol adapterReturnType in types.SelectMany(GetAdapterMockedReturnTypes).Distinct<ITypeSymbol>(SymbolEqualityComparer.Default))
-			{
-				yield return new MockClass([adapterReturnType,], semanticModel.Compilation);
-			}
-
-			foreach (MockClass dependencyMock in GetConstructorDependencyMockTypes(types[0], semanticModel.Compilation)
-				         .SelectMany(type => CreateDependencyMockClasses(type, semanticModel.Compilation)))
-			{
-				yield return dependencyMock;
+				yield return mock;
 			}
 		}
+	}
+
+	private static MockClass[] CreateMockClasses(ITypeSymbol[] types, Compilation compilation)
+	{
+		List<MockClass> mocks = [CreateMockClass(compilation, types),];
+		if (types.Length == 1 && GetHttpMessageHandler(types[0]) is { } httpMessageHandlerType)
+		{
+			// When using HttpClient as a mock, we also have to create a mock of the HttpMessageHandler, that can be used as constructor parameter.
+			mocks.Add(new MockClass([httpMessageHandlerType,], compilation));
+		}
+
+		foreach (ITypeSymbol adapterReturnType in types.SelectMany(GetAdapterMockedReturnTypes).Distinct<ITypeSymbol>(SymbolEqualityComparer.Default))
+		{
+			mocks.Add(new MockClass([adapterReturnType,], compilation));
+		}
+
+		mocks.AddRange(GetConstructorDependencyMockTypes(types[0], compilation)
+			.SelectMany(type => CreateDependencyMockClasses(type, compilation)));
+		return mocks.ToArray();
 	}
 
 	/// <summary>
