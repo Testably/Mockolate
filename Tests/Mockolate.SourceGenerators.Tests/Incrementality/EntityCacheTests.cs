@@ -44,11 +44,12 @@ public sealed class EntityCacheTests
 
 	private static MockClass[][] ExtractMocks(string source)
 	{
+		CSharpParseOptions parseOptions = new(LanguageVersion.CSharp14);
 		CSharpCompilation compilation = CSharpCompilation.Create($"Cache{Guid.NewGuid():N}",
-			[CSharpSyntaxTree.ParseText(source, new CSharpParseOptions(LanguageVersion.CSharp14), "Tests.cs"),],
+			[CSharpSyntaxTree.ParseText(source, parseOptions, "Tests.cs"),],
 			Generator.GetReferences([]),
 			new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
-		CSharpGeneratorDriver.Create(new MockGenerator())
+		CSharpGeneratorDriver.Create([new MockGenerator().AsSourceGenerator(),], parseOptions: parseOptions)
 			.RunGeneratorsAndUpdateCompilation(compilation, out Compilation output, out _);
 
 		SyntaxTree tree = output.SyntaxTrees.Single(syntaxTree => syntaxTree.FilePath == "Tests.cs");
