@@ -24,13 +24,13 @@ public class MockGenerator : IIncrementalGenerator
 		{
 			// Every generated type is embedded, so that projects which see each other's internals do not get conflicting types.
 			ctx.AddEmbeddedAttributeDefinition();
-			ctx.AddSource("Mock.g.cs", ToSource(SourceTemplates.MockClass(), EquatableArray<string>.Empty));
-			ctx.AddSource("AutoMockArguments.g.cs", ToSource(SourceTemplates.AutoMockArgumentsShared(), EquatableArray<string>.Empty));
-			ctx.AddSource("AutoMockArguments.TUnit.g.cs", ToSource(SourceTemplates.AutoMockArgumentsForTUnit(), EquatableArray<string>.Empty));
-			ctx.AddSource("AutoMockArguments.Xunit2.g.cs", ToSource(SourceTemplates.AutoMockArgumentsForXunit2(), EquatableArray<string>.Empty));
-			ctx.AddSource("AutoMockArguments.Xunit3.g.cs", ToSource(SourceTemplates.AutoMockArgumentsForXunit3(), EquatableArray<string>.Empty));
-			ctx.AddSource("AutoMockArguments.NUnit.g.cs", ToSource(SourceTemplates.AutoMockArgumentsForNUnit(), EquatableArray<string>.Empty));
-			ctx.AddSource("AutoMockArguments.MSTest.g.cs", ToSource(SourceTemplates.AutoMockArgumentsForMSTest(), EquatableArray<string>.Empty));
+			ctx.AddSource("Mock.g.cs", ToSource(SourceTemplates.MockClass()));
+			ctx.AddSource("AutoMockArguments.g.cs", ToSource(SourceTemplates.AutoMockArgumentsShared()));
+			ctx.AddSource("AutoMockArguments.TUnit.g.cs", ToSource(SourceTemplates.AutoMockArgumentsForTUnit()));
+			ctx.AddSource("AutoMockArguments.Xunit2.g.cs", ToSource(SourceTemplates.AutoMockArgumentsForXunit2()));
+			ctx.AddSource("AutoMockArguments.Xunit3.g.cs", ToSource(SourceTemplates.AutoMockArgumentsForXunit3()));
+			ctx.AddSource("AutoMockArguments.NUnit.g.cs", ToSource(SourceTemplates.AutoMockArgumentsForNUnit()));
+			ctx.AddSource("AutoMockArguments.MSTest.g.cs", ToSource(SourceTemplates.AutoMockArgumentsForMSTest()));
 		});
 
 		// Per-mock stream. Equality on MockClass is now keyed only on its canonical identity
@@ -265,7 +265,7 @@ public class MockGenerator : IIncrementalGenerator
 					ToSource(SourceTemplates.ParameterArg(
 						emitUnionAttributePolyfill: !source.Right.Union,
 						emitOverloadResolutionPriorityPolyfill: !source.Right.Priority,
-						emitCallerArgumentExpressionPolyfill: !source.Right.CallerArgumentExpression), EquatableArray<string>.Empty));
+						emitCallerArgumentExpressionPolyfill: !source.Right.CallerArgumentExpression)));
 			}
 		});
 
@@ -567,8 +567,8 @@ public class MockGenerator : IIncrementalGenerator
 				                string.Equals(attribute.AttributeClass?.ToDisplayString(), "Microsoft.CodeAnalysis.EmbeddedAttribute", StringComparison.Ordinal))))
 			.ToArray();
 
-	private static SourceText ToSource(string source, EquatableArray<string> externAliases)
-		=> SourceText.From(SourceTemplates.ExpandCrefs(WithExternAliases(source, externAliases)), Encoding.UTF8);
+	private static SourceText ToSource(string source, EquatableArray<string>? externAliases = null)
+		=> SourceText.From(SourceTemplates.ExpandCrefs(externAliases is null ? source : WithExternAliases(source, externAliases)), Encoding.UTF8);
 
 	private static EquatableArray<string> GetExternAliases(Compilation compilation)
 		=> new(compilation.References

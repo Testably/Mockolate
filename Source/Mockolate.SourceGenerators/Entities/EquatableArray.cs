@@ -20,11 +20,6 @@ namespace Mockolate.SourceGenerators.Entities;
 public sealed class EquatableArray<T> : IEquatable<EquatableArray<T>>, IEnumerable<T>
 	where T : IEquatable<T>
 {
-	/// <summary>
-	///     An empty array.
-	/// </summary>
-	public static EquatableArray<T> Empty { get; } = new([]);
-
 	private readonly T[]? _array;
 
 	/// <see cref="EquatableArray{T}" />
