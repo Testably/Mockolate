@@ -2496,6 +2496,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 10:43:36 2026 \u002B0100",
         "message": "fix: embed generated types so projects with InternalsVisibleTo do not conflict (#1284)"
+      },
+      {
+        "sha": "7aa48e27078f05ced4f6799a6a417be82eaf7be8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
+        "message": "perf: create the initialization lock of a property setup on first use (#1285)"
       }
     ],
     "labels": [
@@ -2914,7 +2920,8 @@ window.BENCHMARK_DATA = {
       "1079e104",
       "5e3444fe",
       "67952d86",
-      "e7a7ca6b"
+      "e7a7ca6b",
+      "7aa48e27"
     ],
     "datasets": [
       {
@@ -3336,7 +3343,8 @@ window.BENCHMARK_DATA = {
           170.0311462720235,
           214.153524128596,
           224.04035085042318,
-          159.641175365448
+          159.641175365448,
+          161.27090198653084
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3665,6 +3673,7 @@ window.BENCHMARK_DATA = {
           800,
           800,
           800,
+          808,
           808,
           808,
           808,
@@ -4193,7 +4202,8 @@ window.BENCHMARK_DATA = {
           27759.66899762835,
           63499.19314575195,
           40085.53955891927,
-          29135.444571940105
+          29135.444571940105,
+          28486.56570638021
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4620,6 +4630,7 @@ window.BENCHMARK_DATA = {
           9056,
           9056,
           9050,
+          9056,
           9056
         ],
         "borderColor": "#A052B0",
@@ -5050,7 +5061,8 @@ window.BENCHMARK_DATA = {
           3408.953297932943,
           4626.150838724772,
           4447.263158162435,
-          3324.8541732788085
+          3324.8541732788085,
+          3292.355864388602
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5211,6 +5223,7 @@ window.BENCHMARK_DATA = {
           7896,
           7896,
           7896,
+          7864,
           7864,
           7864,
           7864,
@@ -5907,7 +5920,8 @@ window.BENCHMARK_DATA = {
           3220.3895329793295,
           4678.90400950114,
           4577.726646968296,
-          3320.72988480788
+          3320.72988480788,
+          3256.1120200523965
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -6334,6 +6348,7 @@ window.BENCHMARK_DATA = {
           6930,
           6930,
           6919,
+          6930,
           6930
         ],
         "borderColor": "#4A6FA5",
@@ -6764,7 +6779,8 @@ window.BENCHMARK_DATA = {
           168.9695940176646,
           204.12307551701863,
           250.42355295817057,
-          224.94634849230448
+          224.94634849230448,
+          162.98934707274805
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -6930,6 +6946,7 @@ window.BENCHMARK_DATA = {
           736,
           736,
           736,
+          616,
           616,
           616,
           616,
@@ -7621,7 +7638,8 @@ window.BENCHMARK_DATA = {
           199.43407832659207,
           255.99331477972177,
           298.6830127579825,
-          199.1369765440623
+          199.1369765440623,
+          193.70679676532745
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -7995,6 +8013,7 @@ window.BENCHMARK_DATA = {
           1352,
           1352,
           1352,
+          1064,
           1064,
           1064,
           1064,
@@ -10558,6 +10577,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 10:43:36 2026 \u002B0100",
         "message": "fix: embed generated types so projects with InternalsVisibleTo do not conflict (#1284)"
+      },
+      {
+        "sha": "7aa48e27078f05ced4f6799a6a417be82eaf7be8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
+        "message": "perf: create the initialization lock of a property setup on first use (#1285)"
       }
     ],
     "labels": [
@@ -10976,7 +11001,8 @@ window.BENCHMARK_DATA = {
       "1079e104",
       "5e3444fe",
       "67952d86",
-      "e7a7ca6b"
+      "e7a7ca6b",
+      "7aa48e27"
     ],
     "datasets": [
       {
@@ -11398,7 +11424,8 @@ window.BENCHMARK_DATA = {
           157.38316197395324,
           130.22864809036255,
           178.7213489373525,
-          161.64102977116903
+          161.64102977116903,
+          132.81831037203472
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -11727,6 +11754,7 @@ window.BENCHMARK_DATA = {
           712,
           712,
           712,
+          720,
           720,
           720,
           720,
@@ -12255,7 +12283,8 @@ window.BENCHMARK_DATA = {
           15204.160135904947,
           11009.322420247396,
           12353.931848144532,
-          15718.495380108174
+          15718.495380108174,
+          10762.179931640625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -12679,6 +12708,7 @@ window.BENCHMARK_DATA = {
           12761,
           12761,
           12921,
+          12761,
           12761,
           12761,
           12761,
@@ -13112,7 +13142,8 @@ window.BENCHMARK_DATA = {
           5543.8747416178385,
           4292.455779012044,
           5121.911116027832,
-          5950.486935424805
+          5950.486935424805,
+          4097.956871541342
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -13273,6 +13304,7 @@ window.BENCHMARK_DATA = {
           9264,
           9264,
           9264,
+          9192,
           9192,
           9192,
           9192,
@@ -13969,7 +14001,8 @@ window.BENCHMARK_DATA = {
           225485.0375413161,
           195680.5415527344,
           146191.43025716147,
-          225299.02169363838
+          225299.02169363838,
+          196685.0167061942
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -14396,7 +14429,8 @@ window.BENCHMARK_DATA = {
           15618,
           15619,
           15579,
-          15618
+          15618,
+          15700
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -14826,7 +14860,8 @@ window.BENCHMARK_DATA = {
           176.8913551228387,
           153.09087638854982,
           199.78635450998942,
-          183.49622559547424
+          183.49622559547424,
+          158.6345722583624
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -14967,6 +15002,7 @@ window.BENCHMARK_DATA = {
           7352,
           7352,
           7352,
+          512,
           512,
           512,
           512,
@@ -15683,7 +15719,8 @@ window.BENCHMARK_DATA = {
           160.80874360402424,
           125.431969277064,
           176.79486594200134,
-          176.4016971417836
+          176.4016971417836,
+          126.19530533154806
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -15817,6 +15854,7 @@ window.BENCHMARK_DATA = {
           1376,
           1376,
           1376,
+          1392,
           1392,
           1392,
           1392,
@@ -18620,6 +18658,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 10:43:36 2026 \u002B0100",
         "message": "fix: embed generated types so projects with InternalsVisibleTo do not conflict (#1284)"
+      },
+      {
+        "sha": "7aa48e27078f05ced4f6799a6a417be82eaf7be8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
+        "message": "perf: create the initialization lock of a property setup on first use (#1285)"
       }
     ],
     "labels": [
@@ -19038,7 +19082,8 @@ window.BENCHMARK_DATA = {
       "1079e104",
       "5e3444fe",
       "67952d86",
-      "e7a7ca6b"
+      "e7a7ca6b",
+      "7aa48e27"
     ],
     "datasets": [
       {
@@ -19460,7 +19505,8 @@ window.BENCHMARK_DATA = {
           373.87060341468225,
           2275.094035557338,
           502.99117844899496,
-          550.8432905197144
+          550.8432905197144,
+          399.26960207621255
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -19789,6 +19835,7 @@ window.BENCHMARK_DATA = {
           1824,
           1824,
           1840,
+          1848,
           1848,
           1848,
           1848,
@@ -20317,7 +20364,8 @@ window.BENCHMARK_DATA = {
           464509.8595052083,
           1825882.486328125,
           605440.162109375,
-          601694.835546875
+          601694.835546875,
+          462211.67713341344
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -20744,7 +20792,8 @@ window.BENCHMARK_DATA = {
           38379,
           38369,
           38571,
-          38571
+          38571,
+          38491
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -21174,7 +21223,8 @@ window.BENCHMARK_DATA = {
           115060.47873159555,
           275551.34026227676,
           152340.18193359376,
-          216289.98831380208
+          216289.98831380208,
+          115310.4229329427
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -21601,7 +21651,8 @@ window.BENCHMARK_DATA = {
           28104,
           28080,
           28156,
-          28156
+          28156,
+          28160
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -22031,7 +22082,8 @@ window.BENCHMARK_DATA = {
           144307.476171875,
           299371.9152483259,
           189336.64615885416,
-          246120.4662434896
+          246120.4662434896,
+          144516.20841471353
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -22458,7 +22510,8 @@ window.BENCHMARK_DATA = {
           30273,
           30232,
           30273,
-          30259
+          30259,
+          30273
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -22888,7 +22941,8 @@ window.BENCHMARK_DATA = {
           287.61350396701266,
           1741.9102292742048,
           383.0699233641991,
-          355.30006108965193
+          355.30006108965193,
+          285.771470228831
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -23315,6 +23369,7 @@ window.BENCHMARK_DATA = {
           1216,
           1216,
           1216,
+          1216,
           1216
         ],
         "borderColor": "#E84393",
@@ -23541,7 +23596,8 @@ window.BENCHMARK_DATA = {
           554.5579603830973,
           2565.1713518778483,
           566.5391960144043,
-          522.6340585708618
+          522.6340585708618,
+          402.95728527704875
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -23711,6 +23767,7 @@ window.BENCHMARK_DATA = {
           2208,
           2208,
           2208,
+          1744,
           1744,
           1744,
           1744,
@@ -26274,6 +26331,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 10:43:36 2026 \u002B0100",
         "message": "fix: embed generated types so projects with InternalsVisibleTo do not conflict (#1284)"
+      },
+      {
+        "sha": "7aa48e27078f05ced4f6799a6a417be82eaf7be8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
+        "message": "perf: create the initialization lock of a property setup on first use (#1285)"
       }
     ],
     "labels": [
@@ -26692,7 +26755,8 @@ window.BENCHMARK_DATA = {
       "1079e104",
       "5e3444fe",
       "67952d86",
-      "e7a7ca6b"
+      "e7a7ca6b",
+      "7aa48e27"
     ],
     "datasets": [
       {
@@ -27114,7 +27178,8 @@ window.BENCHMARK_DATA = {
           1013.1354367574056,
           6663.88861318735,
           1292.1300788879394,
-          1251.3095085144043
+          1251.3095085144043,
+          1010.8917626698811
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -27443,6 +27508,7 @@ window.BENCHMARK_DATA = {
           2760,
           2760,
           2776,
+          2784,
           2784,
           2784,
           2784,
@@ -27971,7 +28037,8 @@ window.BENCHMARK_DATA = {
           475687.5053059896,
           1937344.0174278845,
           617045.5627604167,
-          607578.696890024
+          607578.696890024,
+          474273.1318359375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -28398,7 +28465,8 @@ window.BENCHMARK_DATA = {
           46962,
           48068,
           48142,
-          48142
+          48142,
+          48079
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -28828,7 +28896,8 @@ window.BENCHMARK_DATA = {
           129113.74759347098,
           362846.60419921874,
           173324.90762765068,
-          235716.17830403647
+          235716.17830403647,
+          133295.05116489955
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -29254,6 +29323,7 @@ window.BENCHMARK_DATA = {
           41215,
           41215,
           41272,
+          41271,
           41271,
           41271
         ],
@@ -29685,7 +29755,8 @@ window.BENCHMARK_DATA = {
           163435.5584309896,
           455169.4449986049,
           209980.74246920072,
-          269437.68870192306
+          269437.68870192306,
+          162525.64378138952
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -30112,7 +30183,8 @@ window.BENCHMARK_DATA = {
           49930,
           49926,
           49930,
-          49926
+          49926,
+          49930
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -30542,7 +30614,8 @@ window.BENCHMARK_DATA = {
           672.7926146189371,
           3717.3298161824546,
           884.6544452394758,
-          840.4426324208578
+          840.4426324208578,
+          679.8730395180838
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -30969,6 +31042,7 @@ window.BENCHMARK_DATA = {
           2296,
           2296,
           2296,
+          2296,
           2296
         ],
         "borderColor": "#E84393",
@@ -31195,7 +31269,8 @@ window.BENCHMARK_DATA = {
           1788.299702835083,
           10892.584037272136,
           2476.006871904646,
-          2502.7851096561976
+          2502.7851096561976,
+          1891.1163696289063
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -31365,6 +31440,7 @@ window.BENCHMARK_DATA = {
           5248,
           5248,
           5248,
+          4808,
           4808,
           4808,
           4808,
@@ -33928,6 +34004,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 10:43:36 2026 \u002B0100",
         "message": "fix: embed generated types so projects with InternalsVisibleTo do not conflict (#1284)"
+      },
+      {
+        "sha": "7aa48e27078f05ced4f6799a6a417be82eaf7be8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
+        "message": "perf: create the initialization lock of a property setup on first use (#1285)"
       }
     ],
     "labels": [
@@ -34346,7 +34428,8 @@ window.BENCHMARK_DATA = {
       "1079e104",
       "5e3444fe",
       "67952d86",
-      "e7a7ca6b"
+      "e7a7ca6b",
+      "7aa48e27"
     ],
     "datasets": [
       {
@@ -34768,7 +34851,8 @@ window.BENCHMARK_DATA = {
           150.21303464571636,
           113.51732751301357,
           95.57581641674042,
-          87.67416468461354
+          87.67416468461354,
+          109.80899045467376
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -35097,6 +35181,7 @@ window.BENCHMARK_DATA = {
           592,
           592,
           592,
+          600,
           600,
           600,
           600,
@@ -35625,7 +35710,8 @@ window.BENCHMARK_DATA = {
           5071.729540143694,
           3416.934772491455,
           2632.4003131573018,
-          2725.023427327474
+          2725.023427327474,
+          3368.6584462483725
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -35986,6 +36072,7 @@ window.BENCHMARK_DATA = {
           6552,
           6552,
           6840,
+          6552,
           6552,
           6552,
           6552,
@@ -36482,7 +36569,8 @@ window.BENCHMARK_DATA = {
           6280.394701821463,
           4510.408412679037,
           3356.2324295043945,
-          3303.410869870867
+          3303.410869870867,
+          4206.7679127284455
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -36772,6 +36860,7 @@ window.BENCHMARK_DATA = {
           9320,
           9320,
           9320,
+          9816,
           9816,
           9816,
           9816,
@@ -37339,7 +37428,8 @@ window.BENCHMARK_DATA = {
           5065.790391540528,
           3486.7666506086075,
           2827.1096254984536,
-          2759.734964643206
+          2759.734964643206,
+          3282.1135897318522
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -37759,6 +37849,7 @@ window.BENCHMARK_DATA = {
           7517,
           7509,
           7509,
+          7517,
           7517,
           7517,
           7517,
@@ -38196,7 +38287,8 @@ window.BENCHMARK_DATA = {
           201.48915492693584,
           160.44379885991415,
           134.06299850145976,
-          132.95974682172138
+          132.95974682172138,
+          153.41129572574908
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -38486,6 +38578,7 @@ window.BENCHMARK_DATA = {
           728,
           728,
           728,
+          808,
           808,
           808,
           808,
@@ -39053,7 +39146,8 @@ window.BENCHMARK_DATA = {
           268.0232010621291,
           204.99804748807634,
           176.71916461785634,
-          182.54728295252875
+          182.54728295252875,
+          194.73875083242143
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -39427,6 +39521,7 @@ window.BENCHMARK_DATA = {
           1424,
           1424,
           1424,
+          1088,
           1088,
           1088,
           1088,
@@ -41990,6 +42085,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 10:43:36 2026 \u002B0100",
         "message": "fix: embed generated types so projects with InternalsVisibleTo do not conflict (#1284)"
+      },
+      {
+        "sha": "7aa48e27078f05ced4f6799a6a417be82eaf7be8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
+        "message": "perf: create the initialization lock of a property setup on first use (#1285)"
       }
     ],
     "labels": [
@@ -42408,7 +42509,8 @@ window.BENCHMARK_DATA = {
       "1079e104",
       "5e3444fe",
       "67952d86",
-      "e7a7ca6b"
+      "e7a7ca6b",
+      "7aa48e27"
     ],
     "datasets": [
       {
@@ -42830,7 +42932,8 @@ window.BENCHMARK_DATA = {
           390.18889624731884,
           287.19109531811307,
           278.372542824064,
-          252.27464068730671
+          252.27464068730671,
+          286.7166472434998
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -43159,6 +43262,7 @@ window.BENCHMARK_DATA = {
           1096,
           1096,
           1096,
+          1104,
           1104,
           1104,
           1104,
@@ -43687,7 +43791,8 @@ window.BENCHMARK_DATA = {
           6946.757194010416,
           5052.933000292097,
           4199.825320107596,
-          4000.8108193533762
+          4000.8108193533762,
+          4906.453231811523
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -44048,6 +44153,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10824,
+          10536,
           10536,
           10536,
           10536,
@@ -44544,7 +44650,8 @@ window.BENCHMARK_DATA = {
           9453.445505269368,
           6639.311434936523,
           4988.910701751709,
-          4970.668239339193
+          4970.668239339193,
+          6296.809456961496
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -44969,6 +45076,7 @@ window.BENCHMARK_DATA = {
           12840,
           12840,
           12841,
+          12840,
           12840,
           12840,
           12840
@@ -45401,7 +45509,8 @@ window.BENCHMARK_DATA = {
           8833.234554835728,
           6410.941320800781,
           5184.4699213663735,
-          4992.900173187256
+          4992.900173187256,
+          5704.785540654109
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -45821,6 +45930,7 @@ window.BENCHMARK_DATA = {
           15754,
           15748,
           15748,
+          15754,
           15754,
           15754,
           15754,
@@ -46258,7 +46368,8 @@ window.BENCHMARK_DATA = {
           399.59811166354586,
           317.4207489149911,
           305.5387846946716,
-          283.73217087525586
+          283.73217087525586,
+          306.5256335054125
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -46548,6 +46659,7 @@ window.BENCHMARK_DATA = {
           1088,
           1088,
           1088,
+          1168,
           1168,
           1168,
           1168,
@@ -47115,7 +47227,8 @@ window.BENCHMARK_DATA = {
           1224.8830004374186,
           929.5643511454265,
           899.4347643171038,
-          876.6443515777588
+          876.6443515777588,
+          884.6406239191691
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -47489,6 +47602,7 @@ window.BENCHMARK_DATA = {
           3288,
           3288,
           3288,
+          2952,
           2952,
           2952,
           2952,
@@ -50052,6 +50166,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 10:43:36 2026 \u002B0100",
         "message": "fix: embed generated types so projects with InternalsVisibleTo do not conflict (#1284)"
+      },
+      {
+        "sha": "7aa48e27078f05ced4f6799a6a417be82eaf7be8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
+        "message": "perf: create the initialization lock of a property setup on first use (#1285)"
       }
     ],
     "labels": [
@@ -50470,7 +50590,8 @@ window.BENCHMARK_DATA = {
       "1079e104",
       "5e3444fe",
       "67952d86",
-      "e7a7ca6b"
+      "e7a7ca6b",
+      "7aa48e27"
     ],
     "datasets": [
       {
@@ -50892,7 +51013,8 @@ window.BENCHMARK_DATA = {
           247.3090270360311,
           250.54041358402796,
           265.9308925356184,
-          275.7158178647359
+          275.7158178647359,
+          213.25189752578734
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -51316,6 +51438,7 @@ window.BENCHMARK_DATA = {
           928,
           928,
           976,
+          928,
           928,
           928,
           928,
@@ -51749,7 +51872,8 @@ window.BENCHMARK_DATA = {
           7042.196175130209,
           7723.219228891226,
           10582.499873570034,
-          11366.210876464844
+          11366.210876464844,
+          7986.012904575893
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -52174,6 +52298,7 @@ window.BENCHMARK_DATA = {
           10649,
           10568,
           10456,
+          10569,
           10569,
           10569,
           10569
@@ -52606,7 +52731,8 @@ window.BENCHMARK_DATA = {
           5366.315501621792,
           5676.136567922739,
           7812.467012532552,
-          8380.834318033854
+          8380.834318033854,
+          5763.0347615559895
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -52980,6 +53106,7 @@ window.BENCHMARK_DATA = {
           11664,
           11664,
           11664,
+          11688,
           11688,
           11688,
           11688,
@@ -53463,7 +53590,8 @@ window.BENCHMARK_DATA = {
           4770.744835989816,
           4811.0092204167295,
           8141.141636149088,
-          8296.481729125977
+          8296.481729125977,
+          5854.167590005057
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -53889,6 +54017,7 @@ window.BENCHMARK_DATA = {
           11191,
           11191,
           11191,
+          11196,
           11196,
           11196
         ],
@@ -54320,7 +54449,8 @@ window.BENCHMARK_DATA = {
           164.69393023422785,
           160.2528306444486,
           161.00302486760276,
-          175.53637221881323
+          175.53637221881323,
+          142.2584221680959
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -54486,6 +54616,7 @@ window.BENCHMARK_DATA = {
           616,
           616,
           616,
+          672,
           672,
           672,
           672,
@@ -55177,7 +55308,8 @@ window.BENCHMARK_DATA = {
           254.92548809051513,
           255.2166603724162,
           260.99911220868427,
-          281.4811719258626
+          281.4811719258626,
+          242.02417742411296
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -55551,6 +55683,7 @@ window.BENCHMARK_DATA = {
           1464,
           1464,
           1464,
+          1096,
           1096,
           1096,
           1096,
@@ -58114,6 +58247,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 10:43:36 2026 \u002B0100",
         "message": "fix: embed generated types so projects with InternalsVisibleTo do not conflict (#1284)"
+      },
+      {
+        "sha": "7aa48e27078f05ced4f6799a6a417be82eaf7be8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
+        "message": "perf: create the initialization lock of a property setup on first use (#1285)"
       }
     ],
     "labels": [
@@ -58532,7 +58671,8 @@ window.BENCHMARK_DATA = {
       "1079e104",
       "5e3444fe",
       "67952d86",
-      "e7a7ca6b"
+      "e7a7ca6b",
+      "7aa48e27"
     ],
     "datasets": [
       {
@@ -58954,7 +59094,8 @@ window.BENCHMARK_DATA = {
           576.2757410685222,
           606.4668003082276,
           640.3751358985901,
-          666.3397994995117
+          666.3397994995117,
+          548.2537081582205
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -59378,6 +59519,7 @@ window.BENCHMARK_DATA = {
           1792,
           1792,
           1840,
+          1792,
           1792,
           1792,
           1792,
@@ -59811,7 +59953,8 @@ window.BENCHMARK_DATA = {
           11793.139743041993,
           12857.941682942708,
           17209.788316999162,
-          18042.694727579754
+          18042.694727579754,
+          12996.106845092774
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -60237,6 +60380,7 @@ window.BENCHMARK_DATA = {
           18504,
           17384,
           18504,
+          18505,
           18505,
           18505
         ],
@@ -60668,7 +60812,8 @@ window.BENCHMARK_DATA = {
           11934.975622558593,
           12841.237437947591,
           17580.130754743303,
-          18220.705036417643
+          18220.705036417643,
+          13346.94621863732
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -61094,6 +61239,7 @@ window.BENCHMARK_DATA = {
           21552,
           21552,
           21552,
+          21553,
           21553,
           21553
         ],
@@ -61525,7 +61671,8 @@ window.BENCHMARK_DATA = {
           12798.704425048829,
           12911.603481038412,
           19250.333243233817,
-          20342.115689958846
+          20342.115689958846,
+          13800.34097290039
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -61951,6 +62098,7 @@ window.BENCHMARK_DATA = {
           30780,
           30780,
           30780,
+          30785,
           30785,
           30785
         ],
@@ -62382,7 +62530,8 @@ window.BENCHMARK_DATA = {
           330.9445902188619,
           355.14888947350636,
           322.95533507665,
-          337.80270484288536
+          337.80270484288536,
+          265.2336537996928
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -62548,6 +62697,7 @@ window.BENCHMARK_DATA = {
           904,
           904,
           904,
+          960,
           960,
           960,
           960,
@@ -63239,7 +63389,8 @@ window.BENCHMARK_DATA = {
           1195.0614573160808,
           1210.6524879455567,
           1332.1154354095459,
-          1359.4967880249023
+          1359.4967880249023,
+          1113.1711339216965
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -63613,6 +63764,7 @@ window.BENCHMARK_DATA = {
           3600,
           3600,
           3600,
+          3280,
           3280,
           3280,
           3280,
@@ -66176,6 +66328,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 10:43:36 2026 \u002B0100",
         "message": "fix: embed generated types so projects with InternalsVisibleTo do not conflict (#1284)"
+      },
+      {
+        "sha": "7aa48e27078f05ced4f6799a6a417be82eaf7be8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
+        "message": "perf: create the initialization lock of a property setup on first use (#1285)"
       }
     ],
     "labels": [
@@ -66594,7 +66752,8 @@ window.BENCHMARK_DATA = {
       "1079e104",
       "5e3444fe",
       "67952d86",
-      "e7a7ca6b"
+      "e7a7ca6b",
+      "7aa48e27"
     ],
     "datasets": [
       {
@@ -67016,7 +67175,8 @@ window.BENCHMARK_DATA = {
           22.134475453694662,
           17.34216988299574,
           11.750138778487841,
-          14.650418847799301
+          14.650418847799301,
+          11.185939238468807
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -67246,6 +67406,7 @@ window.BENCHMARK_DATA = {
           160,
           160,
           160,
+          136,
           136,
           136,
           136,
@@ -67873,7 +68034,8 @@ window.BENCHMARK_DATA = {
           109.25045565196446,
           94.4134007692337,
           70.6716166138649,
-          83.584428693567
+          83.584428693567,
+          63.47923826254331
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -68039,6 +68201,7 @@ window.BENCHMARK_DATA = {
           576,
           576,
           576,
+          504,
           504,
           504,
           504,
@@ -68730,7 +68893,8 @@ window.BENCHMARK_DATA = {
           36.465015983581544,
           27.265844023227693,
           18.61119823853175,
-          23.57616545458635
+          23.57616545458635,
+          19.367163433631262
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -68864,6 +69028,7 @@ window.BENCHMARK_DATA = {
           200,
           200,
           200,
+          216,
           216,
           216,
           216,
@@ -69587,7 +69752,8 @@ window.BENCHMARK_DATA = {
           1340.7791076660155,
           881.8578206380208,
           848.2574204036167,
-          1079.6601687211257
+          1079.6601687211257,
+          856.794785295214
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -69748,6 +69914,7 @@ window.BENCHMARK_DATA = {
           2096,
           2096,
           2096,
+          2088,
           2088,
           2088,
           2088,
@@ -70444,7 +70611,8 @@ window.BENCHMARK_DATA = {
           1991.3833432878766,
           1223.5958114624023,
           1145.805591837565,
-          1621.3707630974907
+          1621.3707630974907,
+          1193.1658208847045
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -70605,6 +70773,7 @@ window.BENCHMARK_DATA = {
           5048,
           5048,
           5048,
+          5032,
           5032,
           5032,
           5032,
@@ -71301,7 +71470,8 @@ window.BENCHMARK_DATA = {
           1648.4468275705974,
           1042.6055004119874,
           972.9115235646566,
-          1341.2525792439778
+          1341.2525792439778,
+          901.3548590796335
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -71727,6 +71897,7 @@ window.BENCHMARK_DATA = {
           2764,
           2764,
           2751,
+          2755,
           2755,
           2755
         ],
@@ -73140,6 +73311,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 10:43:36 2026 \u002B0100",
         "message": "fix: embed generated types so projects with InternalsVisibleTo do not conflict (#1284)"
+      },
+      {
+        "sha": "7aa48e27078f05ced4f6799a6a417be82eaf7be8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
+        "message": "perf: create the initialization lock of a property setup on first use (#1285)"
       }
     ],
     "labels": [
@@ -73375,7 +73552,8 @@ window.BENCHMARK_DATA = {
       "1079e104",
       "5e3444fe",
       "67952d86",
-      "e7a7ca6b"
+      "e7a7ca6b",
+      "7aa48e27"
     ],
     "datasets": [
       {
@@ -73614,7 +73792,8 @@ window.BENCHMARK_DATA = {
           2173.4005720955984,
           1893.9932215372721,
           2267.866260019938,
-          1629.490503692627
+          1629.490503692627,
+          1689.6989359174456
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -73760,6 +73939,7 @@ window.BENCHMARK_DATA = {
           5264,
           5264,
           5264,
+          5296,
           5296,
           5296,
           5296,
@@ -74105,7 +74285,8 @@ window.BENCHMARK_DATA = {
           2536.701763153076,
           2076.929458618164,
           2398.4738164629257,
-          1951.208578236898
+          1951.208578236898,
+          1915.5322525024415
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -74348,6 +74529,7 @@ window.BENCHMARK_DATA = {
           7385,
           7384,
           7385,
+          7384,
           7384,
           7384
         ],
@@ -74596,7 +74778,8 @@ window.BENCHMARK_DATA = {
           4267.351263318743,
           3440.2023582458496,
           4216.127307637533,
-          3365.1498222351074
+          3365.1498222351074,
+          3210.659176127116
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -74787,6 +74970,7 @@ window.BENCHMARK_DATA = {
           10920,
           10920,
           10920,
+          9864,
           9864,
           9864,
           9864,
@@ -75087,7 +75271,8 @@ window.BENCHMARK_DATA = {
           820723.4893973215,
           734882.0940504808,
           918338.5178786058,
-          623802.050390625
+          623802.050390625,
+          682964.1938802083
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -75331,7 +75516,8 @@ window.BENCHMARK_DATA = {
           93205,
           92317,
           92195,
-          92716
+          92716,
+          92417
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -75578,7 +75764,8 @@ window.BENCHMARK_DATA = {
           309282.1799153646,
           262683.2129882813,
           290921.91487630206,
-          237041.59270833334
+          237041.59270833334,
+          231214.71955217634
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -75822,7 +76009,8 @@ window.BENCHMARK_DATA = {
           54356,
           54382,
           54373,
-          54971
+          54971,
+          54356
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -76069,7 +76257,8 @@ window.BENCHMARK_DATA = {
           353201.0819614955,
           297872.9394880022,
           340749.21901041665,
-          273702.9182128906
+          273702.9182128906,
+          273598.4198091947
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -76313,7 +76502,8 @@ window.BENCHMARK_DATA = {
           65820,
           65398,
           65480,
-          65508
+          65508,
+          65389
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -77611,6 +77801,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 10:43:36 2026 \u002B0100",
         "message": "fix: embed generated types so projects with InternalsVisibleTo do not conflict (#1284)"
+      },
+      {
+        "sha": "7aa48e27078f05ced4f6799a6a417be82eaf7be8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
+        "message": "perf: create the initialization lock of a property setup on first use (#1285)"
       }
     ],
     "labels": [
@@ -77827,7 +78023,8 @@ window.BENCHMARK_DATA = {
       "1079e104",
       "5e3444fe",
       "67952d86",
-      "e7a7ca6b"
+      "e7a7ca6b",
+      "7aa48e27"
     ],
     "datasets": [
       {
@@ -78047,7 +78244,8 @@ window.BENCHMARK_DATA = {
           27306.77994181315,
           21171.05009765625,
           17848.88241694524,
-          17044.512361798967
+          17044.512361798967,
+          19954.728452410018
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -78174,6 +78372,7 @@ window.BENCHMARK_DATA = {
           56536,
           56536,
           56536,
+          56544,
           56544,
           56544,
           56544,
@@ -78500,7 +78699,8 @@ window.BENCHMARK_DATA = {
           23495.224283854168,
           18302.775970458984,
           14972.676319376627,
-          14194.793517049153
+          14194.793517049153,
+          18134.802055358887
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -78588,6 +78788,7 @@ window.BENCHMARK_DATA = {
           40688,
           40688,
           40688,
+          40768,
           40768,
           40768,
           40768,
@@ -78953,7 +79154,8 @@ window.BENCHMARK_DATA = {
           87591.82879231771,
           66471.71639811198,
           67925.7704264323,
-          65321.2766019381
+          65321.2766019381,
+          65223.12887573242
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -79178,7 +79380,8 @@ window.BENCHMARK_DATA = {
           158241,
           158241,
           158240,
-          158241
+          158241,
+          158240
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -79406,7 +79609,8 @@ window.BENCHMARK_DATA = {
           206184.55256347655,
           152957.5274576823,
           127080.02426757812,
-          117295.3635172526
+          117295.3635172526,
+          146449.40309244793
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -79631,7 +79835,8 @@ window.BENCHMARK_DATA = {
           423564,
           423564,
           423564,
-          423563
+          423563,
+          423564
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -79859,7 +80064,8 @@ window.BENCHMARK_DATA = {
           309506.185563151,
           208994.52001953125,
           155918.36724853516,
-          135329.598042806
+          135329.598042806,
+          219801.18740234376
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -80084,7 +80290,8 @@ window.BENCHMARK_DATA = {
           378539,
           378535,
           378535,
-          378536
+          378536,
+          378535
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -80312,7 +80519,8 @@ window.BENCHMARK_DATA = {
           418933.5871769832,
           294020.8068359375,
           254567.8543875558,
-          235685.69217623197
+          235685.69217623197,
+          294846.60801478795
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -80537,7 +80745,8 @@ window.BENCHMARK_DATA = {
           943763,
           943722,
           943722,
-          943741
+          943741,
+          943722
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -81835,6 +82044,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 10:43:36 2026 \u002B0100",
         "message": "fix: embed generated types so projects with InternalsVisibleTo do not conflict (#1284)"
+      },
+      {
+        "sha": "7aa48e27078f05ced4f6799a6a417be82eaf7be8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
+        "message": "perf: create the initialization lock of a property setup on first use (#1285)"
       }
     ],
     "labels": [
@@ -82051,7 +82266,8 @@ window.BENCHMARK_DATA = {
       "1079e104",
       "5e3444fe",
       "67952d86",
-      "e7a7ca6b"
+      "e7a7ca6b",
+      "7aa48e27"
     ],
     "datasets": [
       {
@@ -82271,7 +82487,8 @@ window.BENCHMARK_DATA = {
           40019.67325032552,
           41690.4007039388,
           42200.89929635184,
-          45176.425113932295
+          45176.425113932295,
+          36405.32779541016
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -82493,6 +82710,7 @@ window.BENCHMARK_DATA = {
           96832,
           96832,
           96880,
+          96832,
           96832,
           96832,
           96832,
@@ -82724,7 +82942,8 @@ window.BENCHMARK_DATA = {
           18822.336465018136,
           22167.367639160155,
           16301.998173304966,
-          17546.737068684895
+          17546.737068684895,
+          13456.380081176758
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -82948,6 +83167,7 @@ window.BENCHMARK_DATA = {
           32640,
           32640,
           32640,
+          32641,
           32641,
           32641
         ],
@@ -83177,7 +83397,8 @@ window.BENCHMARK_DATA = {
           94126.40112304688,
           103084.88479817708,
           105445.19527180989,
-          110615.0972249349
+          110615.0972249349,
+          81175.68377278646
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -83391,6 +83612,7 @@ window.BENCHMARK_DATA = {
           190017,
           190017,
           190016,
+          190017,
           190017,
           190017,
           190017,
@@ -83630,7 +83852,8 @@ window.BENCHMARK_DATA = {
           446079.21348353795,
           502223.5436197917,
           706711.6529017857,
-          690173.069921875
+          690173.069921875,
+          551090.8090494792
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -83855,7 +84078,8 @@ window.BENCHMARK_DATA = {
           724445,
           836452,
           836541,
-          836541
+          836541,
+          836540
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -84083,7 +84307,8 @@ window.BENCHMARK_DATA = {
           702257.9660807292,
           765082.8375418527,
           1083376.7348307292,
-          1063221.1345052083
+          1063221.1345052083,
+          837169.721875
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -84308,7 +84533,8 @@ window.BENCHMARK_DATA = {
           1139645,
           1139644,
           1139728,
-          1139728
+          1139728,
+          1139726
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -84536,7 +84762,8 @@ window.BENCHMARK_DATA = {
           911436.5399088542,
           861000.5238560268,
           1343271.372265625,
-          1374425.4638020834
+          1374425.4638020834,
+          1033219.3971354166
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -84761,7 +84988,8 @@ window.BENCHMARK_DATA = {
           2194285,
           2194285,
           2194291,
-          2194290
+          2194290,
+          2194291
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -86059,6 +86287,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 10:43:36 2026 \u002B0100",
         "message": "fix: embed generated types so projects with InternalsVisibleTo do not conflict (#1284)"
+      },
+      {
+        "sha": "7aa48e27078f05ced4f6799a6a417be82eaf7be8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
+        "message": "perf: create the initialization lock of a property setup on first use (#1285)"
       }
     ],
     "labels": [
@@ -86275,7 +86509,8 @@ window.BENCHMARK_DATA = {
       "1079e104",
       "5e3444fe",
       "67952d86",
-      "e7a7ca6b"
+      "e7a7ca6b",
+      "7aa48e27"
     ],
     "datasets": [
       {
@@ -86495,7 +86730,8 @@ window.BENCHMARK_DATA = {
           66913.42685546874,
           503010.3486002604,
           85899.65925011269,
-          80781.03417029747
+          80781.03417029747,
+          68272.71404559795
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -86719,6 +86955,7 @@ window.BENCHMARK_DATA = {
           105745,
           105745,
           105749,
+          105745,
           105745,
           105745
         ],
@@ -86948,7 +87185,8 @@ window.BENCHMARK_DATA = {
           43304.78848501352,
           231489.821812221,
           56428.585123697914,
-          51838.390337262834
+          51838.390337262834,
+          46857.176049804686
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -87172,6 +87410,7 @@ window.BENCHMARK_DATA = {
           121101,
           121101,
           121102,
+          121101,
           121101,
           121101
         ],
@@ -87401,7 +87640,8 @@ window.BENCHMARK_DATA = {
           1092660.3909505208,
           5292705.08359375,
           1474679.897265625,
-          1405972.2509114584
+          1405972.2509114584,
+          1140795.6167689732
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -87626,7 +87866,8 @@ window.BENCHMARK_DATA = {
           936304,
           1048376,
           1048405,
-          1048406
+          1048406,
+          1048326
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -87854,7 +88095,8 @@ window.BENCHMARK_DATA = {
           1400403.0754743305,
           6981336.529166667,
           1907858.705078125,
-          1949502.220982143
+          1949502.220982143,
+          1457706.849609375
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -88079,7 +88321,8 @@ window.BENCHMARK_DATA = {
           1515860,
           1515920,
           1515907,
-          1515927
+          1515927,
+          1515916
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -88307,7 +88550,8 @@ window.BENCHMARK_DATA = {
           1237868.3999720982,
           5993931.704427083,
           1649200.7511160714,
-          1783072.3817708334
+          1783072.3817708334,
+          1260125.4329427083
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -88532,7 +88776,8 @@ window.BENCHMARK_DATA = {
           2221424,
           2221416,
           2221424,
-          2221384
+          2221384,
+          2221424
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -88758,7 +89003,8 @@ window.BENCHMARK_DATA = {
           137828.05669294085,
           851563.9564732143,
           180045.8814453125,
-          195662.63551432293
+          195662.63551432293,
+          141126.84318659856
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -88980,6 +89226,7 @@ window.BENCHMARK_DATA = {
           265345,
           265345,
           265349,
+          265345,
           265345,
           265345
         ],
@@ -90231,6 +90478,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 10:43:36 2026 \u002B0100",
         "message": "fix: embed generated types so projects with InternalsVisibleTo do not conflict (#1284)"
+      },
+      {
+        "sha": "7aa48e27078f05ced4f6799a6a417be82eaf7be8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
+        "message": "perf: create the initialization lock of a property setup on first use (#1285)"
       }
     ],
     "labels": [
@@ -90439,7 +90692,8 @@ window.BENCHMARK_DATA = {
       "1079e104",
       "5e3444fe",
       "67952d86",
-      "e7a7ca6b"
+      "e7a7ca6b",
+      "7aa48e27"
     ],
     "datasets": [
       {
@@ -90651,7 +90905,8 @@ window.BENCHMARK_DATA = {
           488.7123190072867,
           598.2267436981201,
           540.762451171875,
-          347.83245560328163
+          347.83245560328163,
+          280.6355622609456
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -90770,6 +91025,7 @@ window.BENCHMARK_DATA = {
           1544,
           1544,
           1560,
+          1568,
           1568,
           1568,
           1568,
@@ -91088,7 +91344,8 @@ window.BENCHMARK_DATA = {
           270.20381331443787,
           229.74360003471375,
           287.94886902400424,
-          222.33723534856523
+          222.33723534856523,
+          184.67053848902384
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -91100,6 +91357,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1088,
           1088,
           1088,
           1088,
@@ -91525,7 +91783,8 @@ window.BENCHMARK_DATA = {
           414.79287468592327,
           314.095587126414,
           378.25512182712555,
-          303.1158704076494
+          303.1158704076494,
+          253.6742808818817
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -91689,6 +91948,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1392,
           1392,
           1392,
           1392,
@@ -91962,7 +92222,8 @@ window.BENCHMARK_DATA = {
           73435.98248697916,
           37943.43697916667,
           72262.25055803571,
-          36322.59393717448
+          36322.59393717448,
+          15086.291078839984
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -92179,7 +92440,8 @@ window.BENCHMARK_DATA = {
           10030,
           10109,
           10030,
-          10029
+          10029,
+          10032
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -92399,7 +92661,8 @@ window.BENCHMARK_DATA = {
           8292.877958170573,
           5808.865724182129,
           7578.66400037493,
-          5608.998184204102
+          5608.998184204102,
+          3829.502581787109
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -92606,6 +92869,7 @@ window.BENCHMARK_DATA = {
           10248,
           10248,
           10416,
+          10248,
           10248,
           10248,
           10248,
@@ -92836,7 +93100,8 @@ window.BENCHMARK_DATA = {
           7927.832010904948,
           5732.6274408612935,
           7627.255560302734,
-          5120.461387125651
+          5120.461387125651,
+          3790.022953796387
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -93053,7 +93318,8 @@ window.BENCHMARK_DATA = {
           11854,
           11854,
           11854,
-          11854
+          11854,
+          11853
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -94303,6 +94569,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 10:43:36 2026 \u002B0100",
         "message": "fix: embed generated types so projects with InternalsVisibleTo do not conflict (#1284)"
+      },
+      {
+        "sha": "7aa48e27078f05ced4f6799a6a417be82eaf7be8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
+        "message": "perf: create the initialization lock of a property setup on first use (#1285)"
       }
     ],
     "labels": [
@@ -94511,7 +94783,8 @@ window.BENCHMARK_DATA = {
       "1079e104",
       "5e3444fe",
       "67952d86",
-      "e7a7ca6b"
+      "e7a7ca6b",
+      "7aa48e27"
     ],
     "datasets": [
       {
@@ -94723,7 +94996,8 @@ window.BENCHMARK_DATA = {
           1624.5443074362618,
           1361.3591677801949,
           1650.9702281951904,
-          1246.0220537821451
+          1246.0220537821451,
+          1070.117530186971
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -94842,6 +95116,7 @@ window.BENCHMARK_DATA = {
           4016,
           4016,
           4032,
+          4040,
           4040,
           4040,
           4040,
@@ -95160,7 +95435,8 @@ window.BENCHMARK_DATA = {
           1032.893327585856,
           912.3068000929696,
           1039.1121892293295,
-          823.449584643046
+          823.449584643046,
+          639.6785925351656
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -95172,6 +95448,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2960,
           2960,
           2960,
           2960,
@@ -95597,7 +95874,8 @@ window.BENCHMARK_DATA = {
           3427.669692720686,
           2691.2423464457192,
           3252.49990436009,
-          2486.053066253662
+          2486.053066253662,
+          2117.212365286691
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -95761,6 +96039,7 @@ window.BENCHMARK_DATA = {
           8600,
           8600,
           8600,
+          8328,
           8328,
           8328,
           8328,
@@ -96034,7 +96313,8 @@ window.BENCHMARK_DATA = {
           88542.76021634616,
           50253.615888323104,
           87605.36955915179,
-          47575.87495640346
+          47575.87495640346,
+          22712.536134847007
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -96250,6 +96530,7 @@ window.BENCHMARK_DATA = {
           25220,
           25114,
           25194,
+          25114,
           25114,
           25114
         ],
@@ -96471,7 +96752,8 @@ window.BENCHMARK_DATA = {
           23799.413271390476,
           17479.751227242607,
           22818.653879801434,
-          17963.67941538493
+          17963.67941538493,
+          13464.030416635367
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -96688,7 +96970,8 @@ window.BENCHMARK_DATA = {
           23481,
           23481,
           23481,
-          25497
+          25497,
+          23481
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -96908,7 +97191,8 @@ window.BENCHMARK_DATA = {
           29167.222229003906,
           21704.53143310547,
           27097.483910696847,
-          20088.843271891277
+          20088.843271891277,
+          17596.68107386998
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -97122,6 +97406,7 @@ window.BENCHMARK_DATA = {
           55216,
           55213,
           55213,
+          55216,
           55216,
           55216,
           55216,
@@ -98375,6 +98660,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 10:43:36 2026 \u002B0100",
         "message": "fix: embed generated types so projects with InternalsVisibleTo do not conflict (#1284)"
+      },
+      {
+        "sha": "7aa48e27078f05ced4f6799a6a417be82eaf7be8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
+        "message": "perf: create the initialization lock of a property setup on first use (#1285)"
       }
     ],
     "labels": [
@@ -98583,7 +98874,8 @@ window.BENCHMARK_DATA = {
       "1079e104",
       "5e3444fe",
       "67952d86",
-      "e7a7ca6b"
+      "e7a7ca6b",
+      "7aa48e27"
     ],
     "datasets": [
       {
@@ -98795,7 +99087,8 @@ window.BENCHMARK_DATA = {
           128221.40374348959,
           98118.54543832633,
           126134.37193080357,
-          97568.51051432292
+          97568.51051432292,
+          92791.63239746094
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -98994,6 +99287,7 @@ window.BENCHMARK_DATA = {
           273320,
           273321,
           273320,
+          273321,
           273321,
           273321,
           273321,
@@ -99232,7 +99526,8 @@ window.BENCHMARK_DATA = {
           90660.04682617188,
           73743.4301188151,
           82323.20754568918,
-          67946.5300048828
+          67946.5300048828,
+          56173.57100736178
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -99446,6 +99741,7 @@ window.BENCHMARK_DATA = {
           208882,
           208881,
           208881,
+          208883,
           208883,
           208883,
           208883,
@@ -99669,7 +99965,8 @@ window.BENCHMARK_DATA = {
           324138.14397321426,
           242962.75288085936,
           308878.4158121745,
-          231093.59453473773
+          231093.59453473773,
+          200939.7543422154
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -99886,6 +100183,7 @@ window.BENCHMARK_DATA = {
           637530,
           637529,
           637530,
+          637529,
           637529
         ],
         "borderColor": "#FF8C00",
@@ -100106,7 +100404,8 @@ window.BENCHMARK_DATA = {
           1612040.8694010417,
           1175486.7542067308,
           1493269.1451822917,
-          1146311.1940755208
+          1146311.1940755208,
+          806477.8592447917
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -100323,7 +100622,8 @@ window.BENCHMARK_DATA = {
           1692679,
           1692758,
           1692680,
-          1692680
+          1692680,
+          1692674
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -100543,7 +100843,8 @@ window.BENCHMARK_DATA = {
           1746474.4079427083,
           1245846.6828125,
           1685879.1495535714,
-          1385687.4008463542
+          1385687.4008463542,
+          906287.7469308035
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -100760,7 +101061,8 @@ window.BENCHMARK_DATA = {
           1468916,
           1468915,
           1468916,
-          1692725
+          1692725,
+          1468908
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -100980,7 +101282,8 @@ window.BENCHMARK_DATA = {
           3181520.847916667,
           2356037.445442708,
           2871442.927734375,
-          2167432.848046875
+          2167432.848046875,
+          1585845.6838541667
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -101197,7 +101500,8 @@ window.BENCHMARK_DATA = {
           4803387,
           4803387,
           4803387,
-          4803387
+          4803387,
+          4803371
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -102243,6 +102547,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 10:43:36 2026 \u002B0100",
         "message": "fix: embed generated types so projects with InternalsVisibleTo do not conflict (#1284)"
+      },
+      {
+        "sha": "7aa48e27078f05ced4f6799a6a417be82eaf7be8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
+        "message": "perf: create the initialization lock of a property setup on first use (#1285)"
       }
     ],
     "labels": [
@@ -102417,7 +102727,8 @@ window.BENCHMARK_DATA = {
       "1079e104",
       "5e3444fe",
       "67952d86",
-      "e7a7ca6b"
+      "e7a7ca6b",
+      "7aa48e27"
     ],
     "datasets": [
       {
@@ -102595,7 +102906,8 @@ window.BENCHMARK_DATA = {
           191.4027853352683,
           601.5946603775025,
           266.72752019337247,
-          213.94667072296141
+          213.94667072296141,
+          364.5599000453949
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -102680,6 +102992,7 @@ window.BENCHMARK_DATA = {
           1024,
           1024,
           1024,
+          1032,
           1032,
           1032,
           1032,
@@ -102964,7 +103277,8 @@ window.BENCHMARK_DATA = {
           289.25858094142035,
           461.5637251649584,
           393.0885516166687,
-          303.48094771703086
+          303.48094771703086,
+          451.14591315587364
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -102976,6 +103290,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1616,
           1616,
           1616,
           1616,
@@ -103333,7 +103648,8 @@ window.BENCHMARK_DATA = {
           403.8897923151652,
           642.2192021687825,
           504.4601065953573,
-          426.3117313067118
+          426.3117313067118,
+          657.2700916699001
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -103463,6 +103779,7 @@ window.BENCHMARK_DATA = {
           2632,
           2632,
           2632,
+          1896,
           1896,
           1896,
           1896,
@@ -103702,7 +104019,8 @@ window.BENCHMARK_DATA = {
           46747.30920410156,
           134346.11695963543,
           105945.90061848958,
-          51561.35452473958
+          51561.35452473958,
+          209543.14952674278
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -103885,7 +104203,8 @@ window.BENCHMARK_DATA = {
           23318,
           23302,
           23313,
-          23318
+          23318,
+          23302
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -104071,7 +104390,8 @@ window.BENCHMARK_DATA = {
           8279.033410644532,
           14707.672225952148,
           11483.687189737955,
-          8989.118743896484
+          8989.118743896484,
+          16405.064915248327
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -104254,7 +104574,8 @@ window.BENCHMARK_DATA = {
           19553,
           19742,
           19741,
-          19553
+          19553,
+          19554
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -104440,7 +104761,8 @@ window.BENCHMARK_DATA = {
           5996.954602922712,
           10279.962202962239,
           8505.855846150716,
-          6147.767924245199
+          6147.767924245199,
+          11905.955153401692
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -104623,7 +104945,8 @@ window.BENCHMARK_DATA = {
           14332,
           14332,
           14332,
-          14332
+          14332,
+          14557
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -105669,6 +105992,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 10:43:36 2026 \u002B0100",
         "message": "fix: embed generated types so projects with InternalsVisibleTo do not conflict (#1284)"
+      },
+      {
+        "sha": "7aa48e27078f05ced4f6799a6a417be82eaf7be8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
+        "message": "perf: create the initialization lock of a property setup on first use (#1285)"
       }
     ],
     "labels": [
@@ -105843,7 +106172,8 @@ window.BENCHMARK_DATA = {
       "1079e104",
       "5e3444fe",
       "67952d86",
-      "e7a7ca6b"
+      "e7a7ca6b",
+      "7aa48e27"
     ],
     "datasets": [
       {
@@ -106021,7 +106351,8 @@ window.BENCHMARK_DATA = {
           974.5384219033377,
           1605.065600713094,
           1251.346996988569,
-          990.0391301472981
+          990.0391301472981,
+          1605.2789677937826
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -106106,6 +106437,7 @@ window.BENCHMARK_DATA = {
           3040,
           3040,
           3040,
+          3048,
           3048,
           3048,
           3048,
@@ -106390,7 +106722,8 @@ window.BENCHMARK_DATA = {
           928.7923504756047,
           1476.971880399264,
           1257.7752760569253,
-          959.9497682026455
+          959.9497682026455,
+          1467.8113133748373
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -106402,6 +106735,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          3488,
           3488,
           3488,
           3488,
@@ -106759,7 +107093,8 @@ window.BENCHMARK_DATA = {
           2699.2535659790037,
           4533.363332621257,
           3736.2087682088218,
-          2977.283901723226
+          2977.283901723226,
+          4495.372175089518
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -106889,6 +107224,7 @@ window.BENCHMARK_DATA = {
           9440,
           9440,
           9440,
+          8528,
           8528,
           8528,
           8528,
@@ -107128,7 +107464,8 @@ window.BENCHMARK_DATA = {
           62204.88426106771,
           172659.65712890626,
           135798.38170572917,
-          69740.71819661459
+          69740.71819661459,
+          251921.30196940104
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -107311,7 +107648,8 @@ window.BENCHMARK_DATA = {
           41152,
           41153,
           41152,
-          41152
+          41152,
+          41155
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -107497,7 +107835,8 @@ window.BENCHMARK_DATA = {
           15041.710084181566,
           26713.981725056965,
           21753.718831380207,
-          14978.753563435872
+          14978.753563435872,
+          29530.221028645832
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -107680,7 +108019,8 @@ window.BENCHMARK_DATA = {
           30095,
           31330,
           32329,
-          30101
+          30101,
+          30118
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -107866,7 +108206,8 @@ window.BENCHMARK_DATA = {
           23630.26851763044,
           41864.43327448918,
           33251.05899282602,
-          25221.99869995117
+          25221.99869995117,
+          44440.479357038224
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -108049,7 +108390,8 @@ window.BENCHMARK_DATA = {
           60496,
           60496,
           60496,
-          60496
+          60496,
+          60719
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -109095,6 +109437,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 10:43:36 2026 \u002B0100",
         "message": "fix: embed generated types so projects with InternalsVisibleTo do not conflict (#1284)"
+      },
+      {
+        "sha": "7aa48e27078f05ced4f6799a6a417be82eaf7be8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
+        "message": "perf: create the initialization lock of a property setup on first use (#1285)"
       }
     ],
     "labels": [
@@ -109269,7 +109617,8 @@ window.BENCHMARK_DATA = {
       "1079e104",
       "5e3444fe",
       "67952d86",
-      "e7a7ca6b"
+      "e7a7ca6b",
+      "7aa48e27"
     ],
     "datasets": [
       {
@@ -109447,7 +109796,8 @@ window.BENCHMARK_DATA = {
           86311.45080566406,
           138912.1314493815,
           108441.0769391741,
-          90096.24265834263
+          90096.24265834263,
+          139330.34068080358
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -109625,6 +109975,7 @@ window.BENCHMARK_DATA = {
           224809,
           224809,
           224808,
+          224809,
           224809,
           224809,
           224809,
@@ -109816,7 +110167,8 @@ window.BENCHMARK_DATA = {
           73351.20840219352,
           114353.73097446987,
           98193.43212890625,
-          79954.70445905413
+          79954.70445905413,
+          114545.33494466146
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -109997,6 +110349,7 @@ window.BENCHMARK_DATA = {
           209409,
           209409,
           209408,
+          209409,
           209409,
           209409,
           209409
@@ -110185,7 +110538,8 @@ window.BENCHMARK_DATA = {
           238141.9662109375,
           395906.55060221354,
           319810.4541015625,
-          253359.95849609375
+          253359.95849609375,
+          392893.94123186386
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -110366,6 +110720,7 @@ window.BENCHMARK_DATA = {
           569234,
           569234,
           569233,
+          569234,
           569234,
           569234,
           569234
@@ -110554,7 +110909,8 @@ window.BENCHMARK_DATA = {
           2105797.0497395834,
           3931274.1575520835,
           3204245.376953125,
-          2347234.755729167
+          2347234.755729167,
+          4479458.46484375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -110737,7 +111093,8 @@ window.BENCHMARK_DATA = {
           1936392,
           1936429,
           1936394,
-          1936396
+          1936396,
+          1936429
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -110923,7 +111280,8 @@ window.BENCHMARK_DATA = {
           721652.5376953125,
           1303744.452373798,
           1096704.0575520834,
-          714181.3483072916
+          714181.3483072916,
+          1196101.8549107143
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -111106,7 +111464,8 @@ window.BENCHMARK_DATA = {
           1119112,
           1231501,
           1343691,
-          1119052
+          1119052,
+          1119169
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -111292,7 +111651,8 @@ window.BENCHMARK_DATA = {
           2264523.603125,
           4228828.778459822,
           3268433.4578683036,
-          2668547.7313058036
+          2668547.7313058036,
+          4069742.744010417
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -111475,7 +111835,8 @@ window.BENCHMARK_DATA = {
           5051797,
           5051944,
           5052209,
-          5051808
+          5051808,
+          5052111
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -112521,6 +112882,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 10:43:36 2026 \u002B0100",
         "message": "fix: embed generated types so projects with InternalsVisibleTo do not conflict (#1284)"
+      },
+      {
+        "sha": "7aa48e27078f05ced4f6799a6a417be82eaf7be8",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
+        "message": "perf: create the initialization lock of a property setup on first use (#1285)"
       }
     ],
     "labels": [
@@ -112695,7 +113062,8 @@ window.BENCHMARK_DATA = {
       "1079e104",
       "5e3444fe",
       "67952d86",
-      "e7a7ca6b"
+      "e7a7ca6b",
+      "7aa48e27"
     ],
     "datasets": [
       {
@@ -112873,7 +113241,8 @@ window.BENCHMARK_DATA = {
           2751.9199873606362,
           3085.3103807889497,
           4185.596065227802,
-          3810.236293029785
+          3810.236293029785,
+          1993.6566825866698
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -112958,6 +113327,7 @@ window.BENCHMARK_DATA = {
           2288,
           2288,
           2288,
+          2296,
           2296,
           2296,
           2296,
@@ -113242,7 +113612,8 @@ window.BENCHMARK_DATA = {
           2310.5274235861643,
           2672.661088816325,
           3369.9504587990896,
-          3184.5689332144602
+          3184.5689332144602,
+          1826.4782876968384
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -113254,6 +113625,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2288,
           2288,
           2288,
           2288,
@@ -113611,7 +113983,8 @@ window.BENCHMARK_DATA = {
           2625.5512510935464,
           2993.0448049817765,
           3869.072620646159,
-          3699.164044243949
+          3699.164044243949,
+          2032.8714556012835
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -113741,6 +114114,7 @@ window.BENCHMARK_DATA = {
           2912,
           2912,
           2912,
+          2640,
           2640,
           2640,
           2640,
@@ -113980,7 +114354,8 @@ window.BENCHMARK_DATA = {
           10162.915843418667,
           10999.589566911969,
           13404.005973229041,
-          13129.340440877279
+          13129.340440877279,
+          7344.001352945964
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -114125,6 +114500,7 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11049,
+          11048,
           11048,
           11048,
           11048,
@@ -114349,7 +114725,8 @@ window.BENCHMARK_DATA = {
           9084.693481445312,
           9891.126760864257,
           12052.301844670223,
-          11804.767689005534
+          11804.767689005534,
+          6670.487081255232
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -114532,7 +114909,8 @@ window.BENCHMARK_DATA = {
           14632,
           14632,
           14632,
-          14632
+          14632,
+          14633
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -114718,7 +115096,8 @@ window.BENCHMARK_DATA = {
           9627.843788655598,
           10197.912628173828,
           12388.500368390765,
-          12286.537199910481
+          12286.537199910481,
+          6925.088728332519
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -114901,7 +115280,8 @@ window.BENCHMARK_DATA = {
           14614,
           14614,
           14614,
-          14614
+          14614,
+          14620
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
