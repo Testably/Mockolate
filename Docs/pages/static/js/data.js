@@ -2484,6 +2484,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 09:14:10 2026 \u002B0100",
         "message": "perf: resolve CreateMock receivers without binding the enclosing member (#1283)"
+      },
+      {
+        "sha": "67952d86ea67442686cd247b67e1db9654235681",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 09:27:47 2026 \u002B0100",
+        "message": "fix: let \u0060Then\u0060 on one mock wait for calls that arrive after \u0060Within\u0060 (#1275)"
       }
     ],
     "labels": [
@@ -2900,7 +2906,8 @@ window.BENCHMARK_DATA = {
       "756fe620",
       "7b7d1735",
       "1079e104",
-      "5e3444fe"
+      "5e3444fe",
+      "67952d86"
     ],
     "datasets": [
       {
@@ -3320,7 +3327,8 @@ window.BENCHMARK_DATA = {
           128.11817814509075,
           175.5606741428375,
           170.0311462720235,
-          214.153524128596
+          214.153524128596,
+          224.04035085042318
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3649,6 +3657,7 @@ window.BENCHMARK_DATA = {
           800,
           800,
           800,
+          808,
           808,
           808,
           808,
@@ -4173,7 +4182,8 @@ window.BENCHMARK_DATA = {
           13846.715759277344,
           29442.700517926896,
           27759.66899762835,
-          63499.19314575195
+          63499.19314575195,
+          40085.53955891927
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4598,7 +4608,8 @@ window.BENCHMARK_DATA = {
           9056,
           9056,
           9056,
-          9056
+          9056,
+          9050
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5026,7 +5037,8 @@ window.BENCHMARK_DATA = {
           2455.9011429377965,
           3390.2742666516983,
           3408.953297932943,
-          4626.150838724772
+          4626.150838724772,
+          4447.263158162435
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5187,6 +5199,7 @@ window.BENCHMARK_DATA = {
           7896,
           7896,
           7896,
+          7864,
           7864,
           7864,
           7864,
@@ -5879,7 +5892,8 @@ window.BENCHMARK_DATA = {
           2418.1641476949058,
           3291.732960764567,
           3220.3895329793295,
-          4678.90400950114
+          4678.90400950114,
+          4577.726646968296
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -6304,7 +6318,8 @@ window.BENCHMARK_DATA = {
           6930,
           6930,
           6930,
-          6930
+          6930,
+          6919
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -6732,7 +6747,8 @@ window.BENCHMARK_DATA = {
           131.73879340489705,
           167.82783830165863,
           168.9695940176646,
-          204.12307551701863
+          204.12307551701863,
+          250.42355295817057
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -6898,6 +6914,7 @@ window.BENCHMARK_DATA = {
           736,
           736,
           736,
+          616,
           616,
           616,
           616,
@@ -7585,7 +7602,8 @@ window.BENCHMARK_DATA = {
           175.7541247010231,
           205.47553579012552,
           199.43407832659207,
-          255.99331477972177
+          255.99331477972177,
+          298.6830127579825
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -7959,6 +7977,7 @@ window.BENCHMARK_DATA = {
           1352,
           1352,
           1352,
+          1064,
           1064,
           1064,
           1064,
@@ -10508,6 +10527,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 09:14:10 2026 \u002B0100",
         "message": "perf: resolve CreateMock receivers without binding the enclosing member (#1283)"
+      },
+      {
+        "sha": "67952d86ea67442686cd247b67e1db9654235681",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 09:27:47 2026 \u002B0100",
+        "message": "fix: let \u0060Then\u0060 on one mock wait for calls that arrive after \u0060Within\u0060 (#1275)"
       }
     ],
     "labels": [
@@ -10924,7 +10949,8 @@ window.BENCHMARK_DATA = {
       "756fe620",
       "7b7d1735",
       "1079e104",
-      "5e3444fe"
+      "5e3444fe",
+      "67952d86"
     ],
     "datasets": [
       {
@@ -11344,7 +11370,8 @@ window.BENCHMARK_DATA = {
           133.38471546173096,
           128.3721945285797,
           157.38316197395324,
-          130.22864809036255
+          130.22864809036255,
+          178.7213489373525
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -11673,6 +11700,7 @@ window.BENCHMARK_DATA = {
           712,
           712,
           712,
+          720,
           720,
           720,
           720,
@@ -12197,7 +12225,8 @@ window.BENCHMARK_DATA = {
           11080.980590820312,
           11600.048400878906,
           15204.160135904947,
-          11009.322420247396
+          11009.322420247396,
+          12353.931848144532
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -12621,6 +12650,7 @@ window.BENCHMARK_DATA = {
           12761,
           12761,
           12921,
+          12761,
           12761,
           12761
         ],
@@ -13050,7 +13080,8 @@ window.BENCHMARK_DATA = {
           4356.9134653727215,
           4622.448913065592,
           5543.8747416178385,
-          4292.455779012044
+          4292.455779012044,
+          5121.911116027832
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -13211,6 +13242,7 @@ window.BENCHMARK_DATA = {
           9264,
           9264,
           9264,
+          9192,
           9192,
           9192,
           9192,
@@ -13903,7 +13935,8 @@ window.BENCHMARK_DATA = {
           195838.87231445312,
           195900.41853841147,
           225485.0375413161,
-          195680.5415527344
+          195680.5415527344,
+          146191.43025716147
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -14328,7 +14361,8 @@ window.BENCHMARK_DATA = {
           15619,
           15619,
           15618,
-          15619
+          15619,
+          15579
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -14756,7 +14790,8 @@ window.BENCHMARK_DATA = {
           149.79658431666238,
           151.0710632984455,
           176.8913551228387,
-          153.09087638854982
+          153.09087638854982,
+          199.78635450998942
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -14897,6 +14932,7 @@ window.BENCHMARK_DATA = {
           7352,
           7352,
           7352,
+          512,
           512,
           512,
           512,
@@ -15609,7 +15645,8 @@ window.BENCHMARK_DATA = {
           125.28155794143677,
           129.6631270136152,
           160.80874360402424,
-          125.431969277064
+          125.431969277064,
+          176.79486594200134
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -15743,6 +15780,7 @@ window.BENCHMARK_DATA = {
           1376,
           1376,
           1376,
+          1392,
           1392,
           1392,
           1392,
@@ -18532,6 +18570,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 09:14:10 2026 \u002B0100",
         "message": "perf: resolve CreateMock receivers without binding the enclosing member (#1283)"
+      },
+      {
+        "sha": "67952d86ea67442686cd247b67e1db9654235681",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 09:27:47 2026 \u002B0100",
+        "message": "fix: let \u0060Then\u0060 on one mock wait for calls that arrive after \u0060Within\u0060 (#1275)"
       }
     ],
     "labels": [
@@ -18948,7 +18992,8 @@ window.BENCHMARK_DATA = {
       "756fe620",
       "7b7d1735",
       "1079e104",
-      "5e3444fe"
+      "5e3444fe",
+      "67952d86"
     ],
     "datasets": [
       {
@@ -19368,7 +19413,8 @@ window.BENCHMARK_DATA = {
           543.0031028111775,
           444.9552929878235,
           373.87060341468225,
-          2275.094035557338
+          2275.094035557338,
+          502.99117844899496
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -19697,6 +19743,7 @@ window.BENCHMARK_DATA = {
           1824,
           1824,
           1840,
+          1848,
           1848,
           1848,
           1848,
@@ -20221,7 +20268,8 @@ window.BENCHMARK_DATA = {
           592322.0336914062,
           466400.9300130208,
           464509.8595052083,
-          1825882.486328125
+          1825882.486328125,
+          605440.162109375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -20646,7 +20694,8 @@ window.BENCHMARK_DATA = {
           38491,
           38651,
           38379,
-          38369
+          38369,
+          38571
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -21074,7 +21123,8 @@ window.BENCHMARK_DATA = {
           210396.06770833334,
           112580.44199916294,
           115060.47873159555,
-          275551.34026227676
+          275551.34026227676,
+          152340.18193359376
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -21499,7 +21549,8 @@ window.BENCHMARK_DATA = {
           28100,
           28104,
           28104,
-          28080
+          28080,
+          28156
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -21927,7 +21978,8 @@ window.BENCHMARK_DATA = {
           244931.49295479912,
           144199.04139927455,
           144307.476171875,
-          299371.9152483259
+          299371.9152483259,
+          189336.64615885416
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -22352,7 +22404,8 @@ window.BENCHMARK_DATA = {
           30272,
           30273,
           30273,
-          30232
+          30232,
+          30273
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -22780,7 +22833,8 @@ window.BENCHMARK_DATA = {
           323.6167929172516,
           292.2705679257711,
           287.61350396701266,
-          1741.9102292742048
+          1741.9102292742048,
+          383.0699233641991
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -23205,6 +23259,7 @@ window.BENCHMARK_DATA = {
           1216,
           1216,
           1216,
+          1216,
           1216
         ],
         "borderColor": "#E84393",
@@ -23429,7 +23484,8 @@ window.BENCHMARK_DATA = {
           517.9963048526218,
           431.5232480934688,
           554.5579603830973,
-          2565.1713518778483
+          2565.1713518778483,
+          566.5391960144043
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -23599,6 +23655,7 @@ window.BENCHMARK_DATA = {
           2208,
           2208,
           2208,
+          1744,
           1744,
           1744,
           1744,
@@ -26148,6 +26205,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 09:14:10 2026 \u002B0100",
         "message": "perf: resolve CreateMock receivers without binding the enclosing member (#1283)"
+      },
+      {
+        "sha": "67952d86ea67442686cd247b67e1db9654235681",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 09:27:47 2026 \u002B0100",
+        "message": "fix: let \u0060Then\u0060 on one mock wait for calls that arrive after \u0060Within\u0060 (#1275)"
       }
     ],
     "labels": [
@@ -26564,7 +26627,8 @@ window.BENCHMARK_DATA = {
       "756fe620",
       "7b7d1735",
       "1079e104",
-      "5e3444fe"
+      "5e3444fe",
+      "67952d86"
     ],
     "datasets": [
       {
@@ -26984,7 +27048,8 @@ window.BENCHMARK_DATA = {
           1249.421700668335,
           1015.6483502021202,
           1013.1354367574056,
-          6663.88861318735
+          6663.88861318735,
+          1292.1300788879394
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -27313,6 +27378,7 @@ window.BENCHMARK_DATA = {
           2760,
           2760,
           2776,
+          2784,
           2784,
           2784,
           2784,
@@ -27837,7 +27903,8 @@ window.BENCHMARK_DATA = {
           596722.4424579327,
           472790.354422433,
           475687.5053059896,
-          1937344.0174278845
+          1937344.0174278845,
+          617045.5627604167
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -28262,7 +28329,8 @@ window.BENCHMARK_DATA = {
           48063,
           48239,
           46962,
-          48068
+          48068,
+          48142
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -28690,7 +28758,8 @@ window.BENCHMARK_DATA = {
           227103.6612079327,
           128992.81770833333,
           129113.74759347098,
-          362846.60419921874
+          362846.60419921874,
+          173324.90762765068
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -29115,7 +29184,8 @@ window.BENCHMARK_DATA = {
           41215,
           41215,
           41215,
-          41272
+          41272,
+          41271
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -29543,7 +29613,8 @@ window.BENCHMARK_DATA = {
           266849.3986467634,
           165094.62403971356,
           163435.5584309896,
-          455169.4449986049
+          455169.4449986049,
+          209980.74246920072
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -29968,7 +30039,8 @@ window.BENCHMARK_DATA = {
           49926,
           49930,
           49930,
-          49926
+          49926,
+          49930
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -30396,7 +30468,8 @@ window.BENCHMARK_DATA = {
           786.3117711385091,
           705.5772043636867,
           672.7926146189371,
-          3717.3298161824546
+          3717.3298161824546,
+          884.6544452394758
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -30821,6 +30894,7 @@ window.BENCHMARK_DATA = {
           2296,
           2296,
           2296,
+          2296,
           2296
         ],
         "borderColor": "#E84393",
@@ -31045,7 +31119,8 @@ window.BENCHMARK_DATA = {
           2307.905312093099,
           2054.7720824650355,
           1788.299702835083,
-          10892.584037272136
+          10892.584037272136,
+          2476.006871904646
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -31215,6 +31290,7 @@ window.BENCHMARK_DATA = {
           5248,
           5248,
           5248,
+          4808,
           4808,
           4808,
           4808,
@@ -33764,6 +33840,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 09:14:10 2026 \u002B0100",
         "message": "perf: resolve CreateMock receivers without binding the enclosing member (#1283)"
+      },
+      {
+        "sha": "67952d86ea67442686cd247b67e1db9654235681",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 09:27:47 2026 \u002B0100",
+        "message": "fix: let \u0060Then\u0060 on one mock wait for calls that arrive after \u0060Within\u0060 (#1275)"
       }
     ],
     "labels": [
@@ -34180,7 +34262,8 @@ window.BENCHMARK_DATA = {
       "756fe620",
       "7b7d1735",
       "1079e104",
-      "5e3444fe"
+      "5e3444fe",
+      "67952d86"
     ],
     "datasets": [
       {
@@ -34600,7 +34683,8 @@ window.BENCHMARK_DATA = {
           114.02965077559153,
           117.39914063044957,
           150.21303464571636,
-          113.51732751301357
+          113.51732751301357,
+          95.57581641674042
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -34929,6 +35013,7 @@ window.BENCHMARK_DATA = {
           592,
           592,
           592,
+          600,
           600,
           600,
           600,
@@ -35453,7 +35538,8 @@ window.BENCHMARK_DATA = {
           3468.878393173218,
           3470.847108968099,
           5071.729540143694,
-          3416.934772491455
+          3416.934772491455,
+          2632.4003131573018
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -35814,6 +35900,7 @@ window.BENCHMARK_DATA = {
           6552,
           6552,
           6840,
+          6552,
           6552,
           6552,
           6552,
@@ -36306,7 +36393,8 @@ window.BENCHMARK_DATA = {
           4534.20673421224,
           4143.1146321977885,
           6280.394701821463,
-          4510.408412679037
+          4510.408412679037,
+          3356.2324295043945
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -36596,6 +36684,7 @@ window.BENCHMARK_DATA = {
           9320,
           9320,
           9320,
+          9816,
           9816,
           9816,
           9816,
@@ -37159,7 +37248,8 @@ window.BENCHMARK_DATA = {
           3482.217861175537,
           3278.8179485614482,
           5065.790391540528,
-          3486.7666506086075
+          3486.7666506086075,
+          2827.1096254984536
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -37579,6 +37669,7 @@ window.BENCHMARK_DATA = {
           7517,
           7509,
           7509,
+          7517,
           7517,
           7517,
           7517,
@@ -38012,7 +38103,8 @@ window.BENCHMARK_DATA = {
           162.76598087946573,
           151.98456010451685,
           201.48915492693584,
-          160.44379885991415
+          160.44379885991415,
+          134.06299850145976
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -38302,6 +38394,7 @@ window.BENCHMARK_DATA = {
           728,
           728,
           728,
+          808,
           808,
           808,
           808,
@@ -38865,7 +38958,8 @@ window.BENCHMARK_DATA = {
           220.8253687063853,
           196.1092335627629,
           268.0232010621291,
-          204.99804748807634
+          204.99804748807634,
+          176.71916461785634
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -39239,6 +39333,7 @@ window.BENCHMARK_DATA = {
           1424,
           1424,
           1424,
+          1088,
           1088,
           1088,
           1088,
@@ -41788,6 +41883,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 09:14:10 2026 \u002B0100",
         "message": "perf: resolve CreateMock receivers without binding the enclosing member (#1283)"
+      },
+      {
+        "sha": "67952d86ea67442686cd247b67e1db9654235681",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 09:27:47 2026 \u002B0100",
+        "message": "fix: let \u0060Then\u0060 on one mock wait for calls that arrive after \u0060Within\u0060 (#1275)"
       }
     ],
     "labels": [
@@ -42204,7 +42305,8 @@ window.BENCHMARK_DATA = {
       "756fe620",
       "7b7d1735",
       "1079e104",
-      "5e3444fe"
+      "5e3444fe",
+      "67952d86"
     ],
     "datasets": [
       {
@@ -42624,7 +42726,8 @@ window.BENCHMARK_DATA = {
           285.0191912651062,
           279.72645301818847,
           390.18889624731884,
-          287.19109531811307
+          287.19109531811307,
+          278.372542824064
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -42953,6 +43056,7 @@ window.BENCHMARK_DATA = {
           1096,
           1096,
           1096,
+          1104,
           1104,
           1104,
           1104,
@@ -43477,7 +43581,8 @@ window.BENCHMARK_DATA = {
           5115.212898799351,
           4796.769585829515,
           6946.757194010416,
-          5052.933000292097
+          5052.933000292097,
+          4199.825320107596
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -43838,6 +43943,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10824,
+          10536,
           10536,
           10536,
           10536,
@@ -44330,7 +44436,8 @@ window.BENCHMARK_DATA = {
           6760.737483433315,
           6468.857752663748,
           9453.445505269368,
-          6639.311434936523
+          6639.311434936523,
+          4988.910701751709
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -44755,6 +44862,7 @@ window.BENCHMARK_DATA = {
           12840,
           12840,
           12841,
+          12840,
           12840
         ],
         "borderColor": "#5E2750",
@@ -45183,7 +45291,8 @@ window.BENCHMARK_DATA = {
           6610.41168321882,
           5862.174822671072,
           8833.234554835728,
-          6410.941320800781
+          6410.941320800781,
+          5184.4699213663735
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -45603,6 +45712,7 @@ window.BENCHMARK_DATA = {
           15754,
           15748,
           15748,
+          15754,
           15754,
           15754,
           15754,
@@ -46036,7 +46146,8 @@ window.BENCHMARK_DATA = {
           321.3719175974528,
           300.2321736262395,
           399.59811166354586,
-          317.4207489149911
+          317.4207489149911,
+          305.5387846946716
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -46326,6 +46437,7 @@ window.BENCHMARK_DATA = {
           1088,
           1088,
           1088,
+          1168,
           1168,
           1168,
           1168,
@@ -46889,7 +47001,8 @@ window.BENCHMARK_DATA = {
           944.5652088165283,
           887.1605985005697,
           1224.8830004374186,
-          929.5643511454265
+          929.5643511454265,
+          899.4347643171038
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -47263,6 +47376,7 @@ window.BENCHMARK_DATA = {
           3288,
           3288,
           3288,
+          2952,
           2952,
           2952,
           2952,
@@ -49812,6 +49926,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 09:14:10 2026 \u002B0100",
         "message": "perf: resolve CreateMock receivers without binding the enclosing member (#1283)"
+      },
+      {
+        "sha": "67952d86ea67442686cd247b67e1db9654235681",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 09:27:47 2026 \u002B0100",
+        "message": "fix: let \u0060Then\u0060 on one mock wait for calls that arrive after \u0060Within\u0060 (#1275)"
       }
     ],
     "labels": [
@@ -50228,7 +50348,8 @@ window.BENCHMARK_DATA = {
       "756fe620",
       "7b7d1735",
       "1079e104",
-      "5e3444fe"
+      "5e3444fe",
+      "67952d86"
     ],
     "datasets": [
       {
@@ -50648,7 +50769,8 @@ window.BENCHMARK_DATA = {
           324.5868192085853,
           264.2389100619725,
           247.3090270360311,
-          250.54041358402796
+          250.54041358402796,
+          265.9308925356184
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -51072,6 +51194,7 @@ window.BENCHMARK_DATA = {
           928,
           928,
           976,
+          928,
           928,
           928
         ],
@@ -51501,7 +51624,8 @@ window.BENCHMARK_DATA = {
           8876.393498347355,
           7134.893031819662,
           7042.196175130209,
-          7723.219228891226
+          7723.219228891226,
+          10582.499873570034
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -51926,6 +52050,7 @@ window.BENCHMARK_DATA = {
           10649,
           10568,
           10456,
+          10569,
           10569
         ],
         "borderColor": "#A052B0",
@@ -52354,7 +52479,8 @@ window.BENCHMARK_DATA = {
           6590.315775944637,
           5396.86038853572,
           5366.315501621792,
-          5676.136567922739
+          5676.136567922739,
+          7812.467012532552
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -52728,6 +52854,7 @@ window.BENCHMARK_DATA = {
           11664,
           11664,
           11664,
+          11688,
           11688,
           11688,
           11688,
@@ -53207,7 +53334,8 @@ window.BENCHMARK_DATA = {
           6057.193476540701,
           5107.172174580892,
           4770.744835989816,
-          4811.0092204167295
+          4811.0092204167295,
+          8141.141636149088
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -53632,7 +53760,8 @@ window.BENCHMARK_DATA = {
           11191,
           11191,
           11191,
-          11191
+          11191,
+          11196
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -54060,7 +54189,8 @@ window.BENCHMARK_DATA = {
           217.23710757891337,
           177.20295519488198,
           164.69393023422785,
-          160.2528306444486
+          160.2528306444486,
+          161.00302486760276
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -54226,6 +54356,7 @@ window.BENCHMARK_DATA = {
           616,
           616,
           616,
+          672,
           672,
           672,
           672,
@@ -54913,7 +55044,8 @@ window.BENCHMARK_DATA = {
           330.0223966378432,
           275.66005522410074,
           254.92548809051513,
-          255.2166603724162
+          255.2166603724162,
+          260.99911220868427
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -55287,6 +55419,7 @@ window.BENCHMARK_DATA = {
           1464,
           1464,
           1464,
+          1096,
           1096,
           1096,
           1096,
@@ -57836,6 +57969,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 09:14:10 2026 \u002B0100",
         "message": "perf: resolve CreateMock receivers without binding the enclosing member (#1283)"
+      },
+      {
+        "sha": "67952d86ea67442686cd247b67e1db9654235681",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 09:27:47 2026 \u002B0100",
+        "message": "fix: let \u0060Then\u0060 on one mock wait for calls that arrive after \u0060Within\u0060 (#1275)"
       }
     ],
     "labels": [
@@ -58252,7 +58391,8 @@ window.BENCHMARK_DATA = {
       "756fe620",
       "7b7d1735",
       "1079e104",
-      "5e3444fe"
+      "5e3444fe",
+      "67952d86"
     ],
     "datasets": [
       {
@@ -58672,7 +58812,8 @@ window.BENCHMARK_DATA = {
           765.9187475351187,
           614.6788539152878,
           576.2757410685222,
-          606.4668003082276
+          606.4668003082276,
+          640.3751358985901
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -59096,6 +59237,7 @@ window.BENCHMARK_DATA = {
           1792,
           1792,
           1840,
+          1792,
           1792,
           1792
         ],
@@ -59525,7 +59667,8 @@ window.BENCHMARK_DATA = {
           14711.5249710083,
           11819.026686350504,
           11793.139743041993,
-          12857.941682942708
+          12857.941682942708,
+          17209.788316999162
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -59950,7 +60093,8 @@ window.BENCHMARK_DATA = {
           18584,
           18504,
           17384,
-          18504
+          18504,
+          18505
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -60378,7 +60522,8 @@ window.BENCHMARK_DATA = {
           15044.36368001302,
           11996.281861441475,
           11934.975622558593,
-          12841.237437947591
+          12841.237437947591,
+          17580.130754743303
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -60803,7 +60948,8 @@ window.BENCHMARK_DATA = {
           21552,
           21552,
           21552,
-          21552
+          21552,
+          21553
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -61231,7 +61377,8 @@ window.BENCHMARK_DATA = {
           15902.020832606724,
           13356.676387532552,
           12798.704425048829,
-          12911.603481038412
+          12911.603481038412,
+          19250.333243233817
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -61656,7 +61803,8 @@ window.BENCHMARK_DATA = {
           30785,
           30780,
           30780,
-          30780
+          30780,
+          30785
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -62084,7 +62232,8 @@ window.BENCHMARK_DATA = {
           446.4825318540846,
           379.81486756985004,
           330.9445902188619,
-          355.14888947350636
+          355.14888947350636,
+          322.95533507665
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -62250,6 +62399,7 @@ window.BENCHMARK_DATA = {
           904,
           904,
           904,
+          960,
           960,
           960,
           960,
@@ -62937,7 +63087,8 @@ window.BENCHMARK_DATA = {
           1510.9109972440278,
           1374.2427234649658,
           1195.0614573160808,
-          1210.6524879455567
+          1210.6524879455567,
+          1332.1154354095459
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -63311,6 +63462,7 @@ window.BENCHMARK_DATA = {
           3600,
           3600,
           3600,
+          3280,
           3280,
           3280,
           3280,
@@ -65860,6 +66012,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 09:14:10 2026 \u002B0100",
         "message": "perf: resolve CreateMock receivers without binding the enclosing member (#1283)"
+      },
+      {
+        "sha": "67952d86ea67442686cd247b67e1db9654235681",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 09:27:47 2026 \u002B0100",
+        "message": "fix: let \u0060Then\u0060 on one mock wait for calls that arrive after \u0060Within\u0060 (#1275)"
       }
     ],
     "labels": [
@@ -66276,7 +66434,8 @@ window.BENCHMARK_DATA = {
       "756fe620",
       "7b7d1735",
       "1079e104",
-      "5e3444fe"
+      "5e3444fe",
+      "67952d86"
     ],
     "datasets": [
       {
@@ -66696,7 +66855,8 @@ window.BENCHMARK_DATA = {
           19.001527231931686,
           25.6647097574813,
           22.134475453694662,
-          17.34216988299574
+          17.34216988299574,
+          11.750138778487841
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -66926,6 +67086,7 @@ window.BENCHMARK_DATA = {
           160,
           160,
           160,
+          136,
           136,
           136,
           136,
@@ -67549,7 +67710,8 @@ window.BENCHMARK_DATA = {
           97.38483190536499,
           126.0831550280253,
           109.25045565196446,
-          94.4134007692337
+          94.4134007692337,
+          70.6716166138649
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -67715,6 +67877,7 @@ window.BENCHMARK_DATA = {
           576,
           576,
           576,
+          504,
           504,
           504,
           504,
@@ -68402,7 +68565,8 @@ window.BENCHMARK_DATA = {
           28.05217801332474,
           39.7782111008962,
           36.465015983581544,
-          27.265844023227693
+          27.265844023227693,
+          18.61119823853175
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -68536,6 +68700,7 @@ window.BENCHMARK_DATA = {
           200,
           200,
           200,
+          216,
           216,
           216,
           216,
@@ -69255,7 +69420,8 @@ window.BENCHMARK_DATA = {
           1414.3889335632325,
           1357.6376939137776,
           1340.7791076660155,
-          881.8578206380208
+          881.8578206380208,
+          848.2574204036167
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -69416,6 +69582,7 @@ window.BENCHMARK_DATA = {
           2096,
           2096,
           2096,
+          2088,
           2088,
           2088,
           2088,
@@ -70108,7 +70275,8 @@ window.BENCHMARK_DATA = {
           1948.9386125292096,
           1991.351180443397,
           1991.3833432878766,
-          1223.5958114624023
+          1223.5958114624023,
+          1145.805591837565
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -70269,6 +70437,7 @@ window.BENCHMARK_DATA = {
           5048,
           5048,
           5048,
+          5032,
           5032,
           5032,
           5032,
@@ -70961,7 +71130,8 @@ window.BENCHMARK_DATA = {
           1651.1322298049927,
           1716.1749564579554,
           1648.4468275705974,
-          1042.6055004119874
+          1042.6055004119874,
+          972.9115235646566
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -71386,7 +71556,8 @@ window.BENCHMARK_DATA = {
           2755,
           2764,
           2764,
-          2751
+          2751,
+          2755
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -72786,6 +72957,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 09:14:10 2026 \u002B0100",
         "message": "perf: resolve CreateMock receivers without binding the enclosing member (#1283)"
+      },
+      {
+        "sha": "67952d86ea67442686cd247b67e1db9654235681",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 09:27:47 2026 \u002B0100",
+        "message": "fix: let \u0060Then\u0060 on one mock wait for calls that arrive after \u0060Within\u0060 (#1275)"
       }
     ],
     "labels": [
@@ -73019,7 +73196,8 @@ window.BENCHMARK_DATA = {
       "756fe620",
       "7b7d1735",
       "1079e104",
-      "5e3444fe"
+      "5e3444fe",
+      "67952d86"
     ],
     "datasets": [
       {
@@ -73256,7 +73434,8 @@ window.BENCHMARK_DATA = {
           2439.941556549072,
           1975.159035546439,
           2173.4005720955984,
-          1893.9932215372721
+          1893.9932215372721,
+          2267.866260019938
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -73402,6 +73581,7 @@ window.BENCHMARK_DATA = {
           5264,
           5264,
           5264,
+          5296,
           5296,
           5296,
           5296,
@@ -73743,7 +73923,8 @@ window.BENCHMARK_DATA = {
           2356.882713045393,
           2212.020205906459,
           2536.701763153076,
-          2076.929458618164
+          2076.929458618164,
+          2398.4738164629257
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -73985,7 +74166,8 @@ window.BENCHMARK_DATA = {
           7385,
           7385,
           7384,
-          7385
+          7385,
+          7384
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -74230,7 +74412,8 @@ window.BENCHMARK_DATA = {
           4359.025219217936,
           3549.7613166809083,
           4267.351263318743,
-          3440.2023582458496
+          3440.2023582458496,
+          4216.127307637533
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -74421,6 +74604,7 @@ window.BENCHMARK_DATA = {
           10920,
           10920,
           10920,
+          9864,
           9864,
           9864,
           9864,
@@ -74717,7 +74901,8 @@ window.BENCHMARK_DATA = {
           1051299.28984375,
           735017.3974609375,
           820723.4893973215,
-          734882.0940504808
+          734882.0940504808,
+          918338.5178786058
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -74959,7 +75144,8 @@ window.BENCHMARK_DATA = {
           92711,
           92469,
           93205,
-          92317
+          92317,
+          92195
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -75204,7 +75390,8 @@ window.BENCHMARK_DATA = {
           299254.4961914063,
           266141.2237374442,
           309282.1799153646,
-          262683.2129882813
+          262683.2129882813,
+          290921.91487630206
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -75446,7 +75633,8 @@ window.BENCHMARK_DATA = {
           54382,
           54382,
           54356,
-          54382
+          54382,
+          54373
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -75691,7 +75879,8 @@ window.BENCHMARK_DATA = {
           347973.57395833335,
           298266.9188151042,
           353201.0819614955,
-          297872.9394880022
+          297872.9394880022,
+          340749.21901041665
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -75933,7 +76122,8 @@ window.BENCHMARK_DATA = {
           65479,
           65511,
           65820,
-          65398
+          65398,
+          65480
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -77219,6 +77409,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 09:14:10 2026 \u002B0100",
         "message": "perf: resolve CreateMock receivers without binding the enclosing member (#1283)"
+      },
+      {
+        "sha": "67952d86ea67442686cd247b67e1db9654235681",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 09:27:47 2026 \u002B0100",
+        "message": "fix: let \u0060Then\u0060 on one mock wait for calls that arrive after \u0060Within\u0060 (#1275)"
       }
     ],
     "labels": [
@@ -77433,7 +77629,8 @@ window.BENCHMARK_DATA = {
       "756fe620",
       "7b7d1735",
       "1079e104",
-      "5e3444fe"
+      "5e3444fe",
+      "67952d86"
     ],
     "datasets": [
       {
@@ -77651,7 +77848,8 @@ window.BENCHMARK_DATA = {
           20807.14807739258,
           20607.04619547526,
           27306.77994181315,
-          21171.05009765625
+          21171.05009765625,
+          17848.88241694524
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -77778,6 +77976,7 @@ window.BENCHMARK_DATA = {
           56536,
           56536,
           56536,
+          56544,
           56544,
           56544,
           56544,
@@ -78100,7 +78299,8 @@ window.BENCHMARK_DATA = {
           18709.943557739258,
           18110.87101963588,
           23495.224283854168,
-          18302.775970458984
+          18302.775970458984,
+          14972.676319376627
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -78188,6 +78388,7 @@ window.BENCHMARK_DATA = {
           40688,
           40688,
           40688,
+          40768,
           40768,
           40768,
           40768,
@@ -78549,7 +78750,8 @@ window.BENCHMARK_DATA = {
           71457.85439453126,
           65276.397564227766,
           87591.82879231771,
-          66471.71639811198
+          66471.71639811198,
+          67925.7704264323
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -78772,7 +78974,8 @@ window.BENCHMARK_DATA = {
           158241,
           158241,
           158241,
-          158241
+          158241,
+          158240
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -78998,7 +79201,8 @@ window.BENCHMARK_DATA = {
           163407.6654924665,
           149917.11059570312,
           206184.55256347655,
-          152957.5274576823
+          152957.5274576823,
+          127080.02426757812
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -79218,6 +79422,7 @@ window.BENCHMARK_DATA = {
           423539,
           423562,
           423563,
+          423564,
           423564,
           423564,
           423564,
@@ -79447,7 +79652,8 @@ window.BENCHMARK_DATA = {
           215809.7379499163,
           237761.53268229167,
           309506.185563151,
-          208994.52001953125
+          208994.52001953125,
+          155918.36724853516
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -79670,6 +79876,7 @@ window.BENCHMARK_DATA = {
           378535,
           378537,
           378539,
+          378535,
           378535
         ],
         "borderColor": "#5E2750",
@@ -79896,7 +80103,8 @@ window.BENCHMARK_DATA = {
           315683.75419921876,
           293867.6081891741,
           418933.5871769832,
-          294020.8068359375
+          294020.8068359375,
+          254567.8543875558
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -80119,6 +80327,7 @@ window.BENCHMARK_DATA = {
           943722,
           943722,
           943763,
+          943722,
           943722
         ],
         "borderColor": "#4A6FA5",
@@ -81405,6 +81614,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 09:14:10 2026 \u002B0100",
         "message": "perf: resolve CreateMock receivers without binding the enclosing member (#1283)"
+      },
+      {
+        "sha": "67952d86ea67442686cd247b67e1db9654235681",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 09:27:47 2026 \u002B0100",
+        "message": "fix: let \u0060Then\u0060 on one mock wait for calls that arrive after \u0060Within\u0060 (#1275)"
       }
     ],
     "labels": [
@@ -81619,7 +81834,8 @@ window.BENCHMARK_DATA = {
       "756fe620",
       "7b7d1735",
       "1079e104",
-      "5e3444fe"
+      "5e3444fe",
+      "67952d86"
     ],
     "datasets": [
       {
@@ -81837,7 +82053,8 @@ window.BENCHMARK_DATA = {
           51448.04866379958,
           39212.81268717448,
           40019.67325032552,
-          41690.4007039388
+          41690.4007039388,
+          42200.89929635184
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -82059,6 +82276,7 @@ window.BENCHMARK_DATA = {
           96832,
           96832,
           96880,
+          96832,
           96832,
           96832
         ],
@@ -82286,7 +82504,8 @@ window.BENCHMARK_DATA = {
           26064.359957181492,
           20655.797666422524,
           18822.336465018136,
-          22167.367639160155
+          22167.367639160155,
+          16301.998173304966
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -82509,7 +82728,8 @@ window.BENCHMARK_DATA = {
           32640,
           32640,
           32640,
-          32640
+          32640,
+          32641
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -82735,7 +82955,8 @@ window.BENCHMARK_DATA = {
           122048.65291654147,
           93710.77435302734,
           94126.40112304688,
-          103084.88479817708
+          103084.88479817708,
+          105445.19527180989
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -82949,6 +83170,7 @@ window.BENCHMARK_DATA = {
           190017,
           190017,
           190016,
+          190017,
           190017,
           190017,
           190017,
@@ -83184,7 +83406,8 @@ window.BENCHMARK_DATA = {
           571953.7586495535,
           463947.253117488,
           446079.21348353795,
-          502223.5436197917
+          502223.5436197917,
+          706711.6529017857
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -83407,7 +83630,8 @@ window.BENCHMARK_DATA = {
           836532,
           836449,
           724445,
-          836452
+          836452,
+          836541
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -83633,7 +83857,8 @@ window.BENCHMARK_DATA = {
           892786.8833705357,
           714837.3011300223,
           702257.9660807292,
-          765082.8375418527
+          765082.8375418527,
+          1083376.7348307292
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -83856,7 +84081,8 @@ window.BENCHMARK_DATA = {
           1139644,
           1139645,
           1139645,
-          1139644
+          1139644,
+          1139728
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -84082,7 +84308,8 @@ window.BENCHMARK_DATA = {
           1089632.684407552,
           934026.6955078125,
           911436.5399088542,
-          861000.5238560268
+          861000.5238560268,
+          1343271.372265625
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -84305,7 +84532,8 @@ window.BENCHMARK_DATA = {
           2194291,
           2194285,
           2194285,
-          2194285
+          2194285,
+          2194291
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -85591,6 +85819,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 09:14:10 2026 \u002B0100",
         "message": "perf: resolve CreateMock receivers without binding the enclosing member (#1283)"
+      },
+      {
+        "sha": "67952d86ea67442686cd247b67e1db9654235681",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 09:27:47 2026 \u002B0100",
+        "message": "fix: let \u0060Then\u0060 on one mock wait for calls that arrive after \u0060Within\u0060 (#1275)"
       }
     ],
     "labels": [
@@ -85805,7 +86039,8 @@ window.BENCHMARK_DATA = {
       "756fe620",
       "7b7d1735",
       "1079e104",
-      "5e3444fe"
+      "5e3444fe",
+      "67952d86"
     ],
     "datasets": [
       {
@@ -86023,7 +86258,8 @@ window.BENCHMARK_DATA = {
           80107.21752115885,
           68015.915788923,
           66913.42685546874,
-          503010.3486002604
+          503010.3486002604,
+          85899.65925011269
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -86246,7 +86482,8 @@ window.BENCHMARK_DATA = {
           105745,
           105745,
           105745,
-          105749
+          105749,
+          105745
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -86472,7 +86709,8 @@ window.BENCHMARK_DATA = {
           50781.647024972095,
           46048.8983576848,
           43304.78848501352,
-          231489.821812221
+          231489.821812221,
+          56428.585123697914
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -86695,7 +86933,8 @@ window.BENCHMARK_DATA = {
           121101,
           121101,
           121101,
-          121102
+          121102,
+          121101
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -86921,7 +87160,8 @@ window.BENCHMARK_DATA = {
           1404175.4119466145,
           1131941.1608072917,
           1092660.3909505208,
-          5292705.08359375
+          5292705.08359375,
+          1474679.897265625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -87144,7 +87384,8 @@ window.BENCHMARK_DATA = {
           1048326,
           1048484,
           936304,
-          1048376
+          1048376,
+          1048405
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -87370,7 +87611,8 @@ window.BENCHMARK_DATA = {
           1803021.3705729167,
           1375026.2377232143,
           1400403.0754743305,
-          6981336.529166667
+          6981336.529166667,
+          1907858.705078125
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -87593,7 +87835,8 @@ window.BENCHMARK_DATA = {
           1515860,
           1515860,
           1515860,
-          1515920
+          1515920,
+          1515907
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -87819,7 +88062,8 @@ window.BENCHMARK_DATA = {
           1679981.9402901786,
           1260091.217075893,
           1237868.3999720982,
-          5993931.704427083
+          5993931.704427083,
+          1649200.7511160714
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -88042,7 +88286,8 @@ window.BENCHMARK_DATA = {
           2221384,
           2221424,
           2221424,
-          2221416
+          2221416,
+          2221424
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -88266,7 +88511,8 @@ window.BENCHMARK_DATA = {
           171872.70875651043,
           155904.64161095253,
           137828.05669294085,
-          851563.9564732143
+          851563.9564732143,
+          180045.8814453125
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -88487,7 +88733,8 @@ window.BENCHMARK_DATA = {
           265344,
           265345,
           265345,
-          265349
+          265349,
+          265345
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -89725,6 +89972,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 09:14:10 2026 \u002B0100",
         "message": "perf: resolve CreateMock receivers without binding the enclosing member (#1283)"
+      },
+      {
+        "sha": "67952d86ea67442686cd247b67e1db9654235681",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 09:27:47 2026 \u002B0100",
+        "message": "fix: let \u0060Then\u0060 on one mock wait for calls that arrive after \u0060Within\u0060 (#1275)"
       }
     ],
     "labels": [
@@ -89931,7 +90184,8 @@ window.BENCHMARK_DATA = {
       "756fe620",
       "7b7d1735",
       "1079e104",
-      "5e3444fe"
+      "5e3444fe",
+      "67952d86"
     ],
     "datasets": [
       {
@@ -90141,7 +90395,8 @@ window.BENCHMARK_DATA = {
           430.45047872407093,
           548.1085269110544,
           488.7123190072867,
-          598.2267436981201
+          598.2267436981201,
+          540.762451171875
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -90260,6 +90515,7 @@ window.BENCHMARK_DATA = {
           1544,
           1544,
           1560,
+          1568,
           1568,
           1568,
           1568,
@@ -90574,7 +90830,8 @@ window.BENCHMARK_DATA = {
           269.45254173278806,
           330.8880873460036,
           270.20381331443787,
-          229.74360003471375
+          229.74360003471375,
+          287.94886902400424
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -90586,6 +90843,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1088,
           1088,
           1088,
           1088,
@@ -91007,7 +91265,8 @@ window.BENCHMARK_DATA = {
           376.2213278134664,
           455.53104301861356,
           414.79287468592327,
-          314.095587126414
+          314.095587126414,
+          378.25512182712555
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -91171,6 +91430,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1392,
           1392,
           1392,
           1392,
@@ -91440,7 +91700,8 @@ window.BENCHMARK_DATA = {
           19644.88669026693,
           22525.209322415867,
           73435.98248697916,
-          37943.43697916667
+          37943.43697916667,
+          72262.25055803571
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -91655,7 +91916,8 @@ window.BENCHMARK_DATA = {
           10021,
           10121,
           10030,
-          10109
+          10109,
+          10030
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -91873,7 +92135,8 @@ window.BENCHMARK_DATA = {
           5780.094839913504,
           7284.962919108073,
           8292.877958170573,
-          5808.865724182129
+          5808.865724182129,
+          7578.66400037493
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -92080,6 +92343,7 @@ window.BENCHMARK_DATA = {
           10248,
           10248,
           10416,
+          10248,
           10248,
           10248,
           10248,
@@ -92306,7 +92570,8 @@ window.BENCHMARK_DATA = {
           5199.666174825033,
           6279.387957981655,
           7927.832010904948,
-          5732.6274408612935
+          5732.6274408612935,
+          7627.255560302734
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -92520,6 +92785,7 @@ window.BENCHMARK_DATA = {
           11863,
           11848,
           11848,
+          11854,
           11854,
           11854
         ],
@@ -93759,6 +94025,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 09:14:10 2026 \u002B0100",
         "message": "perf: resolve CreateMock receivers without binding the enclosing member (#1283)"
+      },
+      {
+        "sha": "67952d86ea67442686cd247b67e1db9654235681",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 09:27:47 2026 \u002B0100",
+        "message": "fix: let \u0060Then\u0060 on one mock wait for calls that arrive after \u0060Within\u0060 (#1275)"
       }
     ],
     "labels": [
@@ -93965,7 +94237,8 @@ window.BENCHMARK_DATA = {
       "756fe620",
       "7b7d1735",
       "1079e104",
-      "5e3444fe"
+      "5e3444fe",
+      "67952d86"
     ],
     "datasets": [
       {
@@ -94175,7 +94448,8 @@ window.BENCHMARK_DATA = {
           1492.0704391479492,
           1887.1912885393415,
           1624.5443074362618,
-          1361.3591677801949
+          1361.3591677801949,
+          1650.9702281951904
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -94294,6 +94568,7 @@ window.BENCHMARK_DATA = {
           4016,
           4016,
           4032,
+          4040,
           4040,
           4040,
           4040,
@@ -94608,7 +94883,8 @@ window.BENCHMARK_DATA = {
           939.9993542989095,
           1154.4712575765757,
           1032.893327585856,
-          912.3068000929696
+          912.3068000929696,
+          1039.1121892293295
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -94620,6 +94896,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2960,
           2960,
           2960,
           2960,
@@ -95041,7 +95318,8 @@ window.BENCHMARK_DATA = {
           2980.097401936849,
           3667.6194049290248,
           3427.669692720686,
-          2691.2423464457192
+          2691.2423464457192,
+          3252.49990436009
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -95205,6 +95483,7 @@ window.BENCHMARK_DATA = {
           8600,
           8600,
           8600,
+          8328,
           8328,
           8328,
           8328,
@@ -95474,7 +95753,8 @@ window.BENCHMARK_DATA = {
           34514.81369890486,
           42106.5201979417,
           88542.76021634616,
-          50253.615888323104
+          50253.615888323104,
+          87605.36955915179
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -95689,7 +95969,8 @@ window.BENCHMARK_DATA = {
           25108,
           25220,
           25114,
-          25194
+          25194,
+          25114
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -95907,7 +96188,8 @@ window.BENCHMARK_DATA = {
           16251.100158691406,
           20628.556876046317,
           23799.413271390476,
-          17479.751227242607
+          17479.751227242607,
+          22818.653879801434
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -96121,6 +96403,7 @@ window.BENCHMARK_DATA = {
           23481,
           23480,
           23480,
+          23481,
           23481,
           23481
         ],
@@ -96340,7 +96623,8 @@ window.BENCHMARK_DATA = {
           21657.136448160807,
           26436.45741373698,
           29167.222229003906,
-          21704.53143310547
+          21704.53143310547,
+          27097.483910696847
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -96554,6 +96838,7 @@ window.BENCHMARK_DATA = {
           55216,
           55213,
           55213,
+          55216,
           55216,
           55216
         ],
@@ -97793,6 +98078,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 09:14:10 2026 \u002B0100",
         "message": "perf: resolve CreateMock receivers without binding the enclosing member (#1283)"
+      },
+      {
+        "sha": "67952d86ea67442686cd247b67e1db9654235681",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 09:27:47 2026 \u002B0100",
+        "message": "fix: let \u0060Then\u0060 on one mock wait for calls that arrive after \u0060Within\u0060 (#1275)"
       }
     ],
     "labels": [
@@ -97999,7 +98290,8 @@ window.BENCHMARK_DATA = {
       "756fe620",
       "7b7d1735",
       "1079e104",
-      "5e3444fe"
+      "5e3444fe",
+      "67952d86"
     ],
     "datasets": [
       {
@@ -98209,7 +98501,8 @@ window.BENCHMARK_DATA = {
           120509.37377929688,
           154119.1191030649,
           128221.40374348959,
-          98118.54543832633
+          98118.54543832633,
+          126134.37193080357
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -98408,6 +98701,7 @@ window.BENCHMARK_DATA = {
           273320,
           273321,
           273320,
+          273321,
           273321,
           273321,
           273321,
@@ -98642,7 +98936,8 @@ window.BENCHMARK_DATA = {
           77072.53096516927,
           96819.04238656852,
           90660.04682617188,
-          73743.4301188151
+          73743.4301188151,
+          82323.20754568918
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -98856,6 +99151,7 @@ window.BENCHMARK_DATA = {
           208882,
           208881,
           208881,
+          208883,
           208883,
           208883
         ],
@@ -99075,7 +99371,8 @@ window.BENCHMARK_DATA = {
           266881.43223353795,
           332020.3337402344,
           324138.14397321426,
-          242962.75288085936
+          242962.75288085936,
+          308878.4158121745
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -99290,7 +99587,8 @@ window.BENCHMARK_DATA = {
           637530,
           637530,
           637530,
-          637529
+          637529,
+          637530
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -99508,7 +99806,8 @@ window.BENCHMARK_DATA = {
           1030378.9091045673,
           1287755.6577148438,
           1612040.8694010417,
-          1175486.7542067308
+          1175486.7542067308,
+          1493269.1451822917
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -99723,7 +100022,8 @@ window.BENCHMARK_DATA = {
           1692567,
           1692679,
           1692679,
-          1692758
+          1692758,
+          1692680
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -99941,7 +100241,8 @@ window.BENCHMARK_DATA = {
           1132812.2069010416,
           1427324.8330729166,
           1746474.4079427083,
-          1245846.6828125
+          1245846.6828125,
+          1685879.1495535714
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -100156,7 +100457,8 @@ window.BENCHMARK_DATA = {
           1468807,
           1468807,
           1468916,
-          1468915
+          1468915,
+          1468916
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -100374,7 +100676,8 @@ window.BENCHMARK_DATA = {
           2301106.4364583334,
           2843674.08359375,
           3181520.847916667,
-          2356037.445442708
+          2356037.445442708,
+          2871442.927734375
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -100588,6 +100891,7 @@ window.BENCHMARK_DATA = {
           4803307,
           4803191,
           4803191,
+          4803387,
           4803387,
           4803387
         ],
@@ -101623,6 +101927,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 09:14:10 2026 \u002B0100",
         "message": "perf: resolve CreateMock receivers without binding the enclosing member (#1283)"
+      },
+      {
+        "sha": "67952d86ea67442686cd247b67e1db9654235681",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 09:27:47 2026 \u002B0100",
+        "message": "fix: let \u0060Then\u0060 on one mock wait for calls that arrive after \u0060Within\u0060 (#1275)"
       }
     ],
     "labels": [
@@ -101795,7 +102105,8 @@ window.BENCHMARK_DATA = {
       "756fe620",
       "7b7d1735",
       "1079e104",
-      "5e3444fe"
+      "5e3444fe",
+      "67952d86"
     ],
     "datasets": [
       {
@@ -101971,7 +102282,8 @@ window.BENCHMARK_DATA = {
           367.20783764975414,
           679.4256228719439,
           191.4027853352683,
-          601.5946603775025
+          601.5946603775025,
+          266.72752019337247
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -102056,6 +102368,7 @@ window.BENCHMARK_DATA = {
           1024,
           1024,
           1024,
+          1032,
           1032,
           1032,
           1032,
@@ -102336,7 +102649,8 @@ window.BENCHMARK_DATA = {
           468.1900630633036,
           410.1980539639791,
           289.25858094142035,
-          461.5637251649584
+          461.5637251649584,
+          393.0885516166687
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -102348,6 +102662,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1616,
           1616,
           1616,
           1616,
@@ -102701,7 +103016,8 @@ window.BENCHMARK_DATA = {
           673.7659561793009,
           607.5002723693848,
           403.8897923151652,
-          642.2192021687825
+          642.2192021687825,
+          504.4601065953573
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -102831,6 +103147,7 @@ window.BENCHMARK_DATA = {
           2632,
           2632,
           2632,
+          1896,
           1896,
           1896,
           1896,
@@ -103066,7 +103383,8 @@ window.BENCHMARK_DATA = {
           205537.59853515626,
           202916.5809500558,
           46747.30920410156,
-          134346.11695963543
+          134346.11695963543,
+          105945.90061848958
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -103247,7 +103565,8 @@ window.BENCHMARK_DATA = {
           23302,
           23302,
           23318,
-          23302
+          23302,
+          23313
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -103431,7 +103750,8 @@ window.BENCHMARK_DATA = {
           17057.916548665366,
           16085.699927193778,
           8279.033410644532,
-          14707.672225952148
+          14707.672225952148,
+          11483.687189737955
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -103612,7 +103932,8 @@ window.BENCHMARK_DATA = {
           19554,
           19554,
           19553,
-          19742
+          19742,
+          19741
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -103796,7 +104117,8 @@ window.BENCHMARK_DATA = {
           11819.44223429362,
           12032.227362060547,
           5996.954602922712,
-          10279.962202962239
+          10279.962202962239,
+          8505.855846150716
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -103972,6 +104294,7 @@ window.BENCHMARK_DATA = {
           14492,
           14332,
           14325,
+          14332,
           14332,
           14332,
           14332,
@@ -105011,6 +105334,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 09:14:10 2026 \u002B0100",
         "message": "perf: resolve CreateMock receivers without binding the enclosing member (#1283)"
+      },
+      {
+        "sha": "67952d86ea67442686cd247b67e1db9654235681",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 09:27:47 2026 \u002B0100",
+        "message": "fix: let \u0060Then\u0060 on one mock wait for calls that arrive after \u0060Within\u0060 (#1275)"
       }
     ],
     "labels": [
@@ -105183,7 +105512,8 @@ window.BENCHMARK_DATA = {
       "756fe620",
       "7b7d1735",
       "1079e104",
-      "5e3444fe"
+      "5e3444fe",
+      "67952d86"
     ],
     "datasets": [
       {
@@ -105359,7 +105689,8 @@ window.BENCHMARK_DATA = {
           1620.1380209241595,
           1548.9981092306284,
           974.5384219033377,
-          1605.065600713094
+          1605.065600713094,
+          1251.346996988569
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -105444,6 +105775,7 @@ window.BENCHMARK_DATA = {
           3040,
           3040,
           3040,
+          3048,
           3048,
           3048,
           3048,
@@ -105724,7 +106056,8 @@ window.BENCHMARK_DATA = {
           1494.8389255523682,
           1390.9651269276937,
           928.7923504756047,
-          1476.971880399264
+          1476.971880399264,
+          1257.7752760569253
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -105736,6 +106069,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          3488,
           3488,
           3488,
           3488,
@@ -106089,7 +106423,8 @@ window.BENCHMARK_DATA = {
           4758.776135508219,
           4300.357287480281,
           2699.2535659790037,
-          4533.363332621257
+          4533.363332621257,
+          3736.2087682088218
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -106219,6 +106554,7 @@ window.BENCHMARK_DATA = {
           9440,
           9440,
           9440,
+          8528,
           8528,
           8528,
           8528,
@@ -106454,7 +106790,8 @@ window.BENCHMARK_DATA = {
           245260.61328125,
           244110.67325265068,
           62204.88426106771,
-          172659.65712890626
+          172659.65712890626,
+          135798.38170572917
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -106635,7 +106972,8 @@ window.BENCHMARK_DATA = {
           41153,
           41153,
           41152,
-          41153
+          41153,
+          41152
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -106819,7 +107157,8 @@ window.BENCHMARK_DATA = {
           31083.069962565103,
           27411.881233215332,
           15041.710084181566,
-          26713.981725056965
+          26713.981725056965,
+          21753.718831380207
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -107000,7 +107339,8 @@ window.BENCHMARK_DATA = {
           30118,
           30101,
           30095,
-          31330
+          31330,
+          32329
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -107184,7 +107524,8 @@ window.BENCHMARK_DATA = {
           43854.8834350586,
           42924.99541015625,
           23630.26851763044,
-          41864.43327448918
+          41864.43327448918,
+          33251.05899282602
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -107360,6 +107701,7 @@ window.BENCHMARK_DATA = {
           60658,
           60496,
           60493,
+          60496,
           60496,
           60496,
           60496,
@@ -108399,6 +108741,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 09:14:10 2026 \u002B0100",
         "message": "perf: resolve CreateMock receivers without binding the enclosing member (#1283)"
+      },
+      {
+        "sha": "67952d86ea67442686cd247b67e1db9654235681",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 09:27:47 2026 \u002B0100",
+        "message": "fix: let \u0060Then\u0060 on one mock wait for calls that arrive after \u0060Within\u0060 (#1275)"
       }
     ],
     "labels": [
@@ -108571,7 +108919,8 @@ window.BENCHMARK_DATA = {
       "756fe620",
       "7b7d1735",
       "1079e104",
-      "5e3444fe"
+      "5e3444fe",
+      "67952d86"
     ],
     "datasets": [
       {
@@ -108747,7 +109096,8 @@ window.BENCHMARK_DATA = {
           138964.9926595052,
           135282.08769880023,
           86311.45080566406,
-          138912.1314493815
+          138912.1314493815,
+          108441.0769391741
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -108925,6 +109275,7 @@ window.BENCHMARK_DATA = {
           224809,
           224809,
           224808,
+          224809,
           224809,
           224809,
           224809,
@@ -109112,7 +109463,8 @@ window.BENCHMARK_DATA = {
           118701.36538085938,
           109232.80596923828,
           73351.20840219352,
-          114353.73097446987
+          114353.73097446987,
+          98193.43212890625
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -109293,6 +109645,7 @@ window.BENCHMARK_DATA = {
           209409,
           209409,
           209408,
+          209409,
           209409
         ],
         "borderColor": "#E84393",
@@ -109477,7 +109830,8 @@ window.BENCHMARK_DATA = {
           411084.5339518229,
           376347.573828125,
           238141.9662109375,
-          395906.55060221354
+          395906.55060221354,
+          319810.4541015625
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -109658,6 +110012,7 @@ window.BENCHMARK_DATA = {
           569234,
           569234,
           569233,
+          569234,
           569234
         ],
         "borderColor": "#FF8C00",
@@ -109842,7 +110197,8 @@ window.BENCHMARK_DATA = {
           4014880.816105769,
           4162129.3973214286,
           2105797.0497395834,
-          3931274.1575520835
+          3931274.1575520835,
+          3204245.376953125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -110023,7 +110379,8 @@ window.BENCHMARK_DATA = {
           1936429,
           1936429,
           1936392,
-          1936429
+          1936429,
+          1936394
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -110207,7 +110564,8 @@ window.BENCHMARK_DATA = {
           1264877.5458984375,
           1147654.7661830357,
           721652.5376953125,
-          1303744.452373798
+          1303744.452373798,
+          1096704.0575520834
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -110388,7 +110746,8 @@ window.BENCHMARK_DATA = {
           1119153,
           1119044,
           1119112,
-          1231501
+          1231501,
+          1343691
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -110572,7 +110931,8 @@ window.BENCHMARK_DATA = {
           4094470.7708333335,
           3900975.5927083334,
           2264523.603125,
-          4228828.778459822
+          4228828.778459822,
+          3268433.4578683036
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -110753,7 +111113,8 @@ window.BENCHMARK_DATA = {
           5051944,
           5052257,
           5051797,
-          5051944
+          5051944,
+          5052209
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -111787,6 +112148,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 09:14:10 2026 \u002B0100",
         "message": "perf: resolve CreateMock receivers without binding the enclosing member (#1283)"
+      },
+      {
+        "sha": "67952d86ea67442686cd247b67e1db9654235681",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 09:27:47 2026 \u002B0100",
+        "message": "fix: let \u0060Then\u0060 on one mock wait for calls that arrive after \u0060Within\u0060 (#1275)"
       }
     ],
     "labels": [
@@ -111959,7 +112326,8 @@ window.BENCHMARK_DATA = {
       "756fe620",
       "7b7d1735",
       "1079e104",
-      "5e3444fe"
+      "5e3444fe",
+      "67952d86"
     ],
     "datasets": [
       {
@@ -112135,7 +112503,8 @@ window.BENCHMARK_DATA = {
           2033.860792704991,
           3414.9745338439943,
           2751.9199873606362,
-          3085.3103807889497
+          3085.3103807889497,
+          4185.596065227802
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -112220,6 +112589,7 @@ window.BENCHMARK_DATA = {
           2288,
           2288,
           2288,
+          2296,
           2296,
           2296,
           2296,
@@ -112500,7 +112870,8 @@ window.BENCHMARK_DATA = {
           1880.0597131093343,
           3092.6540035247804,
           2310.5274235861643,
-          2672.661088816325
+          2672.661088816325,
+          3369.9504587990896
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -112512,6 +112883,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2288,
           2288,
           2288,
           2288,
@@ -112865,7 +113237,8 @@ window.BENCHMARK_DATA = {
           2107.6364133199054,
           3519.4292894999185,
           2625.5512510935464,
-          2993.0448049817765
+          2993.0448049817765,
+          3869.072620646159
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -112995,6 +113368,7 @@ window.BENCHMARK_DATA = {
           2912,
           2912,
           2912,
+          2640,
           2640,
           2640,
           2640,
@@ -113230,7 +113604,8 @@ window.BENCHMARK_DATA = {
           7861.834874834333,
           12775.533713785808,
           10162.915843418667,
-          10999.589566911969
+          10999.589566911969,
+          13404.005973229041
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -113375,6 +113750,7 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11049,
+          11048,
           11048,
           11048,
           11048,
@@ -113595,7 +113971,8 @@ window.BENCHMARK_DATA = {
           6797.866215632512,
           11633.47139630999,
           9084.693481445312,
-          9891.126760864257
+          9891.126760864257,
+          12052.301844670223
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -113775,6 +114152,7 @@ window.BENCHMARK_DATA = {
           14632,
           14633,
           14633,
+          14632,
           14632,
           14632
         ],
@@ -113960,7 +114338,8 @@ window.BENCHMARK_DATA = {
           7068.98988870474,
           11565.308279418945,
           9627.843788655598,
-          10197.912628173828
+          10197.912628173828,
+          12388.500368390765
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -114140,6 +114519,7 @@ window.BENCHMARK_DATA = {
           14614,
           14620,
           14620,
+          14614,
           14614,
           14614
         ],
