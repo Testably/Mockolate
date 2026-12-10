@@ -73,15 +73,16 @@ public class MockGenerator : IIncrementalGenerator
 				static (ctx, cancellationToken) => ctx.Node.GetDataSourceAttributeName(ctx.SemanticModel, cancellationToken))
 			.Where(static name => name is not null)
 			.Collect()
-			.Combine(context.CompilationProvider
-				.Select(static (compilation, _) => MockGeneratorHelpers.GetReferencedDataSourceAttributeNames(compilation)))
-			.Combine(context.SyntaxProvider
-				.CreateSyntaxProvider(
-					static (s, _) => s.IsUsingAliasCandidate(),
-					static (ctx, _) => ctx.Node.GetUsingAlias())
-				.Collect())
+			.CombineWith(
+				context.CompilationProvider
+					.Select(static (compilation, _) => MockGeneratorHelpers.GetReferencedDataSourceAttributeNames(compilation)),
+				context.SyntaxProvider
+					.CreateSyntaxProvider(
+						static (s, _) => s.IsUsingAliasCandidate(),
+						static (ctx, _) => ctx.Node.GetUsingAlias())
+					.Collect())
 			.Select(static (source, _) => MockGeneratorHelpers.GetAttributeUsageNames(
-				source.Left.Left.Concat(source.Left.Right)!, source.Right));
+				source.First.Concat(source.Second)!, source.Third));
 
 		// The transform of a syntax provider runs for every matching node on every edit, and attributed members are
 		// everywhere in a test project, so only the members with a matching attribute name are bound.
@@ -111,13 +112,13 @@ public class MockGenerator : IIncrementalGenerator
 
 		// The dedicated mocks of ILogger, ILoggerFactory and IMemoryCache that a build property turns off, so that these
 		// types are mocked like any other interface.
-		IncrementalValueProvider<MockAdapterFeatures> disabledAdapters = context.AnalyzerConfigOptionsProvider
-			.Select(static (options, _) =>
+		IncrementalValueProvider<DisabledAdapters> disabledAdapters = context.AnalyzerConfigOptionsProvider
+			.Select(static (options, _) => new DisabledAdapters(
 				(IsTrue(options.GlobalOptions, "MockolateDisableLoggingSupport") ? MockAdapterFeatures.Logging : MockAdapterFeatures.None) |
-				(IsTrue(options.GlobalOptions, "MockolateDisableMemoryCacheSupport") ? MockAdapterFeatures.MemoryCache : MockAdapterFeatures.None));
+				(IsTrue(options.GlobalOptions, "MockolateDisableMemoryCacheSupport") ? MockAdapterFeatures.MemoryCache : MockAdapterFeatures.None)));
 
-		IncrementalValueProvider<bool> autoMocking = autoMockingOptions
-			.Select(static (options, _) => options is not null);
+		IncrementalValueProvider<Flag> autoMocking = autoMockingOptions
+			.Select(static (options, _) => Flag.From(options is not null));
 
 		// The excluded namespaces only affect the discovery, so changing them does not generate the mocks again.
 		IncrementalValueProvider<AutoMockingOptions?> emissionOptions = autoMockingOptions
@@ -130,17 +131,18 @@ public class MockGenerator : IIncrementalGenerator
 		// does no work for them and emits the same code as a generator without auto-mocking.
 		IncrementalValueProvider<EquatableArray<MockClass>> discoveredMocks = creations
 			.Collect()
-			.Combine(dataSourceCreations
-				.Select(static (creation, _) => new MockCreation(creation.Mocks, creation.Location))
-				.Collect())
-			.Combine(sealedCreations
-				.Select(static (creation, _) => new MockCreation(creation.Mocks, creation.Location))
-				.Collect())
-			.Combine(autoMockingOptions)
-			.Combine(context.CompilationProvider)
-			.Select(static (source, cancellationToken) => source.Left.Right is { } options
-				? DiscoverAutoMocks(source.Left.Left.Left.Left.AddRange(source.Left.Left.Left.Right)
-					.AddRange(source.Left.Left.Right), source.Right, options, cancellationToken)
+			.CombineWith(
+				dataSourceCreations
+					.Select(static (creation, _) => new MockCreation(creation.Mocks, creation.Location))
+					.Collect(),
+				sealedCreations
+					.Select(static (creation, _) => new MockCreation(creation.Mocks, creation.Location))
+					.Collect(),
+				autoMockingOptions,
+				context.CompilationProvider)
+			.Select(static (source, cancellationToken) => source.Fourth is { } options
+				? DiscoverAutoMocks(source.First.AddRange(source.Second).AddRange(source.Third), source.Fifth, options,
+					cancellationToken)
 				: new EquatableArray<MockClass>([]));
 
 		// Stable, deduplicated, sorted view across all mocks. Used by every cross-mock stage
@@ -148,13 +150,14 @@ public class MockGenerator : IIncrementalGenerator
 		// deterministic so downstream Select stages cache cleanly.
 		IncrementalValueProvider<EquatableArray<MockClass>> collectedMocks = mocksProvider
 			.Collect()
-			.Combine(dataSourceCreations.SelectMany(static (creation, _) => creation.Mocks).Collect())
-			.Combine(sealedCreations.SelectMany(static (creation, _) => creation.Mocks).Collect())
-			.Combine(discoveredMocks)
-			.Select(static (source, _) => Distinct(source.Left.Left.Left,
-				source.Left.Left.Right.Concat(source.Left.Right).Concat(source.Right).ToArray()))
+			.CombineWith(
+				dataSourceCreations.SelectMany(static (creation, _) => creation.Mocks).Collect(),
+				sealedCreations.SelectMany(static (creation, _) => creation.Mocks).Collect(),
+				discoveredMocks)
+			.Select(static (source, _) => Distinct(source.First,
+				source.Second.Concat(source.Third).Concat(source.Fourth).ToArray()))
 			.Combine(disabledAdapters)
-			.Select(static (source, _) => WithoutAdapters(source.Left, source.Right));
+			.Select(static (source, _) => WithoutAdapters(source.Left, source.Right.Features));
 
 		IncrementalValueProvider<EquatableArray<DataSourceClass>> dataSourceClasses = dataSourceCreations
 			.SelectMany(static (creation, _) => creation.Classes)
@@ -165,10 +168,9 @@ public class MockGenerator : IIncrementalGenerator
 				.OrderBy(dataSourceClass => dataSourceClass.ClassFullName, StringComparer.Ordinal)
 				.ToArray()));
 
-		IncrementalValueProvider<(EquatableArray<string> Mocked, EquatableArray<string> ValueOrMock, EquatableArray<string> Value, EquatableArray<string> Deferred, EquatableArray<string> ValueFrom)>
-			dataSourceTypes = dataSourceCreations
+		IncrementalValueProvider<DataSourceTypes> dataSourceTypes = dataSourceCreations
 				.Collect()
-				.Select(static (source, _) => (
+				.Select(static (source, _) => new DataSourceTypes(
 					SortedDistinct(source.SelectMany(creation => creation.MockedTypes)),
 					SortedDistinct(source.SelectMany(creation => creation.ValueOrMockTypes)),
 					SortedDistinct(source.SelectMany(creation => creation.ValueTypes)),
@@ -177,17 +179,17 @@ public class MockGenerator : IIncrementalGenerator
 
 		// Like the union attributes, the attribute may come from another generator, which Mockolate cannot see: one that
 		// MockolateUnionAttributePolyfills names, PolySharp or the generator of TUnit.
-		IncrementalValueProvider<bool> hasModuleInitializer = context.CompilationProvider
+		IncrementalValueProvider<Flag> hasModuleInitializer = context.CompilationProvider
 			.Combine(context.AnalyzerConfigOptionsProvider)
-			.Select(static (source, _) =>
+			.Select(static (source, _) => Flag.From(
 				ProvidedUnionAttributes(source.Right).Contains("ModuleInitializerAttribute") ||
 				TUnitProvidesModuleInitializer(source.Left, source.Right) ||
 				PolySharpProvidesModuleInitializer(source.Left, source.Right.GlobalOptions) ||
-				HasAttribute(source.Left, "System.Runtime.CompilerServices.ModuleInitializerAttribute"));
+				HasAttribute(source.Left, "System.Runtime.CompilerServices.ModuleInitializerAttribute")));
 
-		IncrementalValueProvider<bool> hasOverloadResolutionPriority = context.CompilationProvider
-			.Select(static (compilation, _) => HasAttribute(compilation,
-				"System.Runtime.CompilerServices.OverloadResolutionPriorityAttribute"));
+		IncrementalValueProvider<Flag> hasOverloadResolutionPriority = context.CompilationProvider
+			.Select(static (compilation, _) => Flag.From(HasAttribute(compilation,
+				"System.Runtime.CompilerServices.OverloadResolutionPriorityAttribute")));
 
 		IncrementalValueProvider<EquatableArray<string>> externAliases = context.CompilationProvider
 			.Select(static (compilation, _) => GetExternAliases(compilation));
@@ -212,27 +214,25 @@ public class MockGenerator : IIncrementalGenerator
 			});
 
 		context.RegisterSourceOutput(
-			dataSourceClasses.Combine(dataSourceTypes).Combine(hasModuleInitializer).Combine(externAliases),
+			dataSourceClasses.CombineWith(dataSourceTypes, hasModuleInitializer, externAliases),
 			static (spc, source) =>
 			{
-				((EquatableArray<DataSourceClass> classes,
-						(EquatableArray<string> Mocked, EquatableArray<string> ValueOrMock, EquatableArray<string> Value,
-						EquatableArray<string> Deferred, EquatableArray<string> ValueFrom) types),
-					bool moduleInitializer) = source.Left;
+				EquatableArray<DataSourceClass> classes = source.First;
+				DataSourceTypes types = source.Second;
 				if (classes.Count > 0 || types.Mocked.Count > 0 || types.ValueOrMock.Count > 0 || types.Value.Count > 0 ||
 				    types.ValueFrom.Count > 0)
 				{
 					spc.AddSource("MockDataSources.g.cs",
 						ToSource(SourceTemplates.MockDataSources(classes, types.Mocked, types.ValueOrMock, types.Value,
-							types.Deferred, types.ValueFrom, !moduleInitializer), source.Right));
+							types.Deferred, types.ValueFrom, !source.Third), source.Fourth));
 				}
 			});
 
 		// Union-typed setup/verify arguments need C# 15 union conversions in the consuming compilation.
 		// Reduced to a bool so the union-dependent outputs only re-run when the answer flips.
-		IncrementalValueProvider<bool> hasUnionSupport = context.ParseOptionsProvider
+		IncrementalValueProvider<Flag> hasUnionSupport = context.ParseOptionsProvider
 			.Combine(context.AnalyzerConfigOptionsProvider)
-			.Select(static (source, _) => HasUnionSupport(source.Left, source.Right));
+			.Select(static (source, _) => Flag.From(HasUnionSupport(source.Left, source.Right)));
 
 		// The union-mode surface needs three compiler-recognised attributes that older frameworks lack
 		// (UnionAttribute: .NET 11, OverloadResolutionPriorityAttribute: .NET 9, CallerArgumentExpressionAttribute:
@@ -242,13 +242,13 @@ public class MockGenerator : IIncrementalGenerator
 		// names the attributes the project already gets elsewhere: "false" stands for the two of them that PolySharp ships
 		// (OverloadResolutionPriorityAttribute and CallerArgumentExpressionAttribute), plus ModuleInitializerAttribute for the
 		// mock data sources.
-		IncrementalValueProvider<(bool Union, bool Priority, bool CallerArgumentExpression)> hasUnionAttributes =
+		IncrementalValueProvider<UnionAttributes> hasUnionAttributes =
 			context.CompilationProvider
 				.Combine(context.AnalyzerConfigOptionsProvider)
 				.Select(static (source, _) =>
 				{
 					HashSet<string> provided = ProvidedUnionAttributes(source.Right);
-					return (
+					return new UnionAttributes(
 						provided.Contains("UnionAttribute") ||
 						HasAttribute(source.Left, "System.Runtime.CompilerServices.UnionAttribute"),
 						provided.Contains("OverloadResolutionPriorityAttribute") ||
@@ -271,9 +271,9 @@ public class MockGenerator : IIncrementalGenerator
 
 		// In union mode ParameterArg.g.cs guarantees OverloadResolutionPriorityAttribute, so every overload set of
 		// the compilation (union-typed or classic) can carry priorities; without union mode nothing changes.
-		IncrementalValueProvider<bool> canUseOverloadResolutionPriority = hasOverloadResolutionPriority
+		IncrementalValueProvider<Flag> canUseOverloadResolutionPriority = hasOverloadResolutionPriority
 			.Combine(hasUnionSupport)
-			.Select(static (source, _) => source.Left || source.Right);
+			.Select(static (source, _) => Flag.From(source.Left || source.Right));
 
 		// Naming step: cross-mock disambiguation. Cached as a unit; one NamedMock per emission.
 		IncrementalValueProvider<EquatableArray<NamedMock>> namedMocksAggregate = collectedMocks
@@ -285,33 +285,31 @@ public class MockGenerator : IIncrementalGenerator
 
 		// Per-mock source output: cache hit when the NamedMock is identity-equal to last run.
 		context.RegisterSourceOutput(
-			perMock.Combine(canUseOverloadResolutionPriority).Combine(hasUnionSupport).Combine(externAliases)
-				.Combine(emissionOptions),
-			static (spc, source) => EmitMockFile(spc, source.Left.Left.Left.Left, source.Left.Left.Left.Right,
-				source.Left.Left.Right, source.Left.Right, source.Right));
+			perMock.CombineWith(canUseOverloadResolutionPriority, hasUnionSupport, externAliases, emissionOptions),
+			static (spc, source) => EmitMockFile(spc, source.First, source.Second, source.Third, source.Fourth,
+				source.Fifth));
 
-		IncrementalValueProvider<(bool HasLogger, bool HasLoggerFactory)> loggingMocks = collectedMocks
-			.Select(static (arr, _) => (
+		IncrementalValueProvider<LoggingMocks> loggingMocks = collectedMocks
+			.Select(static (arr, _) => new LoggingMocks(
 				arr.AsArray().Any(m => m.AllImplementations().Any(c => SourceTemplates.HasAdapter(c, MockAdapter.Logger))),
 				arr.AsArray().Any(m => m.AllImplementations().Any(c => SourceTemplates.HasAdapter(c, MockAdapter.LoggerFactory)))));
 
 		IncrementalValueProvider<LoggerMockNames> loggerMockNames = namedMocksAggregate
 			.Select(static (arr, _) => CollectLoggerMockNames(arr));
 
-		context.RegisterSourceOutput(loggingMocks.Combine(loggerMockNames).Combine(externAliases),
+		context.RegisterSourceOutput(loggingMocks.CombineWith(loggerMockNames, externAliases),
 			static (spc, source) =>
 			{
-				(bool hasLogger, bool hasLoggerFactory) = source.Left.Left;
-				if (hasLogger || hasLoggerFactory)
+				if (source.First.HasLogger || source.First.HasLoggerFactory)
 				{
 					spc.AddSource("Logging.g.cs",
-						ToSource(SourceTemplates.Logging(hasLoggerFactory, source.Left.Right), source.Right));
+						ToSource(SourceTemplates.Logging(source.First.HasLoggerFactory, source.Second), source.Third));
 				}
 			});
 
-		IncrementalValueProvider<bool> hasMemoryCacheMock = collectedMocks
-			.Select(static (arr, _) =>
-				arr.AsArray().Any(m => m.AllImplementations().Any(c => SourceTemplates.HasAdapter(c, MockAdapter.MemoryCache))));
+		IncrementalValueProvider<Flag> hasMemoryCacheMock = collectedMocks
+			.Select(static (arr, _) => Flag.From(
+				arr.AsArray().Any(m => m.AllImplementations().Any(c => SourceTemplates.HasAdapter(c, MockAdapter.MemoryCache)))));
 
 		context.RegisterSourceOutput(hasMemoryCacheMock.Combine(externAliases), static (spc, source) =>
 		{
@@ -339,17 +337,16 @@ public class MockGenerator : IIncrementalGenerator
 			.Select(static (arr, _) => CollectIndexerSetupKeys(arr));
 
 		context.RegisterSourceOutput(
-			indexerSetupKeys.Combine(canUseOverloadResolutionPriority).Combine(externAliases).Combine(autoMocking),
+			indexerSetupKeys.CombineWith(canUseOverloadResolutionPriority, externAliases, autoMocking),
 			static (spc, source) =>
 			{
-				((EquatableArray<IndexerSetupKey> keys, bool priority), EquatableArray<string> aliases) = source.Left;
-				if (keys.Count == 0)
+				if (source.First.Count == 0)
 				{
 					return;
 				}
 
 				spc.AddSource("IndexerSetups.g.cs",
-					ToSource(SourceTemplates.IndexerSetups(keys, priority, source.Right), aliases));
+					ToSource(SourceTemplates.IndexerSetups(source.First, source.Second, source.Fourth), source.Third));
 			});
 
 		IncrementalValueProvider<EquatableArray<MethodSetupKey>> methodSetupKeys = collectedMocks
@@ -409,8 +406,8 @@ public class MockGenerator : IIncrementalGenerator
 
 		// MockBehaviorExtensions: depends on whether HttpClient appears as a mock target.
 		// Reduce to a bool so the aggregate cache holds across mock-set churn that doesn't toggle it.
-		IncrementalValueProvider<bool> includeHttpClient = collectedMocks
-			.Select(static (arr, _) => arr.AsArray().Any(m => string.Equals(m.ClassFullName, "global::System.Net.Http.HttpClient", StringComparison.Ordinal)));
+		IncrementalValueProvider<Flag> includeHttpClient = collectedMocks
+			.Select(static (arr, _) => Flag.From(arr.AsArray().Any(m => string.Equals(m.ClassFullName, "global::System.Net.Http.HttpClient", StringComparison.Ordinal))));
 
 		IncrementalValueProvider<EquatableArray<string>?> autoMockableTypes = collectedMocks
 			.Combine(emissionOptions)
@@ -422,12 +419,12 @@ public class MockGenerator : IIncrementalGenerator
 				: (EquatableArray<string>?)null);
 
 		// IAsyncEnumerable<T> needs Microsoft.Bcl.AsyncInterfaces on .NET Framework and .NET Standard 2.0.
-		IncrementalValueProvider<bool> includeAsyncEnumerable = context.CompilationProvider
-			.Select(static (compilation, _) => HasAttribute(compilation, "System.Collections.Generic.IAsyncEnumerable`1"));
+		IncrementalValueProvider<Flag> includeAsyncEnumerable = context.CompilationProvider
+			.Select(static (compilation, _) => Flag.From(HasAttribute(compilation, "System.Collections.Generic.IAsyncEnumerable`1")));
 
-		context.RegisterSourceOutput(includeHttpClient.Combine(includeAsyncEnumerable).Combine(autoMockableTypes).Combine(externAliases), static (spc, source) =>
+		context.RegisterSourceOutput(includeHttpClient.CombineWith(includeAsyncEnumerable, autoMockableTypes, externAliases), static (spc, source) =>
 			spc.AddSource("MockBehaviorExtensions.g.cs",
-				ToSource(SourceTemplates.MockBehaviorExtensions(source.Left.Left.Left, source.Left.Left.Right, source.Left.Right), source.Right)));
+				ToSource(SourceTemplates.MockBehaviorExtensions(source.First, source.Second, source.Third), source.Fourth)));
 
 		// Since 1.71, the source generator of TUnit declares ModuleInitializerAttribute when it is missing, unless the
 		// source generation or the polyfills of TUnit are turned off or PolySharp declares the attribute. Mockolate
@@ -1175,10 +1172,22 @@ public class MockGenerator : IIncrementalGenerator
 [StructLayout(LayoutKind.Auto)]
 internal readonly record struct MethodSetupKey(int Arity, bool IsVoid);
 
-internal readonly record struct CreateMockLocation(string FilePath, int Start, int Length);
+internal sealed record CreateMockLocation(string FilePath, int Start, int Length);
 
-[StructLayout(LayoutKind.Auto)]
-internal readonly record struct MockCreation(EquatableArray<MockClass> Mocks, CreateMockLocation Location);
+internal sealed record MockCreation(EquatableArray<MockClass> Mocks, CreateMockLocation Location);
+
+internal sealed record DisabledAdapters(MockAdapterFeatures Features);
+
+internal sealed record DataSourceTypes(
+	EquatableArray<string> Mocked,
+	EquatableArray<string> ValueOrMock,
+	EquatableArray<string> Value,
+	EquatableArray<string> Deferred,
+	EquatableArray<string> ValueFrom);
+
+internal sealed record UnionAttributes(bool Union, bool Priority, bool CallerArgumentExpression);
+
+internal sealed record LoggingMocks(bool HasLogger, bool HasLoggerFactory);
 
 [StructLayout(LayoutKind.Auto)]
 internal readonly record struct RefStructIndexerSetup(int Arity, bool HasGetter, bool HasSetter);
@@ -1225,7 +1234,7 @@ internal sealed class RefStructAggregate : IEquatable<RefStructAggregate>
 
 internal readonly record struct NamedClass(string Name, Class Class);
 
-internal readonly record struct LoggerMockNames(
+internal sealed record LoggerMockNames(
 	string? LoggerName,
 	EquatableArray<(string CategoryType, string Name)> CategoryLoggers);
 
