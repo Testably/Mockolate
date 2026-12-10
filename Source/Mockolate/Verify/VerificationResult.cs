@@ -237,7 +237,7 @@ public class VerificationResult<TVerify> : IVerificationResult<TVerify>, IVerifi
 	///     An awaitable <see cref="VerificationResult{TVerify}" /> that uses the timeout or cancellation token to wait for the
 	///     expected interactions to occur.
 	/// </summary>
-	internal class Awaitable : VerificationResult<TVerify>, IAsyncVerificationResult, ICountVerifiable
+	internal class Awaitable : VerificationResult<TVerify>, IAsyncVerificationResult, ICountVerifiable, IVerificationWait
 	{
 		private CancellationToken? _cancellationToken;
 		private TimeSpan? _timeout;
@@ -308,23 +308,32 @@ public class VerificationResult<TVerify> : IVerificationResult<TVerify>, IVerifi
 
 		// Kept out of VerifyAsync, so that its closure is only allocated when the first check fails.
 		private Task<bool> WaitUntilMatchesAsync(Func<IInteraction[], bool> predicate, CancellationToken cancellationToken)
-			=> WaitUntilAsync(() =>
+			=> WaitUntilAsync(_interactions, () =>
 			{
 				IInteraction[] matching = CollectMatching();
 				_interactions.Verified(matching);
 				return predicate(matching);
 			}, cancellationToken);
 
-		private async Task<bool> WaitUntilAsync(Func<bool> check, CancellationToken cancellationToken)
+		/// <inheritdoc cref="IVerificationWait.WaitUntil(IMockInteractions, Func{bool}, TimeSpan)" />
+		bool IVerificationWait.WaitUntil(IMockInteractions interactions, Func<bool> check, TimeSpan elapsed)
+		{
+			TimeSpan? remaining = _timeout is null ? null : OrderedVerification.GetRemaining(_timeout.Value, elapsed);
+			return WaitUntilAsync(interactions, check, CancellationToken.None, remaining)
+				.ConfigureAwait(false).GetAwaiter().GetResult();
+		}
+
+		private async Task<bool> WaitUntilAsync(IMockInteractions interactions, Func<bool> check,
+			CancellationToken cancellationToken, TimeSpan? remaining = null)
 		{
 			try
 			{
-				CancellationToken token = CreateWaitToken(cancellationToken, out CancellationTokenSource? cts);
+				CancellationToken token = CreateWaitToken(cancellationToken, remaining ?? _timeout, out CancellationTokenSource? cts);
 
 				SemaphoreSlim semaphore = new(0);
 				try
 				{
-					_interactions.InteractionAdded += OnInteractionAdded;
+					interactions.InteractionAdded += OnInteractionAdded;
 					while (!check())
 					{
 						await semaphore.WaitAsync(token).ConfigureAwait(false);
@@ -334,7 +343,7 @@ public class VerificationResult<TVerify> : IVerificationResult<TVerify>, IVerifi
 				}
 				finally
 				{
-					_interactions.InteractionAdded -= OnInteractionAdded;
+					interactions.InteractionAdded -= OnInteractionAdded;
 					cts?.Cancel();
 					cts?.Dispose();
 					semaphore.Dispose();
@@ -370,9 +379,10 @@ public class VerificationResult<TVerify> : IVerificationResult<TVerify>, IVerifi
 			}
 		}
 
-		private CancellationToken CreateWaitToken(CancellationToken cancellationToken, out CancellationTokenSource? cts)
+		private CancellationToken CreateWaitToken(CancellationToken cancellationToken, TimeSpan? timeout,
+			out CancellationTokenSource? cts)
 		{
-			if (_timeout is null && !cancellationToken.CanBeCanceled)
+			if (timeout is null && !cancellationToken.CanBeCanceled)
 			{
 				cts = null;
 				return _cancellationToken!.Value;
@@ -380,9 +390,9 @@ public class VerificationResult<TVerify> : IVerificationResult<TVerify>, IVerifi
 
 			cts = CancellationTokenSource.CreateLinkedTokenSource(
 				_cancellationToken ?? CancellationToken.None, cancellationToken);
-			if (_timeout is not null)
+			if (timeout is not null)
 			{
-				cts.CancelAfter(_timeout.Value);
+				cts.CancelAfter(timeout.Value);
 			}
 
 			return cts.Token;
@@ -402,7 +412,7 @@ public class VerificationResult<TVerify> : IVerificationResult<TVerify>, IVerifi
 					return true;
 				}
 
-				return WaitUntilAsync(() => countPredicate(_useCountAll
+				return WaitUntilAsync(_interactions, () => countPredicate(_useCountAll
 						? ((IMethodRecordCountSource)_recordCountSource!).CountAll()
 						: _recordCountSource!.Count()), CancellationToken.None)
 					.ConfigureAwait(false).GetAwaiter().GetResult();

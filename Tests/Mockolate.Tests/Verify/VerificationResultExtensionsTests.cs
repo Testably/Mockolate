@@ -1,3 +1,4 @@
+using System.Threading;
 using aweXpect.Chronology;
 using Mockolate.Exceptions;
 using Mockolate.TestHelpers;
@@ -658,6 +659,251 @@ public sealed partial class VerificationResultExtensionsTests
 		await That(Act).Throws<MockVerificationException>()
 			.WithMessage(
 				"Expected that mock invoked method Dispense(It.IsAny<string>(), It.IsAny<int>()) exactly twice, but it timed out after 00:00:00.0200000.");
+	}
+
+	[Test]
+	public async Task Then_WithinOnTheFirstStep_ShouldWaitForCallsThatArriveLater()
+	{
+		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
+		Task background = Task.Run(async () =>
+		{
+			await Task.Delay(50, CancellationToken.None);
+			sut.Dispense("Dark", 1);
+			sut.Dispense("Milk", 1);
+		}, CancellationToken.None);
+
+		void Act()
+		{
+			sut.Mock.Verify.Dispense("Dark", It.IsAny<int>()).Within(30.Seconds())
+				.Then(m => m.Dispense("Milk", It.IsAny<int>()));
+		}
+
+		await That(Act).DoesNotThrow();
+		await background;
+	}
+
+	[Test]
+	public async Task Then_WithinOnEachStep_ShouldWaitForCallsThatArriveLater()
+	{
+		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
+		Task background = Task.Run(async () =>
+		{
+			await Task.Delay(50, CancellationToken.None);
+			sut.Dispense("Dark", 1);
+			await Task.Delay(50, CancellationToken.None);
+			sut.Dispense("Milk", 1);
+		}, CancellationToken.None);
+
+		void Act()
+		{
+			sut.Mock.Verify.Dispense("Dark", It.IsAny<int>()).Within(30.Seconds())
+				.Then(m => m.Dispense("Milk", It.IsAny<int>()).Within(30.Seconds()));
+		}
+
+		await That(Act).DoesNotThrow();
+		await background;
+	}
+
+	[Test]
+	public async Task Then_WithinOnALaterStep_ShouldWaitForItsCall()
+	{
+		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
+		sut.Dispense("Dark", 1);
+		Task background = Task.Run(async () =>
+		{
+			await Task.Delay(50, CancellationToken.None);
+			sut.Dispense("Milk", 1);
+		}, CancellationToken.None);
+
+		void Act()
+		{
+			sut.Mock.Verify.Dispense("Dark", It.IsAny<int>())
+				.Then(m => m.Dispense("Milk", It.IsAny<int>()).Within(30.Seconds()));
+		}
+
+		await That(Act).DoesNotThrow();
+		await background;
+	}
+
+	[Test]
+	public async Task Then_WithinAndAMatchTooEarly_ShouldWaitForAMatchAfterThePreviousStep()
+	{
+		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
+		sut.Dispense("Milk", 1);
+		sut.Dispense("Dark", 1);
+		Task background = Task.Run(async () =>
+		{
+			await Task.Delay(50, CancellationToken.None);
+			sut.Dispense("Milk", 2);
+		}, CancellationToken.None);
+
+		void Act()
+		{
+			sut.Mock.Verify.Dispense("Dark", It.IsAny<int>()).Within(30.Seconds())
+				.Then(m => m.Dispense("Milk", It.IsAny<int>()));
+		}
+
+		await That(Act).DoesNotThrow();
+		await background;
+	}
+
+	[Test]
+	public async Task Then_WithinAndVerificationResults_ShouldWaitForCallsThatArriveLater()
+	{
+		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
+		Task background = Task.Run(async () =>
+		{
+			await Task.Delay(50, CancellationToken.None);
+			sut.Dispense("Dark", 1);
+			sut.Dispense("Milk", 1);
+			sut.Dispense("White", 1);
+		}, CancellationToken.None);
+
+		void Act()
+		{
+			sut.Mock.Verify.Dispense("Dark", It.IsAny<int>()).Within(30.Seconds())
+				.Then(sut.Mock.Verify.Dispense("Milk", It.IsAny<int>()),
+					sut.Mock.Verify.Dispense("White", It.IsAny<int>()));
+		}
+
+		await That(Act).DoesNotThrow();
+		await background;
+	}
+
+	[Test]
+	public async Task Then_WithinAndTheSameStepTwice_ShouldRequireTwoMatchingCalls()
+	{
+		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
+		_ = sut.TotalDispensed;
+		Task background = Task.Run(async () =>
+		{
+			await Task.Delay(50, CancellationToken.None);
+			_ = sut.TotalDispensed;
+		}, CancellationToken.None);
+
+		void Act()
+		{
+			sut.Mock.Verify.TotalDispensed.Got().Within(30.Seconds())
+				.Then(m => m.TotalDispensed.Got());
+		}
+
+		await That(Act).DoesNotThrow();
+		await background;
+	}
+
+	[Test]
+	public async Task Then_WhenWithinTimesOut_ShouldThrowWithTheExpectations()
+	{
+		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
+		sut.Dispense("Dark", 1);
+
+		void Act()
+		{
+			sut.Mock.Verify.Dispense("Dark", It.IsAny<int>()).Within(50.Milliseconds())
+				.Then(m => m.Dispense("Milk", It.IsAny<int>()),
+					m => m.Dispense("White", It.IsAny<int>()));
+		}
+
+		await That(Act).Throws<MockVerificationException>()
+			.WithMessage(
+				"Expected that mock invoked method Dispense(\"Dark\", It.IsAny<int>()), then invoked method Dispense(\"Milk\", It.IsAny<int>()), then invoked method Dispense(\"White\", It.IsAny<int>()) in order, but it timed out after 00:00:00.0500000 waiting until it invoked method Dispense(\"Milk\", It.IsAny<int>()).")
+			.And.WithInner<MockVerificationTimeoutException>();
+	}
+
+	[Test]
+	public async Task Then_WhenWithinOnTheFirstStepTimesOut_ShouldThrowWithTheExpectations()
+	{
+		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
+
+		void Act()
+		{
+			sut.Mock.Verify.Dispense("Dark", It.IsAny<int>()).Within(50.Milliseconds())
+				.Then(m => m.Dispense("Milk", It.IsAny<int>()));
+		}
+
+		await That(Act).Throws<MockVerificationException>()
+			.WithMessage(
+				"Expected that mock invoked method Dispense(\"Dark\", It.IsAny<int>()), then invoked method Dispense(\"Milk\", It.IsAny<int>()) in order, but it timed out after 00:00:00.0500000 waiting until it invoked method Dispense(\"Dark\", It.IsAny<int>()).")
+			.And.WithInner<MockVerificationTimeoutException>();
+	}
+
+	[Test]
+	public async Task Then_WhenWithinTimesOutAndAMatchingCallWasTooEarly_ShouldMentionIt()
+	{
+		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
+		sut.Dispense("Milk", 1);
+		sut.Dispense("Dark", 1);
+
+		void Act()
+		{
+			sut.Mock.Verify.Dispense("Dark", It.IsAny<int>())
+				.Then(m => m.Dispense("Milk", It.IsAny<int>()).Within(50.Milliseconds()));
+		}
+
+		await That(Act).Throws<MockVerificationException>()
+			.WithMessage(
+				"Expected that mock invoked method Dispense(\"Dark\", It.IsAny<int>()), then invoked method Dispense(\"Milk\", It.IsAny<int>()) in order, but it timed out after 00:00:00.0500000 waiting until it invoked method Dispense(\"Milk\", It.IsAny<int>()) (a matching call was recorded too early).")
+			.And.WithInner<MockVerificationTimeoutException>();
+	}
+
+	[Test]
+	public async Task Then_WithInfiniteWithinAndCancellation_ShouldWaitForTheFollowingSteps()
+	{
+		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
+		using CancellationTokenSource cts = new(30.Seconds());
+		sut.Dispense("Dark", 1);
+		Task background = Task.Run(async () =>
+		{
+			await Task.Delay(100, CancellationToken.None);
+			sut.Dispense("Milk", 1);
+		}, CancellationToken.None);
+
+		void Act()
+		{
+			sut.Mock.Verify.Dispense("Dark", It.IsAny<int>())
+				.Within(Timeout.InfiniteTimeSpan).WithCancellation(cts.Token)
+				.Then(m => m.Dispense("Milk", It.IsAny<int>()));
+		}
+
+		await That(Act).DoesNotThrow();
+		await background;
+	}
+
+	[Test]
+	public async Task Then_WhenWithCancellationIsCanceled_ShouldThrowThatItTimedOut()
+	{
+		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
+		sut.Dispense("Dark", 1);
+		using CancellationTokenSource cts = new();
+		cts.Cancel();
+
+		void Act()
+		{
+			sut.Mock.Verify.Dispense("Dark", It.IsAny<int>()).WithCancellation(cts.Token)
+				.Then(m => m.Dispense("Milk", It.IsAny<int>()));
+		}
+
+		await That(Act).Throws<MockVerificationException>()
+			.WithMessage(
+				"Expected that mock invoked method Dispense(\"Dark\", It.IsAny<int>()), then invoked method Dispense(\"Milk\", It.IsAny<int>()) in order, but it timed out waiting until it invoked method Dispense(\"Milk\", It.IsAny<int>()).")
+			.And.WithInner<MockVerificationTimeoutException>();
+	}
+
+	[Test]
+	public async Task Then_WhenAnEarlierStepFails_ShouldNotWaitForALaterStep()
+	{
+		IChocolateDispenser sut = IChocolateDispenser.CreateMock();
+		sut.Dispense("Milk", 1);
+
+		void Act()
+		{
+			sut.Mock.Verify.Dispense("Dark", It.IsAny<int>())
+				.Then(m => m.Dispense("Milk", It.IsAny<int>()).Within(30.Seconds()));
+		}
+
+		await That(Act).Throws<MockVerificationException>()
+			.WithMessage(
+				"Expected that mock invoked method Dispense(\"Dark\", It.IsAny<int>()), then invoked method Dispense(\"Milk\", It.IsAny<int>()) in order, but it invoked method Dispense(\"Dark\", It.IsAny<int>()) not at all.");
 	}
 
 	internal static void ExecuteDispenseOn(IChocolateDispenser mock, int amount)

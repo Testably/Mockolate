@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Threading;
 using Mockolate.Exceptions;
 using Mockolate.Interactions;
 using Mockolate.Internals;
@@ -294,13 +295,20 @@ public static class VerificationResultExtensions
 		///     Asserts that the current verification and each of the <paramref name="orderedChecks" /> occurred in the
 		///     specified order.
 		/// </summary>
+		/// <remarks>
+		///     With <see cref="VerificationResult{TVerify}.Within(TimeSpan)" /> or
+		///     <see cref="VerificationResult{TVerify}.WithCancellation(CancellationToken)" />, each verification waits for a
+		///     matching interaction after the one of the previous verification. A verification without its own wait shares the
+		///     deadline of the previous one, so <c>Within</c> on the first verification limits the time for the whole chain.
+		/// </remarks>
 		/// <param name="orderedChecks">
 		///     Each callback returns a follow-up <see cref="VerificationResult{TVerify}" />; that interaction must have been
 		///     recorded strictly after the previous verification in the chain for the assertion to pass.
 		/// </param>
 		/// <exception cref="MockVerificationException">
 		///     Thrown when the expected interactions did not occur in the given order
-		///     (for example, a later interaction was recorded before an earlier one, or was missing).
+		///     (for example, a later interaction was recorded before an earlier one, or was missing),
+		///     or when a <c>Within</c> timeout elapses or a <c>WithCancellation</c> token is cancelled first.
 		/// </exception>
 		public void Then(params Func<TMock, VerificationResult<TMock>>[] orderedChecks)
 		{
@@ -316,11 +324,17 @@ public static class VerificationResultExtensions
 		///     The order of calls on different mocks is only known while it is tracked: call <c>TrackCallOrder</c> on
 		///     one of the mocks with the others (<c>sut.Mock.TrackCallOrder(other.Mock)</c>) before the calls. Only the
 		///     calls until the returned scope is disposed are compared.
+		///     <para />
+		///     With <see cref="VerificationResult{TVerify}.Within(TimeSpan)" /> or
+		///     <see cref="VerificationResult{TVerify}.WithCancellation(CancellationToken)" />, each verification waits for a
+		///     matching interaction after the one of the previous verification. A verification without its own wait shares the
+		///     deadline of the previous one, so <c>Within</c> on the first verification limits the time for the whole chain.
 		/// </remarks>
 		/// <param name="next">The verification whose interaction must have been recorded after the current one.</param>
 		/// <param name="more">Further verifications, each recorded after the previous one.</param>
 		/// <exception cref="MockVerificationException">
-		///     Thrown when the expected interactions did not occur in the given order.
+		///     Thrown when the expected interactions did not occur in the given order,
+		///     or when a <c>Within</c> timeout elapses or a <c>WithCancellation</c> token is cancelled first.
 		/// </exception>
 		/// <exception cref="MockException">
 		///     Thrown when the verifications belong to different mocks whose call order was not tracked together.
@@ -342,65 +356,107 @@ public static class VerificationResultExtensions
 	private static void VerifyInOrderOnOneMock(IVerificationResult first, int followingCount,
 		Func<int, IVerificationResult> getFollowing)
 	{
-		string? error = null;
 		List<string> expectations = [];
-		IVerificationResult result = first;
-		IInteraction[] snapshot = result.Interactions.ToArray();
-
+		string? error = null;
+		MockVerificationTimeoutException? timeoutException = null;
+		OrderedVerification ordered = new();
 		int after = -1;
-		for (int i = 0; i < followingCount; i++)
+		IVerificationResult result = first;
+		for (int i = 0;; i++)
 		{
 			expectations.Add(result.Expectation);
-			IVerificationResult currentResult = result;
-			// In case of an error, `after` is set to int.MaxValue and all following verifications will fail
-			_ = result.Verify(interactions => VerifyInteractions(interactions, currentResult));
+			if (error is null)
+			{
+				error = VerifyStepOnOneMock(ordered, first.Interactions, result, ref after, ref timeoutException);
+			}
+			else
+			{
+				// An earlier step already failed: only mark the matching interactions as verified, without waiting.
+				_ = result.Verify(_ => true);
+			}
+
+			if (i == followingCount)
+			{
+				break;
+			}
+
 			result = getFollowing(i);
 		}
 
-		expectations.Add(result.Expectation);
-		if (!result.Verify(interactions => VerifyInteractions(interactions, result)))
+		if (error is not null)
 		{
-			string separator = ", then ";
-			throw new MockVerificationException(
-				$"Expected that mock {string.Join(separator, expectations)} in order, but it {error}.");
+			string message = $"Expected that mock {string.Join(", then ", expectations)} in order, but {error}.";
+			throw timeoutException is null
+				? new MockVerificationException(message)
+				: new MockVerificationException(message, timeoutException);
+		}
+	}
+
+	/// <summary>
+	///     Verifies that the <paramref name="step" /> matched an interaction after the position
+	///     <paramref name="after" /> in the <paramref name="interactions" /> and advances <paramref name="after" /> to it.
+	/// </summary>
+	/// <returns>The reason why the step failed, or <see langword="null" /> when it succeeded.</returns>
+	private static string? VerifyStepOnOneMock(OrderedVerification ordered, IMockInteractions interactions,
+		IVerificationResult step, ref int after, ref MockVerificationTimeoutException? timeoutException)
+	{
+		int previous = after;
+		int found = -1;
+		bool hasMatches = false;
+		try
+		{
+			// The predicate is re-run while the step waits, so it only reads its state and works on a fresh
+			// snapshot of the interactions each time; `after` is only advanced once the step succeeded.
+			if (ordered.VerifyStep(step, matching =>
+			    {
+				    hasMatches = matching.Length > 0;
+				    found = FindFirstAfter(interactions.ToArray(), matching, previous);
+				    return found >= 0;
+			    }))
+			{
+				after = found;
+				return null;
+			}
+		}
+		catch (MockVerificationTimeoutException exception)
+		{
+			timeoutException = exception;
+			return hasMatches
+				? $"{exception.Message} waiting until it {step.Expectation} (a matching call was recorded too early)"
+				: $"{exception.Message} waiting until it {step.Expectation}";
 		}
 
-		bool VerifyInteractions(IInteraction[] interactions, IVerificationResult currentResult)
+		return hasMatches
+			? $"it {step.Expectation} too early"
+			: $"it {step.Expectation} not at all";
+	}
+
+	/// <summary>
+	///     Returns the first position after <paramref name="after" /> in the <paramref name="snapshot" /> whose
+	///     interaction is one of the <paramref name="matching" /> interactions, or <c>-1</c> if there is none.
+	/// </summary>
+	/// <remarks>
+	///     The membership check uses reference equality, but the search is positional: repeated entries with the same
+	///     reference (e.g. shared property-getter access singletons) still resolve to distinct positions, because each
+	///     step continues after the position that the previous step matched.
+	/// </remarks>
+	private static int FindFirstAfter(IInteraction[] snapshot, IInteraction[] matching, int after)
+	{
+		if (matching.Length == 0)
 		{
-			// Walk the snapshot from `after + 1` and stop on the first slot whose interaction
-			// is in the verification's matched set. The membership check uses reference
-			// equality, but the search is positional — repeated entries with the same
-			// reference (e.g. shared property-getter access singletons) still resolve to
-			// distinct positions because each call to this lambda picks up where the
-			// previous one stopped.
-			int firstPos = -1;
-			// `after == int.MaxValue` is the "earlier step already failed" signal — skip the
-			// walk so subsequent steps cascade to failure without going through the loop
-			// (and without triggering int overflow on `after + 1`).
-			if (after < snapshot.Length)
-			{
-				HashSet<IInteraction> matched = new(interactions);
-				for (int i = after + 1; i < snapshot.Length; i++)
-				{
-					if (matched.Contains(snapshot[i]))
-					{
-						firstPos = i;
-						break;
-					}
-				}
-			}
-
-			bool hasInteractionAfter = firstPos >= 0;
-			after = hasInteractionAfter ? firstPos : int.MaxValue;
-			if (!hasInteractionAfter && error is null)
-			{
-				error = interactions.Length > 0
-					? $"{currentResult.Expectation} too early"
-					: $"{currentResult.Expectation} not at all";
-			}
-
-			return hasInteractionAfter;
+			return -1;
 		}
+
+		HashSet<IInteraction> matched = new(matching);
+		for (int i = after + 1; i < snapshot.Length; i++)
+		{
+			if (matched.Contains(snapshot[i]))
+			{
+				return i;
+			}
+		}
+
+		return -1;
 	}
 }
 #pragma warning restore MA0038 // Make method static (deprecated, use CA1822 instead)
