@@ -1229,6 +1229,7 @@ internal static partial class Mock
 ///     Mock extensions for <see cref="global::System.Net.Http.HttpClient">HttpClient</see>.
 /// </summary>
 [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+[global::Microsoft.CodeAnalysis.Embedded]
 internal static partial class MockExtensionsForHttpClient
 {
 	/// <inheritdoc cref="MockExtensionsForHttpClient" />
@@ -2802,6 +2803,7 @@ internal static partial class Mock
 ///     Mock extensions for <see cref="global::System.Net.Http.HttpMessageHandler">HttpMessageHandler</see>.
 /// </summary>
 [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+[global::Microsoft.CodeAnalysis.Embedded]
 internal static partial class MockExtensionsForHttpMessageHandler
 {
 	/// <inheritdoc cref="MockExtensionsForHttpMessageHandler" />

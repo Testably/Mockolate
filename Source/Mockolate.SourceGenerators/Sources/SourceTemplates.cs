@@ -40,6 +40,13 @@ internal static partial class SourceTemplates
 	}
 
 	/// <summary>
+	///     Appends <c>[Embedded]</c>, which every generated top-level type carries, so that a project that sees the
+	///     internals of another project with mocks does not see its generated types.
+	/// </summary>
+	private static void AppendEmbedded(StringBuilder sb, string indent)
+		=> sb.Append(indent).Append("[global::Microsoft.CodeAnalysis.Embedded]").AppendLine();
+
+	/// <summary>
 	///     Generates a comma-separated list of generic type parameters (e.g., "T1, T2, T3").
 	/// </summary>
 	private static string GetGenericTypeParameters(int count, int startIndex = 1)

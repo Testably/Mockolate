@@ -18,6 +18,7 @@ namespace Mockolate;
 ///     If your type is a class without a default constructor, you can provide constructor parameters by passing an <c>object?[]?</c> to the corresponding <c>CreateMock(...)</c> overload.
 /// </remarks>
 [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+[global::Microsoft.CodeAnalysis.Embedded]
 internal static partial class Mock
 {
 	/// <summary>
@@ -121,6 +122,7 @@ internal static partial class Mock
 ///     generated mock file.
 /// </summary>
 [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+[global::Microsoft.CodeAnalysis.Embedded]
 internal sealed class CovariantParameterAdapter<T>(global::Mockolate.Parameters.IParameter inner) : global::Mockolate.Parameters.IParameterMatch<T>
 {
 	public bool Matches(T value) => inner.Matches(value);

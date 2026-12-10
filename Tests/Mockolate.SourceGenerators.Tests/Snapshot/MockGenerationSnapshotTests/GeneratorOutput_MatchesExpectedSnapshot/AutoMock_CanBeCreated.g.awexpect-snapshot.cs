@@ -306,6 +306,7 @@ internal static partial class Mock
 ///     Mock extensions for <see cref="global::Mockolate.Tests.GeneratorCoverage.AutoMockChildFactory">AutoMockChildFactory</see>.
 /// </summary>
 [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+[global::Microsoft.CodeAnalysis.Embedded]
 internal static partial class MockExtensionsForAutoMockChildFactory
 {
 	/// <inheritdoc cref="MockExtensionsForAutoMockChildFactory" />
@@ -947,6 +948,7 @@ internal static partial class Mock
 ///     Mock extensions for <see cref="global::Mockolate.Tests.GeneratorCoverage.IAutoMockChild">IAutoMockChild</see>.
 /// </summary>
 [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+[global::Microsoft.CodeAnalysis.Embedded]
 internal static partial class MockExtensionsForIAutoMockChild
 {
 	/// <inheritdoc cref="MockExtensionsForIAutoMockChild" />
@@ -1497,6 +1499,7 @@ internal static partial class Mock
 ///     Mock extensions for <see cref="global::Mockolate.Tests.GeneratorCoverage.IAutoMockGeneric{T}">IAutoMockGeneric&lt;int&gt;</see>.
 /// </summary>
 [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+[global::Microsoft.CodeAnalysis.Embedded]
 internal static partial class MockExtensionsForIAutoMockGeneric_int
 {
 	/// <inheritdoc cref="MockExtensionsForIAutoMockGeneric_int" />
@@ -3255,6 +3258,7 @@ internal static partial class Mock
 ///     Mock extensions for <see cref="global::Mockolate.Tests.GeneratorCoverage.IAutoMockRoot">IAutoMockRoot</see>.
 /// </summary>
 [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+[global::Microsoft.CodeAnalysis.Embedded]
 internal static partial class MockExtensionsForIAutoMockRoot
 {
 	/// <inheritdoc cref="MockExtensionsForIAutoMockRoot" />

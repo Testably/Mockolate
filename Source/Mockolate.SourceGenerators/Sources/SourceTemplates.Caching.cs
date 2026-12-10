@@ -16,6 +16,7 @@ internal static partial class SourceTemplates
 		          	///     An entry that a mocked <c>IMemoryCache</c> stored, when the entry that <c>CreateEntry</c> returned was disposed.
 		          	/// </summary>
 		          	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+		          	[global::Microsoft.CodeAnalysis.Embedded]
 		          	internal sealed class CacheSetInvocation : global::Mockolate.Interactions.MethodInvocation<object, object?>
 		          	{
 		          		/// <inheritdoc cref="CacheSetInvocation" />
@@ -62,6 +63,7 @@ internal static partial class SourceTemplates
 		          	///     A setup of the reads of the matching keys of a mocked <c>IMemoryCache</c>.
 		          	/// </summary>
 		          	/// <typeparam name="TItem">The type of the values of the matching keys.</typeparam>
+		          	[global::Microsoft.CodeAnalysis.Embedded]
 		          	internal interface ICacheGetSetup<TItem>
 		          	{
 		          		/// <summary>
@@ -103,6 +105,7 @@ internal static partial class SourceTemplates
 		          	///     Narrow it down with the <c>With…</c> members and terminate it with a count assertion.
 		          	/// </remarks>
 		          	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+		          	[global::Microsoft.CodeAnalysis.Embedded]
 		          	internal sealed class CacheSetVerificationResult<TVerify> : global::Mockolate.Internals.FilteredVerificationResult<TVerify>
 		          	{
 		          		private readonly global::Mockolate.Parameters.IParameter _key;
@@ -254,6 +257,7 @@ internal static partial class SourceTemplates
 		          	/// </summary>
 		          	[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 		          	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+		          	[global::Microsoft.CodeAnalysis.Embedded]
 		          	internal static class MockolateCaching
 		          	{
 		          		private static readonly global::System.Runtime.CompilerServices.ConditionalWeakTable<global::Mockolate.Internals.MockRegistry, CacheState> s_states = new();

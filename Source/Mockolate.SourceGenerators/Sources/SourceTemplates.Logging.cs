@@ -57,6 +57,7 @@ internal static partial class SourceTemplates
 		          	/// <summary>
 		          	///     A recorded call of <c>ILogger.Log</c> or <c>ILogger.BeginScope</c> with its formatted message.
 		          	/// </summary>
+		          	[global::Microsoft.CodeAnalysis.Embedded]
 		          	internal interface ILogEntry : global::Mockolate.Interactions.IMethodInteraction
 		          	{
 		          		/// <summary>
@@ -80,6 +81,7 @@ internal static partial class SourceTemplates
 		          	/// <summary>
 		          	///     A recorded call of <c>ILogger.Log</c> with its formatted message.
 		          	/// </summary>
+		          	[global::Microsoft.CodeAnalysis.Embedded]
 		          	internal interface ILogInvocation : ILogEntry
 		          	{
 		          		/// <summary>
@@ -113,6 +115,7 @@ internal static partial class SourceTemplates
 		          	/// <summary>
 		          	///     A recorded call of <c>ILogger.BeginScope</c>.
 		          	/// </summary>
+		          	[global::Microsoft.CodeAnalysis.Embedded]
 		          	internal interface IScopeInvocation : ILogEntry
 		          	{
 		          	}
@@ -127,6 +130,7 @@ internal static partial class SourceTemplates
 		          	///     <see cref="global::Mockolate.MockolateLogging.FormatFailure" />.
 		          	/// </remarks>
 		          	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+		          	[global::Microsoft.CodeAnalysis.Embedded]
 		          	internal sealed class ScopeInvocation<TState> : global::Mockolate.Interactions.MethodInvocation<TState>, IScopeInvocation
 		          	{
 		          		/// <inheritdoc cref="ScopeInvocation{TState}" />
@@ -176,6 +180,7 @@ internal static partial class SourceTemplates
 		          	///     <see cref="global::Mockolate.MockolateLogging.FormatFailure" />.
 		          	/// </remarks>
 		          	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+		          	[global::Microsoft.CodeAnalysis.Embedded]
 		          	internal sealed class LogInvocation<TState> : global::Mockolate.Interactions.MethodInvocation<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, TState, global::System.Exception?, global::System.Func<TState, global::System.Exception?, string>>, ILogInvocation
 		          	{
 		          		private readonly global::System.Collections.Generic.KeyValuePair<string, object?>[]? _properties;
@@ -239,6 +244,7 @@ internal static partial class SourceTemplates
 		          	///     Created by <c>It.MatchesTemplate(…)</c> and passed to <c>WithMessage(…)</c> or <c>WithScope(…)</c> of a logging setup or verification.
 		          	/// </remarks>
 		          	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+		          	[global::Microsoft.CodeAnalysis.Embedded]
 		          	internal sealed class LogTemplateMatch
 		          	{
 		          		private const string OriginalFormat = "{OriginalFormat}";
@@ -374,6 +380,7 @@ internal static partial class SourceTemplates
 		          	/// <remarks>
 		          	///     The callbacks receive the level, the event id, the formatted message and the exception.
 		          	/// </remarks>
+		          	[global::Microsoft.CodeAnalysis.Embedded]
 		          	internal interface ILogSetup : global::Mockolate.Setup.IVoidMethodSetupWithCallback<global::Microsoft.Extensions.Logging.LogLevel, global::Microsoft.Extensions.Logging.EventId, string, global::System.Exception?>
 		          	{
 		          		/// <summary>
@@ -458,6 +465,7 @@ internal static partial class SourceTemplates
 		          	/// <remarks>
 		          	///     The callbacks receive the formatted state.
 		          	/// </remarks>
+		          	[global::Microsoft.CodeAnalysis.Embedded]
 		          	internal interface IScopeSetup : global::Mockolate.Setup.IReturnMethodSetupWithCallback<global::System.IDisposable?, string>
 		          	{
 		          		/// <summary>
@@ -506,6 +514,7 @@ internal static partial class SourceTemplates
 		          	///     Narrow it down with the <c>With…</c> members and terminate it with a count assertion.
 		          	/// </remarks>
 		          	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+		          	[global::Microsoft.CodeAnalysis.Embedded]
 		          	internal sealed class LogVerificationResult<TVerify> : global::Mockolate.Internals.FilteredVerificationResult<TVerify>
 		          	{
 		          		private readonly global::Mockolate.MockolateLogging.LogFilter _filter;
@@ -638,6 +647,7 @@ internal static partial class SourceTemplates
 		          	///     Narrow it down with the <c>With…</c> members and terminate it with a count assertion.
 		          	/// </remarks>
 		          	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+		          	[global::Microsoft.CodeAnalysis.Embedded]
 		          	internal sealed class ScopeVerificationResult<TVerify> : global::Mockolate.Internals.FilteredVerificationResult<TVerify>
 		          	{
 		          		private readonly global::Mockolate.MockolateLogging.ScopeFilter _filter;
@@ -715,6 +725,7 @@ internal static partial class SourceTemplates
 		          	/// </summary>
 		          	[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 		          	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+		          	[global::Microsoft.CodeAnalysis.Embedded]
 		          	internal static class MockolateLogging
 		          	{
 		          		private const string LogName = "global::Microsoft.Extensions.Logging.ILogger.Log";
@@ -1687,6 +1698,7 @@ internal static partial class SourceTemplates
 			          	/// </summary>
 			          	[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 			          	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+			          	[global::Microsoft.CodeAnalysis.Embedded]
 			          	internal static class MockolateLoggerFactoryLogging
 			          	{
 

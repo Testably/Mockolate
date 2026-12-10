@@ -42,6 +42,7 @@ internal static partial class SourceTemplates
 		AppendDebuggerNonUserCode(sb, "");
 		sb.AppendLine("""
 		              	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+		              	[global::Microsoft.CodeAnalysis.Embedded]
 		              	internal static class IndexerSetupExtensions
 		              	{
 		              """).AppendLine();
@@ -199,6 +200,7 @@ internal static partial class SourceTemplates
 			FormattableString.Invariant($"An access of an indexer getter with {numberOfParameters} typed parameters."), "\t");
 		sb.Append("\t[global::System.Diagnostics.DebuggerDisplay(\"{ToString()}\")]").AppendLine();
 		AppendDebuggerNonUserCode(sb, "\t");
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal class IndexerGetterAccess<").Append(typeParams).Append(">(")
 			.Append(string.Join(", ",
 				Enumerable.Range(1, numberOfParameters).Select(x => FormattableString.Invariant($"T{x} parameter{x}"))))
@@ -228,6 +230,7 @@ internal static partial class SourceTemplates
 			FormattableString.Invariant($"An access of an indexer setter with {numberOfParameters} typed parameters."), "\t");
 		sb.Append("\t[global::System.Diagnostics.DebuggerDisplay(\"{ToString()}\")]").AppendLine();
 		AppendDebuggerNonUserCode(sb, "\t");
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal class IndexerSetterAccess<").Append(typeParams).Append(", TValue>(")
 			.Append(string.Join(", ",
 				Enumerable.Range(1, numberOfParameters).Select(x => FormattableString.Invariant($"T{x} parameter{x}"))))
@@ -303,6 +306,7 @@ internal static partial class SourceTemplates
 		string discards = string.Join(", ", Enumerable.Range(1, numberOfParameters).Select(_ => "_"));
 
 		sb.AppendXmlSummary($"Sets up a <typeparamref name=\"TValue\"/> indexer getter for {GetTypeParametersDescription(numberOfParameters)}.", "\t");
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal interface IIndexerGetterSetup<TValue, ").Append(outTypeParams).Append('>').AppendLine();
 		sb.Append("\t{").AppendLine();
 		sb.AppendXmlSummary("Registers a <paramref name=\"callback\"/> to be invoked whenever the indexer's getter is accessed.");
@@ -317,6 +321,7 @@ internal static partial class SourceTemplates
 		sb.AppendLine();
 
 		sb.AppendXmlSummary($"Sets up a <typeparamref name=\"TValue\"/> indexer getter for {GetTypeParametersDescription(numberOfParameters)} with callback support for the parameters.", "\t");
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal interface IIndexerGetterSetupWithCallback<TValue, ").Append(outTypeParams)
 			.Append("> : global::Mockolate.Setup.IIndexerGetterSetup<TValue, ").Append(typeParams).Append('>').AppendLine();
 		sb.Append("\t{").AppendLine();
@@ -343,6 +348,7 @@ internal static partial class SourceTemplates
 		sb.AppendLine();
 
 		sb.AppendXmlSummary($"Sets up a <typeparamref name=\"TValue\"/> indexer setter for {GetTypeParametersDescription(numberOfParameters)}.", "\t");
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal interface IIndexerSetterSetup<TValue, ").Append(outTypeParams).Append('>').AppendLine();
 		sb.Append("\t{").AppendLine();
 		sb.AppendXmlSummary("Registers a <paramref name=\"callback\"/> to be invoked whenever the indexer's setter is accessed.");
@@ -363,6 +369,7 @@ internal static partial class SourceTemplates
 		sb.AppendLine();
 
 		sb.AppendXmlSummary($"Sets up a <typeparamref name=\"TValue\"/> indexer setter for {GetTypeParametersDescription(numberOfParameters)} with callback support for the parameters.", "\t");
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal interface IIndexerSetterSetupWithCallback<TValue, ").Append(outTypeParams)
 			.Append("> : global::Mockolate.Setup.IIndexerSetterSetup<TValue, ").Append(typeParams).Append('>').AppendLine();
 		sb.Append("\t{").AppendLine();
@@ -380,6 +387,7 @@ internal static partial class SourceTemplates
 		sb.AppendLine();
 
 		sb.AppendXmlSummary($"Sets up a <typeparamref name=\"TValue\"/> indexer for {GetTypeParametersDescription(numberOfParameters)}.", "\t");
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal interface IIndexerSetup<TValue, ").Append(outTypeParams).Append('>').AppendLine();
 		sb.Append("\t{").AppendLine();
 		sb.AppendXmlSummary("Sets up callbacks on the getter.");
@@ -434,6 +442,7 @@ internal static partial class SourceTemplates
 		sb.AppendLine();
 
 		sb.AppendXmlSummary($"Sets up a <typeparamref name=\"TValue\"/> indexer for {GetTypeParametersDescription(numberOfParameters)} with callback support for the parameters.", "\t");
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal interface IIndexerSetupWithCallback<TValue, ").Append(outTypeParams)
 			.Append("> : global::Mockolate.Setup.IIndexerSetup<TValue, ").Append(typeParams).Append('>').AppendLine();
 		sb.Append("\t{").AppendLine();
@@ -477,6 +486,7 @@ internal static partial class SourceTemplates
 		         })
 		{
 			sb.AppendXmlSummary($"Sets up a {side.ToLowerInvariant()} callback for a <typeparamref name=\"TValue\"/> indexer for {GetTypeParametersDescription(numberOfParameters)}.", "\t");
+			AppendEmbedded(sb, "\t");
 			sb.Append("\tinternal interface IIndexer").Append(side).Append("SetupCallbackBuilder<TValue, ").Append(outTypeParams)
 				.Append("> : IIndexer").Append(side).Append("SetupParallelCallbackBuilder<TValue, ").Append(typeParams).Append('>').AppendLine();
 			sb.Append("\t{").AppendLine();
@@ -487,6 +497,7 @@ internal static partial class SourceTemplates
 			sb.AppendLine();
 
 			sb.AppendXmlSummary($"Sets up a parallel {side.ToLowerInvariant()} callback for a <typeparamref name=\"TValue\"/> indexer for {GetTypeParametersDescription(numberOfParameters)}.", "\t");
+			AppendEmbedded(sb, "\t");
 			sb.Append("\tinternal interface IIndexer").Append(side).Append("SetupParallelCallbackBuilder<TValue, ").Append(outTypeParams)
 				.Append("> : IIndexer").Append(side).Append("SetupCallbackWhenBuilder<TValue, ").Append(typeParams).Append('>').AppendLine();
 			sb.Append("\t{").AppendLine();
@@ -498,6 +509,7 @@ internal static partial class SourceTemplates
 			sb.AppendLine();
 
 			sb.AppendXmlSummary($"Sets up a when {side.ToLowerInvariant()} callback for a <typeparamref name=\"TValue\"/> indexer for {GetTypeParametersDescription(numberOfParameters)}.", "\t");
+			AppendEmbedded(sb, "\t");
 			sb.Append("\tinternal interface IIndexer").Append(side).Append("SetupCallbackWhenBuilder<TValue, ").Append(outTypeParams)
 				.Append("> : global::Mockolate.Setup.IIndexerSetupWithCallback<TValue, ").Append(typeParams).Append('>').AppendLine();
 			sb.Append("\t{").AppendLine();
@@ -515,6 +527,7 @@ internal static partial class SourceTemplates
 		}
 
 		sb.AppendXmlSummary($"Sets up a return/throw callback for a <typeparamref name=\"TValue\"/> indexer for {GetTypeParametersDescription(numberOfParameters)}.", "\t");
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal interface IIndexerSetupReturnBuilder<TValue, ").Append(outTypeParams)
 			.Append("> : IIndexerSetupReturnWhenBuilder<TValue, ").Append(typeParams).Append('>').AppendLine();
 		sb.Append("\t{").AppendLine();
@@ -526,6 +539,7 @@ internal static partial class SourceTemplates
 		sb.AppendLine();
 
 		sb.AppendXmlSummary($"Sets up a when return/throw callback for a <typeparamref name=\"TValue\"/> indexer for {GetTypeParametersDescription(numberOfParameters)}.", "\t");
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal interface IIndexerSetupReturnWhenBuilder<TValue, ").Append(outTypeParams)
 			.Append("> : global::Mockolate.Setup.IIndexerSetupWithCallback<TValue, ").Append(typeParams).Append('>').AppendLine();
 		sb.Append("\t{").AppendLine();
@@ -543,6 +557,7 @@ internal static partial class SourceTemplates
 		sb.AppendXmlSummary($"Sets up a <typeparamref name=\"TValue\"/> indexer for {GetTypeParametersDescription(numberOfParameters)}.", "\t");
 		AppendDebuggerNonUserCode(sb, "\t");
 		sb.Append("\t[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]").AppendLine();
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal class IndexerSetup<TValue, ").Append(typeParams).Append(">(")
 			.Append("global::Mockolate.Internals.MockRegistry mockRegistry")
 			.Append(", ")
@@ -1316,6 +1331,7 @@ internal static partial class SourceTemplates
 		            	///     because the indexer is declared without one or because its setter is not accessible from the mock's assembly.
 		            	///     Writes then never reach the mock, so <see cref="IIndexerSetup{TValue, {{tp}}}.OnSet" /> is not offered.
 		            	/// </remarks>
+		            	[global::Microsoft.CodeAnalysis.Embedded]
 		            	internal interface IIndexerGetterOnlySetup<TValue, {{outTp}}>
 		            	{
 		            		/// <inheritdoc cref="IIndexerSetup{TValue, {{tp}}}.OnGet" />
@@ -1371,6 +1387,7 @@ internal static partial class SourceTemplates
 		            	///     <see cref="IIndexerGetterOnlySetup{TValue, {{tp}}}" />: the returned builders stay on the getter-only surface,
 		            	///     so chaining can never reach <see cref="IIndexerSetup{TValue, {{tp}}}.OnSet" />.
 		            	/// </remarks>
+		            	[global::Microsoft.CodeAnalysis.Embedded]
 		            	internal interface IIndexerGetterOnlyGetterSetup<TValue, {{outTp}}>
 		            	{
 		            		/// <inheritdoc cref="IIndexerGetterSetup{TValue, {{tp}}}.Do(global::System.Action)" />
@@ -1392,6 +1409,7 @@ internal static partial class SourceTemplates
 		            	/// <summary>
 		            	///     Sets up a callback for a get-only <typeparamref name="TValue"/> indexer for {{description}}.
 		            	/// </summary>
+		            	[global::Microsoft.CodeAnalysis.Embedded]
 		            	internal interface IIndexerGetterOnlySetupCallbackBuilder<TValue, {{outTp}}>
 		            		: IIndexerGetterOnlySetupParallelCallbackBuilder<TValue, {{tp}}>
 		            	{
@@ -1402,6 +1420,7 @@ internal static partial class SourceTemplates
 		            	/// <summary>
 		            	///     Sets up a parallel callback for a get-only <typeparamref name="TValue"/> indexer for {{description}}.
 		            	/// </summary>
+		            	[global::Microsoft.CodeAnalysis.Embedded]
 		            	internal interface IIndexerGetterOnlySetupParallelCallbackBuilder<TValue, {{outTp}}>
 		            		: IIndexerGetterOnlySetupCallbackWhenBuilder<TValue, {{tp}}>
 		            	{
@@ -1412,6 +1431,7 @@ internal static partial class SourceTemplates
 		            	/// <summary>
 		            	///     Sets up a when callback for a get-only <typeparamref name="TValue"/> indexer for {{description}}.
 		            	/// </summary>
+		            	[global::Microsoft.CodeAnalysis.Embedded]
 		            	internal interface IIndexerGetterOnlySetupCallbackWhenBuilder<TValue, {{outTp}}>
 		            		: IIndexerGetterOnlySetup<TValue, {{tp}}>
 		            	{
@@ -1425,6 +1445,7 @@ internal static partial class SourceTemplates
 		            	/// <summary>
 		            	///     Sets up a return/throw builder for a get-only <typeparamref name="TValue"/> indexer for {{description}}.
 		            	/// </summary>
+		            	[global::Microsoft.CodeAnalysis.Embedded]
 		            	internal interface IIndexerGetterOnlySetupReturnBuilder<TValue, {{outTp}}>
 		            		: IIndexerGetterOnlySetupReturnWhenBuilder<TValue, {{tp}}>
 		            	{
@@ -1435,6 +1456,7 @@ internal static partial class SourceTemplates
 		            	/// <summary>
 		            	///     Sets up a when builder for returns/throws for a get-only <typeparamref name="TValue"/> indexer for {{description}}.
 		            	/// </summary>
+		            	[global::Microsoft.CodeAnalysis.Embedded]
 		            	internal interface IIndexerGetterOnlySetupReturnWhenBuilder<TValue, {{outTp}}>
 		            		: IIndexerGetterOnlySetup<TValue, {{tp}}>
 		            	{
@@ -1465,6 +1487,7 @@ internal static partial class SourceTemplates
 		            	///     intercept, so <see cref="IIndexerSetup{TValue, {{tp}}}.OnGet" />, <c>InitializeWith</c> and the
 		            	///     <c>Returns</c>/<c>Throws</c> read-sequence are not offered.
 		            	/// </remarks>
+		            	[global::Microsoft.CodeAnalysis.Embedded]
 		            	internal interface IIndexerSetterOnlySetup<TValue, {{outTp}}>
 		            	{
 		            		/// <inheritdoc cref="IIndexerSetup{TValue, {{tp}}}.OnSet" />
@@ -1483,6 +1506,7 @@ internal static partial class SourceTemplates
 		            	///     so chaining can never reach <see cref="IIndexerSetup{TValue, {{tp}}}.OnGet" /> or the
 		            	///     <c>Returns</c>/<c>Throws</c> read-sequence.
 		            	/// </remarks>
+		            	[global::Microsoft.CodeAnalysis.Embedded]
 		            	internal interface IIndexerSetterOnlySetterSetup<TValue, {{outTp}}>
 		            	{
 		            		/// <inheritdoc cref="IIndexerSetterSetup{TValue, {{tp}}}.Do(global::System.Action)" />
@@ -1504,6 +1528,7 @@ internal static partial class SourceTemplates
 		            	/// <summary>
 		            	///     Sets up a setter callback for a set-only <typeparamref name="TValue"/> indexer for {{description}}.
 		            	/// </summary>
+		            	[global::Microsoft.CodeAnalysis.Embedded]
 		            	internal interface IIndexerSetterOnlySetupCallbackBuilder<TValue, {{outTp}}>
 		            		: IIndexerSetterOnlySetupParallelCallbackBuilder<TValue, {{tp}}>
 		            	{
@@ -1514,6 +1539,7 @@ internal static partial class SourceTemplates
 		            	/// <summary>
 		            	///     Sets up a parallel setter callback for a set-only <typeparamref name="TValue"/> indexer for {{description}}.
 		            	/// </summary>
+		            	[global::Microsoft.CodeAnalysis.Embedded]
 		            	internal interface IIndexerSetterOnlySetupParallelCallbackBuilder<TValue, {{outTp}}>
 		            		: IIndexerSetterOnlySetupCallbackWhenBuilder<TValue, {{tp}}>
 		            	{
@@ -1524,6 +1550,7 @@ internal static partial class SourceTemplates
 		            	/// <summary>
 		            	///     Sets up a when setter callback for a set-only <typeparamref name="TValue"/> indexer for {{description}}.
 		            	/// </summary>
+		            	[global::Microsoft.CodeAnalysis.Embedded]
 		            	internal interface IIndexerSetterOnlySetupCallbackWhenBuilder<TValue, {{outTp}}>
 		            		: IIndexerSetterOnlySetup<TValue, {{tp}}>
 		            	{
@@ -1822,6 +1849,7 @@ internal static partial class SourceTemplates
 		sb.Append("\t[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]").AppendLine();
 #pragma warning disable MA0028 // Replace string interpolation with multiple Append calls or use an interpolated string
 		sb.Append($$"""
+		            	[global::Microsoft.CodeAnalysis.Embedded]
 		            	internal class VerificationIndexerGetterResult<TSubject, {{tp}}>(
 		            		TSubject subject,
 		            		global::Mockolate.Internals.MockRegistry mockRegistry,
@@ -1856,6 +1884,7 @@ internal static partial class SourceTemplates
 		sb.Append("\t[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]").AppendLine();
 #pragma warning disable MA0028 // Replace string interpolation with multiple Append calls or use an interpolated string
 		sb.Append($$"""
+		            	[global::Microsoft.CodeAnalysis.Embedded]
 		            	internal class VerificationIndexerSetterResult<TSubject, {{tp}}, TParameter>(
 		            		TSubject subject,
 		            		global::Mockolate.Internals.MockRegistry mockRegistry,

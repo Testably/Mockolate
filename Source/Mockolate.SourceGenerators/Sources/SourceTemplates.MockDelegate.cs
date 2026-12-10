@@ -461,6 +461,7 @@ internal static partial class SourceTemplates
 		sb.AppendXmlSummary($"Mock extensions for {classReference}.", "");
 		AppendDebuggerNonUserCode(sb, "");
 		sb.Append("[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]").AppendLine();
+		AppendEmbedded(sb, "");
 		sb.Append("internal static partial class MockExtensionsFor").Append(name).AppendLine();
 		sb.Append('{').AppendLine();
 

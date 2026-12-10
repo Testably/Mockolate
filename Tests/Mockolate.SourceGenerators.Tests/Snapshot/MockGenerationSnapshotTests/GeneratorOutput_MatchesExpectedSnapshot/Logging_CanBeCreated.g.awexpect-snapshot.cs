@@ -1164,6 +1164,7 @@ internal static partial class Mock
 ///     Mock extensions for <see cref="global::Microsoft.Extensions.Logging.ILogger">ILogger</see>.
 /// </summary>
 [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+[global::Microsoft.CodeAnalysis.Embedded]
 internal static partial class MockExtensionsForILogger
 {
 	/// <inheritdoc cref="MockExtensionsForILogger" />
@@ -2198,6 +2199,7 @@ internal static partial class Mock
 ///     Mock extensions for <see cref="global::Microsoft.Extensions.Logging.ILoggerFactory">ILoggerFactory</see>.
 /// </summary>
 [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+[global::Microsoft.CodeAnalysis.Embedded]
 internal static partial class MockExtensionsForILoggerFactory
 {
 	/// <inheritdoc cref="MockExtensionsForILoggerFactory" />
@@ -3563,6 +3565,7 @@ internal static partial class Mock
 ///     Mock extensions for <see cref="global::Microsoft.Extensions.Logging.ILogger{TCategoryName}">ILogger&lt;Program&gt;</see>.
 /// </summary>
 [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+[global::Microsoft.CodeAnalysis.Embedded]
 internal static partial class MockExtensionsForILogger_Program
 {
 	/// <inheritdoc cref="MockExtensionsForILogger_Program" />

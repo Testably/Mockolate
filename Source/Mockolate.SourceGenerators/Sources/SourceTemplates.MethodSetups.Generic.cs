@@ -35,6 +35,7 @@ internal static partial class SourceTemplates
 			///     It serves generic methods with and without a return value alike, because a setup for any type argument
 			///     returns no value.
 			/// </remarks>
+			[global::Microsoft.CodeAnalysis.Embedded]
 			internal interface IGenericMethodSetup<T1, T2, T3, T4, T5> : IVoidMethodSetupWithCallback<T1, T2, T3, T4, T5>
 			{
 				/// <inheritdoc />
@@ -72,6 +73,7 @@ internal static partial class SourceTemplates
 			/// <summary>
 			///     Sets up a callback for a generic method with 5 parameters for any type argument.
 			/// </summary>
+			[global::Microsoft.CodeAnalysis.Embedded]
 			internal interface IGenericMethodSetupCallbackBuilder<T1, T2, T3, T4, T5>
 				: IGenericMethodSetupParallelCallbackBuilder<T1, T2, T3, T4, T5>, IVoidMethodSetupCallbackBuilder<T1, T2, T3, T4, T5>
 			{
@@ -83,6 +85,7 @@ internal static partial class SourceTemplates
 			///     Sets up a parallel callback for a generic method with 5 parameters for any type
 			///     argument.
 			/// </summary>
+			[global::Microsoft.CodeAnalysis.Embedded]
 			internal interface IGenericMethodSetupParallelCallbackBuilder<T1, T2, T3, T4, T5>
 				: IGenericMethodSetupCallbackWhenBuilder<T1, T2, T3, T4, T5>, IVoidMethodSetupParallelCallbackBuilder<T1, T2, T3, T4, T5>
 			{
@@ -94,6 +97,7 @@ internal static partial class SourceTemplates
 			///     Sets up a when callback for a generic method with 5 parameters for any type
 			///     argument.
 			/// </summary>
+			[global::Microsoft.CodeAnalysis.Embedded]
 			internal interface IGenericMethodSetupCallbackWhenBuilder<T1, T2, T3, T4, T5>
 				: IGenericMethodSetup<T1, T2, T3, T4, T5>, IVoidMethodSetupCallbackWhenBuilder<T1, T2, T3, T4, T5>
 			{
@@ -108,6 +112,7 @@ internal static partial class SourceTemplates
 			///     Sets up a return callback for a generic method with 5 parameters for any type
 			///     argument.
 			/// </summary>
+			[global::Microsoft.CodeAnalysis.Embedded]
 			internal interface IGenericMethodSetupReturnBuilder<T1, T2, T3, T4, T5>
 				: IGenericMethodSetupReturnWhenBuilder<T1, T2, T3, T4, T5>, IVoidMethodSetupReturnBuilder<T1, T2, T3, T4, T5>
 			{
@@ -119,6 +124,7 @@ internal static partial class SourceTemplates
 			///     Sets up a when return callback for a generic method with 5 parameters for any type
 			///     argument.
 			/// </summary>
+			[global::Microsoft.CodeAnalysis.Embedded]
 			internal interface IGenericMethodSetupReturnWhenBuilder<T1, T2, T3, T4, T5>
 				: IGenericMethodSetup<T1, T2, T3, T4, T5>, IVoidMethodSetupReturnWhenBuilder<T1, T2, T3, T4, T5>
 			{

@@ -36,6 +36,7 @@ internal static partial class SourceTemplates
 		AppendDebuggerNonUserCode(sb, "");
 		sb.AppendLine("""
 		              	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+		              	[global::Microsoft.CodeAnalysis.Embedded]
 		              	internal static class MethodSetupExtensions
 		              	{
 		              """).AppendLine();
@@ -131,6 +132,7 @@ internal static partial class SourceTemplates
 			sb.AppendXmlSummary(FormattableString.Invariant($"An invocation of a method with {count} parameters {string.Join(", ", Enumerable.Range(1, count - 1).Select(x => FormattableString.Invariant($"<paramref name=\"parameter{x}\"/>")))} and <paramref name=\"parameter{count}\"/>."), "\t");
 			sb.Append("\t[global::System.Diagnostics.DebuggerDisplay(\"{ToString()}\")]").AppendLine();
 			AppendDebuggerNonUserCode(sb, "\t");
+			AppendEmbedded(sb, "\t");
 			sb.Append("\tinternal class MethodInvocation<")
 				.Append(string.Join(", ", Enumerable.Range(1, count).Select(x => FormattableString.Invariant($"T{x}")))).Append(">(string name, ")
 				.Append(string.Join(", ", Enumerable.Range(1, count).Select(x => FormattableString.Invariant($"T{x} parameter{x}"))))
@@ -238,6 +240,7 @@ internal static partial class SourceTemplates
 			FormattableString.Invariant($"Records the calls of {count}-parameter methods, synthesized for arity {count} use sites."),
 			"\t");
 		AppendDebuggerNonUserCode(sb, "\t");
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal static class MethodRecords<").Append(typeArgs).Append('>')
 			.AppendLine();
 		sb.Append("\t{").AppendLine();
@@ -272,6 +275,7 @@ internal static partial class SourceTemplates
 		sb.AppendXmlSummary(
 			FormattableString.Invariant($"Sets up a method with {numberOfParameters} parameters {GetTypeParametersDescription(numberOfParameters)} returning <see langword=\"void\" />."),
 			"\t");
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal interface IVoidMethodSetup<").Append(typeParams).Append("> : IMethodSetup").AppendLine();
 		sb.Append("\t{").AppendLine();
 		sb.AppendXmlSummary("Overrides <see cref=\"global::Mockolate.MockBehavior.SkipBaseClass\" /> for this method only.");
@@ -315,6 +319,7 @@ internal static partial class SourceTemplates
 		sb.AppendXmlSummary(
 			FormattableString.Invariant($"Sets up a method with {numberOfParameters} parameters {GetTypeParametersDescription(numberOfParameters)} returning <see langword=\"void\" /> with callback support for the parameters."),
 			"\t");
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal interface IVoidMethodSetupWithCallback<").Append(typeParams)
 			.Append("> : global::Mockolate.Setup.IVoidMethodSetup<").Append(typeParams).Append('>').AppendLine();
 		sb.Append("\t{").AppendLine();
@@ -339,6 +344,7 @@ internal static partial class SourceTemplates
 		sb.AppendXmlSummary(
 			FormattableString.Invariant($"Sets up a callback for a method with {numberOfParameters} parameters {GetTypeParametersDescription(numberOfParameters)} returning <see langword=\"void\" />."),
 			"\t");
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal interface IVoidMethodSetupCallbackBuilder<").Append(typeParams)
 			.Append("> : global::Mockolate.Setup.IVoidMethodSetupParallelCallbackBuilder<").Append(typeParams).Append('>')
 			.AppendLine();
@@ -352,6 +358,7 @@ internal static partial class SourceTemplates
 		sb.AppendXmlSummary(
 			FormattableString.Invariant($"Sets up a callback for a method with {numberOfParameters} parameters {GetTypeParametersDescription(numberOfParameters)} returning <see langword=\"void\" />."),
 			"\t");
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal interface IVoidMethodSetupParallelCallbackBuilder<").Append(typeParams)
 			.Append("> : global::Mockolate.Setup.IVoidMethodSetupCallbackWhenBuilder<").Append(typeParams).Append('>').AppendLine();
 		sb.Append("\t{").AppendLine();
@@ -364,6 +371,7 @@ internal static partial class SourceTemplates
 		sb.AppendXmlSummary(
 			FormattableString.Invariant($"Sets up a when callback for a method with {numberOfParameters} parameters {GetTypeParametersDescription(numberOfParameters)} returning <see langword=\"void\" />."),
 			"\t");
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal interface IVoidMethodSetupCallbackWhenBuilder<").Append(typeParams)
 			.Append("> : global::Mockolate.Setup.IVoidMethodSetupWithCallback<").Append(typeParams).Append('>').AppendLine();
 		sb.Append("\t{").AppendLine();
@@ -391,6 +399,7 @@ internal static partial class SourceTemplates
 		sb.AppendXmlSummary(
 			FormattableString.Invariant($"Sets up a return callback for a method with {numberOfParameters} parameters {GetTypeParametersDescription(numberOfParameters)} returning <see langword=\"void\" />."),
 			"\t");
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal interface IVoidMethodSetupReturnBuilder<").Append(typeParams)
 			.Append("> : global::Mockolate.Setup.IVoidMethodSetupReturnWhenBuilder<").Append(typeParams).Append('>').AppendLine();
 		sb.Append("\t{").AppendLine();
@@ -406,6 +415,7 @@ internal static partial class SourceTemplates
 		sb.AppendXmlSummary(
 			FormattableString.Invariant($"Sets up a when return callback for a method with {numberOfParameters} parameters {GetTypeParametersDescription(numberOfParameters)} returning <see langword=\"void\" />."),
 			"\t");
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal interface IVoidMethodSetupReturnWhenBuilder<").Append(typeParams)
 			.Append("> : global::Mockolate.Setup.IVoidMethodSetupWithCallback<").Append(typeParams).Append('>').AppendLine();
 		sb.Append("\t{").AppendLine();
@@ -430,6 +440,7 @@ internal static partial class SourceTemplates
 		sb.AppendLine();
 
 		sb.AppendXmlSummary("Allows ignoring the provided parameters.", "\t");
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal interface IVoidMethodSetupParameterIgnorer<").Append(typeParams)
 			.Append("> : global::Mockolate.Setup.IVoidMethodSetupWithCallback<").Append(typeParams).Append('>')
 			.AppendLine();
@@ -447,6 +458,7 @@ internal static partial class SourceTemplates
 			"\t");
 		AppendDebuggerNonUserCode(sb, "\t");
 		sb.Append("\t[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]").AppendLine();
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal abstract class VoidMethodSetup<").Append(typeParams)
 			.Append("> : global::Mockolate.Setup.MethodSetup,").AppendLine();
 		sb.Append("\t\tglobal::Mockolate.Setup.IVoidMethodSetupWithCallback<").Append(typeParams).Append(">,").AppendLine();
@@ -926,6 +938,7 @@ internal static partial class SourceTemplates
 				.Append(" parameters, for any type argument, ").Append(matching).Append(".</summary>").AppendLine();
 			sb.Append("\t[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]").AppendLine();
 			AppendDebuggerNonUserCode(sb, "\t");
+			AppendEmbedded(sb, "\t");
 			sb.Append("\tinternal sealed class ").Append(className).Append('<').Append(typeParams).Append("> : global::Mockolate.Setup.VoidMethodSetup<")
 				.Append(typeParams).Append(">.").Append(baseClassName)
 				.Append(", global::Mockolate.Internals.IMethodSetupForAnyTypeArguments,");
@@ -1006,6 +1019,7 @@ internal static partial class SourceTemplates
 		sb.AppendXmlSummary(
 			FormattableString.Invariant($"Sets up a method with {numberOfParameters} parameters {GetTypeParametersDescription(numberOfParameters)} returning <typeparamref name=\"TReturn\" />."),
 			"\t");
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal interface IReturnMethodSetup<TReturn, ").Append(typeParams).Append("> : global::Mockolate.Setup.IMethodSetup")
 			.AppendLine();
 		sb.Append("\t{").AppendLine();
@@ -1059,6 +1073,7 @@ internal static partial class SourceTemplates
 		sb.AppendXmlSummary(
 			FormattableString.Invariant($"Sets up a method with {numberOfParameters} parameters {GetTypeParametersDescription(numberOfParameters)} returning <typeparamref name=\"TReturn\" /> with callback support for the parameters."),
 			"\t");
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal interface IReturnMethodSetupWithCallback<TReturn, ").Append(typeParams)
 			.Append("> : global::Mockolate.Setup.IReturnMethodSetup<TReturn, ").Append(typeParams).Append('>')
 			.AppendLine();
@@ -1088,6 +1103,7 @@ internal static partial class SourceTemplates
 		sb.AppendXmlSummary(
 			FormattableString.Invariant($"Sets up a callback for a method with {numberOfParameters} parameters {GetTypeParametersDescription(numberOfParameters)} returning <typeparamref name=\"TReturn\" />."),
 			"\t");
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal interface IReturnMethodSetupCallbackBuilder<TReturn, ").Append(typeParams)
 			.Append("> : global::Mockolate.Setup.IReturnMethodSetupParallelCallbackBuilder<TReturn, ").Append(typeParams).Append('>')
 			.AppendLine();
@@ -1101,6 +1117,7 @@ internal static partial class SourceTemplates
 		sb.AppendXmlSummary(
 			FormattableString.Invariant($"Sets up a parallel callback for a method with {numberOfParameters} parameters {GetTypeParametersDescription(numberOfParameters)} returning <typeparamref name=\"TReturn\" />."),
 			"\t");
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal interface IReturnMethodSetupParallelCallbackBuilder<TReturn, ").Append(typeParams)
 			.Append("> : global::Mockolate.Setup.IReturnMethodSetupCallbackWhenBuilder<TReturn, ").Append(typeParams).Append('>')
 			.AppendLine();
@@ -1117,6 +1134,7 @@ internal static partial class SourceTemplates
 		sb.AppendXmlSummary(
 			FormattableString.Invariant($"Sets up a when callback for a method with {numberOfParameters} parameters {GetTypeParametersDescription(numberOfParameters)} returning <typeparamref name=\"TReturn\" />."),
 			"\t");
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal interface IReturnMethodSetupCallbackWhenBuilder<TReturn, ").Append(typeParams)
 			.Append("> : global::Mockolate.Setup.IReturnMethodSetupWithCallback<TReturn, ").Append(typeParams).Append('>')
 			.AppendLine();
@@ -1139,6 +1157,7 @@ internal static partial class SourceTemplates
 		sb.AppendXmlSummary(
 			FormattableString.Invariant($"Sets up a return callback for a method with {numberOfParameters} parameters {GetTypeParametersDescription(numberOfParameters)} returning <typeparamref name=\"TReturn\" />."),
 			"\t");
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal interface IReturnMethodSetupReturnBuilder<TReturn, ").Append(typeParams)
 			.Append("> : global::Mockolate.Setup.IReturnMethodSetupReturnWhenBuilder<TReturn, ").Append(typeParams).Append('>')
 			.AppendLine();
@@ -1156,6 +1175,7 @@ internal static partial class SourceTemplates
 		sb.AppendXmlSummary(
 			FormattableString.Invariant($"Sets up a when return callback for a method with {numberOfParameters} parameters {GetTypeParametersDescription(numberOfParameters)} returning <typeparamref name=\"TReturn\" />."),
 			"\t");
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal interface IReturnMethodSetupReturnWhenBuilder<TReturn, ").Append(typeParams)
 			.Append("> : global::Mockolate.Setup.IReturnMethodSetupWithCallback<TReturn, ").Append(typeParams).Append('>')
 			.AppendLine();
@@ -1175,6 +1195,7 @@ internal static partial class SourceTemplates
 		sb.AppendLine();
 
 		sb.AppendXmlSummary("Allows ignoring the provided parameters.", "\t");
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal interface IReturnMethodSetupParameterIgnorer<TReturn, ").Append(typeParams)
 			.Append("> : global::Mockolate.Setup.IReturnMethodSetupWithCallback<TReturn, ").Append(typeParams).Append('>')
 			.AppendLine();
@@ -1189,6 +1210,7 @@ internal static partial class SourceTemplates
 			"\t");
 		AppendDebuggerNonUserCode(sb, "\t");
 		sb.Append("\t[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]").AppendLine();
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tinternal abstract class ReturnMethodSetup<TReturn, ").Append(typeParams)
 			.Append("> : global::Mockolate.Setup.MethodSetup,").AppendLine();
 		sb.Append("\t\tglobal::Mockolate.Setup.IReturnMethodSetupWithCallback<TReturn, ").Append(typeParams).Append(">,").AppendLine();

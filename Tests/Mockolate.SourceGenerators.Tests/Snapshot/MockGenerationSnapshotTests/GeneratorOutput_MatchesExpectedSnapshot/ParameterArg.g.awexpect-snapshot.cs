@@ -21,6 +21,7 @@ namespace Mockolate
 	/// </remarks>
 	[global::System.Runtime.CompilerServices.Union]
 	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+	[global::Microsoft.CodeAnalysis.Embedded]
 	internal readonly struct ParameterArg<T>
 	{
 		private const byte MatcherTag = 1;

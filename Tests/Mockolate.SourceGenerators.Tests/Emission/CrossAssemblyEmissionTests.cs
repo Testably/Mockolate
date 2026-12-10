@@ -799,10 +799,17 @@ public sealed partial class CrossAssemblyEmissionTests
 		                            """);
 
 	[Test]
-	public async Task ReferencedAssemblyMockingTheSameType_ShouldNotConflict()
+	[Arguments(false, "Ext.IRemoteClock")]
+	[Arguments(true, "Ext.IRemoteClock")]
+	[Arguments(true, "MyCode.IOther")]
+	public async Task ReferencedAssemblyWithMocks_ShouldNotConflict(bool grantsInternalsVisibleTo, string mockedType)
 	{
-		MetadataReference external = Generator.CompileWithGenerator("""
+		string internalsVisibleTo = grantsInternalsVisibleTo
+			? """[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("TestAssembly")]"""
+			: "";
+		MetadataReference external = Generator.CompileWithGenerator($$"""
 		                                                             using Mockolate;
+		                                                             {{internalsVisibleTo}}
 
 		                                                             namespace Ext;
 
@@ -817,23 +824,28 @@ public sealed partial class CrossAssemblyEmissionTests
 		                                                             }
 		                                                             """);
 
-		GeneratorResult result = Generator.RunWithReferences("""
-		                                                     using Mockolate;
+		GeneratorResult result = Generator.RunWithReferences($$"""
+		                                                       using Mockolate;
 
-		                                                     namespace MyCode;
+		                                                       namespace MyCode;
 
-		                                                     public class Program
-		                                                     {
-		                                                         public static void Main(string[] args)
-		                                                         {
-		                                                             Ext.IRemoteClock sut = Ext.IRemoteClock.CreateMock();
-		                                                             sut.Mock.Setup.Now().Returns(1);
-		                                                         }
-		                                                     }
-		                                                     """, [external,]);
+		                                                       public class Program
+		                                                       {
+		                                                           public static void Main(string[] args)
+		                                                           {
+		                                                               {{mockedType}} sut = {{mockedType}}.CreateMock();
+		                                                               sut.Mock.Setup.Now().Returns(1);
+		                                                           }
+		                                                       }
+
+		                                                       public interface IOther
+		                                                       {
+		                                                           int Now();
+		                                                       }
+		                                                       """, [external,]);
 
 		await That(result.Diagnostics).IsEmpty()
-			.Because("the mocks of the referenced assembly are internal, so the consumer only sees its own");
+			.Because("the generated types of the referenced assembly are embedded, so the consumer only sees its own, even with InternalsVisibleTo");
 	}
 
 	private static MetadataReference CompileClientBaseAssembly(bool grantsInternalsVisibleTo)

@@ -53,6 +53,7 @@ internal static partial class SourceTemplates
 			          	/// </summary>
 			          	[global::System.AttributeUsage(global::System.AttributeTargets.Method, Inherited = false)]
 			          	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+			          	[global::Microsoft.CodeAnalysis.Embedded]
 			          	internal sealed class ModuleInitializerAttribute : global::System.Attribute
 			          	{
 			          	}

@@ -26,6 +26,7 @@ internal static partial class SourceTemplates
 		sb.Append("/// </summary>").AppendLine();
 		AppendDebuggerNonUserCode(sb, "");
 		sb.Append("[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]").AppendLine();
+		AppendEmbedded(sb, "");
 		sb.Append("internal static class ReturnsThrowsAsyncExtensions2").AppendLine();
 		sb.Append('{').AppendLine();
 		foreach (int number in numberOfParameters)

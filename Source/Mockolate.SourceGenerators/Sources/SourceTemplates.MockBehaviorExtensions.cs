@@ -338,6 +338,7 @@ internal static partial class SourceTemplates
 		          /// </summary>
 		          [global::System.Diagnostics.DebuggerNonUserCode]
 		          [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+		          [global::Microsoft.CodeAnalysis.Embedded]
 		          internal static class DefaultValueGeneratorExtensions
 		          {
 		          	/// <summary>

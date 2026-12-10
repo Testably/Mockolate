@@ -15,6 +15,7 @@ namespace Mockolate.Setup
 	/// <summary>
 	///     Ref-struct-compatible return setup for arity 5. Mirrors the hand-written arity 1-4 surface.
 	/// </summary>
+	[global::Microsoft.CodeAnalysis.Embedded]
 	public interface IRefStructReturnMethodSetup<TReturn, T1, T2, T3, T4, T5> : IMethodSetup
 		where T1 : allows ref struct
 		where T2 : allows ref struct
@@ -41,6 +42,7 @@ namespace Mockolate.Setup
 	/// </summary>
 #if !DEBUG
 #endif
+	[global::Microsoft.CodeAnalysis.Embedded]
 	public sealed class RefStructReturnMethodSetup<TReturn, T1, T2, T3, T4, T5> : global::Mockolate.Setup.MethodSetup, global::Mockolate.Setup.IRefStructReturnMethodSetup<TReturn, T1, T2, T3, T4, T5>
 		where T1 : allows ref struct
 		where T2 : allows ref struct
@@ -181,6 +183,7 @@ namespace Mockolate.Setup
 	/// <summary>
 	///     Ref-struct-compatible void setup for arity 5. Mirrors the hand-written arity 1-4 surface.
 	/// </summary>
+	[global::Microsoft.CodeAnalysis.Embedded]
 	public interface IRefStructVoidMethodSetup<T1, T2, T3, T4, T5> : IMethodSetup
 		where T1 : allows ref struct
 		where T2 : allows ref struct
@@ -205,6 +208,7 @@ namespace Mockolate.Setup
 	/// </summary>
 #if !DEBUG
 #endif
+	[global::Microsoft.CodeAnalysis.Embedded]
 	public sealed class RefStructVoidMethodSetup<T1, T2, T3, T4, T5> : global::Mockolate.Setup.MethodSetup, global::Mockolate.Setup.IRefStructVoidMethodSetup<T1, T2, T3, T4, T5>
 		where T1 : allows ref struct
 		where T2 : allows ref struct
@@ -330,6 +334,7 @@ namespace Mockolate.Setup
 	/// <summary>
 	///     Ref-struct-compatible indexer getter setup for arity 5. Mirrors the hand-written arity 1-4 surface.
 	/// </summary>
+	[global::Microsoft.CodeAnalysis.Embedded]
 	public interface IRefStructIndexerGetterSetup<TValue, T1, T2, T3, T4, T5> : IMethodSetup
 		where T1 : allows ref struct
 		where T2 : allows ref struct
@@ -356,6 +361,7 @@ namespace Mockolate.Setup
 	/// </summary>
 #if !DEBUG
 #endif
+	[global::Microsoft.CodeAnalysis.Embedded]
 	public sealed class RefStructIndexerGetterSetup<TValue, T1, T2, T3, T4, T5> : global::Mockolate.Setup.MethodSetup, global::Mockolate.Setup.IRefStructIndexerGetterSetup<TValue, T1, T2, T3, T4, T5>
 		where T1 : allows ref struct
 		where T2 : allows ref struct
@@ -569,6 +575,7 @@ namespace Mockolate.Setup
 	/// <summary>
 	///     Ref-struct-compatible indexer setter setup for arity 5. Mirrors the hand-written arity 1-4 surface.
 	/// </summary>
+	[global::Microsoft.CodeAnalysis.Embedded]
 	public interface IRefStructIndexerSetterSetup<TValue, T1, T2, T3, T4, T5> : IMethodSetup
 		where T1 : allows ref struct
 		where T2 : allows ref struct
@@ -593,6 +600,7 @@ namespace Mockolate.Setup
 	/// </summary>
 #if !DEBUG
 #endif
+	[global::Microsoft.CodeAnalysis.Embedded]
 	public sealed class RefStructIndexerSetterSetup<TValue, T1, T2, T3, T4, T5> : global::Mockolate.Setup.MethodSetup, global::Mockolate.Setup.IRefStructIndexerSetterSetup<TValue, T1, T2, T3, T4, T5>
 		where T1 : allows ref struct
 		where T2 : allows ref struct
@@ -697,6 +705,7 @@ namespace Mockolate.Setup
 	/// <summary>
 	///     Ref-struct-compatible combined indexer setup for arity 5. Mirrors the hand-written arity 1-4 surface.
 	/// </summary>
+	[global::Microsoft.CodeAnalysis.Embedded]
 	public interface IRefStructIndexerSetup<TValue, T1, T2, T3, T4, T5> : IMethodSetup
 		where T1 : allows ref struct
 		where T2 : allows ref struct
@@ -725,6 +734,7 @@ namespace Mockolate.Setup
 	/// </summary>
 #if !DEBUG
 #endif
+	[global::Microsoft.CodeAnalysis.Embedded]
 	public sealed class RefStructIndexerSetup<TValue, T1, T2, T3, T4, T5> : global::Mockolate.Setup.MethodSetup, global::Mockolate.Setup.IRefStructIndexerSetup<TValue, T1, T2, T3, T4, T5>
 		where T1 : allows ref struct
 		where T2 : allows ref struct
