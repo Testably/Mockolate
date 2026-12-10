@@ -2502,6 +2502,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
         "message": "perf: create the initialization lock of a property setup on first use (#1285)"
+      },
+      {
+        "sha": "06de17f3c0be61485c36b15e1b1e7152005c3107",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:32:03 2026 \u002B0100",
+        "message": "perf: model a mocked type once per compilation (#1286)"
       }
     ],
     "labels": [
@@ -2921,7 +2927,8 @@ window.BENCHMARK_DATA = {
       "5e3444fe",
       "67952d86",
       "e7a7ca6b",
-      "7aa48e27"
+      "7aa48e27",
+      "06de17f3"
     ],
     "datasets": [
       {
@@ -3344,7 +3351,8 @@ window.BENCHMARK_DATA = {
           214.153524128596,
           224.04035085042318,
           159.641175365448,
-          161.27090198653084
+          161.27090198653084,
+          199.04403285980226
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3673,6 +3681,7 @@ window.BENCHMARK_DATA = {
           800,
           800,
           800,
+          808,
           808,
           808,
           808,
@@ -4203,7 +4212,8 @@ window.BENCHMARK_DATA = {
           63499.19314575195,
           40085.53955891927,
           29135.444571940105,
-          28486.56570638021
+          28486.56570638021,
+          63778.384057617186
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4630,6 +4640,7 @@ window.BENCHMARK_DATA = {
           9056,
           9056,
           9050,
+          9056,
           9056,
           9056
         ],
@@ -5062,7 +5073,8 @@ window.BENCHMARK_DATA = {
           4626.150838724772,
           4447.263158162435,
           3324.8541732788085,
-          3292.355864388602
+          3292.355864388602,
+          4916.4430526733395
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5223,6 +5235,7 @@ window.BENCHMARK_DATA = {
           7896,
           7896,
           7896,
+          7864,
           7864,
           7864,
           7864,
@@ -5921,7 +5934,8 @@ window.BENCHMARK_DATA = {
           4678.90400950114,
           4577.726646968296,
           3320.72988480788,
-          3256.1120200523965
+          3256.1120200523965,
+          4368.140435282389
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -6348,6 +6362,7 @@ window.BENCHMARK_DATA = {
           6930,
           6930,
           6919,
+          6930,
           6930,
           6930
         ],
@@ -6780,7 +6795,8 @@ window.BENCHMARK_DATA = {
           204.12307551701863,
           250.42355295817057,
           224.94634849230448,
-          162.98934707274805
+          162.98934707274805,
+          197.4274030648745
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -6946,6 +6962,7 @@ window.BENCHMARK_DATA = {
           736,
           736,
           736,
+          616,
           616,
           616,
           616,
@@ -7639,7 +7656,8 @@ window.BENCHMARK_DATA = {
           255.99331477972177,
           298.6830127579825,
           199.1369765440623,
-          193.70679676532745
+          193.70679676532745,
+          249.18903109005518
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -8013,6 +8031,7 @@ window.BENCHMARK_DATA = {
           1352,
           1352,
           1352,
+          1064,
           1064,
           1064,
           1064,
@@ -10583,6 +10602,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
         "message": "perf: create the initialization lock of a property setup on first use (#1285)"
+      },
+      {
+        "sha": "06de17f3c0be61485c36b15e1b1e7152005c3107",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:32:03 2026 \u002B0100",
+        "message": "perf: model a mocked type once per compilation (#1286)"
       }
     ],
     "labels": [
@@ -11002,7 +11027,8 @@ window.BENCHMARK_DATA = {
       "5e3444fe",
       "67952d86",
       "e7a7ca6b",
-      "7aa48e27"
+      "7aa48e27",
+      "06de17f3"
     ],
     "datasets": [
       {
@@ -11425,7 +11451,8 @@ window.BENCHMARK_DATA = {
           130.22864809036255,
           178.7213489373525,
           161.64102977116903,
-          132.81831037203472
+          132.81831037203472,
+          195.41377230790945
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -11754,6 +11781,7 @@ window.BENCHMARK_DATA = {
           712,
           712,
           712,
+          720,
           720,
           720,
           720,
@@ -12284,7 +12312,8 @@ window.BENCHMARK_DATA = {
           11009.322420247396,
           12353.931848144532,
           15718.495380108174,
-          10762.179931640625
+          10762.179931640625,
+          12968.65855189732
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -12708,6 +12737,7 @@ window.BENCHMARK_DATA = {
           12761,
           12761,
           12921,
+          12761,
           12761,
           12761,
           12761,
@@ -13143,7 +13173,8 @@ window.BENCHMARK_DATA = {
           4292.455779012044,
           5121.911116027832,
           5950.486935424805,
-          4097.956871541342
+          4097.956871541342,
+          5393.3526128133135
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -13304,6 +13335,7 @@ window.BENCHMARK_DATA = {
           9264,
           9264,
           9264,
+          9192,
           9192,
           9192,
           9192,
@@ -14002,7 +14034,8 @@ window.BENCHMARK_DATA = {
           195680.5415527344,
           146191.43025716147,
           225299.02169363838,
-          196685.0167061942
+          196685.0167061942,
+          155667.81760951452
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -14430,7 +14463,8 @@ window.BENCHMARK_DATA = {
           15619,
           15579,
           15618,
-          15700
+          15700,
+          15579
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -14861,7 +14895,8 @@ window.BENCHMARK_DATA = {
           153.09087638854982,
           199.78635450998942,
           183.49622559547424,
-          158.6345722583624
+          158.6345722583624,
+          215.53916433652242
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -15002,6 +15037,7 @@ window.BENCHMARK_DATA = {
           7352,
           7352,
           7352,
+          512,
           512,
           512,
           512,
@@ -15720,7 +15756,8 @@ window.BENCHMARK_DATA = {
           125.431969277064,
           176.79486594200134,
           176.4016971417836,
-          126.19530533154806
+          126.19530533154806,
+          248.4206132888794
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -15854,6 +15891,7 @@ window.BENCHMARK_DATA = {
           1376,
           1376,
           1376,
+          1392,
           1392,
           1392,
           1392,
@@ -18664,6 +18702,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
         "message": "perf: create the initialization lock of a property setup on first use (#1285)"
+      },
+      {
+        "sha": "06de17f3c0be61485c36b15e1b1e7152005c3107",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:32:03 2026 \u002B0100",
+        "message": "perf: model a mocked type once per compilation (#1286)"
       }
     ],
     "labels": [
@@ -19083,7 +19127,8 @@ window.BENCHMARK_DATA = {
       "5e3444fe",
       "67952d86",
       "e7a7ca6b",
-      "7aa48e27"
+      "7aa48e27",
+      "06de17f3"
     ],
     "datasets": [
       {
@@ -19506,7 +19551,8 @@ window.BENCHMARK_DATA = {
           2275.094035557338,
           502.99117844899496,
           550.8432905197144,
-          399.26960207621255
+          399.26960207621255,
+          458.15512919425964
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -19835,6 +19881,7 @@ window.BENCHMARK_DATA = {
           1824,
           1824,
           1840,
+          1848,
           1848,
           1848,
           1848,
@@ -20365,7 +20412,8 @@ window.BENCHMARK_DATA = {
           1825882.486328125,
           605440.162109375,
           601694.835546875,
-          462211.67713341344
+          462211.67713341344,
+          597782.9389973958
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -20793,6 +20841,7 @@ window.BENCHMARK_DATA = {
           38369,
           38571,
           38571,
+          38491,
           38491
         ],
         "borderColor": "#A052B0",
@@ -21224,7 +21273,8 @@ window.BENCHMARK_DATA = {
           275551.34026227676,
           152340.18193359376,
           216289.98831380208,
-          115310.4229329427
+          115310.4229329427,
+          210355.23075358072
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -21652,7 +21702,8 @@ window.BENCHMARK_DATA = {
           28080,
           28156,
           28156,
-          28160
+          28160,
+          28100
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -22083,7 +22134,8 @@ window.BENCHMARK_DATA = {
           299371.9152483259,
           189336.64615885416,
           246120.4662434896,
-          144516.20841471353
+          144516.20841471353,
+          246374.11840820312
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -22511,6 +22563,7 @@ window.BENCHMARK_DATA = {
           30232,
           30273,
           30259,
+          30273,
           30273
         ],
         "borderColor": "#4A6FA5",
@@ -22942,7 +22995,8 @@ window.BENCHMARK_DATA = {
           1741.9102292742048,
           383.0699233641991,
           355.30006108965193,
-          285.771470228831
+          285.771470228831,
+          319.686436857496
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -23370,6 +23424,7 @@ window.BENCHMARK_DATA = {
           1216,
           1216,
           1216,
+          1216,
           1216
         ],
         "borderColor": "#E84393",
@@ -23597,7 +23652,8 @@ window.BENCHMARK_DATA = {
           2565.1713518778483,
           566.5391960144043,
           522.6340585708618,
-          402.95728527704875
+          402.95728527704875,
+          513.3266681943621
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -23767,6 +23823,7 @@ window.BENCHMARK_DATA = {
           2208,
           2208,
           2208,
+          1744,
           1744,
           1744,
           1744,
@@ -26337,6 +26394,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
         "message": "perf: create the initialization lock of a property setup on first use (#1285)"
+      },
+      {
+        "sha": "06de17f3c0be61485c36b15e1b1e7152005c3107",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:32:03 2026 \u002B0100",
+        "message": "perf: model a mocked type once per compilation (#1286)"
       }
     ],
     "labels": [
@@ -26756,7 +26819,8 @@ window.BENCHMARK_DATA = {
       "5e3444fe",
       "67952d86",
       "e7a7ca6b",
-      "7aa48e27"
+      "7aa48e27",
+      "06de17f3"
     ],
     "datasets": [
       {
@@ -27179,7 +27243,8 @@ window.BENCHMARK_DATA = {
           6663.88861318735,
           1292.1300788879394,
           1251.3095085144043,
-          1010.8917626698811
+          1010.8917626698811,
+          1216.0975082104023
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -27508,6 +27573,7 @@ window.BENCHMARK_DATA = {
           2760,
           2760,
           2776,
+          2784,
           2784,
           2784,
           2784,
@@ -28038,7 +28104,8 @@ window.BENCHMARK_DATA = {
           1937344.0174278845,
           617045.5627604167,
           607578.696890024,
-          474273.1318359375
+          474273.1318359375,
+          604133.240373884
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -28466,7 +28533,8 @@ window.BENCHMARK_DATA = {
           48068,
           48142,
           48142,
-          48079
+          48079,
+          48063
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -28897,7 +28965,8 @@ window.BENCHMARK_DATA = {
           362846.60419921874,
           173324.90762765068,
           235716.17830403647,
-          133295.05116489955
+          133295.05116489955,
+          229476.28383789063
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -29325,7 +29394,8 @@ window.BENCHMARK_DATA = {
           41272,
           41271,
           41271,
-          41271
+          41271,
+          41215
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -29756,7 +29826,8 @@ window.BENCHMARK_DATA = {
           455169.4449986049,
           209980.74246920072,
           269437.68870192306,
-          162525.64378138952
+          162525.64378138952,
+          265387.6415608724
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -30184,7 +30255,8 @@ window.BENCHMARK_DATA = {
           49926,
           49930,
           49926,
-          49930
+          49930,
+          49926
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -30615,7 +30687,8 @@ window.BENCHMARK_DATA = {
           3717.3298161824546,
           884.6544452394758,
           840.4426324208578,
-          679.8730395180838
+          679.8730395180838,
+          788.0592627843221
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -31043,6 +31116,7 @@ window.BENCHMARK_DATA = {
           2296,
           2296,
           2296,
+          2296,
           2296
         ],
         "borderColor": "#E84393",
@@ -31270,7 +31344,8 @@ window.BENCHMARK_DATA = {
           10892.584037272136,
           2476.006871904646,
           2502.7851096561976,
-          1891.1163696289063
+          1891.1163696289063,
+          2346.4168008657603
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -31440,6 +31515,7 @@ window.BENCHMARK_DATA = {
           5248,
           5248,
           5248,
+          4808,
           4808,
           4808,
           4808,
@@ -34010,6 +34086,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
         "message": "perf: create the initialization lock of a property setup on first use (#1285)"
+      },
+      {
+        "sha": "06de17f3c0be61485c36b15e1b1e7152005c3107",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:32:03 2026 \u002B0100",
+        "message": "perf: model a mocked type once per compilation (#1286)"
       }
     ],
     "labels": [
@@ -34429,7 +34511,8 @@ window.BENCHMARK_DATA = {
       "5e3444fe",
       "67952d86",
       "e7a7ca6b",
-      "7aa48e27"
+      "7aa48e27",
+      "06de17f3"
     ],
     "datasets": [
       {
@@ -34852,7 +34935,8 @@ window.BENCHMARK_DATA = {
           113.51732751301357,
           95.57581641674042,
           87.67416468461354,
-          109.80899045467376
+          109.80899045467376,
+          175.64383322851998
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -35181,6 +35265,7 @@ window.BENCHMARK_DATA = {
           592,
           592,
           592,
+          600,
           600,
           600,
           600,
@@ -35711,7 +35796,8 @@ window.BENCHMARK_DATA = {
           3416.934772491455,
           2632.4003131573018,
           2725.023427327474,
-          3368.6584462483725
+          3368.6584462483725,
+          4266.046061197917
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -36072,6 +36158,7 @@ window.BENCHMARK_DATA = {
           6552,
           6552,
           6840,
+          6552,
           6552,
           6552,
           6552,
@@ -36570,7 +36657,8 @@ window.BENCHMARK_DATA = {
           4510.408412679037,
           3356.2324295043945,
           3303.410869870867,
-          4206.7679127284455
+          4206.7679127284455,
+          5838.284537760416
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -36860,6 +36948,7 @@ window.BENCHMARK_DATA = {
           9320,
           9320,
           9320,
+          9816,
           9816,
           9816,
           9816,
@@ -37429,7 +37518,8 @@ window.BENCHMARK_DATA = {
           3486.7666506086075,
           2827.1096254984536,
           2759.734964643206,
-          3282.1135897318522
+          3282.1135897318522,
+          3876.9423095703123
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -37857,7 +37947,8 @@ window.BENCHMARK_DATA = {
           7517,
           7517,
           7517,
-          7517
+          7517,
+          7510
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -38288,7 +38379,8 @@ window.BENCHMARK_DATA = {
           160.44379885991415,
           134.06299850145976,
           132.95974682172138,
-          153.41129572574908
+          153.41129572574908,
+          234.80194069789007
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -38578,6 +38670,7 @@ window.BENCHMARK_DATA = {
           728,
           728,
           728,
+          808,
           808,
           808,
           808,
@@ -39147,7 +39240,8 @@ window.BENCHMARK_DATA = {
           204.99804748807634,
           176.71916461785634,
           182.54728295252875,
-          194.73875083242143
+          194.73875083242143,
+          329.2620918750763
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -39521,6 +39615,7 @@ window.BENCHMARK_DATA = {
           1424,
           1424,
           1424,
+          1088,
           1088,
           1088,
           1088,
@@ -42091,6 +42186,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
         "message": "perf: create the initialization lock of a property setup on first use (#1285)"
+      },
+      {
+        "sha": "06de17f3c0be61485c36b15e1b1e7152005c3107",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:32:03 2026 \u002B0100",
+        "message": "perf: model a mocked type once per compilation (#1286)"
       }
     ],
     "labels": [
@@ -42510,7 +42611,8 @@ window.BENCHMARK_DATA = {
       "5e3444fe",
       "67952d86",
       "e7a7ca6b",
-      "7aa48e27"
+      "7aa48e27",
+      "06de17f3"
     ],
     "datasets": [
       {
@@ -42933,7 +43035,8 @@ window.BENCHMARK_DATA = {
           287.19109531811307,
           278.372542824064,
           252.27464068730671,
-          286.7166472434998
+          286.7166472434998,
+          431.3920855181558
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -43262,6 +43365,7 @@ window.BENCHMARK_DATA = {
           1096,
           1096,
           1096,
+          1104,
           1104,
           1104,
           1104,
@@ -43792,7 +43896,8 @@ window.BENCHMARK_DATA = {
           5052.933000292097,
           4199.825320107596,
           4000.8108193533762,
-          4906.453231811523
+          4906.453231811523,
+          6353.505031585693
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -44153,6 +44258,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10824,
+          10536,
           10536,
           10536,
           10536,
@@ -44651,7 +44757,8 @@ window.BENCHMARK_DATA = {
           6639.311434936523,
           4988.910701751709,
           4970.668239339193,
-          6296.809456961496
+          6296.809456961496,
+          8364.560898917061
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -45076,6 +45183,7 @@ window.BENCHMARK_DATA = {
           12840,
           12840,
           12841,
+          12840,
           12840,
           12840,
           12840,
@@ -45510,7 +45618,8 @@ window.BENCHMARK_DATA = {
           6410.941320800781,
           5184.4699213663735,
           4992.900173187256,
-          5704.785540654109
+          5704.785540654109,
+          7562.5692383902415
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -45938,7 +46047,8 @@ window.BENCHMARK_DATA = {
           15754,
           15754,
           15754,
-          15754
+          15754,
+          15748
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -46369,7 +46479,8 @@ window.BENCHMARK_DATA = {
           317.4207489149911,
           305.5387846946716,
           283.73217087525586,
-          306.5256335054125
+          306.5256335054125,
+          444.7859093592717
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -46659,6 +46770,7 @@ window.BENCHMARK_DATA = {
           1088,
           1088,
           1088,
+          1168,
           1168,
           1168,
           1168,
@@ -47228,7 +47340,8 @@ window.BENCHMARK_DATA = {
           929.5643511454265,
           899.4347643171038,
           876.6443515777588,
-          884.6406239191691
+          884.6406239191691,
+          1392.0701836177282
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -47602,6 +47715,7 @@ window.BENCHMARK_DATA = {
           3288,
           3288,
           3288,
+          2952,
           2952,
           2952,
           2952,
@@ -50172,6 +50286,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
         "message": "perf: create the initialization lock of a property setup on first use (#1285)"
+      },
+      {
+        "sha": "06de17f3c0be61485c36b15e1b1e7152005c3107",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:32:03 2026 \u002B0100",
+        "message": "perf: model a mocked type once per compilation (#1286)"
       }
     ],
     "labels": [
@@ -50591,7 +50711,8 @@ window.BENCHMARK_DATA = {
       "5e3444fe",
       "67952d86",
       "e7a7ca6b",
-      "7aa48e27"
+      "7aa48e27",
+      "06de17f3"
     ],
     "datasets": [
       {
@@ -51014,7 +51135,8 @@ window.BENCHMARK_DATA = {
           250.54041358402796,
           265.9308925356184,
           275.7158178647359,
-          213.25189752578734
+          213.25189752578734,
+          273.22913811757013
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -51438,6 +51560,7 @@ window.BENCHMARK_DATA = {
           928,
           928,
           976,
+          928,
           928,
           928,
           928,
@@ -51873,7 +51996,8 @@ window.BENCHMARK_DATA = {
           7723.219228891226,
           10582.499873570034,
           11366.210876464844,
-          7986.012904575893
+          7986.012904575893,
+          7963.158412388393
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -52301,7 +52425,8 @@ window.BENCHMARK_DATA = {
           10569,
           10569,
           10569,
-          10569
+          10569,
+          10457
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -52732,7 +52857,8 @@ window.BENCHMARK_DATA = {
           5676.136567922739,
           7812.467012532552,
           8380.834318033854,
-          5763.0347615559895
+          5763.0347615559895,
+          5658.370286051432
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -53106,6 +53232,7 @@ window.BENCHMARK_DATA = {
           11664,
           11664,
           11664,
+          11688,
           11688,
           11688,
           11688,
@@ -53591,7 +53718,8 @@ window.BENCHMARK_DATA = {
           4811.0092204167295,
           8141.141636149088,
           8296.481729125977,
-          5854.167590005057
+          5854.167590005057,
+          5797.453206888835
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -54017,6 +54145,7 @@ window.BENCHMARK_DATA = {
           11191,
           11191,
           11191,
+          11196,
           11196,
           11196,
           11196
@@ -54450,7 +54579,8 @@ window.BENCHMARK_DATA = {
           160.2528306444486,
           161.00302486760276,
           175.53637221881323,
-          142.2584221680959
+          142.2584221680959,
+          146.6542189972741
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -54616,6 +54746,7 @@ window.BENCHMARK_DATA = {
           616,
           616,
           616,
+          672,
           672,
           672,
           672,
@@ -55309,7 +55440,8 @@ window.BENCHMARK_DATA = {
           255.2166603724162,
           260.99911220868427,
           281.4811719258626,
-          242.02417742411296
+          242.02417742411296,
+          229.6863200823466
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -55683,6 +55815,7 @@ window.BENCHMARK_DATA = {
           1464,
           1464,
           1464,
+          1096,
           1096,
           1096,
           1096,
@@ -58253,6 +58386,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
         "message": "perf: create the initialization lock of a property setup on first use (#1285)"
+      },
+      {
+        "sha": "06de17f3c0be61485c36b15e1b1e7152005c3107",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:32:03 2026 \u002B0100",
+        "message": "perf: model a mocked type once per compilation (#1286)"
       }
     ],
     "labels": [
@@ -58672,7 +58811,8 @@ window.BENCHMARK_DATA = {
       "5e3444fe",
       "67952d86",
       "e7a7ca6b",
-      "7aa48e27"
+      "7aa48e27",
+      "06de17f3"
     ],
     "datasets": [
       {
@@ -59095,7 +59235,8 @@ window.BENCHMARK_DATA = {
           606.4668003082276,
           640.3751358985901,
           666.3397994995117,
-          548.2537081582205
+          548.2537081582205,
+          564.8779366175334
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -59519,6 +59660,7 @@ window.BENCHMARK_DATA = {
           1792,
           1792,
           1840,
+          1792,
           1792,
           1792,
           1792,
@@ -59954,7 +60096,8 @@ window.BENCHMARK_DATA = {
           12857.941682942708,
           17209.788316999162,
           18042.694727579754,
-          12996.106845092774
+          12996.106845092774,
+          12907.759173583985
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -60382,7 +60525,8 @@ window.BENCHMARK_DATA = {
           18504,
           18505,
           18505,
-          18505
+          18505,
+          17385
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -60813,7 +60957,8 @@ window.BENCHMARK_DATA = {
           12841.237437947591,
           17580.130754743303,
           18220.705036417643,
-          13346.94621863732
+          13346.94621863732,
+          13283.852255014273
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -61239,6 +61384,7 @@ window.BENCHMARK_DATA = {
           21552,
           21552,
           21552,
+          21553,
           21553,
           21553,
           21553
@@ -61672,7 +61818,8 @@ window.BENCHMARK_DATA = {
           12911.603481038412,
           19250.333243233817,
           20342.115689958846,
-          13800.34097290039
+          13800.34097290039,
+          14085.820569719586
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -62098,6 +62245,7 @@ window.BENCHMARK_DATA = {
           30780,
           30780,
           30780,
+          30785,
           30785,
           30785,
           30785
@@ -62531,7 +62679,8 @@ window.BENCHMARK_DATA = {
           355.14888947350636,
           322.95533507665,
           337.80270484288536,
-          265.2336537996928
+          265.2336537996928,
+          264.1951702435811
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -62697,6 +62846,7 @@ window.BENCHMARK_DATA = {
           904,
           904,
           904,
+          960,
           960,
           960,
           960,
@@ -63390,7 +63540,8 @@ window.BENCHMARK_DATA = {
           1210.6524879455567,
           1332.1154354095459,
           1359.4967880249023,
-          1113.1711339216965
+          1113.1711339216965,
+          1100.828736965473
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -63764,6 +63915,7 @@ window.BENCHMARK_DATA = {
           3600,
           3600,
           3600,
+          3280,
           3280,
           3280,
           3280,
@@ -66334,6 +66486,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
         "message": "perf: create the initialization lock of a property setup on first use (#1285)"
+      },
+      {
+        "sha": "06de17f3c0be61485c36b15e1b1e7152005c3107",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:32:03 2026 \u002B0100",
+        "message": "perf: model a mocked type once per compilation (#1286)"
       }
     ],
     "labels": [
@@ -66753,7 +66911,8 @@ window.BENCHMARK_DATA = {
       "5e3444fe",
       "67952d86",
       "e7a7ca6b",
-      "7aa48e27"
+      "7aa48e27",
+      "06de17f3"
     ],
     "datasets": [
       {
@@ -67176,7 +67335,8 @@ window.BENCHMARK_DATA = {
           17.34216988299574,
           11.750138778487841,
           14.650418847799301,
-          11.185939238468807
+          11.185939238468807,
+          10.039473098057966
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -67406,6 +67566,7 @@ window.BENCHMARK_DATA = {
           160,
           160,
           160,
+          136,
           136,
           136,
           136,
@@ -68035,7 +68196,8 @@ window.BENCHMARK_DATA = {
           94.4134007692337,
           70.6716166138649,
           83.584428693567,
-          63.47923826254331
+          63.47923826254331,
+          62.617418162027995
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -68201,6 +68363,7 @@ window.BENCHMARK_DATA = {
           576,
           576,
           576,
+          504,
           504,
           504,
           504,
@@ -68894,7 +69057,8 @@ window.BENCHMARK_DATA = {
           27.265844023227693,
           18.61119823853175,
           23.57616545458635,
-          19.367163433631262
+          19.367163433631262,
+          17.653985785586492
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -69028,6 +69192,7 @@ window.BENCHMARK_DATA = {
           200,
           200,
           200,
+          216,
           216,
           216,
           216,
@@ -69753,7 +69918,8 @@ window.BENCHMARK_DATA = {
           881.8578206380208,
           848.2574204036167,
           1079.6601687211257,
-          856.794785295214
+          856.794785295214,
+          788.0564912160238
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -69914,6 +70080,7 @@ window.BENCHMARK_DATA = {
           2096,
           2096,
           2096,
+          2088,
           2088,
           2088,
           2088,
@@ -70612,7 +70779,8 @@ window.BENCHMARK_DATA = {
           1223.5958114624023,
           1145.805591837565,
           1621.3707630974907,
-          1193.1658208847045
+          1193.1658208847045,
+          1068.9359227498373
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -70773,6 +70941,7 @@ window.BENCHMARK_DATA = {
           5048,
           5048,
           5048,
+          5032,
           5032,
           5032,
           5032,
@@ -71471,7 +71640,8 @@ window.BENCHMARK_DATA = {
           1042.6055004119874,
           972.9115235646566,
           1341.2525792439778,
-          901.3548590796335
+          901.3548590796335,
+          947.1138618469238
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -71897,6 +72067,7 @@ window.BENCHMARK_DATA = {
           2764,
           2764,
           2751,
+          2755,
           2755,
           2755,
           2755
@@ -73317,6 +73488,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
         "message": "perf: create the initialization lock of a property setup on first use (#1285)"
+      },
+      {
+        "sha": "06de17f3c0be61485c36b15e1b1e7152005c3107",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:32:03 2026 \u002B0100",
+        "message": "perf: model a mocked type once per compilation (#1286)"
       }
     ],
     "labels": [
@@ -73553,7 +73730,8 @@ window.BENCHMARK_DATA = {
       "5e3444fe",
       "67952d86",
       "e7a7ca6b",
-      "7aa48e27"
+      "7aa48e27",
+      "06de17f3"
     ],
     "datasets": [
       {
@@ -73793,7 +73971,8 @@ window.BENCHMARK_DATA = {
           1893.9932215372721,
           2267.866260019938,
           1629.490503692627,
-          1689.6989359174456
+          1689.6989359174456,
+          2531.6998636881513
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -73939,6 +74118,7 @@ window.BENCHMARK_DATA = {
           5264,
           5264,
           5264,
+          5296,
           5296,
           5296,
           5296,
@@ -74286,7 +74466,8 @@ window.BENCHMARK_DATA = {
           2076.929458618164,
           2398.4738164629257,
           1951.208578236898,
-          1915.5322525024415
+          1915.5322525024415,
+          2469.7417727152506
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -74531,7 +74712,8 @@ window.BENCHMARK_DATA = {
           7385,
           7384,
           7384,
-          7384
+          7384,
+          7385
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -74779,7 +74961,8 @@ window.BENCHMARK_DATA = {
           3440.2023582458496,
           4216.127307637533,
           3365.1498222351074,
-          3210.659176127116
+          3210.659176127116,
+          4364.327674865723
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -74970,6 +75153,7 @@ window.BENCHMARK_DATA = {
           10920,
           10920,
           10920,
+          9864,
           9864,
           9864,
           9864,
@@ -75272,7 +75456,8 @@ window.BENCHMARK_DATA = {
           734882.0940504808,
           918338.5178786058,
           623802.050390625,
-          682964.1938802083
+          682964.1938802083,
+          1068732.1188802083
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -75517,7 +75702,8 @@ window.BENCHMARK_DATA = {
           92317,
           92195,
           92716,
-          92417
+          92417,
+          92477
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -75765,7 +75951,8 @@ window.BENCHMARK_DATA = {
           262683.2129882813,
           290921.91487630206,
           237041.59270833334,
-          231214.71955217634
+          231214.71955217634,
+          305845.859375
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -76010,7 +76197,8 @@ window.BENCHMARK_DATA = {
           54382,
           54373,
           54971,
-          54356
+          54356,
+          54382
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -76258,7 +76446,8 @@ window.BENCHMARK_DATA = {
           297872.9394880022,
           340749.21901041665,
           273702.9182128906,
-          273598.4198091947
+          273598.4198091947,
+          346722.2465169271
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -76503,7 +76692,8 @@ window.BENCHMARK_DATA = {
           65398,
           65480,
           65508,
-          65389
+          65389,
+          65631
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -77807,6 +77997,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
         "message": "perf: create the initialization lock of a property setup on first use (#1285)"
+      },
+      {
+        "sha": "06de17f3c0be61485c36b15e1b1e7152005c3107",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:32:03 2026 \u002B0100",
+        "message": "perf: model a mocked type once per compilation (#1286)"
       }
     ],
     "labels": [
@@ -78024,7 +78220,8 @@ window.BENCHMARK_DATA = {
       "5e3444fe",
       "67952d86",
       "e7a7ca6b",
-      "7aa48e27"
+      "7aa48e27",
+      "06de17f3"
     ],
     "datasets": [
       {
@@ -78245,7 +78442,8 @@ window.BENCHMARK_DATA = {
           21171.05009765625,
           17848.88241694524,
           17044.512361798967,
-          19954.728452410018
+          19954.728452410018,
+          28825.143768310547
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -78372,6 +78570,7 @@ window.BENCHMARK_DATA = {
           56536,
           56536,
           56536,
+          56544,
           56544,
           56544,
           56544,
@@ -78700,7 +78899,8 @@ window.BENCHMARK_DATA = {
           18302.775970458984,
           14972.676319376627,
           14194.793517049153,
-          18134.802055358887
+          18134.802055358887,
+          23992.475207519532
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -78788,6 +78988,7 @@ window.BENCHMARK_DATA = {
           40688,
           40688,
           40688,
+          40768,
           40768,
           40768,
           40768,
@@ -79155,7 +79356,8 @@ window.BENCHMARK_DATA = {
           66471.71639811198,
           67925.7704264323,
           65321.2766019381,
-          65223.12887573242
+          65223.12887573242,
+          105419.71080525716
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -79381,7 +79583,8 @@ window.BENCHMARK_DATA = {
           158241,
           158240,
           158241,
-          158240
+          158240,
+          158241
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -79610,7 +79813,8 @@ window.BENCHMARK_DATA = {
           152957.5274576823,
           127080.02426757812,
           117295.3635172526,
-          146449.40309244793
+          146449.40309244793,
+          200240.00270298548
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -79836,7 +80040,8 @@ window.BENCHMARK_DATA = {
           423564,
           423564,
           423563,
-          423564
+          423564,
+          423539
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -80065,7 +80270,8 @@ window.BENCHMARK_DATA = {
           208994.52001953125,
           155918.36724853516,
           135329.598042806,
-          219801.18740234376
+          219801.18740234376,
+          250537.68481445312
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -80291,7 +80497,8 @@ window.BENCHMARK_DATA = {
           378535,
           378535,
           378536,
-          378535
+          378535,
+          378516
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -80520,7 +80727,8 @@ window.BENCHMARK_DATA = {
           294020.8068359375,
           254567.8543875558,
           235685.69217623197,
-          294846.60801478795
+          294846.60801478795,
+          392794.0463491586
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -80746,7 +80954,8 @@ window.BENCHMARK_DATA = {
           943722,
           943722,
           943741,
-          943722
+          943722,
+          943883
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -82050,6 +82259,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
         "message": "perf: create the initialization lock of a property setup on first use (#1285)"
+      },
+      {
+        "sha": "06de17f3c0be61485c36b15e1b1e7152005c3107",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:32:03 2026 \u002B0100",
+        "message": "perf: model a mocked type once per compilation (#1286)"
       }
     ],
     "labels": [
@@ -82267,7 +82482,8 @@ window.BENCHMARK_DATA = {
       "5e3444fe",
       "67952d86",
       "e7a7ca6b",
-      "7aa48e27"
+      "7aa48e27",
+      "06de17f3"
     ],
     "datasets": [
       {
@@ -82488,7 +82704,8 @@ window.BENCHMARK_DATA = {
           41690.4007039388,
           42200.89929635184,
           45176.425113932295,
-          36405.32779541016
+          36405.32779541016,
+          37095.96517944336
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -82710,6 +82927,7 @@ window.BENCHMARK_DATA = {
           96832,
           96832,
           96880,
+          96832,
           96832,
           96832,
           96832,
@@ -82943,7 +83161,8 @@ window.BENCHMARK_DATA = {
           22167.367639160155,
           16301.998173304966,
           17546.737068684895,
-          13456.380081176758
+          13456.380081176758,
+          13703.582593645368
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -83167,6 +83386,7 @@ window.BENCHMARK_DATA = {
           32640,
           32640,
           32640,
+          32641,
           32641,
           32641,
           32641
@@ -83398,7 +83618,8 @@ window.BENCHMARK_DATA = {
           103084.88479817708,
           105445.19527180989,
           110615.0972249349,
-          81175.68377278646
+          81175.68377278646,
+          82021.39118840144
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -83612,6 +83833,7 @@ window.BENCHMARK_DATA = {
           190017,
           190017,
           190016,
+          190017,
           190017,
           190017,
           190017,
@@ -83853,7 +84075,8 @@ window.BENCHMARK_DATA = {
           502223.5436197917,
           706711.6529017857,
           690173.069921875,
-          551090.8090494792
+          551090.8090494792,
+          495714.49260602676
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -84079,7 +84302,8 @@ window.BENCHMARK_DATA = {
           836452,
           836541,
           836541,
-          836540
+          836540,
+          724507
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -84308,7 +84532,8 @@ window.BENCHMARK_DATA = {
           765082.8375418527,
           1083376.7348307292,
           1063221.1345052083,
-          837169.721875
+          837169.721875,
+          829774.0122821515
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -84534,7 +84759,8 @@ window.BENCHMARK_DATA = {
           1139644,
           1139728,
           1139728,
-          1139726
+          1139726,
+          1139725
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -84763,7 +84989,8 @@ window.BENCHMARK_DATA = {
           861000.5238560268,
           1343271.372265625,
           1374425.4638020834,
-          1033219.3971354166
+          1033219.3971354166,
+          1005111.6772135417
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -84989,7 +85216,8 @@ window.BENCHMARK_DATA = {
           2194285,
           2194291,
           2194290,
-          2194291
+          2194291,
+          2194290
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -86293,6 +86521,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
         "message": "perf: create the initialization lock of a property setup on first use (#1285)"
+      },
+      {
+        "sha": "06de17f3c0be61485c36b15e1b1e7152005c3107",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:32:03 2026 \u002B0100",
+        "message": "perf: model a mocked type once per compilation (#1286)"
       }
     ],
     "labels": [
@@ -86510,7 +86744,8 @@ window.BENCHMARK_DATA = {
       "5e3444fe",
       "67952d86",
       "e7a7ca6b",
-      "7aa48e27"
+      "7aa48e27",
+      "06de17f3"
     ],
     "datasets": [
       {
@@ -86731,7 +86966,8 @@ window.BENCHMARK_DATA = {
           503010.3486002604,
           85899.65925011269,
           80781.03417029747,
-          68272.71404559795
+          68272.71404559795,
+          78703.55754394531
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -86955,6 +87191,7 @@ window.BENCHMARK_DATA = {
           105745,
           105745,
           105749,
+          105745,
           105745,
           105745,
           105745
@@ -87186,7 +87423,8 @@ window.BENCHMARK_DATA = {
           231489.821812221,
           56428.585123697914,
           51838.390337262834,
-          46857.176049804686
+          46857.176049804686,
+          50850.03223964146
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -87410,6 +87648,7 @@ window.BENCHMARK_DATA = {
           121101,
           121101,
           121102,
+          121101,
           121101,
           121101,
           121101
@@ -87641,7 +87880,8 @@ window.BENCHMARK_DATA = {
           5292705.08359375,
           1474679.897265625,
           1405972.2509114584,
-          1140795.6167689732
+          1140795.6167689732,
+          1413838.4461495536
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -87867,6 +88107,7 @@ window.BENCHMARK_DATA = {
           1048376,
           1048405,
           1048406,
+          1048326,
           1048326
         ],
         "borderColor": "#A052B0",
@@ -88096,7 +88337,8 @@ window.BENCHMARK_DATA = {
           6981336.529166667,
           1907858.705078125,
           1949502.220982143,
-          1457706.849609375
+          1457706.849609375,
+          1824272.1435546875
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -88322,7 +88564,8 @@ window.BENCHMARK_DATA = {
           1515920,
           1515907,
           1515927,
-          1515916
+          1515916,
+          1515860
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -88551,7 +88794,8 @@ window.BENCHMARK_DATA = {
           5993931.704427083,
           1649200.7511160714,
           1783072.3817708334,
-          1260125.4329427083
+          1260125.4329427083,
+          1649130.7751302083
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -88777,7 +89021,8 @@ window.BENCHMARK_DATA = {
           2221416,
           2221424,
           2221384,
-          2221424
+          2221424,
+          2221384
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -89004,7 +89249,8 @@ window.BENCHMARK_DATA = {
           851563.9564732143,
           180045.8814453125,
           195662.63551432293,
-          141126.84318659856
+          141126.84318659856,
+          178586.2931315104
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -89226,6 +89472,7 @@ window.BENCHMARK_DATA = {
           265345,
           265345,
           265349,
+          265345,
           265345,
           265345,
           265345
@@ -90484,6 +90731,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
         "message": "perf: create the initialization lock of a property setup on first use (#1285)"
+      },
+      {
+        "sha": "06de17f3c0be61485c36b15e1b1e7152005c3107",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:32:03 2026 \u002B0100",
+        "message": "perf: model a mocked type once per compilation (#1286)"
       }
     ],
     "labels": [
@@ -90693,7 +90946,8 @@ window.BENCHMARK_DATA = {
       "5e3444fe",
       "67952d86",
       "e7a7ca6b",
-      "7aa48e27"
+      "7aa48e27",
+      "06de17f3"
     ],
     "datasets": [
       {
@@ -90906,7 +91160,8 @@ window.BENCHMARK_DATA = {
           598.2267436981201,
           540.762451171875,
           347.83245560328163,
-          280.6355622609456
+          280.6355622609456,
+          521.381196085612
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -91025,6 +91280,7 @@ window.BENCHMARK_DATA = {
           1544,
           1544,
           1560,
+          1568,
           1568,
           1568,
           1568,
@@ -91345,7 +91601,8 @@ window.BENCHMARK_DATA = {
           229.74360003471375,
           287.94886902400424,
           222.33723534856523,
-          184.67053848902384
+          184.67053848902384,
+          286.45796518325807
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -91357,6 +91614,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1088,
           1088,
           1088,
           1088,
@@ -91784,7 +92042,8 @@ window.BENCHMARK_DATA = {
           314.095587126414,
           378.25512182712555,
           303.1158704076494,
-          253.6742808818817
+          253.6742808818817,
+          392.72373183568317
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -91948,6 +92207,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1392,
           1392,
           1392,
           1392,
@@ -92223,7 +92483,8 @@ window.BENCHMARK_DATA = {
           37943.43697916667,
           72262.25055803571,
           36322.59393717448,
-          15086.291078839984
+          15086.291078839984,
+          73157.6474609375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -92441,7 +92702,8 @@ window.BENCHMARK_DATA = {
           10109,
           10030,
           10029,
-          10032
+          10032,
+          10030
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -92662,7 +92924,8 @@ window.BENCHMARK_DATA = {
           5808.865724182129,
           7578.66400037493,
           5608.998184204102,
-          3829.502581787109
+          3829.502581787109,
+          7542.981852722168
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -92869,6 +93132,7 @@ window.BENCHMARK_DATA = {
           10248,
           10248,
           10416,
+          10248,
           10248,
           10248,
           10248,
@@ -93101,7 +93365,8 @@ window.BENCHMARK_DATA = {
           5732.6274408612935,
           7627.255560302734,
           5120.461387125651,
-          3790.022953796387
+          3790.022953796387,
+          7851.587916782924
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -93319,7 +93584,8 @@ window.BENCHMARK_DATA = {
           11854,
           11854,
           11854,
-          11853
+          11853,
+          11854
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -94575,6 +94841,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
         "message": "perf: create the initialization lock of a property setup on first use (#1285)"
+      },
+      {
+        "sha": "06de17f3c0be61485c36b15e1b1e7152005c3107",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:32:03 2026 \u002B0100",
+        "message": "perf: model a mocked type once per compilation (#1286)"
       }
     ],
     "labels": [
@@ -94784,7 +95056,8 @@ window.BENCHMARK_DATA = {
       "5e3444fe",
       "67952d86",
       "e7a7ca6b",
-      "7aa48e27"
+      "7aa48e27",
+      "06de17f3"
     ],
     "datasets": [
       {
@@ -94997,7 +95270,8 @@ window.BENCHMARK_DATA = {
           1361.3591677801949,
           1650.9702281951904,
           1246.0220537821451,
-          1070.117530186971
+          1070.117530186971,
+          1623.0609807332357
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -95116,6 +95390,7 @@ window.BENCHMARK_DATA = {
           4016,
           4016,
           4032,
+          4040,
           4040,
           4040,
           4040,
@@ -95436,7 +95711,8 @@ window.BENCHMARK_DATA = {
           912.3068000929696,
           1039.1121892293295,
           823.449584643046,
-          639.6785925351656
+          639.6785925351656,
+          1013.6680745442708
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -95448,6 +95724,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2960,
           2960,
           2960,
           2960,
@@ -95875,7 +96152,8 @@ window.BENCHMARK_DATA = {
           2691.2423464457192,
           3252.49990436009,
           2486.053066253662,
-          2117.212365286691
+          2117.212365286691,
+          3312.964371999105
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -96039,6 +96317,7 @@ window.BENCHMARK_DATA = {
           8600,
           8600,
           8600,
+          8328,
           8328,
           8328,
           8328,
@@ -96314,7 +96593,8 @@ window.BENCHMARK_DATA = {
           50253.615888323104,
           87605.36955915179,
           47575.87495640346,
-          22712.536134847007
+          22712.536134847007,
+          88590.48379720052
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -96530,6 +96810,7 @@ window.BENCHMARK_DATA = {
           25220,
           25114,
           25194,
+          25114,
           25114,
           25114,
           25114
@@ -96753,7 +97034,8 @@ window.BENCHMARK_DATA = {
           17479.751227242607,
           22818.653879801434,
           17963.67941538493,
-          13464.030416635367
+          13464.030416635367,
+          23160.16958618164
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -96971,6 +97253,7 @@ window.BENCHMARK_DATA = {
           23481,
           23481,
           25497,
+          23481,
           23481
         ],
         "borderColor": "#5E2750",
@@ -97192,7 +97475,8 @@ window.BENCHMARK_DATA = {
           21704.53143310547,
           27097.483910696847,
           20088.843271891277,
-          17596.68107386998
+          17596.68107386998,
+          29399.24833170573
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -97406,6 +97690,7 @@ window.BENCHMARK_DATA = {
           55216,
           55213,
           55213,
+          55216,
           55216,
           55216,
           55216,
@@ -98666,6 +98951,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
         "message": "perf: create the initialization lock of a property setup on first use (#1285)"
+      },
+      {
+        "sha": "06de17f3c0be61485c36b15e1b1e7152005c3107",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:32:03 2026 \u002B0100",
+        "message": "perf: model a mocked type once per compilation (#1286)"
       }
     ],
     "labels": [
@@ -98875,7 +99166,8 @@ window.BENCHMARK_DATA = {
       "5e3444fe",
       "67952d86",
       "e7a7ca6b",
-      "7aa48e27"
+      "7aa48e27",
+      "06de17f3"
     ],
     "datasets": [
       {
@@ -99088,7 +99380,8 @@ window.BENCHMARK_DATA = {
           98118.54543832633,
           126134.37193080357,
           97568.51051432292,
-          92791.63239746094
+          92791.63239746094,
+          128218.85115559895
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -99287,6 +99580,7 @@ window.BENCHMARK_DATA = {
           273320,
           273321,
           273320,
+          273321,
           273321,
           273321,
           273321,
@@ -99527,7 +99821,8 @@ window.BENCHMARK_DATA = {
           73743.4301188151,
           82323.20754568918,
           67946.5300048828,
-          56173.57100736178
+          56173.57100736178,
+          85125.04235839844
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -99741,6 +100036,7 @@ window.BENCHMARK_DATA = {
           208882,
           208881,
           208881,
+          208883,
           208883,
           208883,
           208883,
@@ -99966,7 +100262,8 @@ window.BENCHMARK_DATA = {
           242962.75288085936,
           308878.4158121745,
           231093.59453473773,
-          200939.7543422154
+          200939.7543422154,
+          315013.88619791664
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -100184,7 +100481,8 @@ window.BENCHMARK_DATA = {
           637529,
           637530,
           637529,
-          637529
+          637529,
+          637530
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -100405,7 +100703,8 @@ window.BENCHMARK_DATA = {
           1175486.7542067308,
           1493269.1451822917,
           1146311.1940755208,
-          806477.8592447917
+          806477.8592447917,
+          1515617.2740384615
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -100623,7 +100922,8 @@ window.BENCHMARK_DATA = {
           1692758,
           1692680,
           1692680,
-          1692674
+          1692674,
+          1692677
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -100844,7 +101144,8 @@ window.BENCHMARK_DATA = {
           1245846.6828125,
           1685879.1495535714,
           1385687.4008463542,
-          906287.7469308035
+          906287.7469308035,
+          1707403.196484375
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -101062,7 +101363,8 @@ window.BENCHMARK_DATA = {
           1468915,
           1468916,
           1692725,
-          1468908
+          1468908,
+          1468916
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -101283,7 +101585,8 @@ window.BENCHMARK_DATA = {
           2356037.445442708,
           2871442.927734375,
           2167432.848046875,
-          1585845.6838541667
+          1585845.6838541667,
+          3142043.5513020833
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -101501,7 +101804,8 @@ window.BENCHMARK_DATA = {
           4803387,
           4803387,
           4803387,
-          4803371
+          4803371,
+          4803387
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -102553,6 +102857,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
         "message": "perf: create the initialization lock of a property setup on first use (#1285)"
+      },
+      {
+        "sha": "06de17f3c0be61485c36b15e1b1e7152005c3107",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:32:03 2026 \u002B0100",
+        "message": "perf: model a mocked type once per compilation (#1286)"
       }
     ],
     "labels": [
@@ -102728,7 +103038,8 @@ window.BENCHMARK_DATA = {
       "5e3444fe",
       "67952d86",
       "e7a7ca6b",
-      "7aa48e27"
+      "7aa48e27",
+      "06de17f3"
     ],
     "datasets": [
       {
@@ -102907,7 +103218,8 @@ window.BENCHMARK_DATA = {
           601.5946603775025,
           266.72752019337247,
           213.94667072296141,
-          364.5599000453949
+          364.5599000453949,
+          262.714227326711
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -102992,6 +103304,7 @@ window.BENCHMARK_DATA = {
           1024,
           1024,
           1024,
+          1032,
           1032,
           1032,
           1032,
@@ -103278,7 +103591,8 @@ window.BENCHMARK_DATA = {
           461.5637251649584,
           393.0885516166687,
           303.48094771703086,
-          451.14591315587364
+          451.14591315587364,
+          347.9565013249715
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -103290,6 +103604,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1616,
           1616,
           1616,
           1616,
@@ -103649,7 +103964,8 @@ window.BENCHMARK_DATA = {
           642.2192021687825,
           504.4601065953573,
           426.3117313067118,
-          657.2700916699001
+          657.2700916699001,
+          479.82170988718667
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -103779,6 +104095,7 @@ window.BENCHMARK_DATA = {
           2632,
           2632,
           2632,
+          1896,
           1896,
           1896,
           1896,
@@ -104020,7 +104337,8 @@ window.BENCHMARK_DATA = {
           134346.11695963543,
           105945.90061848958,
           51561.35452473958,
-          209543.14952674278
+          209543.14952674278,
+          60057.002189127605
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -104204,7 +104522,8 @@ window.BENCHMARK_DATA = {
           23302,
           23313,
           23318,
-          23302
+          23302,
+          23306
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -104391,7 +104710,8 @@ window.BENCHMARK_DATA = {
           14707.672225952148,
           11483.687189737955,
           8989.118743896484,
-          16405.064915248327
+          16405.064915248327,
+          10280.092695871988
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -104575,7 +104895,8 @@ window.BENCHMARK_DATA = {
           19742,
           19741,
           19553,
-          19554
+          19554,
+          19850
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -104762,7 +105083,8 @@ window.BENCHMARK_DATA = {
           10279.962202962239,
           8505.855846150716,
           6147.767924245199,
-          11905.955153401692
+          11905.955153401692,
+          6588.149052429199
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -104946,7 +105268,8 @@ window.BENCHMARK_DATA = {
           14332,
           14332,
           14332,
-          14557
+          14557,
+          14325
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -105998,6 +106321,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
         "message": "perf: create the initialization lock of a property setup on first use (#1285)"
+      },
+      {
+        "sha": "06de17f3c0be61485c36b15e1b1e7152005c3107",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:32:03 2026 \u002B0100",
+        "message": "perf: model a mocked type once per compilation (#1286)"
       }
     ],
     "labels": [
@@ -106173,7 +106502,8 @@ window.BENCHMARK_DATA = {
       "5e3444fe",
       "67952d86",
       "e7a7ca6b",
-      "7aa48e27"
+      "7aa48e27",
+      "06de17f3"
     ],
     "datasets": [
       {
@@ -106352,7 +106682,8 @@ window.BENCHMARK_DATA = {
           1605.065600713094,
           1251.346996988569,
           990.0391301472981,
-          1605.2789677937826
+          1605.2789677937826,
+          1202.6676971435547
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -106437,6 +106768,7 @@ window.BENCHMARK_DATA = {
           3040,
           3040,
           3040,
+          3048,
           3048,
           3048,
           3048,
@@ -106723,7 +107055,8 @@ window.BENCHMARK_DATA = {
           1476.971880399264,
           1257.7752760569253,
           959.9497682026455,
-          1467.8113133748373
+          1467.8113133748373,
+          1197.9393692016602
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -106735,6 +107068,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          3488,
           3488,
           3488,
           3488,
@@ -107094,7 +107428,8 @@ window.BENCHMARK_DATA = {
           4533.363332621257,
           3736.2087682088218,
           2977.283901723226,
-          4495.372175089518
+          4495.372175089518,
+          3146.931204732259
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -107224,6 +107559,7 @@ window.BENCHMARK_DATA = {
           9440,
           9440,
           9440,
+          8528,
           8528,
           8528,
           8528,
@@ -107465,7 +107801,8 @@ window.BENCHMARK_DATA = {
           172659.65712890626,
           135798.38170572917,
           69740.71819661459,
-          251921.30196940104
+          251921.30196940104,
+          88699.88116048177
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -107649,7 +107986,8 @@ window.BENCHMARK_DATA = {
           41153,
           41152,
           41152,
-          41155
+          41155,
+          41139
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -107836,7 +108174,8 @@ window.BENCHMARK_DATA = {
           26713.981725056965,
           21753.718831380207,
           14978.753563435872,
-          29530.221028645832
+          29530.221028645832,
+          18672.96694946289
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -108020,7 +108359,8 @@ window.BENCHMARK_DATA = {
           31330,
           32329,
           30101,
-          30118
+          30118,
+          31432
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -108207,7 +108547,8 @@ window.BENCHMARK_DATA = {
           41864.43327448918,
           33251.05899282602,
           25221.99869995117,
-          44440.479357038224
+          44440.479357038224,
+          26853.06244913737
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -108391,7 +108732,8 @@ window.BENCHMARK_DATA = {
           60496,
           60496,
           60496,
-          60719
+          60719,
+          60493
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -109443,6 +109785,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
         "message": "perf: create the initialization lock of a property setup on first use (#1285)"
+      },
+      {
+        "sha": "06de17f3c0be61485c36b15e1b1e7152005c3107",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:32:03 2026 \u002B0100",
+        "message": "perf: model a mocked type once per compilation (#1286)"
       }
     ],
     "labels": [
@@ -109618,7 +109966,8 @@ window.BENCHMARK_DATA = {
       "5e3444fe",
       "67952d86",
       "e7a7ca6b",
-      "7aa48e27"
+      "7aa48e27",
+      "06de17f3"
     ],
     "datasets": [
       {
@@ -109797,7 +110146,8 @@ window.BENCHMARK_DATA = {
           138912.1314493815,
           108441.0769391741,
           90096.24265834263,
-          139330.34068080358
+          139330.34068080358,
+          107367.6965657552
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -109975,6 +110325,7 @@ window.BENCHMARK_DATA = {
           224809,
           224809,
           224808,
+          224809,
           224809,
           224809,
           224809,
@@ -110168,7 +110519,8 @@ window.BENCHMARK_DATA = {
           114353.73097446987,
           98193.43212890625,
           79954.70445905413,
-          114545.33494466146
+          114545.33494466146,
+          94474.89698893229
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -110349,6 +110701,7 @@ window.BENCHMARK_DATA = {
           209409,
           209409,
           209408,
+          209409,
           209409,
           209409,
           209409,
@@ -110539,7 +110892,8 @@ window.BENCHMARK_DATA = {
           395906.55060221354,
           319810.4541015625,
           253359.95849609375,
-          392893.94123186386
+          392893.94123186386,
+          282747.732421875
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -110720,6 +111074,7 @@ window.BENCHMARK_DATA = {
           569234,
           569234,
           569233,
+          569234,
           569234,
           569234,
           569234,
@@ -110910,7 +111265,8 @@ window.BENCHMARK_DATA = {
           3931274.1575520835,
           3204245.376953125,
           2347234.755729167,
-          4479458.46484375
+          4479458.46484375,
+          2410362.5864583333
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -111094,7 +111450,8 @@ window.BENCHMARK_DATA = {
           1936429,
           1936394,
           1936396,
-          1936429
+          1936429,
+          1936120
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -111281,7 +111638,8 @@ window.BENCHMARK_DATA = {
           1303744.452373798,
           1096704.0575520834,
           714181.3483072916,
-          1196101.8549107143
+          1196101.8549107143,
+          839190.0126953125
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -111465,7 +111823,8 @@ window.BENCHMARK_DATA = {
           1231501,
           1343691,
           1119052,
-          1119169
+          1119169,
+          1229364
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -111652,7 +112011,8 @@ window.BENCHMARK_DATA = {
           4228828.778459822,
           3268433.4578683036,
           2668547.7313058036,
-          4069742.744010417
+          4069742.744010417,
+          2705793.0794270835
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -111836,7 +112196,8 @@ window.BENCHMARK_DATA = {
           5051944,
           5052209,
           5051808,
-          5052111
+          5052111,
+          5051646
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -112888,6 +113249,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 10 11:57:59 2026 \u002B0100",
         "message": "perf: create the initialization lock of a property setup on first use (#1285)"
+      },
+      {
+        "sha": "06de17f3c0be61485c36b15e1b1e7152005c3107",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 10 13:32:03 2026 \u002B0100",
+        "message": "perf: model a mocked type once per compilation (#1286)"
       }
     ],
     "labels": [
@@ -113063,7 +113430,8 @@ window.BENCHMARK_DATA = {
       "5e3444fe",
       "67952d86",
       "e7a7ca6b",
-      "7aa48e27"
+      "7aa48e27",
+      "06de17f3"
     ],
     "datasets": [
       {
@@ -113242,7 +113610,8 @@ window.BENCHMARK_DATA = {
           3085.3103807889497,
           4185.596065227802,
           3810.236293029785,
-          1993.6566825866698
+          1993.6566825866698,
+          1920.5035002572197
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -113327,6 +113696,7 @@ window.BENCHMARK_DATA = {
           2288,
           2288,
           2288,
+          2296,
           2296,
           2296,
           2296,
@@ -113613,7 +113983,8 @@ window.BENCHMARK_DATA = {
           2672.661088816325,
           3369.9504587990896,
           3184.5689332144602,
-          1826.4782876968384
+          1826.4782876968384,
+          1779.9603242874146
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -113625,6 +113996,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2288,
           2288,
           2288,
           2288,
@@ -113984,7 +114356,8 @@ window.BENCHMARK_DATA = {
           2993.0448049817765,
           3869.072620646159,
           3699.164044243949,
-          2032.8714556012835
+          2032.8714556012835,
+          2012.5890508379255
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -114114,6 +114487,7 @@ window.BENCHMARK_DATA = {
           2912,
           2912,
           2912,
+          2640,
           2640,
           2640,
           2640,
@@ -114355,7 +114729,8 @@ window.BENCHMARK_DATA = {
           10999.589566911969,
           13404.005973229041,
           13129.340440877279,
-          7344.001352945964
+          7344.001352945964,
+          7264.794952392578
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -114500,6 +114875,7 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11049,
+          11048,
           11048,
           11048,
           11048,
@@ -114726,7 +115102,8 @@ window.BENCHMARK_DATA = {
           9891.126760864257,
           12052.301844670223,
           11804.767689005534,
-          6670.487081255232
+          6670.487081255232,
+          6294.744470868792
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -114910,6 +115287,7 @@ window.BENCHMARK_DATA = {
           14632,
           14632,
           14632,
+          14633,
           14633
         ],
         "borderColor": "#5E2750",
@@ -115097,7 +115475,8 @@ window.BENCHMARK_DATA = {
           10197.912628173828,
           12388.500368390765,
           12286.537199910481,
-          6925.088728332519
+          6925.088728332519,
+          7022.338956197103
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -115281,6 +115660,7 @@ window.BENCHMARK_DATA = {
           14614,
           14614,
           14614,
+          14620,
           14620
         ],
         "borderColor": "#4A6FA5",
