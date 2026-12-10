@@ -217,7 +217,6 @@ public class PropertySetup<T> : PropertySetup,
 {
 	private readonly MockRegistry _mockRegistry;
 	private readonly string _name;
-	private readonly MockolateLock _initializationLock = new();
 	private Callbacks<Action<int, T>>? _getterCallbacks;
 	private bool _isInitialized;
 	private bool _isUserInitialized;
@@ -237,6 +236,23 @@ public class PropertySetup<T> : PropertySetup,
 
 	/// <inheritdoc cref="PropertySetup.Name" />
 	public override string Name => _name;
+
+	/// <remarks>
+	///     Created on first use, because most property setups are never initialized concurrently or at all.
+	/// </remarks>
+	private MockolateLock InitializationLock
+	{
+		get
+		{
+			if (field is { } existing)
+			{
+				return existing;
+			}
+
+			Interlocked.CompareExchange(ref field, new MockolateLock(), comparand: null);
+			return field!;
+		}
+	}
 
 	/// <inheritdoc cref="PropertySetup.IsValueInitialized" />
 	internal override bool IsValueInitialized => Volatile.Read(ref _isInitialized);
@@ -459,7 +475,7 @@ public class PropertySetup<T> : PropertySetup,
 		// Auto-init path (used by the reader when a setup is registered but
 		// not yet user-initialized). A racing user InitializeWith(T) must still
 		// win, so we never clobber a value set through the public API.
-		lock (_initializationLock)
+		lock (InitializationLock)
 		{
 			if (_isUserInitialized || _isInitialized)
 			{
@@ -502,7 +518,7 @@ public class PropertySetup<T> : PropertySetup,
 		// User-explicit init: must win over any racing auto-init performed by a
 		// concurrent reader between `Setup.Prop` (which registers an uninitialized
 		// setup) and this call. Preserves write-once semantics for repeat user calls.
-		lock (_initializationLock)
+		lock (InitializationLock)
 		{
 			if (_isUserInitialized)
 			{
