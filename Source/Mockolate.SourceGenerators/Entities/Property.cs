@@ -121,8 +121,8 @@ internal sealed record Property
 	/// </summary>
 	internal bool HasSameSignature(Property other)
 		=> IsIndexer
-			? other.IsIndexer && Method.HaveSameIdentity(IndexerParameters ?? default, xGenericParameters: null,
-				other.IndexerParameters ?? default, yGenericParameters: null, distinguishRefKinds: false)
+			? other.IsIndexer && Method.HaveSameIdentity(IndexerParameters ?? new([]), xGenericParameters: null,
+				other.IndexerParameters ?? new([]), yGenericParameters: null, distinguishRefKinds: false)
 			: !other.IsIndexer && string.Equals(Name, other.Name, StringComparison.Ordinal);
 
 	private sealed class PropertyEqualityComparer : IEqualityComparer<Property>
@@ -141,7 +141,7 @@ internal sealed record Property
 
 			if (x.IsIndexer)
 			{
-				return x.IndexerParameters!.Value.Equals(y.IndexerParameters!.Value);
+				return x.IndexerParameters!.Equals(y.IndexerParameters!);
 			}
 
 			return x.Name.Equals(y.Name, StringComparison.Ordinal);
@@ -166,8 +166,8 @@ internal sealed record Property
 
 			if (x.IsIndexer)
 			{
-				return Method.HaveSameIdentity(x.IndexerParameters!.Value, xGenericParameters: null,
-					y.IndexerParameters!.Value, yGenericParameters: null, distinguishRefKinds: true);
+				return Method.HaveSameIdentity(x.IndexerParameters!, xGenericParameters: null,
+					y.IndexerParameters!, yGenericParameters: null, distinguishRefKinds: true);
 			}
 
 			return x.Name.Equals(y.Name, StringComparison.Ordinal);

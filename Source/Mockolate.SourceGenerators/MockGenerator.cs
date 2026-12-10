@@ -24,13 +24,13 @@ public class MockGenerator : IIncrementalGenerator
 		{
 			// Every generated type is embedded, so that projects which see each other's internals do not get conflicting types.
 			ctx.AddEmbeddedAttributeDefinition();
-			ctx.AddSource("Mock.g.cs", ToSource(SourceTemplates.MockClass(), default));
-			ctx.AddSource("AutoMockArguments.g.cs", ToSource(SourceTemplates.AutoMockArgumentsShared(), default));
-			ctx.AddSource("AutoMockArguments.TUnit.g.cs", ToSource(SourceTemplates.AutoMockArgumentsForTUnit(), default));
-			ctx.AddSource("AutoMockArguments.Xunit2.g.cs", ToSource(SourceTemplates.AutoMockArgumentsForXunit2(), default));
-			ctx.AddSource("AutoMockArguments.Xunit3.g.cs", ToSource(SourceTemplates.AutoMockArgumentsForXunit3(), default));
-			ctx.AddSource("AutoMockArguments.NUnit.g.cs", ToSource(SourceTemplates.AutoMockArgumentsForNUnit(), default));
-			ctx.AddSource("AutoMockArguments.MSTest.g.cs", ToSource(SourceTemplates.AutoMockArgumentsForMSTest(), default));
+			ctx.AddSource("Mock.g.cs", ToSource(SourceTemplates.MockClass()));
+			ctx.AddSource("AutoMockArguments.g.cs", ToSource(SourceTemplates.AutoMockArgumentsShared()));
+			ctx.AddSource("AutoMockArguments.TUnit.g.cs", ToSource(SourceTemplates.AutoMockArgumentsForTUnit()));
+			ctx.AddSource("AutoMockArguments.Xunit2.g.cs", ToSource(SourceTemplates.AutoMockArgumentsForXunit2()));
+			ctx.AddSource("AutoMockArguments.Xunit3.g.cs", ToSource(SourceTemplates.AutoMockArgumentsForXunit3()));
+			ctx.AddSource("AutoMockArguments.NUnit.g.cs", ToSource(SourceTemplates.AutoMockArgumentsForNUnit()));
+			ctx.AddSource("AutoMockArguments.MSTest.g.cs", ToSource(SourceTemplates.AutoMockArgumentsForMSTest()));
 		});
 
 		// Per-mock stream. Equality on MockClass is now keyed only on its canonical identity
@@ -265,7 +265,7 @@ public class MockGenerator : IIncrementalGenerator
 					ToSource(SourceTemplates.ParameterArg(
 						emitUnionAttributePolyfill: !source.Right.Union,
 						emitOverloadResolutionPriorityPolyfill: !source.Right.Priority,
-						emitCallerArgumentExpressionPolyfill: !source.Right.CallerArgumentExpression), default));
+						emitCallerArgumentExpressionPolyfill: !source.Right.CallerArgumentExpression)));
 			}
 		});
 
@@ -567,8 +567,8 @@ public class MockGenerator : IIncrementalGenerator
 				                string.Equals(attribute.AttributeClass?.ToDisplayString(), "Microsoft.CodeAnalysis.EmbeddedAttribute", StringComparison.Ordinal))))
 			.ToArray();
 
-	private static SourceText ToSource(string source, EquatableArray<string> externAliases)
-		=> SourceText.From(SourceTemplates.ExpandCrefs(WithExternAliases(source, externAliases)), Encoding.UTF8);
+	private static SourceText ToSource(string source, EquatableArray<string>? externAliases = null)
+		=> SourceText.From(SourceTemplates.ExpandCrefs(externAliases is null ? source : WithExternAliases(source, externAliases)), Encoding.UTF8);
 
 	private static EquatableArray<string> GetExternAliases(Compilation compilation)
 		=> new(compilation.References
@@ -812,7 +812,7 @@ public class MockGenerator : IIncrementalGenerator
 			{
 				if (property.IndexerParameters?.Count > 4)
 				{
-					int arity = property.IndexerParameters.Value.Count;
+					int arity = property.IndexerParameters.Count;
 					bool needsGetterOnly = property is { Getter: not null, Setter: null, };
 					bool needsSetterOnly = property is { Getter: null, Setter: not null, };
 					map.TryGetValue(arity, out (bool NeedsGetterOnly, bool NeedsSetterOnly) existing);
@@ -885,10 +885,10 @@ public class MockGenerator : IIncrementalGenerator
 			foreach (Property indexer in mc.AllProperties())
 			{
 				if (indexer is { IsIndexer: true, IndexerParameters: not null, } &&
-				    indexer.IndexerParameters.Value.Count > 4 &&
-				    indexer.IndexerParameters.Value.Any(kp => kp.NeedsRefStructPipeline()))
+				    indexer.IndexerParameters.Count > 4 &&
+				    indexer.IndexerParameters.Any(kp => kp.NeedsRefStructPipeline()))
 				{
-					int arity = indexer.IndexerParameters.Value.Count;
+					int arity = indexer.IndexerParameters.Count;
 					bool hasGetter = indexer.Getter is not null;
 					bool hasSetter = indexer.Setter is not null;
 					if (indexerMap.TryGetValue(arity, out (bool, bool) existing))
@@ -1288,11 +1288,11 @@ internal sealed class NamedMock : IEquatable<NamedMock>
 			return false;
 		}
 
-		return AdditionalClasses.Value.Equals(other.AdditionalClasses.Value);
+		return AdditionalClasses.Equals(other.AdditionalClasses);
 
 		static bool NullableEquals(EquatableArray<NamedClass>? a, EquatableArray<NamedClass>? b)
 		{
-			return a is null ? b is null : b is not null && a.Value.Equals(b.Value);
+			return a is null ? b is null : b is not null && a.Equals(b);
 		}
 	}
 

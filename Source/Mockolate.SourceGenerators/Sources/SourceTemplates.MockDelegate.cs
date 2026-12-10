@@ -613,7 +613,7 @@ internal static partial class SourceTemplates
 
 		string memberIdRef = memberIdPrefix + memberIds.GetMethodIdentifier(delegateMethod);
 		bool isGeneric = delegateMethod.GenericParameters is not null &&
-		                 delegateMethod.GenericParameters.Value.Count > 0;
+		                 delegateMethod.GenericParameters.Count > 0;
 		EmitMethodSetupLookup(sb, "\t\t\t", $"this.{mockRegistryName}", methodSetup, methodSetupType,
 			memberIdRef, delegateMethod.GetUniqueNameString(), sb2.ToString(), isGeneric, delegateMethod.Parameters);
 

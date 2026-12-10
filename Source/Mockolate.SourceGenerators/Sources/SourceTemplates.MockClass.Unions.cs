@@ -66,7 +66,7 @@ internal static partial class SourceTemplates
 	private static bool UseUnionOverloads(Method method, bool hasUniqueName, bool useUnionOverloads)
 		=> useUnionOverloads &&
 		   hasUniqueName &&
-		   (method.GenericParameters is null || method.GenericParameters.Value.Count == 0) &&
+		   (method.GenericParameters is null || method.GenericParameters.Count == 0) &&
 		   method.Parameters.Count > 0 &&
 		   !method.Parameters.Any(p => p.NeedsRefStructPipeline() || p.IsParams) &&
 		   method.Parameters.Any(p => p.CanUseNullableParameterOverload());
@@ -852,7 +852,7 @@ internal static partial class SourceTemplates
 
 	private static bool HasUniqueIndexerKeyCount(Class @class, Property indexer)
 	{
-		int keyCount = indexer.IndexerParameters!.Value.Count;
+		int keyCount = indexer.IndexerParameters!.Count;
 		return @class.AllProperties().Where(p =>
 			p.IsIndexer && p.ExplicitImplementation is null && p.MemberType == indexer.MemberType &&
 			p.IndexerParameters?.Count == keyCount).Take(2).Count() == 1;
@@ -864,7 +864,7 @@ internal static partial class SourceTemplates
 	/// </summary>
 	private static IEnumerable<UnionSlot[]> GenerateUnionIndexerSlotCombinations(Property indexer, int firstOmittable)
 	{
-		MethodParameter[] all = indexer.IndexerParameters!.Value.AsArray();
+		MethodParameter[] all = indexer.IndexerParameters!.AsArray();
 		for (int keptCount = all.Length; keptCount >= firstOmittable; keptCount--)
 		{
 			foreach (UnionSlot[] slots in GenerateUnionSlotCombinations(all, keptCount))
@@ -890,19 +890,19 @@ internal static partial class SourceTemplates
 	}
 
 	private static string[] UnionIndexerSetupNames(Property indexer)
-		=> Enumerable.Range(1, indexer.IndexerParameters!.Value.Count).Select(i => FormattableString.Invariant($"parameter{i}")).ToArray();
+		=> Enumerable.Range(1, indexer.IndexerParameters!.Count).Select(i => FormattableString.Invariant($"parameter{i}")).ToArray();
 
 	private static string[] UnionIndexerVerifyNames(Property indexer)
-		=> indexer.IndexerParameters!.Value.AsArray().Select(p => p.Name).ToArray();
+		=> indexer.IndexerParameters!.AsArray().Select(p => p.Name).ToArray();
 
 	private static string[] UnionIndexerExpressionNames(Property indexer, string[] names)
-		=> names.Select(name => CreateUniqueParameterName(indexer.IndexerParameters!.Value, $"{name}Expression"))
+		=> names.Select(name => CreateUniqueParameterName(indexer.IndexerParameters!, $"{name}Expression"))
 			.ToArray();
 
 	private static void AppendUnionIndexerParameters(StringBuilder sb, Property indexer, string[] names,
 		string[] expressionNames, UnionSlot[] slots, bool isDefinition, bool isVerify)
 	{
-		MethodParameter[] parameters = indexer.IndexerParameters!.Value.AsArray();
+		MethodParameter[] parameters = indexer.IndexerParameters!.AsArray();
 		for (int i = 0; i < parameters.Length; i++)
 		{
 			if (slots[i] == UnionSlot.Omitted)
@@ -959,7 +959,7 @@ internal static partial class SourceTemplates
 		string[] names = UnionIndexerSetupNames(indexer);
 		sb.AppendXmlSummary(
 			$"Setup for the {indexer.Type.Fullname.EscapeForXmlDoc()} indexer {indexer.XmlDocReference}");
-		AppendUnionOverloadRemark(sb, indexer.IndexerParameters!.Value.AsArray(), names, slots);
+		AppendUnionOverloadRemark(sb, indexer.IndexerParameters!.AsArray(), names, slots);
 		sb.Append("\t\t[global::System.Runtime.CompilerServices.OverloadResolutionPriority(")
 			.Append(UnionIndexerPriority(slots)).Append(")]").AppendLine();
 		sb.Append("\t\t").Append(GetIndexerSetupType(indexer)).AppendTypeOrWrapper(indexer.Type);
@@ -981,7 +981,7 @@ internal static partial class SourceTemplates
 		UnionSlot[] slots, string? scopeExpression = null)
 #pragma warning restore S107
 	{
-		MethodParameter[] parameters = indexer.IndexerParameters!.Value.AsArray();
+		MethodParameter[] parameters = indexer.IndexerParameters!.AsArray();
 		string[] names = UnionIndexerSetupNames(indexer);
 		string[] expressionNames = UnionIndexerExpressionNames(indexer, names);
 		string scopePrefix = scopeExpression is null ? "" : scopeExpression + ", ";
@@ -1032,7 +1032,7 @@ internal static partial class SourceTemplates
 		string[] names = UnionIndexerVerifyNames(indexer);
 		sb.AppendXmlSummary(
 			$"Verify interactions with the {indexer.Type.Fullname.EscapeForXmlDoc()} indexer {indexer.XmlDocReference}.");
-		AppendUnionOverloadRemark(sb, indexer.IndexerParameters!.Value.AsArray(), names, slots);
+		AppendUnionOverloadRemark(sb, indexer.IndexerParameters!.AsArray(), names, slots);
 		sb.Append("\t\t[global::System.Runtime.CompilerServices.OverloadResolutionPriority(")
 			.Append(UnionIndexerPriority(slots)).Append(")]").AppendLine();
 		sb.Append("\t\t");
@@ -1050,7 +1050,7 @@ internal static partial class SourceTemplates
 		bool useTypedRecords, UnionSlot[] slots)
 #pragma warning restore S107
 	{
-		MethodParameter[] parameters = indexer.IndexerParameters!.Value.AsArray();
+		MethodParameter[] parameters = indexer.IndexerParameters!.AsArray();
 		string[] names = UnionIndexerVerifyNames(indexer);
 		string[] expressionNames = UnionIndexerExpressionNames(indexer, names);
 		bool useTypedRecordsForIndexer = useTypedRecords && IsTypedRecordingEligibleIndexer(indexer);
@@ -1115,7 +1115,7 @@ internal static partial class SourceTemplates
 		{
 			// Hoist the key matchers out of the per-interaction lambdas, like the method slow path.
 			string[] matchNames = names
-				.Select(n => CreateUniqueParameterName(indexer.IndexerParameters!.Value, $"{n}Match"))
+				.Select(n => CreateUniqueParameterName(indexer.IndexerParameters!, $"{n}Match"))
 				.ToArray();
 			for (int i = 0; i < parameters.Length; i++)
 			{

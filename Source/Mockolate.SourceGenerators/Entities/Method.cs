@@ -33,7 +33,7 @@ internal sealed record Method
 		{
 			GenericParameters = new EquatableArray<GenericParameter>(methodSymbol.TypeArguments
 				.Select(x => new GenericParameter((ITypeParameterSymbol)x)).ToArray());
-			Name += $"<{string.Join(", ", GenericParameters.Value.Select(x => x.Name))}>";
+			Name += $"<{string.Join(", ", GenericParameters.Select(x => x.Name))}>";
 		}
 
 		Cref = Helpers.ToMemberCref(methodSymbol.OriginalDefinition, Name);
@@ -160,7 +160,7 @@ internal sealed record Method
 		{
 			string name = Name.Substring(0, Name.IndexOf('<'));
 			string parameters = string.Join(", ",
-				GenericParameters.Value.Select(genericParameter => $"{{typeof({genericParameter.Name})}}"));
+				GenericParameters.Select(genericParameter => $"{{typeof({genericParameter.Name})}}"));
 			return $"$\"{ContainingType}.{name}<{parameters}>\"";
 		}
 
@@ -190,7 +190,7 @@ internal sealed record Method
 	}
 
 	internal bool UsesTypeParameter(Type type)
-		=> GenericParameters is not null && ContainsAnyTypeParameter(type.Fullname, GenericParameters.Value.AsArray());
+		=> GenericParameters is not null && ContainsAnyTypeParameter(type.Fullname, GenericParameters.AsArray());
 
 	private static bool ContainsAnyTypeParameter(string text, GenericParameter[] genericParameters)
 	{
@@ -322,7 +322,7 @@ internal sealed record Method
 			return identityName;
 		}
 
-		GenericParameter[] typeParameters = genericParameters.Value.AsArray();
+		GenericParameter[] typeParameters = genericParameters.AsArray();
 		for (int position = 0; position < typeParameters.Length; position++)
 		{
 			identityName = ReplaceTypeParameter(identityName, typeParameters[position].Name, "!" + position.ToString(CultureInfo.InvariantCulture));

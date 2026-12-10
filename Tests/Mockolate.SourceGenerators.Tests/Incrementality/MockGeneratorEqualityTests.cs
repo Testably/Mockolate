@@ -128,8 +128,8 @@ public sealed partial class MockGeneratorEqualityTests
 			MockClass a = CreateMockClass("public interface IFoo { void M(); }");
 			MockClass b = CreateMockClass("public interface IFoo { [System.Obsolete] void M(); }");
 
-			await That(a.ConstructorDependencies!.Value.AsArray()[0].MockTypeFullName).IsEqualTo("global::A.IFoo");
-			await That(b.ConstructorDependencies!.Value.AsArray()[0].MockTypeFullName).IsNull();
+			await That(a.ConstructorDependencies!.AsArray()[0].MockTypeFullName).IsEqualTo("global::A.IFoo");
+			await That(b.ConstructorDependencies!.AsArray()[0].MockTypeFullName).IsNull();
 			await That(a.Equals(b)).IsFalse();
 		}
 

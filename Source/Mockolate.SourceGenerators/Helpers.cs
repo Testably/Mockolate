@@ -484,12 +484,12 @@ internal static class Helpers
 	{
 		if (type.SpecialGenericType == SpecialGenericType.Span)
 		{
-			return $"global::Mockolate.Setup.SpanWrapper<{type.GenericTypeParameters!.Value.First().Fullname}>";
+			return $"global::Mockolate.Setup.SpanWrapper<{type.GenericTypeParameters!.First().Fullname}>";
 		}
 
 		if (type.SpecialGenericType == SpecialGenericType.ReadOnlySpan)
 		{
-			return $"global::Mockolate.Setup.ReadOnlySpanWrapper<{type.GenericTypeParameters!.Value.First().Fullname}>";
+			return $"global::Mockolate.Setup.ReadOnlySpanWrapper<{type.GenericTypeParameters!.First().Fullname}>";
 		}
 
 		return type.Fullname;
@@ -704,8 +704,8 @@ internal static class Helpers
 	/// </summary>
 	private static bool IsConstructibleTuple(Type type)
 		=> type.SpecialGenericType == SpecialGenericType.Tuple &&
-		   (type.GenericTypeParameters!.Value.Count < 8 ||
-		    IsConstructibleTuple(type.GenericTypeParameters.Value.ElementAt(7)));
+		   (type.GenericTypeParameters!.Count < 8 ||
+		    IsConstructibleTuple(type.GenericTypeParameters.ElementAt(7)));
 
 	extension(StringBuilder sb)
 	{
@@ -731,7 +731,7 @@ internal static class Helpers
 			if (type.TupleTypes is not null)
 			{
 				sb.Append('(').AppendTupleFactoryValue(type, defaultValueName, suffix, isValueTuple: true).Append(" ?? ");
-				switch (type.TupleTypes.Value.Count)
+				switch (type.TupleTypes.Count)
 				{
 					case 0:
 						sb.Append("default(").Append(type.Fullname).Append(')');
@@ -739,13 +739,13 @@ internal static class Helpers
 					case 1:
 						// A single element in parentheses is no tuple literal.
 						sb.Append("new ").Append(type.Fullname).Append('(');
-						sb.AppendTupleElementDefaultValues(type.TupleTypes.Value, defaultValueName, suffix, taskSuffix,
+						sb.AppendTupleElementDefaultValues(type.TupleTypes, defaultValueName, suffix, taskSuffix,
 							autoMock);
 						sb.Append(')');
 						break;
 					default:
 						sb.Append('(');
-						sb.AppendTupleElementDefaultValues(type.TupleTypes.Value, defaultValueName, suffix, taskSuffix,
+						sb.AppendTupleElementDefaultValues(type.TupleTypes, defaultValueName, suffix, taskSuffix,
 							autoMock);
 						sb.Append(')');
 						break;
@@ -759,7 +759,7 @@ internal static class Helpers
 			{
 				sb.Append('(').AppendTupleFactoryValue(type, defaultValueName, suffix, isValueTuple: false)
 					.Append(" ?? new ").Append(type.Fullname.TrimEnd('?')).Append('(');
-				sb.AppendTupleElementDefaultValues(type.GenericTypeParameters!.Value, defaultValueName, suffix,
+				sb.AppendTupleElementDefaultValues(type.GenericTypeParameters!, defaultValueName, suffix,
 					taskSuffix, autoMock);
 				sb.Append("))");
 				return sb;
@@ -870,11 +870,11 @@ internal static class Helpers
 
 			if (type.SpecialGenericType == SpecialGenericType.Span)
 			{
-				sb.Append("global::Mockolate.Setup.SpanWrapper<").Append(type.GenericTypeParameters!.Value.First().Fullname).Append('>');
+				sb.Append("global::Mockolate.Setup.SpanWrapper<").Append(type.GenericTypeParameters!.First().Fullname).Append('>');
 			}
 			else if (type.SpecialGenericType == SpecialGenericType.ReadOnlySpan)
 			{
-				sb.Append("global::Mockolate.Setup.ReadOnlySpanWrapper<").Append(type.GenericTypeParameters!.Value.First().Fullname).Append('>');
+				sb.Append("global::Mockolate.Setup.ReadOnlySpanWrapper<").Append(type.GenericTypeParameters!.First().Fullname).Append('>');
 			}
 			else
 			{
@@ -887,7 +887,7 @@ internal static class Helpers
 			if (type.SpecialGenericType is SpecialGenericType.Task or SpecialGenericType.ValueTask
 			    && type.GenericTypeParameters?.Count > 0)
 			{
-				foreach (Type? genericType in type.GenericTypeParameters.Value)
+				foreach (Type? genericType in type.GenericTypeParameters)
 				{
 					sb.Append(", ")
 						.AppendDefaultValueGeneratorFor(genericType, defaultValueName, suffix, taskSuffix, autoMock);
@@ -929,7 +929,7 @@ internal static class Helpers
 					sb.Append('(');
 					if (attribute.Parameters != null)
 					{
-						sb.Append(string.Join(", ", attribute.Parameters.Value.Select(parameter => parameter.Value)));
+						sb.Append(string.Join(", ", attribute.Parameters.Select(parameter => parameter.Value)));
 					}
 
 					if (attribute.NamedArguments != null)
@@ -939,7 +939,7 @@ internal static class Helpers
 							sb.Append(", ");
 						}
 
-						sb.Append(string.Join(", ", attribute.NamedArguments.Value
+						sb.Append(string.Join(", ", attribute.NamedArguments
 							.Select(item => $"{item.Name} = {item.Parameter.Value}")));
 					}
 
@@ -956,11 +956,11 @@ internal static class Helpers
 		{
 			if (type.SpecialGenericType == SpecialGenericType.Span)
 			{
-				sb.Append("global::Mockolate.Setup.SpanWrapper<").Append(type.GenericTypeParameters!.Value.First().Fullname).Append('>');
+				sb.Append("global::Mockolate.Setup.SpanWrapper<").Append(type.GenericTypeParameters!.First().Fullname).Append('>');
 			}
 			else if (type.SpecialGenericType == SpecialGenericType.ReadOnlySpan)
 			{
-				sb.Append("global::Mockolate.Setup.ReadOnlySpanWrapper<").Append(type.GenericTypeParameters!.Value.First().Fullname).Append('>');
+				sb.Append("global::Mockolate.Setup.ReadOnlySpanWrapper<").Append(type.GenericTypeParameters!.First().Fullname).Append('>');
 			}
 			else
 			{
@@ -983,8 +983,8 @@ internal static class Helpers
 			sb.Append((parameter.Type.SpecialGenericType,
 					parameter.IsNullableAnnotated && !parameter.Type.Fullname.EndsWith("?", StringComparison.Ordinal)) switch
 				{
-					(SpecialGenericType.Span, _) => parameter.Type.GenericTypeParameters!.Value.First().Fullname,
-					(SpecialGenericType.ReadOnlySpan, _) => parameter.Type.GenericTypeParameters!.Value.First().Fullname,
+					(SpecialGenericType.Span, _) => parameter.Type.GenericTypeParameters!.First().Fullname,
+					(SpecialGenericType.ReadOnlySpan, _) => parameter.Type.GenericTypeParameters!.First().Fullname,
 					(_, false) => parameter.Type.Fullname,
 					(_, true) => $"{parameter.Type.Fullname}?",
 				}).Append('>');
@@ -999,13 +999,13 @@ internal static class Helpers
 		{
 			if (parameter.Type.SpecialGenericType == SpecialGenericType.Span)
 			{
-				return $"new global::Mockolate.Setup.SpanWrapper<{parameter.Type.GenericTypeParameters!.Value.First().Fullname}>({parameter.Name})";
+				return $"new global::Mockolate.Setup.SpanWrapper<{parameter.Type.GenericTypeParameters!.First().Fullname}>({parameter.Name})";
 			}
 
 			if (parameter.Type.SpecialGenericType == SpecialGenericType.ReadOnlySpan)
 			{
 				return
-					$"new global::Mockolate.Setup.ReadOnlySpanWrapper<{parameter.Type.GenericTypeParameters!.Value.First().Fullname}>({parameter.Name})";
+					$"new global::Mockolate.Setup.ReadOnlySpanWrapper<{parameter.Type.GenericTypeParameters!.First().Fullname}>({parameter.Name})";
 			}
 
 			return parameter.Name;
@@ -1015,13 +1015,13 @@ internal static class Helpers
 		{
 			if (parameter.Type.SpecialGenericType == SpecialGenericType.Span)
 			{
-				return $"global::Mockolate.Setup.SpanWrapper<{parameter.Type.GenericTypeParameters!.Value.First().Fullname}>";
+				return $"global::Mockolate.Setup.SpanWrapper<{parameter.Type.GenericTypeParameters!.First().Fullname}>";
 			}
 
 			if (parameter.Type.SpecialGenericType == SpecialGenericType.ReadOnlySpan)
 			{
 				return
-					$"global::Mockolate.Setup.ReadOnlySpanWrapper<{parameter.Type.GenericTypeParameters!.Value.First().Fullname}>";
+					$"global::Mockolate.Setup.ReadOnlySpanWrapper<{parameter.Type.GenericTypeParameters!.First().Fullname}>";
 			}
 
 			return parameter.Type.Fullname;
@@ -1039,13 +1039,13 @@ internal static class Helpers
 				(RefKind.RefReadOnlyParameter, _, true) =>
 					$"global::Mockolate.Parameters.IRefRefStructParameter<{GetMethodParameterType(parameter)}>",
 				(RefKind.Out, SpecialGenericType.Span, _) =>
-					$"global::Mockolate.Parameters.IOutParameter<global::Mockolate.Setup.SpanWrapper<{parameter.Type.GenericTypeParameters!.Value.First().Fullname}>>",
+					$"global::Mockolate.Parameters.IOutParameter<global::Mockolate.Setup.SpanWrapper<{parameter.Type.GenericTypeParameters!.First().Fullname}>>",
 				(RefKind.Out, SpecialGenericType.ReadOnlySpan, _) =>
-					$"global::Mockolate.Parameters.IOutParameter<global::Mockolate.Setup.ReadOnlySpanWrapper<{parameter.Type.GenericTypeParameters!.Value.First().Fullname}>>",
+					$"global::Mockolate.Parameters.IOutParameter<global::Mockolate.Setup.ReadOnlySpanWrapper<{parameter.Type.GenericTypeParameters!.First().Fullname}>>",
 				(RefKind.Ref, SpecialGenericType.Span, _) =>
-					$"global::Mockolate.Parameters.IRefParameter<global::Mockolate.Setup.SpanWrapper<{parameter.Type.GenericTypeParameters!.Value.First().Fullname}>>",
+					$"global::Mockolate.Parameters.IRefParameter<global::Mockolate.Setup.SpanWrapper<{parameter.Type.GenericTypeParameters!.First().Fullname}>>",
 				(RefKind.Ref, SpecialGenericType.ReadOnlySpan, _) =>
-					$"global::Mockolate.Parameters.IRefParameter<global::Mockolate.Setup.ReadOnlySpanWrapper<{parameter.Type.GenericTypeParameters!.Value.First().Fullname}>>",
+					$"global::Mockolate.Parameters.IRefParameter<global::Mockolate.Setup.ReadOnlySpanWrapper<{parameter.Type.GenericTypeParameters!.First().Fullname}>>",
 				(RefKind.Ref, _, _) => $"global::Mockolate.Parameters.IRefParameter<{GetMethodParameterType(parameter)}>",
 				(RefKind.Out, _, _) => $"global::Mockolate.Parameters.IOutParameter<{GetMethodParameterType(parameter)}>",
 				(RefKind.RefReadOnlyParameter, _, _) =>
@@ -1068,9 +1068,9 @@ internal static class Helpers
 						parameter.IsNullableAnnotated && !parameter.Type.Fullname.EndsWith("?", StringComparison.Ordinal)) switch
 					{
 						(SpecialGenericType.Span, _) when stripSpanToElement =>
-							parameter.Type.GenericTypeParameters!.Value.First().Fullname,
+							parameter.Type.GenericTypeParameters!.First().Fullname,
 						(SpecialGenericType.ReadOnlySpan, _) when stripSpanToElement =>
-							parameter.Type.GenericTypeParameters!.Value.First().Fullname,
+							parameter.Type.GenericTypeParameters!.First().Fullname,
 						(_, false) => parameter.Type.Fullname,
 						(_, true) => $"{parameter.Type.Fullname}?",
 					};

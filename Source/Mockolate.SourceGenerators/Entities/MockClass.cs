@@ -387,7 +387,7 @@ internal sealed class MockClass : Class, IEquatable<MockClass>
 			hash = unchecked((hash * 17) + constructors.GetHashCode());
 			hash = unchecked((hash * 17) + (ConstructorWithoutArguments ?? -1));
 			hash = unchecked((hash * 17) + (ConstructorWithDependencies ?? -1));
-			hash = unchecked((hash * 17) + ConstructorDependencies.GetHashCode());
+			hash = unchecked((hash * 17) + (ConstructorDependencies?.GetHashCode() ?? 0));
 		}
 
 		if (Delegate is { } @delegate)
