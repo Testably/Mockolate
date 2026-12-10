@@ -43,6 +43,7 @@ internal static partial class SourceTemplates
 				          	/// </summary>
 				          	[global::System.AttributeUsage(global::System.AttributeTargets.Class | global::System.AttributeTargets.Struct, AllowMultiple = false)]
 				          	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+				          	[global::Microsoft.CodeAnalysis.Embedded]
 				          	internal sealed class UnionAttribute : global::System.Attribute
 				          	{
 				          	}
@@ -58,6 +59,7 @@ internal static partial class SourceTemplates
 				          	/// </summary>
 				          	[global::System.AttributeUsage(global::System.AttributeTargets.Method | global::System.AttributeTargets.Constructor | global::System.AttributeTargets.Property, AllowMultiple = false, Inherited = false)]
 				          	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+				          	[global::Microsoft.CodeAnalysis.Embedded]
 				          	internal sealed class OverloadResolutionPriorityAttribute(int priority) : global::System.Attribute
 				          	{
 				          		public int Priority { get; } = priority;
@@ -74,6 +76,7 @@ internal static partial class SourceTemplates
 				          	/// </summary>
 				          	[global::System.AttributeUsage(global::System.AttributeTargets.Parameter, AllowMultiple = false, Inherited = false)]
 				          	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+				          	[global::Microsoft.CodeAnalysis.Embedded]
 				          	internal sealed class CallerArgumentExpressionAttribute(string parameterName) : global::System.Attribute
 				          	{
 				          		public string ParameterName { get; } = parameterName;
@@ -99,6 +102,7 @@ internal static partial class SourceTemplates
 		          	/// </remarks>
 		          	[global::System.Runtime.CompilerServices.Union]
 		          	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+		          	[global::Microsoft.CodeAnalysis.Embedded]
 		          	internal readonly struct ParameterArg<T>
 		          	{
 		          		private const byte MatcherTag = 1;

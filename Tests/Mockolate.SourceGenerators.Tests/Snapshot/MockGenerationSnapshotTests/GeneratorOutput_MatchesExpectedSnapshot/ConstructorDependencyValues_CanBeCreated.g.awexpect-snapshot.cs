@@ -332,6 +332,7 @@ internal static partial class Mock
 ///     Mock extensions for <see cref="global::Mockolate.Tests.GeneratorCoverage.ConstructorDependencyValues">ConstructorDependencyValues</see>.
 /// </summary>
 [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+[global::Microsoft.CodeAnalysis.Embedded]
 internal static partial class MockExtensionsForConstructorDependencyValues
 {
 	/// <inheritdoc cref="MockExtensionsForConstructorDependencyValues" />
@@ -1058,6 +1059,7 @@ internal static partial class Mock
 ///     Mock extensions for <see cref="global::Mockolate.Tests.GeneratorCoverage.IConstructorDependency">IConstructorDependency</see>.
 /// </summary>
 [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+[global::Microsoft.CodeAnalysis.Embedded]
 internal static partial class MockExtensionsForIConstructorDependency
 {
 	/// <inheritdoc cref="MockExtensionsForIConstructorDependency" />

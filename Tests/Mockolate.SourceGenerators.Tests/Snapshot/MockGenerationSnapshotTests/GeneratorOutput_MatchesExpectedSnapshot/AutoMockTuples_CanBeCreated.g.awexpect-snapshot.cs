@@ -403,6 +403,7 @@ internal static partial class Mock
 ///     Mock extensions for <see cref="global::Mockolate.Tests.GeneratorCoverage.IAutoMockTupleElement">IAutoMockTupleElement</see>.
 /// </summary>
 [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+[global::Microsoft.CodeAnalysis.Embedded]
 internal static partial class MockExtensionsForIAutoMockTupleElement
 {
 	/// <inheritdoc cref="MockExtensionsForIAutoMockTupleElement" />
@@ -2694,6 +2695,7 @@ internal static partial class Mock
 ///     Mock extensions for <see cref="global::Mockolate.Tests.GeneratorCoverage.IAutoMockTuples">IAutoMockTuples</see>.
 /// </summary>
 [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+[global::Microsoft.CodeAnalysis.Embedded]
 internal static partial class MockExtensionsForIAutoMockTuples
 {
 	/// <inheritdoc cref="MockExtensionsForIAutoMockTuples" />

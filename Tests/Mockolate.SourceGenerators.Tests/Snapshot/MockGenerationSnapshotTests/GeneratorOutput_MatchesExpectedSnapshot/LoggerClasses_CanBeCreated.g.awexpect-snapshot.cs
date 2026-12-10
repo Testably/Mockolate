@@ -1174,6 +1174,7 @@ internal static partial class Mock
 ///     Mock extensions for <see cref="global::Mockolate.Tests.GeneratorCoverage.ConcreteLogger">ConcreteLogger</see>.
 /// </summary>
 [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+[global::Microsoft.CodeAnalysis.Embedded]
 internal static partial class MockExtensionsForConcreteLogger
 {
 	/// <inheritdoc cref="MockExtensionsForConcreteLogger" />
@@ -2692,6 +2693,7 @@ internal static partial class Mock
 ///     Mock extensions for <see cref="global::Mockolate.Tests.GeneratorCoverage.LeafLogger">LeafLogger</see>.
 /// </summary>
 [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+[global::Microsoft.CodeAnalysis.Embedded]
 internal static partial class MockExtensionsForLeafLogger
 {
 	/// <inheritdoc cref="MockExtensionsForLeafLogger" />
@@ -3832,6 +3834,7 @@ internal static partial class Mock
 ///     Mock extensions for <see cref="global::Mockolate.Tests.GeneratorCoverage.NonVirtualScopeLogger">NonVirtualScopeLogger</see>.
 /// </summary>
 [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+[global::Microsoft.CodeAnalysis.Embedded]
 internal static partial class MockExtensionsForNonVirtualScopeLogger
 {
 	/// <inheritdoc cref="MockExtensionsForNonVirtualScopeLogger" />

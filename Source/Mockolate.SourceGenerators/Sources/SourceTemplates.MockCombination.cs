@@ -482,6 +482,7 @@ internal static partial class SourceTemplates
 		sb.AppendXmlSummary($"Mock extensions for {classReference} that also implements<br />\n///      - {string.Join("<br />\n///      - ", additionalInterfaces.Select(x => x.Class.XmlDocReference))}.", "");
 		AppendDebuggerNonUserCode(sb, "");
 		sb.Append("[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]").AppendLine();
+		AppendEmbedded(sb, "");
 		sb.Append("internal static partial class MockExtensionsFor").Append(fileName).AppendLine();
 		sb.Append('{').AppendLine();
 

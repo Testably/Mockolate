@@ -413,6 +413,7 @@ internal static partial class Mock
 ///     Mock extensions for <see cref="global::Mockolate.Tests.GeneratorCoverage.ComprehensiveDelegate">ComprehensiveDelegate</see>.
 /// </summary>
 [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+[global::Microsoft.CodeAnalysis.Embedded]
 internal static partial class MockExtensionsForComprehensiveDelegate
 {
 	/// <inheritdoc cref="MockExtensionsForComprehensiveDelegate" />

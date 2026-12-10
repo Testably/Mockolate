@@ -31,21 +31,12 @@ internal static partial class SourceTemplates
 	/// <remarks>
 	///     All attributes are emitted as post-initialization output, because TUnit's own source generator discovers data
 	///     sources and cannot see the regular output of another generator: the test would compile, but run without arguments.
-	///     The types are embedded, so that test projects which see each other's internals do not get conflicting types. The
-	///     embedded attribute is declared here instead of through <c>AddEmbeddedAttributeDefinition</c>, so that only
-	///     projects with a test framework get it; it is partial like the one that API adds for other generators.
+	///     Like all generated types, the types are embedded.
 	/// </remarks>
 	public static string AutoMockArgumentsShared()
 		=> InitializeBuilder().Append("""
 		                              #if MOCKOLATE_TEST_FRAMEWORK
 		                              #nullable enable
-		                              namespace Microsoft.CodeAnalysis
-		                              {
-		                              	internal sealed partial class EmbeddedAttribute : global::System.Attribute
-		                              	{
-		                              	}
-		                              }
-
 		                              namespace Mockolate.Integrations
 		                              {
 		                              	/// <summary>

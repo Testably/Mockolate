@@ -272,6 +272,7 @@ internal static partial class Mock
 ///     Extensions on <see cref="IDefaultValueGenerator">IDefaultValueGenerator</see>
 /// </summary>
 [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+[global::Microsoft.CodeAnalysis.Embedded]
 internal static class DefaultValueGeneratorExtensions
 {
 	/// <summary>

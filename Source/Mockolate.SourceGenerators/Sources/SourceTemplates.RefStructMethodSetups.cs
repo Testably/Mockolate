@@ -211,6 +211,7 @@ internal static partial class SourceTemplates
 			.Append(numberOfParameters).Append(". Mirrors the hand-written arity 1-4 surface.")
 			.AppendLine();
 		sb.Append("\t/// </summary>").AppendLine();
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tpublic interface I").Append(className).Append('<').Append(generics).Append("> : IMethodSetup")
 			.AppendLine();
 		sb.Append(BuildAllowsRefStructWhereClauses(numberOfParameters));
@@ -251,6 +252,7 @@ internal static partial class SourceTemplates
 		sb.Append("#if !DEBUG").AppendLine();
 		sb.Append("\t[global::System.Diagnostics.DebuggerNonUserCode]").AppendLine();
 		sb.Append("#endif").AppendLine();
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tpublic sealed class ").Append(className).Append('<').Append(generics)
 			.Append("> : global::Mockolate.Setup.MethodSetup, ").Append(RefStructSetupInterface(className, generics))
 			.AppendLine();
@@ -448,6 +450,7 @@ internal static partial class SourceTemplates
 		sb.Append("\t///     Ref-struct-compatible indexer getter setup for arity ").Append(numberOfParameters)
 			.Append(". Mirrors the hand-written arity 1-4 surface.").AppendLine();
 		sb.Append("\t/// </summary>").AppendLine();
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tpublic interface IRefStructIndexerGetterSetup<").Append(ifaceGenerics)
 			.Append("> : IMethodSetup").AppendLine();
 		sb.Append(whereClauses);
@@ -479,6 +482,7 @@ internal static partial class SourceTemplates
 		sb.Append("#if !DEBUG").AppendLine();
 		sb.Append("\t[global::System.Diagnostics.DebuggerNonUserCode]").AppendLine();
 		sb.Append("#endif").AppendLine();
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tpublic sealed class RefStructIndexerGetterSetup<").Append(ifaceGenerics)
 			.Append("> : global::Mockolate.Setup.MethodSetup, ").Append(iface).AppendLine();
 		sb.Append(whereClauses);
@@ -792,6 +796,7 @@ internal static partial class SourceTemplates
 		sb.Append("\t///     Ref-struct-compatible indexer setter setup for arity ").Append(numberOfParameters)
 			.Append(". Mirrors the hand-written arity 1-4 surface.").AppendLine();
 		sb.Append("\t/// </summary>").AppendLine();
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tpublic interface IRefStructIndexerSetterSetup<").Append(ifaceGenerics)
 			.Append("> : IMethodSetup").AppendLine();
 		sb.Append(whereClauses);
@@ -820,6 +825,7 @@ internal static partial class SourceTemplates
 		sb.Append("#if !DEBUG").AppendLine();
 		sb.Append("\t[global::System.Diagnostics.DebuggerNonUserCode]").AppendLine();
 		sb.Append("#endif").AppendLine();
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tpublic sealed class RefStructIndexerSetterSetup<").Append(ifaceGenerics)
 			.Append("> : global::Mockolate.Setup.MethodSetup, ").Append(iface).AppendLine();
 		sb.Append(whereClauses);
@@ -1017,6 +1023,7 @@ internal static partial class SourceTemplates
 		sb.Append("\t///     Ref-struct-compatible combined indexer setup for arity ").Append(numberOfParameters)
 			.Append(". Mirrors the hand-written arity 1-4 surface.").AppendLine();
 		sb.Append("\t/// </summary>").AppendLine();
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tpublic interface IRefStructIndexerSetup<").Append(ifaceGenerics).Append("> : IMethodSetup")
 			.AppendLine();
 		sb.Append(whereClauses);
@@ -1048,6 +1055,7 @@ internal static partial class SourceTemplates
 		sb.Append("#if !DEBUG").AppendLine();
 		sb.Append("\t[global::System.Diagnostics.DebuggerNonUserCode]").AppendLine();
 		sb.Append("#endif").AppendLine();
+		AppendEmbedded(sb, "\t");
 		sb.Append("\tpublic sealed class RefStructIndexerSetup<").Append(ifaceGenerics)
 			.Append("> : global::Mockolate.Setup.MethodSetup, ").Append(iface).AppendLine();
 		sb.Append(whereClauses);

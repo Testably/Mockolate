@@ -1429,6 +1429,7 @@ internal static partial class Mock
 ///     Mock extensions for <see cref="global::Mockolate.Tests.GeneratorCoverage.IRefStructConsumer">IRefStructConsumer</see>.
 /// </summary>
 [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+[global::Microsoft.CodeAnalysis.Embedded]
 internal static partial class MockExtensionsForIRefStructConsumer
 {
 	/// <inheritdoc cref="MockExtensionsForIRefStructConsumer" />

@@ -9,13 +9,6 @@
 
 #if MOCKOLATE_TEST_FRAMEWORK
 #nullable enable
-namespace Microsoft.CodeAnalysis
-{
-	internal sealed partial class EmbeddedAttribute : global::System.Attribute
-	{
-	}
-}
-
 namespace Mockolate.Integrations
 {
 	/// <summary>

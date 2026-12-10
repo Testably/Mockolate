@@ -14,6 +14,7 @@ namespace Mockolate.Setup
 	/// <summary>
 	///     Sets up a method with 6 parameters <typeparamref name="T1" />, <typeparamref name="T2" />, <typeparamref name="T3" />, <typeparamref name="T4" />, <typeparamref name="T5" /> and <typeparamref name="T6" /> returning <typeparamref name="TReturn" />.
 	/// </summary>
+	[global::Microsoft.CodeAnalysis.Embedded]
 	internal interface IReturnMethodSetup<TReturn, T1, T2, T3, T4, T5, T6> : global::Mockolate.Setup.IMethodSetup
 	{
 		/// <summary>
@@ -64,6 +65,7 @@ namespace Mockolate.Setup
 	/// <summary>
 	///     Sets up a method with 6 parameters <typeparamref name="T1" />, <typeparamref name="T2" />, <typeparamref name="T3" />, <typeparamref name="T4" />, <typeparamref name="T5" /> and <typeparamref name="T6" /> returning <typeparamref name="TReturn" /> with callback support for the parameters.
 	/// </summary>
+	[global::Microsoft.CodeAnalysis.Embedded]
 	internal interface IReturnMethodSetupWithCallback<TReturn, T1, T2, T3, T4, T5, T6> : global::Mockolate.Setup.IReturnMethodSetup<TReturn, T1, T2, T3, T4, T5, T6>
 	{
 		/// <summary>
@@ -90,6 +92,7 @@ namespace Mockolate.Setup
 	/// <summary>
 	///     Sets up a callback for a method with 6 parameters <typeparamref name="T1" />, <typeparamref name="T2" />, <typeparamref name="T3" />, <typeparamref name="T4" />, <typeparamref name="T5" /> and <typeparamref name="T6" /> returning <typeparamref name="TReturn" />.
 	/// </summary>
+	[global::Microsoft.CodeAnalysis.Embedded]
 	internal interface IReturnMethodSetupCallbackBuilder<TReturn, T1, T2, T3, T4, T5, T6> : global::Mockolate.Setup.IReturnMethodSetupParallelCallbackBuilder<TReturn, T1, T2, T3, T4, T5, T6>
 	{
 		/// <summary>
@@ -101,6 +104,7 @@ namespace Mockolate.Setup
 	/// <summary>
 	///     Sets up a parallel callback for a method with 6 parameters <typeparamref name="T1" />, <typeparamref name="T2" />, <typeparamref name="T3" />, <typeparamref name="T4" />, <typeparamref name="T5" /> and <typeparamref name="T6" /> returning <typeparamref name="TReturn" />.
 	/// </summary>
+	[global::Microsoft.CodeAnalysis.Embedded]
 	internal interface IReturnMethodSetupParallelCallbackBuilder<TReturn, T1, T2, T3, T4, T5, T6> : global::Mockolate.Setup.IReturnMethodSetupCallbackWhenBuilder<TReturn, T1, T2, T3, T4, T5, T6>
 	{
 		/// <summary>
@@ -115,6 +119,7 @@ namespace Mockolate.Setup
 	/// <summary>
 	///     Sets up a when callback for a method with 6 parameters <typeparamref name="T1" />, <typeparamref name="T2" />, <typeparamref name="T3" />, <typeparamref name="T4" />, <typeparamref name="T5" /> and <typeparamref name="T6" /> returning <typeparamref name="TReturn" />.
 	/// </summary>
+	[global::Microsoft.CodeAnalysis.Embedded]
 	internal interface IReturnMethodSetupCallbackWhenBuilder<TReturn, T1, T2, T3, T4, T5, T6> : global::Mockolate.Setup.IReturnMethodSetupWithCallback<TReturn, T1, T2, T3, T4, T5, T6>
 	{
 		/// <summary>
@@ -137,6 +142,7 @@ namespace Mockolate.Setup
 	/// <summary>
 	///     Sets up a return callback for a method with 6 parameters <typeparamref name="T1" />, <typeparamref name="T2" />, <typeparamref name="T3" />, <typeparamref name="T4" />, <typeparamref name="T5" /> and <typeparamref name="T6" /> returning <typeparamref name="TReturn" />.
 	/// </summary>
+	[global::Microsoft.CodeAnalysis.Embedded]
 	internal interface IReturnMethodSetupReturnBuilder<TReturn, T1, T2, T3, T4, T5, T6> : global::Mockolate.Setup.IReturnMethodSetupReturnWhenBuilder<TReturn, T1, T2, T3, T4, T5, T6>
 	{
 		/// <summary>
@@ -151,6 +157,7 @@ namespace Mockolate.Setup
 	/// <summary>
 	///     Sets up a when return callback for a method with 6 parameters <typeparamref name="T1" />, <typeparamref name="T2" />, <typeparamref name="T3" />, <typeparamref name="T4" />, <typeparamref name="T5" /> and <typeparamref name="T6" /> returning <typeparamref name="TReturn" />.
 	/// </summary>
+	[global::Microsoft.CodeAnalysis.Embedded]
 	internal interface IReturnMethodSetupReturnWhenBuilder<TReturn, T1, T2, T3, T4, T5, T6> : global::Mockolate.Setup.IReturnMethodSetupWithCallback<TReturn, T1, T2, T3, T4, T5, T6>
 	{
 		/// <summary>
@@ -173,6 +180,7 @@ namespace Mockolate.Setup
 	/// <summary>
 	///     Allows ignoring the provided parameters.
 	/// </summary>
+	[global::Microsoft.CodeAnalysis.Embedded]
 	internal interface IReturnMethodSetupParameterIgnorer<TReturn, T1, T2, T3, T4, T5, T6> : global::Mockolate.Setup.IReturnMethodSetupWithCallback<TReturn, T1, T2, T3, T4, T5, T6>
 	{
 		/// <summary>
@@ -185,6 +193,7 @@ namespace Mockolate.Setup
 	///     Sets up a method with 6 parameters <typeparamref name="T1" />, <typeparamref name="T2" />, <typeparamref name="T3" />, <typeparamref name="T4" />, <typeparamref name="T5" /> and <typeparamref name="T6" /> returning <typeparamref name="TReturn" />.
 	/// </summary>
 	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+	[global::Microsoft.CodeAnalysis.Embedded]
 	internal abstract class ReturnMethodSetup<TReturn, T1, T2, T3, T4, T5, T6> : global::Mockolate.Setup.MethodSetup,
 		global::Mockolate.Setup.IReturnMethodSetupWithCallback<TReturn, T1, T2, T3, T4, T5, T6>,
 		global::Mockolate.Setup.IReturnMethodSetupCallbackBuilder<TReturn, T1, T2, T3, T4, T5, T6>,
@@ -570,6 +579,7 @@ namespace Mockolate.Setup
 
 namespace Mockolate
 {	[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+	[global::Microsoft.CodeAnalysis.Embedded]
 	internal static class MethodSetupExtensions
 	{
 
@@ -612,6 +622,7 @@ namespace Mockolate.Interactions
 	///     An invocation of a method with 6 parameters <paramref name="parameter1"/>, <paramref name="parameter2"/>, <paramref name="parameter3"/>, <paramref name="parameter4"/>, <paramref name="parameter5"/> and <paramref name="parameter6"/>.
 	/// </summary>
 	[global::System.Diagnostics.DebuggerDisplay("{ToString()}")]
+	[global::Microsoft.CodeAnalysis.Embedded]
 	internal class MethodInvocation<T1, T2, T3, T4, T5, T6>(string name, T1 parameter1, T2 parameter2, T3 parameter3, T4 parameter4, T5 parameter5, T6 parameter6) : IMethodInteraction, global::Mockolate.Internals.IMethodInvocationParameters, global::Mockolate.Internals.IMethodInvocationTypeArguments
 	{
 		/// <summary>
@@ -696,6 +707,7 @@ namespace Mockolate.Internals
 	/// <summary>
 	///     Records the calls of 6-parameter methods, synthesized for arity 6 use sites.
 	/// </summary>
+	[global::Microsoft.CodeAnalysis.Embedded]
 	internal static class MethodRecords<T1, T2, T3, T4, T5, T6>
 	{
 		public static void Append(global::Mockolate.Internals.MockInteractions owner, int memberId, string name, T1 parameter1, T2 parameter2, T3 parameter3, T4 parameter4, T5 parameter5, T6 parameter6)

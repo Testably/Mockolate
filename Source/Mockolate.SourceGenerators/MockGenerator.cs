@@ -22,6 +22,8 @@ public class MockGenerator : IIncrementalGenerator
 	{
 		context.RegisterPostInitializationOutput(ctx =>
 		{
+			// Every generated type is embedded, so that projects which see each other's internals do not get conflicting types.
+			ctx.AddEmbeddedAttributeDefinition();
 			ctx.AddSource("Mock.g.cs", ToSource(SourceTemplates.MockClass(), default));
 			ctx.AddSource("AutoMockArguments.g.cs", ToSource(SourceTemplates.AutoMockArgumentsShared(), default));
 			ctx.AddSource("AutoMockArguments.TUnit.g.cs", ToSource(SourceTemplates.AutoMockArgumentsForTUnit(), default));

@@ -731,6 +731,7 @@ public sealed partial class CombinationEmissionTests
 
 		await That(result.Sources.Keys).IsEqualTo([
 			"Mock.g.cs",
+			"Microsoft.CodeAnalysis.EmbeddedAttribute.cs",
 			"AutoMockArguments.g.cs",
 			"AutoMockArguments.TUnit.g.cs",
 			"AutoMockArguments.Xunit2.g.cs",
@@ -938,6 +939,7 @@ public sealed partial class CombinationEmissionTests
 
 		await That(result.Sources.Keys).IsEqualTo([
 			"Mock.g.cs",
+			"Microsoft.CodeAnalysis.EmbeddedAttribute.cs",
 			"AutoMockArguments.g.cs",
 			"AutoMockArguments.TUnit.g.cs",
 			"AutoMockArguments.Xunit2.g.cs",

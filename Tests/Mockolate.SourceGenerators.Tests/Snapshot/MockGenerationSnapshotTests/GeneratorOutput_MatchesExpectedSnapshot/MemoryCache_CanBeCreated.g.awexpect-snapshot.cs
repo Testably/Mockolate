@@ -1214,6 +1214,7 @@ internal static partial class Mock
 ///     Mock extensions for <see cref="global::Microsoft.Extensions.Caching.Memory.IMemoryCache">IMemoryCache</see>.
 /// </summary>
 [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+[global::Microsoft.CodeAnalysis.Embedded]
 internal static partial class MockExtensionsForIMemoryCache
 {
 	/// <inheritdoc cref="MockExtensionsForIMemoryCache" />
