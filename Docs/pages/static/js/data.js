@@ -2538,6 +2538,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 17:54:08 2026 \u002B0100",
         "message": "ci: align the build pipeline with aweXpect and Testably.Abstractions (#1290)"
+      },
+      {
+        "sha": "e6c894b47e9c0221db5b6545f77a5b40ad5d4901",
+        "author": "dependabot[bot]",
+        "date": "Fri Dec 11 18:22:09 2026 \u002B0000",
+        "message": "chore: Bump the awexpect group with 4 updates (#1292)"
       }
     ],
     "labels": [
@@ -2963,7 +2969,8 @@ window.BENCHMARK_DATA = {
       "1ef32f11",
       "2e03b525",
       "4483dd92",
-      "ddecbe52"
+      "ddecbe52",
+      "e6c894b4"
     ],
     "datasets": [
       {
@@ -3392,7 +3399,8 @@ window.BENCHMARK_DATA = {
           174.85390378634136,
           243.9911033630371,
           207.32999057429177,
-          117.50791487326988
+          117.50791487326988,
+          217.79278264045715
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3721,6 +3729,7 @@ window.BENCHMARK_DATA = {
           800,
           800,
           800,
+          808,
           808,
           808,
           808,
@@ -4263,7 +4272,8 @@ window.BENCHMARK_DATA = {
           30775.968296595984,
           65553.03717912946,
           62921.57317708333,
-          12269.796278889973
+          12269.796278889973,
+          64071.18282063802
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4690,6 +4700,7 @@ window.BENCHMARK_DATA = {
           9056,
           9056,
           9050,
+          9056,
           9056,
           9056,
           9056,
@@ -5134,7 +5145,8 @@ window.BENCHMARK_DATA = {
           3742.1363737923757,
           4687.064776493953,
           4678.600353785923,
-          2224.2008335406963
+          2224.2008335406963,
+          4821.614174979074
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5295,6 +5307,7 @@ window.BENCHMARK_DATA = {
           7896,
           7896,
           7896,
+          7864,
           7864,
           7864,
           7864,
@@ -6005,7 +6018,8 @@ window.BENCHMARK_DATA = {
           3646.601064300537,
           4806.687889099121,
           4590.122537885393,
-          2151.92049906804
+          2151.92049906804,
+          4763.010679517473
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -6432,6 +6446,7 @@ window.BENCHMARK_DATA = {
           6930,
           6930,
           6919,
+          6930,
           6930,
           6930,
           6930,
@@ -6876,7 +6891,8 @@ window.BENCHMARK_DATA = {
           165.83186081250508,
           224.12283862431843,
           201.73544549942017,
-          122.3578212431499
+          122.3578212431499,
+          211.69149255752563
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -7042,6 +7058,7 @@ window.BENCHMARK_DATA = {
           736,
           736,
           736,
+          616,
           616,
           616,
           616,
@@ -7747,7 +7764,8 @@ window.BENCHMARK_DATA = {
           208.49740738868712,
           285.48920239721025,
           250.80034947395325,
-          159.40494784287043
+          159.40494784287043,
+          299.7917689005534
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -8121,6 +8139,7 @@ window.BENCHMARK_DATA = {
           1352,
           1352,
           1352,
+          1064,
           1064,
           1064,
           1064,
@@ -10733,6 +10752,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 17:54:08 2026 \u002B0100",
         "message": "ci: align the build pipeline with aweXpect and Testably.Abstractions (#1290)"
+      },
+      {
+        "sha": "e6c894b47e9c0221db5b6545f77a5b40ad5d4901",
+        "author": "dependabot[bot]",
+        "date": "Fri Dec 11 18:22:09 2026 \u002B0000",
+        "message": "chore: Bump the awexpect group with 4 updates (#1292)"
       }
     ],
     "labels": [
@@ -11158,7 +11183,8 @@ window.BENCHMARK_DATA = {
       "1ef32f11",
       "2e03b525",
       "4483dd92",
-      "ddecbe52"
+      "ddecbe52",
+      "e6c894b4"
     ],
     "datasets": [
       {
@@ -11587,7 +11613,8 @@ window.BENCHMARK_DATA = {
           159.87171506881714,
           147.8925899664561,
           186.70881085395814,
-          132.6694520632426
+          132.6694520632426,
+          134.4640418120793
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -11916,6 +11943,7 @@ window.BENCHMARK_DATA = {
           712,
           712,
           712,
+          720,
           720,
           720,
           720,
@@ -12458,7 +12486,8 @@ window.BENCHMARK_DATA = {
           15329.423319498697,
           10067.254002162388,
           12491.595928485576,
-          11034.977042061942
+          11034.977042061942,
+          9988.267919921875
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -12892,7 +12921,8 @@ window.BENCHMARK_DATA = {
           12761,
           12761,
           12761,
-          12761
+          12761,
+          12760
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -13329,7 +13359,8 @@ window.BENCHMARK_DATA = {
           5832.336614168607,
           4087.015798441569,
           5189.83733694894,
-          4383.813945515951
+          4383.813945515951,
+          4134.701987711588
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -13490,6 +13521,7 @@ window.BENCHMARK_DATA = {
           9264,
           9264,
           9264,
+          9192,
           9192,
           9192,
           9192,
@@ -14200,7 +14232,8 @@ window.BENCHMARK_DATA = {
           230308.85631510417,
           106784.20141601562,
           150226.27879115514,
-          197180.79895958534
+          197180.79895958534,
+          107229.15958658855
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -14634,7 +14667,8 @@ window.BENCHMARK_DATA = {
           15620,
           15579,
           15578,
-          15618
+          15618,
+          15579
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -15071,7 +15105,8 @@ window.BENCHMARK_DATA = {
           181.8402865330378,
           164.2101838906606,
           209.34575908000653,
-          153.8034202201026
+          153.8034202201026,
+          168.838277220726
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -15212,6 +15247,7 @@ window.BENCHMARK_DATA = {
           7352,
           7352,
           7352,
+          512,
           512,
           512,
           512,
@@ -15942,7 +15978,8 @@ window.BENCHMARK_DATA = {
           170.95397491455077,
           164.55986881256104,
           231.83400475184123,
-          135.04865743432725
+          135.04865743432725,
+          179.09369756380718
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -16076,6 +16113,7 @@ window.BENCHMARK_DATA = {
           1376,
           1376,
           1376,
+          1392,
           1392,
           1392,
           1392,
@@ -18928,6 +18966,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 17:54:08 2026 \u002B0100",
         "message": "ci: align the build pipeline with aweXpect and Testably.Abstractions (#1290)"
+      },
+      {
+        "sha": "e6c894b47e9c0221db5b6545f77a5b40ad5d4901",
+        "author": "dependabot[bot]",
+        "date": "Fri Dec 11 18:22:09 2026 \u002B0000",
+        "message": "chore: Bump the awexpect group with 4 updates (#1292)"
       }
     ],
     "labels": [
@@ -19353,7 +19397,8 @@ window.BENCHMARK_DATA = {
       "1ef32f11",
       "2e03b525",
       "4483dd92",
-      "ddecbe52"
+      "ddecbe52",
+      "e6c894b4"
     ],
     "datasets": [
       {
@@ -19782,7 +19827,8 @@ window.BENCHMARK_DATA = {
           571.118820630587,
           442.4988160133362,
           392.06577072143557,
-          544.5079346338908
+          544.5079346338908,
+          373.0175705637251
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -20111,6 +20157,7 @@ window.BENCHMARK_DATA = {
           1824,
           1824,
           1840,
+          1848,
           1848,
           1848,
           1848,
@@ -20653,7 +20700,8 @@ window.BENCHMARK_DATA = {
           319876.6395182292,
           237946.38763020834,
           464981.27287946426,
-          592031.408203125
+          592031.408203125,
+          465377.9063251202
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -21087,7 +21135,8 @@ window.BENCHMARK_DATA = {
           38272,
           38384,
           38651,
-          38571
+          38571,
+          38914
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -21524,7 +21573,8 @@ window.BENCHMARK_DATA = {
           78551.61259242466,
           61276.19775390625,
           115748.56084333148,
-          208099.85593959264
+          208099.85593959264,
+          116113.62850247897
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -21958,7 +22008,8 @@ window.BENCHMARK_DATA = {
           28086,
           28086,
           28160,
-          28156
+          28156,
+          28104
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -22395,7 +22446,8 @@ window.BENCHMARK_DATA = {
           87596.71450195313,
           65250.7510811942,
           142952.06154221756,
-          243708.25798152044
+          243708.25798152044,
+          147710.8801920573
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -22828,6 +22880,7 @@ window.BENCHMARK_DATA = {
           30276,
           30247,
           30247,
+          30273,
           30273,
           30273
         ],
@@ -23266,7 +23319,8 @@ window.BENCHMARK_DATA = {
           386.92123675346375,
           317.2039950052897,
           289.8890643437704,
-          322.7798695197472
+          322.7798695197472,
+          283.9762957890828
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -23700,6 +23754,7 @@ window.BENCHMARK_DATA = {
           1216,
           1216,
           1216,
+          1216,
           1216
         ],
         "borderColor": "#E84393",
@@ -23933,7 +23988,8 @@ window.BENCHMARK_DATA = {
           593.4277006149292,
           484.4809197743734,
           425.7418762275151,
-          523.335224088033
+          523.335224088033,
+          420.31670846939085
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -24103,6 +24159,7 @@ window.BENCHMARK_DATA = {
           2208,
           2208,
           2208,
+          1744,
           1744,
           1744,
           1744,
@@ -26715,6 +26772,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 17:54:08 2026 \u002B0100",
         "message": "ci: align the build pipeline with aweXpect and Testably.Abstractions (#1290)"
+      },
+      {
+        "sha": "e6c894b47e9c0221db5b6545f77a5b40ad5d4901",
+        "author": "dependabot[bot]",
+        "date": "Fri Dec 11 18:22:09 2026 \u002B0000",
+        "message": "chore: Bump the awexpect group with 4 updates (#1292)"
       }
     ],
     "labels": [
@@ -27140,7 +27203,8 @@ window.BENCHMARK_DATA = {
       "1ef32f11",
       "2e03b525",
       "4483dd92",
-      "ddecbe52"
+      "ddecbe52",
+      "e6c894b4"
     ],
     "datasets": [
       {
@@ -27569,7 +27633,8 @@ window.BENCHMARK_DATA = {
           1552.1668757120767,
           1291.302725982666,
           1025.277882639567,
-          1239.1571135203044
+          1239.1571135203044,
+          1000.4468512901893
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -27898,6 +27963,7 @@ window.BENCHMARK_DATA = {
           2760,
           2760,
           2776,
+          2784,
           2784,
           2784,
           2784,
@@ -28440,7 +28506,8 @@ window.BENCHMARK_DATA = {
           356126.63829627406,
           265983.1258463542,
           475871.354422433,
-          595836.408578726
+          595836.408578726,
+          475373.68205915176
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -28874,7 +28941,8 @@ window.BENCHMARK_DATA = {
           46957,
           48075,
           48239,
-          48142
+          48142,
+          47496
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -29311,7 +29379,8 @@ window.BENCHMARK_DATA = {
           102918.21801757812,
           81923.2395345052,
           131098.327730619,
-          227089.7928548177
+          227089.7928548177,
+          131603.86946614584
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -29745,7 +29814,8 @@ window.BENCHMARK_DATA = {
           41209,
           41204,
           41271,
-          41271
+          41271,
+          41215
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -30182,7 +30252,8 @@ window.BENCHMARK_DATA = {
           108206.46921212332,
           83848.38959147135,
           165363.97884114584,
-          266013.2103841146
+          266013.2103841146,
+          168896.2289876302
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -30616,7 +30687,8 @@ window.BENCHMARK_DATA = {
           49922,
           49921,
           49930,
-          49926
+          49926,
+          49930
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -31053,7 +31125,8 @@ window.BENCHMARK_DATA = {
           883.7595532099406,
           721.1355449040731,
           701.2232689539592,
-          796.5564434051514
+          796.5564434051514,
+          688.4402828216553
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -31487,6 +31560,7 @@ window.BENCHMARK_DATA = {
           2296,
           2296,
           2296,
+          2296,
           2296
         ],
         "borderColor": "#E84393",
@@ -31720,7 +31794,8 @@ window.BENCHMARK_DATA = {
           2570.5030568440757,
           1998.6861934661865,
           1904.7318600972494,
-          2350.993244679769
+          2350.993244679769,
+          1872.0714841570173
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -31890,6 +31965,7 @@ window.BENCHMARK_DATA = {
           5248,
           5248,
           5248,
+          4808,
           4808,
           4808,
           4808,
@@ -34502,6 +34578,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 17:54:08 2026 \u002B0100",
         "message": "ci: align the build pipeline with aweXpect and Testably.Abstractions (#1290)"
+      },
+      {
+        "sha": "e6c894b47e9c0221db5b6545f77a5b40ad5d4901",
+        "author": "dependabot[bot]",
+        "date": "Fri Dec 11 18:22:09 2026 \u002B0000",
+        "message": "chore: Bump the awexpect group with 4 updates (#1292)"
       }
     ],
     "labels": [
@@ -34927,7 +35009,8 @@ window.BENCHMARK_DATA = {
       "1ef32f11",
       "2e03b525",
       "4483dd92",
-      "ddecbe52"
+      "ddecbe52",
+      "e6c894b4"
     ],
     "datasets": [
       {
@@ -35356,7 +35439,8 @@ window.BENCHMARK_DATA = {
           163.4836939402989,
           150.2733465830485,
           115.99977658476148,
-          152.52826437950134
+          152.52826437950134,
+          141.5431261221568
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -35685,6 +35769,7 @@ window.BENCHMARK_DATA = {
           592,
           592,
           592,
+          600,
           600,
           600,
           600,
@@ -36227,7 +36312,8 @@ window.BENCHMARK_DATA = {
           5009.48406110491,
           4658.802771432059,
           3541.3306109110513,
-          4725.0263432094025
+          4725.0263432094025,
+          3205.4765047709147
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -36588,6 +36674,7 @@ window.BENCHMARK_DATA = {
           6552,
           6552,
           6840,
+          6552,
           6552,
           6552,
           6552,
@@ -37098,7 +37185,8 @@ window.BENCHMARK_DATA = {
           6437.258293660482,
           5999.0521723429365,
           4545.865278625488,
-          6161.667241414388
+          6161.667241414388,
+          4476.981666056315
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -37388,6 +37476,7 @@ window.BENCHMARK_DATA = {
           9320,
           9320,
           9320,
+          9816,
           9816,
           9816,
           9816,
@@ -37969,7 +38058,8 @@ window.BENCHMARK_DATA = {
           5107.459651692709,
           4917.8719350179035,
           3621.788313645583,
-          4682.433068411691
+          4682.433068411691,
+          3138.104325358073
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -38403,7 +38493,8 @@ window.BENCHMARK_DATA = {
           7517,
           7517,
           7517,
-          7517
+          7517,
+          7509
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -38840,7 +38931,8 @@ window.BENCHMARK_DATA = {
           216.12880427042643,
           185.4007409731547,
           177.9751262664795,
-          195.14125474294028
+          195.14125474294028,
+          187.07606191294533
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -39130,6 +39222,7 @@ window.BENCHMARK_DATA = {
           728,
           728,
           728,
+          808,
           808,
           808,
           808,
@@ -39711,7 +39804,8 @@ window.BENCHMARK_DATA = {
           298.56344035466515,
           274.60911689485823,
           222.17675700187684,
-          275.9430640220642
+          275.9430640220642,
+          255.6932888031006
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -40085,6 +40179,7 @@ window.BENCHMARK_DATA = {
           1424,
           1424,
           1424,
+          1088,
           1088,
           1088,
           1088,
@@ -42697,6 +42792,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 17:54:08 2026 \u002B0100",
         "message": "ci: align the build pipeline with aweXpect and Testably.Abstractions (#1290)"
+      },
+      {
+        "sha": "e6c894b47e9c0221db5b6545f77a5b40ad5d4901",
+        "author": "dependabot[bot]",
+        "date": "Fri Dec 11 18:22:09 2026 \u002B0000",
+        "message": "chore: Bump the awexpect group with 4 updates (#1292)"
       }
     ],
     "labels": [
@@ -43122,7 +43223,8 @@ window.BENCHMARK_DATA = {
       "1ef32f11",
       "2e03b525",
       "4483dd92",
-      "ddecbe52"
+      "ddecbe52",
+      "e6c894b4"
     ],
     "datasets": [
       {
@@ -43551,7 +43653,8 @@ window.BENCHMARK_DATA = {
           406.1295450846354,
           376.8930229504903,
           296.993860912323,
-          404.6175574620565
+          404.6175574620565,
+          324.54645150502523
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -43880,6 +43983,7 @@ window.BENCHMARK_DATA = {
           1096,
           1096,
           1096,
+          1104,
           1104,
           1104,
           1104,
@@ -44422,7 +44526,8 @@ window.BENCHMARK_DATA = {
           7057.08251789638,
           6471.548961639404,
           5121.520296732585,
-          6776.378623708089
+          6776.378623708089,
+          4878.067420959473
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -44783,6 +44888,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10824,
+          10536,
           10536,
           10536,
           10536,
@@ -45293,7 +45399,8 @@ window.BENCHMARK_DATA = {
           9529.081577845982,
           8670.46998160226,
           6617.19906779698,
-          9057.567056274414
+          9057.567056274414,
+          6333.395401509603
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -45727,7 +45834,8 @@ window.BENCHMARK_DATA = {
           12841,
           12841,
           12840,
-          12841
+          12841,
+          12840
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -46164,7 +46272,8 @@ window.BENCHMARK_DATA = {
           9293.482623291016,
           8495.48958638509,
           6445.299000331333,
-          8454.479718889508
+          8454.479718889508,
+          5928.743199157715
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -46598,7 +46707,8 @@ window.BENCHMARK_DATA = {
           15754,
           15754,
           15754,
-          15754
+          15754,
+          15748
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -47035,7 +47145,8 @@ window.BENCHMARK_DATA = {
           422.07068087259927,
           374.9049869219462,
           329.0101581255595,
-          401.7525156656901
+          401.7525156656901,
+          342.95983134783233
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -47325,6 +47436,7 @@ window.BENCHMARK_DATA = {
           1088,
           1088,
           1088,
+          1168,
           1168,
           1168,
           1168,
@@ -47906,7 +48018,8 @@ window.BENCHMARK_DATA = {
           1260.1969195774623,
           1182.3057889302572,
           960.4852945463998,
-          1195.263229233878
+          1195.263229233878,
+          1054.6116446177164
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -48280,6 +48393,7 @@ window.BENCHMARK_DATA = {
           3288,
           3288,
           3288,
+          2952,
           2952,
           2952,
           2952,
@@ -50892,6 +51006,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 17:54:08 2026 \u002B0100",
         "message": "ci: align the build pipeline with aweXpect and Testably.Abstractions (#1290)"
+      },
+      {
+        "sha": "e6c894b47e9c0221db5b6545f77a5b40ad5d4901",
+        "author": "dependabot[bot]",
+        "date": "Fri Dec 11 18:22:09 2026 \u002B0000",
+        "message": "chore: Bump the awexpect group with 4 updates (#1292)"
       }
     ],
     "labels": [
@@ -51317,7 +51437,8 @@ window.BENCHMARK_DATA = {
       "1ef32f11",
       "2e03b525",
       "4483dd92",
-      "ddecbe52"
+      "ddecbe52",
+      "e6c894b4"
     ],
     "datasets": [
       {
@@ -51746,7 +51867,8 @@ window.BENCHMARK_DATA = {
           213.9806313832601,
           191.21214638437544,
           225.29730863571166,
-          264.74020195007324
+          264.74020195007324,
+          225.79781748453777
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -52170,6 +52292,7 @@ window.BENCHMARK_DATA = {
           928,
           928,
           976,
+          928,
           928,
           928,
           928,
@@ -52617,7 +52740,8 @@ window.BENCHMARK_DATA = {
           7714.475,
           5837.761260986328,
           8107.308800330529,
-          7898.986990121694
+          7898.986990121694,
+          8198.686018880207
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -53051,6 +53175,7 @@ window.BENCHMARK_DATA = {
           10569,
           10568,
           10457,
+          10569,
           10569
         ],
         "borderColor": "#A052B0",
@@ -53488,7 +53613,8 @@ window.BENCHMARK_DATA = {
           5479.2851287841795,
           4252.917933146159,
           6021.238655598959,
-          5682.220263671875
+          5682.220263671875,
+          5454.6780024937225
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -53862,6 +53988,7 @@ window.BENCHMARK_DATA = {
           11664,
           11664,
           11664,
+          11688,
           11688,
           11688,
           11688,
@@ -54359,7 +54486,8 @@ window.BENCHMARK_DATA = {
           5592.258389790853,
           4335.578685506185,
           5916.809215799967,
-          5582.073162078857
+          5582.073162078857,
+          5855.657727559407
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -54785,6 +54913,7 @@ window.BENCHMARK_DATA = {
           11191,
           11191,
           11191,
+          11196,
           11196,
           11196,
           11196,
@@ -55230,7 +55359,8 @@ window.BENCHMARK_DATA = {
           142.12887674967448,
           130.37820372214685,
           153.6747113863627,
-          142.44778668880463
+          142.44778668880463,
+          143.65953501371237
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -55396,6 +55526,7 @@ window.BENCHMARK_DATA = {
           616,
           616,
           616,
+          672,
           672,
           672,
           672,
@@ -56101,7 +56232,8 @@ window.BENCHMARK_DATA = {
           228.87823122342428,
           186.16890621185303,
           230.50548445383708,
-          218.83111340204874
+          218.83111340204874,
+          295.04205694198606
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -56475,6 +56607,7 @@ window.BENCHMARK_DATA = {
           1464,
           1464,
           1464,
+          1096,
           1096,
           1096,
           1096,
@@ -59087,6 +59220,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 17:54:08 2026 \u002B0100",
         "message": "ci: align the build pipeline with aweXpect and Testably.Abstractions (#1290)"
+      },
+      {
+        "sha": "e6c894b47e9c0221db5b6545f77a5b40ad5d4901",
+        "author": "dependabot[bot]",
+        "date": "Fri Dec 11 18:22:09 2026 \u002B0000",
+        "message": "chore: Bump the awexpect group with 4 updates (#1292)"
       }
     ],
     "labels": [
@@ -59512,7 +59651,8 @@ window.BENCHMARK_DATA = {
       "1ef32f11",
       "2e03b525",
       "4483dd92",
-      "ddecbe52"
+      "ddecbe52",
+      "e6c894b4"
     ],
     "datasets": [
       {
@@ -59941,7 +60081,8 @@ window.BENCHMARK_DATA = {
           537.4058582305909,
           474.29146456718445,
           583.6718826293945,
-          544.4152356465657
+          544.4152356465657,
+          581.4146230697631
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -60365,6 +60506,7 @@ window.BENCHMARK_DATA = {
           1792,
           1792,
           1840,
+          1792,
           1792,
           1792,
           1792,
@@ -60812,7 +60954,8 @@ window.BENCHMARK_DATA = {
           12835.811698913574,
           9459.283496311733,
           12979.595779418945,
-          12562.549541219076
+          12562.549541219076,
+          13214.497396850586
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -61246,6 +61389,7 @@ window.BENCHMARK_DATA = {
           18505,
           18505,
           17385,
+          18505,
           18505
         ],
         "borderColor": "#A052B0",
@@ -61683,7 +61827,8 @@ window.BENCHMARK_DATA = {
           13206.035875447591,
           9093.722412109375,
           13249.305203755697,
-          12729.04847247784
+          12729.04847247784,
+          13152.034802246093
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -62109,6 +62254,7 @@ window.BENCHMARK_DATA = {
           21552,
           21552,
           21552,
+          21553,
           21553,
           21553,
           21553,
@@ -62554,7 +62700,8 @@ window.BENCHMARK_DATA = {
           14046.548922729493,
           9892.533010210309,
           13878.982313973564,
-          13536.088204956055
+          13536.088204956055,
+          14496.246262770434
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -62980,6 +63127,7 @@ window.BENCHMARK_DATA = {
           30780,
           30780,
           30780,
+          30785,
           30785,
           30785,
           30785,
@@ -63425,7 +63573,8 @@ window.BENCHMARK_DATA = {
           265.2518505414327,
           277.18365100224815,
           264.8021280288696,
-          261.49112820625305
+          261.49112820625305,
+          267.0980412483215
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -63591,6 +63740,7 @@ window.BENCHMARK_DATA = {
           904,
           904,
           904,
+          960,
           960,
           960,
           960,
@@ -64296,7 +64446,8 @@ window.BENCHMARK_DATA = {
           1091.0327672322592,
           910.8925166496864,
           1106.9632470267159,
-          1071.9910233361381
+          1071.9910233361381,
+          1501.004765701294
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -64670,6 +64821,7 @@ window.BENCHMARK_DATA = {
           3600,
           3600,
           3600,
+          3280,
           3280,
           3280,
           3280,
@@ -67282,6 +67434,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 17:54:08 2026 \u002B0100",
         "message": "ci: align the build pipeline with aweXpect and Testably.Abstractions (#1290)"
+      },
+      {
+        "sha": "e6c894b47e9c0221db5b6545f77a5b40ad5d4901",
+        "author": "dependabot[bot]",
+        "date": "Fri Dec 11 18:22:09 2026 \u002B0000",
+        "message": "chore: Bump the awexpect group with 4 updates (#1292)"
       }
     ],
     "labels": [
@@ -67707,7 +67865,8 @@ window.BENCHMARK_DATA = {
       "1ef32f11",
       "2e03b525",
       "4483dd92",
-      "ddecbe52"
+      "ddecbe52",
+      "e6c894b4"
     ],
     "datasets": [
       {
@@ -68136,7 +68295,8 @@ window.BENCHMARK_DATA = {
           20.71492055853208,
           16.93102114200592,
           17.65482606291771,
-          14.23028071721395
+          14.23028071721395,
+          17.250407020960534
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -68366,6 +68526,7 @@ window.BENCHMARK_DATA = {
           160,
           160,
           160,
+          136,
           136,
           136,
           136,
@@ -69007,7 +69168,8 @@ window.BENCHMARK_DATA = {
           108.2914938767751,
           90.6963294652792,
           98.94974905252457,
-          79.9525066057841
+          79.9525066057841,
+          92.32874014377595
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -69173,6 +69335,7 @@ window.BENCHMARK_DATA = {
           576,
           576,
           576,
+          504,
           504,
           504,
           504,
@@ -69878,7 +70041,8 @@ window.BENCHMARK_DATA = {
           32.8964080731074,
           26.807239333788555,
           28.004151666164397,
-          22.574741838375726
+          22.574741838375726,
+          27.976736001173656
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -70012,6 +70176,7 @@ window.BENCHMARK_DATA = {
           200,
           200,
           200,
+          216,
           216,
           216,
           216,
@@ -70749,7 +70914,8 @@ window.BENCHMARK_DATA = {
           1388.671994781494,
           1335.5697969289927,
           1332.7915245936467,
-          1011.8534711201986
+          1011.8534711201986,
+          1264.2983133951823
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -70910,6 +71076,7 @@ window.BENCHMARK_DATA = {
           2096,
           2096,
           2096,
+          2088,
           2088,
           2088,
           2088,
@@ -71620,7 +71787,8 @@ window.BENCHMARK_DATA = {
           2108.9271013895673,
           1860.6666904176984,
           1965.1016744886126,
-          1405.1577718098958
+          1405.1577718098958,
+          1848.504609044393
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -71781,6 +71949,7 @@ window.BENCHMARK_DATA = {
           5048,
           5048,
           5048,
+          5032,
           5032,
           5032,
           5032,
@@ -72491,7 +72660,8 @@ window.BENCHMARK_DATA = {
           1797.050789642334,
           1564.1507305145265,
           1586.9760294694167,
-          1195.027395248413
+          1195.027395248413,
+          1522.0242988041468
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -72917,6 +73087,7 @@ window.BENCHMARK_DATA = {
           2764,
           2764,
           2751,
+          2755,
           2755,
           2755,
           2755,
@@ -74379,6 +74550,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 17:54:08 2026 \u002B0100",
         "message": "ci: align the build pipeline with aweXpect and Testably.Abstractions (#1290)"
+      },
+      {
+        "sha": "e6c894b47e9c0221db5b6545f77a5b40ad5d4901",
+        "author": "dependabot[bot]",
+        "date": "Fri Dec 11 18:22:09 2026 \u002B0000",
+        "message": "chore: Bump the awexpect group with 4 updates (#1292)"
       }
     ],
     "labels": [
@@ -74621,7 +74798,8 @@ window.BENCHMARK_DATA = {
       "1ef32f11",
       "2e03b525",
       "4483dd92",
-      "ddecbe52"
+      "ddecbe52",
+      "e6c894b4"
     ],
     "datasets": [
       {
@@ -74867,7 +75045,8 @@ window.BENCHMARK_DATA = {
           1984.6444323403496,
           1480.666010284424,
           1701.9513902028402,
-          1727.537763595581
+          1727.537763595581,
+          2220.1318917955673
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -75013,6 +75192,7 @@ window.BENCHMARK_DATA = {
           5264,
           5264,
           5264,
+          5296,
           5296,
           5296,
           5296,
@@ -75372,7 +75552,8 @@ window.BENCHMARK_DATA = {
           2256.1967631748744,
           1559.901134300232,
           1907.2647144611065,
-          1999.6229359944662
+          1999.6229359944662,
+          2477.4803921835764
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -75623,7 +75804,8 @@ window.BENCHMARK_DATA = {
           7385,
           7385,
           7384,
-          7385
+          7385,
+          7384
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -75877,7 +76059,8 @@ window.BENCHMARK_DATA = {
           3582.6242825826007,
           2606.2165728977748,
           3116.215380605062,
-          3236.663450241089
+          3236.663450241089,
+          4096.177171707153
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -76068,6 +76251,7 @@ window.BENCHMARK_DATA = {
           10920,
           10920,
           10920,
+          9864,
           9864,
           9864,
           9864,
@@ -76382,7 +76566,8 @@ window.BENCHMARK_DATA = {
           796806.453125,
           529874.3380998884,
           660835.6891927083,
-          733182.9562800481
+          733182.9562800481,
+          767460.0040564904
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -76633,7 +76818,8 @@ window.BENCHMARK_DATA = {
           92562,
           92670,
           92545,
-          92667
+          92667,
+          92283
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -76887,7 +77073,8 @@ window.BENCHMARK_DATA = {
           270114.1152669271,
           215917.19065638952,
           239779.02353515624,
-          261194.93411959134
+          261194.93411959134,
+          299054.7699819711
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -77138,7 +77325,8 @@ window.BENCHMARK_DATA = {
           54382,
           54379,
           54356,
-          54382
+          54382,
+          54356
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -77392,7 +77580,8 @@ window.BENCHMARK_DATA = {
           314474.15673828125,
           253596.90361328126,
           274438.9185546875,
-          298771.22393329325
+          298771.22393329325,
+          337748.2350260417
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -77643,7 +77832,8 @@ window.BENCHMARK_DATA = {
           65631,
           65638,
           65500,
-          65397
+          65397,
+          65389
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -78983,6 +79173,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 17:54:08 2026 \u002B0100",
         "message": "ci: align the build pipeline with aweXpect and Testably.Abstractions (#1290)"
+      },
+      {
+        "sha": "e6c894b47e9c0221db5b6545f77a5b40ad5d4901",
+        "author": "dependabot[bot]",
+        "date": "Fri Dec 11 18:22:09 2026 \u002B0000",
+        "message": "chore: Bump the awexpect group with 4 updates (#1292)"
       }
     ],
     "labels": [
@@ -79206,7 +79402,8 @@ window.BENCHMARK_DATA = {
       "1ef32f11",
       "2e03b525",
       "4483dd92",
-      "ddecbe52"
+      "ddecbe52",
+      "e6c894b4"
     ],
     "datasets": [
       {
@@ -79433,7 +79630,8 @@ window.BENCHMARK_DATA = {
           27893.649772135417,
           26597.27067871094,
           20226.53879438128,
-          26863.298738606773
+          26863.298738606773,
+          21530.217399088542
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -79560,6 +79758,7 @@ window.BENCHMARK_DATA = {
           56536,
           56536,
           56536,
+          56544,
           56544,
           56544,
           56544,
@@ -79900,7 +80099,8 @@ window.BENCHMARK_DATA = {
           23932.208876546225,
           22960.745777675085,
           19873.281612141927,
-          23127.633034261067
+          23127.633034261067,
+          18273.02292104868
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -79988,6 +80188,7 @@ window.BENCHMARK_DATA = {
           40688,
           40688,
           40688,
+          40768,
           40768,
           40768,
           40768,
@@ -80367,7 +80568,8 @@ window.BENCHMARK_DATA = {
           87339.12051595052,
           83985.22325788226,
           65815.27910505023,
-          85380.1878226144
+          85380.1878226144,
+          79560.82874407087
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -80594,6 +80796,7 @@ window.BENCHMARK_DATA = {
           158240,
           158241,
           158240,
+          158241,
           158241,
           158241,
           158241,
@@ -80834,7 +81037,8 @@ window.BENCHMARK_DATA = {
           207293.84575195314,
           196772.53139648438,
           150229.93779296876,
-          195420.3184814453
+          195420.3184814453,
+          157730.60205078125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -81066,7 +81270,8 @@ window.BENCHMARK_DATA = {
           423564,
           423564,
           423564,
-          423564
+          423564,
+          423539
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -81301,7 +81506,8 @@ window.BENCHMARK_DATA = {
           307883.80995396205,
           275331.1799153646,
           207676.39521135602,
-          288711.66520182294
+          288711.66520182294,
+          184581.04368489582
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -81533,7 +81739,8 @@ window.BENCHMARK_DATA = {
           378537,
           378539,
           378535,
-          378537
+          378537,
+          378514
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -81768,7 +81975,8 @@ window.BENCHMARK_DATA = {
           432635.16545758926,
           437984.5853515625,
           303929.82220052084,
-          417792.8625325521
+          417792.8625325521,
+          319132.84532752406
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -82000,7 +82208,8 @@ window.BENCHMARK_DATA = {
           943763,
           943762,
           943722,
-          943763
+          943763,
+          943883
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -83340,6 +83549,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 17:54:08 2026 \u002B0100",
         "message": "ci: align the build pipeline with aweXpect and Testably.Abstractions (#1290)"
+      },
+      {
+        "sha": "e6c894b47e9c0221db5b6545f77a5b40ad5d4901",
+        "author": "dependabot[bot]",
+        "date": "Fri Dec 11 18:22:09 2026 \u002B0000",
+        "message": "chore: Bump the awexpect group with 4 updates (#1292)"
       }
     ],
     "labels": [
@@ -83563,7 +83778,8 @@ window.BENCHMARK_DATA = {
       "1ef32f11",
       "2e03b525",
       "4483dd92",
-      "ddecbe52"
+      "ddecbe52",
+      "e6c894b4"
     ],
     "datasets": [
       {
@@ -83790,7 +84006,8 @@ window.BENCHMARK_DATA = {
           36371.74252319336,
           31212.31484767369,
           36415.79315621512,
-          36296.55414225261
+          36296.55414225261,
+          35704.25716458834
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -84012,6 +84229,7 @@ window.BENCHMARK_DATA = {
           96832,
           96832,
           96880,
+          96832,
           96832,
           96832,
           96832,
@@ -84257,7 +84475,8 @@ window.BENCHMARK_DATA = {
           13423.705082702636,
           15546.708713238057,
           13647.602403913226,
-          13429.036669217623
+          13429.036669217623,
+          12989.45328470866
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -84481,6 +84700,7 @@ window.BENCHMARK_DATA = {
           32640,
           32640,
           32640,
+          32641,
           32641,
           32641,
           32641,
@@ -84724,7 +84944,8 @@ window.BENCHMARK_DATA = {
           79256.16901855469,
           78474.13175746372,
           82508.88604736328,
-          84248.42966308593
+          84248.42966308593,
+          78314.27483723959
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -84938,6 +85159,7 @@ window.BENCHMARK_DATA = {
           190017,
           190017,
           190016,
+          190017,
           190017,
           190017,
           190017,
@@ -85191,7 +85413,8 @@ window.BENCHMARK_DATA = {
           533213.0974469866,
           393598.81961495534,
           521186.7364676339,
-          532793.5381556919
+          532793.5381556919,
+          538924.7826450893
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -85423,6 +85646,7 @@ window.BENCHMARK_DATA = {
           836541,
           836537,
           724509,
+          836541,
           836541
         ],
         "borderColor": "#A052B0",
@@ -85658,7 +85882,8 @@ window.BENCHMARK_DATA = {
           810430.9427083334,
           603278.5404146635,
           869220.2630208334,
-          848890.3780924479
+          848890.3780924479,
+          800877.1342447917
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -85890,7 +86115,8 @@ window.BENCHMARK_DATA = {
           1139726,
           1139721,
           1139724,
-          1139725
+          1139725,
+          1139726
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -86125,7 +86351,8 @@ window.BENCHMARK_DATA = {
           930271.6513671875,
           745051.3375901442,
           1148260.0223958334,
-          1014722.333984375
+          1014722.333984375,
+          972390.6575055803
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -86357,7 +86584,8 @@ window.BENCHMARK_DATA = {
           2194325,
           2194324,
           2194291,
-          2194287
+          2194287,
+          2194291
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -87697,6 +87925,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 17:54:08 2026 \u002B0100",
         "message": "ci: align the build pipeline with aweXpect and Testably.Abstractions (#1290)"
+      },
+      {
+        "sha": "e6c894b47e9c0221db5b6545f77a5b40ad5d4901",
+        "author": "dependabot[bot]",
+        "date": "Fri Dec 11 18:22:09 2026 \u002B0000",
+        "message": "chore: Bump the awexpect group with 4 updates (#1292)"
       }
     ],
     "labels": [
@@ -87920,7 +88154,8 @@ window.BENCHMARK_DATA = {
       "1ef32f11",
       "2e03b525",
       "4483dd92",
-      "ddecbe52"
+      "ddecbe52",
+      "e6c894b4"
     ],
     "datasets": [
       {
@@ -88147,7 +88382,8 @@ window.BENCHMARK_DATA = {
           111694.19042029747,
           85865.92510986328,
           68706.52285766602,
-          81460.92116001675
+          81460.92116001675,
+          67949.78456467848
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -88379,6 +88615,7 @@ window.BENCHMARK_DATA = {
           105745,
           105745,
           105744,
+          105745,
           105745
         ],
         "borderColor": "#63A2AC",
@@ -88614,7 +88851,8 @@ window.BENCHMARK_DATA = {
           56477.82604980469,
           45028.14420979818,
           43946.74334716797,
-          52461.87318929037
+          52461.87318929037,
+          44771.25666155134
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -88845,6 +89083,7 @@ window.BENCHMARK_DATA = {
           121101,
           121097,
           121097,
+          121101,
           121101,
           121101
         ],
@@ -89081,7 +89320,8 @@ window.BENCHMARK_DATA = {
           1129334.23203125,
           936619.9067382812,
           1110683.8578404018,
-          1416809.9317708334
+          1416809.9317708334,
+          1083547.5701497395
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -89313,7 +89553,8 @@ window.BENCHMARK_DATA = {
           936191,
           1048197,
           1048477,
-          1048406
+          1048406,
+          936838
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -89548,7 +89789,8 @@ window.BENCHMARK_DATA = {
           1632085.0452223558,
           1349280.4761117788,
           1409024.405970982,
-          1845842.4572916667
+          1845842.4572916667,
+          1423559.2161458333
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -89780,7 +90022,8 @@ window.BENCHMARK_DATA = {
           1515721,
           1515722,
           1515916,
-          1515916
+          1515916,
+          1515858
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -90015,7 +90258,8 @@ window.BENCHMARK_DATA = {
           1405336.2892127405,
           1198682.6299579327,
           1312469.921484375,
-          1768313.1344651442
+          1768313.1344651442,
+          1249795.096875
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -90247,7 +90491,8 @@ window.BENCHMARK_DATA = {
           2221357,
           2221357,
           2221423,
-          2221384
+          2221384,
+          2221424
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -90480,7 +90725,8 @@ window.BENCHMARK_DATA = {
           187998.45569661458,
           145551.24400916466,
           140224.1107700893,
-          174619.21697591146
+          174619.21697591146,
+          139919.95997721356
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -90707,6 +90953,7 @@ window.BENCHMARK_DATA = {
           265345,
           265345,
           265344,
+          265345,
           265345,
           265345,
           265345,
@@ -92002,6 +92249,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 17:54:08 2026 \u002B0100",
         "message": "ci: align the build pipeline with aweXpect and Testably.Abstractions (#1290)"
+      },
+      {
+        "sha": "e6c894b47e9c0221db5b6545f77a5b40ad5d4901",
+        "author": "dependabot[bot]",
+        "date": "Fri Dec 11 18:22:09 2026 \u002B0000",
+        "message": "chore: Bump the awexpect group with 4 updates (#1292)"
       }
     ],
     "labels": [
@@ -92217,7 +92470,8 @@ window.BENCHMARK_DATA = {
       "1ef32f11",
       "2e03b525",
       "4483dd92",
-      "ddecbe52"
+      "ddecbe52",
+      "e6c894b4"
     ],
     "datasets": [
       {
@@ -92436,7 +92690,8 @@ window.BENCHMARK_DATA = {
           593.7043986002604,
           269.00254407295813,
           553.1693501154582,
-          540.0871306199294
+          540.0871306199294,
+          849.6746563593547
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -92555,6 +92810,7 @@ window.BENCHMARK_DATA = {
           1544,
           1544,
           1560,
+          1568,
           1568,
           1568,
           1568,
@@ -92887,7 +93143,8 @@ window.BENCHMARK_DATA = {
           329.30953833262123,
           169.9101686477661,
           328.12593678065707,
-          220.8962985277176
+          220.8962985277176,
+          263.7859741279057
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -92899,6 +93156,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1088,
           1088,
           1088,
           1088,
@@ -93338,7 +93596,8 @@ window.BENCHMARK_DATA = {
           492.6271997179304,
           240.8143432378769,
           440.7665040969849,
-          294.8908663529616
+          294.8908663529616,
+          377.5177335739136
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -93502,6 +93761,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1392,
           1392,
           1392,
           1392,
@@ -93789,7 +94049,8 @@ window.BENCHMARK_DATA = {
           51209.46512545072,
           14661.599548339844,
           24335.94499860491,
-          36055.03534807478
+          36055.03534807478,
+          71286.40288837139
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -94013,7 +94274,8 @@ window.BENCHMARK_DATA = {
           10031,
           10032,
           10121,
-          10029
+          10029,
+          10030
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -94240,7 +94502,8 @@ window.BENCHMARK_DATA = {
           7727.135518755232,
           3953.350274658203,
           7339.3300791422525,
-          5247.636292090783
+          5247.636292090783,
+          7335.868785603841
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -94447,6 +94710,7 @@ window.BENCHMARK_DATA = {
           10248,
           10248,
           10416,
+          10248,
           10248,
           10248,
           10248,
@@ -94691,7 +94955,8 @@ window.BENCHMARK_DATA = {
           7864.954478963216,
           3881.9209929874964,
           6374.432940673828,
-          5090.730007716587
+          5090.730007716587,
+          7363.754995218913
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -94915,7 +95180,8 @@ window.BENCHMARK_DATA = {
           11863,
           11853,
           11848,
-          11966
+          11966,
+          11854
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -96207,6 +96473,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 17:54:08 2026 \u002B0100",
         "message": "ci: align the build pipeline with aweXpect and Testably.Abstractions (#1290)"
+      },
+      {
+        "sha": "e6c894b47e9c0221db5b6545f77a5b40ad5d4901",
+        "author": "dependabot[bot]",
+        "date": "Fri Dec 11 18:22:09 2026 \u002B0000",
+        "message": "chore: Bump the awexpect group with 4 updates (#1292)"
       }
     ],
     "labels": [
@@ -96422,7 +96694,8 @@ window.BENCHMARK_DATA = {
       "1ef32f11",
       "2e03b525",
       "4483dd92",
-      "ddecbe52"
+      "ddecbe52",
+      "e6c894b4"
     ],
     "datasets": [
       {
@@ -96641,7 +96914,8 @@ window.BENCHMARK_DATA = {
           1981.5515594482422,
           1118.6718453089395,
           1917.535800933838,
-          1233.4669470469157
+          1233.4669470469157,
+          1560.4823502760667
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -96760,6 +97034,7 @@ window.BENCHMARK_DATA = {
           4016,
           4016,
           4032,
+          4040,
           4040,
           4040,
           4040,
@@ -97092,7 +97367,8 @@ window.BENCHMARK_DATA = {
           1214.1863570894513,
           661.3293468475342,
           1146.0537239074706,
-          814.7067632039387
+          814.7067632039387,
+          952.8170284858116
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -97104,6 +97380,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2960,
           2960,
           2960,
           2960,
@@ -97543,7 +97820,8 @@ window.BENCHMARK_DATA = {
           3982.2151555379232,
           2135.2023162841797,
           3728.139805348714,
-          2475.1382588704428
+          2475.1382588704428,
+          3382.884670003255
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -97707,6 +97985,7 @@ window.BENCHMARK_DATA = {
           8600,
           8600,
           8600,
+          8328,
           8328,
           8328,
           8328,
@@ -97994,7 +98273,8 @@ window.BENCHMARK_DATA = {
           64327.00240071615,
           23153.326422119142,
           44232.851135253906,
-          46801.24588716947
+          46801.24588716947,
+          85829.1653076172
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -98218,6 +98498,7 @@ window.BENCHMARK_DATA = {
           25113,
           25114,
           25220,
+          25114,
           25114
         ],
         "borderColor": "#A052B0",
@@ -98445,7 +98726,8 @@ window.BENCHMARK_DATA = {
           23392.355640956335,
           13179.343151855468,
           21509.552648925783,
-          17021.255115215594
+          17021.255115215594,
+          22829.9590650286
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -98669,6 +98951,7 @@ window.BENCHMARK_DATA = {
           23481,
           23481,
           23480,
+          23481,
           23481
         ],
         "borderColor": "#5E2750",
@@ -98896,7 +99179,8 @@ window.BENCHMARK_DATA = {
           30994.96778564453,
           15197.71063701923,
           26951.167435709634,
-          20271.79017991286
+          20271.79017991286,
+          28228.582706996374
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -99120,7 +99404,8 @@ window.BENCHMARK_DATA = {
           55219,
           55216,
           55213,
-          55328
+          55328,
+          55216
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -100412,6 +100697,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 17:54:08 2026 \u002B0100",
         "message": "ci: align the build pipeline with aweXpect and Testably.Abstractions (#1290)"
+      },
+      {
+        "sha": "e6c894b47e9c0221db5b6545f77a5b40ad5d4901",
+        "author": "dependabot[bot]",
+        "date": "Fri Dec 11 18:22:09 2026 \u002B0000",
+        "message": "chore: Bump the awexpect group with 4 updates (#1292)"
       }
     ],
     "labels": [
@@ -100627,7 +100918,8 @@ window.BENCHMARK_DATA = {
       "1ef32f11",
       "2e03b525",
       "4483dd92",
-      "ddecbe52"
+      "ddecbe52",
+      "e6c894b4"
     ],
     "datasets": [
       {
@@ -100846,7 +101138,8 @@ window.BENCHMARK_DATA = {
           163577.9231282552,
           90608.9740600586,
           157921.620703125,
-          98184.90969412668
+          98184.90969412668,
+          123726.3397623698
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -101045,6 +101338,7 @@ window.BENCHMARK_DATA = {
           273320,
           273321,
           273320,
+          273321,
           273321,
           273321,
           273321,
@@ -101297,7 +101591,8 @@ window.BENCHMARK_DATA = {
           100879.19391276041,
           56373.28612409319,
           97951.27596842448,
-          68301.21063639323
+          68301.21063639323,
+          79774.65852050782
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -101521,6 +101816,7 @@ window.BENCHMARK_DATA = {
           208882,
           208883,
           208881,
+          208883,
           208883
         ],
         "borderColor": "#E84393",
@@ -101748,7 +102044,8 @@ window.BENCHMARK_DATA = {
           355293.4598632812,
           195707.78119365984,
           337498.3205403646,
-          234690.61040387835
+          234690.61040387835,
+          316058.20640345983
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -101972,7 +102269,8 @@ window.BENCHMARK_DATA = {
           637530,
           637529,
           637530,
-          637529
+          637529,
+          637530
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -102199,7 +102497,8 @@ window.BENCHMARK_DATA = {
           1641312.6059895833,
           787463.8263811384,
           1335450.746844952,
-          1139629.5756510417
+          1139629.5756510417,
+          1492169.1970052083
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -102423,6 +102722,7 @@ window.BENCHMARK_DATA = {
           1692633,
           1692671,
           1692679,
+          1692680,
           1692680
         ],
         "borderColor": "#A052B0",
@@ -102650,7 +102950,8 @@ window.BENCHMARK_DATA = {
           1726287.3828125,
           937988.4451171875,
           1484231.9346354166,
-          1278990.4672475962
+          1278990.4672475962,
+          1681217.3626302083
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -102874,7 +103175,8 @@ window.BENCHMARK_DATA = {
           1468879,
           1468910,
           1468806,
-          1468915
+          1468915,
+          1468916
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -103101,7 +103403,8 @@ window.BENCHMARK_DATA = {
           3758756.880989583,
           1685333.7615885416,
           2791378.65625,
-          2169533.241629464
+          2169533.241629464,
+          2824297.4462139425
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -103325,7 +103628,8 @@ window.BENCHMARK_DATA = {
           4803303,
           4803375,
           4803191,
-          4803673
+          4803673,
+          4803385
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -104413,6 +104717,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 17:54:08 2026 \u002B0100",
         "message": "ci: align the build pipeline with aweXpect and Testably.Abstractions (#1290)"
+      },
+      {
+        "sha": "e6c894b47e9c0221db5b6545f77a5b40ad5d4901",
+        "author": "dependabot[bot]",
+        "date": "Fri Dec 11 18:22:09 2026 \u002B0000",
+        "message": "chore: Bump the awexpect group with 4 updates (#1292)"
       }
     ],
     "labels": [
@@ -104594,7 +104904,8 @@ window.BENCHMARK_DATA = {
       "1ef32f11",
       "2e03b525",
       "4483dd92",
-      "ddecbe52"
+      "ddecbe52",
+      "e6c894b4"
     ],
     "datasets": [
       {
@@ -104779,7 +105090,8 @@ window.BENCHMARK_DATA = {
           272.1574652671814,
           372.5745698724474,
           208.40005941050393,
-          175.0548714160919
+          175.0548714160919,
+          304.6569756825765
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -104864,6 +105176,7 @@ window.BENCHMARK_DATA = {
           1024,
           1024,
           1024,
+          1032,
           1032,
           1032,
           1032,
@@ -105162,7 +105475,8 @@ window.BENCHMARK_DATA = {
           374.4343916819646,
           509.51835397084557,
           291.961323483785,
-          254.26528235582205
+          254.26528235582205,
+          406.3996255057199
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -105174,6 +105488,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1616,
           1616,
           1616,
           1616,
@@ -105545,7 +105860,8 @@ window.BENCHMARK_DATA = {
           490.7468718210856,
           703.2089692433675,
           401.03392763137816,
-          348.3784500635587
+          348.3784500635587,
+          558.8770415941874
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -105675,6 +105991,7 @@ window.BENCHMARK_DATA = {
           2632,
           2632,
           2632,
+          1896,
           1896,
           1896,
           1896,
@@ -105928,7 +106245,8 @@ window.BENCHMARK_DATA = {
           105681.64468149039,
           75737.1008626302,
           46295.196118164065,
-          40095.83375767299
+          40095.83375767299,
+          62050.120361328125
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -106118,7 +106436,8 @@ window.BENCHMARK_DATA = {
           23302,
           23307,
           23318,
-          23318
+          23318,
+          23307
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -106311,7 +106630,8 @@ window.BENCHMARK_DATA = {
           11373.547103881836,
           13276.028234209332,
           8213.646212259928,
-          6929.644283548991
+          6929.644283548991,
+          10787.117630004883
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -106501,7 +106821,8 @@ window.BENCHMARK_DATA = {
           19553,
           19515,
           19743,
-          19743
+          19743,
+          19515
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -106694,7 +107015,8 @@ window.BENCHMARK_DATA = {
           8296.822708129883,
           8674.679492405483,
           5861.765225219727,
-          5206.742581587571
+          5206.742581587571,
+          7180.895777893066
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -106884,7 +107206,8 @@ window.BENCHMARK_DATA = {
           14332,
           14324,
           14332,
-          14332
+          14332,
+          14325
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -107972,6 +108295,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 17:54:08 2026 \u002B0100",
         "message": "ci: align the build pipeline with aweXpect and Testably.Abstractions (#1290)"
+      },
+      {
+        "sha": "e6c894b47e9c0221db5b6545f77a5b40ad5d4901",
+        "author": "dependabot[bot]",
+        "date": "Fri Dec 11 18:22:09 2026 \u002B0000",
+        "message": "chore: Bump the awexpect group with 4 updates (#1292)"
       }
     ],
     "labels": [
@@ -108153,7 +108482,8 @@ window.BENCHMARK_DATA = {
       "1ef32f11",
       "2e03b525",
       "4483dd92",
-      "ddecbe52"
+      "ddecbe52",
+      "e6c894b4"
     ],
     "datasets": [
       {
@@ -108338,7 +108668,8 @@ window.BENCHMARK_DATA = {
           1258.4450730641684,
           1598.131229654948,
           947.9334480579083,
-          863.6721316065107
+          863.6721316065107,
+          1271.0624562581381
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -108423,6 +108754,7 @@ window.BENCHMARK_DATA = {
           3040,
           3040,
           3040,
+          3048,
           3048,
           3048,
           3048,
@@ -108721,7 +109053,8 @@ window.BENCHMARK_DATA = {
           1187.2295656204224,
           1555.579008102417,
           944.468619410197,
-          838.4841809272766
+          838.4841809272766,
+          1291.3583714621407
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -108733,6 +109066,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          3488,
           3488,
           3488,
           3488,
@@ -109104,7 +109438,8 @@ window.BENCHMARK_DATA = {
           3472.3424201378457,
           4292.691901143392,
           2723.971943537394,
-          2398.603170077006
+          2398.603170077006,
+          3347.8573219299315
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -109234,6 +109569,7 @@ window.BENCHMARK_DATA = {
           9440,
           9440,
           9440,
+          8528,
           8528,
           8528,
           8528,
@@ -109487,7 +109823,8 @@ window.BENCHMARK_DATA = {
           139899.9722330729,
           114708.30607386997,
           67392.36973470052,
-          55671.104488118486
+          55671.104488118486,
+          93314.40389811198
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -109677,7 +110014,8 @@ window.BENCHMARK_DATA = {
           41152,
           41146,
           41152,
-          41151
+          41151,
+          41141
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -109870,7 +110208,8 @@ window.BENCHMARK_DATA = {
           20206.62977701823,
           23280.960095214843,
           15912.05224609375,
-          13634.372246805828
+          13634.372246805828,
+          18791.234708150227
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -110060,7 +110399,8 @@ window.BENCHMARK_DATA = {
           30101,
           30082,
           31330,
-          31334
+          31334,
+          30082
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -110253,7 +110593,8 @@ window.BENCHMARK_DATA = {
           32636.076920572916,
           36775.25337001256,
           24844.45538330078,
-          21263.94724527995
+          21263.94724527995,
+          28513.60332438151
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -110443,7 +110784,8 @@ window.BENCHMARK_DATA = {
           60495,
           60493,
           60496,
-          60496
+          60496,
+          60493
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -111531,6 +111873,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 17:54:08 2026 \u002B0100",
         "message": "ci: align the build pipeline with aweXpect and Testably.Abstractions (#1290)"
+      },
+      {
+        "sha": "e6c894b47e9c0221db5b6545f77a5b40ad5d4901",
+        "author": "dependabot[bot]",
+        "date": "Fri Dec 11 18:22:09 2026 \u002B0000",
+        "message": "chore: Bump the awexpect group with 4 updates (#1292)"
       }
     ],
     "labels": [
@@ -111712,7 +112060,8 @@ window.BENCHMARK_DATA = {
       "1ef32f11",
       "2e03b525",
       "4483dd92",
-      "ddecbe52"
+      "ddecbe52",
+      "e6c894b4"
     ],
     "datasets": [
       {
@@ -111897,7 +112246,8 @@ window.BENCHMARK_DATA = {
           108719.41990309495,
           141141.29917689733,
           88985.11052997295,
-          77087.70378230169
+          77087.70378230169,
+          109081.91967773438
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -112087,7 +112437,8 @@ window.BENCHMARK_DATA = {
           224809,
           224809,
           224809,
-          224809
+          224809,
+          224808
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -112280,7 +112631,8 @@ window.BENCHMARK_DATA = {
           89791.56334577288,
           118507.2574898856,
           73262.18778773716,
-          65772.96641188402
+          65772.96641188402,
+          96592.90965983072
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -112470,6 +112822,7 @@ window.BENCHMARK_DATA = {
           209408,
           209409,
           209408,
+          209409,
           209409
         ],
         "borderColor": "#E84393",
@@ -112663,7 +113016,8 @@ window.BENCHMARK_DATA = {
           298213.92861703725,
           370213.11832682294,
           233747.3109654018,
-          210608.13041178384
+          210608.13041178384,
+          286725.8900065104
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -112853,7 +113207,8 @@ window.BENCHMARK_DATA = {
           569234,
           569234,
           569233,
-          569232
+          569232,
+          569234
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -113046,7 +113401,8 @@ window.BENCHMARK_DATA = {
           3121673.110546875,
           3148544.2380022323,
           2281662.732421875,
-          1965449.5065104167
+          1965449.5065104167,
+          2488364.193229167
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -113236,7 +113592,8 @@ window.BENCHMARK_DATA = {
           1936409,
           1936120,
           1936392,
-          1936410
+          1936410,
+          1936120
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -113429,7 +113786,8 @@ window.BENCHMARK_DATA = {
           930975.5447126116,
           1006997.7032752404,
           782145.8676060268,
-          659022.496126302
+          659022.496126302,
+          810311.5091145834
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -113619,7 +113977,8 @@ window.BENCHMARK_DATA = {
           1119052,
           1117076,
           1231480,
-          1231480
+          1231480,
+          1117064
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -113812,7 +114171,8 @@ window.BENCHMARK_DATA = {
           3245542.7208533655,
           3674312.8234375,
           2585107.1383928573,
-          2085366.9955729167
+          2085366.9955729167,
+          2879347.5167410714
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -114002,7 +114362,8 @@ window.BENCHMARK_DATA = {
           5051806,
           5051646,
           5051804,
-          5051793
+          5051793,
+          5051646
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -115090,6 +115451,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 11 17:54:08 2026 \u002B0100",
         "message": "ci: align the build pipeline with aweXpect and Testably.Abstractions (#1290)"
+      },
+      {
+        "sha": "e6c894b47e9c0221db5b6545f77a5b40ad5d4901",
+        "author": "dependabot[bot]",
+        "date": "Fri Dec 11 18:22:09 2026 \u002B0000",
+        "message": "chore: Bump the awexpect group with 4 updates (#1292)"
       }
     ],
     "labels": [
@@ -115271,7 +115638,8 @@ window.BENCHMARK_DATA = {
       "1ef32f11",
       "2e03b525",
       "4483dd92",
-      "ddecbe52"
+      "ddecbe52",
+      "e6c894b4"
     ],
     "datasets": [
       {
@@ -115456,7 +115824,8 @@ window.BENCHMARK_DATA = {
           3434.8835060119627,
           2664.5658877054852,
           3381.1711669921874,
-          3489.4257019587926
+          3489.4257019587926,
+          3512.2011514027913
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -115541,6 +115910,7 @@ window.BENCHMARK_DATA = {
           2288,
           2288,
           2288,
+          2296,
           2296,
           2296,
           2296,
@@ -115839,7 +116209,8 @@ window.BENCHMARK_DATA = {
           3143.376463317871,
           2470.5119822365896,
           3084.3683670588903,
-          3121.9411454881943
+          3121.9411454881943,
+          3096.435317448207
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -115851,6 +116222,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2288,
           2288,
           2288,
           2288,
@@ -116222,7 +116594,8 @@ window.BENCHMARK_DATA = {
           3491.7328837076825,
           2771.4086100260415,
           3519.7864952087402,
-          3484.897111002604
+          3484.897111002604,
+          3457.114118722769
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -116352,6 +116725,7 @@ window.BENCHMARK_DATA = {
           2912,
           2912,
           2912,
+          2640,
           2640,
           2640,
           2640,
@@ -116605,7 +116979,8 @@ window.BENCHMARK_DATA = {
           14667.706376211983,
           10409.612694373498,
           13419.841752272387,
-          14970.578841073173
+          14970.578841073173,
+          14378.708803617037
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -116750,6 +117125,7 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11049,
+          11048,
           11048,
           11048,
           11048,
@@ -116988,7 +117364,8 @@ window.BENCHMARK_DATA = {
           13221.74696451823,
           9005.945073054387,
           11389.897614542644,
-          12633.763799031576
+          12633.763799031576,
+          12937.825532023113
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -117178,7 +117555,8 @@ window.BENCHMARK_DATA = {
           14633,
           14633,
           14633,
-          15025
+          15025,
+          14633
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -117371,7 +117749,8 @@ window.BENCHMARK_DATA = {
           13810.028450012207,
           9459.15983428955,
           12015.96225382487,
-          13871.990855916341
+          13871.990855916341,
+          13364.409783935547
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -117555,6 +117934,7 @@ window.BENCHMARK_DATA = {
           14614,
           14614,
           14614,
+          14620,
           14620,
           14620,
           14620,
