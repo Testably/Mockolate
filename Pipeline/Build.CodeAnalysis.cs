@@ -20,6 +20,7 @@ partial class Build
 				.SetProjectKey("Testably_Mockolate")
 				.AddVSTestReports(TestResultsDirectory / "*.trx")
 				.AddGenericCoveragePaths(TestResultsDirectory / "reports" / "SonarQube.xml")
+				.AddCoverageExclusions(".github/**")
 				.SetPullRequestOrBranchName(GitHubActions, GitVersion)
 				.SetVersion(GitVersion.SemVer)
 				.SetQualityGateWait(GitHubActions?.IsPullRequest == true)
