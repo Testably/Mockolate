@@ -2556,6 +2556,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 16:04:26 2026 \u002B0100",
         "message": "ci: exclude .github from code coverage (#1295)"
+      },
+      {
+        "sha": "d46a592dd009107c133c15c2b54081bac685869e",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1296)"
       }
     ],
     "labels": [
@@ -2984,7 +2990,8 @@ window.BENCHMARK_DATA = {
       "ddecbe52",
       "e6c894b4",
       "d1619c6c",
-      "c973e45c"
+      "c973e45c",
+      "d46a592d"
     ],
     "datasets": [
       {
@@ -3416,7 +3423,8 @@ window.BENCHMARK_DATA = {
           117.50791487326988,
           217.79278264045715,
           183.96909150055475,
-          208.21896881716592
+          208.21896881716592,
+          160.75567353566487
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3745,6 +3753,7 @@ window.BENCHMARK_DATA = {
           800,
           800,
           800,
+          808,
           808,
           808,
           808,
@@ -4293,7 +4302,8 @@ window.BENCHMARK_DATA = {
           12269.796278889973,
           64071.18282063802,
           18410.983317057293,
-          63015.204410807295
+          63015.204410807295,
+          16996.776944673977
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4730,7 +4740,8 @@ window.BENCHMARK_DATA = {
           9056,
           9056,
           9046,
-          9056
+          9056,
+          9046
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5170,7 +5181,8 @@ window.BENCHMARK_DATA = {
           2224.2008335406963,
           4821.614174979074,
           3238.66763481727,
-          4622.91431590489
+          4622.91431590489,
+          3263.7438418070474
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5331,6 +5343,7 @@ window.BENCHMARK_DATA = {
           7896,
           7896,
           7896,
+          7864,
           7864,
           7864,
           7864,
@@ -6047,7 +6060,8 @@ window.BENCHMARK_DATA = {
           2151.92049906804,
           4763.010679517473,
           3007.913485209147,
-          4705.498027038574
+          4705.498027038574,
+          2534.083165032523
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -6484,7 +6498,8 @@ window.BENCHMARK_DATA = {
           6930,
           6930,
           6924,
-          6930
+          6930,
+          6924
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -6924,7 +6939,8 @@ window.BENCHMARK_DATA = {
           122.3578212431499,
           211.69149255752563,
           186.97701274431668,
-          198.2762076059977
+          198.2762076059977,
+          166.80918053480295
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -7090,6 +7106,7 @@ window.BENCHMARK_DATA = {
           736,
           736,
           736,
+          616,
           616,
           616,
           616,
@@ -7801,7 +7818,8 @@ window.BENCHMARK_DATA = {
           159.40494784287043,
           299.7917689005534,
           257.77967456976575,
-          251.77762594223023
+          251.77762594223023,
+          231.7854940255483
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -8175,6 +8193,7 @@ window.BENCHMARK_DATA = {
           1352,
           1352,
           1352,
+          1064,
           1064,
           1064,
           1064,
@@ -10808,6 +10827,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 16:04:26 2026 \u002B0100",
         "message": "ci: exclude .github from code coverage (#1295)"
+      },
+      {
+        "sha": "d46a592dd009107c133c15c2b54081bac685869e",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1296)"
       }
     ],
     "labels": [
@@ -11236,7 +11261,8 @@ window.BENCHMARK_DATA = {
       "ddecbe52",
       "e6c894b4",
       "d1619c6c",
-      "c973e45c"
+      "c973e45c",
+      "d46a592d"
     ],
     "datasets": [
       {
@@ -11668,7 +11694,8 @@ window.BENCHMARK_DATA = {
           132.6694520632426,
           134.4640418120793,
           181.48006397883097,
-          133.4646448771159
+          133.4646448771159,
+          134.9486356417338
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -11997,6 +12024,7 @@ window.BENCHMARK_DATA = {
           712,
           712,
           712,
+          720,
           720,
           720,
           720,
@@ -12545,7 +12573,8 @@ window.BENCHMARK_DATA = {
           11034.977042061942,
           9988.267919921875,
           15658.564069475446,
-          9707.416692097982
+          9707.416692097982,
+          11317.95205453726
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -12981,6 +13010,7 @@ window.BENCHMARK_DATA = {
           12761,
           12761,
           12760,
+          12761,
           12761,
           12761
         ],
@@ -13422,7 +13452,8 @@ window.BENCHMARK_DATA = {
           4383.813945515951,
           4134.701987711588,
           5961.09501178448,
-          3815.603584289551
+          3815.603584289551,
+          4504.223067692348
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -13583,6 +13614,7 @@ window.BENCHMARK_DATA = {
           9264,
           9264,
           9264,
+          9192,
           9192,
           9192,
           9192,
@@ -14299,7 +14331,8 @@ window.BENCHMARK_DATA = {
           197180.79895958534,
           107229.15958658855,
           225404.56947544642,
-          109067.84842122396
+          109067.84842122396,
+          198027.7498860677
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -14736,7 +14769,8 @@ window.BENCHMARK_DATA = {
           15618,
           15579,
           15618,
-          15579
+          15579,
+          15618
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -15176,7 +15210,8 @@ window.BENCHMARK_DATA = {
           153.8034202201026,
           168.838277220726,
           196.97629148165385,
-          160.22508817059654
+          160.22508817059654,
+          159.24444326987634
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -15317,6 +15352,7 @@ window.BENCHMARK_DATA = {
           7352,
           7352,
           7352,
+          512,
           512,
           512,
           512,
@@ -16053,7 +16089,8 @@ window.BENCHMARK_DATA = {
           135.04865743432725,
           179.09369756380718,
           210.1896718819936,
-          151.78493973414103
+          151.78493973414103,
+          152.46744837760926
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -16187,6 +16224,7 @@ window.BENCHMARK_DATA = {
           1376,
           1376,
           1376,
+          1392,
           1392,
           1392,
           1392,
@@ -19060,6 +19098,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 16:04:26 2026 \u002B0100",
         "message": "ci: exclude .github from code coverage (#1295)"
+      },
+      {
+        "sha": "d46a592dd009107c133c15c2b54081bac685869e",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1296)"
       }
     ],
     "labels": [
@@ -19488,7 +19532,8 @@ window.BENCHMARK_DATA = {
       "ddecbe52",
       "e6c894b4",
       "d1619c6c",
-      "c973e45c"
+      "c973e45c",
+      "d46a592d"
     ],
     "datasets": [
       {
@@ -19920,7 +19965,8 @@ window.BENCHMARK_DATA = {
           544.5079346338908,
           373.0175705637251,
           573.7873524938311,
-          522.5514585494996
+          522.5514585494996,
+          479.1739362080892
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -20249,6 +20295,7 @@ window.BENCHMARK_DATA = {
           1824,
           1824,
           1840,
+          1848,
           1848,
           1848,
           1848,
@@ -20797,7 +20844,8 @@ window.BENCHMARK_DATA = {
           592031.408203125,
           465377.9063251202,
           332770.6385416667,
-          593761.5337611607
+          593761.5337611607,
+          596271.1027483259
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -21234,7 +21282,8 @@ window.BENCHMARK_DATA = {
           38571,
           38914,
           38384,
-          38602
+          38602,
+          38603
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -21674,7 +21723,8 @@ window.BENCHMARK_DATA = {
           208099.85593959264,
           116113.62850247897,
           78873.01143973214,
-          210506.04684012276
+          210506.04684012276,
+          209030.68366350446
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -22111,6 +22161,7 @@ window.BENCHMARK_DATA = {
           28156,
           28104,
           28086,
+          28100,
           28100
         ],
         "borderColor": "#5E2750",
@@ -22551,7 +22602,8 @@ window.BENCHMARK_DATA = {
           243708.25798152044,
           147710.8801920573,
           96821.23477376302,
-          241482.86624581474
+          241482.86624581474,
+          245292.74659946986
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -22988,7 +23040,8 @@ window.BENCHMARK_DATA = {
           30273,
           30273,
           30706,
-          30259
+          30259,
+          30273
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -23428,7 +23481,8 @@ window.BENCHMARK_DATA = {
           322.7798695197472,
           283.9762957890828,
           393.8843951906477,
-          352.47301387786865
+          352.47301387786865,
+          326.1855973096994
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -23865,6 +23919,7 @@ window.BENCHMARK_DATA = {
           1216,
           1216,
           1216,
+          1216,
           1216
         ],
         "borderColor": "#E84393",
@@ -24101,7 +24156,8 @@ window.BENCHMARK_DATA = {
           523.335224088033,
           420.31670846939085,
           601.1314020890457,
-          567.673917388916
+          567.673917388916,
+          524.9826340993245
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -24271,6 +24327,7 @@ window.BENCHMARK_DATA = {
           2208,
           2208,
           2208,
+          1744,
           1744,
           1744,
           1744,
@@ -26904,6 +26961,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 16:04:26 2026 \u002B0100",
         "message": "ci: exclude .github from code coverage (#1295)"
+      },
+      {
+        "sha": "d46a592dd009107c133c15c2b54081bac685869e",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1296)"
       }
     ],
     "labels": [
@@ -27332,7 +27395,8 @@ window.BENCHMARK_DATA = {
       "ddecbe52",
       "e6c894b4",
       "d1619c6c",
-      "c973e45c"
+      "c973e45c",
+      "d46a592d"
     ],
     "datasets": [
       {
@@ -27764,7 +27828,8 @@ window.BENCHMARK_DATA = {
           1239.1571135203044,
           1000.4468512901893,
           1545.1822080612183,
-          1283.8471155166626
+          1283.8471155166626,
+          1255.721715037028
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -28093,6 +28158,7 @@ window.BENCHMARK_DATA = {
           2760,
           2760,
           2776,
+          2784,
           2784,
           2784,
           2784,
@@ -28641,7 +28707,8 @@ window.BENCHMARK_DATA = {
           595836.408578726,
           475373.68205915176,
           368306.9576822917,
-          599853.3208333333
+          599853.3208333333,
+          607136.1380859375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -29078,6 +29145,7 @@ window.BENCHMARK_DATA = {
           48142,
           47496,
           48075,
+          48174,
           48174
         ],
         "borderColor": "#A052B0",
@@ -29518,7 +29586,8 @@ window.BENCHMARK_DATA = {
           227089.7928548177,
           131603.86946614584,
           103663.61199544271,
-          230086.27615559896
+          230086.27615559896,
+          227522.4474283854
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -29955,6 +30024,7 @@ window.BENCHMARK_DATA = {
           41271,
           41215,
           41209,
+          41215,
           41215
         ],
         "borderColor": "#5E2750",
@@ -30395,7 +30465,8 @@ window.BENCHMARK_DATA = {
           266013.2103841146,
           168896.2289876302,
           112901.22260742188,
-          270007.9859700521
+          270007.9859700521,
+          271790.7764973958
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -30832,6 +30903,7 @@ window.BENCHMARK_DATA = {
           49926,
           49930,
           50377,
+          49926,
           49926
         ],
         "borderColor": "#4A6FA5",
@@ -31272,7 +31344,8 @@ window.BENCHMARK_DATA = {
           796.5564434051514,
           688.4402828216553,
           901.6123065948486,
-          834.2826480229695
+          834.2826480229695,
+          805.7527044160025
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -31709,6 +31782,7 @@ window.BENCHMARK_DATA = {
           2296,
           2296,
           2296,
+          2296,
           2296
         ],
         "borderColor": "#E84393",
@@ -31945,7 +32019,8 @@ window.BENCHMARK_DATA = {
           2350.993244679769,
           1872.0714841570173,
           2610.550453186035,
-          2447.7983360290527
+          2447.7983360290527,
+          2319.4068078261157
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -32115,6 +32190,7 @@ window.BENCHMARK_DATA = {
           5248,
           5248,
           5248,
+          4808,
           4808,
           4808,
           4808,
@@ -34748,6 +34824,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 16:04:26 2026 \u002B0100",
         "message": "ci: exclude .github from code coverage (#1295)"
+      },
+      {
+        "sha": "d46a592dd009107c133c15c2b54081bac685869e",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1296)"
       }
     ],
     "labels": [
@@ -35176,7 +35258,8 @@ window.BENCHMARK_DATA = {
       "ddecbe52",
       "e6c894b4",
       "d1619c6c",
-      "c973e45c"
+      "c973e45c",
+      "d46a592d"
     ],
     "datasets": [
       {
@@ -35608,7 +35691,8 @@ window.BENCHMARK_DATA = {
           152.52826437950134,
           141.5431261221568,
           84.4245130499204,
-          78.63009357452393
+          78.63009357452393,
+          106.27536967167488
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -35937,6 +36021,7 @@ window.BENCHMARK_DATA = {
           592,
           592,
           592,
+          600,
           600,
           600,
           600,
@@ -36485,7 +36570,8 @@ window.BENCHMARK_DATA = {
           4725.0263432094025,
           3205.4765047709147,
           2913.370661808894,
-          2458.945405069987
+          2458.945405069987,
+          3402.1883550371444
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -36846,6 +36932,7 @@ window.BENCHMARK_DATA = {
           6552,
           6552,
           6840,
+          6552,
           6552,
           6552,
           6552,
@@ -37362,7 +37449,8 @@ window.BENCHMARK_DATA = {
           6161.667241414388,
           4476.981666056315,
           3588.3240074157716,
-          3068.2917766571045
+          3068.2917766571045,
+          4181.84306880406
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -37652,6 +37740,7 @@ window.BENCHMARK_DATA = {
           9320,
           9320,
           9320,
+          9816,
           9816,
           9816,
           9816,
@@ -38239,7 +38328,8 @@ window.BENCHMARK_DATA = {
           4682.433068411691,
           3138.104325358073,
           2824.0585013169507,
-          2537.363775525774
+          2537.363775525774,
+          3290.8382837931317
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -38675,6 +38765,7 @@ window.BENCHMARK_DATA = {
           7517,
           7517,
           7509,
+          7517,
           7517,
           7517
         ],
@@ -39116,7 +39207,8 @@ window.BENCHMARK_DATA = {
           195.14125474294028,
           187.07606191294533,
           147.49152719057523,
-          121.02873715987572
+          121.02873715987572,
+          154.05475280835077
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -39406,6 +39498,7 @@ window.BENCHMARK_DATA = {
           728,
           728,
           728,
+          808,
           808,
           808,
           808,
@@ -39993,7 +40086,8 @@ window.BENCHMARK_DATA = {
           275.9430640220642,
           255.6932888031006,
           180.30544584592184,
-          157.9094921429952
+          157.9094921429952,
+          194.66131971677143
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -40367,6 +40461,7 @@ window.BENCHMARK_DATA = {
           1424,
           1424,
           1424,
+          1088,
           1088,
           1088,
           1088,
@@ -43000,6 +43095,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 16:04:26 2026 \u002B0100",
         "message": "ci: exclude .github from code coverage (#1295)"
+      },
+      {
+        "sha": "d46a592dd009107c133c15c2b54081bac685869e",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1296)"
       }
     ],
     "labels": [
@@ -43428,7 +43529,8 @@ window.BENCHMARK_DATA = {
       "ddecbe52",
       "e6c894b4",
       "d1619c6c",
-      "c973e45c"
+      "c973e45c",
+      "d46a592d"
     ],
     "datasets": [
       {
@@ -43860,7 +43962,8 @@ window.BENCHMARK_DATA = {
           404.6175574620565,
           324.54645150502523,
           265.47203765596663,
-          243.4176510810852
+          243.4176510810852,
+          285.1392240524292
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -44189,6 +44292,7 @@ window.BENCHMARK_DATA = {
           1096,
           1096,
           1096,
+          1104,
           1104,
           1104,
           1104,
@@ -44737,7 +44841,8 @@ window.BENCHMARK_DATA = {
           6776.378623708089,
           4878.067420959473,
           4073.3152084350586,
-          3362.126340866089
+          3362.126340866089,
+          4880.898604838053
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -45098,6 +45203,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10824,
+          10536,
           10536,
           10536,
           10536,
@@ -45614,7 +45720,8 @@ window.BENCHMARK_DATA = {
           9057.567056274414,
           6333.395401509603,
           5052.209618631999,
-          4500.2725911821635
+          4500.2725911821635,
+          6436.8717239379885
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -46049,6 +46156,7 @@ window.BENCHMARK_DATA = {
           12841,
           12840,
           12841,
+          12840,
           12840,
           12840,
           12840
@@ -46491,7 +46599,8 @@ window.BENCHMARK_DATA = {
           8454.479718889508,
           5928.743199157715,
           5024.681197575161,
-          4054.5376942952475
+          4054.5376942952475,
+          5917.137689717611
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -46927,6 +47036,7 @@ window.BENCHMARK_DATA = {
           15754,
           15754,
           15748,
+          15754,
           15754,
           15754
         ],
@@ -47368,7 +47478,8 @@ window.BENCHMARK_DATA = {
           401.7525156656901,
           342.95983134783233,
           289.2872609070369,
-          267.21040480477467
+          267.21040480477467,
+          306.16190735499066
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -47658,6 +47769,7 @@ window.BENCHMARK_DATA = {
           1088,
           1088,
           1088,
+          1168,
           1168,
           1168,
           1168,
@@ -48245,7 +48357,8 @@ window.BENCHMARK_DATA = {
           1195.263229233878,
           1054.6116446177164,
           883.6011281694684,
-          770.2257554871695
+          770.2257554871695,
+          882.0619156020028
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -48619,6 +48732,7 @@ window.BENCHMARK_DATA = {
           3288,
           3288,
           3288,
+          2952,
           2952,
           2952,
           2952,
@@ -51252,6 +51366,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 16:04:26 2026 \u002B0100",
         "message": "ci: exclude .github from code coverage (#1295)"
+      },
+      {
+        "sha": "d46a592dd009107c133c15c2b54081bac685869e",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1296)"
       }
     ],
     "labels": [
@@ -51680,7 +51800,8 @@ window.BENCHMARK_DATA = {
       "ddecbe52",
       "e6c894b4",
       "d1619c6c",
-      "c973e45c"
+      "c973e45c",
+      "d46a592d"
     ],
     "datasets": [
       {
@@ -52112,7 +52233,8 @@ window.BENCHMARK_DATA = {
           264.74020195007324,
           225.79781748453777,
           189.11916778768813,
-          312.6825637083787
+          312.6825637083787,
+          178.31201244990032
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -52536,6 +52658,7 @@ window.BENCHMARK_DATA = {
           928,
           928,
           976,
+          928,
           928,
           928,
           928,
@@ -52989,7 +53112,8 @@ window.BENCHMARK_DATA = {
           7898.986990121694,
           8198.686018880207,
           5750.702667236328,
-          11055.725394112724
+          11055.725394112724,
+          5798.178572591146
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -53426,7 +53550,8 @@ window.BENCHMARK_DATA = {
           10569,
           10569,
           10456,
-          10569
+          10569,
+          10568
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -53866,7 +53991,8 @@ window.BENCHMARK_DATA = {
           5682.220263671875,
           5454.6780024937225,
           4061.9479166666665,
-          8103.44829305013
+          8103.44829305013,
+          4080.5680389404297
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -54240,6 +54366,7 @@ window.BENCHMARK_DATA = {
           11664,
           11664,
           11664,
+          11688,
           11688,
           11688,
           11688,
@@ -54743,7 +54870,8 @@ window.BENCHMARK_DATA = {
           5582.073162078857,
           5855.657727559407,
           4057.748247273763,
-          8088.719017537435
+          8088.719017537435,
+          4190.667200724284
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -55169,6 +55297,7 @@ window.BENCHMARK_DATA = {
           11191,
           11191,
           11191,
+          11196,
           11196,
           11196,
           11196,
@@ -55620,7 +55749,8 @@ window.BENCHMARK_DATA = {
           142.44778668880463,
           143.65953501371237,
           119.28901834487915,
-          168.52161890268326
+          168.52161890268326,
+          119.71213256518045
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -55786,6 +55916,7 @@ window.BENCHMARK_DATA = {
           616,
           616,
           616,
+          672,
           672,
           672,
           672,
@@ -56497,7 +56628,8 @@ window.BENCHMARK_DATA = {
           218.83111340204874,
           295.04205694198606,
           178.50064812103906,
-          258.4898577372233
+          258.4898577372233,
+          184.66211833953858
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -56871,6 +57003,7 @@ window.BENCHMARK_DATA = {
           1464,
           1464,
           1464,
+          1096,
           1096,
           1096,
           1096,
@@ -59504,6 +59637,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 16:04:26 2026 \u002B0100",
         "message": "ci: exclude .github from code coverage (#1295)"
+      },
+      {
+        "sha": "d46a592dd009107c133c15c2b54081bac685869e",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1296)"
       }
     ],
     "labels": [
@@ -59932,7 +60071,8 @@ window.BENCHMARK_DATA = {
       "ddecbe52",
       "e6c894b4",
       "d1619c6c",
-      "c973e45c"
+      "c973e45c",
+      "d46a592d"
     ],
     "datasets": [
       {
@@ -60364,7 +60504,8 @@ window.BENCHMARK_DATA = {
           544.4152356465657,
           581.4146230697631,
           467.74667285038873,
-          656.3310364405314
+          656.3310364405314,
+          468.7604597409566
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -60788,6 +60929,7 @@ window.BENCHMARK_DATA = {
           1792,
           1792,
           1840,
+          1792,
           1792,
           1792,
           1792,
@@ -61241,7 +61383,8 @@ window.BENCHMARK_DATA = {
           12562.549541219076,
           13214.497396850586,
           9256.2302927653,
-          17483.47455851237
+          17483.47455851237,
+          8986.392787388393
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -61678,6 +61821,7 @@ window.BENCHMARK_DATA = {
           18505,
           18505,
           17385,
+          18505,
           18505
         ],
         "borderColor": "#A052B0",
@@ -62118,7 +62262,8 @@ window.BENCHMARK_DATA = {
           12729.04847247784,
           13152.034802246093,
           9156.237308502197,
-          17790.65425008138
+          17790.65425008138,
+          9088.834190368652
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -62544,6 +62689,7 @@ window.BENCHMARK_DATA = {
           21552,
           21552,
           21552,
+          21553,
           21553,
           21553,
           21553,
@@ -62995,7 +63141,8 @@ window.BENCHMARK_DATA = {
           13536.088204956055,
           14496.246262770434,
           10284.683009847005,
-          18775.272247314453
+          18775.272247314453,
+          9509.101172310966
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -63421,6 +63568,7 @@ window.BENCHMARK_DATA = {
           30780,
           30780,
           30780,
+          30785,
           30785,
           30785,
           30785,
@@ -63872,7 +64020,8 @@ window.BENCHMARK_DATA = {
           261.49112820625305,
           267.0980412483215,
           275.31635802586874,
-          309.7271950721741
+          309.7271950721741,
+          265.8828886917659
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -64038,6 +64187,7 @@ window.BENCHMARK_DATA = {
           904,
           904,
           904,
+          960,
           960,
           960,
           960,
@@ -64749,7 +64899,8 @@ window.BENCHMARK_DATA = {
           1071.9910233361381,
           1501.004765701294,
           899.7731274286906,
-          1287.268701426188
+          1287.268701426188,
+          850.4963568278721
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -65123,6 +65274,7 @@ window.BENCHMARK_DATA = {
           3600,
           3600,
           3600,
+          3280,
           3280,
           3280,
           3280,
@@ -67756,6 +67908,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 16:04:26 2026 \u002B0100",
         "message": "ci: exclude .github from code coverage (#1295)"
+      },
+      {
+        "sha": "d46a592dd009107c133c15c2b54081bac685869e",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1296)"
       }
     ],
     "labels": [
@@ -68184,7 +68342,8 @@ window.BENCHMARK_DATA = {
       "ddecbe52",
       "e6c894b4",
       "d1619c6c",
-      "c973e45c"
+      "c973e45c",
+      "d46a592d"
     ],
     "datasets": [
       {
@@ -68616,7 +68775,8 @@ window.BENCHMARK_DATA = {
           14.23028071721395,
           17.250407020960534,
           18.30769811073939,
-          14.070931446552276
+          14.070931446552276,
+          13.569334377845129
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -68846,6 +69006,7 @@ window.BENCHMARK_DATA = {
           160,
           160,
           160,
+          136,
           136,
           136,
           136,
@@ -69493,7 +69654,8 @@ window.BENCHMARK_DATA = {
           79.9525066057841,
           92.32874014377595,
           98.1360163529714,
-          79.21497781078021
+          79.21497781078021,
+          77.87063386610576
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -69659,6 +69821,7 @@ window.BENCHMARK_DATA = {
           576,
           576,
           576,
+          504,
           504,
           504,
           504,
@@ -70370,7 +70533,8 @@ window.BENCHMARK_DATA = {
           22.574741838375726,
           27.976736001173656,
           30.70603166818619,
-          22.504616926823342
+          22.504616926823342,
+          23.96514811898981
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -70504,6 +70668,7 @@ window.BENCHMARK_DATA = {
           200,
           200,
           200,
+          216,
           216,
           216,
           216,
@@ -71247,7 +71412,8 @@ window.BENCHMARK_DATA = {
           1011.8534711201986,
           1264.2983133951823,
           1316.038275718689,
-          974.2528879801432
+          974.2528879801432,
+          819.4147815704346
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -71408,6 +71574,7 @@ window.BENCHMARK_DATA = {
           2096,
           2096,
           2096,
+          2088,
           2088,
           2088,
           2088,
@@ -72124,7 +72291,8 @@ window.BENCHMARK_DATA = {
           1405.1577718098958,
           1848.504609044393,
           1966.4230491638184,
-          1386.5043272654216
+          1386.5043272654216,
+          1150.705563990275
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -72285,6 +72453,7 @@ window.BENCHMARK_DATA = {
           5048,
           5048,
           5048,
+          5032,
           5032,
           5032,
           5032,
@@ -73001,7 +73170,8 @@ window.BENCHMARK_DATA = {
           1195.027395248413,
           1522.0242988041468,
           1621.4750186375209,
-          1175.3492048703706
+          1175.3492048703706,
+          953.9199070249285
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -73438,7 +73608,8 @@ window.BENCHMARK_DATA = {
           2755,
           2755,
           2755,
-          2755
+          2755,
+          2751
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -74910,6 +75081,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 16:04:26 2026 \u002B0100",
         "message": "ci: exclude .github from code coverage (#1295)"
+      },
+      {
+        "sha": "d46a592dd009107c133c15c2b54081bac685869e",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1296)"
       }
     ],
     "labels": [
@@ -75155,7 +75332,8 @@ window.BENCHMARK_DATA = {
       "ddecbe52",
       "e6c894b4",
       "d1619c6c",
-      "c973e45c"
+      "c973e45c",
+      "d46a592d"
     ],
     "datasets": [
       {
@@ -75404,7 +75582,8 @@ window.BENCHMARK_DATA = {
           1727.537763595581,
           2220.1318917955673,
           1739.8399890263875,
-          1288.0544507344564
+          1288.0544507344564,
+          1504.1917739595685
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -75550,6 +75729,7 @@ window.BENCHMARK_DATA = {
           5264,
           5264,
           5264,
+          5296,
           5296,
           5296,
           5296,
@@ -75915,7 +76095,8 @@ window.BENCHMARK_DATA = {
           1999.6229359944662,
           2477.4803921835764,
           2173.602229054769,
-          1412.222187922551
+          1412.222187922551,
+          1635.6641586848668
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -76168,6 +76349,7 @@ window.BENCHMARK_DATA = {
           7384,
           7385,
           7384,
+          7385,
           7385,
           7385
         ],
@@ -76426,7 +76608,8 @@ window.BENCHMARK_DATA = {
           3236.663450241089,
           4096.177171707153,
           3342.94959042867,
-          2423.0955192565916
+          2423.0955192565916,
+          2654.682423655192
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -76617,6 +76800,7 @@ window.BENCHMARK_DATA = {
           10920,
           10920,
           10920,
+          9864,
           9864,
           9864,
           9864,
@@ -76937,7 +77121,8 @@ window.BENCHMARK_DATA = {
           733182.9562800481,
           767460.0040564904,
           729152.5556640625,
-          510376.57549579325
+          510376.57549579325,
+          537283.9656808035
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -77191,7 +77376,8 @@ window.BENCHMARK_DATA = {
           92667,
           92283,
           92469,
-          92239
+          92239,
+          92901
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -77448,7 +77634,8 @@ window.BENCHMARK_DATA = {
           261194.93411959134,
           299054.7699819711,
           262923.0564313616,
-          205573.46674053484
+          205573.46674053484,
+          209320.88262532552
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -77702,6 +77889,7 @@ window.BENCHMARK_DATA = {
           54382,
           54356,
           54382,
+          54379,
           54379
         ],
         "borderColor": "#5E2750",
@@ -77959,7 +78147,8 @@ window.BENCHMARK_DATA = {
           298771.22393329325,
           337748.2350260417,
           297621.54840959824,
-          255309.64460100446
+          255309.64460100446,
+          261059.43624441963
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -78213,7 +78402,8 @@ window.BENCHMARK_DATA = {
           65397,
           65389,
           65479,
-          65597
+          65597,
+          65609
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -79571,6 +79761,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 16:04:26 2026 \u002B0100",
         "message": "ci: exclude .github from code coverage (#1295)"
+      },
+      {
+        "sha": "d46a592dd009107c133c15c2b54081bac685869e",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1296)"
       }
     ],
     "labels": [
@@ -79797,7 +79993,8 @@ window.BENCHMARK_DATA = {
       "ddecbe52",
       "e6c894b4",
       "d1619c6c",
-      "c973e45c"
+      "c973e45c",
+      "d46a592d"
     ],
     "datasets": [
       {
@@ -80027,7 +80224,8 @@ window.BENCHMARK_DATA = {
           26863.298738606773,
           21530.217399088542,
           18116.187145996093,
-          14988.38009752546
+          14988.38009752546,
+          20418.86143845778
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -80154,6 +80352,7 @@ window.BENCHMARK_DATA = {
           56536,
           56536,
           56536,
+          56544,
           56544,
           56544,
           56544,
@@ -80500,7 +80699,8 @@ window.BENCHMARK_DATA = {
           23127.633034261067,
           18273.02292104868,
           15010.660581461589,
-          13105.99630033053
+          13105.99630033053,
+          18068.494702657063
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -80588,6 +80788,7 @@ window.BENCHMARK_DATA = {
           40688,
           40688,
           40688,
+          40768,
           40768,
           40768,
           40768,
@@ -80973,7 +81174,8 @@ window.BENCHMARK_DATA = {
           85380.1878226144,
           79560.82874407087,
           67193.15244547527,
-          61593.12166341146
+          61593.12166341146,
+          66915.37122521034
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -81200,6 +81402,7 @@ window.BENCHMARK_DATA = {
           158240,
           158241,
           158240,
+          158241,
           158241,
           158241,
           158241,
@@ -81446,7 +81649,8 @@ window.BENCHMARK_DATA = {
           195420.3184814453,
           157730.60205078125,
           119083.27328055246,
-          115381.92096819196
+          115381.92096819196,
+          153300.04192243304
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -81681,7 +81885,8 @@ window.BENCHMARK_DATA = {
           423564,
           423539,
           423564,
-          423562
+          423562,
+          423564
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -81919,7 +82124,8 @@ window.BENCHMARK_DATA = {
           288711.66520182294,
           184581.04368489582,
           163182.8104717548,
-          150488.27943929037
+          150488.27943929037,
+          216333.92044270833
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -82154,7 +82360,8 @@ window.BENCHMARK_DATA = {
           378537,
           378514,
           378535,
-          378537
+          378537,
+          378535
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -82392,7 +82599,8 @@ window.BENCHMARK_DATA = {
           417792.8625325521,
           319132.84532752406,
           237391.5355747768,
-          225005.71010044642
+          225005.71010044642,
+          296647.9931989397
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -82627,7 +82835,8 @@ window.BENCHMARK_DATA = {
           943763,
           943883,
           943722,
-          943740
+          943740,
+          943722
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -83985,6 +84194,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 16:04:26 2026 \u002B0100",
         "message": "ci: exclude .github from code coverage (#1295)"
+      },
+      {
+        "sha": "d46a592dd009107c133c15c2b54081bac685869e",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1296)"
       }
     ],
     "labels": [
@@ -84211,7 +84426,8 @@ window.BENCHMARK_DATA = {
       "ddecbe52",
       "e6c894b4",
       "d1619c6c",
-      "c973e45c"
+      "c973e45c",
+      "d46a592d"
     ],
     "datasets": [
       {
@@ -84441,7 +84657,8 @@ window.BENCHMARK_DATA = {
           36296.55414225261,
           35704.25716458834,
           30787.551780192058,
-          41872.3942179362
+          41872.3942179362,
+          29506.028315952844
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -84663,6 +84880,7 @@ window.BENCHMARK_DATA = {
           96832,
           96832,
           96880,
+          96832,
           96832,
           96832,
           96832,
@@ -84914,7 +85132,8 @@ window.BENCHMARK_DATA = {
           13429.036669217623,
           12989.45328470866,
           15827.410215105328,
-          15874.697431291852
+          15874.697431291852,
+          15331.090562947591
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -85138,6 +85357,7 @@ window.BENCHMARK_DATA = {
           32640,
           32640,
           32640,
+          32641,
           32641,
           32641,
           32641,
@@ -85387,7 +85607,8 @@ window.BENCHMARK_DATA = {
           84248.42966308593,
           78314.27483723959,
           73891.24230143228,
-          102668.22264685997
+          102668.22264685997,
+          74111.09332682291
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -85622,7 +85843,8 @@ window.BENCHMARK_DATA = {
           190017,
           190017,
           190017,
-          190017
+          190017,
+          190016
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -85860,7 +86082,8 @@ window.BENCHMARK_DATA = {
           532793.5381556919,
           538924.7826450893,
           368471.739453125,
-          690470.5140299479
+          690470.5140299479,
+          382038.0692983774
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -86095,7 +86318,8 @@ window.BENCHMARK_DATA = {
           836541,
           836541,
           724505,
-          836541
+          836541,
+          836538
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -86333,7 +86557,8 @@ window.BENCHMARK_DATA = {
           848890.3780924479,
           800877.1342447917,
           577728.6224888393,
-          1092746.370342548
+          1092746.370342548,
+          614260.8085239956
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -86568,7 +86793,8 @@ window.BENCHMARK_DATA = {
           1139725,
           1139726,
           1139724,
-          1139728
+          1139728,
+          1139725
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -86806,7 +87032,8 @@ window.BENCHMARK_DATA = {
           1014722.333984375,
           972390.6575055803,
           723791.1628605769,
-          1290291.1822916667
+          1290291.1822916667,
+          668058.79453125
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -87041,7 +87268,8 @@ window.BENCHMARK_DATA = {
           2194287,
           2194291,
           2194321,
-          2194291
+          2194291,
+          2194325
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -88399,6 +88627,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 16:04:26 2026 \u002B0100",
         "message": "ci: exclude .github from code coverage (#1295)"
+      },
+      {
+        "sha": "d46a592dd009107c133c15c2b54081bac685869e",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1296)"
       }
     ],
     "labels": [
@@ -88625,7 +88859,8 @@ window.BENCHMARK_DATA = {
       "ddecbe52",
       "e6c894b4",
       "d1619c6c",
-      "c973e45c"
+      "c973e45c",
+      "d46a592d"
     ],
     "datasets": [
       {
@@ -88855,7 +89090,8 @@ window.BENCHMARK_DATA = {
           81460.92116001675,
           67949.78456467848,
           111479.53622233073,
-          83161.10802408853
+          83161.10802408853,
+          80425.26739908854
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -89087,6 +89323,7 @@ window.BENCHMARK_DATA = {
           105745,
           105745,
           105744,
+          105745,
           105745,
           105745,
           105745,
@@ -89328,7 +89565,8 @@ window.BENCHMARK_DATA = {
           52461.87318929037,
           44771.25666155134,
           56839.575134277344,
-          52258.9541015625
+          52258.9541015625,
+          52530.30742972238
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -89563,6 +89801,7 @@ window.BENCHMARK_DATA = {
           121101,
           121101,
           121097,
+          121101,
           121101
         ],
         "borderColor": "#E84393",
@@ -89801,7 +90040,8 @@ window.BENCHMARK_DATA = {
           1416809.9317708334,
           1083547.5701497395,
           1193030.1733774038,
-          1399510.2682291667
+          1399510.2682291667,
+          1423970.8334263393
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -90036,6 +90276,7 @@ window.BENCHMARK_DATA = {
           1048406,
           936838,
           1048206,
+          1048438,
           1048438
         ],
         "borderColor": "#A052B0",
@@ -90274,7 +90515,8 @@ window.BENCHMARK_DATA = {
           1845842.4572916667,
           1423559.2161458333,
           1631818.0486886161,
-          1887152.6548549107
+          1887152.6548549107,
+          1941610.4229266827
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -90509,6 +90751,7 @@ window.BENCHMARK_DATA = {
           1515916,
           1515858,
           1515722,
+          1515860,
           1515860
         ],
         "borderColor": "#5E2750",
@@ -90747,7 +90990,8 @@ window.BENCHMARK_DATA = {
           1768313.1344651442,
           1249795.096875,
           1535678.3049479167,
-          1745533.2484375
+          1745533.2484375,
+          1845113.4141927084
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -90982,6 +91226,7 @@ window.BENCHMARK_DATA = {
           2221384,
           2221424,
           2221813,
+          2221384,
           2221384
         ],
         "borderColor": "#4A6FA5",
@@ -91218,7 +91463,8 @@ window.BENCHMARK_DATA = {
           174619.21697591146,
           139919.95997721356,
           195559.7980143229,
-          196419.84284319196
+          196419.84284319196,
+          171789.18242536273
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -91445,6 +91691,7 @@ window.BENCHMARK_DATA = {
           265345,
           265345,
           265344,
+          265345,
           265345,
           265345,
           265345,
@@ -92761,6 +93008,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 16:04:26 2026 \u002B0100",
         "message": "ci: exclude .github from code coverage (#1295)"
+      },
+      {
+        "sha": "d46a592dd009107c133c15c2b54081bac685869e",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1296)"
       }
     ],
     "labels": [
@@ -92979,7 +93232,8 @@ window.BENCHMARK_DATA = {
       "ddecbe52",
       "e6c894b4",
       "d1619c6c",
-      "c973e45c"
+      "c973e45c",
+      "d46a592d"
     ],
     "datasets": [
       {
@@ -93201,7 +93455,8 @@ window.BENCHMARK_DATA = {
           540.0871306199294,
           849.6746563593547,
           294.449674980981,
-          280.17801134402936
+          280.17801134402936,
+          589.9129037857056
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -93320,6 +93575,7 @@ window.BENCHMARK_DATA = {
           1544,
           1544,
           1560,
+          1568,
           1568,
           1568,
           1568,
@@ -93658,7 +93914,8 @@ window.BENCHMARK_DATA = {
           220.8962985277176,
           263.7859741279057,
           199.5224335193634,
-          176.07574275334676
+          176.07574275334676,
+          222.02459503923143
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -93670,6 +93927,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1088,
           1088,
           1088,
           1088,
@@ -94115,7 +94373,8 @@ window.BENCHMARK_DATA = {
           294.8908663529616,
           377.5177335739136,
           244.32500663170447,
-          240.81690993309022
+          240.81690993309022,
+          307.64309862681796
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -94279,6 +94538,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1392,
           1392,
           1392,
           1392,
@@ -94572,7 +94832,8 @@ window.BENCHMARK_DATA = {
           36055.03534807478,
           71286.40288837139,
           15795.333162580218,
-          14806.989646402995
+          14806.989646402995,
+          35591.2647530692
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -94799,7 +95060,8 @@ window.BENCHMARK_DATA = {
           10029,
           10030,
           10032,
-          10032
+          10032,
+          10029
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -95029,7 +95291,8 @@ window.BENCHMARK_DATA = {
           5247.636292090783,
           7335.868785603841,
           4213.780705134074,
-          4112.4002202351885
+          4112.4002202351885,
+          5335.596426391601
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -95256,6 +95519,7 @@ window.BENCHMARK_DATA = {
           10248,
           10248,
           10416,
+          10248,
           10248
         ],
         "borderColor": "#5E2750",
@@ -95486,7 +95750,8 @@ window.BENCHMARK_DATA = {
           5090.730007716587,
           7363.754995218913,
           4089.4724634806316,
-          4240.683436075847
+          4240.683436075847,
+          5030.753740038191
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -95713,7 +95978,8 @@ window.BENCHMARK_DATA = {
           11966,
           11854,
           11854,
-          11854
+          11854,
+          11853
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -97023,6 +97289,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 16:04:26 2026 \u002B0100",
         "message": "ci: exclude .github from code coverage (#1295)"
+      },
+      {
+        "sha": "d46a592dd009107c133c15c2b54081bac685869e",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1296)"
       }
     ],
     "labels": [
@@ -97241,7 +97513,8 @@ window.BENCHMARK_DATA = {
       "ddecbe52",
       "e6c894b4",
       "d1619c6c",
-      "c973e45c"
+      "c973e45c",
+      "d46a592d"
     ],
     "datasets": [
       {
@@ -97463,7 +97736,8 @@ window.BENCHMARK_DATA = {
           1233.4669470469157,
           1560.4823502760667,
           1138.07355431148,
-          1146.9565301259358
+          1146.9565301259358,
+          1235.124051030477
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -97582,6 +97856,7 @@ window.BENCHMARK_DATA = {
           4016,
           4016,
           4032,
+          4040,
           4040,
           4040,
           4040,
@@ -97920,7 +98195,8 @@ window.BENCHMARK_DATA = {
           814.7067632039387,
           952.8170284858116,
           673.7411550113133,
-          672.6319761276245
+          672.6319761276245,
+          808.7412590662639
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -97932,6 +98208,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2960,
           2960,
           2960,
           2960,
@@ -98377,7 +98654,8 @@ window.BENCHMARK_DATA = {
           2475.1382588704428,
           3382.884670003255,
           2229.142983845302,
-          2038.5853517972505
+          2038.5853517972505,
+          2595.330773489816
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -98541,6 +98819,7 @@ window.BENCHMARK_DATA = {
           8600,
           8600,
           8600,
+          8328,
           8328,
           8328,
           8328,
@@ -98834,7 +99113,8 @@ window.BENCHMARK_DATA = {
           46801.24588716947,
           85829.1653076172,
           22449.69754333496,
-          21549.39693123954
+          21549.39693123954,
+          46869.760506766186
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -99058,6 +99338,7 @@ window.BENCHMARK_DATA = {
           25113,
           25114,
           25220,
+          25114,
           25114,
           25114,
           25114,
@@ -99291,7 +99572,8 @@ window.BENCHMARK_DATA = {
           17021.255115215594,
           22829.9590650286,
           13729.741388593402,
-          11940.03360421317
+          11940.03360421317,
+          16236.175826009114
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -99518,6 +99800,7 @@ window.BENCHMARK_DATA = {
           23481,
           23481,
           25665,
+          23481,
           23481
         ],
         "borderColor": "#5E2750",
@@ -99748,7 +100031,8 @@ window.BENCHMARK_DATA = {
           20271.79017991286,
           28228.582706996374,
           16037.33985595703,
-          15953.718540445963
+          15953.718540445963,
+          19853.301125662667
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -99973,6 +100257,7 @@ window.BENCHMARK_DATA = {
           55216,
           55213,
           55328,
+          55216,
           55216,
           55216,
           55216
@@ -101285,6 +101570,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 16:04:26 2026 \u002B0100",
         "message": "ci: exclude .github from code coverage (#1295)"
+      },
+      {
+        "sha": "d46a592dd009107c133c15c2b54081bac685869e",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1296)"
       }
     ],
     "labels": [
@@ -101503,7 +101794,8 @@ window.BENCHMARK_DATA = {
       "ddecbe52",
       "e6c894b4",
       "d1619c6c",
-      "c973e45c"
+      "c973e45c",
+      "d46a592d"
     ],
     "datasets": [
       {
@@ -101725,7 +102017,8 @@ window.BENCHMARK_DATA = {
           98184.90969412668,
           123726.3397623698,
           89804.86517333984,
-          89389.65639648438
+          89389.65639648438,
+          98456.51690673828
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -101952,7 +102245,8 @@ window.BENCHMARK_DATA = {
           273321,
           273321,
           273321,
-          273320
+          273320,
+          273321
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -102182,7 +102476,8 @@ window.BENCHMARK_DATA = {
           68301.21063639323,
           79774.65852050782,
           56538.35755818685,
-          54278.32941182455
+          54278.32941182455,
+          67207.52709960938
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -102406,6 +102701,7 @@ window.BENCHMARK_DATA = {
           208882,
           208883,
           208881,
+          208883,
           208883,
           208883,
           208883,
@@ -102639,7 +102935,8 @@ window.BENCHMARK_DATA = {
           234690.61040387835,
           316058.20640345983,
           209758.57393704928,
-          189700.07125418526
+          189700.07125418526,
+          242305.78627232142
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -102866,7 +103163,8 @@ window.BENCHMARK_DATA = {
           637529,
           637530,
           637529,
-          637528
+          637528,
+          637530
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -103096,7 +103394,8 @@ window.BENCHMARK_DATA = {
           1139629.5756510417,
           1492169.1970052083,
           803045.6739408053,
-          835243.287532552
+          835243.287532552,
+          1127056.647298177
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -103323,7 +103622,8 @@ window.BENCHMARK_DATA = {
           1692680,
           1692680,
           1692674,
-          1692675
+          1692675,
+          1692678
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -103553,7 +103853,8 @@ window.BENCHMARK_DATA = {
           1278990.4672475962,
           1681217.3626302083,
           1043902.4930245535,
-          929709.9102864583
+          929709.9102864583,
+          1230640.1590401786
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -103780,7 +104081,8 @@ window.BENCHMARK_DATA = {
           1468915,
           1468916,
           1692891,
-          1468907
+          1468907,
+          1468915
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -104010,7 +104312,8 @@ window.BENCHMARK_DATA = {
           2169533.241629464,
           2824297.4462139425,
           1737620.2783203125,
-          1860129.7249348958
+          1860129.7249348958,
+          2172302.466666667
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -104237,7 +104540,8 @@ window.BENCHMARK_DATA = {
           4803673,
           4803385,
           4803366,
-          4803376
+          4803376,
+          4803385
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -105343,6 +105647,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 16:04:26 2026 \u002B0100",
         "message": "ci: exclude .github from code coverage (#1295)"
+      },
+      {
+        "sha": "d46a592dd009107c133c15c2b54081bac685869e",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1296)"
       }
     ],
     "labels": [
@@ -105527,7 +105837,8 @@ window.BENCHMARK_DATA = {
       "ddecbe52",
       "e6c894b4",
       "d1619c6c",
-      "c973e45c"
+      "c973e45c",
+      "d46a592d"
     ],
     "datasets": [
       {
@@ -105715,7 +106026,8 @@ window.BENCHMARK_DATA = {
           175.0548714160919,
           304.6569756825765,
           724.8205512364706,
-          250.34981683095296
+          250.34981683095296,
+          274.71202648602997
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -105800,6 +106112,7 @@ window.BENCHMARK_DATA = {
           1024,
           1024,
           1024,
+          1032,
           1032,
           1032,
           1032,
@@ -106104,7 +106417,8 @@ window.BENCHMARK_DATA = {
           254.26528235582205,
           406.3996255057199,
           450.95499029159544,
-          361.24762096405027
+          361.24762096405027,
+          407.1445573398045
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -106116,6 +106430,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1616,
           1616,
           1616,
           1616,
@@ -106493,7 +106808,8 @@ window.BENCHMARK_DATA = {
           348.3784500635587,
           558.8770415941874,
           656.5702496308547,
-          490.9194659550985
+          490.9194659550985,
+          515.6228315353394
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -106623,6 +106939,7 @@ window.BENCHMARK_DATA = {
           2632,
           2632,
           2632,
+          1896,
           1896,
           1896,
           1896,
@@ -106882,7 +107199,8 @@ window.BENCHMARK_DATA = {
           40095.83375767299,
           62050.120361328125,
           213078.85052083334,
-          55879.93104771205
+          55879.93104771205,
+          101975.10481770833
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -107075,7 +107393,8 @@ window.BENCHMARK_DATA = {
           23318,
           23307,
           23302,
-          23318
+          23318,
+          23302
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -107271,7 +107590,8 @@ window.BENCHMARK_DATA = {
           6929.644283548991,
           10787.117630004883,
           16997.791684977212,
-          10171.376607259115
+          10171.376607259115,
+          11406.174842834473
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -107464,7 +107784,8 @@ window.BENCHMARK_DATA = {
           19743,
           19515,
           19854,
-          19553
+          19553,
+          19742
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -107660,7 +107981,8 @@ window.BENCHMARK_DATA = {
           5206.742581587571,
           7180.895777893066,
           11865.841255696614,
-          7289.864898173014
+          7289.864898173014,
+          8390.474405561175
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -107853,7 +108175,8 @@ window.BENCHMARK_DATA = {
           14332,
           14325,
           14332,
-          14332
+          14332,
+          14444
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -108959,6 +109282,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 16:04:26 2026 \u002B0100",
         "message": "ci: exclude .github from code coverage (#1295)"
+      },
+      {
+        "sha": "d46a592dd009107c133c15c2b54081bac685869e",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1296)"
       }
     ],
     "labels": [
@@ -109143,7 +109472,8 @@ window.BENCHMARK_DATA = {
       "ddecbe52",
       "e6c894b4",
       "d1619c6c",
-      "c973e45c"
+      "c973e45c",
+      "d46a592d"
     ],
     "datasets": [
       {
@@ -109331,7 +109661,8 @@ window.BENCHMARK_DATA = {
           863.6721316065107,
           1271.0624562581381,
           1608.8417958577475,
-          1173.8466324125018
+          1173.8466324125018,
+          1277.949691772461
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -109416,6 +109747,7 @@ window.BENCHMARK_DATA = {
           3040,
           3040,
           3040,
+          3048,
           3048,
           3048,
           3048,
@@ -109720,7 +110052,8 @@ window.BENCHMARK_DATA = {
           838.4841809272766,
           1291.3583714621407,
           1524.5265992482502,
-          1121.2540069580077
+          1121.2540069580077,
+          1273.7561973571778
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -109732,6 +110065,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          3488,
           3488,
           3488,
           3488,
@@ -110109,7 +110443,8 @@ window.BENCHMARK_DATA = {
           2398.603170077006,
           3347.8573219299315,
           4612.565931193034,
-          3096.884222157796
+          3096.884222157796,
+          3373.325277056013
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -110239,6 +110574,7 @@ window.BENCHMARK_DATA = {
           9440,
           9440,
           9440,
+          8528,
           8528,
           8528,
           8528,
@@ -110498,7 +110834,8 @@ window.BENCHMARK_DATA = {
           55671.104488118486,
           93314.40389811198,
           255189.91826171876,
-          74610.70967203776
+          74610.70967203776,
+          135311.5188639323
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -110691,7 +111028,8 @@ window.BENCHMARK_DATA = {
           41151,
           41141,
           41155,
-          41152
+          41152,
+          41153
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -110887,7 +111225,8 @@ window.BENCHMARK_DATA = {
           13634.372246805828,
           18791.234708150227,
           31380.008740234374,
-          16887.195334879558
+          16887.195334879558,
+          21103.216385904947
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -111080,7 +111419,8 @@ window.BENCHMARK_DATA = {
           31334,
           30082,
           31448,
-          30101
+          30101,
+          31336
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -111276,7 +111616,8 @@ window.BENCHMARK_DATA = {
           21263.94724527995,
           28513.60332438151,
           44857.9212524414,
-          28563.234486897785
+          28563.234486897785,
+          33255.7884765625
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -111469,7 +111810,8 @@ window.BENCHMARK_DATA = {
           60496,
           60493,
           60496,
-          60496
+          60496,
+          60607
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -112575,6 +112917,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 16:04:26 2026 \u002B0100",
         "message": "ci: exclude .github from code coverage (#1295)"
+      },
+      {
+        "sha": "d46a592dd009107c133c15c2b54081bac685869e",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1296)"
       }
     ],
     "labels": [
@@ -112759,7 +113107,8 @@ window.BENCHMARK_DATA = {
       "ddecbe52",
       "e6c894b4",
       "d1619c6c",
-      "c973e45c"
+      "c973e45c",
+      "d46a592d"
     ],
     "datasets": [
       {
@@ -112947,7 +113296,8 @@ window.BENCHMARK_DATA = {
           77087.70378230169,
           109081.91967773438,
           139626.2548828125,
-          99059.3894124349
+          99059.3894124349,
+          106528.9300101144
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -113139,6 +113489,7 @@ window.BENCHMARK_DATA = {
           224809,
           224809,
           224808,
+          224809,
           224809,
           224809
         ],
@@ -113336,7 +113687,8 @@ window.BENCHMARK_DATA = {
           65772.96641188402,
           96592.90965983072,
           119848.85307617187,
-          86934.32299804688
+          86934.32299804688,
+          91876.68287004743
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -113529,7 +113881,8 @@ window.BENCHMARK_DATA = {
           209409,
           209409,
           209409,
-          209408
+          209408,
+          209409
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -113725,7 +114078,8 @@ window.BENCHMARK_DATA = {
           210608.13041178384,
           286725.8900065104,
           408570.2393554688,
-          266834.6012044271
+          266834.6012044271,
+          277570.78011067706
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -113916,6 +114270,7 @@ window.BENCHMARK_DATA = {
           569234,
           569233,
           569232,
+          569234,
           569234,
           569234,
           569234
@@ -114114,7 +114469,8 @@ window.BENCHMARK_DATA = {
           1965449.5065104167,
           2488364.193229167,
           4362383.433333334,
-          2580037.7330228365
+          2580037.7330228365,
+          3026674.5555245536
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -114307,6 +114663,7 @@ window.BENCHMARK_DATA = {
           1936410,
           1936120,
           1936427,
+          1936410,
           1936410
         ],
         "borderColor": "#A052B0",
@@ -114503,7 +114860,8 @@ window.BENCHMARK_DATA = {
           659022.496126302,
           810311.5091145834,
           1405278.9417067308,
-          835602.3646065848
+          835602.3646065848,
+          992478.5951772836
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -114696,7 +115054,8 @@ window.BENCHMARK_DATA = {
           1231480,
           1117064,
           1231613,
-          1118925
+          1118925,
+          1231501
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -114892,7 +115251,8 @@ window.BENCHMARK_DATA = {
           2085366.9955729167,
           2879347.5167410714,
           4338711.067522322,
-          2903655.290885417
+          2903655.290885417,
+          3054927.7684895834
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -115085,7 +115445,8 @@ window.BENCHMARK_DATA = {
           5051793,
           5051646,
           5052257,
-          5051791
+          5051791,
+          5051850
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -116191,6 +116552,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Sat Dec 12 16:04:26 2026 \u002B0100",
         "message": "ci: exclude .github from code coverage (#1295)"
+      },
+      {
+        "sha": "d46a592dd009107c133c15c2b54081bac685869e",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
+        "message": "chore: Bump the fallout group with 2 updates (#1296)"
       }
     ],
     "labels": [
@@ -116375,7 +116742,8 @@ window.BENCHMARK_DATA = {
       "ddecbe52",
       "e6c894b4",
       "d1619c6c",
-      "c973e45c"
+      "c973e45c",
+      "d46a592d"
     ],
     "datasets": [
       {
@@ -116563,7 +116931,8 @@ window.BENCHMARK_DATA = {
           3489.4257019587926,
           3512.2011514027913,
           3559.6856812068395,
-          3460.756638336182
+          3460.756638336182,
+          3360.2164731343587
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -116648,6 +117017,7 @@ window.BENCHMARK_DATA = {
           2288,
           2288,
           2288,
+          2296,
           2296,
           2296,
           2296,
@@ -116952,7 +117322,8 @@ window.BENCHMARK_DATA = {
           3121.9411454881943,
           3096.435317448207,
           3101.3367805480957,
-          3120.1824719746905
+          3120.1824719746905,
+          3051.4134602864583
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -116964,6 +117335,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2288,
           2288,
           2288,
           2288,
@@ -117341,7 +117713,8 @@ window.BENCHMARK_DATA = {
           3484.897111002604,
           3457.114118722769,
           3515.377194268363,
-          3454.373188273112
+          3454.373188273112,
+          3480.2080952962237
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -117471,6 +117844,7 @@ window.BENCHMARK_DATA = {
           2912,
           2912,
           2912,
+          2640,
           2640,
           2640,
           2640,
@@ -117730,7 +118104,8 @@ window.BENCHMARK_DATA = {
           14970.578841073173,
           14378.708803617037,
           14932.381627400717,
-          14630.555006844657
+          14630.555006844657,
+          12784.95227595738
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -117875,6 +118250,7 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11049,
+          11048,
           11048,
           11048,
           11048,
@@ -118119,7 +118495,8 @@ window.BENCHMARK_DATA = {
           12633.763799031576,
           12937.825532023113,
           12711.65117594401,
-          12522.868560791016
+          12522.868560791016,
+          11112.981032151441
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -118312,6 +118689,7 @@ window.BENCHMARK_DATA = {
           15025,
           14633,
           15025,
+          14633,
           14633
         ],
         "borderColor": "#5E2750",
@@ -118508,7 +118886,8 @@ window.BENCHMARK_DATA = {
           13871.990855916341,
           13364.409783935547,
           13078.028840201241,
-          13791.126447405133
+          13791.126447405133,
+          11546.216094970703
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -118692,6 +119071,7 @@ window.BENCHMARK_DATA = {
           14614,
           14614,
           14614,
+          14620,
           14620,
           14620,
           14620,
