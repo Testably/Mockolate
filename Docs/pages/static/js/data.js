@@ -2562,6 +2562,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1296)"
+      },
+      {
+        "sha": "40f9ba064f5206f24d7293d4275ac16ff759f6c1",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:59:09 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 2 updates (#1297)"
       }
     ],
     "labels": [
@@ -2991,7 +2997,8 @@ window.BENCHMARK_DATA = {
       "e6c894b4",
       "d1619c6c",
       "c973e45c",
-      "d46a592d"
+      "d46a592d",
+      "40f9ba06"
     ],
     "datasets": [
       {
@@ -3424,7 +3431,8 @@ window.BENCHMARK_DATA = {
           217.79278264045715,
           183.96909150055475,
           208.21896881716592,
-          160.75567353566487
+          160.75567353566487,
+          121.96589555059161
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3753,6 +3761,7 @@ window.BENCHMARK_DATA = {
           800,
           800,
           800,
+          808,
           808,
           808,
           808,
@@ -4303,7 +4312,8 @@ window.BENCHMARK_DATA = {
           64071.18282063802,
           18410.983317057293,
           63015.204410807295,
-          16996.776944673977
+          16996.776944673977,
+          13026.074715750558
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4741,7 +4751,8 @@ window.BENCHMARK_DATA = {
           9056,
           9046,
           9056,
-          9046
+          9046,
+          9056
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5182,7 +5193,8 @@ window.BENCHMARK_DATA = {
           4821.614174979074,
           3238.66763481727,
           4622.91431590489,
-          3263.7438418070474
+          3263.7438418070474,
+          2457.3759320576987
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5343,6 +5355,7 @@ window.BENCHMARK_DATA = {
           7896,
           7896,
           7896,
+          7864,
           7864,
           7864,
           7864,
@@ -6061,7 +6074,8 @@ window.BENCHMARK_DATA = {
           4763.010679517473,
           3007.913485209147,
           4705.498027038574,
-          2534.083165032523
+          2534.083165032523,
+          2532.1238904680527
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -6499,7 +6513,8 @@ window.BENCHMARK_DATA = {
           6930,
           6924,
           6930,
-          6924
+          6924,
+          6930
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -6940,7 +6955,8 @@ window.BENCHMARK_DATA = {
           211.69149255752563,
           186.97701274431668,
           198.2762076059977,
-          166.80918053480295
+          166.80918053480295,
+          128.77718200683594
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -7106,6 +7122,7 @@ window.BENCHMARK_DATA = {
           736,
           736,
           736,
+          616,
           616,
           616,
           616,
@@ -7819,7 +7836,8 @@ window.BENCHMARK_DATA = {
           299.7917689005534,
           257.77967456976575,
           251.77762594223023,
-          231.7854940255483
+          231.7854940255483,
+          165.36598687171937
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -8193,6 +8211,7 @@ window.BENCHMARK_DATA = {
           1352,
           1352,
           1352,
+          1064,
           1064,
           1064,
           1064,
@@ -10833,6 +10852,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1296)"
+      },
+      {
+        "sha": "40f9ba064f5206f24d7293d4275ac16ff759f6c1",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:59:09 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 2 updates (#1297)"
       }
     ],
     "labels": [
@@ -11262,7 +11287,8 @@ window.BENCHMARK_DATA = {
       "e6c894b4",
       "d1619c6c",
       "c973e45c",
-      "d46a592d"
+      "d46a592d",
+      "40f9ba06"
     ],
     "datasets": [
       {
@@ -11695,7 +11721,8 @@ window.BENCHMARK_DATA = {
           134.4640418120793,
           181.48006397883097,
           133.4646448771159,
-          134.9486356417338
+          134.9486356417338,
+          120.5261948789869
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -12024,6 +12051,7 @@ window.BENCHMARK_DATA = {
           712,
           712,
           712,
+          720,
           720,
           720,
           720,
@@ -12574,7 +12602,8 @@ window.BENCHMARK_DATA = {
           9988.267919921875,
           15658.564069475446,
           9707.416692097982,
-          11317.95205453726
+          11317.95205453726,
+          9352.37624686105
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -13012,7 +13041,8 @@ window.BENCHMARK_DATA = {
           12760,
           12761,
           12761,
-          12761
+          12761,
+          12760
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -13453,7 +13483,8 @@ window.BENCHMARK_DATA = {
           4134.701987711588,
           5961.09501178448,
           3815.603584289551,
-          4504.223067692348
+          4504.223067692348,
+          3658.0921549479167
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -13614,6 +13645,7 @@ window.BENCHMARK_DATA = {
           9264,
           9264,
           9264,
+          9192,
           9192,
           9192,
           9192,
@@ -14332,7 +14364,8 @@ window.BENCHMARK_DATA = {
           107229.15958658855,
           225404.56947544642,
           109067.84842122396,
-          198027.7498860677
+          198027.7498860677,
+          103615.1090181791
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -14770,7 +14803,8 @@ window.BENCHMARK_DATA = {
           15579,
           15618,
           15579,
-          15618
+          15618,
+          15579
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -15211,7 +15245,8 @@ window.BENCHMARK_DATA = {
           168.838277220726,
           196.97629148165385,
           160.22508817059654,
-          159.24444326987634
+          159.24444326987634,
+          154.4612352166857
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -15352,6 +15387,7 @@ window.BENCHMARK_DATA = {
           7352,
           7352,
           7352,
+          512,
           512,
           512,
           512,
@@ -16090,7 +16126,8 @@ window.BENCHMARK_DATA = {
           179.09369756380718,
           210.1896718819936,
           151.78493973414103,
-          152.46744837760926
+          152.46744837760926,
+          142.55204744338988
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -16224,6 +16261,7 @@ window.BENCHMARK_DATA = {
           1376,
           1376,
           1376,
+          1392,
           1392,
           1392,
           1392,
@@ -19104,6 +19142,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1296)"
+      },
+      {
+        "sha": "40f9ba064f5206f24d7293d4275ac16ff759f6c1",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:59:09 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 2 updates (#1297)"
       }
     ],
     "labels": [
@@ -19533,7 +19577,8 @@ window.BENCHMARK_DATA = {
       "e6c894b4",
       "d1619c6c",
       "c973e45c",
-      "d46a592d"
+      "d46a592d",
+      "40f9ba06"
     ],
     "datasets": [
       {
@@ -19966,7 +20011,8 @@ window.BENCHMARK_DATA = {
           373.0175705637251,
           573.7873524938311,
           522.5514585494996,
-          479.1739362080892
+          479.1739362080892,
+          322.21961317743575
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -20295,6 +20341,7 @@ window.BENCHMARK_DATA = {
           1824,
           1824,
           1840,
+          1848,
           1848,
           1848,
           1848,
@@ -20845,7 +20892,8 @@ window.BENCHMARK_DATA = {
           465377.9063251202,
           332770.6385416667,
           593761.5337611607,
-          596271.1027483259
+          596271.1027483259,
+          216698.60065569196
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -21283,7 +21331,8 @@ window.BENCHMARK_DATA = {
           38914,
           38384,
           38602,
-          38603
+          38603,
+          38677
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -21724,7 +21773,8 @@ window.BENCHMARK_DATA = {
           116113.62850247897,
           78873.01143973214,
           210506.04684012276,
-          209030.68366350446
+          209030.68366350446,
+          43904.79369681222
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -22162,7 +22212,8 @@ window.BENCHMARK_DATA = {
           28104,
           28086,
           28100,
-          28100
+          28100,
+          28107
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -22603,7 +22654,8 @@ window.BENCHMARK_DATA = {
           147710.8801920573,
           96821.23477376302,
           241482.86624581474,
-          245292.74659946986
+          245292.74659946986,
+          59985.14292689732
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -23041,7 +23093,8 @@ window.BENCHMARK_DATA = {
           30273,
           30706,
           30259,
-          30273
+          30273,
+          30276
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -23482,7 +23535,8 @@ window.BENCHMARK_DATA = {
           283.9762957890828,
           393.8843951906477,
           352.47301387786865,
-          326.1855973096994
+          326.1855973096994,
+          231.94921307563783
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -23920,6 +23974,7 @@ window.BENCHMARK_DATA = {
           1216,
           1216,
           1216,
+          1216,
           1216
         ],
         "borderColor": "#E84393",
@@ -24157,7 +24212,8 @@ window.BENCHMARK_DATA = {
           420.31670846939085,
           601.1314020890457,
           567.673917388916,
-          524.9826340993245
+          524.9826340993245,
+          358.7789468447367
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -24327,6 +24383,7 @@ window.BENCHMARK_DATA = {
           2208,
           2208,
           2208,
+          1744,
           1744,
           1744,
           1744,
@@ -26967,6 +27024,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1296)"
+      },
+      {
+        "sha": "40f9ba064f5206f24d7293d4275ac16ff759f6c1",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:59:09 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 2 updates (#1297)"
       }
     ],
     "labels": [
@@ -27396,7 +27459,8 @@ window.BENCHMARK_DATA = {
       "e6c894b4",
       "d1619c6c",
       "c973e45c",
-      "d46a592d"
+      "d46a592d",
+      "40f9ba06"
     ],
     "datasets": [
       {
@@ -27829,7 +27893,8 @@ window.BENCHMARK_DATA = {
           1000.4468512901893,
           1545.1822080612183,
           1283.8471155166626,
-          1255.721715037028
+          1255.721715037028,
+          965.2538364116962
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -28158,6 +28223,7 @@ window.BENCHMARK_DATA = {
           2760,
           2760,
           2776,
+          2784,
           2784,
           2784,
           2784,
@@ -28708,7 +28774,8 @@ window.BENCHMARK_DATA = {
           475373.68205915176,
           368306.9576822917,
           599853.3208333333,
-          607136.1380859375
+          607136.1380859375,
+          232039.69252232142
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -29146,7 +29213,8 @@ window.BENCHMARK_DATA = {
           47496,
           48075,
           48174,
-          48174
+          48174,
+          48280
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -29587,7 +29655,8 @@ window.BENCHMARK_DATA = {
           131603.86946614584,
           103663.61199544271,
           230086.27615559896,
-          227522.4474283854
+          227522.4474283854,
+          53974.9322265625
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -30025,7 +30094,8 @@ window.BENCHMARK_DATA = {
           41215,
           41209,
           41215,
-          41215
+          41215,
+          41213
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -30466,7 +30536,8 @@ window.BENCHMARK_DATA = {
           168896.2289876302,
           112901.22260742188,
           270007.9859700521,
-          271790.7764973958
+          271790.7764973958,
+          67757.61827799478
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -30904,7 +30975,8 @@ window.BENCHMARK_DATA = {
           49930,
           50377,
           49926,
-          49926
+          49926,
+          49924
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -31345,7 +31417,8 @@ window.BENCHMARK_DATA = {
           688.4402828216553,
           901.6123065948486,
           834.2826480229695,
-          805.7527044160025
+          805.7527044160025,
+          542.8921418190002
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -31783,6 +31856,7 @@ window.BENCHMARK_DATA = {
           2296,
           2296,
           2296,
+          2296,
           2296
         ],
         "borderColor": "#E84393",
@@ -32020,7 +32094,8 @@ window.BENCHMARK_DATA = {
           1872.0714841570173,
           2610.550453186035,
           2447.7983360290527,
-          2319.4068078261157
+          2319.4068078261157,
+          1585.7225523630777
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -32190,6 +32265,7 @@ window.BENCHMARK_DATA = {
           5248,
           5248,
           5248,
+          4808,
           4808,
           4808,
           4808,
@@ -34830,6 +34906,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1296)"
+      },
+      {
+        "sha": "40f9ba064f5206f24d7293d4275ac16ff759f6c1",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:59:09 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 2 updates (#1297)"
       }
     ],
     "labels": [
@@ -35259,7 +35341,8 @@ window.BENCHMARK_DATA = {
       "e6c894b4",
       "d1619c6c",
       "c973e45c",
-      "d46a592d"
+      "d46a592d",
+      "40f9ba06"
     ],
     "datasets": [
       {
@@ -35692,7 +35775,8 @@ window.BENCHMARK_DATA = {
           141.5431261221568,
           84.4245130499204,
           78.63009357452393,
-          106.27536967167488
+          106.27536967167488,
+          124.861452404658
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -36021,6 +36105,7 @@ window.BENCHMARK_DATA = {
           592,
           592,
           592,
+          600,
           600,
           600,
           600,
@@ -36571,7 +36656,8 @@ window.BENCHMARK_DATA = {
           3205.4765047709147,
           2913.370661808894,
           2458.945405069987,
-          3402.1883550371444
+          3402.1883550371444,
+          3180.4823976244247
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -36932,6 +37018,7 @@ window.BENCHMARK_DATA = {
           6552,
           6552,
           6840,
+          6552,
           6552,
           6552,
           6552,
@@ -37450,7 +37537,8 @@ window.BENCHMARK_DATA = {
           4476.981666056315,
           3588.3240074157716,
           3068.2917766571045,
-          4181.84306880406
+          4181.84306880406,
+          4303.724508666992
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -37740,6 +37828,7 @@ window.BENCHMARK_DATA = {
           9320,
           9320,
           9320,
+          9816,
           9816,
           9816,
           9816,
@@ -38329,7 +38418,8 @@ window.BENCHMARK_DATA = {
           3138.104325358073,
           2824.0585013169507,
           2537.363775525774,
-          3290.8382837931317
+          3290.8382837931317,
+          2878.031694139753
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -38767,7 +38857,8 @@ window.BENCHMARK_DATA = {
           7509,
           7517,
           7517,
-          7517
+          7517,
+          7509
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -39208,7 +39299,8 @@ window.BENCHMARK_DATA = {
           187.07606191294533,
           147.49152719057523,
           121.02873715987572,
-          154.05475280835077
+          154.05475280835077,
+          161.36309725897652
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -39498,6 +39590,7 @@ window.BENCHMARK_DATA = {
           728,
           728,
           728,
+          808,
           808,
           808,
           808,
@@ -40087,7 +40180,8 @@ window.BENCHMARK_DATA = {
           255.6932888031006,
           180.30544584592184,
           157.9094921429952,
-          194.66131971677143
+          194.66131971677143,
+          228.8652948481696
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -40461,6 +40555,7 @@ window.BENCHMARK_DATA = {
           1424,
           1424,
           1424,
+          1088,
           1088,
           1088,
           1088,
@@ -43101,6 +43196,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1296)"
+      },
+      {
+        "sha": "40f9ba064f5206f24d7293d4275ac16ff759f6c1",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:59:09 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 2 updates (#1297)"
       }
     ],
     "labels": [
@@ -43530,7 +43631,8 @@ window.BENCHMARK_DATA = {
       "e6c894b4",
       "d1619c6c",
       "c973e45c",
-      "d46a592d"
+      "d46a592d",
+      "40f9ba06"
     ],
     "datasets": [
       {
@@ -43963,7 +44065,8 @@ window.BENCHMARK_DATA = {
           324.54645150502523,
           265.47203765596663,
           243.4176510810852,
-          285.1392240524292
+          285.1392240524292,
+          310.232823405947
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -44292,6 +44395,7 @@ window.BENCHMARK_DATA = {
           1096,
           1096,
           1096,
+          1104,
           1104,
           1104,
           1104,
@@ -44842,7 +44946,8 @@ window.BENCHMARK_DATA = {
           4878.067420959473,
           4073.3152084350586,
           3362.126340866089,
-          4880.898604838053
+          4880.898604838053,
+          4865.137983194987
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -45203,6 +45308,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10824,
+          10536,
           10536,
           10536,
           10536,
@@ -45721,7 +45827,8 @@ window.BENCHMARK_DATA = {
           6333.395401509603,
           5052.209618631999,
           4500.2725911821635,
-          6436.8717239379885
+          6436.8717239379885,
+          6173.522561391194
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -46156,6 +46263,7 @@ window.BENCHMARK_DATA = {
           12841,
           12840,
           12841,
+          12840,
           12840,
           12840,
           12840,
@@ -46600,7 +46708,8 @@ window.BENCHMARK_DATA = {
           5928.743199157715,
           5024.681197575161,
           4054.5376942952475,
-          5917.137689717611
+          5917.137689717611,
+          5554.129994710286
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -47038,7 +47147,8 @@ window.BENCHMARK_DATA = {
           15748,
           15754,
           15754,
-          15754
+          15754,
+          15748
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -47479,7 +47589,8 @@ window.BENCHMARK_DATA = {
           342.95983134783233,
           289.2872609070369,
           267.21040480477467,
-          306.16190735499066
+          306.16190735499066,
+          321.57975006103516
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -47769,6 +47880,7 @@ window.BENCHMARK_DATA = {
           1088,
           1088,
           1088,
+          1168,
           1168,
           1168,
           1168,
@@ -48358,7 +48470,8 @@ window.BENCHMARK_DATA = {
           1054.6116446177164,
           883.6011281694684,
           770.2257554871695,
-          882.0619156020028
+          882.0619156020028,
+          1057.0119042029748
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -48732,6 +48845,7 @@ window.BENCHMARK_DATA = {
           3288,
           3288,
           3288,
+          2952,
           2952,
           2952,
           2952,
@@ -51372,6 +51486,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1296)"
+      },
+      {
+        "sha": "40f9ba064f5206f24d7293d4275ac16ff759f6c1",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:59:09 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 2 updates (#1297)"
       }
     ],
     "labels": [
@@ -51801,7 +51921,8 @@ window.BENCHMARK_DATA = {
       "e6c894b4",
       "d1619c6c",
       "c973e45c",
-      "d46a592d"
+      "d46a592d",
+      "40f9ba06"
     ],
     "datasets": [
       {
@@ -52234,7 +52355,8 @@ window.BENCHMARK_DATA = {
           225.79781748453777,
           189.11916778768813,
           312.6825637083787,
-          178.31201244990032
+          178.31201244990032,
+          233.03268124262493
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -52658,6 +52780,7 @@ window.BENCHMARK_DATA = {
           928,
           928,
           976,
+          928,
           928,
           928,
           928,
@@ -53113,7 +53236,8 @@ window.BENCHMARK_DATA = {
           8198.686018880207,
           5750.702667236328,
           11055.725394112724,
-          5798.178572591146
+          5798.178572591146,
+          7694.719274902343
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -53551,7 +53675,8 @@ window.BENCHMARK_DATA = {
           10569,
           10456,
           10569,
-          10568
+          10568,
+          10569
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -53992,7 +54117,8 @@ window.BENCHMARK_DATA = {
           5454.6780024937225,
           4061.9479166666665,
           8103.44829305013,
-          4080.5680389404297
+          4080.5680389404297,
+          5601.595173136393
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -54366,6 +54492,7 @@ window.BENCHMARK_DATA = {
           11664,
           11664,
           11664,
+          11688,
           11688,
           11688,
           11688,
@@ -54871,7 +54998,8 @@ window.BENCHMARK_DATA = {
           5855.657727559407,
           4057.748247273763,
           8088.719017537435,
-          4190.667200724284
+          4190.667200724284,
+          5336.153968811035
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -55297,6 +55425,7 @@ window.BENCHMARK_DATA = {
           11191,
           11191,
           11191,
+          11196,
           11196,
           11196,
           11196,
@@ -55750,7 +55879,8 @@ window.BENCHMARK_DATA = {
           143.65953501371237,
           119.28901834487915,
           168.52161890268326,
-          119.71213256518045
+          119.71213256518045,
+          148.2588987691062
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -55916,6 +56046,7 @@ window.BENCHMARK_DATA = {
           616,
           616,
           616,
+          672,
           672,
           672,
           672,
@@ -56629,7 +56760,8 @@ window.BENCHMARK_DATA = {
           295.04205694198606,
           178.50064812103906,
           258.4898577372233,
-          184.66211833953858
+          184.66211833953858,
+          263.27556733290356
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -57003,6 +57135,7 @@ window.BENCHMARK_DATA = {
           1464,
           1464,
           1464,
+          1096,
           1096,
           1096,
           1096,
@@ -59643,6 +59776,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1296)"
+      },
+      {
+        "sha": "40f9ba064f5206f24d7293d4275ac16ff759f6c1",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:59:09 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 2 updates (#1297)"
       }
     ],
     "labels": [
@@ -60072,7 +60211,8 @@ window.BENCHMARK_DATA = {
       "e6c894b4",
       "d1619c6c",
       "c973e45c",
-      "d46a592d"
+      "d46a592d",
+      "40f9ba06"
     ],
     "datasets": [
       {
@@ -60505,7 +60645,8 @@ window.BENCHMARK_DATA = {
           581.4146230697631,
           467.74667285038873,
           656.3310364405314,
-          468.7604597409566
+          468.7604597409566,
+          559.2704375584921
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -60929,6 +61070,7 @@ window.BENCHMARK_DATA = {
           1792,
           1792,
           1840,
+          1792,
           1792,
           1792,
           1792,
@@ -61384,7 +61526,8 @@ window.BENCHMARK_DATA = {
           13214.497396850586,
           9256.2302927653,
           17483.47455851237,
-          8986.392787388393
+          8986.392787388393,
+          12430.623111431416
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -61821,6 +61964,7 @@ window.BENCHMARK_DATA = {
           18505,
           18505,
           17385,
+          18505,
           18505,
           18505
         ],
@@ -62263,7 +62407,8 @@ window.BENCHMARK_DATA = {
           13152.034802246093,
           9156.237308502197,
           17790.65425008138,
-          9088.834190368652
+          9088.834190368652,
+          12621.820006306965
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -62689,6 +62834,7 @@ window.BENCHMARK_DATA = {
           21552,
           21552,
           21552,
+          21553,
           21553,
           21553,
           21553,
@@ -63142,7 +63288,8 @@ window.BENCHMARK_DATA = {
           14496.246262770434,
           10284.683009847005,
           18775.272247314453,
-          9509.101172310966
+          9509.101172310966,
+          13296.633546011788
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -63568,6 +63715,7 @@ window.BENCHMARK_DATA = {
           30780,
           30780,
           30780,
+          30785,
           30785,
           30785,
           30785,
@@ -64021,7 +64169,8 @@ window.BENCHMARK_DATA = {
           267.0980412483215,
           275.31635802586874,
           309.7271950721741,
-          265.8828886917659
+          265.8828886917659,
+          273.3478815396627
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -64187,6 +64336,7 @@ window.BENCHMARK_DATA = {
           904,
           904,
           904,
+          960,
           960,
           960,
           960,
@@ -64900,7 +65050,8 @@ window.BENCHMARK_DATA = {
           1501.004765701294,
           899.7731274286906,
           1287.268701426188,
-          850.4963568278721
+          850.4963568278721,
+          1065.0613065447126
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -65274,6 +65425,7 @@ window.BENCHMARK_DATA = {
           3600,
           3600,
           3600,
+          3280,
           3280,
           3280,
           3280,
@@ -67914,6 +68066,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1296)"
+      },
+      {
+        "sha": "40f9ba064f5206f24d7293d4275ac16ff759f6c1",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:59:09 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 2 updates (#1297)"
       }
     ],
     "labels": [
@@ -68343,7 +68501,8 @@ window.BENCHMARK_DATA = {
       "e6c894b4",
       "d1619c6c",
       "c973e45c",
-      "d46a592d"
+      "d46a592d",
+      "40f9ba06"
     ],
     "datasets": [
       {
@@ -68776,7 +68935,8 @@ window.BENCHMARK_DATA = {
           17.250407020960534,
           18.30769811073939,
           14.070931446552276,
-          13.569334377845129
+          13.569334377845129,
+          15.661201705535253
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -69006,6 +69166,7 @@ window.BENCHMARK_DATA = {
           160,
           160,
           160,
+          136,
           136,
           136,
           136,
@@ -69655,7 +69816,8 @@ window.BENCHMARK_DATA = {
           92.32874014377595,
           98.1360163529714,
           79.21497781078021,
-          77.87063386610576
+          77.87063386610576,
+          84.48934297561645
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -69821,6 +69983,7 @@ window.BENCHMARK_DATA = {
           576,
           576,
           576,
+          504,
           504,
           504,
           504,
@@ -70534,7 +70697,8 @@ window.BENCHMARK_DATA = {
           27.976736001173656,
           30.70603166818619,
           22.504616926823342,
-          23.96514811898981
+          23.96514811898981,
+          27.355758825937908
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -70668,6 +70832,7 @@ window.BENCHMARK_DATA = {
           200,
           200,
           200,
+          216,
           216,
           216,
           216,
@@ -71413,7 +71578,8 @@ window.BENCHMARK_DATA = {
           1264.2983133951823,
           1316.038275718689,
           974.2528879801432,
-          819.4147815704346
+          819.4147815704346,
+          893.5191576004029
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -71574,6 +71740,7 @@ window.BENCHMARK_DATA = {
           2096,
           2096,
           2096,
+          2088,
           2088,
           2088,
           2088,
@@ -72292,7 +72459,8 @@ window.BENCHMARK_DATA = {
           1848.504609044393,
           1966.4230491638184,
           1386.5043272654216,
-          1150.705563990275
+          1150.705563990275,
+          1234.1055627187093
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -72453,6 +72621,7 @@ window.BENCHMARK_DATA = {
           5048,
           5048,
           5048,
+          5032,
           5032,
           5032,
           5032,
@@ -73171,7 +73340,8 @@ window.BENCHMARK_DATA = {
           1522.0242988041468,
           1621.4750186375209,
           1175.3492048703706,
-          953.9199070249285
+          953.9199070249285,
+          1084.6869884490966
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -73609,6 +73779,7 @@ window.BENCHMARK_DATA = {
           2755,
           2755,
           2755,
+          2751,
           2751
         ],
         "borderColor": "#4A6FA5",
@@ -75087,6 +75258,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1296)"
+      },
+      {
+        "sha": "40f9ba064f5206f24d7293d4275ac16ff759f6c1",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:59:09 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 2 updates (#1297)"
       }
     ],
     "labels": [
@@ -75333,7 +75510,8 @@ window.BENCHMARK_DATA = {
       "e6c894b4",
       "d1619c6c",
       "c973e45c",
-      "d46a592d"
+      "d46a592d",
+      "40f9ba06"
     ],
     "datasets": [
       {
@@ -75583,7 +75761,8 @@ window.BENCHMARK_DATA = {
           2220.1318917955673,
           1739.8399890263875,
           1288.0544507344564,
-          1504.1917739595685
+          1504.1917739595685,
+          1685.9092435836792
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -75729,6 +75908,7 @@ window.BENCHMARK_DATA = {
           5264,
           5264,
           5264,
+          5296,
           5296,
           5296,
           5296,
@@ -76096,7 +76276,8 @@ window.BENCHMARK_DATA = {
           2477.4803921835764,
           2173.602229054769,
           1412.222187922551,
-          1635.6641586848668
+          1635.6641586848668,
+          1970.611738204956
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -76351,7 +76532,8 @@ window.BENCHMARK_DATA = {
           7384,
           7385,
           7385,
-          7385
+          7385,
+          7384
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -76609,7 +76791,8 @@ window.BENCHMARK_DATA = {
           4096.177171707153,
           3342.94959042867,
           2423.0955192565916,
-          2654.682423655192
+          2654.682423655192,
+          3318.5490296681724
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -76800,6 +76983,7 @@ window.BENCHMARK_DATA = {
           10920,
           10920,
           10920,
+          9864,
           9864,
           9864,
           9864,
@@ -77122,7 +77306,8 @@ window.BENCHMARK_DATA = {
           767460.0040564904,
           729152.5556640625,
           510376.57549579325,
-          537283.9656808035
+          537283.9656808035,
+          607472.7397836539
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -77377,7 +77562,8 @@ window.BENCHMARK_DATA = {
           92283,
           92469,
           92239,
-          92901
+          92901,
+          92469
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -77635,7 +77821,8 @@ window.BENCHMARK_DATA = {
           299054.7699819711,
           262923.0564313616,
           205573.46674053484,
-          209320.88262532552
+          209320.88262532552,
+          220635.96899414062
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -77890,7 +78077,8 @@ window.BENCHMARK_DATA = {
           54356,
           54382,
           54379,
-          54379
+          54379,
+          54354
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -78148,7 +78336,8 @@ window.BENCHMARK_DATA = {
           337748.2350260417,
           297621.54840959824,
           255309.64460100446,
-          261059.43624441963
+          261059.43624441963,
+          255265.1756184896
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -78403,7 +78592,8 @@ window.BENCHMARK_DATA = {
           65389,
           65479,
           65597,
-          65609
+          65609,
+          65580
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -79767,6 +79957,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1296)"
+      },
+      {
+        "sha": "40f9ba064f5206f24d7293d4275ac16ff759f6c1",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:59:09 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 2 updates (#1297)"
       }
     ],
     "labels": [
@@ -79994,7 +80190,8 @@ window.BENCHMARK_DATA = {
       "e6c894b4",
       "d1619c6c",
       "c973e45c",
-      "d46a592d"
+      "d46a592d",
+      "40f9ba06"
     ],
     "datasets": [
       {
@@ -80225,7 +80422,8 @@ window.BENCHMARK_DATA = {
           21530.217399088542,
           18116.187145996093,
           14988.38009752546,
-          20418.86143845778
+          20418.86143845778,
+          22030.271194458008
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -80352,6 +80550,7 @@ window.BENCHMARK_DATA = {
           56536,
           56536,
           56536,
+          56544,
           56544,
           56544,
           56544,
@@ -80700,7 +80899,8 @@ window.BENCHMARK_DATA = {
           18273.02292104868,
           15010.660581461589,
           13105.99630033053,
-          18068.494702657063
+          18068.494702657063,
+          18396.902396647136
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -80788,6 +80988,7 @@ window.BENCHMARK_DATA = {
           40688,
           40688,
           40688,
+          40768,
           40768,
           40768,
           40768,
@@ -81175,7 +81376,8 @@ window.BENCHMARK_DATA = {
           79560.82874407087,
           67193.15244547527,
           61593.12166341146,
-          66915.37122521034
+          66915.37122521034,
+          81979.80064697265
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -81402,6 +81604,7 @@ window.BENCHMARK_DATA = {
           158240,
           158241,
           158240,
+          158241,
           158241,
           158241,
           158241,
@@ -81650,7 +81853,8 @@ window.BENCHMARK_DATA = {
           157730.60205078125,
           119083.27328055246,
           115381.92096819196,
-          153300.04192243304
+          153300.04192243304,
+          148314.05882045202
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -81886,7 +82090,8 @@ window.BENCHMARK_DATA = {
           423539,
           423564,
           423562,
-          423564
+          423564,
+          423539
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -82125,7 +82330,8 @@ window.BENCHMARK_DATA = {
           184581.04368489582,
           163182.8104717548,
           150488.27943929037,
-          216333.92044270833
+          216333.92044270833,
+          182884.70000348773
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -82361,7 +82567,8 @@ window.BENCHMARK_DATA = {
           378514,
           378535,
           378537,
-          378535
+          378535,
+          378514
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -82600,7 +82807,8 @@ window.BENCHMARK_DATA = {
           319132.84532752406,
           237391.5355747768,
           225005.71010044642,
-          296647.9931989397
+          296647.9931989397,
+          284103.4330078125
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -82836,7 +83044,8 @@ window.BENCHMARK_DATA = {
           943883,
           943722,
           943740,
-          943722
+          943722,
+          943882
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -84200,6 +84409,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1296)"
+      },
+      {
+        "sha": "40f9ba064f5206f24d7293d4275ac16ff759f6c1",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:59:09 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 2 updates (#1297)"
       }
     ],
     "labels": [
@@ -84427,7 +84642,8 @@ window.BENCHMARK_DATA = {
       "e6c894b4",
       "d1619c6c",
       "c973e45c",
-      "d46a592d"
+      "d46a592d",
+      "40f9ba06"
     ],
     "datasets": [
       {
@@ -84658,7 +84874,8 @@ window.BENCHMARK_DATA = {
           35704.25716458834,
           30787.551780192058,
           41872.3942179362,
-          29506.028315952844
+          29506.028315952844,
+          36335.5557774135
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -84880,6 +85097,7 @@ window.BENCHMARK_DATA = {
           96832,
           96832,
           96880,
+          96832,
           96832,
           96832,
           96832,
@@ -85133,7 +85351,8 @@ window.BENCHMARK_DATA = {
           12989.45328470866,
           15827.410215105328,
           15874.697431291852,
-          15331.090562947591
+          15331.090562947591,
+          14074.676411555363
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -85357,6 +85576,7 @@ window.BENCHMARK_DATA = {
           32640,
           32640,
           32640,
+          32641,
           32641,
           32641,
           32641,
@@ -85608,7 +85828,8 @@ window.BENCHMARK_DATA = {
           78314.27483723959,
           73891.24230143228,
           102668.22264685997,
-          74111.09332682291
+          74111.09332682291,
+          79584.0551554362
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -85844,7 +86065,8 @@ window.BENCHMARK_DATA = {
           190017,
           190017,
           190017,
-          190016
+          190016,
+          190017
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -86083,7 +86305,8 @@ window.BENCHMARK_DATA = {
           538924.7826450893,
           368471.739453125,
           690470.5140299479,
-          382038.0692983774
+          382038.0692983774,
+          529609.3847005208
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -86319,7 +86542,8 @@ window.BENCHMARK_DATA = {
           836541,
           724505,
           836541,
-          836538
+          836538,
+          836540
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -86558,7 +86782,8 @@ window.BENCHMARK_DATA = {
           800877.1342447917,
           577728.6224888393,
           1092746.370342548,
-          614260.8085239956
+          614260.8085239956,
+          799666.3098307292
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -86794,7 +87019,8 @@ window.BENCHMARK_DATA = {
           1139726,
           1139724,
           1139728,
-          1139725
+          1139725,
+          1139726
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -87033,7 +87259,8 @@ window.BENCHMARK_DATA = {
           972390.6575055803,
           723791.1628605769,
           1290291.1822916667,
-          668058.79453125
+          668058.79453125,
+          954480.4898856027
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -87269,6 +87496,7 @@ window.BENCHMARK_DATA = {
           2194291,
           2194321,
           2194291,
+          2194325,
           2194325
         ],
         "borderColor": "#4A6FA5",
@@ -88633,6 +88861,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1296)"
+      },
+      {
+        "sha": "40f9ba064f5206f24d7293d4275ac16ff759f6c1",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:59:09 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 2 updates (#1297)"
       }
     ],
     "labels": [
@@ -88860,7 +89094,8 @@ window.BENCHMARK_DATA = {
       "e6c894b4",
       "d1619c6c",
       "c973e45c",
-      "d46a592d"
+      "d46a592d",
+      "40f9ba06"
     ],
     "datasets": [
       {
@@ -89091,7 +89326,8 @@ window.BENCHMARK_DATA = {
           67949.78456467848,
           111479.53622233073,
           83161.10802408853,
-          80425.26739908854
+          80425.26739908854,
+          73092.36341203962
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -89323,6 +89559,7 @@ window.BENCHMARK_DATA = {
           105745,
           105745,
           105744,
+          105745,
           105745,
           105745,
           105745,
@@ -89566,7 +89803,8 @@ window.BENCHMARK_DATA = {
           44771.25666155134,
           56839.575134277344,
           52258.9541015625,
-          52530.30742972238
+          52530.30742972238,
+          36006.702510288786
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -89801,6 +90039,7 @@ window.BENCHMARK_DATA = {
           121101,
           121101,
           121097,
+          121101,
           121101,
           121101
         ],
@@ -90041,7 +90280,8 @@ window.BENCHMARK_DATA = {
           1083547.5701497395,
           1193030.1733774038,
           1399510.2682291667,
-          1423970.8334263393
+          1423970.8334263393,
+          717495.728515625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -90277,7 +90517,8 @@ window.BENCHMARK_DATA = {
           936838,
           1048206,
           1048438,
-          1048438
+          1048438,
+          1048511
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -90516,7 +90757,8 @@ window.BENCHMARK_DATA = {
           1423559.2161458333,
           1631818.0486886161,
           1887152.6548549107,
-          1941610.4229266827
+          1941610.4229266827,
+          975488.6000279018
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -90752,7 +90994,8 @@ window.BENCHMARK_DATA = {
           1515858,
           1515722,
           1515860,
-          1515860
+          1515860,
+          1515856
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -90991,7 +91234,8 @@ window.BENCHMARK_DATA = {
           1249795.096875,
           1535678.3049479167,
           1745533.2484375,
-          1845113.4141927084
+          1845113.4141927084,
+          936841.6451497396
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -91227,7 +91471,8 @@ window.BENCHMARK_DATA = {
           2221424,
           2221813,
           2221384,
-          2221384
+          2221384,
+          2221398
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -91464,7 +91709,8 @@ window.BENCHMARK_DATA = {
           139919.95997721356,
           195559.7980143229,
           196419.84284319196,
-          171789.18242536273
+          171789.18242536273,
+          122103.87212727865
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -91691,6 +91937,7 @@ window.BENCHMARK_DATA = {
           265345,
           265345,
           265344,
+          265345,
           265345,
           265345,
           265345,
@@ -93014,6 +93261,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1296)"
+      },
+      {
+        "sha": "40f9ba064f5206f24d7293d4275ac16ff759f6c1",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:59:09 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 2 updates (#1297)"
       }
     ],
     "labels": [
@@ -93233,7 +93486,8 @@ window.BENCHMARK_DATA = {
       "e6c894b4",
       "d1619c6c",
       "c973e45c",
-      "d46a592d"
+      "d46a592d",
+      "40f9ba06"
     ],
     "datasets": [
       {
@@ -93456,7 +93710,8 @@ window.BENCHMARK_DATA = {
           849.6746563593547,
           294.449674980981,
           280.17801134402936,
-          589.9129037857056
+          589.9129037857056,
+          419.79577980041506
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -93575,6 +93830,7 @@ window.BENCHMARK_DATA = {
           1544,
           1544,
           1560,
+          1568,
           1568,
           1568,
           1568,
@@ -93915,7 +94171,8 @@ window.BENCHMARK_DATA = {
           263.7859741279057,
           199.5224335193634,
           176.07574275334676,
-          222.02459503923143
+          222.02459503923143,
+          252.13342027664186
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -93927,6 +94184,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1088,
           1088,
           1088,
           1088,
@@ -94374,7 +94632,8 @@ window.BENCHMARK_DATA = {
           377.5177335739136,
           244.32500663170447,
           240.81690993309022,
-          307.64309862681796
+          307.64309862681796,
+          357.68045879999795
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -94538,6 +94797,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1392,
           1392,
           1392,
           1392,
@@ -94833,7 +95093,8 @@ window.BENCHMARK_DATA = {
           71286.40288837139,
           15795.333162580218,
           14806.989646402995,
-          35591.2647530692
+          35591.2647530692,
+          19334.6282430013
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -95061,7 +95322,8 @@ window.BENCHMARK_DATA = {
           10030,
           10032,
           10032,
-          10029
+          10029,
+          10021
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -95292,7 +95554,8 @@ window.BENCHMARK_DATA = {
           7335.868785603841,
           4213.780705134074,
           4112.4002202351885,
-          5335.596426391601
+          5335.596426391601,
+          5664.676531655447
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -95519,6 +95782,7 @@ window.BENCHMARK_DATA = {
           10248,
           10248,
           10416,
+          10248,
           10248,
           10248
         ],
@@ -95751,7 +96015,8 @@ window.BENCHMARK_DATA = {
           7363.754995218913,
           4089.4724634806316,
           4240.683436075847,
-          5030.753740038191
+          5030.753740038191,
+          5089.963106595553
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -95979,7 +96244,8 @@ window.BENCHMARK_DATA = {
           11854,
           11854,
           11854,
-          11853
+          11853,
+          11848
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -97295,6 +97561,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1296)"
+      },
+      {
+        "sha": "40f9ba064f5206f24d7293d4275ac16ff759f6c1",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:59:09 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 2 updates (#1297)"
       }
     ],
     "labels": [
@@ -97514,7 +97786,8 @@ window.BENCHMARK_DATA = {
       "e6c894b4",
       "d1619c6c",
       "c973e45c",
-      "d46a592d"
+      "d46a592d",
+      "40f9ba06"
     ],
     "datasets": [
       {
@@ -97737,7 +98010,8 @@ window.BENCHMARK_DATA = {
           1560.4823502760667,
           1138.07355431148,
           1146.9565301259358,
-          1235.124051030477
+          1235.124051030477,
+          1423.9288330078125
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -97856,6 +98130,7 @@ window.BENCHMARK_DATA = {
           4016,
           4016,
           4032,
+          4040,
           4040,
           4040,
           4040,
@@ -98196,7 +98471,8 @@ window.BENCHMARK_DATA = {
           952.8170284858116,
           673.7411550113133,
           672.6319761276245,
-          808.7412590662639
+          808.7412590662639,
+          941.0335102081299
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -98208,6 +98484,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2960,
           2960,
           2960,
           2960,
@@ -98655,7 +98932,8 @@ window.BENCHMARK_DATA = {
           3382.884670003255,
           2229.142983845302,
           2038.5853517972505,
-          2595.330773489816
+          2595.330773489816,
+          2900.423306020101
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -98819,6 +99097,7 @@ window.BENCHMARK_DATA = {
           8600,
           8600,
           8600,
+          8328,
           8328,
           8328,
           8328,
@@ -99114,7 +99393,8 @@ window.BENCHMARK_DATA = {
           85829.1653076172,
           22449.69754333496,
           21549.39693123954,
-          46869.760506766186
+          46869.760506766186,
+          33553.611441476
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -99342,7 +99622,8 @@ window.BENCHMARK_DATA = {
           25114,
           25114,
           25114,
-          25114
+          25114,
+          25108
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -99573,7 +99854,8 @@ window.BENCHMARK_DATA = {
           22829.9590650286,
           13729.741388593402,
           11940.03360421317,
-          16236.175826009114
+          16236.175826009114,
+          15909.643591308593
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -99801,7 +100083,8 @@ window.BENCHMARK_DATA = {
           23481,
           25665,
           23481,
-          23481
+          23481,
+          23480
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -100032,7 +100315,8 @@ window.BENCHMARK_DATA = {
           28228.582706996374,
           16037.33985595703,
           15953.718540445963,
-          19853.301125662667
+          19853.301125662667,
+          21379.60022583008
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -100260,7 +100544,8 @@ window.BENCHMARK_DATA = {
           55216,
           55216,
           55216,
-          55216
+          55216,
+          55213
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -101576,6 +101861,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1296)"
+      },
+      {
+        "sha": "40f9ba064f5206f24d7293d4275ac16ff759f6c1",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:59:09 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 2 updates (#1297)"
       }
     ],
     "labels": [
@@ -101795,7 +102086,8 @@ window.BENCHMARK_DATA = {
       "e6c894b4",
       "d1619c6c",
       "c973e45c",
-      "d46a592d"
+      "d46a592d",
+      "40f9ba06"
     ],
     "datasets": [
       {
@@ -102018,7 +102310,8 @@ window.BENCHMARK_DATA = {
           123726.3397623698,
           89804.86517333984,
           89389.65639648438,
-          98456.51690673828
+          98456.51690673828,
+          119201.62429373605
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -102246,6 +102539,7 @@ window.BENCHMARK_DATA = {
           273321,
           273321,
           273320,
+          273321,
           273321
         ],
         "borderColor": "#63A2AC",
@@ -102477,7 +102771,8 @@ window.BENCHMARK_DATA = {
           79774.65852050782,
           56538.35755818685,
           54278.32941182455,
-          67207.52709960938
+          67207.52709960938,
+          76620.40346679688
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -102705,7 +103000,8 @@ window.BENCHMARK_DATA = {
           208883,
           208883,
           208883,
-          208883
+          208883,
+          208881
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -102936,7 +103232,8 @@ window.BENCHMARK_DATA = {
           316058.20640345983,
           209758.57393704928,
           189700.07125418526,
-          242305.78627232142
+          242305.78627232142,
+          256713.47470703124
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -103164,6 +103461,7 @@ window.BENCHMARK_DATA = {
           637530,
           637529,
           637528,
+          637530,
           637530
         ],
         "borderColor": "#FF8C00",
@@ -103395,7 +103693,8 @@ window.BENCHMARK_DATA = {
           1492169.1970052083,
           803045.6739408053,
           835243.287532552,
-          1127056.647298177
+          1127056.647298177,
+          1017063.5229867789
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -103623,7 +103922,8 @@ window.BENCHMARK_DATA = {
           1692680,
           1692674,
           1692675,
-          1692678
+          1692678,
+          1692566
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -103854,7 +104154,8 @@ window.BENCHMARK_DATA = {
           1681217.3626302083,
           1043902.4930245535,
           929709.9102864583,
-          1230640.1590401786
+          1230640.1590401786,
+          1108871.0388020833
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -104082,7 +104383,8 @@ window.BENCHMARK_DATA = {
           1468916,
           1692891,
           1468907,
-          1468915
+          1468915,
+          1468807
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -104313,7 +104615,8 @@ window.BENCHMARK_DATA = {
           2824297.4462139425,
           1737620.2783203125,
           1860129.7249348958,
-          2172302.466666667
+          2172302.466666667,
+          2213358.704947917
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -104541,7 +104844,8 @@ window.BENCHMARK_DATA = {
           4803385,
           4803366,
           4803376,
-          4803385
+          4803385,
+          4803191
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -105653,6 +105957,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1296)"
+      },
+      {
+        "sha": "40f9ba064f5206f24d7293d4275ac16ff759f6c1",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:59:09 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 2 updates (#1297)"
       }
     ],
     "labels": [
@@ -105838,7 +106148,8 @@ window.BENCHMARK_DATA = {
       "e6c894b4",
       "d1619c6c",
       "c973e45c",
-      "d46a592d"
+      "d46a592d",
+      "40f9ba06"
     ],
     "datasets": [
       {
@@ -106027,7 +106338,8 @@ window.BENCHMARK_DATA = {
           304.6569756825765,
           724.8205512364706,
           250.34981683095296,
-          274.71202648602997
+          274.71202648602997,
+          273.1144629160563
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -106112,6 +106424,7 @@ window.BENCHMARK_DATA = {
           1024,
           1024,
           1024,
+          1032,
           1032,
           1032,
           1032,
@@ -106418,7 +106731,8 @@ window.BENCHMARK_DATA = {
           406.3996255057199,
           450.95499029159544,
           361.24762096405027,
-          407.1445573398045
+          407.1445573398045,
+          378.1176688194275
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -106430,6 +106744,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1616,
           1616,
           1616,
           1616,
@@ -106809,7 +107124,8 @@ window.BENCHMARK_DATA = {
           558.8770415941874,
           656.5702496308547,
           490.9194659550985,
-          515.6228315353394
+          515.6228315353394,
+          496.84705149332683
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -106939,6 +107255,7 @@ window.BENCHMARK_DATA = {
           2632,
           2632,
           2632,
+          1896,
           1896,
           1896,
           1896,
@@ -107200,7 +107517,8 @@ window.BENCHMARK_DATA = {
           62050.120361328125,
           213078.85052083334,
           55879.93104771205,
-          101975.10481770833
+          101975.10481770833,
+          64939.53692220052
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -107394,7 +107712,8 @@ window.BENCHMARK_DATA = {
           23307,
           23302,
           23318,
-          23302
+          23302,
+          23306
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -107591,7 +107910,8 @@ window.BENCHMARK_DATA = {
           10787.117630004883,
           16997.791684977212,
           10171.376607259115,
-          11406.174842834473
+          11406.174842834473,
+          10596.369852701822
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -107785,7 +108105,8 @@ window.BENCHMARK_DATA = {
           19515,
           19854,
           19553,
-          19742
+          19742,
+          19745
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -107982,7 +108303,8 @@ window.BENCHMARK_DATA = {
           7180.895777893066,
           11865.841255696614,
           7289.864898173014,
-          8390.474405561175
+          8390.474405561175,
+          6661.02221806844
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -108176,7 +108498,8 @@ window.BENCHMARK_DATA = {
           14325,
           14332,
           14332,
-          14444
+          14444,
+          14325
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -109288,6 +109611,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1296)"
+      },
+      {
+        "sha": "40f9ba064f5206f24d7293d4275ac16ff759f6c1",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:59:09 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 2 updates (#1297)"
       }
     ],
     "labels": [
@@ -109473,7 +109802,8 @@ window.BENCHMARK_DATA = {
       "e6c894b4",
       "d1619c6c",
       "c973e45c",
-      "d46a592d"
+      "d46a592d",
+      "40f9ba06"
     ],
     "datasets": [
       {
@@ -109662,7 +109992,8 @@ window.BENCHMARK_DATA = {
           1271.0624562581381,
           1608.8417958577475,
           1173.8466324125018,
-          1277.949691772461
+          1277.949691772461,
+          1241.5407914479574
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -109747,6 +110078,7 @@ window.BENCHMARK_DATA = {
           3040,
           3040,
           3040,
+          3048,
           3048,
           3048,
           3048,
@@ -110053,7 +110385,8 @@ window.BENCHMARK_DATA = {
           1291.3583714621407,
           1524.5265992482502,
           1121.2540069580077,
-          1273.7561973571778
+          1273.7561973571778,
+          1171.5042170206705
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -110065,6 +110398,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          3488,
           3488,
           3488,
           3488,
@@ -110444,7 +110778,8 @@ window.BENCHMARK_DATA = {
           3347.8573219299315,
           4612.565931193034,
           3096.884222157796,
-          3373.325277056013
+          3373.325277056013,
+          3109.5453315734862
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -110574,6 +110909,7 @@ window.BENCHMARK_DATA = {
           9440,
           9440,
           9440,
+          8528,
           8528,
           8528,
           8528,
@@ -110835,7 +111171,8 @@ window.BENCHMARK_DATA = {
           93314.40389811198,
           255189.91826171876,
           74610.70967203776,
-          135311.5188639323
+          135311.5188639323,
+          94124.82067871094
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -111029,7 +111366,8 @@ window.BENCHMARK_DATA = {
           41141,
           41155,
           41152,
-          41153
+          41153,
+          41140
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -111226,7 +111564,8 @@ window.BENCHMARK_DATA = {
           18791.234708150227,
           31380.008740234374,
           16887.195334879558,
-          21103.216385904947
+          21103.216385904947,
+          19300.38962402344
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -111420,7 +111759,8 @@ window.BENCHMARK_DATA = {
           30082,
           31448,
           30101,
-          31336
+          31336,
+          31315
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -111617,7 +111957,8 @@ window.BENCHMARK_DATA = {
           28513.60332438151,
           44857.9212524414,
           28563.234486897785,
-          33255.7884765625
+          33255.7884765625,
+          27361.443540445962
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -111811,7 +112152,8 @@ window.BENCHMARK_DATA = {
           60493,
           60496,
           60496,
-          60607
+          60607,
+          60493
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -112923,6 +113265,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1296)"
+      },
+      {
+        "sha": "40f9ba064f5206f24d7293d4275ac16ff759f6c1",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:59:09 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 2 updates (#1297)"
       }
     ],
     "labels": [
@@ -113108,7 +113456,8 @@ window.BENCHMARK_DATA = {
       "e6c894b4",
       "d1619c6c",
       "c973e45c",
-      "d46a592d"
+      "d46a592d",
+      "40f9ba06"
     ],
     "datasets": [
       {
@@ -113297,7 +113646,8 @@ window.BENCHMARK_DATA = {
           109081.91967773438,
           139626.2548828125,
           99059.3894124349,
-          106528.9300101144
+          106528.9300101144,
+          109238.70786696214
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -113489,6 +113839,7 @@ window.BENCHMARK_DATA = {
           224809,
           224809,
           224808,
+          224809,
           224809,
           224809,
           224809
@@ -113688,7 +114039,8 @@ window.BENCHMARK_DATA = {
           96592.90965983072,
           119848.85307617187,
           86934.32299804688,
-          91876.68287004743
+          91876.68287004743,
+          93455.64512532552
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -113882,6 +114234,7 @@ window.BENCHMARK_DATA = {
           209409,
           209409,
           209408,
+          209409,
           209409
         ],
         "borderColor": "#E84393",
@@ -114079,7 +114432,8 @@ window.BENCHMARK_DATA = {
           286725.8900065104,
           408570.2393554688,
           266834.6012044271,
-          277570.78011067706
+          277570.78011067706,
+          277287.06158854166
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -114270,6 +114624,7 @@ window.BENCHMARK_DATA = {
           569234,
           569233,
           569232,
+          569234,
           569234,
           569234,
           569234,
@@ -114470,7 +114825,8 @@ window.BENCHMARK_DATA = {
           2488364.193229167,
           4362383.433333334,
           2580037.7330228365,
-          3026674.5555245536
+          3026674.5555245536,
+          2408810.1196614583
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -114664,7 +115020,8 @@ window.BENCHMARK_DATA = {
           1936120,
           1936427,
           1936410,
-          1936410
+          1936410,
+          1936120
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -114861,7 +115218,8 @@ window.BENCHMARK_DATA = {
           810311.5091145834,
           1405278.9417067308,
           835602.3646065848,
-          992478.5951772836
+          992478.5951772836,
+          817903.075
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -115055,7 +115413,8 @@ window.BENCHMARK_DATA = {
           1117064,
           1231613,
           1118925,
-          1231501
+          1231501,
+          1229252
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -115252,7 +115611,8 @@ window.BENCHMARK_DATA = {
           2879347.5167410714,
           4338711.067522322,
           2903655.290885417,
-          3054927.7684895834
+          3054927.7684895834,
+          2615513.621354167
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -115446,7 +115806,8 @@ window.BENCHMARK_DATA = {
           5051646,
           5052257,
           5051791,
-          5051850
+          5051850,
+          5051646
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -116558,6 +116919,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 15 22:40:17 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#1296)"
+      },
+      {
+        "sha": "40f9ba064f5206f24d7293d4275ac16ff759f6c1",
+        "author": "dependabot[bot]",
+        "date": "Tue Dec 15 22:59:09 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 2 updates (#1297)"
       }
     ],
     "labels": [
@@ -116743,7 +117110,8 @@ window.BENCHMARK_DATA = {
       "e6c894b4",
       "d1619c6c",
       "c973e45c",
-      "d46a592d"
+      "d46a592d",
+      "40f9ba06"
     ],
     "datasets": [
       {
@@ -116932,7 +117300,8 @@ window.BENCHMARK_DATA = {
           3512.2011514027913,
           3559.6856812068395,
           3460.756638336182,
-          3360.2164731343587
+          3360.2164731343587,
+          4123.993590721717
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -117017,6 +117386,7 @@ window.BENCHMARK_DATA = {
           2288,
           2288,
           2288,
+          2296,
           2296,
           2296,
           2296,
@@ -117323,7 +117693,8 @@ window.BENCHMARK_DATA = {
           3096.435317448207,
           3101.3367805480957,
           3120.1824719746905,
-          3051.4134602864583
+          3051.4134602864583,
+          3096.0923248926797
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -117335,6 +117706,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2288,
           2288,
           2288,
           2288,
@@ -117714,7 +118086,8 @@ window.BENCHMARK_DATA = {
           3457.114118722769,
           3515.377194268363,
           3454.373188273112,
-          3480.2080952962237
+          3480.2080952962237,
+          3543.111028289795
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -117844,6 +118217,7 @@ window.BENCHMARK_DATA = {
           2912,
           2912,
           2912,
+          2640,
           2640,
           2640,
           2640,
@@ -118105,7 +118479,8 @@ window.BENCHMARK_DATA = {
           14378.708803617037,
           14932.381627400717,
           14630.555006844657,
-          12784.95227595738
+          12784.95227595738,
+          12961.355951944986
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -118250,6 +118625,7 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11049,
+          11048,
           11048,
           11048,
           11048,
@@ -118496,7 +118872,8 @@ window.BENCHMARK_DATA = {
           12937.825532023113,
           12711.65117594401,
           12522.868560791016,
-          11112.981032151441
+          11112.981032151441,
+          11767.070736694335
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -118690,7 +119067,8 @@ window.BENCHMARK_DATA = {
           14633,
           15025,
           14633,
-          14633
+          14633,
+          14632
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -118887,7 +119265,8 @@ window.BENCHMARK_DATA = {
           13364.409783935547,
           13078.028840201241,
           13791.126447405133,
-          11546.216094970703
+          11546.216094970703,
+          12031.261234828404
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -119081,7 +119460,8 @@ window.BENCHMARK_DATA = {
           14620,
           14620,
           14620,
-          14620
+          14620,
+          14614
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
