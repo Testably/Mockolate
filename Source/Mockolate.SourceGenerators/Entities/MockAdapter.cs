@@ -80,11 +80,6 @@ ClearHook: null, new EquatableArray<string>([]),
 	internal MockAdapterFeatures Feature { get; init; }
 
 	/// <summary>
-	///     The fully qualified name of the adapted interface, as members state their containing type.
-	/// </summary>
-	internal string TargetFullName => "global::" + TargetNamespace + "." + TargetMetadataName;
-
-	/// <summary>
 	///     The adapted interface, when the <paramref name="type" /> is adapted by this adapter.
 	/// </summary>
 	internal INamedTypeSymbol? FindTarget(ITypeSymbol type)
