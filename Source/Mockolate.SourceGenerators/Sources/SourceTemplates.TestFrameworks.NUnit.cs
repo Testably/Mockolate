@@ -172,6 +172,10 @@ internal static partial class SourceTemplates
 			                         			}
 
 			                         			global::System.Array.Resize(ref parameters, parameterCount);
+			                         			string? conversionError = null;
+			                         			object?[] given = Arguments.Length > parameterCount
+			                         				? Arguments
+			                         				: ConvertArguments(method, suite, parameters, out conversionError);
 			                         			int[] counts;
 			                         			object?[]?[] elements;
 			                         			int[][] cases;
@@ -198,8 +202,13 @@ internal static partial class SourceTemplates
 			                         				else
 			                         				{
 			                         					object?[] reserved = new object?[parameterCount];
-			                         					global::System.Array.Copy(Arguments, reserved, Arguments.Length);
+			                         					global::System.Array.Copy(given, reserved, given.Length);
 			                         					testCase = new global::NUnit.Framework.Internal.TestCaseParameters(reserved);
+			                         					if (conversionError is not null)
+			                         					{
+			                         						testCase.RunState = global::NUnit.Framework.Interfaces.RunState.NotRunnable;
+			                         						testCase.Properties.Set(global::NUnit.Framework.Internal.PropertyNames.SkipReason, conversionError);
+			                         					}
 			                         				}
 
 			                         				ApplySettings(testCase);
@@ -220,11 +229,56 @@ internal static partial class SourceTemplates
 			                         				// A test case that is not runnable has no arguments with NUnit before 3.13, and shares an empty array otherwise.
 			                         				if (test.Arguments is { Length: > 0, } reservedArguments)
 			                         				{
-			                         					TestCases.Add(reservedArguments, new TestCase(Arguments, positions, counts));
+			                         					TestCases.Add(reservedArguments, new TestCase(given, positions, counts));
 			                         				}
 
 			                         				yield return test;
 			                         			}
+			                         		}
+
+			                         		/// <summary>
+			                         		///     Converts the given arguments to the types of their <paramref name="parameters" /> like <c>TestCaseAttribute</c>
+			                         		///     does, e.g. a string to a <see langword="decimal" /> with the invariant culture, because NUnit converts the
+			                         		///     arguments of no other test builder. The <paramref name="error" /> is why <c>TestCaseAttribute</c> could not
+			                         		///     convert them.
+			                         		/// </summary>
+			                         		private object?[] ConvertArguments(global::NUnit.Framework.Interfaces.IMethodInfo method,
+			                         			global::NUnit.Framework.Internal.Test? suite, global::System.Reflection.ParameterInfo[] parameters, out string? error)
+			                         		{
+			                         			error = null;
+			                         			bool needsConversion = false;
+			                         			for (int index = 0; index < Arguments.Length; index++)
+			                         			{
+			                         				global::System.Type type = parameters[index].ParameterType;
+			                         				if (Arguments[index] is { } argument && !type.ContainsGenericParameters && !type.IsInstanceOfType(argument))
+			                         				{
+			                         					needsConversion = true;
+			                         					break;
+			                         				}
+			                         			}
+
+			                         			if (!needsConversion)
+			                         			{
+			                         				return Arguments;
+			                         			}
+
+			                         			object?[] padded = new object?[parameters.Length];
+			                         			global::System.Array.Copy(Arguments, padded, Arguments.Length);
+			                         			foreach (global::NUnit.Framework.Internal.TestMethod converted in
+			                         			         new global::NUnit.Framework.TestCaseAttribute(padded).BuildFrom(method, suite))
+			                         			{
+			                         				if (converted.RunState == global::NUnit.Framework.Interfaces.RunState.NotRunnable)
+			                         				{
+			                         					error = converted.Properties.Get(global::NUnit.Framework.Internal.PropertyNames.SkipReason) as string;
+			                         					return Arguments;
+			                         				}
+
+			                         				object?[] given = new object?[Arguments.Length];
+			                         				global::System.Array.Copy(converted.Arguments, given, given.Length);
+			                         				return given;
+			                         			}
+
+			                         			return Arguments;
 			                         		}
 
 			                         		/// <summary>
