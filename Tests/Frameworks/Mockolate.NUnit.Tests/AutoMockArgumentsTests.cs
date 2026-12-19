@@ -216,6 +216,11 @@ public sealed partial class AutoMockArgumentsTests
 		[AsDefault] IOrderRepository repository)
 		=> await That(warehouse.Repository).IsSameAs(repository);
 
+	[AutoMockArguments("1.5")]
+	public async Task AsDefault_WithGivenValueThatNUnitConverts_ShouldBeReturnedForItsType([AsDefault] decimal tax,
+		ITaxCalculator calculator)
+		=> await That(calculator.GetTax(100m)).IsEqualTo(1.5m);
+
 	[AutoMockArguments]
 	public async Task AsDefault_WithType_ShouldBePassedToTheClassUnderTestAndReturnedForTheType(OrderService sut,
 		IWarehouse warehouse, [AsDefault(typeof(IOrderRepository))] InMemoryOrderStore store)
@@ -481,6 +486,26 @@ public sealed partial class AutoMockArgumentsTests
 		await That(test.RunState).IsEqualTo(RunState.NotRunnable);
 		await That((string?)test.Properties.Get(PropertyNames.SkipReason))
 			.Contains("AutoMockArguments has 2 arguments, but the test method has only 1 parameters.");
+	}
+
+	[AutoMockArguments("1.5", 2)]
+	public async Task GivenArguments_ShouldBeConvertedLikeTestCase(decimal price, long quantity, IChocolateStock stock)
+	{
+		await That(price).IsEqualTo(1.5m);
+		await That(quantity).IsEqualTo(2L);
+	}
+
+	[Test]
+	public async Task BuildFrom_WithArgumentThatCannotBeConverted_ShouldNotBeRunnable()
+	{
+		AutoMockArgumentsAttribute attribute = new("x");
+
+		TestMethod test = attribute.BuildFrom(new MethodWrapper(typeof(BuildTargets), nameof(BuildTargets.OneParameter)), null)
+			.Single();
+
+		await That(test.RunState).IsEqualTo(RunState.NotRunnable);
+		await That((string?)test.Properties.Get(PropertyNames.SkipReason)).Contains("FormatException")
+			.Because("the test case reports why NUnit cannot convert the argument, like [TestCase] does");
 	}
 
 	[Test]
