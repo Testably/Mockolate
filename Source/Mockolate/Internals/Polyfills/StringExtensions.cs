@@ -30,14 +30,6 @@ internal static class StringExtensionMethods
 		=> @this.IndexOf(value, comparisonType) >= 0;
 
 	/// <summary>
-	///     Determines whether the end of this string instance matches the specified character.
-	/// </summary>
-	internal static bool EndsWith(
-		this string @this,
-		char value)
-		=> @this.Length > 0 && @this[@this.Length - 1] == value;
-
-	/// <summary>
 	///     Reports the zero-based index of the first occurrence of the specified character in this string.
 	/// </summary>
 	internal static int IndexOf(

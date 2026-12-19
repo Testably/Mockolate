@@ -32,6 +32,14 @@ The runtime library (`netstandard2.0`, `net8.0`, `net10.0`, `net11.0`).
 | `Exceptions/` | `MockException`, `MockNotSetupException`, `MockVerificationException`, `MockVerificationTimeoutException` |
 | `Internals/` | Infrastructure that generated code calls (`MockRegistry`, the per-mock store that generated mocks delegate every member access to; `MockInteractions` and the `*Records` types, the allocation-sensitive recording path; `Callbacks<T>`, `Matchers`, ...), helpers and polyfills for older frameworks |
 
+### `Source/Mockolate.ArityGenerator`
+
+An `IIncrementalGenerator` (`TemplateGenerator.cs`, `netstandard2.0`) that only `Source/Mockolate` uses at build time; it is not packaged.
+
+- It emits the types and members of the library that exist once per number of parameters, for one to four parameters, from one template each in `Templates/`. `Arity.cs` provides the per-arity names and lists, `Template.cs` the file header, usings and namespace.
+- Partial classes keep their attributes and docs in the hand-written part (`SetupExtensions`, `ReturnsThrowsAsyncExtensions`, `MockRegistry`, `TypeArguments`).
+- Build `Source/Mockolate` with `-p:EmitCompilerGeneratedFiles=true` to inspect the output under `obj/<configuration>/<framework>/generated`.
+
 ### `Source/Mockolate.SourceGenerators`
 
 An `IIncrementalGenerator` (`MockGenerator.cs`, `netstandard2.0`).
