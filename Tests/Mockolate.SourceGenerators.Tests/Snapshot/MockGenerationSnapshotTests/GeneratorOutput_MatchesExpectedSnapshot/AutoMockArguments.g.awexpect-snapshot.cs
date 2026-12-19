@@ -795,6 +795,11 @@ namespace Mockolate.Integrations
 			{
 				if (_getAsDefaultTypes(index) is { } otherTypes)
 				{
+					if (index < _arguments.Length && !_types[index].ContainsGenericParameters)
+					{
+						_values[index] = ConvertGiven(index);
+					}
+
 					_asDefaultTypes[index] = otherTypes;
 					UseAsDefault(index, _types[index]);
 					foreach (global::System.Type? otherType in otherTypes)
@@ -816,6 +821,39 @@ namespace Mockolate.Integrations
 			}
 
 			return _values;
+		}
+
+		/// <summary>
+		///     The given argument of the [AsDefault] parameter at the <paramref name="index" /> converted to its type with
+		///     the invariant culture, because the mocks get it before the test framework converts it for the test method.
+		/// </summary>
+		private object? ConvertGiven(int index)
+		{
+			object? given = _arguments[index];
+			global::System.Type type = _types[index];
+			global::System.Type? underlyingType = global::System.Nullable.GetUnderlyingType(type);
+			if (given is null ? !type.IsValueType || underlyingType is not null : type.IsInstanceOfType(given))
+			{
+				return given;
+			}
+
+			if (given is global::System.IConvertible &&
+			    typeof(global::System.IConvertible).IsAssignableFrom(underlyingType ?? type))
+			{
+				try
+				{
+					return global::System.Convert.ChangeType(given, underlyingType ?? type,
+						global::System.Globalization.CultureInfo.InvariantCulture);
+				}
+				catch (global::System.Exception exception) when (exception is global::System.FormatException
+					                                                 or global::System.InvalidCastException
+					                                                 or global::System.OverflowException)
+				{
+				}
+			}
+
+			throw new global::Mockolate.Exceptions.MockException(
+				$"The given argument {(given is null ? "null" : $"'{given}' of type '{given.GetType()}'")} cannot be converted to the [AsDefault] parameter '{_names[index]}' of type '{type}'. Pass a value of its type, for example with [ValueFrom].");
 		}
 
 		/// <summary>

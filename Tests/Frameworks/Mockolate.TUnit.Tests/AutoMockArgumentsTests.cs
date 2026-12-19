@@ -295,6 +295,15 @@ public sealed partial class AutoMockArgumentsTests
 		=> await That(stock.Count).IsEqualTo(42);
 
 	[Test]
+	[AutoMockArguments("1.5")]
+	public async Task AsDefault_WithGivenString_ShouldBeConvertedToItsType([AsDefault] decimal tax,
+		ITaxCalculator calculator)
+	{
+		await That(tax).IsEqualTo(1.5m);
+		await That(calculator.GetTax(100m)).IsEqualTo(1.5m);
+	}
+
+	[Test]
 	[AutoMockArguments]
 	public async Task AsDefault_WhenCreatedFromTheDefaultValues_ShouldNotAskForItself([AsDefault] int count,
 		IChocolateStock stock)
