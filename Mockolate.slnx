@@ -107,6 +107,7 @@
 	</Folder>
 	<Project Path="Source/Mockolate.Analyzers.CodeFixers/Mockolate.Analyzers.CodeFixers.csproj" />
 	<Project Path="Source/Mockolate.Analyzers/Mockolate.Analyzers.csproj" />
+	<Project Path="Source/Mockolate.ArityGenerator/Mockolate.ArityGenerator.csproj" />
 	<Project Path="Source/Mockolate.SourceGenerators/Mockolate.SourceGenerators.csproj" />
 	<Project Path="Source/Mockolate/Mockolate.csproj" />
 </Solution>
