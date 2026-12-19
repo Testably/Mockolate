@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using Mockolate.Exceptions;
@@ -271,6 +272,57 @@ public sealed partial class AutoMockRowTests
 
 		await That(Act).Throws<MockException>()
 			.WithMessage("The [AsDefault] parameter 'count' of type 'System.Int32' is not assignable to 'null'.");
+	}
+
+	[Test]
+	public async Task Create_WithAsDefaultParameterAndGivenString_ShouldConvertItWithTheInvariantCulture()
+	{
+		CultureInfo previous = CultureInfo.CurrentCulture;
+		CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("de-DE");
+		try
+		{
+			AutoMockRow row = new(typeof(AutoMockRowTests).Assembly, GetTypes(nameof(AsDefaultTax)),
+				GetNames(nameof(AsDefaultTax)), _ => false, _ => false, index => index == 0 ? Type.EmptyTypes : null, _ => null,
+				["1.5",], null);
+
+			object?[] values = row.Create();
+
+			await That(values[0]).IsEqualTo(1.5m)
+				.Because("de-DE would read the '.' as a group separator and give 15");
+			await That(((ITaxCalculator)values[1]!).GetTax(100m)).IsEqualTo(1.5m);
+		}
+		finally
+		{
+			CultureInfo.CurrentCulture = previous;
+		}
+	}
+
+	[Test]
+	public async Task Create_WithAsDefaultParameterAndGivenArgumentThatCannotBeConverted_ShouldThrow()
+	{
+		AutoMockRow row = new(typeof(AutoMockRowTests).Assembly, GetTypes(nameof(AsDefaultCount)),
+			GetNames(nameof(AsDefaultCount)), _ => false, _ => false, index => index == 0 ? Type.EmptyTypes : null, _ => null, ["x",],
+			null);
+
+		void Act()
+			=> row.Create();
+
+		await That(Act).Throws<MockException>()
+			.WithMessage("The given argument 'x' of type 'System.String' cannot be converted to the [AsDefault] parameter 'count' of type 'System.Int32'. Pass a value of its type, for example with [ValueFrom].");
+	}
+
+	[Test]
+	public async Task Create_WithAsDefaultValueTypeParameterAndGivenNull_ShouldThrow()
+	{
+		AutoMockRow row = new(typeof(AutoMockRowTests).Assembly, GetTypes(nameof(AsDefaultCount)),
+			GetNames(nameof(AsDefaultCount)), _ => false, _ => false, index => index == 0 ? Type.EmptyTypes : null, _ => null, [null,],
+			null);
+
+		void Act()
+			=> row.Create();
+
+		await That(Act).Throws<MockException>()
+			.WithMessage("The given argument null cannot be converted to the [AsDefault] parameter 'count' of type 'System.Int32'. Pass a value of its type, for example with [ValueFrom].");
 	}
 
 	[Test]
@@ -1144,6 +1196,10 @@ public sealed partial class AutoMockRowTests
 	}
 
 	private static void AsDefaultCount(int count, IChocolateStock stock)
+	{
+	}
+
+	private static void AsDefaultTax(decimal tax, ITaxCalculator calculator)
 	{
 	}
 

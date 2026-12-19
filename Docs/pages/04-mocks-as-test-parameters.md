@@ -335,6 +335,7 @@ public async Task Dispenser_ShouldBeTheMockOfTheTest(IVendingMachine machine, [A
 - It only replaces the default value of its exact type, e.g. not of an interface that `IChocolateDispenser` implements, unless you [name the interface](#use-a-fake-for-an-interface).
 - Every member of the type returns the same instance, also a method that creates a new one in the real implementation or an indexer for every key. Set up such a member when it needs other instances.
 - The parameter is still passed to the constructor of a class under test.
+- A given value of another type is converted to the type of the parameter with the invariant culture, e.g. the string `"1.5"` to a `decimal`, so that the test and the mocks get the same value. A value that cannot be converted fails the test case.
 
 ## Use a fake for an interface
 
