@@ -795,6 +795,16 @@ namespace Mockolate.Integrations
 			{
 				if (_getAsDefaultTypes(index) is { } otherTypes)
 				{
+					// The mocks get the given argument before the test framework converts it for the test method.
+					if (index < _arguments.Length && _arguments[index] is var given && !_types[index].ContainsGenericParameters &&
+					    (given is null
+						    ? _types[index].IsValueType && global::System.Nullable.GetUnderlyingType(_types[index]) is null
+						    : !_types[index].IsInstanceOfType(given)))
+					{
+						throw new global::Mockolate.Exceptions.MockException(
+							$"The given argument is {(given is null ? "null" : $"a '{given.GetType()}'")}, which is not assignable to the [AsDefault] parameter '{_names[index]}' of type '{_types[index]}'. Pass a value of its type, for example with [ValueFrom].");
+					}
+
 					_asDefaultTypes[index] = otherTypes;
 					UseAsDefault(index, _types[index]);
 					foreach (global::System.Type? otherType in otherTypes)

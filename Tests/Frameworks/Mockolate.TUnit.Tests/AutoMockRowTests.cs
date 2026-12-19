@@ -274,6 +274,35 @@ public sealed partial class AutoMockRowTests
 	}
 
 	[Test]
+	public async Task Create_WithAsDefaultParameterAndGivenArgumentOfAnotherType_ShouldThrow()
+	{
+		AutoMockRow row = new(typeof(AutoMockRowTests).Assembly, GetTypes(nameof(AsDefaultCount)),
+			GetNames(nameof(AsDefaultCount)), _ => false, _ => false, index => index == 0 ? Type.EmptyTypes : null, _ => null, ["42",],
+			null);
+
+		void Act()
+			=> row.Create();
+
+		await That(Act).Throws<MockException>()
+			.WithMessage("The given argument is a 'System.String', which is not assignable to the [AsDefault] parameter 'count' of type 'System.Int32'. Pass a value of its type, for example with [ValueFrom].")
+			.Because("the mocks would otherwise silently return the default value instead of the argument the test framework converts");
+	}
+
+	[Test]
+	public async Task Create_WithAsDefaultValueTypeParameterAndGivenNull_ShouldThrow()
+	{
+		AutoMockRow row = new(typeof(AutoMockRowTests).Assembly, GetTypes(nameof(AsDefaultCount)),
+			GetNames(nameof(AsDefaultCount)), _ => false, _ => false, index => index == 0 ? Type.EmptyTypes : null, _ => null, [null,],
+			null);
+
+		void Act()
+			=> row.Create();
+
+		await That(Act).Throws<MockException>()
+			.WithMessage("The given argument is null, which is not assignable to the [AsDefault] parameter 'count' of type 'System.Int32'. Pass a value of its type, for example with [ValueFrom].");
+	}
+
+	[Test]
 	public async Task Create_WithValueFrom_ShouldUseTheValueInsteadOfCreatingIt()
 	{
 		IUncreatableService service = new UncreatableService();
