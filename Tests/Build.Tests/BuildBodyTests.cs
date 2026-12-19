@@ -154,7 +154,7 @@ public sealed partial class BuildBodyTests
 
 		string[] lines = body.Split(Environment.NewLine);
 		await That(lines[1]).IsEqualTo(
-			"Compared to [`main`](https://example.com/commit/abc), which ran on the same runner. Times that change by more than 10% are marked.");
+			"Compared to [`main`](https://example.com/commit/abc), which ran on the same runner. Memory that changes by at least 8 B and times that change by more than 10% are marked.");
 		await That(lines).Contains("✅ No changes in memory or time (1 benchmarks)");
 		await That(body).DoesNotContain("⚠️");
 		await That(body).DoesNotContain("**Memory**");
@@ -173,6 +173,37 @@ public sealed partial class BuildBodyTests
 		await That(lines).Contains("**Memory**");
 		await That(lines).Contains("| `Foo (N=1)` | 64 B | 96 B | 🔴 +32 B (+50%) |");
 		await That(body).DoesNotContain("✅");
+	}
+
+	[Test]
+	[Arguments(88.0, "| `Foo` | 80 B | 88 B | 🔴 +8 B (+10%) |")]
+	[Arguments(72.0, "| `Foo` | 80 B | 72 B | 🟢 -8 B (-10%) |")]
+	public async Task WhenMemoryChangedByTheThreshold_ShouldListItInTheMemoryTable(double allocated,
+		string expectedRow)
+	{
+		BenchmarkReportFile file = CreateFile("FooBenchmarks", _reportLines,
+			[("Foo_Mockolate", "", 100, 80),], ("Foo_Mockolate", "", 100, allocated));
+
+		string body = BenchmarkReport.BuildBody([file,], null, _columnsToRemove);
+
+		string[] lines = body.Split(Environment.NewLine);
+		await That(lines).Contains(expectedRow);
+	}
+
+	[Test]
+	[Arguments(65.0)]
+	[Arguments(57.0)]
+	public async Task WhenMemoryChangedByLessThanTheThreshold_ShouldIgnoreIt(double allocated)
+	{
+		BenchmarkReportFile file = CreateFile("FooBenchmarks", _reportLines,
+			[("Foo_Mockolate", "", 100, 64),], ("Foo_Mockolate", "", 100, allocated));
+
+		string body = BenchmarkReport.BuildBody([file,], null, _columnsToRemove);
+
+		string[] lines = body.Split(Environment.NewLine);
+		await That(lines).Contains("✅ No changes in memory or time (1 benchmarks)");
+		await That(body).DoesNotContain("**Memory**")
+			.Because("allocations change in steps of 8 B on 64-bit .NET, so smaller differences are measurement noise");
 	}
 
 	[Test]
