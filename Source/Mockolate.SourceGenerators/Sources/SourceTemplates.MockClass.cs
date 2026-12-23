@@ -1346,6 +1346,22 @@ internal static partial class SourceTemplates
 
 		#region MockBehavior extensions
 
+		// CoreCLR on .NET 10 and later fails to load any type whose generic method has an interface closed over a
+		// multi-dimensional array as the first type parameter constraint (dotnet/runtime#137460, #137934).
+		// The Initialize<T> method carries that constraint, so for such a mock it is emitted in a separate type:
+		// the mock, its CreateMock and its other extensions stay loadable; only Initialize<T> hits the runtime bug.
+		bool separateBehaviorExtensions = @class.IsClosedOverMultiDimensionalArray;
+		if (separateBehaviorExtensions)
+		{
+			sb.Append('}').AppendLine();
+			sb.AppendLine();
+			AppendDebuggerNonUserCode(sb, "");
+			sb.Append("[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]").AppendLine();
+			AppendEmbedded(sb, "");
+			sb.Append("internal static partial class MockBehaviorExtensionsFor").Append(name).AppendLine();
+			sb.Append('{').AppendLine();
+		}
+
 		sb.Append("\t/// <inheritdoc cref=\"MockExtensionsFor").Append(name).Append("\" />").AppendLine();
 		sb.Append("\textension(global::Mockolate.MockBehavior behavior)").AppendLine();
 		sb.Append("\t{").AppendLine();
@@ -1380,6 +1396,15 @@ internal static partial class SourceTemplates
 		AppendLoggerMockExtensions(sb, @class, name);
 
 		#endregion MockBehavior extensions
+
+		if (separateBehaviorExtensions)
+		{
+			// Another part of the same partial class; the attributes are already on the first part.
+			sb.Append('}').AppendLine();
+			sb.AppendLine();
+			sb.Append("internal static partial class MockExtensionsFor").Append(name).AppendLine();
+			sb.Append('{').AppendLine();
+		}
 
 		#region Setup helpers
 
