@@ -182,3 +182,15 @@ For the abstract counterparts of the inaccessible members above, the mock cannot
 For members with more than four parameters, a setup or verification takes either values for all parameters or matchers for all of them. See [Mixing values and matchers](./06-parameter-matching.md#basic-matchers).
 
 :::
+
+### Interfaces closed over a multi-dimensional array
+
+On .NET 10 and later, CoreCLR cannot load a type whose generic parameter has an interface closed over a multi-dimensional array as its first constraint (dotnet/runtime#137460, dotnet/runtime#137934). Mockolate generates a mock for such an interface without `Initialize<T>`, `Implementing<TInterface>` and `As<T>()`, so `CreateMock()` and `Assembly.GetTypes()` load normally. On .NET 10 and later these members are unavailable at compile time. Because the guard follows the target framework, a `net8.0` build that rolls forward to .NET 10 or later still throws `BadImageFormatException`, as earlier versions of Mockolate did.
+
+To use `Initialize<T>`, `Implementing<TInterface>` and `As<T>()` on .NET 10 and later with such an interface, derive from the interface:
+
+```csharp
+public interface IGrid : IRepo<int[,]> { }
+```
+
+A mock of `IGrid` supports all three members on .NET 10 and .NET 11.

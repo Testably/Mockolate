@@ -36,23 +36,22 @@ public sealed class MockClosedOverMultiDimensionalArrayTests
 		await That(types).IsNotEmpty();
 	}
 
+	[Test]
+	public async Task ClosedOverMultiDimensionalArray_ShouldSupportImplementingAnotherInterface()
+	{
+		IRepository<int[,]> sut = IRepository<int[,]>.CreateMock().Implementing<IPlain>();
+
+		await That(sut).Is<IPlain>();
+	}
+
 #if !NET10_0_OR_GREATER
 	[Test]
 	public async Task ImplementingClosedOverMultiDimensionalArray_ShouldKeepCreateMockLoadable()
 	{
-		// The constrained generic Implementing/As methods hit the runtime issue on .NET 10 and later;
-		// keep the combination in a helper so the generator emits its bridge, then check the plain mock loads.
-		_ = nameof(UseCombinationClosedOverMultiDimensionalArray);
-		IRepository<int[,]> sut = IRepository<int[,]>.CreateMock();
-
-		await That(sut).IsNotNull();
-	}
-
-	private static void UseCombinationClosedOverMultiDimensionalArray()
-	{
 		IPlain sut = IPlain.CreateMock().Implementing<IRepository<int[,]>>();
 
-		_ = sut.Mock.As<IRepository<int[,]>>();
+		await That(sut).Is<IRepository<int[,]>>();
+		await That(sut.Mock.As<IRepository<int[,]>>()).IsNotNull();
 	}
 #endif
 
