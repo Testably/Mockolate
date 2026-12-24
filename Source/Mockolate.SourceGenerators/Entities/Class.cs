@@ -550,7 +550,8 @@ internal class Class : IEquatable<Class>
 		=> type switch
 		{
 			IArrayTypeSymbol array => array.Rank > 1 || ContainsMultiDimensionalArray(array.ElementType),
-			INamedTypeSymbol named => named.TypeArguments.Any(ContainsMultiDimensionalArray),
+			INamedTypeSymbol named => named.TypeArguments.Any(ContainsMultiDimensionalArray) ||
+			                          (named.ContainingType is not null && ContainsMultiDimensionalArray(named.ContainingType)),
 			_ => false,
 		};
 

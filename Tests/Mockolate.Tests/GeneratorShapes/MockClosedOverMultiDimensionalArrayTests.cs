@@ -28,6 +28,34 @@ public sealed partial class MockClosedOverMultiDimensionalArrayTests
 	}
 
 	[Test]
+	public async Task ImplementingClosedOverMultiDimensionalArray_ShouldKeepAsBridgeLoadable()
+	{
+		IPlain sut = IPlain.CreateMock().Implementing<IRepository<int[,]>>();
+
+		var accessor = sut.Mock.As<IRepository<int[,]>>();
+
+		await That(accessor).IsNotNull();
+	}
+
+	[Test]
+	public async Task NestedInGenericClosedOverMultiDimensionalArray_ShouldCreateTheMock()
+	{
+		Outer<int[,]>.IInner sut = Outer<int[,]>.IInner.CreateMock();
+
+		await That(sut).IsNotNull();
+	}
+
+	[Test]
+	public async Task LoggerFactoryClosedOverMultiDimensionalArray_ShouldOfferGetLogger()
+	{
+		ILoggerFactoryFor<int[,]> sut = ILoggerFactoryFor<int[,]>.CreateMock();
+
+		var logger = sut.Mock.GetLogger("category");
+
+		await That(logger).IsNotNull();
+	}
+
+	[Test]
 	public async Task WithSingleDimensionalArray_ShouldStillInitializeTheBehavior()
 	{
 		int[] value = [1, 2, 3,];
@@ -44,4 +72,20 @@ public sealed partial class MockClosedOverMultiDimensionalArrayTests
 public interface IRepository<T>
 {
 	T Get(T key);
+}
+
+public interface IPlain
+{
+}
+
+public sealed class Outer<T>
+{
+	public interface IInner
+	{
+		T Get(T key);
+	}
+}
+
+public interface ILoggerFactoryFor<T> : Microsoft.Extensions.Logging.ILoggerFactory
+{
 }

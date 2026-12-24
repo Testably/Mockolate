@@ -21,17 +21,24 @@ internal static partial class SourceTemplates
 
 		foreach (MockAsExtensionPair pair in pairs)
 		{
-			AppendAsBridge(sb, pair.SourceName, pair.OtherName, pair.OtherFullName, pair.OtherXmlDocReference);
-			AppendAsBridge(sb, pair.OtherName, pair.SourceName, pair.SourceFullName, pair.SourceXmlDocReference);
+			AppendAsBridge(sb, pair.SourceName, pair.OtherName, pair.OtherFullName, pair.OtherXmlDocReference,
+				pair.OtherIsClosedOverMultiDimensionalArray);
+			AppendAsBridge(sb, pair.OtherName, pair.SourceName, pair.SourceFullName, pair.SourceXmlDocReference,
+				pair.SourceIsClosedOverMultiDimensionalArray);
 		}
 
 		return sb.ToString();
 	}
 
 	private static void AppendAsBridge(StringBuilder sb, string sourceName, string otherName, string otherFullName,
-		string otherReference)
+		string otherReference, bool otherIsClosedOverMultiDimensionalArray)
 	{
-		sb.Append("internal static partial class MockExtensionsFor").Append(otherName).AppendLine();
+		// CoreCLR on .NET 10 and later fails to load a type with a generic method whose first type parameter
+		// constraint is an interface closed over a multi-dimensional array (dotnet/runtime#137460, #137934).
+		// Emit the bridge in its own type for such an interface so MockExtensionsFor<Other> stays loadable.
+		sb.Append(otherIsClosedOverMultiDimensionalArray
+			? "internal static partial class MockAsExtensionsFor"
+			: "internal static partial class MockExtensionsFor").Append(otherName).AppendLine();
 		sb.Append('{').AppendLine();
 		sb.Append("\textension(global::Mockolate.Mock.IMockFor").Append(sourceName).Append(" mock)").AppendLine();
 		sb.Append("\t{").AppendLine();

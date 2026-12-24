@@ -1393,7 +1393,6 @@ internal static partial class SourceTemplates
 		#endregion Initialize
 
 		sb.Append("\t}").AppendLine();
-		AppendLoggerMockExtensions(sb, @class, name);
 
 		#endregion MockBehavior extensions
 
@@ -1405,6 +1404,8 @@ internal static partial class SourceTemplates
 			sb.Append("internal static partial class MockExtensionsFor").Append(name).AppendLine();
 			sb.Append('{').AppendLine();
 		}
+
+		AppendLoggerMockExtensions(sb, @class, name);
 
 		#region Setup helpers
 
