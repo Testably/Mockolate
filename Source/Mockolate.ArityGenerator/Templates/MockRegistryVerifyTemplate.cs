@@ -10,7 +10,7 @@ internal static class MockRegistryVerifyTemplate
 	private static string Declaration(Arity a)
 	{
 		string t = a.Types;
-		int n = a.Count;
+		uint n = a.Count;
 		string matchParams = a.Join(i => $"IParameterMatch<T{i}> match{i}");
 		string matches = a.Join(i => $"match{i}");
 		string matchCondition = a.Join(i => $"match{i}.Matches(m.Parameter{i})", " && ");

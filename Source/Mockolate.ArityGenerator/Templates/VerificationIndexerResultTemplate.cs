@@ -196,6 +196,6 @@ internal static class VerificationIndexerResultTemplate
 			""";
 	}
 
-	private static string MatchParam(int index)
+	private static string MatchParam(uint index)
 		=> $"/// <param name=\"match{index}\">The matcher for the {Arity.Ordinal(index)} indexer parameter.</param>";
 }

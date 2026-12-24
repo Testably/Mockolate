@@ -46,7 +46,8 @@ A newer language feature can compile for `net10.0` and fail for `net48`; build o
 
 | Change in | Run |
 |---|---|
-| `Source/Mockolate`, `Source/Mockolate.ArityGenerator` | `Mockolate.Tests`, `Mockolate.Internal.Tests`, `Mockolate.Api.Tests` |
+| `Source/Mockolate` | `Mockolate.Tests`, `Mockolate.Internal.Tests`, `Mockolate.Api.Tests` |
+| `Source/Mockolate.ArityGenerator` | the same as for `Source/Mockolate`, and `TemplateGeneratorTests` in `Mockolate.SourceGenerators.Tests` |
 | `Source/Mockolate.SourceGenerators` | `Mockolate.SourceGenerators.Tests`, `Mockolate.Tests` (it compiles the generated mocks with auto-mocking; `net11.0` for union mode and `net10.0` for classic mode) |
 | `Source/Mockolate.Analyzers*` | `Mockolate.Analyzers.Tests` |
 | Usage examples | `Mockolate.ExampleTests` |

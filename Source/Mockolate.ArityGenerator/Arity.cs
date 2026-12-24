@@ -3,7 +3,7 @@ namespace Mockolate.ArityGenerator;
 /// <summary>
 ///     The parts of a template that depend on the number of parameters.
 /// </summary>
-internal sealed class Arity(int count)
+internal sealed class Arity(uint count)
 {
 	private static readonly string[] CountWords = ["zero", "one", "two", "three", "four",];
 	private static readonly string[] OrdinalWords = ["zeroth", "first", "second", "third", "fourth",];
@@ -16,7 +16,12 @@ internal sealed class Arity(int count)
 	/// <summary>
 	///     The number of parameters.
 	/// </summary>
-	public int Count { get; } = count;
+	public uint Count { get; } = count;
+
+	/// <summary>
+	///     The one-based indexes of the parameters, unsigned because the format of a signed number depends on the culture.
+	/// </summary>
+	private IEnumerable<uint> Indexes => Enumerable.Range(1, (int)Count).Select(i => (uint)i);
 
 	/// <summary>
 	///     The type parameters, e.g. <c>T1, T2</c>.
@@ -51,41 +56,41 @@ internal sealed class Arity(int count)
 	/// <summary>
 	///     The ordinal of the parameter at the one-based <paramref name="index" />, e.g. <c>second</c>.
 	/// </summary>
-	public static string Ordinal(int index) => OrdinalWords[index];
+	public static string Ordinal(uint index) => OrdinalWords[index];
 
 	/// <summary>
-	///     The <see cref="Ordinal(int)" /> of the parameter at the one-based <paramref name="index" />, or <c>single</c>
+	///     The <see cref="Ordinal(uint)" /> of the parameter at the one-based <paramref name="index" />, or <c>single</c>
 	///     when there is only one parameter.
 	/// </summary>
-	public string Position(int index) => Count == 1 ? "single" : Ordinal(index);
+	public string Position(uint index) => Count == 1 ? "single" : Ordinal(index);
 
 	/// <summary>
 	///     The documentation references to the parameters with the <paramref name="name" />, e.g. <c>p1, p2 and p3</c>.
 	/// </summary>
-	public string ParamRefs(Func<int, string> name) => List(i => $"<paramref name=\"{name(i)}\" />");
+	public string ParamRefs(Func<uint, string> name) => List(i => $"<paramref name=\"{name(i)}\" />");
 
 	/// <summary>
 	///     The <paramref name="item" /> of every parameter, separated by the <paramref name="separator" />.
 	/// </summary>
-	public string Join(Func<int, string> item, string separator = ", ")
-		=> string.Join(separator, Enumerable.Range(1, Count).Select(item));
+	public string Join(Func<uint, string> item, string separator = ", ")
+		=> string.Join(separator, Indexes.Select(item));
 
 	/// <summary>
 	///     The <paramref name="item" /> of every parameter on its own lines, indented by the <paramref name="indent" />.
 	/// </summary>
-	public string Lines(Func<int, string> item, string indent, bool blankLines = false)
+	public string Lines(Func<uint, string> item, string indent, bool blankLines = false)
 		=> Join(i => item(i).Replace("\n", "\n" + indent), blankLines ? "\n\n" + indent : "\n" + indent);
 
 	/// <summary>
 	///     The <paramref name="item" /> of every parameter as an enumeration, e.g. <c>a, b and c</c>.
 	/// </summary>
-	public string List(Func<int, string> item)
-		=> Count == 1 ? item(1) : $"{string.Join(", ", Enumerable.Range(1, Count - 1).Select(item))} and {item(Count)}";
+	public string List(Func<uint, string> item)
+		=> Count == 1 ? item(1) : $"{string.Join(", ", Indexes.Take((int)Count - 1).Select(item))} and {item(Count)}";
 
 	/// <summary>
 	///     The <paramref name="condition" /> of every parameter combined with <c>&amp;&amp;</c>, in parentheses for more than one.
 	/// </summary>
-	public string And(Func<int, string> condition) => Count == 1 ? condition(1) : $"({Join(condition, " && ")})";
+	public string And(Func<uint, string> condition) => Count == 1 ? condition(1) : $"({Join(condition, " && ")})";
 
 	/// <summary>
 	///     The state that passes the parameters with the <paramref name="prefix" /> to a static lambda: the single value or

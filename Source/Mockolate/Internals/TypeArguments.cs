@@ -10,6 +10,4 @@ namespace Mockolate.Internals;
 ///     This type is public only so that generated code can use it; it is not intended to be used directly.
 /// </remarks>
 [EditorBrowsable(EditorBrowsableState.Never)]
-public static partial class TypeArguments
-{
-}
+public static partial class TypeArguments;

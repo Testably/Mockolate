@@ -59,7 +59,7 @@ internal static class IndexerAccessTemplate
 
 	private static string Formatted(Arity a) => a.Join(i => "{ValueFormatter.Format(Parameter" + i + ")}");
 
-	private static string Property(Arity a, int index) => $$"""
+	private static string Property(Arity a, uint index) => $$"""
 		/// <summary>
 		///     The {{a.Position(index)}} parameter value of the indexer.
 		/// </summary>
@@ -91,7 +91,7 @@ internal static class IndexerAccessTemplate
 			}
 		""";
 
-	private static string TraverseStep(Arity a, int index) => index < a.Count
+	private static string TraverseStep(Arity a, uint index) => index < a.Count
 		? $$"""
 			s = createMissing ? s.GetOrAddChildDispatch(Parameter{{index}}) : s.GetChildDispatch(Parameter{{index}});
 			if (s is null)

@@ -71,7 +71,7 @@ internal static class MethodInvocationTemplate
 			""";
 	}
 
-	private static string Property(Arity a, int index) => $$"""
+	private static string Property(Arity a, uint index) => $$"""
 		/// <summary>
 		///     The {{a.Position(index)}} parameter value of the method.
 		/// </summary>
