@@ -1346,28 +1346,18 @@ internal static partial class SourceTemplates
 
 		#region MockBehavior extensions
 
-		// CoreCLR on .NET 10 and later fails to load any type whose generic method has an interface closed over a
-		// multi-dimensional array as the first type parameter constraint (dotnet/runtime#137460, #137934).
-		// The Initialize<T> method carries that constraint, so for such a mock it is emitted in a separate type:
-		// the mock, its CreateMock and its other extensions stay loadable; only Initialize<T> hits the runtime bug.
-		bool separateBehaviorExtensions = @class.IsClosedOverMultiDimensionalArray;
-		if (separateBehaviorExtensions)
-		{
-			sb.Append('}').AppendLine();
-			sb.AppendLine();
-			AppendDebuggerNonUserCode(sb, "");
-			sb.Append("[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]").AppendLine();
-			AppendEmbedded(sb, "");
-			sb.Append("internal static partial class MockBehaviorExtensionsFor").Append(name).AppendLine();
-			sb.Append('{').AppendLine();
-		}
-
+		// CoreCLR on .NET 10 and later cannot load this constraint (see Class.IsClosedOverMultiDimensionalArray).
 		sb.Append("\t/// <inheritdoc cref=\"MockExtensionsFor").Append(name).Append("\" />").AppendLine();
 		sb.Append("\textension(global::Mockolate.MockBehavior behavior)").AppendLine();
 		sb.Append("\t{").AppendLine();
 
 		#region Initialize
-		
+
+		if (@class.IsClosedOverMultiDimensionalArray)
+		{
+			sb.Append("#if !NET10_0_OR_GREATER").AppendLine();
+		}
+
 		sb.AppendXmlSummary($"Initializes mocks of {classReference} with the given <paramref name=\"setup\" />.");
 		sb.AppendXmlRemarks([
 			$"The <paramref name=\"setup\" /> applies to the mocks whose setup surface it takes, i.e. to mocks of {classReference} that are created with the returned behavior, also when a mock is extended with <c>Implementing</c>. It does not apply to mocks of types derived from {classReference}, even when <typeparamref name=\"T\" /> names such a type: the type of the <paramref name=\"setup\" /> callback decides which mocks it applies to.",
@@ -1390,22 +1380,17 @@ internal static partial class SourceTemplates
 		sb.Append("\t\t\treturn behaviorAccess.Set(setup);").AppendLine();
 		sb.Append("\t\t}").AppendLine();
 
+		if (@class.IsClosedOverMultiDimensionalArray)
+		{
+			sb.Append("#endif").AppendLine();
+		}
+
 		#endregion Initialize
 
 		sb.Append("\t}").AppendLine();
+		AppendLoggerMockExtensions(sb, @class, name);
 
 		#endregion MockBehavior extensions
-
-		if (separateBehaviorExtensions)
-		{
-			// Another part of the same partial class; the attributes are already on the first part.
-			sb.Append('}').AppendLine();
-			sb.AppendLine();
-			sb.Append("internal static partial class MockExtensionsFor").Append(name).AppendLine();
-			sb.Append('{').AppendLine();
-		}
-
-		AppendLoggerMockExtensions(sb, @class, name);
 
 		#region Setup helpers
 

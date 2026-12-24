@@ -8,4 +8,5 @@ internal sealed record SnapshotScenario(
     bool UnionMode = false,
     bool AutoMocking = false,
     bool Snapshot = false,
-    bool SnapshotMocks = true);
+    bool SnapshotMocks = true,
+    string[]? PreprocessorSymbols = null);

@@ -1,8 +1,9 @@
+using Mockolate.Tests.GeneratorCoverage;
 using Mockolate.Verify;
 
 namespace Mockolate.Tests.GeneratorShapes;
 
-public sealed partial class MockClosedOverMultiDimensionalArrayTests
+public sealed class MockClosedOverMultiDimensionalArrayTests
 {
 	[Test]
 	public async Task WithTwoDimensionalArray_ShouldCreateAndSetUpTheMock()
@@ -28,10 +29,19 @@ public sealed partial class MockClosedOverMultiDimensionalArrayTests
 	}
 
 	[Test]
+	public async Task AssemblyGetTypes_ShouldNotThrow()
+	{
+		Type[] types = typeof(MockClosedOverMultiDimensionalArrayTests).Assembly.GetTypes();
+
+		await That(types).IsNotEmpty();
+	}
+
+#if !NET10_0_OR_GREATER
+	[Test]
 	public async Task ImplementingClosedOverMultiDimensionalArray_ShouldKeepCreateMockLoadable()
 	{
-		// The constrained generic Implementing/As methods still hit the runtime issue; keep the
-		// combination in a helper so the generator emits its bridge, then check the plain mock loads.
+		// The constrained generic Implementing/As methods hit the runtime issue on .NET 10 and later;
+		// keep the combination in a helper so the generator emits its bridge, then check the plain mock loads.
 		_ = nameof(UseCombinationClosedOverMultiDimensionalArray);
 		IRepository<int[,]> sut = IRepository<int[,]>.CreateMock();
 
@@ -44,6 +54,7 @@ public sealed partial class MockClosedOverMultiDimensionalArrayTests
 
 		_ = sut.Mock.As<IRepository<int[,]>>();
 	}
+#endif
 
 	[Test]
 	public async Task NestedInGenericClosedOverMultiDimensionalArray_ShouldCreateTheMock()
@@ -58,7 +69,7 @@ public sealed partial class MockClosedOverMultiDimensionalArrayTests
 	{
 		ILoggerFactoryFor<int[,]> sut = ILoggerFactoryFor<int[,]>.CreateMock();
 
-		var logger = sut.Mock.GetLogger("category");
+		Microsoft.Extensions.Logging.ILogger logger = sut.Mock.GetLogger("category");
 
 		await That(logger).IsNotNull();
 	}
@@ -75,15 +86,6 @@ public sealed partial class MockClosedOverMultiDimensionalArrayTests
 
 		await That(result).IsSameAs(value);
 	}
-}
-
-public interface IRepository<T>
-{
-	T Get(T key);
-}
-
-public interface IPlain
-{
 }
 
 public sealed class Outer<T>

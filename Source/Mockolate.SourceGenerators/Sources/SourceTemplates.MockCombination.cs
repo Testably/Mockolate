@@ -489,6 +489,11 @@ internal static partial class SourceTemplates
 		#region Implementing
 
 		(string Name, Class Class) lastInterface = additionalInterfaces[additionalInterfaces.Length - 1];
+		if (lastInterface.Class.IsClosedOverMultiDimensionalArray)
+		{
+			sb.Append("#if !NET10_0_OR_GREATER").AppendLine();
+		}
+
 		sb.AppendXmlSummary($"Extends this mock so the returned instance also implements {lastInterface.Class.XmlDocReference}.");
 		sb.AppendXmlRemarks([$"The returned instance is a brand-new mock that shares the mock registry (recorded interactions, scenario state, setups) of this one. Cast it to {lastInterface.Class.XmlDocReference} to exercise the extra surface or use <c>.Mock.As&lt;{lastInterface.Class.ClassName.Replace("<", "&lt;").Replace(">", "&gt;")}&gt;()</c> to reach the Setup/Verify surface of the additional interface.",]);
 		sb.AppendXmlParam("sut", "The mock instance to extend.");
@@ -626,6 +631,11 @@ internal static partial class SourceTemplates
 		}
 
 		sb.Append("\t}").AppendLine();
+
+		if (lastInterface.Class.IsClosedOverMultiDimensionalArray)
+		{
+			sb.Append("#endif").AppendLine();
+		}
 
 		#endregion Implementing
 

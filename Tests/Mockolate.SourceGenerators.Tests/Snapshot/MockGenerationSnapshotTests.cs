@@ -763,6 +763,19 @@ public sealed partial class MockGenerationSnapshotTests
             [],
             UnionMode: true),
         new(
+            "ClosedOverMultiDimensionalArray_CanBeCreated",
+            ["IRepository.cs", "IPlain.cs",],
+            """
+            IRepository<int[,]> sut1 = IRepository<int[,]>.CreateMock();
+            IRepository<int[,,]> sut2 = IRepository<int[,,]>.CreateMock();
+            IRepository<int[]> sut3 = IRepository<int[]>.CreateMock();
+            IPlain sut4 = IPlain.CreateMock().Implementing<IRepository<int[,]>>();
+            _ = sut4.Mock.As<IRepository<int[,]>>();
+            """,
+            [],
+            Snapshot: true,
+            PreprocessorSymbols: ["NET9_0_OR_GREATER"]),
+        new(
             "ComprehensiveDelegate_CanBeCreated_Unions",
             ["ComprehensiveDelegate.cs",],
             """
@@ -1008,21 +1021,14 @@ public sealed partial class MockGenerationSnapshotTests
         Dictionary<string, string>? globalOptions = scenario.AutoMocking
             ? null
             : new Dictionary<string, string> { ["build_property.MockolateDisableAutoMocking"] = "true", };
-        if (scenario.UnionMode)
-        {
-            return Generator.Run(
-                sources.ToArray(),
-                ["NET9_0_OR_GREATER", "NET10_0_OR_GREATER", "NET11_0_OR_GREATER",],
-                LanguageVersion.CSharp15,
-                DocumentationMode.Diagnose,
-                globalOptions,
-                scenario.AssemblyTypes);
-        }
-
+        string[] preprocessorSymbols = scenario.PreprocessorSymbols ?? (scenario.UnionMode
+            ? ["NET9_0_OR_GREATER", "NET10_0_OR_GREATER", "NET11_0_OR_GREATER",]
+            : ["NET9_0_OR_GREATER", "NET10_0_OR_GREATER",]);
+        LanguageVersion languageVersion = scenario.UnionMode ? LanguageVersion.CSharp15 : LanguageVersion.CSharp14;
         return Generator.Run(
             sources.ToArray(),
-            ["NET9_0_OR_GREATER", "NET10_0_OR_GREATER",],
-            LanguageVersion.CSharp14,
+            preprocessorSymbols,
+            languageVersion,
             DocumentationMode.Diagnose,
             globalOptions,
             scenario.AssemblyTypes);

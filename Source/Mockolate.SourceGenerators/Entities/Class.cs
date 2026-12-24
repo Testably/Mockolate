@@ -67,11 +67,7 @@ internal class Class : IEquatable<Class>
 
 		IsInterface = type.TypeKind == TypeKind.Interface;
 
-		// CoreCLR on .NET 10 and later fails to load a generic type or method whose first type parameter
-		// constraint is an interface closed over a multi-dimensional array (dotnet/runtime#137460, #137934).
-		// The Initialize<T> extension method carries that constraint for an interface mock, so when the mock
-		// is closed over a multi-dimensional array the constraint is emitted in a separate type, which keeps
-		// the mock itself, its CreateMock and its extension methods loadable.
+		// See IsClosedOverMultiDimensionalArray for the runtime limitation on .NET 10 and later.
 		IsClosedOverMultiDimensionalArray = isMockedType && IsInterface && ContainsMultiDimensionalArray(type);
 		HasRequiredMembers = ComputeHasRequiredMembers(type);
 

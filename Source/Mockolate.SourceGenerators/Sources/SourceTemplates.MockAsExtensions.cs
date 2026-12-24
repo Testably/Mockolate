@@ -33,13 +33,12 @@ internal static partial class SourceTemplates
 	private static void AppendAsBridge(StringBuilder sb, string sourceName, string otherName, string otherFullName,
 		string otherReference, bool otherIsClosedOverMultiDimensionalArray)
 	{
-		// CoreCLR on .NET 10 and later fails to load a type with a generic method whose first type parameter
-		// constraint is an interface closed over a multi-dimensional array (dotnet/runtime#137460, #137934).
-		// Emit the bridge in the separate behavior extensions type for such an interface so
-		// MockExtensionsFor<Other> (CreateMock, .Mock, setups) stays loadable.
-		sb.Append(otherIsClosedOverMultiDimensionalArray
-			? "internal static partial class MockBehaviorExtensionsFor"
-			: "internal static partial class MockExtensionsFor").Append(otherName).AppendLine();
+		// CoreCLR on .NET 10 and later cannot load this constraint (see Class.IsClosedOverMultiDimensionalArray).
+		if (otherIsClosedOverMultiDimensionalArray)
+		{
+			sb.Append("#if !NET10_0_OR_GREATER").AppendLine();
+		}
+		sb.Append("internal static partial class MockExtensionsFor").Append(otherName).AppendLine();
 		sb.Append('{').AppendLine();
 		sb.Append("\textension(global::Mockolate.Mock.IMockFor").Append(sourceName).Append(" mock)").AppendLine();
 		sb.Append("\t{").AppendLine();
@@ -59,6 +58,10 @@ internal static partial class SourceTemplates
 		sb.Append("\t\t}").AppendLine();
 		sb.Append("\t}").AppendLine();
 		sb.Append('}').AppendLine();
+		if (otherIsClosedOverMultiDimensionalArray)
+		{
+			sb.Append("#endif").AppendLine();
+		}
 		sb.AppendLine();
 	}
 }
