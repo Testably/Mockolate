@@ -2610,6 +2610,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 22 23:05:36 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.360 (#1306)"
+      },
+      {
+        "sha": "b1c14317412eb7b8466dcd35b4aeab8bc923254b",
+        "author": "Beehtrix",
+        "date": "Fri Dec 25 05:28:06 2026 -0500",
+        "message": "fix: keep mocks closed over a multi-dimensional array loadable (#1307)"
       }
     ],
     "labels": [
@@ -3047,7 +3053,8 @@ window.BENCHMARK_DATA = {
       "2b277f1b",
       "42791f48",
       "e31566b2",
-      "bc0cdc07"
+      "bc0cdc07",
+      "b1c14317"
     ],
     "datasets": [
       {
@@ -3488,7 +3495,8 @@ window.BENCHMARK_DATA = {
           180.4742082118988,
           120.73134903907776,
           172.74300045626504,
-          221.89419761725836
+          221.89419761725836,
+          167.12507336934408
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3817,6 +3825,7 @@ window.BENCHMARK_DATA = {
           800,
           800,
           800,
+          808,
           808,
           808,
           808,
@@ -4383,7 +4392,8 @@ window.BENCHMARK_DATA = {
           16918.894797188896,
           12852.306054251534,
           17144.507540189305,
-          63024.819240025114
+          63024.819240025114,
+          28834.58672688802
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4829,6 +4839,7 @@ window.BENCHMARK_DATA = {
           9046,
           9056,
           9046,
+          9056,
           9056
         ],
         "borderColor": "#A052B0",
@@ -5278,7 +5289,8 @@ window.BENCHMARK_DATA = {
           3183.8325879414874,
           2192.859990256173,
           3126.4237728118896,
-          4645.386097208659
+          4645.386097208659,
+          3487.4502988179524
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5439,6 +5451,7 @@ window.BENCHMARK_DATA = {
           7896,
           7896,
           7896,
+          7864,
           7864,
           7864,
           7864,
@@ -6173,7 +6186,8 @@ window.BENCHMARK_DATA = {
           2982.1418594360352,
           2164.938211294321,
           2947.5173652648928,
-          4817.6251220703125
+          4817.6251220703125,
+          3394.862591334752
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -6619,6 +6633,7 @@ window.BENCHMARK_DATA = {
           6924,
           6930,
           6924,
+          6930,
           6930
         ],
         "borderColor": "#4A6FA5",
@@ -7068,7 +7083,8 @@ window.BENCHMARK_DATA = {
           186.17924207051595,
           124.78423070907593,
           179.4144507567088,
-          193.2963374654452
+          193.2963374654452,
+          160.45972917761122
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -7234,6 +7250,7 @@ window.BENCHMARK_DATA = {
           736,
           736,
           736,
+          616,
           616,
           616,
           616,
@@ -7963,7 +7980,8 @@ window.BENCHMARK_DATA = {
           239.2302382151286,
           167.0543626944224,
           221.1215027809143,
-          248.94094095230102
+          248.94094095230102,
+          204.54144105911254
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -8337,6 +8355,7 @@ window.BENCHMARK_DATA = {
           1352,
           1352,
           1352,
+          1064,
           1064,
           1064,
           1064,
@@ -11033,6 +11052,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 22 23:05:36 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.360 (#1306)"
+      },
+      {
+        "sha": "b1c14317412eb7b8466dcd35b4aeab8bc923254b",
+        "author": "Beehtrix",
+        "date": "Fri Dec 25 05:28:06 2026 -0500",
+        "message": "fix: keep mocks closed over a multi-dimensional array loadable (#1307)"
       }
     ],
     "labels": [
@@ -11470,7 +11495,8 @@ window.BENCHMARK_DATA = {
       "2b277f1b",
       "42791f48",
       "e31566b2",
-      "bc0cdc07"
+      "bc0cdc07",
+      "b1c14317"
     ],
     "datasets": [
       {
@@ -11911,7 +11937,8 @@ window.BENCHMARK_DATA = {
           136.01649940808613,
           124.22656613588333,
           182.0054039478302,
-          120.15862507479531
+          120.15862507479531,
+          195.50228608571567
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -12240,6 +12267,7 @@ window.BENCHMARK_DATA = {
           712,
           712,
           712,
+          720,
           720,
           720,
           720,
@@ -12806,7 +12834,8 @@ window.BENCHMARK_DATA = {
           9876.913099016461,
           10496.661844889322,
           15476.400939941406,
-          10676.880624624398
+          10676.880624624398,
+          13243.778367262621
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -13246,6 +13275,7 @@ window.BENCHMARK_DATA = {
           12761,
           12761,
           12760,
+          12761,
           12761,
           12761,
           12761,
@@ -13701,7 +13731,8 @@ window.BENCHMARK_DATA = {
           3974.3430638631185,
           4013.1443563188827,
           6022.950551714216,
-          4169.926148732503
+          4169.926148732503,
+          5392.446173095703
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -13862,6 +13893,7 @@ window.BENCHMARK_DATA = {
           9264,
           9264,
           9264,
+          9192,
           9192,
           9192,
           9192,
@@ -14596,7 +14628,8 @@ window.BENCHMARK_DATA = {
           111917.17527669271,
           194829.67042759486,
           254043.0604422433,
-          194846.08381535456
+          194846.08381535456,
+          158004.14391276042
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -15042,7 +15075,8 @@ window.BENCHMARK_DATA = {
           15578,
           15618,
           15586,
-          15619
+          15619,
+          15692
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -15491,7 +15525,8 @@ window.BENCHMARK_DATA = {
           160.29165068694525,
           144.8757655620575,
           219.84303993838174,
-          148.71282747813635
+          148.71282747813635,
+          215.77646615107855
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -15632,6 +15667,7 @@ window.BENCHMARK_DATA = {
           7352,
           7352,
           7352,
+          512,
           512,
           512,
           512,
@@ -16386,7 +16422,8 @@ window.BENCHMARK_DATA = {
           144.26887428760529,
           119.26236877838771,
           184.66480326652527,
-          122.32480934688023
+          122.32480934688023,
+          240.62783597310383
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -16520,6 +16557,7 @@ window.BENCHMARK_DATA = {
           1376,
           1376,
           1376,
+          1392,
           1392,
           1392,
           1392,
@@ -19456,6 +19494,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 22 23:05:36 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.360 (#1306)"
+      },
+      {
+        "sha": "b1c14317412eb7b8466dcd35b4aeab8bc923254b",
+        "author": "Beehtrix",
+        "date": "Fri Dec 25 05:28:06 2026 -0500",
+        "message": "fix: keep mocks closed over a multi-dimensional array loadable (#1307)"
       }
     ],
     "labels": [
@@ -19893,7 +19937,8 @@ window.BENCHMARK_DATA = {
       "2b277f1b",
       "42791f48",
       "e31566b2",
-      "bc0cdc07"
+      "bc0cdc07",
+      "b1c14317"
     ],
     "datasets": [
       {
@@ -20334,7 +20379,8 @@ window.BENCHMARK_DATA = {
           271.99704259236654,
           486.8531490961711,
           462.44428024291994,
-          485.6335401535034
+          485.6335401535034,
+          598.7663881937663
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -20663,6 +20709,7 @@ window.BENCHMARK_DATA = {
           1824,
           1824,
           1840,
+          1848,
           1848,
           1848,
           1848,
@@ -21229,7 +21276,8 @@ window.BENCHMARK_DATA = {
           208960.3677408854,
           590850.3242885044,
           589974.6723958333,
-          595457.0990397135
+          595457.0990397135,
+          333949.01458333334
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -21675,7 +21723,8 @@ window.BENCHMARK_DATA = {
           38487,
           38603,
           38571,
-          38491
+          38491,
+          38464
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -22124,7 +22173,8 @@ window.BENCHMARK_DATA = {
           42078.22083740235,
           207605.68617466517,
           209104.3122233073,
-          212447.77990722656
+          212447.77990722656,
+          82770.84117780413
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -22570,7 +22620,8 @@ window.BENCHMARK_DATA = {
           28106,
           28100,
           28156,
-          28100
+          28100,
+          28086
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -23019,7 +23070,8 @@ window.BENCHMARK_DATA = {
           56040.56687825521,
           243880.69123186384,
           241104.07885742188,
-          242873.26956612724
+          242873.26956612724,
+          94569.21320800782
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -23465,7 +23517,8 @@ window.BENCHMARK_DATA = {
           30276,
           30720,
           30273,
-          30259
+          30259,
+          30247
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -23914,7 +23967,8 @@ window.BENCHMARK_DATA = {
           201.02350385983786,
           337.84872330029805,
           334.656341109957,
-          314.89421264941876
+          314.89421264941876,
+          412.49875659942626
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -24360,6 +24414,7 @@ window.BENCHMARK_DATA = {
           1216,
           1216,
           1216,
+          1216,
           1216
         ],
         "borderColor": "#E84393",
@@ -24605,7 +24660,8 @@ window.BENCHMARK_DATA = {
           304.12358474731445,
           531.057338305882,
           546.524467976888,
-          519.3312082290649
+          519.3312082290649,
+          633.2601691654751
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -24775,6 +24831,7 @@ window.BENCHMARK_DATA = {
           2208,
           2208,
           2208,
+          1744,
           1744,
           1744,
           1744,
@@ -27471,6 +27528,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 22 23:05:36 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.360 (#1306)"
+      },
+      {
+        "sha": "b1c14317412eb7b8466dcd35b4aeab8bc923254b",
+        "author": "Beehtrix",
+        "date": "Fri Dec 25 05:28:06 2026 -0500",
+        "message": "fix: keep mocks closed over a multi-dimensional array loadable (#1307)"
       }
     ],
     "labels": [
@@ -27908,7 +27971,8 @@ window.BENCHMARK_DATA = {
       "2b277f1b",
       "42791f48",
       "e31566b2",
-      "bc0cdc07"
+      "bc0cdc07",
+      "b1c14317"
     ],
     "datasets": [
       {
@@ -28349,7 +28413,8 @@ window.BENCHMARK_DATA = {
           912.2572654088339,
           1244.5897815704345,
           1216.194412084726,
-          1238.9207459963286
+          1238.9207459963286,
+          1612.4060292561849
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -28678,6 +28743,7 @@ window.BENCHMARK_DATA = {
           2760,
           2760,
           2776,
+          2784,
           2784,
           2784,
           2784,
@@ -29244,7 +29310,8 @@ window.BENCHMARK_DATA = {
           212421.91814778646,
           609648.1642717634,
           592360.4875837053,
-          607156.5442243303
+          607156.5442243303,
+          370056.41768973216
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -29690,7 +29757,8 @@ window.BENCHMARK_DATA = {
           48088,
           48174,
           48142,
-          48063
+          48063,
+          48155
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -30139,7 +30207,8 @@ window.BENCHMARK_DATA = {
           49789.73891339983,
           232428.62569486178,
           227341.93432617188,
-          232440.4458170573
+          232440.4458170573,
+          108180.28457845052
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -30585,7 +30654,8 @@ window.BENCHMARK_DATA = {
           41213,
           41215,
           41271,
-          41215
+          41215,
+          41209
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -31034,7 +31104,8 @@ window.BENCHMARK_DATA = {
           66133.24969482422,
           273642.5868577224,
           261654.88916015625,
-          275026.1057128906
+          275026.1057128906,
+          116808.25734165737
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -31480,7 +31551,8 @@ window.BENCHMARK_DATA = {
           49924,
           50374,
           49926,
-          49926
+          49926,
+          49922
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -31929,7 +32001,8 @@ window.BENCHMARK_DATA = {
           515.728129307429,
           785.5178111149714,
           786.7356802622477,
-          779.8672337849935
+          779.8672337849935,
+          934.9368204116821
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -32375,6 +32448,7 @@ window.BENCHMARK_DATA = {
           2296,
           2296,
           2296,
+          2296,
           2296
         ],
         "borderColor": "#E84393",
@@ -32620,7 +32694,8 @@ window.BENCHMARK_DATA = {
           1440.60861655644,
           2367.476234163557,
           2670.941795349121,
-          2366.7162442525228
+          2366.7162442525228,
+          2635.752679552351
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -32790,6 +32865,7 @@ window.BENCHMARK_DATA = {
           5248,
           5248,
           5248,
+          4808,
           4808,
           4808,
           4808,
@@ -35486,6 +35562,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 22 23:05:36 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.360 (#1306)"
+      },
+      {
+        "sha": "b1c14317412eb7b8466dcd35b4aeab8bc923254b",
+        "author": "Beehtrix",
+        "date": "Fri Dec 25 05:28:06 2026 -0500",
+        "message": "fix: keep mocks closed over a multi-dimensional array loadable (#1307)"
       }
     ],
     "labels": [
@@ -35923,7 +36005,8 @@ window.BENCHMARK_DATA = {
       "2b277f1b",
       "42791f48",
       "e31566b2",
-      "bc0cdc07"
+      "bc0cdc07",
+      "b1c14317"
     ],
     "datasets": [
       {
@@ -36364,7 +36447,8 @@ window.BENCHMARK_DATA = {
           107.26721297777615,
           178.27384799321493,
           143.7836806297302,
-          142.17755591869354
+          142.17755591869354,
+          143.06237155596415
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -36693,6 +36777,7 @@ window.BENCHMARK_DATA = {
           592,
           592,
           592,
+          600,
           600,
           600,
           600,
@@ -37259,7 +37344,8 @@ window.BENCHMARK_DATA = {
           3298.165510030893,
           4255.588761393229,
           4685.079795328776,
-          4645.691493107723
+          4645.691493107723,
+          4667.435817173549
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -37620,6 +37706,7 @@ window.BENCHMARK_DATA = {
           6552,
           6552,
           6840,
+          6552,
           6552,
           6552,
           6552,
@@ -38154,7 +38241,8 @@ window.BENCHMARK_DATA = {
           4136.217093404134,
           5763.301917521158,
           5777.841813151042,
-          5890.523366655622
+          5890.523366655622,
+          5950.135284423828
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -38444,6 +38532,7 @@ window.BENCHMARK_DATA = {
           9320,
           9320,
           9320,
+          9816,
           9816,
           9816,
           9816,
@@ -39049,7 +39138,8 @@ window.BENCHMARK_DATA = {
           3320.7766377585276,
           3879.9084764208114,
           4567.347005208333,
-          4431.695424397786
+          4431.695424397786,
+          4543.382656860352
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -39494,6 +39584,7 @@ window.BENCHMARK_DATA = {
           7517,
           7517,
           7509,
+          7517,
           7517,
           7517
         ],
@@ -39944,7 +40035,8 @@ window.BENCHMARK_DATA = {
           154.26261014938353,
           233.02791481018068,
           188.54550304412842,
-          185.62773178304946
+          185.62773178304946,
+          189.08646033604938
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -40234,6 +40326,7 @@ window.BENCHMARK_DATA = {
           728,
           728,
           728,
+          808,
           808,
           808,
           808,
@@ -40839,7 +40932,8 @@ window.BENCHMARK_DATA = {
           194.7694794654846,
           325.82613315582273,
           252.14438809667314,
-          285.32629709243776
+          285.32629709243776,
+          256.6792654355367
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -41213,6 +41307,7 @@ window.BENCHMARK_DATA = {
           1424,
           1424,
           1424,
+          1088,
           1088,
           1088,
           1088,
@@ -43909,6 +44004,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 22 23:05:36 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.360 (#1306)"
+      },
+      {
+        "sha": "b1c14317412eb7b8466dcd35b4aeab8bc923254b",
+        "author": "Beehtrix",
+        "date": "Fri Dec 25 05:28:06 2026 -0500",
+        "message": "fix: keep mocks closed over a multi-dimensional array loadable (#1307)"
       }
     ],
     "labels": [
@@ -44346,7 +44447,8 @@ window.BENCHMARK_DATA = {
       "2b277f1b",
       "42791f48",
       "e31566b2",
-      "bc0cdc07"
+      "bc0cdc07",
+      "b1c14317"
     ],
     "datasets": [
       {
@@ -44787,7 +44889,8 @@ window.BENCHMARK_DATA = {
           283.1198744455973,
           421.21852893829345,
           366.0524929046631,
-          362.60251207351683
+          362.60251207351683,
+          373.9786928494771
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -45116,6 +45219,7 @@ window.BENCHMARK_DATA = {
           1096,
           1096,
           1096,
+          1104,
           1104,
           1104,
           1104,
@@ -45682,7 +45786,8 @@ window.BENCHMARK_DATA = {
           4663.392834472656,
           6345.752832539876,
           6691.671978251139,
-          6479.6641911824545
+          6479.6641911824545,
+          6455.33771870931
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -46043,6 +46148,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10824,
+          10536,
           10536,
           10536,
           10536,
@@ -46577,7 +46683,8 @@ window.BENCHMARK_DATA = {
           6326.926274617513,
           8315.612824576241,
           8831.98560180664,
-          8859.597677612304
+          8859.597677612304,
+          8596.861349487304
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -47022,6 +47129,7 @@ window.BENCHMARK_DATA = {
           12840,
           12840,
           12840,
+          12841,
           12841,
           12841
         ],
@@ -47472,7 +47580,8 @@ window.BENCHMARK_DATA = {
           5890.117798868815,
           7441.191934313093,
           8343.531446329753,
-          7901.59752705892
+          7901.59752705892,
+          8020.628299967448
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -47917,6 +48026,7 @@ window.BENCHMARK_DATA = {
           15754,
           15754,
           15748,
+          15754,
           15754,
           15754
         ],
@@ -48367,7 +48477,8 @@ window.BENCHMARK_DATA = {
           305.8311339158278,
           440.82091121673585,
           375.5286870956421,
-          378.13084115982053
+          378.13084115982053,
+          376.4480350176493
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -48657,6 +48768,7 @@ window.BENCHMARK_DATA = {
           1088,
           1088,
           1088,
+          1168,
           1168,
           1168,
           1168,
@@ -49262,7 +49374,8 @@ window.BENCHMARK_DATA = {
           883.4033483096531,
           1387.4505869547527,
           1138.4584405263265,
-          1233.3988410949707
+          1233.3988410949707,
+          1142.5591588338216
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -49636,6 +49749,7 @@ window.BENCHMARK_DATA = {
           3288,
           3288,
           3288,
+          2952,
           2952,
           2952,
           2952,
@@ -52332,6 +52446,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 22 23:05:36 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.360 (#1306)"
+      },
+      {
+        "sha": "b1c14317412eb7b8466dcd35b4aeab8bc923254b",
+        "author": "Beehtrix",
+        "date": "Fri Dec 25 05:28:06 2026 -0500",
+        "message": "fix: keep mocks closed over a multi-dimensional array loadable (#1307)"
       }
     ],
     "labels": [
@@ -52769,7 +52889,8 @@ window.BENCHMARK_DATA = {
       "2b277f1b",
       "42791f48",
       "e31566b2",
-      "bc0cdc07"
+      "bc0cdc07",
+      "b1c14317"
     ],
     "datasets": [
       {
@@ -53210,7 +53331,8 @@ window.BENCHMARK_DATA = {
           348.7323875745138,
           248.68177913029987,
           201.95943870544434,
-          198.53780947412764
+          198.53780947412764,
+          350.5750623430525
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -53634,6 +53756,7 @@ window.BENCHMARK_DATA = {
           928,
           928,
           976,
+          928,
           928,
           928,
           928,
@@ -54105,7 +54228,8 @@ window.BENCHMARK_DATA = {
           9195.438401442309,
           6882.729518636068,
           7960.961507161458,
-          7390.241906302316
+          7390.241906302316,
+          9169.011396135602
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -54551,7 +54675,8 @@ window.BENCHMARK_DATA = {
           10569,
           10568,
           10568,
-          10568
+          10568,
+          10569
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -55000,7 +55125,8 @@ window.BENCHMARK_DATA = {
           6815.335122328538,
           5120.262406921387,
           5459.931194598858,
-          5374.703108723958
+          5374.703108723958,
+          6883.110757010324
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -55374,6 +55500,7 @@ window.BENCHMARK_DATA = {
           11664,
           11664,
           11664,
+          11688,
           11688,
           11688,
           11688,
@@ -55895,7 +56022,8 @@ window.BENCHMARK_DATA = {
           6286.8267293294275,
           4621.716741434733,
           5615.344554901123,
-          5189.222952622634
+          5189.222952622634,
+          6320.438269042968
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -56341,7 +56469,8 @@ window.BENCHMARK_DATA = {
           11191,
           11191,
           11196,
-          11276
+          11276,
+          11191
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -56790,7 +56919,8 @@ window.BENCHMARK_DATA = {
           221.6016688187917,
           155.7533557097117,
           144.19346707207816,
-          135.96461513837178
+          135.96461513837178,
+          223.1100869178772
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -56956,6 +57086,7 @@ window.BENCHMARK_DATA = {
           616,
           616,
           616,
+          672,
           672,
           672,
           672,
@@ -57685,7 +57816,8 @@ window.BENCHMARK_DATA = {
           341.8469502585275,
           240.15622092882793,
           228.30301196234566,
-          205.92136136690775
+          205.92136136690775,
+          344.0420691172282
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -58059,6 +58191,7 @@ window.BENCHMARK_DATA = {
           1464,
           1464,
           1464,
+          1096,
           1096,
           1096,
           1096,
@@ -60755,6 +60888,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 22 23:05:36 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.360 (#1306)"
+      },
+      {
+        "sha": "b1c14317412eb7b8466dcd35b4aeab8bc923254b",
+        "author": "Beehtrix",
+        "date": "Fri Dec 25 05:28:06 2026 -0500",
+        "message": "fix: keep mocks closed over a multi-dimensional array loadable (#1307)"
       }
     ],
     "labels": [
@@ -61192,7 +61331,8 @@ window.BENCHMARK_DATA = {
       "2b277f1b",
       "42791f48",
       "e31566b2",
-      "bc0cdc07"
+      "bc0cdc07",
+      "b1c14317"
     ],
     "datasets": [
       {
@@ -61633,7 +61773,8 @@ window.BENCHMARK_DATA = {
           801.5668841770718,
           575.1457304000854,
           548.2163493474325,
-          510.5083264033
+          510.5083264033,
+          805.3331062610333
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -62057,6 +62198,7 @@ window.BENCHMARK_DATA = {
           1792,
           1792,
           1840,
+          1792,
           1792,
           1792,
           1792,
@@ -62528,7 +62670,8 @@ window.BENCHMARK_DATA = {
           15306.66049194336,
           11328.036623128255,
           13049.105427668645,
-          12185.79248453776
+          12185.79248453776,
+          15294.930025373187
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -62974,7 +63117,8 @@ window.BENCHMARK_DATA = {
           18504,
           18504,
           18505,
-          18505
+          18505,
+          18504
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -63423,7 +63567,8 @@ window.BENCHMARK_DATA = {
           15739.162290132963,
           11404.638252766927,
           13380.944472176689,
-          12451.401317051479
+          12451.401317051479,
+          16148.007798258464
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -63869,7 +64014,8 @@ window.BENCHMARK_DATA = {
           21552,
           21552,
           21553,
-          21553
+          21553,
+          21552
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -64318,7 +64464,8 @@ window.BENCHMARK_DATA = {
           16354.533423287528,
           12207.00677388509,
           13698.800207955497,
-          12570.141755324144
+          12570.141755324144,
+          16583.589320591516
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -64764,7 +64911,8 @@ window.BENCHMARK_DATA = {
           30785,
           30780,
           30785,
-          30866
+          30866,
+          30785
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -65213,7 +65361,8 @@ window.BENCHMARK_DATA = {
           458.24280472596485,
           316.3789824417659,
           263.66838194529214,
-          251.48872276941935
+          251.48872276941935,
+          463.2005105018616
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -65379,6 +65528,7 @@ window.BENCHMARK_DATA = {
           904,
           904,
           904,
+          960,
           960,
           960,
           960,
@@ -66108,7 +66258,8 @@ window.BENCHMARK_DATA = {
           1553.7716270446776,
           1099.490641593933,
           1081.461081759135,
-          998.8618200937907
+          998.8618200937907,
+          1571.1769037246704
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -66482,6 +66633,7 @@ window.BENCHMARK_DATA = {
           3600,
           3600,
           3600,
+          3280,
           3280,
           3280,
           3280,
@@ -69178,6 +69330,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 22 23:05:36 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.360 (#1306)"
+      },
+      {
+        "sha": "b1c14317412eb7b8466dcd35b4aeab8bc923254b",
+        "author": "Beehtrix",
+        "date": "Fri Dec 25 05:28:06 2026 -0500",
+        "message": "fix: keep mocks closed over a multi-dimensional array loadable (#1307)"
       }
     ],
     "labels": [
@@ -69615,7 +69773,8 @@ window.BENCHMARK_DATA = {
       "2b277f1b",
       "42791f48",
       "e31566b2",
-      "bc0cdc07"
+      "bc0cdc07",
+      "b1c14317"
     ],
     "datasets": [
       {
@@ -70056,7 +70215,8 @@ window.BENCHMARK_DATA = {
           9.540004105522083,
           16.76678890677599,
           17.281792197624842,
-          17.113098659118016
+          17.113098659118016,
+          17.60710807442665
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -70286,6 +70446,7 @@ window.BENCHMARK_DATA = {
           160,
           160,
           160,
+          136,
           136,
           136,
           136,
@@ -70951,7 +71112,8 @@ window.BENCHMARK_DATA = {
           56.24452866713206,
           93.52558687100044,
           91.24676053524017,
-          93.78232738176982
+          93.78232738176982,
+          96.38044255574545
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -71117,6 +71279,7 @@ window.BENCHMARK_DATA = {
           576,
           576,
           576,
+          504,
           504,
           504,
           504,
@@ -71846,7 +72009,8 @@ window.BENCHMARK_DATA = {
           16.587952733039856,
           28.6509507616361,
           28.396117397149403,
-          27.85584480028886
+          27.85584480028886,
+          28.366655457019807
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -71980,6 +72144,7 @@ window.BENCHMARK_DATA = {
           200,
           200,
           200,
+          216,
           216,
           216,
           216,
@@ -72741,7 +72906,8 @@ window.BENCHMARK_DATA = {
           709.8796659878323,
           1348.8484484354656,
           1276.886209233602,
-          1357.1619035085043
+          1357.1619035085043,
+          1441.8592055002848
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -72902,6 +73068,7 @@ window.BENCHMARK_DATA = {
           2096,
           2096,
           2096,
+          2088,
           2088,
           2088,
           2088,
@@ -73636,7 +73803,8 @@ window.BENCHMARK_DATA = {
           946.4975895881653,
           1969.0922897338867,
           1975.5861656188965,
-          1949.0902413686117
+          1949.0902413686117,
+          1961.448346358079
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -73797,6 +73965,7 @@ window.BENCHMARK_DATA = {
           5048,
           5048,
           5048,
+          5032,
           5032,
           5032,
           5032,
@@ -74531,7 +74700,8 @@ window.BENCHMARK_DATA = {
           859.8565070470174,
           1643.2530382596528,
           1510.1117201585037,
-          1693.427652613322
+          1693.427652613322,
+          1613.7925111134848
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -74973,6 +75143,7 @@ window.BENCHMARK_DATA = {
           2751,
           2755,
           2750,
+          2755,
           2755,
           2755,
           2755,
@@ -76503,6 +76674,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 22 23:05:36 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.360 (#1306)"
+      },
+      {
+        "sha": "b1c14317412eb7b8466dcd35b4aeab8bc923254b",
+        "author": "Beehtrix",
+        "date": "Fri Dec 25 05:28:06 2026 -0500",
+        "message": "fix: keep mocks closed over a multi-dimensional array loadable (#1307)"
       }
     ],
     "labels": [
@@ -76757,7 +76934,8 @@ window.BENCHMARK_DATA = {
       "2b277f1b",
       "42791f48",
       "e31566b2",
-      "bc0cdc07"
+      "bc0cdc07",
+      "b1c14317"
     ],
     "datasets": [
       {
@@ -77015,7 +77193,8 @@ window.BENCHMARK_DATA = {
           1508.705779348101,
           2401.894389597575,
           1919.2157622117263,
-          2367.4574142456054
+          2367.4574142456054,
+          1500.4141780308314
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -77161,6 +77340,7 @@ window.BENCHMARK_DATA = {
           5264,
           5264,
           5264,
+          5296,
           5296,
           5296,
           5296,
@@ -77544,7 +77724,8 @@ window.BENCHMARK_DATA = {
           1766.3549654824394,
           2453.3562413533527,
           2145.851046342116,
-          2521.340813773019
+          2521.340813773019,
+          1755.2597040029673
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -77806,6 +77987,7 @@ window.BENCHMARK_DATA = {
           7385,
           7384,
           7384,
+          7385,
           7385,
           7385
         ],
@@ -78073,7 +78255,8 @@ window.BENCHMARK_DATA = {
           2910.7754208882648,
           4457.631032307942,
           3451.0130737849645,
-          4251.286849466959
+          4251.286849466959,
+          2792.857094355992
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -78264,6 +78447,7 @@ window.BENCHMARK_DATA = {
           10920,
           10920,
           10920,
+          9864,
           9864,
           9864,
           9864,
@@ -78602,7 +78786,8 @@ window.BENCHMARK_DATA = {
           651335.58359375,
           939454.5522135417,
           747160.2229166667,
-          946675.5390625
+          946675.5390625,
+          521387.3856670673
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -78865,7 +79050,8 @@ window.BENCHMARK_DATA = {
           92090,
           92564,
           92333,
-          92253
+          92253,
+          92558
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -79131,7 +79317,8 @@ window.BENCHMARK_DATA = {
           241510.06479116587,
           295142.8680338542,
           265650.34019252233,
-          333900.2607421875
+          333900.2607421875,
+          205487.27558244977
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -79394,7 +79581,8 @@ window.BENCHMARK_DATA = {
           54356,
           54373,
           54382,
-          54382
+          54382,
+          54379
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -79660,7 +79848,8 @@ window.BENCHMARK_DATA = {
           277721.4443684896,
           349909.74270833336,
           299896.4658203125,
-          379890.02936197916
+          379890.02936197916,
+          259127.00574669472
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -79923,7 +80112,8 @@ window.BENCHMARK_DATA = {
           65389,
           65514,
           65609,
-          65559
+          65559,
+          65599
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -81335,6 +81525,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 22 23:05:36 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.360 (#1306)"
+      },
+      {
+        "sha": "b1c14317412eb7b8466dcd35b4aeab8bc923254b",
+        "author": "Beehtrix",
+        "date": "Fri Dec 25 05:28:06 2026 -0500",
+        "message": "fix: keep mocks closed over a multi-dimensional array loadable (#1307)"
       }
     ],
     "labels": [
@@ -81570,7 +81766,8 @@ window.BENCHMARK_DATA = {
       "2b277f1b",
       "42791f48",
       "e31566b2",
-      "bc0cdc07"
+      "bc0cdc07",
+      "b1c14317"
     ],
     "datasets": [
       {
@@ -81809,7 +82006,8 @@ window.BENCHMARK_DATA = {
           20042.066861833846,
           28950.548368181502,
           25440.23276570638,
-          26642.810986328124
+          26642.810986328124,
+          25296.09548011193
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -81936,6 +82134,7 @@ window.BENCHMARK_DATA = {
           56536,
           56536,
           56536,
+          56544,
           56544,
           56544,
           56544,
@@ -82300,7 +82499,8 @@ window.BENCHMARK_DATA = {
           17996.27831326998,
           23854.806437901087,
           21476.25994001116,
-          22198.654002598352
+          22198.654002598352,
+          22203.76642862956
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -82388,6 +82588,7 @@ window.BENCHMARK_DATA = {
           40688,
           40688,
           40688,
+          40768,
           40768,
           40768,
           40768,
@@ -82791,7 +82992,8 @@ window.BENCHMARK_DATA = {
           65377.10510253906,
           109442.51565115793,
           81801.97840983073,
-          83707.98322753907
+          83707.98322753907,
+          80774.47450358073
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -83030,6 +83232,7 @@ window.BENCHMARK_DATA = {
           158241,
           158241,
           158240,
+          158241,
           158241,
           158241,
           158241,
@@ -83282,7 +83485,8 @@ window.BENCHMARK_DATA = {
           147209.16781850962,
           200245.67716471353,
           188816.56420898438,
-          182573.9359654018
+          182573.9359654018,
+          179236.36803385417
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -83525,6 +83729,7 @@ window.BENCHMARK_DATA = {
           423564,
           423564,
           423539,
+          423564,
           423564,
           423564
         ],
@@ -83773,7 +83978,8 @@ window.BENCHMARK_DATA = {
           227452.33525739398,
           251972.92394080528,
           279857.3326822917,
-          287096.7439528245
+          287096.7439528245,
+          262223.14469401044
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -84017,7 +84223,8 @@ window.BENCHMARK_DATA = {
           378537,
           378516,
           378537,
-          378537
+          378537,
+          378539
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -84264,7 +84471,8 @@ window.BENCHMARK_DATA = {
           298828.5731119792,
           390100.4287434896,
           390686.8332170759,
-          369585.0795522836
+          369585.0795522836,
+          387915.4896809896
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -84507,6 +84715,7 @@ window.BENCHMARK_DATA = {
           943721,
           943722,
           943883,
+          943763,
           943763,
           943763
         ],
@@ -85920,6 +86129,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 22 23:05:36 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.360 (#1306)"
+      },
+      {
+        "sha": "b1c14317412eb7b8466dcd35b4aeab8bc923254b",
+        "author": "Beehtrix",
+        "date": "Fri Dec 25 05:28:06 2026 -0500",
+        "message": "fix: keep mocks closed over a multi-dimensional array loadable (#1307)"
       }
     ],
     "labels": [
@@ -86155,7 +86370,8 @@ window.BENCHMARK_DATA = {
       "2b277f1b",
       "42791f48",
       "e31566b2",
-      "bc0cdc07"
+      "bc0cdc07",
+      "b1c14317"
     ],
     "datasets": [
       {
@@ -86394,7 +86610,8 @@ window.BENCHMARK_DATA = {
           52557.63478742327,
           38687.08944905599,
           35544.57845834585,
-          35007.79849853516
+          35007.79849853516,
+          53379.63770403181
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -86616,6 +86833,7 @@ window.BENCHMARK_DATA = {
           96832,
           96832,
           96880,
+          96832,
           96832,
           96832,
           96832,
@@ -86885,7 +87103,8 @@ window.BENCHMARK_DATA = {
           26584.103955950057,
           18766.017313639324,
           13432.032171630859,
-          13063.951848347982
+          13063.951848347982,
+          26979.064368614785
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -87129,7 +87348,8 @@ window.BENCHMARK_DATA = {
           32640,
           32640,
           32641,
-          32641
+          32641,
+          32640
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -87376,7 +87596,8 @@ window.BENCHMARK_DATA = {
           125561.46533203125,
           87194.55585123698,
           81674.91761125837,
-          77918.21255258414
+          77918.21255258414,
+          126497.73638044085
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -87613,6 +87834,7 @@ window.BENCHMARK_DATA = {
           190017,
           190017,
           190016,
+          190017,
           190017,
           190017,
           190017,
@@ -87867,7 +88089,8 @@ window.BENCHMARK_DATA = {
           601022.5842447917,
           454107.31497395836,
           539139.1408203125,
-          512013.1802133414
+          512013.1802133414,
+          586534.2661132812
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -88111,7 +88334,8 @@ window.BENCHMARK_DATA = {
           836452,
           836449,
           836541,
-          836541
+          836541,
+          836452
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -88358,7 +88582,8 @@ window.BENCHMARK_DATA = {
           934068.2342998798,
           694899.7954427083,
           813311.0590494792,
-          791139.3884626116
+          791139.3884626116,
+          962245.9044596354
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -88602,7 +88827,8 @@ window.BENCHMARK_DATA = {
           1139644,
           1139645,
           1139725,
-          1139725
+          1139725,
+          1139645
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -88849,7 +89075,8 @@ window.BENCHMARK_DATA = {
           1109039.0777064732,
           852716.4489583333,
           967901.0609375,
-          928225.7340262277
+          928225.7340262277,
+          1123259.3135416666
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -89093,7 +89320,8 @@ window.BENCHMARK_DATA = {
           2194291,
           2194285,
           2194325,
-          2194573
+          2194573,
+          2194291
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -90505,6 +90733,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 22 23:05:36 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.360 (#1306)"
+      },
+      {
+        "sha": "b1c14317412eb7b8466dcd35b4aeab8bc923254b",
+        "author": "Beehtrix",
+        "date": "Fri Dec 25 05:28:06 2026 -0500",
+        "message": "fix: keep mocks closed over a multi-dimensional array loadable (#1307)"
       }
     ],
     "labels": [
@@ -90740,7 +90974,8 @@ window.BENCHMARK_DATA = {
       "2b277f1b",
       "42791f48",
       "e31566b2",
-      "bc0cdc07"
+      "bc0cdc07",
+      "b1c14317"
     ],
     "datasets": [
       {
@@ -90979,7 +91214,8 @@ window.BENCHMARK_DATA = {
           67151.18568115235,
           82390.79765101841,
           79675.75291090745,
-          82630.97038922991
+          82630.97038922991,
+          116108.88567708334
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -91211,6 +91447,7 @@ window.BENCHMARK_DATA = {
           105745,
           105745,
           105744,
+          105745,
           105745,
           105745,
           105745,
@@ -91470,7 +91707,8 @@ window.BENCHMARK_DATA = {
           30816.551134381974,
           53373.15610351563,
           50257.5184773763,
-          52751.32170003255
+          52751.32170003255,
+          59495.18271280925
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -91714,7 +91952,8 @@ window.BENCHMARK_DATA = {
           121101,
           121101,
           121101,
-          121101
+          121101,
+          121097
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -91961,7 +92200,8 @@ window.BENCHMARK_DATA = {
           635227.7043945312,
           1410844.849674479,
           1441292.9719587055,
-          1476262.5357142857
+          1476262.5357142857,
+          1249286.4485212055
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -92205,7 +92445,8 @@ window.BENCHMARK_DATA = {
           1048314,
           1048437,
           1048406,
-          1048326
+          1048326,
+          1048285
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -92452,7 +92693,8 @@ window.BENCHMARK_DATA = {
           896044.2938151042,
           1881351.8005558895,
           1838908.3839285714,
-          1944497.548828125
+          1944497.548828125,
+          1680115.999624399
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -92696,7 +92938,8 @@ window.BENCHMARK_DATA = {
           1515856,
           1515860,
           1515916,
-          1515871
+          1515871,
+          1515722
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -92943,7 +93186,8 @@ window.BENCHMARK_DATA = {
           784634.5641276041,
           1747972.3928385417,
           1707385.303515625,
-          1759047.4875
+          1759047.4875,
+          1543832.9926382212
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -93187,7 +93431,8 @@ window.BENCHMARK_DATA = {
           2221398,
           2221832,
           2221384,
-          2221384
+          2221384,
+          2221357
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -93432,7 +93677,8 @@ window.BENCHMARK_DATA = {
           110415.15241350446,
           183425.53576660156,
           194884.2448404948,
-          178727.36982421874
+          178727.36982421874,
+          189873.42982991537
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -93659,6 +93905,7 @@ window.BENCHMARK_DATA = {
           265345,
           265345,
           265344,
+          265345,
           265345,
           265345,
           265345,
@@ -95038,6 +95285,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 22 23:05:36 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.360 (#1306)"
+      },
+      {
+        "sha": "b1c14317412eb7b8466dcd35b4aeab8bc923254b",
+        "author": "Beehtrix",
+        "date": "Fri Dec 25 05:28:06 2026 -0500",
+        "message": "fix: keep mocks closed over a multi-dimensional array loadable (#1307)"
       }
     ],
     "labels": [
@@ -95265,7 +95518,8 @@ window.BENCHMARK_DATA = {
       "2b277f1b",
       "42791f48",
       "e31566b2",
-      "bc0cdc07"
+      "bc0cdc07",
+      "b1c14317"
     ],
     "datasets": [
       {
@@ -95496,7 +95750,8 @@ window.BENCHMARK_DATA = {
           595.269565990993,
           618.8798530442374,
           350.1862310996422,
-          468.50798784891765
+          468.50798784891765,
+          575.1210476801946
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -95615,6 +95870,7 @@ window.BENCHMARK_DATA = {
           1544,
           1544,
           1560,
+          1568,
           1568,
           1568,
           1568,
@@ -95971,7 +96227,8 @@ window.BENCHMARK_DATA = {
           334.95876748221264,
           388.1402572904314,
           207.0382354600089,
-          303.0903433391026
+          303.0903433391026,
+          340.7441369203421
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -95983,6 +96240,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1088,
           1088,
           1088,
           1088,
@@ -96446,7 +96704,8 @@ window.BENCHMARK_DATA = {
           482.7515557152884,
           518.1058911596026,
           297.9472572008769,
-          409.7972651163737
+          409.7972651163737,
+          464.70461893081665
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -96610,6 +96869,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1392,
           1392,
           1392,
           1392,
@@ -96921,7 +97181,8 @@ window.BENCHMARK_DATA = {
           49166.952279897836,
           23944.060950646035,
           19377.86112467448,
-          45987.0759765625
+          45987.0759765625,
+          23340.428156926082
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -97157,7 +97418,8 @@ window.BENCHMARK_DATA = {
           10031,
           10009,
           10133,
-          10030
+          10030,
+          10009
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -97396,7 +97658,8 @@ window.BENCHMARK_DATA = {
           7759.098323567709,
           7834.406595502581,
           4861.2126132420135,
-          7299.576499394008
+          7299.576499394008,
+          7459.476373799642
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -97623,6 +97886,7 @@ window.BENCHMARK_DATA = {
           10248,
           10248,
           10416,
+          10248,
           10248,
           10248,
           10248,
@@ -97871,7 +98135,8 @@ window.BENCHMARK_DATA = {
           7930.6012247721355,
           6981.842425755092,
           4281.5479008992515,
-          7157.785451253255
+          7157.785451253255,
+          6388.768987528483
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -98107,7 +98372,8 @@ window.BENCHMARK_DATA = {
           11863,
           11848,
           11848,
-          11854
+          11854,
+          11848
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -99471,6 +99737,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 22 23:05:36 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.360 (#1306)"
+      },
+      {
+        "sha": "b1c14317412eb7b8466dcd35b4aeab8bc923254b",
+        "author": "Beehtrix",
+        "date": "Fri Dec 25 05:28:06 2026 -0500",
+        "message": "fix: keep mocks closed over a multi-dimensional array loadable (#1307)"
       }
     ],
     "labels": [
@@ -99698,7 +99970,8 @@ window.BENCHMARK_DATA = {
       "2b277f1b",
       "42791f48",
       "e31566b2",
-      "bc0cdc07"
+      "bc0cdc07",
+      "b1c14317"
     ],
     "datasets": [
       {
@@ -99929,7 +100202,8 @@ window.BENCHMARK_DATA = {
           1998.1298042297362,
           2101.860992725079,
           1232.038838704427,
-          1664.2943426767986
+          1664.2943426767986,
+          1956.750194277082
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -100048,6 +100322,7 @@ window.BENCHMARK_DATA = {
           4016,
           4016,
           4032,
+          4040,
           4040,
           4040,
           4040,
@@ -100404,7 +100679,8 @@ window.BENCHMARK_DATA = {
           1215.566544165978,
           1308.9306110654559,
           742.2017166273935,
-          1096.6006115595499
+          1096.6006115595499,
+          1193.2969239552815
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -100416,6 +100692,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2960,
           2960,
           2960,
           2960,
@@ -100879,7 +101156,8 @@ window.BENCHMARK_DATA = {
           4001.536990574428,
           4087.8909907023112,
           2366.510956319173,
-          3412.2430102030435
+          3412.2430102030435,
+          3767.347191874186
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -101043,6 +101321,7 @@ window.BENCHMARK_DATA = {
           8600,
           8600,
           8600,
+          8328,
           8328,
           8328,
           8328,
@@ -101354,7 +101633,8 @@ window.BENCHMARK_DATA = {
           63947.1072265625,
           46472.130696614586,
           30985.23310953776,
-          61378.59610188802
+          61378.59610188802,
+          43430.30114746094
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -101590,7 +101870,8 @@ window.BENCHMARK_DATA = {
           25114,
           25108,
           25220,
-          25114
+          25114,
+          25108
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -101829,7 +102110,8 @@ window.BENCHMARK_DATA = {
           23298.234858921594,
           21775.206392415366,
           13924.229314168295,
-          22438.687596247746
+          22438.687596247746,
+          20799.90998128255
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -102065,7 +102347,8 @@ window.BENCHMARK_DATA = {
           23481,
           23480,
           23480,
-          23481
+          23481,
+          23480
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -102304,7 +102587,8 @@ window.BENCHMARK_DATA = {
           31217.377726963587,
           29427.691369628905,
           17463.795955403646,
-          27230.504541015624
+          27230.504541015624,
+          27229.722008841378
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -102540,7 +102824,8 @@ window.BENCHMARK_DATA = {
           55216,
           55213,
           55213,
-          55216
+          55216,
+          55213
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -103904,6 +104189,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 22 23:05:36 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.360 (#1306)"
+      },
+      {
+        "sha": "b1c14317412eb7b8466dcd35b4aeab8bc923254b",
+        "author": "Beehtrix",
+        "date": "Fri Dec 25 05:28:06 2026 -0500",
+        "message": "fix: keep mocks closed over a multi-dimensional array loadable (#1307)"
       }
     ],
     "labels": [
@@ -104131,7 +104422,8 @@ window.BENCHMARK_DATA = {
       "2b277f1b",
       "42791f48",
       "e31566b2",
-      "bc0cdc07"
+      "bc0cdc07",
+      "b1c14317"
     ],
     "datasets": [
       {
@@ -104362,7 +104654,8 @@ window.BENCHMARK_DATA = {
           163794.8435872396,
           172249.96852213543,
           101488.15153808593,
-          131434.8371907552
+          131434.8371907552,
+          160187.09298270088
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -104594,6 +104887,7 @@ window.BENCHMARK_DATA = {
           273321,
           273321,
           273320,
+          273321,
           273321,
           273321,
           273321,
@@ -104837,7 +105131,8 @@ window.BENCHMARK_DATA = {
           101136.84104003906,
           109289.63698032925,
           61422.69086100261,
-          90003.26826695034
+          90003.26826695034,
+          100193.34822904147
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -105073,7 +105368,8 @@ window.BENCHMARK_DATA = {
           208882,
           208881,
           208881,
-          208883
+          208883,
+          208881
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -105312,7 +105608,8 @@ window.BENCHMARK_DATA = {
           359768.71829427086,
           368569.98313802085,
           219939.09458007812,
-          314110.54453822545
+          314110.54453822545,
+          341798.4847130409
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -105548,6 +105845,7 @@ window.BENCHMARK_DATA = {
           637530,
           637530,
           637529,
+          637530,
           637530
         ],
         "borderColor": "#FF8C00",
@@ -105787,7 +106085,8 @@ window.BENCHMARK_DATA = {
           1596054.9635416667,
           1360510.1605747768,
           894038.731998698,
-          1527173.3822916667
+          1527173.3822916667,
+          1314797.3816964286
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -106023,7 +106322,8 @@ window.BENCHMARK_DATA = {
           1692633,
           1692565,
           1692673,
-          1692680
+          1692680,
+          1692567
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -106262,7 +106562,8 @@ window.BENCHMARK_DATA = {
           1735274.6825420673,
           1486606.398716518,
           988399.7110026042,
-          1703056.5061197917
+          1703056.5061197917,
+          1422557.1884765625
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -106498,7 +106799,8 @@ window.BENCHMARK_DATA = {
           1468879,
           1468804,
           1468799,
-          1468916
+          1468916,
+          1468806
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -106737,7 +107039,8 @@ window.BENCHMARK_DATA = {
           3428716.527794471,
           3605091.7859375,
           2066259.9924479167,
-          3031637.9614583333
+          3031637.9614583333,
+          2979601.959309896
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -106973,7 +107276,8 @@ window.BENCHMARK_DATA = {
           4803307,
           4803187,
           4803191,
-          4803385
+          4803385,
+          4803191
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -108133,6 +108437,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 22 23:05:36 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.360 (#1306)"
+      },
+      {
+        "sha": "b1c14317412eb7b8466dcd35b4aeab8bc923254b",
+        "author": "Beehtrix",
+        "date": "Fri Dec 25 05:28:06 2026 -0500",
+        "message": "fix: keep mocks closed over a multi-dimensional array loadable (#1307)"
       }
     ],
     "labels": [
@@ -108326,7 +108636,8 @@ window.BENCHMARK_DATA = {
       "2b277f1b",
       "42791f48",
       "e31566b2",
-      "bc0cdc07"
+      "bc0cdc07",
+      "b1c14317"
     ],
     "datasets": [
       {
@@ -108523,7 +108834,8 @@ window.BENCHMARK_DATA = {
           343.5727696418762,
           278.32665939331054,
           175.346190231187,
-          362.82917108535764
+          362.82917108535764,
+          352.2739982922872
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -108608,6 +108920,7 @@ window.BENCHMARK_DATA = {
           1024,
           1024,
           1024,
+          1032,
           1032,
           1032,
           1032,
@@ -108930,7 +109243,8 @@ window.BENCHMARK_DATA = {
           457.35986881256105,
           363.35766932169594,
           266.2139723141988,
-          431.58696241378783
+          431.58696241378783,
+          447.0589878718058
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -108942,6 +109256,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1616,
           1616,
           1616,
           1616,
@@ -109337,7 +109652,8 @@ window.BENCHMARK_DATA = {
           620.8823703357151,
           486.5526917775472,
           357.2061401685079,
-          652.1643225987752
+          652.1643225987752,
+          642.5639598210653
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -109467,6 +109783,7 @@ window.BENCHMARK_DATA = {
           2632,
           2632,
           2632,
+          1896,
           1896,
           1896,
           1896,
@@ -109744,7 +110061,8 @@ window.BENCHMARK_DATA = {
           67213.76549479166,
           60266.671622140064,
           43237.50001878005,
-          135319.48681640625
+          135319.48681640625,
+          209404.02864583334
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -109946,7 +110264,8 @@ window.BENCHMARK_DATA = {
           23307,
           23306,
           23318,
-          23525
+          23525,
+          23302
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -110151,7 +110470,8 @@ window.BENCHMARK_DATA = {
           12102.172936072717,
           10482.246872965496,
           7277.855466206868,
-          15507.467828369141
+          15507.467828369141,
+          16154.744040352958
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -110353,7 +110673,8 @@ window.BENCHMARK_DATA = {
           19515,
           19515,
           19544,
-          19740
+          19740,
+          19554
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -110558,7 +110879,8 @@ window.BENCHMARK_DATA = {
           7893.137496948242,
           6667.089158121745,
           5182.451542780949,
-          10796.023298136393
+          10796.023298136393,
+          11742.031863621303
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -110760,7 +111082,8 @@ window.BENCHMARK_DATA = {
           14324,
           14325,
           14332,
-          14320
+          14320,
+          14332
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -111920,6 +112243,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 22 23:05:36 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.360 (#1306)"
+      },
+      {
+        "sha": "b1c14317412eb7b8466dcd35b4aeab8bc923254b",
+        "author": "Beehtrix",
+        "date": "Fri Dec 25 05:28:06 2026 -0500",
+        "message": "fix: keep mocks closed over a multi-dimensional array loadable (#1307)"
       }
     ],
     "labels": [
@@ -112113,7 +112442,8 @@ window.BENCHMARK_DATA = {
       "2b277f1b",
       "42791f48",
       "e31566b2",
-      "bc0cdc07"
+      "bc0cdc07",
+      "b1c14317"
     ],
     "datasets": [
       {
@@ -112310,7 +112640,8 @@ window.BENCHMARK_DATA = {
           1393.5169061933245,
           1233.2013403574626,
           883.1144435882568,
-          1577.6798531668526
+          1577.6798531668526,
+          1549.590349960327
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -112395,6 +112726,7 @@ window.BENCHMARK_DATA = {
           3040,
           3040,
           3040,
+          3048,
           3048,
           3048,
           3048,
@@ -112717,7 +113049,8 @@ window.BENCHMARK_DATA = {
           1385.946458307902,
           1227.359069442749,
           850.7481497984666,
-          1429.668519292559
+          1429.668519292559,
+          1549.307069015503
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -112729,6 +113062,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          3488,
           3488,
           3488,
           3488,
@@ -113124,7 +113458,8 @@ window.BENCHMARK_DATA = {
           4045.362172953288,
           3391.386311086019,
           2484.261642728533,
-          4376.795480855306
+          4376.795480855306,
+          4109.267585245768
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -113254,6 +113589,7 @@ window.BENCHMARK_DATA = {
           9440,
           9440,
           9440,
+          8528,
           8528,
           8528,
           8528,
@@ -113531,7 +113867,8 @@ window.BENCHMARK_DATA = {
           104751.97360665457,
           87263.2282796224,
           58428.826416015625,
-          179410.96176757812
+          179410.96176757812,
+          251034.81643880208
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -113733,7 +114070,8 @@ window.BENCHMARK_DATA = {
           41146,
           41142,
           41152,
-          41383
+          41383,
+          41155
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -113938,7 +114276,8 @@ window.BENCHMARK_DATA = {
           20878.460693359375,
           17708.724030558267,
           13303.522497558593,
-          27221.508723958334
+          27221.508723958334,
+          27896.094838460285
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -114140,7 +114479,8 @@ window.BENCHMARK_DATA = {
           30082,
           30082,
           30095,
-          32328
+          32328,
+          30101
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -114345,7 +114685,8 @@ window.BENCHMARK_DATA = {
           31678.386029924666,
           26937.471311442056,
           23699.222475179038,
-          40292.838016764326
+          40292.838016764326,
+          45148.68947753906
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -114547,7 +114888,8 @@ window.BENCHMARK_DATA = {
           60493,
           60493,
           60496,
-          60497
+          60497,
+          60496
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -115707,6 +116049,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 22 23:05:36 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.360 (#1306)"
+      },
+      {
+        "sha": "b1c14317412eb7b8466dcd35b4aeab8bc923254b",
+        "author": "Beehtrix",
+        "date": "Fri Dec 25 05:28:06 2026 -0500",
+        "message": "fix: keep mocks closed over a multi-dimensional array loadable (#1307)"
       }
     ],
     "labels": [
@@ -115900,7 +116248,8 @@ window.BENCHMARK_DATA = {
       "2b277f1b",
       "42791f48",
       "e31566b2",
-      "bc0cdc07"
+      "bc0cdc07",
+      "b1c14317"
     ],
     "datasets": [
       {
@@ -116097,7 +116446,8 @@ window.BENCHMARK_DATA = {
           119475.14439039964,
           105567.58747558594,
           82454.33197021484,
-          139035.33522135418
+          139035.33522135418,
+          130854.67672293527
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -116289,6 +116639,7 @@ window.BENCHMARK_DATA = {
           224809,
           224809,
           224808,
+          224809,
           224809,
           224809,
           224809,
@@ -116504,7 +116855,8 @@ window.BENCHMARK_DATA = {
           106697.79694073017,
           91025.86622721354,
           69421.82116699219,
-          115683.83402913412
+          115683.83402913412,
+          124666.65509440104
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -116698,6 +117050,7 @@ window.BENCHMARK_DATA = {
           209409,
           209409,
           209408,
+          209409,
           209409,
           209409,
           209409,
@@ -116911,7 +117264,8 @@ window.BENCHMARK_DATA = {
           324962.1882672991,
           295007.49290364585,
           234758.57358022837,
-          370037.4802734375
+          370037.4802734375,
+          348575.4121419271
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -117113,6 +117467,7 @@ window.BENCHMARK_DATA = {
           569232,
           569234,
           569233,
+          569234,
           569234
         ],
         "borderColor": "#FF8C00",
@@ -117318,7 +117673,8 @@ window.BENCHMARK_DATA = {
           2674738.359375,
           2410799.558333333,
           2034740.0278645833,
-          4047865.13671875
+          4047865.13671875,
+          4224481.972916666
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -117520,7 +117876,8 @@ window.BENCHMARK_DATA = {
           1936120,
           1936120,
           1936409,
-          1936550
+          1936550,
+          1936429
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -117725,7 +118082,8 @@ window.BENCHMARK_DATA = {
           898198.2212239583,
           762056.2386067709,
           651439.8333333334,
-          1242263.643359375
+          1242263.643359375,
+          1186836.6273716518
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -117927,7 +118285,8 @@ window.BENCHMARK_DATA = {
           1117064,
           1117064,
           1119048,
-          1342629
+          1342629,
+          1119153
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -118132,7 +118491,8 @@ window.BENCHMARK_DATA = {
           3072226.998497596,
           2706258.5321614584,
           2459543.8487723214,
-          3894832.2485677083
+          3894832.2485677083,
+          4144298.481026786
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -118334,7 +118694,8 @@ window.BENCHMARK_DATA = {
           5051646,
           5051646,
           5051808,
-          5051747
+          5051747,
+          5051944
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -119494,6 +119855,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Tue Dec 22 23:05:36 2026 \u002B0000",
         "message": "chore: Bump Meziantou.Analyzer from 3.0.357 to 3.0.360 (#1306)"
+      },
+      {
+        "sha": "b1c14317412eb7b8466dcd35b4aeab8bc923254b",
+        "author": "Beehtrix",
+        "date": "Fri Dec 25 05:28:06 2026 -0500",
+        "message": "fix: keep mocks closed over a multi-dimensional array loadable (#1307)"
       }
     ],
     "labels": [
@@ -119687,7 +120054,8 @@ window.BENCHMARK_DATA = {
       "2b277f1b",
       "42791f48",
       "e31566b2",
-      "bc0cdc07"
+      "bc0cdc07",
+      "b1c14317"
     ],
     "datasets": [
       {
@@ -119884,7 +120252,8 @@ window.BENCHMARK_DATA = {
           3520.6822381337483,
           2777.4148704528807,
           2091.800878397624,
-          2058.5395988464356
+          2058.5395988464356,
+          3550.9250127156574
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -119969,6 +120338,7 @@ window.BENCHMARK_DATA = {
           2288,
           2288,
           2288,
+          2296,
           2296,
           2296,
           2296,
@@ -120291,7 +120661,8 @@ window.BENCHMARK_DATA = {
           3136.168580191476,
           2390.612985066005,
           1947.2955913543701,
-          1914.3318394881028
+          1914.3318394881028,
+          3056.263168879918
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -120303,6 +120674,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2288,
           2288,
           2288,
           2288,
@@ -120698,7 +121070,8 @@ window.BENCHMARK_DATA = {
           3468.6285915374756,
           2687.8512573242188,
           2159.36350103525,
-          2137.5244214194163
+          2137.5244214194163,
+          3373.951186861311
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -120828,6 +121201,7 @@ window.BENCHMARK_DATA = {
           2912,
           2912,
           2912,
+          2640,
           2640,
           2640,
           2640,
@@ -121105,7 +121479,8 @@ window.BENCHMARK_DATA = {
           14843.460602896554,
           10055.488488769532,
           7730.300667317709,
-          7680.133694240025
+          7680.133694240025,
+          14393.652010091146
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -121304,6 +121679,7 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11384,
+          11048,
           11048,
           11048,
           11048,
@@ -121512,7 +121888,8 @@ window.BENCHMARK_DATA = {
           12852.324781145368,
           9171.101844787598,
           6824.594030761718,
-          6482.612029012044
+          6482.612029012044,
+          12569.428803507488
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -121714,7 +122091,8 @@ window.BENCHMARK_DATA = {
           14633,
           14632,
           14633,
-          15025
+          15025,
+          14633
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -121919,7 +122297,8 @@ window.BENCHMARK_DATA = {
           13425.016832478841,
           9640.30869954427,
           7185.335112058199,
-          6980.746184794108
+          6980.746184794108,
+          13372.066225324359
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -122120,6 +122499,7 @@ window.BENCHMARK_DATA = {
           14781,
           14620,
           14614,
+          14620,
           14620,
           14620
         ],
