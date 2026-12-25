@@ -21,16 +21,23 @@ internal static partial class SourceTemplates
 
 		foreach (MockAsExtensionPair pair in pairs)
 		{
-			AppendAsBridge(sb, pair.SourceName, pair.OtherName, pair.OtherFullName, pair.OtherXmlDocReference);
-			AppendAsBridge(sb, pair.OtherName, pair.SourceName, pair.SourceFullName, pair.SourceXmlDocReference);
+			AppendAsBridge(sb, pair.SourceName, pair.OtherName, pair.OtherFullName, pair.OtherXmlDocReference,
+				pair.OtherIsClosedOverMultiDimensionalArray);
+			AppendAsBridge(sb, pair.OtherName, pair.SourceName, pair.SourceFullName, pair.SourceXmlDocReference,
+				pair.SourceIsClosedOverMultiDimensionalArray);
 		}
 
 		return sb.ToString();
 	}
 
 	private static void AppendAsBridge(StringBuilder sb, string sourceName, string otherName, string otherFullName,
-		string otherReference)
+		string otherReference, bool otherIsClosedOverMultiDimensionalArray)
 	{
+		// CoreCLR on .NET 10 and later cannot load this constraint (see Class.IsClosedOverMultiDimensionalArray).
+		if (otherIsClosedOverMultiDimensionalArray)
+		{
+			sb.Append("#if !NET10_0_OR_GREATER").AppendLine();
+		}
 		sb.Append("internal static partial class MockExtensionsFor").Append(otherName).AppendLine();
 		sb.Append('{').AppendLine();
 		sb.Append("\textension(global::Mockolate.Mock.IMockFor").Append(sourceName).Append(" mock)").AppendLine();
@@ -51,6 +58,10 @@ internal static partial class SourceTemplates
 		sb.Append("\t\t}").AppendLine();
 		sb.Append("\t}").AppendLine();
 		sb.Append('}').AppendLine();
+		if (otherIsClosedOverMultiDimensionalArray)
+		{
+			sb.Append("#endif").AppendLine();
+		}
 		sb.AppendLine();
 	}
 }

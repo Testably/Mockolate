@@ -66,6 +66,9 @@ internal class Class : IEquatable<Class>
 		XmlDocReference = Helpers.ToXmlDocReference(type.OriginalDefinition.ToCref(), type.ToCref());
 
 		IsInterface = type.TypeKind == TypeKind.Interface;
+
+		// See IsClosedOverMultiDimensionalArray for the runtime limitation on .NET 10 and later.
+		IsClosedOverMultiDimensionalArray = isMockedType && IsInterface && ContainsMultiDimensionalArray(type);
 		HasRequiredMembers = ComputeHasRequiredMembers(type);
 
 		ImmutableArray<ISymbol> members = type.GetMembers();
@@ -336,6 +339,7 @@ internal class Class : IEquatable<Class>
 		DisplayString = original.DisplayString;
 		XmlDocReference = original.XmlDocReference;
 		IsInterface = original.IsInterface;
+		IsClosedOverMultiDimensionalArray = original.IsClosedOverMultiDimensionalArray;
 		Adapters = adapters;
 		HasRequiredMembers = original.HasRequiredMembers;
 		HasInaccessibleRequiredMember = original.HasInaccessibleRequiredMember;
@@ -458,6 +462,13 @@ internal class Class : IEquatable<Class>
 	public bool IsInterface { get; }
 
 	/// <summary>
+	///     Whether the type is an interface that is constructed with an array of rank 2 or more, directly or in a
+	///     type argument. Such a type cannot be the first constraint of a generic parameter on .NET 10 and later
+	///     (dotnet/runtime#137460, #137934).
+	/// </summary>
+	public bool IsClosedOverMultiDimensionalArray { get; }
+
+	/// <summary>
 	///     The adapters of the interfaces that the type is or implements.
 	/// </summary>
 	public EquatableArray<MockAdapterBinding> Adapters { get; }
@@ -531,6 +542,15 @@ internal class Class : IEquatable<Class>
 
 	public override int GetHashCode() => _surfaceHash;
 
+	private static bool ContainsMultiDimensionalArray(ITypeSymbol type)
+		=> type switch
+		{
+			IArrayTypeSymbol array => array.Rank > 1 || ContainsMultiDimensionalArray(array.ElementType),
+			INamedTypeSymbol named => named.TypeArguments.Any(ContainsMultiDimensionalArray) ||
+			                          (named.ContainingType is not null && ContainsMultiDimensionalArray(named.ContainingType)),
+			_ => false,
+		};
+
 	/// <summary>
 	///     Folds the member surface (methods, properties, events, recursive base/interface chain,
 	///     reserved names, kind, required-member flag) into a single content-derived integer.
@@ -551,6 +571,7 @@ internal class Class : IEquatable<Class>
 		hash = unchecked((hash * 17) + MemberNames.GetHashCode());
 		hash = unchecked((hash * 17) + AccessibleMemberNames.GetHashCode());
 		hash = unchecked((hash * 17) + (IsInterface ? 1 : 0));
+		hash = unchecked((hash * 17) + (IsClosedOverMultiDimensionalArray ? 1 : 0));
 		hash = unchecked((hash * 17) + Adapters.GetHashCode());
 		hash = unchecked((hash * 17) + (HasRequiredMembers ? 1 : 0));
 		hash = unchecked((hash * 17) + (HasInaccessibleRequiredMember ? 1 : 0));

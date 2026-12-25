@@ -1199,14 +1199,18 @@ internal readonly record struct MockAsExtensionPair(
 	string SourceName,
 	string SourceFullName,
 	string SourceXmlDocReference,
+	bool SourceIsClosedOverMultiDimensionalArray,
 	string OtherName,
 	string OtherFullName,
-	string OtherXmlDocReference)
+	string OtherXmlDocReference,
+	bool OtherIsClosedOverMultiDimensionalArray)
 {
 	public static MockAsExtensionPair Create(string nameA, Class a, string nameB, Class b)
 		=> string.CompareOrdinal(nameA, nameB) <= 0
-			? new MockAsExtensionPair(nameA, a.ClassFullName, a.XmlDocReference, nameB, b.ClassFullName, b.XmlDocReference)
-			: new MockAsExtensionPair(nameB, b.ClassFullName, b.XmlDocReference, nameA, a.ClassFullName, a.XmlDocReference);
+			? new MockAsExtensionPair(nameA, a.ClassFullName, a.XmlDocReference, a.IsClosedOverMultiDimensionalArray,
+				nameB, b.ClassFullName, b.XmlDocReference, b.IsClosedOverMultiDimensionalArray)
+			: new MockAsExtensionPair(nameB, b.ClassFullName, b.XmlDocReference, b.IsClosedOverMultiDimensionalArray,
+				nameA, a.ClassFullName, a.XmlDocReference, a.IsClosedOverMultiDimensionalArray);
 }
 
 internal sealed class RefStructAggregate : IEquatable<RefStructAggregate>

@@ -1346,12 +1346,18 @@ internal static partial class SourceTemplates
 
 		#region MockBehavior extensions
 
+		// CoreCLR on .NET 10 and later cannot load this constraint (see Class.IsClosedOverMultiDimensionalArray).
 		sb.Append("\t/// <inheritdoc cref=\"MockExtensionsFor").Append(name).Append("\" />").AppendLine();
 		sb.Append("\textension(global::Mockolate.MockBehavior behavior)").AppendLine();
 		sb.Append("\t{").AppendLine();
 
 		#region Initialize
-		
+
+		if (@class.IsClosedOverMultiDimensionalArray)
+		{
+			sb.Append("#if !NET10_0_OR_GREATER").AppendLine();
+		}
+
 		sb.AppendXmlSummary($"Initializes mocks of {classReference} with the given <paramref name=\"setup\" />.");
 		sb.AppendXmlRemarks([
 			$"The <paramref name=\"setup\" /> applies to the mocks whose setup surface it takes, i.e. to mocks of {classReference} that are created with the returned behavior, also when a mock is extended with <c>Implementing</c>. It does not apply to mocks of types derived from {classReference}, even when <typeparamref name=\"T\" /> names such a type: the type of the <paramref name=\"setup\" /> callback decides which mocks it applies to.",
@@ -1373,6 +1379,11 @@ internal static partial class SourceTemplates
 		sb.AppendLine();
 		sb.Append("\t\t\treturn behaviorAccess.Set(setup);").AppendLine();
 		sb.Append("\t\t}").AppendLine();
+
+		if (@class.IsClosedOverMultiDimensionalArray)
+		{
+			sb.Append("#endif").AppendLine();
+		}
 
 		#endregion Initialize
 
