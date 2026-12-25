@@ -197,8 +197,6 @@ internal static partial class SourceTemplates
 		internal Dictionary<Event, int> EventSubscribeIds { get; } = new();
 		internal Dictionary<Event, int> EventUnsubscribeIds { get; } = new();
 
-		internal int Count => _declarations.Count;
-
 		internal string GetMethodIdentifier(Method method)
 			=> _declarations[MethodIds[_aliases.Resolve(method)]];
 
