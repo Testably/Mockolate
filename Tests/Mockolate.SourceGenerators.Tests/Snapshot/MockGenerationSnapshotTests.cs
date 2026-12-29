@@ -514,6 +514,21 @@ public sealed partial class MockGenerationSnapshotTests
             [],
             UnionMode: true),
         new(
+            "SiblingMembersWithSameSignature_CanBeCreated",
+            ["ISiblingMembersWithSameSignature.cs",],
+            """
+            ISiblingMembersWithSameSignature sut = ISiblingMembersWithSameSignature.CreateMock();
+            """,
+            []),
+        new(
+            "SiblingMembersWithSameSignature_CanBeCreated_Unions",
+            ["ISiblingMembersWithSameSignature.cs",],
+            """
+            ISiblingMembersWithSameSignature sut = ISiblingMembersWithSameSignature.CreateMock();
+            """,
+            [],
+            UnionMode: true),
+        new(
             "MembersDifferingInRefKind_CanBeCreated",
             ["IMembersDifferingInRefKind.cs",],
             """
