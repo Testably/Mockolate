@@ -439,6 +439,8 @@ The same applies when the mocked interface inherits a member with the same signa
 
 Indexers with the same parameters and the same type are separate members as well, but a setup of one interface also answers accesses through the other interface when that one has no matching setup of its own.
 
+On a mock of several types, call `As<T>()` with the interface that hides the member first, or use the `Mock` property of the hidden interface: `mock.Mock.As<IChocolateShelf>().As<IChocolateShelfBase>()` or `((IChocolateShelfBase)mock).Mock`.
+
 When one interface or class declares such overloads that differ only in passing a parameter by value or with `in` or `ref readonly`, there is no other interface to reach one of them through, so the overloads share one setup and verification: a setup applies to the calls of both overloads, and a verification counts the calls of both. The mock offers the setup and verification of the overload that the type declares first. When the overloads return different types, a setup applies only to the overload declared first. Of such overloads in a class and its base class, a class mock only overrides the one of the derived class, as it does for overloads that differ in `ref`, `in` and `out`.
 
 </details>

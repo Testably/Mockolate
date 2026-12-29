@@ -19,7 +19,10 @@ internal sealed class MockClass : Class, IEquatable<MockClass>
 		IdentityKey = string.Join("|", types.Select(type =>
 			type.ToDisplayString(IdentityFormat) + "@" + string.Join(",", GetAssemblyNames(type))));
 		AdditionalImplementations = new EquatableArray<Class>(
-			types.Skip(1).Select(x => new Class(x, sourceAssembly)).ToArray());
+			types.Skip(1).Select(x => new Class(x, sourceAssembly)
+			{
+				HiddenBaseInterfaces = CreateHiddenBaseInterfaces(x, sourceAssembly),
+			}).ToArray());
 		HasMemberRequiredByCombination = InterfaceImplementations.FindMemberRequiredByCombination(types,
 			member => Helpers.HasNonPublicPart(member) || Helpers.HasPointerInSignature(member)) is not null;
 
@@ -34,10 +37,7 @@ internal sealed class MockClass : Class, IEquatable<MockClass>
 		_propertyImplementations = BuildLookup(ImplementedProperties, Property.EqualityComparer);
 		_eventImplementations = BuildLookup(ImplementedEvents, Event.EqualityComparer);
 
-		HiddenBaseInterfaces = IsInterface
-			? new EquatableArray<Class>(GetHiddenBaseInterfaces(types[0])
-				.Select(x => new Class(x, sourceAssembly)).ToArray())
-			: new EquatableArray<Class>([]);
+		HiddenBaseInterfaces = CreateHiddenBaseInterfaces(types[0], sourceAssembly);
 
 		if (!IsInterface && types[0] is INamedTypeSymbol namedTypeSymbol)
 		{
@@ -154,18 +154,10 @@ internal sealed class MockClass : Class, IEquatable<MockClass>
 		=> ImplementedMethods.Count > 0 || ImplementedProperties.Count > 0 || ImplementedEvents.Count > 0;
 
 	/// <summary>
-	///     Base interfaces whose members are hidden (via <see langword="new" />) by the mocked
-	///     interface. Their setup/verify surfaces are generated and implemented so the hidden slots are
-	///     reachable through <c>.Mock.As&lt;TBase&gt;()</c>. Distinct from
-	///     <see cref="AdditionalImplementations" /> (the user's explicit <c>Implementing&lt;T&gt;()</c>).
-	/// </summary>
-	public EquatableArray<Class> HiddenBaseInterfaces { get; }
-
-	/// <summary>
 	///     MockClass equality is keyed on <see cref="Class.ClassFullName" /> plus a content-derived
 	///     hash that folds the base surface together with the mock-only fields
 	///     (<see cref="AdditionalImplementations" />, <see cref="ImplementedMethods" /> and its property and
-	///     event counterparts, <see cref="HiddenBaseInterfaces" />, <see cref="Constructors" />,
+	///     event counterparts, <see cref="Class.HiddenBaseInterfaces" />, <see cref="Constructors" />,
 	///     <see cref="Delegate" />). Two mocks of the same root with different additional interfaces,
 	///     different constructor surfaces, or different delegate signatures must hash apart so Roslyn's
 	///     incremental cache invalidates when any of those change.
@@ -322,8 +314,7 @@ internal sealed class MockClass : Class, IEquatable<MockClass>
 	/// <inheritdoc />
 	internal override bool HasAdapterOf(MockAdapterFeatures features)
 		=> base.HasAdapterOf(features) ||
-		   AdditionalImplementations.Any(implementation => implementation.HasAdapterOf(features)) ||
-		   HiddenBaseInterfaces.Any(hiddenBaseInterface => hiddenBaseInterface.HasAdapterOf(features));
+		   AdditionalImplementations.Any(implementation => implementation.HasAdapterOf(features));
 
 	/// <inheritdoc />
 	private protected override Class CopyWithoutAdapters(MockAdapterFeatures features)
@@ -331,7 +322,7 @@ internal sealed class MockClass : Class, IEquatable<MockClass>
 
 	/// <summary>
 	///     Copies the <paramref name="original" /> without the adapters of the <paramref name="features" />, also in its
-	///     <see cref="AdditionalImplementations" /> and <see cref="HiddenBaseInterfaces" />.
+	///     <see cref="AdditionalImplementations" />.
 	/// </summary>
 	private MockClass(MockClass original, MockAdapterFeatures features)
 		: base(original, features)
@@ -354,8 +345,6 @@ internal sealed class MockClass : Class, IEquatable<MockClass>
 		_eventImplementations = original._eventImplementations;
 		AdditionalImplementations = new EquatableArray<Class>(original.AdditionalImplementations
 			.Select(implementation => implementation.WithoutAdapters(features)).ToArray());
-		HiddenBaseInterfaces = new EquatableArray<Class>(original.HiddenBaseInterfaces
-			.Select(hiddenBaseInterface => hiddenBaseInterface.WithoutAdapters(features)).ToArray());
 		_mockSurfaceHash = ComputeMockSurfaceHash();
 	}
 
@@ -367,7 +356,8 @@ internal sealed class MockClass : Class, IEquatable<MockClass>
 			yield return additionalImplementation;
 		}
 
-		foreach (Class hiddenBaseInterface in HiddenBaseInterfaces)
+		foreach (Class hiddenBaseInterface in HiddenBaseInterfaces
+			         .Concat(AdditionalImplementations.SelectMany(implementation => implementation.HiddenBaseInterfaces)))
 		{
 			yield return hiddenBaseInterface;
 		}
@@ -381,6 +371,11 @@ internal sealed class MockClass : Class, IEquatable<MockClass>
 		hash = unchecked((hash * 17) + ImplementedProperties.GetHashCode());
 		hash = unchecked((hash * 17) + ImplementedEvents.GetHashCode());
 		hash = unchecked((hash * 17) + HiddenBaseInterfaces.GetHashCode());
+		foreach (Class additionalImplementation in AdditionalImplementations)
+		{
+			hash = unchecked((hash * 17) + additionalImplementation.HiddenBaseInterfaces.GetHashCode());
+		}
+
 		hash = unchecked((hash * 17) + (HasMemberRequiredByCombination ? 1 : 0));
 		if (Constructors is { } constructors)
 		{
@@ -397,6 +392,14 @@ internal sealed class MockClass : Class, IEquatable<MockClass>
 
 		return hash;
 	}
+
+	// A hidden interface that cannot be mocked on its own gets no setup surface, which must not prevent the mock of the
+	// interface that hides it.
+	private static EquatableArray<Class> CreateHiddenBaseInterfaces(ITypeSymbol type, IAssemblySymbol sourceAssembly)
+		=> new(type.TypeKind == TypeKind.Interface
+			? GetHiddenBaseInterfaces(type).Select(x => new Class(x, sourceAssembly))
+				.Where(x => !x.HasInaccessibleRequiredMember).ToArray()
+			: []);
 
 	/// <summary>
 	///     Base interfaces of <paramref name="type" /> that declare a member which a more-derived
