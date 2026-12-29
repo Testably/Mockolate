@@ -2628,6 +2628,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
         "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
+      },
+      {
+        "sha": "dea7d16d9919edbc1c993272a7786f6ae3a377a3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 16:17:26 2026 \u002B0100",
+        "message": "fix: reach hidden interfaces of a mock that implements several types (#1309)"
       }
     ],
     "labels": [
@@ -3068,7 +3074,8 @@ window.BENCHMARK_DATA = {
       "bc0cdc07",
       "b1c14317",
       "eaae7966",
-      "6a899622"
+      "6a899622",
+      "dea7d16d"
     ],
     "datasets": [
       {
@@ -3512,7 +3519,8 @@ window.BENCHMARK_DATA = {
           221.89419761725836,
           167.12507336934408,
           167.30442489110507,
-          193.44175793329876
+          193.44175793329876,
+          247.20044460296631
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3841,6 +3849,7 @@ window.BENCHMARK_DATA = {
           800,
           800,
           800,
+          808,
           808,
           808,
           808,
@@ -4413,7 +4422,8 @@ window.BENCHMARK_DATA = {
           63024.819240025114,
           28834.58672688802,
           28615.67596028646,
-          17296.864628092448
+          17296.864628092448,
+          22656.18995768229
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4862,6 +4872,7 @@ window.BENCHMARK_DATA = {
           9056,
           9056,
           9056,
+          9046,
           9046
         ],
         "borderColor": "#A052B0",
@@ -5314,7 +5325,8 @@ window.BENCHMARK_DATA = {
           4645.386097208659,
           3487.4502988179524,
           3369.8505926865796,
-          3357.93393351237
+          3357.93393351237,
+          4317.426169259207
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5475,6 +5487,7 @@ window.BENCHMARK_DATA = {
           7896,
           7896,
           7896,
+          7864,
           7864,
           7864,
           7864,
@@ -6215,7 +6228,8 @@ window.BENCHMARK_DATA = {
           4817.6251220703125,
           3394.862591334752,
           3238.305510657174,
-          3117.2733711242677
+          3117.2733711242677,
+          3856.679847172328
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -6664,6 +6678,7 @@ window.BENCHMARK_DATA = {
           6930,
           6930,
           6930,
+          6924,
           6924
         ],
         "borderColor": "#4A6FA5",
@@ -7116,7 +7131,8 @@ window.BENCHMARK_DATA = {
           193.2963374654452,
           160.45972917761122,
           159.0474646942956,
-          189.04569374720256
+          189.04569374720256,
+          246.0384418780987
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -7282,6 +7298,7 @@ window.BENCHMARK_DATA = {
           736,
           736,
           736,
+          616,
           616,
           616,
           616,
@@ -8017,7 +8034,8 @@ window.BENCHMARK_DATA = {
           248.94094095230102,
           204.54144105911254,
           196.99168411890665,
-          261.5185878276825
+          261.5185878276825,
+          333.37541977564496
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -8391,6 +8409,7 @@ window.BENCHMARK_DATA = {
           1352,
           1352,
           1352,
+          1064,
           1064,
           1064,
           1064,
@@ -11108,6 +11127,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
         "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
+      },
+      {
+        "sha": "dea7d16d9919edbc1c993272a7786f6ae3a377a3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 16:17:26 2026 \u002B0100",
+        "message": "fix: reach hidden interfaces of a mock that implements several types (#1309)"
       }
     ],
     "labels": [
@@ -11548,7 +11573,8 @@ window.BENCHMARK_DATA = {
       "bc0cdc07",
       "b1c14317",
       "eaae7966",
-      "6a899622"
+      "6a899622",
+      "dea7d16d"
     ],
     "datasets": [
       {
@@ -11992,7 +12018,8 @@ window.BENCHMARK_DATA = {
           120.15862507479531,
           195.50228608571567,
           131.1493370850881,
-          194.54829512323653
+          194.54829512323653,
+          128.7287422657013
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -12321,6 +12348,7 @@ window.BENCHMARK_DATA = {
           712,
           712,
           712,
+          720,
           720,
           720,
           720,
@@ -12893,7 +12921,8 @@ window.BENCHMARK_DATA = {
           10676.880624624398,
           13243.778367262621,
           11021.588099161783,
-          12784.986107459436
+          12784.986107459436,
+          10980.159619140624
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -13333,6 +13362,7 @@ window.BENCHMARK_DATA = {
           12761,
           12761,
           12760,
+          12761,
           12761,
           12761,
           12761,
@@ -13794,7 +13824,8 @@ window.BENCHMARK_DATA = {
           4169.926148732503,
           5392.446173095703,
           4435.455415344239,
-          5268.024587358747
+          5268.024587358747,
+          4527.429039001465
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -13955,6 +13986,7 @@ window.BENCHMARK_DATA = {
           9264,
           9264,
           9264,
+          9192,
           9192,
           9192,
           9192,
@@ -14695,7 +14727,8 @@ window.BENCHMARK_DATA = {
           194846.08381535456,
           158004.14391276042,
           196423.9467610677,
-          155034.25491536458
+          155034.25491536458,
+          196283.82794596354
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -15144,7 +15177,8 @@ window.BENCHMARK_DATA = {
           15619,
           15692,
           15618,
-          15579
+          15579,
+          15618
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -15596,7 +15630,8 @@ window.BENCHMARK_DATA = {
           148.71282747813635,
           215.77646615107855,
           154.8394877570016,
-          217.23158664703368
+          217.23158664703368,
+          155.27798797534064
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -15737,6 +15772,7 @@ window.BENCHMARK_DATA = {
           7352,
           7352,
           7352,
+          512,
           512,
           512,
           512,
@@ -16497,7 +16533,8 @@ window.BENCHMARK_DATA = {
           122.32480934688023,
           240.62783597310383,
           133.9842370669047,
-          235.91458940505981
+          235.91458940505981,
+          131.68256123860678
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -16631,6 +16668,7 @@ window.BENCHMARK_DATA = {
           1376,
           1376,
           1376,
+          1392,
           1392,
           1392,
           1392,
@@ -19588,6 +19626,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
         "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
+      },
+      {
+        "sha": "dea7d16d9919edbc1c993272a7786f6ae3a377a3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 16:17:26 2026 \u002B0100",
+        "message": "fix: reach hidden interfaces of a mock that implements several types (#1309)"
       }
     ],
     "labels": [
@@ -20028,7 +20072,8 @@ window.BENCHMARK_DATA = {
       "bc0cdc07",
       "b1c14317",
       "eaae7966",
-      "6a899622"
+      "6a899622",
+      "dea7d16d"
     ],
     "datasets": [
       {
@@ -20472,7 +20517,8 @@ window.BENCHMARK_DATA = {
           485.6335401535034,
           598.7663881937663,
           457.24725182851154,
-          458.1439675262996
+          458.1439675262996,
+          350.91112693150836
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -20801,6 +20847,7 @@ window.BENCHMARK_DATA = {
           1824,
           1824,
           1840,
+          1848,
           1848,
           1848,
           1848,
@@ -21373,7 +21420,8 @@ window.BENCHMARK_DATA = {
           595457.0990397135,
           333949.01458333334,
           588920.1798967634,
-          543710.5237165178
+          543710.5237165178,
+          238661.619140625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -21822,7 +21870,8 @@ window.BENCHMARK_DATA = {
           38491,
           38464,
           38491,
-          38491
+          38491,
+          38487
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -22274,7 +22323,8 @@ window.BENCHMARK_DATA = {
           212447.77990722656,
           82770.84117780413,
           209648.5033528646,
-          135665.04580078126
+          135665.04580078126,
+          47514.68219698392
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -22723,7 +22773,8 @@ window.BENCHMARK_DATA = {
           28100,
           28086,
           28100,
-          28156
+          28156,
+          28162
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -23175,7 +23226,8 @@ window.BENCHMARK_DATA = {
           242873.26956612724,
           94569.21320800782,
           243257.03502478966,
-          167789.48458658854
+          167789.48458658854,
+          61621.51278250558
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -23624,7 +23676,8 @@ window.BENCHMARK_DATA = {
           30259,
           30247,
           30273,
-          30273
+          30273,
+          30272
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -24076,7 +24129,8 @@ window.BENCHMARK_DATA = {
           314.89421264941876,
           412.49875659942626,
           331.6836058298747,
-          345.63335304260255
+          345.63335304260255,
+          251.88862737019858
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -24525,6 +24579,7 @@ window.BENCHMARK_DATA = {
           1216,
           1216,
           1216,
+          1216,
           1216
         ],
         "borderColor": "#E84393",
@@ -24773,7 +24828,8 @@ window.BENCHMARK_DATA = {
           519.3312082290649,
           633.2601691654751,
           519.2348394393921,
-          505.5192188262939
+          505.5192188262939,
+          383.2544642516545
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -24943,6 +24999,7 @@ window.BENCHMARK_DATA = {
           2208,
           2208,
           2208,
+          1744,
           1744,
           1744,
           1744,
@@ -27660,6 +27717,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
         "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
+      },
+      {
+        "sha": "dea7d16d9919edbc1c993272a7786f6ae3a377a3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 16:17:26 2026 \u002B0100",
+        "message": "fix: reach hidden interfaces of a mock that implements several types (#1309)"
       }
     ],
     "labels": [
@@ -28100,7 +28163,8 @@ window.BENCHMARK_DATA = {
       "bc0cdc07",
       "b1c14317",
       "eaae7966",
-      "6a899622"
+      "6a899622",
+      "dea7d16d"
     ],
     "datasets": [
       {
@@ -28544,7 +28608,8 @@ window.BENCHMARK_DATA = {
           1238.9207459963286,
           1612.4060292561849,
           1202.3364568074544,
-          1166.9897042592368
+          1166.9897042592368,
+          1034.0886316299438
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -28873,6 +28938,7 @@ window.BENCHMARK_DATA = {
           2760,
           2760,
           2776,
+          2784,
           2784,
           2784,
           2784,
@@ -29445,7 +29511,8 @@ window.BENCHMARK_DATA = {
           607156.5442243303,
           370056.41768973216,
           596147.3749248798,
-          515920.22900390625
+          515920.22900390625,
+          241217.19333496093
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -29894,7 +29961,8 @@ window.BENCHMARK_DATA = {
           48063,
           48155,
           48063,
-          48063
+          48063,
+          47083
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -30346,7 +30414,8 @@ window.BENCHMARK_DATA = {
           232440.4458170573,
           108180.28457845052,
           230367.4712402344,
-          151189.4448079427
+          151189.4448079427,
+          57988.79825032552
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -30795,7 +30864,8 @@ window.BENCHMARK_DATA = {
           41215,
           41209,
           41215,
-          41271
+          41271,
+          41269
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -31247,7 +31317,8 @@ window.BENCHMARK_DATA = {
           275026.1057128906,
           116808.25734165737,
           263434.7784705529,
-          182032.1594563802
+          182032.1594563802,
+          73245.02312011718
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -31696,7 +31767,8 @@ window.BENCHMARK_DATA = {
           49926,
           49922,
           49926,
-          49930
+          49930,
+          49924
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -32148,7 +32220,8 @@ window.BENCHMARK_DATA = {
           779.8672337849935,
           934.9368204116821,
           809.8030204137166,
-          750.9165255001614
+          750.9165255001614,
+          588.4369228226798
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -32597,6 +32670,7 @@ window.BENCHMARK_DATA = {
           2296,
           2296,
           2296,
+          2296,
           2296
         ],
         "borderColor": "#E84393",
@@ -32845,7 +32919,8 @@ window.BENCHMARK_DATA = {
           2366.7162442525228,
           2635.752679552351,
           2375.9609232584635,
-          2006.1907302856446
+          2006.1907302856446,
+          1715.4217992510114
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -33015,6 +33090,7 @@ window.BENCHMARK_DATA = {
           5248,
           5248,
           5248,
+          4808,
           4808,
           4808,
           4808,
@@ -35732,6 +35808,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
         "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
+      },
+      {
+        "sha": "dea7d16d9919edbc1c993272a7786f6ae3a377a3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 16:17:26 2026 \u002B0100",
+        "message": "fix: reach hidden interfaces of a mock that implements several types (#1309)"
       }
     ],
     "labels": [
@@ -36172,7 +36254,8 @@ window.BENCHMARK_DATA = {
       "bc0cdc07",
       "b1c14317",
       "eaae7966",
-      "6a899622"
+      "6a899622",
+      "dea7d16d"
     ],
     "datasets": [
       {
@@ -36616,7 +36699,8 @@ window.BENCHMARK_DATA = {
           142.17755591869354,
           143.06237155596415,
           149.8178231875102,
-          140.2069208463033
+          140.2069208463033,
+          151.55241583188374
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -36945,6 +37029,7 @@ window.BENCHMARK_DATA = {
           592,
           592,
           592,
+          600,
           600,
           600,
           600,
@@ -37517,7 +37602,8 @@ window.BENCHMARK_DATA = {
           4645.691493107723,
           4667.435817173549,
           4665.0421306903545,
-          4589.907325199672
+          4589.907325199672,
+          4971.613342285156
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -37878,6 +37964,7 @@ window.BENCHMARK_DATA = {
           6552,
           6552,
           6840,
+          6552,
           6552,
           6552,
           6552,
@@ -38418,7 +38505,8 @@ window.BENCHMARK_DATA = {
           5890.523366655622,
           5950.135284423828,
           5957.300059000651,
-          5762.652657728929
+          5762.652657728929,
+          6086.720967102051
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -38708,6 +38796,7 @@ window.BENCHMARK_DATA = {
           9320,
           9320,
           9320,
+          9816,
           9816,
           9816,
           9816,
@@ -39319,7 +39408,8 @@ window.BENCHMARK_DATA = {
           4431.695424397786,
           4543.382656860352,
           4681.213038853237,
-          4437.966984558106
+          4437.966984558106,
+          4939.302321370443
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -39764,6 +39854,7 @@ window.BENCHMARK_DATA = {
           7517,
           7517,
           7509,
+          7517,
           7517,
           7517,
           7517,
@@ -40220,7 +40311,8 @@ window.BENCHMARK_DATA = {
           185.62773178304946,
           189.08646033604938,
           188.61354307027963,
-          178.90250891905563
+          178.90250891905563,
+          195.69695941039495
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -40510,6 +40602,7 @@ window.BENCHMARK_DATA = {
           728,
           728,
           728,
+          808,
           808,
           808,
           808,
@@ -41121,7 +41214,8 @@ window.BENCHMARK_DATA = {
           285.32629709243776,
           256.6792654355367,
           268.9782203674316,
-          243.43078752926417
+          243.43078752926417,
+          288.4127511024475
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -41495,6 +41589,7 @@ window.BENCHMARK_DATA = {
           1424,
           1424,
           1424,
+          1088,
           1088,
           1088,
           1088,
@@ -44212,6 +44307,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
         "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
+      },
+      {
+        "sha": "dea7d16d9919edbc1c993272a7786f6ae3a377a3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 16:17:26 2026 \u002B0100",
+        "message": "fix: reach hidden interfaces of a mock that implements several types (#1309)"
       }
     ],
     "labels": [
@@ -44652,7 +44753,8 @@ window.BENCHMARK_DATA = {
       "bc0cdc07",
       "b1c14317",
       "eaae7966",
-      "6a899622"
+      "6a899622",
+      "dea7d16d"
     ],
     "datasets": [
       {
@@ -45096,7 +45198,8 @@ window.BENCHMARK_DATA = {
           362.60251207351683,
           373.9786928494771,
           371.71797205607095,
-          354.7217106478555
+          354.7217106478555,
+          404.1148946762085
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -45425,6 +45528,7 @@ window.BENCHMARK_DATA = {
           1096,
           1096,
           1096,
+          1104,
           1104,
           1104,
           1104,
@@ -45997,7 +46101,8 @@ window.BENCHMARK_DATA = {
           6479.6641911824545,
           6455.33771870931,
           6542.514638264974,
-          6487.237609863281
+          6487.237609863281,
+          7059.913738250732
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -46358,6 +46463,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10824,
+          10536,
           10536,
           10536,
           10536,
@@ -46898,7 +47004,8 @@ window.BENCHMARK_DATA = {
           8859.597677612304,
           8596.861349487304,
           8734.764380821814,
-          8557.521345011393
+          8557.521345011393,
+          9036.781443669246
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -47343,6 +47450,7 @@ window.BENCHMARK_DATA = {
           12840,
           12840,
           12840,
+          12841,
           12841,
           12841,
           12841,
@@ -47799,7 +47907,8 @@ window.BENCHMARK_DATA = {
           7901.59752705892,
           8020.628299967448,
           8293.092119489398,
-          8121.867545572916
+          8121.867545572916,
+          8968.54786376953
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -48244,6 +48353,7 @@ window.BENCHMARK_DATA = {
           15754,
           15754,
           15748,
+          15754,
           15754,
           15754,
           15754,
@@ -48700,7 +48810,8 @@ window.BENCHMARK_DATA = {
           378.13084115982053,
           376.4480350176493,
           381.45908177693684,
-          363.24387146631875
+          363.24387146631875,
+          410.5995762007577
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -48990,6 +49101,7 @@ window.BENCHMARK_DATA = {
           1088,
           1088,
           1088,
+          1168,
           1168,
           1168,
           1168,
@@ -49601,7 +49713,8 @@ window.BENCHMARK_DATA = {
           1233.3988410949707,
           1142.5591588338216,
           1217.5358945406401,
-          1117.3837831937349
+          1117.3837831937349,
+          1299.1370567321778
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -49975,6 +50088,7 @@ window.BENCHMARK_DATA = {
           3288,
           3288,
           3288,
+          2952,
           2952,
           2952,
           2952,
@@ -52692,6 +52806,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
         "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
+      },
+      {
+        "sha": "dea7d16d9919edbc1c993272a7786f6ae3a377a3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 16:17:26 2026 \u002B0100",
+        "message": "fix: reach hidden interfaces of a mock that implements several types (#1309)"
       }
     ],
     "labels": [
@@ -53132,7 +53252,8 @@ window.BENCHMARK_DATA = {
       "bc0cdc07",
       "b1c14317",
       "eaae7966",
-      "6a899622"
+      "6a899622",
+      "dea7d16d"
     ],
     "datasets": [
       {
@@ -53576,7 +53697,8 @@ window.BENCHMARK_DATA = {
           198.53780947412764,
           350.5750623430525,
           326.0006678899129,
-          233.95165796279906
+          233.95165796279906,
+          355.0246624946594
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -54000,6 +54122,7 @@ window.BENCHMARK_DATA = {
           928,
           928,
           976,
+          928,
           928,
           928,
           928,
@@ -54477,7 +54600,8 @@ window.BENCHMARK_DATA = {
           7390.241906302316,
           9169.011396135602,
           9766.728202311198,
-          6820.844710286458
+          6820.844710286458,
+          9356.143005371094
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -54926,7 +55050,8 @@ window.BENCHMARK_DATA = {
           10568,
           10569,
           10569,
-          10568
+          10568,
+          10681
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -55378,7 +55503,8 @@ window.BENCHMARK_DATA = {
           5374.703108723958,
           6883.110757010324,
           7021.9997105916345,
-          4760.339861733572
+          4760.339861733572,
+          6990.365847451346
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -55752,6 +55878,7 @@ window.BENCHMARK_DATA = {
           11664,
           11664,
           11664,
+          11688,
           11688,
           11688,
           11688,
@@ -56279,7 +56406,8 @@ window.BENCHMARK_DATA = {
           5189.222952622634,
           6320.438269042968,
           6832.465629577637,
-          4402.93329671224
+          4402.93329671224,
+          6355.720691426595
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -56728,6 +56856,7 @@ window.BENCHMARK_DATA = {
           11276,
           11191,
           11196,
+          11191,
           11191
         ],
         "borderColor": "#4A6FA5",
@@ -57180,7 +57309,8 @@ window.BENCHMARK_DATA = {
           135.96461513837178,
           223.1100869178772,
           192.5098090342113,
-          151.1399941103799
+          151.1399941103799,
+          230.09648248127527
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -57346,6 +57476,7 @@ window.BENCHMARK_DATA = {
           616,
           616,
           616,
+          672,
           672,
           672,
           672,
@@ -58081,7 +58212,8 @@ window.BENCHMARK_DATA = {
           205.92136136690775,
           344.0420691172282,
           283.12530113855996,
-          229.75363558133444
+          229.75363558133444,
+          350.7746662752969
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -58455,6 +58587,7 @@ window.BENCHMARK_DATA = {
           1464,
           1464,
           1464,
+          1096,
           1096,
           1096,
           1096,
@@ -61172,6 +61305,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
         "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
+      },
+      {
+        "sha": "dea7d16d9919edbc1c993272a7786f6ae3a377a3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 16:17:26 2026 \u002B0100",
+        "message": "fix: reach hidden interfaces of a mock that implements several types (#1309)"
       }
     ],
     "labels": [
@@ -61612,7 +61751,8 @@ window.BENCHMARK_DATA = {
       "bc0cdc07",
       "b1c14317",
       "eaae7966",
-      "6a899622"
+      "6a899622",
+      "dea7d16d"
     ],
     "datasets": [
       {
@@ -62056,7 +62196,8 @@ window.BENCHMARK_DATA = {
           510.5083264033,
           805.3331062610333,
           741.74601243337,
-          568.1320970535278
+          568.1320970535278,
+          822.9462146759033
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -62480,6 +62621,7 @@ window.BENCHMARK_DATA = {
           1792,
           1792,
           1840,
+          1792,
           1792,
           1792,
           1792,
@@ -62957,7 +63099,8 @@ window.BENCHMARK_DATA = {
           12185.79248453776,
           15294.930025373187,
           16141.92778523763,
-          11689.830224609375
+          11689.830224609375,
+          15442.741877964565
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -63406,7 +63549,8 @@ window.BENCHMARK_DATA = {
           18505,
           18504,
           18505,
-          18504
+          18504,
+          18616
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -63858,7 +64002,8 @@ window.BENCHMARK_DATA = {
           12451.401317051479,
           16148.007798258464,
           17118.65346116286,
-          10954.265400187174
+          10954.265400187174,
+          16142.460626220703
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -64307,6 +64452,7 @@ window.BENCHMARK_DATA = {
           21553,
           21552,
           21553,
+          21552,
           21552
         ],
         "borderColor": "#5E2750",
@@ -64759,7 +64905,8 @@ window.BENCHMARK_DATA = {
           12570.141755324144,
           16583.589320591516,
           17168.128369140624,
-          11440.07706451416
+          11440.07706451416,
+          16761.957767740885
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -65208,7 +65355,8 @@ window.BENCHMARK_DATA = {
           30866,
           30785,
           30785,
-          30780
+          30780,
+          30785
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -65660,7 +65808,8 @@ window.BENCHMARK_DATA = {
           251.48872276941935,
           463.2005105018616,
           359.1310906043419,
-          325.1832333246867
+          325.1832333246867,
+          470.830095799764
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -65826,6 +65975,7 @@ window.BENCHMARK_DATA = {
           904,
           904,
           904,
+          960,
           960,
           960,
           960,
@@ -66561,7 +66711,8 @@ window.BENCHMARK_DATA = {
           998.8618200937907,
           1571.1769037246704,
           1397.5947480519612,
-          1225.7216723124186
+          1225.7216723124186,
+          1582.9329752240862
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -66935,6 +67086,7 @@ window.BENCHMARK_DATA = {
           3600,
           3600,
           3600,
+          3280,
           3280,
           3280,
           3280,
@@ -69652,6 +69804,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
         "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
+      },
+      {
+        "sha": "dea7d16d9919edbc1c993272a7786f6ae3a377a3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 16:17:26 2026 \u002B0100",
+        "message": "fix: reach hidden interfaces of a mock that implements several types (#1309)"
       }
     ],
     "labels": [
@@ -70092,7 +70250,8 @@ window.BENCHMARK_DATA = {
       "bc0cdc07",
       "b1c14317",
       "eaae7966",
-      "6a899622"
+      "6a899622",
+      "dea7d16d"
     ],
     "datasets": [
       {
@@ -70536,7 +70695,8 @@ window.BENCHMARK_DATA = {
           17.113098659118016,
           17.60710807442665,
           20.68332246740659,
-          20.70207450858184
+          20.70207450858184,
+          16.674742716550828
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -70766,6 +70926,7 @@ window.BENCHMARK_DATA = {
           160,
           160,
           160,
+          136,
           136,
           136,
           136,
@@ -71437,7 +71598,8 @@ window.BENCHMARK_DATA = {
           93.78232738176982,
           96.38044255574545,
           107.79988765716553,
-          105.8095377939088
+          105.8095377939088,
+          101.42464741865794
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -71603,6 +71765,7 @@ window.BENCHMARK_DATA = {
           576,
           576,
           576,
+          504,
           504,
           504,
           504,
@@ -72338,7 +72501,8 @@ window.BENCHMARK_DATA = {
           27.85584480028886,
           28.366655457019807,
           36.40004096428553,
-          33.06778895457585
+          33.06778895457585,
+          28.50212291734559
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -72472,6 +72636,7 @@ window.BENCHMARK_DATA = {
           200,
           200,
           200,
+          216,
           216,
           216,
           216,
@@ -73239,7 +73404,8 @@ window.BENCHMARK_DATA = {
           1357.1619035085043,
           1441.8592055002848,
           920.514010974339,
-          890.66306031545
+          890.66306031545,
+          865.9946977615357
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -73400,6 +73566,7 @@ window.BENCHMARK_DATA = {
           2096,
           2096,
           2096,
+          2088,
           2088,
           2088,
           2088,
@@ -74140,7 +74307,8 @@ window.BENCHMARK_DATA = {
           1949.0902413686117,
           1961.448346358079,
           1378.1693978627522,
-          1271.371021525065
+          1271.371021525065,
+          1253.7873497009277
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -74301,6 +74469,7 @@ window.BENCHMARK_DATA = {
           5048,
           5048,
           5048,
+          5032,
           5032,
           5032,
           5032,
@@ -75041,7 +75210,8 @@ window.BENCHMARK_DATA = {
           1693.427652613322,
           1613.7925111134848,
           1174.8286191304526,
-          1105.0347756703695
+          1105.0347756703695,
+          1068.9575799306233
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -75489,6 +75659,7 @@ window.BENCHMARK_DATA = {
           2755,
           2755,
           2755,
+          2751,
           2751,
           2751
         ],
@@ -77034,6 +77205,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
         "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
+      },
+      {
+        "sha": "dea7d16d9919edbc1c993272a7786f6ae3a377a3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 16:17:26 2026 \u002B0100",
+        "message": "fix: reach hidden interfaces of a mock that implements several types (#1309)"
       }
     ],
     "labels": [
@@ -77291,7 +77468,8 @@ window.BENCHMARK_DATA = {
       "bc0cdc07",
       "b1c14317",
       "eaae7966",
-      "6a899622"
+      "6a899622",
+      "dea7d16d"
     ],
     "datasets": [
       {
@@ -77552,7 +77730,8 @@ window.BENCHMARK_DATA = {
           2367.4574142456054,
           1500.4141780308314,
           2385.7510332743327,
-          2233.0068765367782
+          2233.0068765367782,
+          2056.6747034513032
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -77698,6 +77877,7 @@ window.BENCHMARK_DATA = {
           5264,
           5264,
           5264,
+          5296,
           5296,
           5296,
           5296,
@@ -78087,7 +78267,8 @@ window.BENCHMARK_DATA = {
           2521.340813773019,
           1755.2597040029673,
           2364.104610988072,
-          2573.6820620023286
+          2573.6820620023286,
+          2190.380832127162
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -78353,7 +78534,8 @@ window.BENCHMARK_DATA = {
           7385,
           7385,
           7385,
-          7384
+          7384,
+          7385
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -78622,7 +78804,8 @@ window.BENCHMARK_DATA = {
           4251.286849466959,
           2792.857094355992,
           4318.709156799317,
-          4187.223253690279
+          4187.223253690279,
+          3602.721992492676
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -78813,6 +78996,7 @@ window.BENCHMARK_DATA = {
           10920,
           10920,
           10920,
+          9864,
           9864,
           9864,
           9864,
@@ -79157,7 +79341,8 @@ window.BENCHMARK_DATA = {
           946675.5390625,
           521387.3856670673,
           1057393.4299479167,
-          807803.4451822917
+          807803.4451822917,
+          843433.7635091146
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -79423,7 +79608,8 @@ window.BENCHMARK_DATA = {
           92253,
           92558,
           92860,
-          91795
+          91795,
+          92707
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -79692,7 +79878,8 @@ window.BENCHMARK_DATA = {
           333900.2607421875,
           205487.27558244977,
           302479.8464167668,
-          315781.4835379464
+          315781.4835379464,
+          296201.6437825521
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -79958,7 +80145,8 @@ window.BENCHMARK_DATA = {
           54382,
           54379,
           54382,
-          54356
+          54356,
+          54382
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -80227,7 +80415,8 @@ window.BENCHMARK_DATA = {
           379890.02936197916,
           259127.00574669472,
           348529.6164550781,
-          361219.42745535716
+          361219.42745535716,
+          335840.9478515625
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -80493,7 +80682,8 @@ window.BENCHMARK_DATA = {
           65559,
           65599,
           65479,
-          65468
+          65468,
+          65681
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -81923,6 +82113,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
         "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
+      },
+      {
+        "sha": "dea7d16d9919edbc1c993272a7786f6ae3a377a3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 16:17:26 2026 \u002B0100",
+        "message": "fix: reach hidden interfaces of a mock that implements several types (#1309)"
       }
     ],
     "labels": [
@@ -82161,7 +82357,8 @@ window.BENCHMARK_DATA = {
       "bc0cdc07",
       "b1c14317",
       "eaae7966",
-      "6a899622"
+      "6a899622",
+      "dea7d16d"
     ],
     "datasets": [
       {
@@ -82403,7 +82600,8 @@ window.BENCHMARK_DATA = {
           26642.810986328124,
           25296.09548011193,
           25672.320725504556,
-          25445.06138712565
+          25445.06138712565,
+          27076.25161336263
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -82530,6 +82728,7 @@ window.BENCHMARK_DATA = {
           56536,
           56536,
           56536,
+          56544,
           56544,
           56544,
           56544,
@@ -82900,7 +83099,8 @@ window.BENCHMARK_DATA = {
           22198.654002598352,
           22203.76642862956,
           22163.80977783203,
-          22061.278482290414
+          22061.278482290414,
+          23473.463757324218
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -82988,6 +83188,7 @@ window.BENCHMARK_DATA = {
           40688,
           40688,
           40688,
+          40768,
           40768,
           40768,
           40768,
@@ -83397,7 +83598,8 @@ window.BENCHMARK_DATA = {
           83707.98322753907,
           80774.47450358073,
           83330.14144662711,
-          79452.98482572116
+          79452.98482572116,
+          93004.49187825521
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -83636,6 +83838,7 @@ window.BENCHMARK_DATA = {
           158241,
           158241,
           158240,
+          158241,
           158241,
           158241,
           158241,
@@ -83894,7 +84097,8 @@ window.BENCHMARK_DATA = {
           182573.9359654018,
           179236.36803385417,
           184176.58719308037,
-          191041.55690104168
+          191041.55690104168,
+          199343.36018066405
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -84137,6 +84341,7 @@ window.BENCHMARK_DATA = {
           423564,
           423564,
           423539,
+          423564,
           423564,
           423564,
           423564,
@@ -84391,7 +84596,8 @@ window.BENCHMARK_DATA = {
           287096.7439528245,
           262223.14469401044,
           265819.4310546875,
-          258406.517578125
+          258406.517578125,
+          275545.6190708705
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -84638,6 +84844,7 @@ window.BENCHMARK_DATA = {
           378537,
           378539,
           378539,
+          378537,
           378537
         ],
         "borderColor": "#5E2750",
@@ -84888,7 +85095,8 @@ window.BENCHMARK_DATA = {
           369585.0795522836,
           387915.4896809896,
           400710.0741861979,
-          398000.0821289063
+          398000.0821289063,
+          425402.01032366074
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -85131,6 +85339,7 @@ window.BENCHMARK_DATA = {
           943721,
           943722,
           943883,
+          943763,
           943763,
           943763,
           943763,
@@ -86565,6 +86774,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
         "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
+      },
+      {
+        "sha": "dea7d16d9919edbc1c993272a7786f6ae3a377a3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 16:17:26 2026 \u002B0100",
+        "message": "fix: reach hidden interfaces of a mock that implements several types (#1309)"
       }
     ],
     "labels": [
@@ -86803,7 +87018,8 @@ window.BENCHMARK_DATA = {
       "bc0cdc07",
       "b1c14317",
       "eaae7966",
-      "6a899622"
+      "6a899622",
+      "dea7d16d"
     ],
     "datasets": [
       {
@@ -87045,7 +87261,8 @@ window.BENCHMARK_DATA = {
           35007.79849853516,
           53379.63770403181,
           46570.572733561195,
-          36529.13049316406
+          36529.13049316406,
+          53693.08307902018
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -87267,6 +87484,7 @@ window.BENCHMARK_DATA = {
           96832,
           96832,
           96880,
+          96832,
           96832,
           96832,
           96832,
@@ -87542,7 +87760,8 @@ window.BENCHMARK_DATA = {
           13063.951848347982,
           26979.064368614785,
           17460.89141191755,
-          17865.37710571289
+          17865.37710571289,
+          27282.114274245043
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -87789,6 +88008,7 @@ window.BENCHMARK_DATA = {
           32641,
           32640,
           32641,
+          32640,
           32640
         ],
         "borderColor": "#E84393",
@@ -88039,7 +88259,8 @@ window.BENCHMARK_DATA = {
           77918.21255258414,
           126497.73638044085,
           101062.64426832933,
-          87151.35002441406
+          87151.35002441406,
+          127728.66967773438
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -88276,6 +88497,7 @@ window.BENCHMARK_DATA = {
           190017,
           190017,
           190016,
+          190017,
           190017,
           190017,
           190017,
@@ -88536,7 +88758,8 @@ window.BENCHMARK_DATA = {
           512013.1802133414,
           586534.2661132812,
           683917.247265625,
-          431871.49162946426
+          431871.49162946426,
+          606485.1182338169
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -88783,7 +89006,8 @@ window.BENCHMARK_DATA = {
           836541,
           836452,
           836541,
-          836449
+          836449,
+          836564
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -89033,7 +89257,8 @@ window.BENCHMARK_DATA = {
           791139.3884626116,
           962245.9044596354,
           1030076.9782552083,
-          682844.1602213542
+          682844.1602213542,
+          966945.1049107143
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -89280,6 +89505,7 @@ window.BENCHMARK_DATA = {
           1139725,
           1139645,
           1139725,
+          1139645,
           1139645
         ],
         "borderColor": "#5E2750",
@@ -89530,7 +89756,8 @@ window.BENCHMARK_DATA = {
           928225.7340262277,
           1123259.3135416666,
           1244958.9301060268,
-          827248.9750600961
+          827248.9750600961,
+          1145128.9419320913
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -89777,7 +90004,8 @@ window.BENCHMARK_DATA = {
           2194573,
           2194291,
           2194291,
-          2194284
+          2194284,
+          2194290
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -91207,6 +91435,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
         "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
+      },
+      {
+        "sha": "dea7d16d9919edbc1c993272a7786f6ae3a377a3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 16:17:26 2026 \u002B0100",
+        "message": "fix: reach hidden interfaces of a mock that implements several types (#1309)"
       }
     ],
     "labels": [
@@ -91445,7 +91679,8 @@ window.BENCHMARK_DATA = {
       "bc0cdc07",
       "b1c14317",
       "eaae7966",
-      "6a899622"
+      "6a899622",
+      "dea7d16d"
     ],
     "datasets": [
       {
@@ -91687,7 +91922,8 @@ window.BENCHMARK_DATA = {
           82630.97038922991,
           116108.88567708334,
           79118.55897739956,
-          75232.31533377511
+          75232.31533377511,
+          74100.3737967355
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -91934,7 +92170,8 @@ window.BENCHMARK_DATA = {
           105745,
           105745,
           105745,
-          105745
+          105745,
+          105744
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -92184,7 +92421,8 @@ window.BENCHMARK_DATA = {
           52751.32170003255,
           59495.18271280925,
           50535.94956461588,
-          48977.08595377604
+          48977.08595377604,
+          32967.86594801683
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -92430,6 +92668,7 @@ window.BENCHMARK_DATA = {
           121101,
           121101,
           121097,
+          121101,
           121101,
           121101
         ],
@@ -92681,7 +92920,8 @@ window.BENCHMARK_DATA = {
           1476262.5357142857,
           1249286.4485212055,
           1428144.25390625,
-          1259688.9638020834
+          1259688.9638020834,
+          726989.478655134
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -92928,7 +93168,8 @@ window.BENCHMARK_DATA = {
           1048326,
           1048285,
           1048326,
-          1048326
+          1048326,
+          936409
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -93178,7 +93419,8 @@ window.BENCHMARK_DATA = {
           1944497.548828125,
           1680115.999624399,
           1830846.06328125,
-          1641770.691796875
+          1641770.691796875,
+          1068548.4143229167
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -93425,7 +93667,8 @@ window.BENCHMARK_DATA = {
           1515871,
           1515722,
           1515860,
-          1515916
+          1515916,
+          1515915
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -93675,7 +93918,8 @@ window.BENCHMARK_DATA = {
           1759047.4875,
           1543832.9926382212,
           1758535.0073617788,
-          1465324.11015625
+          1465324.11015625,
+          921516.7635216346
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -93922,7 +94166,8 @@ window.BENCHMARK_DATA = {
           2221384,
           2221357,
           2221384,
-          2221424
+          2221424,
+          2221395
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -94170,7 +94415,8 @@ window.BENCHMARK_DATA = {
           178727.36982421874,
           189873.42982991537,
           169955.8432804988,
-          159119.1173014323
+          159119.1173014323,
+          130701.1964983259
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -94397,6 +94643,7 @@ window.BENCHMARK_DATA = {
           265345,
           265345,
           265344,
+          265345,
           265345,
           265345,
           265345,
@@ -95797,6 +96044,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
         "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
+      },
+      {
+        "sha": "dea7d16d9919edbc1c993272a7786f6ae3a377a3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 16:17:26 2026 \u002B0100",
+        "message": "fix: reach hidden interfaces of a mock that implements several types (#1309)"
       }
     ],
     "labels": [
@@ -96027,7 +96280,8 @@ window.BENCHMARK_DATA = {
       "bc0cdc07",
       "b1c14317",
       "eaae7966",
-      "6a899622"
+      "6a899622",
+      "dea7d16d"
     ],
     "datasets": [
       {
@@ -96261,7 +96515,8 @@ window.BENCHMARK_DATA = {
           468.50798784891765,
           575.1210476801946,
           504.6345808506012,
-          331.4714874823888
+          331.4714874823888,
+          466.9353908758897
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -96380,6 +96635,7 @@ window.BENCHMARK_DATA = {
           1544,
           1544,
           1560,
+          1568,
           1568,
           1568,
           1568,
@@ -96742,7 +96998,8 @@ window.BENCHMARK_DATA = {
           303.0903433391026,
           340.7441369203421,
           281.1937257693364,
-          219.52892939249674
+          219.52892939249674,
+          268.8436585108439
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -96754,6 +97011,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1088,
           1088,
           1088,
           1088,
@@ -97223,7 +97481,8 @@ window.BENCHMARK_DATA = {
           409.7972651163737,
           464.70461893081665,
           372.90056699117025,
-          298.963446360368
+          298.963446360368,
+          381.81974938710533
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -97387,6 +97646,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1392,
           1392,
           1392,
           1392,
@@ -97704,7 +97964,8 @@ window.BENCHMARK_DATA = {
           45987.0759765625,
           23340.428156926082,
           72186.0737492488,
-          34916.022181919645
+          34916.022181919645,
+          74265.64388020833
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -97943,7 +98204,8 @@ window.BENCHMARK_DATA = {
           10030,
           10009,
           10141,
-          10029
+          10029,
+          10030
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -98185,7 +98447,8 @@ window.BENCHMARK_DATA = {
           7299.576499394008,
           7459.476373799642,
           7546.7213902791345,
-          5351.485038757324
+          5351.485038757324,
+          7472.280923461914
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -98412,6 +98675,7 @@ window.BENCHMARK_DATA = {
           10248,
           10248,
           10416,
+          10248,
           10248,
           10248,
           10248,
@@ -98666,7 +98930,8 @@ window.BENCHMARK_DATA = {
           7157.785451253255,
           6388.768987528483,
           7577.499829973493,
-          4956.909050623576
+          4956.909050623576,
+          7784.92810160319
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -98904,6 +99169,7 @@ window.BENCHMARK_DATA = {
           11848,
           11854,
           11848,
+          11854,
           11854,
           11854
         ],
@@ -100287,6 +100553,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
         "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
+      },
+      {
+        "sha": "dea7d16d9919edbc1c993272a7786f6ae3a377a3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 16:17:26 2026 \u002B0100",
+        "message": "fix: reach hidden interfaces of a mock that implements several types (#1309)"
       }
     ],
     "labels": [
@@ -100517,7 +100789,8 @@ window.BENCHMARK_DATA = {
       "bc0cdc07",
       "b1c14317",
       "eaae7966",
-      "6a899622"
+      "6a899622",
+      "dea7d16d"
     ],
     "datasets": [
       {
@@ -100751,7 +101024,8 @@ window.BENCHMARK_DATA = {
           1664.2943426767986,
           1956.750194277082,
           1609.919411722819,
-          1229.1092077891033
+          1229.1092077891033,
+          1618.6943707466125
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -100870,6 +101144,7 @@ window.BENCHMARK_DATA = {
           4016,
           4016,
           4032,
+          4040,
           4040,
           4040,
           4040,
@@ -101232,7 +101507,8 @@ window.BENCHMARK_DATA = {
           1096.6006115595499,
           1193.2969239552815,
           1016.8413633619036,
-          798.7594551722209
+          798.7594551722209,
+          974.3898421696255
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -101244,6 +101520,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2960,
           2960,
           2960,
           2960,
@@ -101713,7 +101990,8 @@ window.BENCHMARK_DATA = {
           3412.2430102030435,
           3767.347191874186,
           3448.1497835795085,
-          2577.5928033682017
+          2577.5928033682017,
+          3134.559222412109
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -101877,6 +102155,7 @@ window.BENCHMARK_DATA = {
           8600,
           8600,
           8600,
+          8328,
           8328,
           8328,
           8328,
@@ -102194,7 +102473,8 @@ window.BENCHMARK_DATA = {
           61378.59610188802,
           43430.30114746094,
           88308.50071498325,
-          45375.40601806641
+          45375.40601806641,
+          88151.43870192308
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -102433,6 +102713,7 @@ window.BENCHMARK_DATA = {
           25114,
           25108,
           25226,
+          25114,
           25114
         ],
         "borderColor": "#A052B0",
@@ -102675,7 +102956,8 @@ window.BENCHMARK_DATA = {
           22438.687596247746,
           20799.90998128255,
           24294.142885480607,
-          15916.013739449638
+          15916.013739449638,
+          22263.233489990234
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -102913,6 +103195,7 @@ window.BENCHMARK_DATA = {
           23480,
           23481,
           23480,
+          23481,
           23481,
           23481
         ],
@@ -103156,7 +103439,8 @@ window.BENCHMARK_DATA = {
           27230.504541015624,
           27229.722008841378,
           30286.617918904623,
-          19562.742642211913
+          19562.742642211913,
+          28414.27912394206
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -103394,6 +103678,7 @@ window.BENCHMARK_DATA = {
           55213,
           55216,
           55213,
+          55216,
           55216,
           55216
         ],
@@ -104777,6 +105062,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
         "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
+      },
+      {
+        "sha": "dea7d16d9919edbc1c993272a7786f6ae3a377a3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 16:17:26 2026 \u002B0100",
+        "message": "fix: reach hidden interfaces of a mock that implements several types (#1309)"
       }
     ],
     "labels": [
@@ -105007,7 +105298,8 @@ window.BENCHMARK_DATA = {
       "bc0cdc07",
       "b1c14317",
       "eaae7966",
-      "6a899622"
+      "6a899622",
+      "dea7d16d"
     ],
     "datasets": [
       {
@@ -105241,7 +105533,8 @@ window.BENCHMARK_DATA = {
           131434.8371907552,
           160187.09298270088,
           131303.72005208334,
-          98513.61763218472
+          98513.61763218472,
+          132898.31155598958
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -105473,6 +105766,7 @@ window.BENCHMARK_DATA = {
           273321,
           273321,
           273320,
+          273321,
           273321,
           273321,
           273321,
@@ -105722,7 +106016,8 @@ window.BENCHMARK_DATA = {
           90003.26826695034,
           100193.34822904147,
           84872.1139892578,
-          67113.21479492188
+          67113.21479492188,
+          83505.34003092448
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -105960,6 +106255,7 @@ window.BENCHMARK_DATA = {
           208881,
           208883,
           208881,
+          208883,
           208883,
           208883
         ],
@@ -106203,7 +106499,8 @@ window.BENCHMARK_DATA = {
           314110.54453822545,
           341798.4847130409,
           315305.2211263021,
-          241670.85467998797
+          241670.85467998797,
+          294882.3408203125
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -106442,7 +106739,8 @@ window.BENCHMARK_DATA = {
           637530,
           637530,
           637530,
-          637529
+          637529,
+          637530
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -106684,7 +106982,8 @@ window.BENCHMARK_DATA = {
           1527173.3822916667,
           1314797.3816964286,
           1525495.8241436298,
-          1102026.7735677084
+          1102026.7735677084,
+          1504466.7836216518
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -106923,7 +107222,8 @@ window.BENCHMARK_DATA = {
           1692680,
           1692567,
           1692792,
-          1692674
+          1692674,
+          1692680
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -107165,7 +107465,8 @@ window.BENCHMARK_DATA = {
           1703056.5061197917,
           1422557.1884765625,
           1772430.084375,
-          1180312.185171274
+          1180312.185171274,
+          1625185.2155412945
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -107403,6 +107704,7 @@ window.BENCHMARK_DATA = {
           1468799,
           1468916,
           1468806,
+          1468916,
           1468916,
           1468916
         ],
@@ -107646,7 +107948,8 @@ window.BENCHMARK_DATA = {
           3031637.9614583333,
           2979601.959309896,
           3084559.9557291665,
-          2122760.51484375
+          2122760.51484375,
+          2881043.7549479166
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -107884,6 +108187,7 @@ window.BENCHMARK_DATA = {
           4803191,
           4803385,
           4803191,
+          4803387,
           4803387,
           4803387
         ],
@@ -109063,6 +109367,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
         "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
+      },
+      {
+        "sha": "dea7d16d9919edbc1c993272a7786f6ae3a377a3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 16:17:26 2026 \u002B0100",
+        "message": "fix: reach hidden interfaces of a mock that implements several types (#1309)"
       }
     ],
     "labels": [
@@ -109259,7 +109569,8 @@ window.BENCHMARK_DATA = {
       "bc0cdc07",
       "b1c14317",
       "eaae7966",
-      "6a899622"
+      "6a899622",
+      "dea7d16d"
     ],
     "datasets": [
       {
@@ -109459,7 +109770,8 @@ window.BENCHMARK_DATA = {
           362.82917108535764,
           352.2739982922872,
           381.6638825620924,
-          297.7397377649943
+          297.7397377649943,
+          325.0742882660457
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -109544,6 +109856,7 @@ window.BENCHMARK_DATA = {
           1024,
           1024,
           1024,
+          1032,
           1032,
           1032,
           1032,
@@ -109872,7 +110185,8 @@ window.BENCHMARK_DATA = {
           431.58696241378783,
           447.0589878718058,
           511.17261988776073,
-          401.5059544245402
+          401.5059544245402,
+          425.8556201616923
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -109884,6 +110198,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1616,
           1616,
           1616,
           1616,
@@ -110285,7 +110600,8 @@ window.BENCHMARK_DATA = {
           652.1643225987752,
           642.5639598210653,
           716.9664124170939,
-          528.4767319361368
+          528.4767319361368,
+          622.3896535873413
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -110415,6 +110731,7 @@ window.BENCHMARK_DATA = {
           2632,
           2632,
           2632,
+          1896,
           1896,
           1896,
           1896,
@@ -110698,7 +111015,8 @@ window.BENCHMARK_DATA = {
           135319.48681640625,
           209404.02864583334,
           76641.37403971354,
-          58565.00166015625
+          58565.00166015625,
+          203377.89617047991
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -110903,7 +111221,8 @@ window.BENCHMARK_DATA = {
           23525,
           23302,
           23307,
-          23307
+          23307,
+          23302
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -111111,7 +111430,8 @@ window.BENCHMARK_DATA = {
           15507.467828369141,
           16154.744040352958,
           13693.980824061802,
-          10777.832420857747
+          10777.832420857747,
+          16894.335566929407
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -111316,7 +111636,8 @@ window.BENCHMARK_DATA = {
           19740,
           19554,
           19515,
-          19515
+          19515,
+          19854
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -111524,7 +111845,8 @@ window.BENCHMARK_DATA = {
           10796.023298136393,
           11742.031863621303,
           8965.613544170674,
-          7034.481722005208
+          7034.481722005208,
+          11600.081305367607
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -111729,7 +112051,8 @@ window.BENCHMARK_DATA = {
           14320,
           14332,
           14324,
-          14325
+          14325,
+          14332
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -112907,6 +113230,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
         "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
+      },
+      {
+        "sha": "dea7d16d9919edbc1c993272a7786f6ae3a377a3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 16:17:26 2026 \u002B0100",
+        "message": "fix: reach hidden interfaces of a mock that implements several types (#1309)"
       }
     ],
     "labels": [
@@ -113103,7 +113432,8 @@ window.BENCHMARK_DATA = {
       "bc0cdc07",
       "b1c14317",
       "eaae7966",
-      "6a899622"
+      "6a899622",
+      "dea7d16d"
     ],
     "datasets": [
       {
@@ -113303,7 +113633,8 @@ window.BENCHMARK_DATA = {
           1577.6798531668526,
           1549.590349960327,
           1627.5372278849284,
-          1251.128347269694
+          1251.128347269694,
+          1445.1658266612462
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -113388,6 +113719,7 @@ window.BENCHMARK_DATA = {
           3040,
           3040,
           3040,
+          3048,
           3048,
           3048,
           3048,
@@ -113716,7 +114048,8 @@ window.BENCHMARK_DATA = {
           1429.668519292559,
           1549.307069015503,
           1586.0245775495257,
-          1170.3315493265789
+          1170.3315493265789,
+          1423.6437751225062
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -113728,6 +114061,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          3488,
           3488,
           3488,
           3488,
@@ -114129,7 +114463,8 @@ window.BENCHMARK_DATA = {
           4376.795480855306,
           4109.267585245768,
           4717.045696803501,
-          3197.846113586426
+          3197.846113586426,
+          4421.009458814348
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -114259,6 +114594,7 @@ window.BENCHMARK_DATA = {
           9440,
           9440,
           9440,
+          8528,
           8528,
           8528,
           8528,
@@ -114542,7 +114878,8 @@ window.BENCHMARK_DATA = {
           179410.96176757812,
           251034.81643880208,
           117622.53039550781,
-          89806.76732584635
+          89806.76732584635,
+          241664.31947544642
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -114747,7 +115084,8 @@ window.BENCHMARK_DATA = {
           41383,
           41155,
           41146,
-          41144
+          41144,
+          41153
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -114955,7 +115293,8 @@ window.BENCHMARK_DATA = {
           27221.508723958334,
           27896.094838460285,
           23377.556045532227,
-          18916.86962076823
+          18916.86962076823,
+          30086.089534214563
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -115160,7 +115499,8 @@ window.BENCHMARK_DATA = {
           32328,
           30101,
           30082,
-          30082
+          30082,
+          31439
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -115368,7 +115708,8 @@ window.BENCHMARK_DATA = {
           40292.838016764326,
           45148.68947753906,
           36824.6584777832,
-          28429.80047200521
+          28429.80047200521,
+          42716.73414306641
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -115573,7 +115914,8 @@ window.BENCHMARK_DATA = {
           60497,
           60496,
           60493,
-          60493
+          60493,
+          60496
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -116751,6 +117093,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
         "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
+      },
+      {
+        "sha": "dea7d16d9919edbc1c993272a7786f6ae3a377a3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 16:17:26 2026 \u002B0100",
+        "message": "fix: reach hidden interfaces of a mock that implements several types (#1309)"
       }
     ],
     "labels": [
@@ -116947,7 +117295,8 @@ window.BENCHMARK_DATA = {
       "bc0cdc07",
       "b1c14317",
       "eaae7966",
-      "6a899622"
+      "6a899622",
+      "dea7d16d"
     ],
     "datasets": [
       {
@@ -117147,7 +117496,8 @@ window.BENCHMARK_DATA = {
           139035.33522135418,
           130854.67672293527,
           142863.8376953125,
-          109054.81080979567
+          109054.81080979567,
+          126735.57678222656
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -117352,7 +117702,8 @@ window.BENCHMARK_DATA = {
           224809,
           224809,
           224809,
-          224808
+          224808,
+          224809
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -117560,7 +117911,8 @@ window.BENCHMARK_DATA = {
           115683.83402913412,
           124666.65509440104,
           122557.44002859933,
-          94624.54300130208
+          94624.54300130208,
+          113909.44090924945
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -117754,6 +118106,7 @@ window.BENCHMARK_DATA = {
           209409,
           209409,
           209408,
+          209409,
           209409,
           209409,
           209409,
@@ -117973,7 +118326,8 @@ window.BENCHMARK_DATA = {
           370037.4802734375,
           348575.4121419271,
           405849.38446514425,
-          287335.9771484375
+          287335.9771484375,
+          386149.75569661456
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -118175,6 +118529,7 @@ window.BENCHMARK_DATA = {
           569232,
           569234,
           569233,
+          569234,
           569234,
           569234,
           569234,
@@ -118386,7 +118741,8 @@ window.BENCHMARK_DATA = {
           4047865.13671875,
           4224481.972916666,
           3147712.044921875,
-          2420853.5497395834
+          2420853.5497395834,
+          4101393.3387276786
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -118591,7 +118947,8 @@ window.BENCHMARK_DATA = {
           1936550,
           1936429,
           1936119,
-          1936120
+          1936120,
+          1936429
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -118799,7 +119156,8 @@ window.BENCHMARK_DATA = {
           1242263.643359375,
           1186836.6273716518,
           1006057.140625,
-          774553.4455729167
+          774553.4455729167,
+          1333605.403125
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -119004,7 +119362,8 @@ window.BENCHMARK_DATA = {
           1342629,
           1119153,
           1117076,
-          1117064
+          1117064,
+          1231613
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -119212,7 +119571,8 @@ window.BENCHMARK_DATA = {
           3894832.2485677083,
           4144298.481026786,
           3494362.469308036,
-          2732385.701432292
+          2732385.701432292,
+          3939386.0926339286
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -119417,7 +119777,8 @@ window.BENCHMARK_DATA = {
           5051747,
           5051944,
           5051646,
-          5051646
+          5051646,
+          5051944
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -120595,6 +120956,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
         "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
+      },
+      {
+        "sha": "dea7d16d9919edbc1c993272a7786f6ae3a377a3",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 16:17:26 2026 \u002B0100",
+        "message": "fix: reach hidden interfaces of a mock that implements several types (#1309)"
       }
     ],
     "labels": [
@@ -120791,7 +121158,8 @@ window.BENCHMARK_DATA = {
       "bc0cdc07",
       "b1c14317",
       "eaae7966",
-      "6a899622"
+      "6a899622",
+      "dea7d16d"
     ],
     "datasets": [
       {
@@ -120991,7 +121359,8 @@ window.BENCHMARK_DATA = {
           2058.5395988464356,
           3550.9250127156574,
           3478.044234957014,
-          2876.213958613078
+          2876.213958613078,
+          3011.6517094203405
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -121076,6 +121445,7 @@ window.BENCHMARK_DATA = {
           2288,
           2288,
           2288,
+          2296,
           2296,
           2296,
           2296,
@@ -121404,7 +121774,8 @@ window.BENCHMARK_DATA = {
           1914.3318394881028,
           3056.263168879918,
           3048.7291785020093,
-          2607.9713574727375
+          2607.9713574727375,
+          2435.146986643473
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -121416,6 +121787,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2288,
           2288,
           2288,
           2288,
@@ -121817,7 +122189,8 @@ window.BENCHMARK_DATA = {
           2137.5244214194163,
           3373.951186861311,
           3439.1441309792654,
-          2918.526006189982
+          2918.526006189982,
+          2759.778966267904
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -121947,6 +122320,7 @@ window.BENCHMARK_DATA = {
           2912,
           2912,
           2912,
+          2640,
           2640,
           2640,
           2640,
@@ -122230,7 +122604,8 @@ window.BENCHMARK_DATA = {
           7680.133694240025,
           14393.652010091146,
           14377.790898640951,
-          11387.78759765625
+          11387.78759765625,
+          10219.406954956055
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -122429,6 +122804,7 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11384,
+          11048,
           11048,
           11048,
           11048,
@@ -122643,7 +123019,8 @@ window.BENCHMARK_DATA = {
           6482.612029012044,
           12569.428803507488,
           12591.09979901995,
-          9588.758452351887
+          9588.758452351887,
+          9349.114166259766
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -122848,7 +123225,8 @@ window.BENCHMARK_DATA = {
           15025,
           14633,
           14633,
-          15025
+          15025,
+          14632
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -123056,7 +123434,8 @@ window.BENCHMARK_DATA = {
           6980.746184794108,
           13372.066225324359,
           13154.749142238072,
-          10147.80387878418
+          10147.80387878418,
+          9753.47355448405
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -123261,7 +123640,8 @@ window.BENCHMARK_DATA = {
           14620,
           14620,
           14620,
-          14620
+          14620,
+          14614
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
