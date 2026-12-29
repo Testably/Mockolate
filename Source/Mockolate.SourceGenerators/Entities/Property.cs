@@ -30,6 +30,7 @@ internal sealed record Property
 		}
 
 		Attributes = propertySymbol.GetAttributes().ToAttributeArray(sourceAssembly, propertySymbol.ContainingType);
+		HasDynamicallyAccessedMembers = propertySymbol.GetAttributes().GetDynamicallyAccessedMembers() is not null;
 
 		if (alreadyDefinedProperties is not null)
 		{
@@ -106,6 +107,12 @@ internal sealed record Property
 	public bool UseOverride { get; }
 
 	public EquatableArray<Attribute>? Attributes { get; }
+
+	/// <summary>
+	///     Whether the <see cref="Attributes" /> require the trimmer to keep members of the value, which it cannot verify
+	///     for the value of a setup.
+	/// </summary>
+	public bool HasDynamicallyAccessedMembers { get; }
 
 	public Accessibility Accessibility { get; }
 	public string OverrideAccessibility { get; }

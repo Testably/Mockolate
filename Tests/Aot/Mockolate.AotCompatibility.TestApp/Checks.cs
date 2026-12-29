@@ -241,6 +241,25 @@ internal static class Checks
 				       sut.Mock.VerifyStatic.BatchCompleted.Subscribed().Once();
 			       });
 		}),
+		new("members with DynamicallyAccessedMembers annotations are set up on interface, class and combined mocks", () =>
+		{
+			IChocolateActivator interfaceMock = IChocolateActivator.CreateMock();
+			interfaceMock.Mock.Setup.RecipeType.Returns(typeof(string));
+			interfaceMock.Mock.Setup.Create<int>().Returns(1);
+			interfaceMock.Mock.Setup.Resolve(It.IsAny<Type>()).Returns(typeof(string));
+			interfaceMock.Mock.Setup[It.IsAny<Type>()].Returns(2);
+
+			ChocolateActivator classMock = ChocolateActivator.CreateMock();
+			classMock.Mock.Setup.Create<int>().Returns(3);
+			IChocolateDispenser combinedMock = IChocolateDispenser.CreateMock().Implementing<IChocolateActivator>();
+			combinedMock.Mock.As<IChocolateActivator>().Setup.Create<int>().Returns(4);
+			IChocolateActivator wrappingMock = IChocolateActivator.CreateMock().Wrapping(classMock);
+
+			return Equal((interfaceMock.RecipeType, interfaceMock.Create<int>(), interfaceMock.Resolve(typeof(int)), interfaceMock[typeof(int)]),
+				       (typeof(string), 1, typeof(string), 2))
+			       ?? Equal((classMock.RecipeType, classMock.Create<int>(), classMock.Resolve(typeof(int))), (typeof(Calculate), 3, typeof(int)))
+			       ?? Equal((((IChocolateActivator)combinedMock).Create<int>(), wrappingMock.Create<int>()), (4, 3));
+		}),
 		new("a mocked HttpClient matches the request URI and content", async () =>
 		{
 			HttpClient sut = HttpClient.CreateMock();
