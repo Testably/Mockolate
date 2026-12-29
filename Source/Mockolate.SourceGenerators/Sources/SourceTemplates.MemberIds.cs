@@ -188,14 +188,16 @@ internal static partial class SourceTemplates
 
 		internal bool IsAlias(Event @event) => _aliases.IsAlias(@event);
 
-		internal Dictionary<Method, int> MethodIds { get; } = new();
-		internal Dictionary<Property, int> PropertyGetIds { get; } = new();
-		internal Dictionary<Property, int> PropertySetIds { get; } = new();
-		internal Dictionary<Property, string> PropertyGetterAccessFieldNames { get; } = new();
-		internal Dictionary<Property, int> IndexerGetIds { get; } = new();
-		internal Dictionary<Property, int> IndexerSetIds { get; } = new();
-		internal Dictionary<Event, int> EventSubscribeIds { get; } = new();
-		internal Dictionary<Event, int> EventUnsubscribeIds { get; } = new();
+		// The setup surface of a base interface declares a member without the explicit implementation that the mock gives
+		// it, so comparing the entities by value would assign it an id that the mock never reads.
+		internal Dictionary<Method, int> MethodIds { get; } = new(Method.EqualityComparer);
+		internal Dictionary<Property, int> PropertyGetIds { get; } = new(Property.EqualityComparer);
+		internal Dictionary<Property, int> PropertySetIds { get; } = new(Property.EqualityComparer);
+		internal Dictionary<Property, string> PropertyGetterAccessFieldNames { get; } = new(Property.EqualityComparer);
+		internal Dictionary<Property, int> IndexerGetIds { get; } = new(Property.EqualityComparer);
+		internal Dictionary<Property, int> IndexerSetIds { get; } = new(Property.EqualityComparer);
+		internal Dictionary<Event, int> EventSubscribeIds { get; } = new(Event.EqualityComparer);
+		internal Dictionary<Event, int> EventUnsubscribeIds { get; } = new(Event.EqualityComparer);
 
 		internal string GetMethodIdentifier(Method method)
 			=> _declarations[MethodIds[_aliases.Resolve(method)]];

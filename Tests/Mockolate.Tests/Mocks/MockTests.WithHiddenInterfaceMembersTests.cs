@@ -24,7 +24,7 @@ public sealed partial class MockTests
 
 			await That(mock.Mock.As<IBaseIndexer>().Verify[It.IsAny<int>()].Got()).Once()
 				.Because(
-					"indexers are keyed by their parameter signature rather than the declaring interface, so base and derived access share storage and As<TBase> reaches the same recorded interaction");
+					"the access through the base interface is recorded for the indexer of the base interface");
 		}
 
 		[Test]

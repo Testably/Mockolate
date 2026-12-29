@@ -3081,7 +3081,7 @@ internal static partial class SourceTemplates
 
 			sb.Append(parameter.Type.Fullname).Append(' ').Append(parameter.Name);
 			if (!explicitInterfaceImplementation && !cannotImplementImplicitly &&
-			    parameter.HasExplicitDefaultValue)
+			    method.ExplicitImplementation is null && parameter.HasExplicitDefaultValue)
 			{
 				sb.Append(" = ").Append(parameter.ExplicitDefaultValue);
 			}
@@ -7349,6 +7349,7 @@ internal static partial class SourceTemplates
 		Func<Property, bool> indexerPredicate = indexer
 			=> indexer.ExplicitImplementation is null && indexer is { IsIndexer: true, IndexerParameters: not null, } &&
 			   indexer.MemberType == memberType && !indexer.HasUnsupportedValueType;
+		// The records of an indexer carry no name, so only the member id tells apart the indexers of two interfaces.
 		foreach (Property indexer in @class.AllProperties().Where(indexerPredicate))
 		{
 			int firstOmittable = FirstOmittableIndexerKey(@class, indexer);
@@ -7357,7 +7358,7 @@ internal static partial class SourceTemplates
 				foreach (UnionSlot[] slots in GenerateUnionIndexerSlotCombinations(indexer, firstOmittable))
 				{
 					AppendUnionIndexerVerifyImplementation(sb, indexer, mockRegistryName, verifyName, memberIds,
-						memberIdPrefix, useTypedRecords, slots);
+						memberIdPrefix, useTypedRecords: true, slots);
 				}
 
 				continue;
@@ -7366,7 +7367,7 @@ internal static partial class SourceTemplates
 			foreach ((int keptCount, bool[]? valueFlags) in GenerateIndexerOverloads(indexer, firstOmittable))
 			{
 				AppendIndexerVerifyImplementation(sb, indexer, mockRegistryName, verifyName, memberIds, memberIdPrefix,
-					useTypedRecords, keptCount, valueFlags);
+					useTypedRecords: true, keptCount, valueFlags);
 			}
 		}
 
