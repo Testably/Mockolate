@@ -2622,6 +2622,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 25 11:28:27 2026 \u002B0100",
         "message": "refactor: generate the arity copies of the library from templates (#1303)"
+      },
+      {
+        "sha": "6a899622405686d6a1f4fc74fc8b8c430ba1d8fa",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
+        "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
       }
     ],
     "labels": [
@@ -3061,7 +3067,8 @@ window.BENCHMARK_DATA = {
       "e31566b2",
       "bc0cdc07",
       "b1c14317",
-      "eaae7966"
+      "eaae7966",
+      "6a899622"
     ],
     "datasets": [
       {
@@ -3504,7 +3511,8 @@ window.BENCHMARK_DATA = {
           172.74300045626504,
           221.89419761725836,
           167.12507336934408,
-          167.30442489110507
+          167.30442489110507,
+          193.44175793329876
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3833,6 +3841,7 @@ window.BENCHMARK_DATA = {
           800,
           800,
           800,
+          808,
           808,
           808,
           808,
@@ -4403,7 +4412,8 @@ window.BENCHMARK_DATA = {
           17144.507540189305,
           63024.819240025114,
           28834.58672688802,
-          28615.67596028646
+          28615.67596028646,
+          17296.864628092448
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4851,7 +4861,8 @@ window.BENCHMARK_DATA = {
           9046,
           9056,
           9056,
-          9056
+          9056,
+          9046
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -5302,7 +5313,8 @@ window.BENCHMARK_DATA = {
           3126.4237728118896,
           4645.386097208659,
           3487.4502988179524,
-          3369.8505926865796
+          3369.8505926865796,
+          3357.93393351237
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5463,6 +5475,7 @@ window.BENCHMARK_DATA = {
           7896,
           7896,
           7896,
+          7864,
           7864,
           7864,
           7864,
@@ -6201,7 +6214,8 @@ window.BENCHMARK_DATA = {
           2947.5173652648928,
           4817.6251220703125,
           3394.862591334752,
-          3238.305510657174
+          3238.305510657174,
+          3117.2733711242677
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -6649,7 +6663,8 @@ window.BENCHMARK_DATA = {
           6924,
           6930,
           6930,
-          6930
+          6930,
+          6924
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -7100,7 +7115,8 @@ window.BENCHMARK_DATA = {
           179.4144507567088,
           193.2963374654452,
           160.45972917761122,
-          159.0474646942956
+          159.0474646942956,
+          189.04569374720256
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -7266,6 +7282,7 @@ window.BENCHMARK_DATA = {
           736,
           736,
           736,
+          616,
           616,
           616,
           616,
@@ -7999,7 +8016,8 @@ window.BENCHMARK_DATA = {
           221.1215027809143,
           248.94094095230102,
           204.54144105911254,
-          196.99168411890665
+          196.99168411890665,
+          261.5185878276825
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -8373,6 +8391,7 @@ window.BENCHMARK_DATA = {
           1352,
           1352,
           1352,
+          1064,
           1064,
           1064,
           1064,
@@ -11083,6 +11102,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 25 11:28:27 2026 \u002B0100",
         "message": "refactor: generate the arity copies of the library from templates (#1303)"
+      },
+      {
+        "sha": "6a899622405686d6a1f4fc74fc8b8c430ba1d8fa",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
+        "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
       }
     ],
     "labels": [
@@ -11522,7 +11547,8 @@ window.BENCHMARK_DATA = {
       "e31566b2",
       "bc0cdc07",
       "b1c14317",
-      "eaae7966"
+      "eaae7966",
+      "6a899622"
     ],
     "datasets": [
       {
@@ -11965,7 +11991,8 @@ window.BENCHMARK_DATA = {
           182.0054039478302,
           120.15862507479531,
           195.50228608571567,
-          131.1493370850881
+          131.1493370850881,
+          194.54829512323653
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -12294,6 +12321,7 @@ window.BENCHMARK_DATA = {
           712,
           712,
           712,
+          720,
           720,
           720,
           720,
@@ -12864,7 +12892,8 @@ window.BENCHMARK_DATA = {
           15476.400939941406,
           10676.880624624398,
           13243.778367262621,
-          11021.588099161783
+          11021.588099161783,
+          12784.986107459436
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -13304,6 +13333,7 @@ window.BENCHMARK_DATA = {
           12761,
           12761,
           12760,
+          12761,
           12761,
           12761,
           12761,
@@ -13763,7 +13793,8 @@ window.BENCHMARK_DATA = {
           6022.950551714216,
           4169.926148732503,
           5392.446173095703,
-          4435.455415344239
+          4435.455415344239,
+          5268.024587358747
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -13924,6 +13955,7 @@ window.BENCHMARK_DATA = {
           9264,
           9264,
           9264,
+          9192,
           9192,
           9192,
           9192,
@@ -14662,7 +14694,8 @@ window.BENCHMARK_DATA = {
           254043.0604422433,
           194846.08381535456,
           158004.14391276042,
-          196423.9467610677
+          196423.9467610677,
+          155034.25491536458
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -15110,7 +15143,8 @@ window.BENCHMARK_DATA = {
           15586,
           15619,
           15692,
-          15618
+          15618,
+          15579
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -15561,7 +15595,8 @@ window.BENCHMARK_DATA = {
           219.84303993838174,
           148.71282747813635,
           215.77646615107855,
-          154.8394877570016
+          154.8394877570016,
+          217.23158664703368
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -15702,6 +15737,7 @@ window.BENCHMARK_DATA = {
           7352,
           7352,
           7352,
+          512,
           512,
           512,
           512,
@@ -16460,7 +16496,8 @@ window.BENCHMARK_DATA = {
           184.66480326652527,
           122.32480934688023,
           240.62783597310383,
-          133.9842370669047
+          133.9842370669047,
+          235.91458940505981
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -16594,6 +16631,7 @@ window.BENCHMARK_DATA = {
           1376,
           1376,
           1376,
+          1392,
           1392,
           1392,
           1392,
@@ -19544,6 +19582,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 25 11:28:27 2026 \u002B0100",
         "message": "refactor: generate the arity copies of the library from templates (#1303)"
+      },
+      {
+        "sha": "6a899622405686d6a1f4fc74fc8b8c430ba1d8fa",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
+        "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
       }
     ],
     "labels": [
@@ -19983,7 +20027,8 @@ window.BENCHMARK_DATA = {
       "e31566b2",
       "bc0cdc07",
       "b1c14317",
-      "eaae7966"
+      "eaae7966",
+      "6a899622"
     ],
     "datasets": [
       {
@@ -20426,7 +20471,8 @@ window.BENCHMARK_DATA = {
           462.44428024291994,
           485.6335401535034,
           598.7663881937663,
-          457.24725182851154
+          457.24725182851154,
+          458.1439675262996
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -20755,6 +20801,7 @@ window.BENCHMARK_DATA = {
           1824,
           1824,
           1840,
+          1848,
           1848,
           1848,
           1848,
@@ -21325,7 +21372,8 @@ window.BENCHMARK_DATA = {
           589974.6723958333,
           595457.0990397135,
           333949.01458333334,
-          588920.1798967634
+          588920.1798967634,
+          543710.5237165178
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -21773,6 +21821,7 @@ window.BENCHMARK_DATA = {
           38571,
           38491,
           38464,
+          38491,
           38491
         ],
         "borderColor": "#A052B0",
@@ -22224,7 +22273,8 @@ window.BENCHMARK_DATA = {
           209104.3122233073,
           212447.77990722656,
           82770.84117780413,
-          209648.5033528646
+          209648.5033528646,
+          135665.04580078126
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -22672,7 +22722,8 @@ window.BENCHMARK_DATA = {
           28156,
           28100,
           28086,
-          28100
+          28100,
+          28156
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -23123,7 +23174,8 @@ window.BENCHMARK_DATA = {
           241104.07885742188,
           242873.26956612724,
           94569.21320800782,
-          243257.03502478966
+          243257.03502478966,
+          167789.48458658854
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -23571,6 +23623,7 @@ window.BENCHMARK_DATA = {
           30273,
           30259,
           30247,
+          30273,
           30273
         ],
         "borderColor": "#4A6FA5",
@@ -24022,7 +24075,8 @@ window.BENCHMARK_DATA = {
           334.656341109957,
           314.89421264941876,
           412.49875659942626,
-          331.6836058298747
+          331.6836058298747,
+          345.63335304260255
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -24470,6 +24524,7 @@ window.BENCHMARK_DATA = {
           1216,
           1216,
           1216,
+          1216,
           1216
         ],
         "borderColor": "#E84393",
@@ -24717,7 +24772,8 @@ window.BENCHMARK_DATA = {
           546.524467976888,
           519.3312082290649,
           633.2601691654751,
-          519.2348394393921
+          519.2348394393921,
+          505.5192188262939
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -24887,6 +24943,7 @@ window.BENCHMARK_DATA = {
           2208,
           2208,
           2208,
+          1744,
           1744,
           1744,
           1744,
@@ -27597,6 +27654,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 25 11:28:27 2026 \u002B0100",
         "message": "refactor: generate the arity copies of the library from templates (#1303)"
+      },
+      {
+        "sha": "6a899622405686d6a1f4fc74fc8b8c430ba1d8fa",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
+        "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
       }
     ],
     "labels": [
@@ -28036,7 +28099,8 @@ window.BENCHMARK_DATA = {
       "e31566b2",
       "bc0cdc07",
       "b1c14317",
-      "eaae7966"
+      "eaae7966",
+      "6a899622"
     ],
     "datasets": [
       {
@@ -28479,7 +28543,8 @@ window.BENCHMARK_DATA = {
           1216.194412084726,
           1238.9207459963286,
           1612.4060292561849,
-          1202.3364568074544
+          1202.3364568074544,
+          1166.9897042592368
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -28808,6 +28873,7 @@ window.BENCHMARK_DATA = {
           2760,
           2760,
           2776,
+          2784,
           2784,
           2784,
           2784,
@@ -29378,7 +29444,8 @@ window.BENCHMARK_DATA = {
           592360.4875837053,
           607156.5442243303,
           370056.41768973216,
-          596147.3749248798
+          596147.3749248798,
+          515920.22900390625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -29826,6 +29893,7 @@ window.BENCHMARK_DATA = {
           48142,
           48063,
           48155,
+          48063,
           48063
         ],
         "borderColor": "#A052B0",
@@ -30277,7 +30345,8 @@ window.BENCHMARK_DATA = {
           227341.93432617188,
           232440.4458170573,
           108180.28457845052,
-          230367.4712402344
+          230367.4712402344,
+          151189.4448079427
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -30725,7 +30794,8 @@ window.BENCHMARK_DATA = {
           41271,
           41215,
           41209,
-          41215
+          41215,
+          41271
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -31176,7 +31246,8 @@ window.BENCHMARK_DATA = {
           261654.88916015625,
           275026.1057128906,
           116808.25734165737,
-          263434.7784705529
+          263434.7784705529,
+          182032.1594563802
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -31624,7 +31695,8 @@ window.BENCHMARK_DATA = {
           49926,
           49926,
           49922,
-          49926
+          49926,
+          49930
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -32075,7 +32147,8 @@ window.BENCHMARK_DATA = {
           786.7356802622477,
           779.8672337849935,
           934.9368204116821,
-          809.8030204137166
+          809.8030204137166,
+          750.9165255001614
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -32523,6 +32596,7 @@ window.BENCHMARK_DATA = {
           2296,
           2296,
           2296,
+          2296,
           2296
         ],
         "borderColor": "#E84393",
@@ -32770,7 +32844,8 @@ window.BENCHMARK_DATA = {
           2670.941795349121,
           2366.7162442525228,
           2635.752679552351,
-          2375.9609232584635
+          2375.9609232584635,
+          2006.1907302856446
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -32940,6 +33015,7 @@ window.BENCHMARK_DATA = {
           5248,
           5248,
           5248,
+          4808,
           4808,
           4808,
           4808,
@@ -35650,6 +35726,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 25 11:28:27 2026 \u002B0100",
         "message": "refactor: generate the arity copies of the library from templates (#1303)"
+      },
+      {
+        "sha": "6a899622405686d6a1f4fc74fc8b8c430ba1d8fa",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
+        "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
       }
     ],
     "labels": [
@@ -36089,7 +36171,8 @@ window.BENCHMARK_DATA = {
       "e31566b2",
       "bc0cdc07",
       "b1c14317",
-      "eaae7966"
+      "eaae7966",
+      "6a899622"
     ],
     "datasets": [
       {
@@ -36532,7 +36615,8 @@ window.BENCHMARK_DATA = {
           143.7836806297302,
           142.17755591869354,
           143.06237155596415,
-          149.8178231875102
+          149.8178231875102,
+          140.2069208463033
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -36861,6 +36945,7 @@ window.BENCHMARK_DATA = {
           592,
           592,
           592,
+          600,
           600,
           600,
           600,
@@ -37431,7 +37516,8 @@ window.BENCHMARK_DATA = {
           4685.079795328776,
           4645.691493107723,
           4667.435817173549,
-          4665.0421306903545
+          4665.0421306903545,
+          4589.907325199672
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -37792,6 +37878,7 @@ window.BENCHMARK_DATA = {
           6552,
           6552,
           6840,
+          6552,
           6552,
           6552,
           6552,
@@ -38330,7 +38417,8 @@ window.BENCHMARK_DATA = {
           5777.841813151042,
           5890.523366655622,
           5950.135284423828,
-          5957.300059000651
+          5957.300059000651,
+          5762.652657728929
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -38620,6 +38708,7 @@ window.BENCHMARK_DATA = {
           9320,
           9320,
           9320,
+          9816,
           9816,
           9816,
           9816,
@@ -39229,7 +39318,8 @@ window.BENCHMARK_DATA = {
           4567.347005208333,
           4431.695424397786,
           4543.382656860352,
-          4681.213038853237
+          4681.213038853237,
+          4437.966984558106
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -39674,6 +39764,7 @@ window.BENCHMARK_DATA = {
           7517,
           7517,
           7509,
+          7517,
           7517,
           7517,
           7517,
@@ -40128,7 +40219,8 @@ window.BENCHMARK_DATA = {
           188.54550304412842,
           185.62773178304946,
           189.08646033604938,
-          188.61354307027963
+          188.61354307027963,
+          178.90250891905563
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -40418,6 +40510,7 @@ window.BENCHMARK_DATA = {
           728,
           728,
           728,
+          808,
           808,
           808,
           808,
@@ -41027,7 +41120,8 @@ window.BENCHMARK_DATA = {
           252.14438809667314,
           285.32629709243776,
           256.6792654355367,
-          268.9782203674316
+          268.9782203674316,
+          243.43078752926417
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -41401,6 +41495,7 @@ window.BENCHMARK_DATA = {
           1424,
           1424,
           1424,
+          1088,
           1088,
           1088,
           1088,
@@ -44111,6 +44206,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 25 11:28:27 2026 \u002B0100",
         "message": "refactor: generate the arity copies of the library from templates (#1303)"
+      },
+      {
+        "sha": "6a899622405686d6a1f4fc74fc8b8c430ba1d8fa",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
+        "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
       }
     ],
     "labels": [
@@ -44550,7 +44651,8 @@ window.BENCHMARK_DATA = {
       "e31566b2",
       "bc0cdc07",
       "b1c14317",
-      "eaae7966"
+      "eaae7966",
+      "6a899622"
     ],
     "datasets": [
       {
@@ -44993,7 +45095,8 @@ window.BENCHMARK_DATA = {
           366.0524929046631,
           362.60251207351683,
           373.9786928494771,
-          371.71797205607095
+          371.71797205607095,
+          354.7217106478555
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -45322,6 +45425,7 @@ window.BENCHMARK_DATA = {
           1096,
           1096,
           1096,
+          1104,
           1104,
           1104,
           1104,
@@ -45892,7 +45996,8 @@ window.BENCHMARK_DATA = {
           6691.671978251139,
           6479.6641911824545,
           6455.33771870931,
-          6542.514638264974
+          6542.514638264974,
+          6487.237609863281
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -46253,6 +46358,7 @@ window.BENCHMARK_DATA = {
           10536,
           10536,
           10824,
+          10536,
           10536,
           10536,
           10536,
@@ -46791,7 +46897,8 @@ window.BENCHMARK_DATA = {
           8831.98560180664,
           8859.597677612304,
           8596.861349487304,
-          8734.764380821814
+          8734.764380821814,
+          8557.521345011393
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -47236,6 +47343,7 @@ window.BENCHMARK_DATA = {
           12840,
           12840,
           12840,
+          12841,
           12841,
           12841,
           12841,
@@ -47690,7 +47798,8 @@ window.BENCHMARK_DATA = {
           8343.531446329753,
           7901.59752705892,
           8020.628299967448,
-          8293.092119489398
+          8293.092119489398,
+          8121.867545572916
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -48135,6 +48244,7 @@ window.BENCHMARK_DATA = {
           15754,
           15754,
           15748,
+          15754,
           15754,
           15754,
           15754,
@@ -48589,7 +48699,8 @@ window.BENCHMARK_DATA = {
           375.5286870956421,
           378.13084115982053,
           376.4480350176493,
-          381.45908177693684
+          381.45908177693684,
+          363.24387146631875
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -48879,6 +48990,7 @@ window.BENCHMARK_DATA = {
           1088,
           1088,
           1088,
+          1168,
           1168,
           1168,
           1168,
@@ -49488,7 +49600,8 @@ window.BENCHMARK_DATA = {
           1138.4584405263265,
           1233.3988410949707,
           1142.5591588338216,
-          1217.5358945406401
+          1217.5358945406401,
+          1117.3837831937349
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -49862,6 +49975,7 @@ window.BENCHMARK_DATA = {
           3288,
           3288,
           3288,
+          2952,
           2952,
           2952,
           2952,
@@ -52572,6 +52686,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 25 11:28:27 2026 \u002B0100",
         "message": "refactor: generate the arity copies of the library from templates (#1303)"
+      },
+      {
+        "sha": "6a899622405686d6a1f4fc74fc8b8c430ba1d8fa",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
+        "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
       }
     ],
     "labels": [
@@ -53011,7 +53131,8 @@ window.BENCHMARK_DATA = {
       "e31566b2",
       "bc0cdc07",
       "b1c14317",
-      "eaae7966"
+      "eaae7966",
+      "6a899622"
     ],
     "datasets": [
       {
@@ -53454,7 +53575,8 @@ window.BENCHMARK_DATA = {
           201.95943870544434,
           198.53780947412764,
           350.5750623430525,
-          326.0006678899129
+          326.0006678899129,
+          233.95165796279906
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -53878,6 +54000,7 @@ window.BENCHMARK_DATA = {
           928,
           928,
           976,
+          928,
           928,
           928,
           928,
@@ -54353,7 +54476,8 @@ window.BENCHMARK_DATA = {
           7960.961507161458,
           7390.241906302316,
           9169.011396135602,
-          9766.728202311198
+          9766.728202311198,
+          6820.844710286458
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -54801,7 +54925,8 @@ window.BENCHMARK_DATA = {
           10568,
           10568,
           10569,
-          10569
+          10569,
+          10568
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -55252,7 +55377,8 @@ window.BENCHMARK_DATA = {
           5459.931194598858,
           5374.703108723958,
           6883.110757010324,
-          7021.9997105916345
+          7021.9997105916345,
+          4760.339861733572
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -55626,6 +55752,7 @@ window.BENCHMARK_DATA = {
           11664,
           11664,
           11664,
+          11688,
           11688,
           11688,
           11688,
@@ -56151,7 +56278,8 @@ window.BENCHMARK_DATA = {
           5615.344554901123,
           5189.222952622634,
           6320.438269042968,
-          6832.465629577637
+          6832.465629577637,
+          4402.93329671224
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -56599,7 +56727,8 @@ window.BENCHMARK_DATA = {
           11196,
           11276,
           11191,
-          11196
+          11196,
+          11191
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -57050,7 +57179,8 @@ window.BENCHMARK_DATA = {
           144.19346707207816,
           135.96461513837178,
           223.1100869178772,
-          192.5098090342113
+          192.5098090342113,
+          151.1399941103799
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -57216,6 +57346,7 @@ window.BENCHMARK_DATA = {
           616,
           616,
           616,
+          672,
           672,
           672,
           672,
@@ -57949,7 +58080,8 @@ window.BENCHMARK_DATA = {
           228.30301196234566,
           205.92136136690775,
           344.0420691172282,
-          283.12530113855996
+          283.12530113855996,
+          229.75363558133444
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -58323,6 +58455,7 @@ window.BENCHMARK_DATA = {
           1464,
           1464,
           1464,
+          1096,
           1096,
           1096,
           1096,
@@ -61033,6 +61166,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 25 11:28:27 2026 \u002B0100",
         "message": "refactor: generate the arity copies of the library from templates (#1303)"
+      },
+      {
+        "sha": "6a899622405686d6a1f4fc74fc8b8c430ba1d8fa",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
+        "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
       }
     ],
     "labels": [
@@ -61472,7 +61611,8 @@ window.BENCHMARK_DATA = {
       "e31566b2",
       "bc0cdc07",
       "b1c14317",
-      "eaae7966"
+      "eaae7966",
+      "6a899622"
     ],
     "datasets": [
       {
@@ -61915,7 +62055,8 @@ window.BENCHMARK_DATA = {
           548.2163493474325,
           510.5083264033,
           805.3331062610333,
-          741.74601243337
+          741.74601243337,
+          568.1320970535278
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -62339,6 +62480,7 @@ window.BENCHMARK_DATA = {
           1792,
           1792,
           1840,
+          1792,
           1792,
           1792,
           1792,
@@ -62814,7 +62956,8 @@ window.BENCHMARK_DATA = {
           13049.105427668645,
           12185.79248453776,
           15294.930025373187,
-          16141.92778523763
+          16141.92778523763,
+          11689.830224609375
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -63262,7 +63405,8 @@ window.BENCHMARK_DATA = {
           18505,
           18505,
           18504,
-          18505
+          18505,
+          18504
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -63713,7 +63857,8 @@ window.BENCHMARK_DATA = {
           13380.944472176689,
           12451.401317051479,
           16148.007798258464,
-          17118.65346116286
+          17118.65346116286,
+          10954.265400187174
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -64161,7 +64306,8 @@ window.BENCHMARK_DATA = {
           21553,
           21553,
           21552,
-          21553
+          21553,
+          21552
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -64612,7 +64758,8 @@ window.BENCHMARK_DATA = {
           13698.800207955497,
           12570.141755324144,
           16583.589320591516,
-          17168.128369140624
+          17168.128369140624,
+          11440.07706451416
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -65060,7 +65207,8 @@ window.BENCHMARK_DATA = {
           30785,
           30866,
           30785,
-          30785
+          30785,
+          30780
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -65511,7 +65659,8 @@ window.BENCHMARK_DATA = {
           263.66838194529214,
           251.48872276941935,
           463.2005105018616,
-          359.1310906043419
+          359.1310906043419,
+          325.1832333246867
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -65677,6 +65826,7 @@ window.BENCHMARK_DATA = {
           904,
           904,
           904,
+          960,
           960,
           960,
           960,
@@ -66410,7 +66560,8 @@ window.BENCHMARK_DATA = {
           1081.461081759135,
           998.8618200937907,
           1571.1769037246704,
-          1397.5947480519612
+          1397.5947480519612,
+          1225.7216723124186
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -66784,6 +66935,7 @@ window.BENCHMARK_DATA = {
           3600,
           3600,
           3600,
+          3280,
           3280,
           3280,
           3280,
@@ -69494,6 +69646,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 25 11:28:27 2026 \u002B0100",
         "message": "refactor: generate the arity copies of the library from templates (#1303)"
+      },
+      {
+        "sha": "6a899622405686d6a1f4fc74fc8b8c430ba1d8fa",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
+        "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
       }
     ],
     "labels": [
@@ -69933,7 +70091,8 @@ window.BENCHMARK_DATA = {
       "e31566b2",
       "bc0cdc07",
       "b1c14317",
-      "eaae7966"
+      "eaae7966",
+      "6a899622"
     ],
     "datasets": [
       {
@@ -70376,7 +70535,8 @@ window.BENCHMARK_DATA = {
           17.281792197624842,
           17.113098659118016,
           17.60710807442665,
-          20.68332246740659
+          20.68332246740659,
+          20.70207450858184
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -70606,6 +70766,7 @@ window.BENCHMARK_DATA = {
           160,
           160,
           160,
+          136,
           136,
           136,
           136,
@@ -71275,7 +71436,8 @@ window.BENCHMARK_DATA = {
           91.24676053524017,
           93.78232738176982,
           96.38044255574545,
-          107.79988765716553
+          107.79988765716553,
+          105.8095377939088
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -71441,6 +71603,7 @@ window.BENCHMARK_DATA = {
           576,
           576,
           576,
+          504,
           504,
           504,
           504,
@@ -72174,7 +72337,8 @@ window.BENCHMARK_DATA = {
           28.396117397149403,
           27.85584480028886,
           28.366655457019807,
-          36.40004096428553
+          36.40004096428553,
+          33.06778895457585
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -72308,6 +72472,7 @@ window.BENCHMARK_DATA = {
           200,
           200,
           200,
+          216,
           216,
           216,
           216,
@@ -73073,7 +73238,8 @@ window.BENCHMARK_DATA = {
           1276.886209233602,
           1357.1619035085043,
           1441.8592055002848,
-          920.514010974339
+          920.514010974339,
+          890.66306031545
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -73234,6 +73400,7 @@ window.BENCHMARK_DATA = {
           2096,
           2096,
           2096,
+          2088,
           2088,
           2088,
           2088,
@@ -73972,7 +74139,8 @@ window.BENCHMARK_DATA = {
           1975.5861656188965,
           1949.0902413686117,
           1961.448346358079,
-          1378.1693978627522
+          1378.1693978627522,
+          1271.371021525065
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -74133,6 +74301,7 @@ window.BENCHMARK_DATA = {
           5048,
           5048,
           5048,
+          5032,
           5032,
           5032,
           5032,
@@ -74871,7 +75040,8 @@ window.BENCHMARK_DATA = {
           1510.1117201585037,
           1693.427652613322,
           1613.7925111134848,
-          1174.8286191304526
+          1174.8286191304526,
+          1105.0347756703695
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -75319,6 +75489,7 @@ window.BENCHMARK_DATA = {
           2755,
           2755,
           2755,
+          2751,
           2751
         ],
         "borderColor": "#4A6FA5",
@@ -76857,6 +77028,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 25 11:28:27 2026 \u002B0100",
         "message": "refactor: generate the arity copies of the library from templates (#1303)"
+      },
+      {
+        "sha": "6a899622405686d6a1f4fc74fc8b8c430ba1d8fa",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
+        "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
       }
     ],
     "labels": [
@@ -77113,7 +77290,8 @@ window.BENCHMARK_DATA = {
       "e31566b2",
       "bc0cdc07",
       "b1c14317",
-      "eaae7966"
+      "eaae7966",
+      "6a899622"
     ],
     "datasets": [
       {
@@ -77373,7 +77551,8 @@ window.BENCHMARK_DATA = {
           1919.2157622117263,
           2367.4574142456054,
           1500.4141780308314,
-          2385.7510332743327
+          2385.7510332743327,
+          2233.0068765367782
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -77519,6 +77698,7 @@ window.BENCHMARK_DATA = {
           5264,
           5264,
           5264,
+          5296,
           5296,
           5296,
           5296,
@@ -77906,7 +78086,8 @@ window.BENCHMARK_DATA = {
           2145.851046342116,
           2521.340813773019,
           1755.2597040029673,
-          2364.104610988072
+          2364.104610988072,
+          2573.6820620023286
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -78171,7 +78352,8 @@ window.BENCHMARK_DATA = {
           7385,
           7385,
           7385,
-          7385
+          7385,
+          7384
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -78439,7 +78621,8 @@ window.BENCHMARK_DATA = {
           3451.0130737849645,
           4251.286849466959,
           2792.857094355992,
-          4318.709156799317
+          4318.709156799317,
+          4187.223253690279
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -78630,6 +78813,7 @@ window.BENCHMARK_DATA = {
           10920,
           10920,
           10920,
+          9864,
           9864,
           9864,
           9864,
@@ -78972,7 +79156,8 @@ window.BENCHMARK_DATA = {
           747160.2229166667,
           946675.5390625,
           521387.3856670673,
-          1057393.4299479167
+          1057393.4299479167,
+          807803.4451822917
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -79237,7 +79422,8 @@ window.BENCHMARK_DATA = {
           92333,
           92253,
           92558,
-          92860
+          92860,
+          91795
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -79505,7 +79691,8 @@ window.BENCHMARK_DATA = {
           265650.34019252233,
           333900.2607421875,
           205487.27558244977,
-          302479.8464167668
+          302479.8464167668,
+          315781.4835379464
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -79770,7 +79957,8 @@ window.BENCHMARK_DATA = {
           54382,
           54382,
           54379,
-          54382
+          54382,
+          54356
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -80038,7 +80226,8 @@ window.BENCHMARK_DATA = {
           299896.4658203125,
           379890.02936197916,
           259127.00574669472,
-          348529.6164550781
+          348529.6164550781,
+          361219.42745535716
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -80303,7 +80492,8 @@ window.BENCHMARK_DATA = {
           65609,
           65559,
           65599,
-          65479
+          65479,
+          65468
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -81727,6 +81917,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 25 11:28:27 2026 \u002B0100",
         "message": "refactor: generate the arity copies of the library from templates (#1303)"
+      },
+      {
+        "sha": "6a899622405686d6a1f4fc74fc8b8c430ba1d8fa",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
+        "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
       }
     ],
     "labels": [
@@ -81964,7 +82160,8 @@ window.BENCHMARK_DATA = {
       "e31566b2",
       "bc0cdc07",
       "b1c14317",
-      "eaae7966"
+      "eaae7966",
+      "6a899622"
     ],
     "datasets": [
       {
@@ -82205,7 +82402,8 @@ window.BENCHMARK_DATA = {
           25440.23276570638,
           26642.810986328124,
           25296.09548011193,
-          25672.320725504556
+          25672.320725504556,
+          25445.06138712565
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -82332,6 +82530,7 @@ window.BENCHMARK_DATA = {
           56536,
           56536,
           56536,
+          56544,
           56544,
           56544,
           56544,
@@ -82700,7 +82899,8 @@ window.BENCHMARK_DATA = {
           21476.25994001116,
           22198.654002598352,
           22203.76642862956,
-          22163.80977783203
+          22163.80977783203,
+          22061.278482290414
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -82788,6 +82988,7 @@ window.BENCHMARK_DATA = {
           40688,
           40688,
           40688,
+          40768,
           40768,
           40768,
           40768,
@@ -83195,7 +83396,8 @@ window.BENCHMARK_DATA = {
           81801.97840983073,
           83707.98322753907,
           80774.47450358073,
-          83330.14144662711
+          83330.14144662711,
+          79452.98482572116
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -83434,6 +83636,7 @@ window.BENCHMARK_DATA = {
           158241,
           158241,
           158240,
+          158241,
           158241,
           158241,
           158241,
@@ -83690,7 +83893,8 @@ window.BENCHMARK_DATA = {
           188816.56420898438,
           182573.9359654018,
           179236.36803385417,
-          184176.58719308037
+          184176.58719308037,
+          191041.55690104168
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -83933,6 +84137,7 @@ window.BENCHMARK_DATA = {
           423564,
           423564,
           423539,
+          423564,
           423564,
           423564,
           423564,
@@ -84185,7 +84390,8 @@ window.BENCHMARK_DATA = {
           279857.3326822917,
           287096.7439528245,
           262223.14469401044,
-          265819.4310546875
+          265819.4310546875,
+          258406.517578125
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -84431,7 +84637,8 @@ window.BENCHMARK_DATA = {
           378537,
           378537,
           378539,
-          378539
+          378539,
+          378537
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -84680,7 +84887,8 @@ window.BENCHMARK_DATA = {
           390686.8332170759,
           369585.0795522836,
           387915.4896809896,
-          400710.0741861979
+          400710.0741861979,
+          398000.0821289063
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -84923,6 +85131,7 @@ window.BENCHMARK_DATA = {
           943721,
           943722,
           943883,
+          943763,
           943763,
           943763,
           943763,
@@ -86350,6 +86559,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 25 11:28:27 2026 \u002B0100",
         "message": "refactor: generate the arity copies of the library from templates (#1303)"
+      },
+      {
+        "sha": "6a899622405686d6a1f4fc74fc8b8c430ba1d8fa",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
+        "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
       }
     ],
     "labels": [
@@ -86587,7 +86802,8 @@ window.BENCHMARK_DATA = {
       "e31566b2",
       "bc0cdc07",
       "b1c14317",
-      "eaae7966"
+      "eaae7966",
+      "6a899622"
     ],
     "datasets": [
       {
@@ -86828,7 +87044,8 @@ window.BENCHMARK_DATA = {
           35544.57845834585,
           35007.79849853516,
           53379.63770403181,
-          46570.572733561195
+          46570.572733561195,
+          36529.13049316406
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -87050,6 +87267,7 @@ window.BENCHMARK_DATA = {
           96832,
           96832,
           96880,
+          96832,
           96832,
           96832,
           96832,
@@ -87323,7 +87541,8 @@ window.BENCHMARK_DATA = {
           13432.032171630859,
           13063.951848347982,
           26979.064368614785,
-          17460.89141191755
+          17460.89141191755,
+          17865.37710571289
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -87569,7 +87788,8 @@ window.BENCHMARK_DATA = {
           32641,
           32641,
           32640,
-          32641
+          32641,
+          32640
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -87818,7 +88038,8 @@ window.BENCHMARK_DATA = {
           81674.91761125837,
           77918.21255258414,
           126497.73638044085,
-          101062.64426832933
+          101062.64426832933,
+          87151.35002441406
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -88055,6 +88276,7 @@ window.BENCHMARK_DATA = {
           190017,
           190017,
           190016,
+          190017,
           190017,
           190017,
           190017,
@@ -88313,7 +88535,8 @@ window.BENCHMARK_DATA = {
           539139.1408203125,
           512013.1802133414,
           586534.2661132812,
-          683917.247265625
+          683917.247265625,
+          431871.49162946426
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -88559,7 +88782,8 @@ window.BENCHMARK_DATA = {
           836541,
           836541,
           836452,
-          836541
+          836541,
+          836449
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -88808,7 +89032,8 @@ window.BENCHMARK_DATA = {
           813311.0590494792,
           791139.3884626116,
           962245.9044596354,
-          1030076.9782552083
+          1030076.9782552083,
+          682844.1602213542
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -89054,7 +89279,8 @@ window.BENCHMARK_DATA = {
           1139725,
           1139725,
           1139645,
-          1139725
+          1139725,
+          1139645
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -89303,7 +89529,8 @@ window.BENCHMARK_DATA = {
           967901.0609375,
           928225.7340262277,
           1123259.3135416666,
-          1244958.9301060268
+          1244958.9301060268,
+          827248.9750600961
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -89549,7 +89776,8 @@ window.BENCHMARK_DATA = {
           2194325,
           2194573,
           2194291,
-          2194291
+          2194291,
+          2194284
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -90973,6 +91201,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 25 11:28:27 2026 \u002B0100",
         "message": "refactor: generate the arity copies of the library from templates (#1303)"
+      },
+      {
+        "sha": "6a899622405686d6a1f4fc74fc8b8c430ba1d8fa",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
+        "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
       }
     ],
     "labels": [
@@ -91210,7 +91444,8 @@ window.BENCHMARK_DATA = {
       "e31566b2",
       "bc0cdc07",
       "b1c14317",
-      "eaae7966"
+      "eaae7966",
+      "6a899622"
     ],
     "datasets": [
       {
@@ -91451,7 +91686,8 @@ window.BENCHMARK_DATA = {
           79675.75291090745,
           82630.97038922991,
           116108.88567708334,
-          79118.55897739956
+          79118.55897739956,
+          75232.31533377511
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -91683,6 +91919,7 @@ window.BENCHMARK_DATA = {
           105745,
           105745,
           105744,
+          105745,
           105745,
           105745,
           105745,
@@ -91946,7 +92183,8 @@ window.BENCHMARK_DATA = {
           50257.5184773763,
           52751.32170003255,
           59495.18271280925,
-          50535.94956461588
+          50535.94956461588,
+          48977.08595377604
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -92192,6 +92430,7 @@ window.BENCHMARK_DATA = {
           121101,
           121101,
           121097,
+          121101,
           121101
         ],
         "borderColor": "#E84393",
@@ -92441,7 +92680,8 @@ window.BENCHMARK_DATA = {
           1441292.9719587055,
           1476262.5357142857,
           1249286.4485212055,
-          1428144.25390625
+          1428144.25390625,
+          1259688.9638020834
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -92687,6 +92927,7 @@ window.BENCHMARK_DATA = {
           1048406,
           1048326,
           1048285,
+          1048326,
           1048326
         ],
         "borderColor": "#A052B0",
@@ -92936,7 +93177,8 @@ window.BENCHMARK_DATA = {
           1838908.3839285714,
           1944497.548828125,
           1680115.999624399,
-          1830846.06328125
+          1830846.06328125,
+          1641770.691796875
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -93182,7 +93424,8 @@ window.BENCHMARK_DATA = {
           1515916,
           1515871,
           1515722,
-          1515860
+          1515860,
+          1515916
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -93431,7 +93674,8 @@ window.BENCHMARK_DATA = {
           1707385.303515625,
           1759047.4875,
           1543832.9926382212,
-          1758535.0073617788
+          1758535.0073617788,
+          1465324.11015625
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -93677,7 +93921,8 @@ window.BENCHMARK_DATA = {
           2221384,
           2221384,
           2221357,
-          2221384
+          2221384,
+          2221424
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -93924,7 +94169,8 @@ window.BENCHMARK_DATA = {
           194884.2448404948,
           178727.36982421874,
           189873.42982991537,
-          169955.8432804988
+          169955.8432804988,
+          159119.1173014323
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -94151,6 +94397,7 @@ window.BENCHMARK_DATA = {
           265345,
           265345,
           265344,
+          265345,
           265345,
           265345,
           265345,
@@ -95544,6 +95791,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 25 11:28:27 2026 \u002B0100",
         "message": "refactor: generate the arity copies of the library from templates (#1303)"
+      },
+      {
+        "sha": "6a899622405686d6a1f4fc74fc8b8c430ba1d8fa",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
+        "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
       }
     ],
     "labels": [
@@ -95773,7 +96026,8 @@ window.BENCHMARK_DATA = {
       "e31566b2",
       "bc0cdc07",
       "b1c14317",
-      "eaae7966"
+      "eaae7966",
+      "6a899622"
     ],
     "datasets": [
       {
@@ -96006,7 +96260,8 @@ window.BENCHMARK_DATA = {
           350.1862310996422,
           468.50798784891765,
           575.1210476801946,
-          504.6345808506012
+          504.6345808506012,
+          331.4714874823888
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -96125,6 +96380,7 @@ window.BENCHMARK_DATA = {
           1544,
           1544,
           1560,
+          1568,
           1568,
           1568,
           1568,
@@ -96485,7 +96741,8 @@ window.BENCHMARK_DATA = {
           207.0382354600089,
           303.0903433391026,
           340.7441369203421,
-          281.1937257693364
+          281.1937257693364,
+          219.52892939249674
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -96497,6 +96754,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1088,
           1088,
           1088,
           1088,
@@ -96964,7 +97222,8 @@ window.BENCHMARK_DATA = {
           297.9472572008769,
           409.7972651163737,
           464.70461893081665,
-          372.90056699117025
+          372.90056699117025,
+          298.963446360368
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -97128,6 +97387,7 @@ window.BENCHMARK_DATA = {
           1784,
           1784,
           1784,
+          1392,
           1392,
           1392,
           1392,
@@ -97443,7 +97703,8 @@ window.BENCHMARK_DATA = {
           19377.86112467448,
           45987.0759765625,
           23340.428156926082,
-          72186.0737492488
+          72186.0737492488,
+          34916.022181919645
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -97681,7 +97942,8 @@ window.BENCHMARK_DATA = {
           10133,
           10030,
           10009,
-          10141
+          10141,
+          10029
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -97922,7 +98184,8 @@ window.BENCHMARK_DATA = {
           4861.2126132420135,
           7299.576499394008,
           7459.476373799642,
-          7546.7213902791345
+          7546.7213902791345,
+          5351.485038757324
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -98149,6 +98412,7 @@ window.BENCHMARK_DATA = {
           10248,
           10248,
           10416,
+          10248,
           10248,
           10248,
           10248,
@@ -98401,7 +98665,8 @@ window.BENCHMARK_DATA = {
           4281.5479008992515,
           7157.785451253255,
           6388.768987528483,
-          7577.499829973493
+          7577.499829973493,
+          4956.909050623576
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -98639,6 +98904,7 @@ window.BENCHMARK_DATA = {
           11848,
           11854,
           11848,
+          11854,
           11854
         ],
         "borderColor": "#4A6FA5",
@@ -100015,6 +100281,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 25 11:28:27 2026 \u002B0100",
         "message": "refactor: generate the arity copies of the library from templates (#1303)"
+      },
+      {
+        "sha": "6a899622405686d6a1f4fc74fc8b8c430ba1d8fa",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
+        "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
       }
     ],
     "labels": [
@@ -100244,7 +100516,8 @@ window.BENCHMARK_DATA = {
       "e31566b2",
       "bc0cdc07",
       "b1c14317",
-      "eaae7966"
+      "eaae7966",
+      "6a899622"
     ],
     "datasets": [
       {
@@ -100477,7 +100750,8 @@ window.BENCHMARK_DATA = {
           1232.038838704427,
           1664.2943426767986,
           1956.750194277082,
-          1609.919411722819
+          1609.919411722819,
+          1229.1092077891033
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -100596,6 +100870,7 @@ window.BENCHMARK_DATA = {
           4016,
           4016,
           4032,
+          4040,
           4040,
           4040,
           4040,
@@ -100956,7 +101231,8 @@ window.BENCHMARK_DATA = {
           742.2017166273935,
           1096.6006115595499,
           1193.2969239552815,
-          1016.8413633619036
+          1016.8413633619036,
+          798.7594551722209
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -100968,6 +101244,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2960,
           2960,
           2960,
           2960,
@@ -101435,7 +101712,8 @@ window.BENCHMARK_DATA = {
           2366.510956319173,
           3412.2430102030435,
           3767.347191874186,
-          3448.1497835795085
+          3448.1497835795085,
+          2577.5928033682017
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -101599,6 +101877,7 @@ window.BENCHMARK_DATA = {
           8600,
           8600,
           8600,
+          8328,
           8328,
           8328,
           8328,
@@ -101914,7 +102193,8 @@ window.BENCHMARK_DATA = {
           30985.23310953776,
           61378.59610188802,
           43430.30114746094,
-          88308.50071498325
+          88308.50071498325,
+          45375.40601806641
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -102152,7 +102432,8 @@ window.BENCHMARK_DATA = {
           25220,
           25114,
           25108,
-          25226
+          25226,
+          25114
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -102393,7 +102674,8 @@ window.BENCHMARK_DATA = {
           13924.229314168295,
           22438.687596247746,
           20799.90998128255,
-          24294.142885480607
+          24294.142885480607,
+          15916.013739449638
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -102631,6 +102913,7 @@ window.BENCHMARK_DATA = {
           23480,
           23481,
           23480,
+          23481,
           23481
         ],
         "borderColor": "#5E2750",
@@ -102872,7 +103155,8 @@ window.BENCHMARK_DATA = {
           17463.795955403646,
           27230.504541015624,
           27229.722008841378,
-          30286.617918904623
+          30286.617918904623,
+          19562.742642211913
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -103110,6 +103394,7 @@ window.BENCHMARK_DATA = {
           55213,
           55216,
           55213,
+          55216,
           55216
         ],
         "borderColor": "#4A6FA5",
@@ -104486,6 +104771,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 25 11:28:27 2026 \u002B0100",
         "message": "refactor: generate the arity copies of the library from templates (#1303)"
+      },
+      {
+        "sha": "6a899622405686d6a1f4fc74fc8b8c430ba1d8fa",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
+        "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
       }
     ],
     "labels": [
@@ -104715,7 +105006,8 @@ window.BENCHMARK_DATA = {
       "e31566b2",
       "bc0cdc07",
       "b1c14317",
-      "eaae7966"
+      "eaae7966",
+      "6a899622"
     ],
     "datasets": [
       {
@@ -104948,7 +105240,8 @@ window.BENCHMARK_DATA = {
           101488.15153808593,
           131434.8371907552,
           160187.09298270088,
-          131303.72005208334
+          131303.72005208334,
+          98513.61763218472
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -105180,6 +105473,7 @@ window.BENCHMARK_DATA = {
           273321,
           273321,
           273320,
+          273321,
           273321,
           273321,
           273321,
@@ -105427,7 +105721,8 @@ window.BENCHMARK_DATA = {
           61422.69086100261,
           90003.26826695034,
           100193.34822904147,
-          84872.1139892578
+          84872.1139892578,
+          67113.21479492188
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -105665,6 +105960,7 @@ window.BENCHMARK_DATA = {
           208881,
           208883,
           208881,
+          208883,
           208883
         ],
         "borderColor": "#E84393",
@@ -105906,7 +106202,8 @@ window.BENCHMARK_DATA = {
           219939.09458007812,
           314110.54453822545,
           341798.4847130409,
-          315305.2211263021
+          315305.2211263021,
+          241670.85467998797
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -106144,7 +106441,8 @@ window.BENCHMARK_DATA = {
           637529,
           637530,
           637530,
-          637530
+          637530,
+          637529
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -106385,7 +106683,8 @@ window.BENCHMARK_DATA = {
           894038.731998698,
           1527173.3822916667,
           1314797.3816964286,
-          1525495.8241436298
+          1525495.8241436298,
+          1102026.7735677084
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -106623,7 +106922,8 @@ window.BENCHMARK_DATA = {
           1692673,
           1692680,
           1692567,
-          1692792
+          1692792,
+          1692674
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -106864,7 +107164,8 @@ window.BENCHMARK_DATA = {
           988399.7110026042,
           1703056.5061197917,
           1422557.1884765625,
-          1772430.084375
+          1772430.084375,
+          1180312.185171274
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -107102,6 +107403,7 @@ window.BENCHMARK_DATA = {
           1468799,
           1468916,
           1468806,
+          1468916,
           1468916
         ],
         "borderColor": "#5E2750",
@@ -107343,7 +107645,8 @@ window.BENCHMARK_DATA = {
           2066259.9924479167,
           3031637.9614583333,
           2979601.959309896,
-          3084559.9557291665
+          3084559.9557291665,
+          2122760.51484375
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -107581,6 +107884,7 @@ window.BENCHMARK_DATA = {
           4803191,
           4803385,
           4803191,
+          4803387,
           4803387
         ],
         "borderColor": "#4A6FA5",
@@ -108753,6 +109057,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 25 11:28:27 2026 \u002B0100",
         "message": "refactor: generate the arity copies of the library from templates (#1303)"
+      },
+      {
+        "sha": "6a899622405686d6a1f4fc74fc8b8c430ba1d8fa",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
+        "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
       }
     ],
     "labels": [
@@ -108948,7 +109258,8 @@ window.BENCHMARK_DATA = {
       "e31566b2",
       "bc0cdc07",
       "b1c14317",
-      "eaae7966"
+      "eaae7966",
+      "6a899622"
     ],
     "datasets": [
       {
@@ -109147,7 +109458,8 @@ window.BENCHMARK_DATA = {
           175.346190231187,
           362.82917108535764,
           352.2739982922872,
-          381.6638825620924
+          381.6638825620924,
+          297.7397377649943
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -109232,6 +109544,7 @@ window.BENCHMARK_DATA = {
           1024,
           1024,
           1024,
+          1032,
           1032,
           1032,
           1032,
@@ -109558,7 +109871,8 @@ window.BENCHMARK_DATA = {
           266.2139723141988,
           431.58696241378783,
           447.0589878718058,
-          511.17261988776073
+          511.17261988776073,
+          401.5059544245402
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -109570,6 +109884,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          1616,
           1616,
           1616,
           1616,
@@ -109969,7 +110284,8 @@ window.BENCHMARK_DATA = {
           357.2061401685079,
           652.1643225987752,
           642.5639598210653,
-          716.9664124170939
+          716.9664124170939,
+          528.4767319361368
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -110099,6 +110415,7 @@ window.BENCHMARK_DATA = {
           2632,
           2632,
           2632,
+          1896,
           1896,
           1896,
           1896,
@@ -110380,7 +110697,8 @@ window.BENCHMARK_DATA = {
           43237.50001878005,
           135319.48681640625,
           209404.02864583334,
-          76641.37403971354
+          76641.37403971354,
+          58565.00166015625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -110584,6 +110902,7 @@ window.BENCHMARK_DATA = {
           23318,
           23525,
           23302,
+          23307,
           23307
         ],
         "borderColor": "#A052B0",
@@ -110791,7 +111110,8 @@ window.BENCHMARK_DATA = {
           7277.855466206868,
           15507.467828369141,
           16154.744040352958,
-          13693.980824061802
+          13693.980824061802,
+          10777.832420857747
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -110995,6 +111315,7 @@ window.BENCHMARK_DATA = {
           19544,
           19740,
           19554,
+          19515,
           19515
         ],
         "borderColor": "#5E2750",
@@ -111202,7 +111523,8 @@ window.BENCHMARK_DATA = {
           5182.451542780949,
           10796.023298136393,
           11742.031863621303,
-          8965.613544170674
+          8965.613544170674,
+          7034.481722005208
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -111406,7 +111728,8 @@ window.BENCHMARK_DATA = {
           14332,
           14320,
           14332,
-          14324
+          14324,
+          14325
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -112578,6 +112901,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 25 11:28:27 2026 \u002B0100",
         "message": "refactor: generate the arity copies of the library from templates (#1303)"
+      },
+      {
+        "sha": "6a899622405686d6a1f4fc74fc8b8c430ba1d8fa",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
+        "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
       }
     ],
     "labels": [
@@ -112773,7 +113102,8 @@ window.BENCHMARK_DATA = {
       "e31566b2",
       "bc0cdc07",
       "b1c14317",
-      "eaae7966"
+      "eaae7966",
+      "6a899622"
     ],
     "datasets": [
       {
@@ -112972,7 +113302,8 @@ window.BENCHMARK_DATA = {
           883.1144435882568,
           1577.6798531668526,
           1549.590349960327,
-          1627.5372278849284
+          1627.5372278849284,
+          1251.128347269694
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -113057,6 +113388,7 @@ window.BENCHMARK_DATA = {
           3040,
           3040,
           3040,
+          3048,
           3048,
           3048,
           3048,
@@ -113383,7 +113715,8 @@ window.BENCHMARK_DATA = {
           850.7481497984666,
           1429.668519292559,
           1549.307069015503,
-          1586.0245775495257
+          1586.0245775495257,
+          1170.3315493265789
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -113395,6 +113728,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          3488,
           3488,
           3488,
           3488,
@@ -113794,7 +114128,8 @@ window.BENCHMARK_DATA = {
           2484.261642728533,
           4376.795480855306,
           4109.267585245768,
-          4717.045696803501
+          4717.045696803501,
+          3197.846113586426
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -113924,6 +114259,7 @@ window.BENCHMARK_DATA = {
           9440,
           9440,
           9440,
+          8528,
           8528,
           8528,
           8528,
@@ -114205,7 +114541,8 @@ window.BENCHMARK_DATA = {
           58428.826416015625,
           179410.96176757812,
           251034.81643880208,
-          117622.53039550781
+          117622.53039550781,
+          89806.76732584635
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -114409,7 +114746,8 @@ window.BENCHMARK_DATA = {
           41152,
           41383,
           41155,
-          41146
+          41146,
+          41144
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -114616,7 +114954,8 @@ window.BENCHMARK_DATA = {
           13303.522497558593,
           27221.508723958334,
           27896.094838460285,
-          23377.556045532227
+          23377.556045532227,
+          18916.86962076823
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -114820,6 +115159,7 @@ window.BENCHMARK_DATA = {
           30095,
           32328,
           30101,
+          30082,
           30082
         ],
         "borderColor": "#5E2750",
@@ -115027,7 +115367,8 @@ window.BENCHMARK_DATA = {
           23699.222475179038,
           40292.838016764326,
           45148.68947753906,
-          36824.6584777832
+          36824.6584777832,
+          28429.80047200521
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -115231,6 +115572,7 @@ window.BENCHMARK_DATA = {
           60496,
           60497,
           60496,
+          60493,
           60493
         ],
         "borderColor": "#4A6FA5",
@@ -116403,6 +116745,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 25 11:28:27 2026 \u002B0100",
         "message": "refactor: generate the arity copies of the library from templates (#1303)"
+      },
+      {
+        "sha": "6a899622405686d6a1f4fc74fc8b8c430ba1d8fa",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
+        "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
       }
     ],
     "labels": [
@@ -116598,7 +116946,8 @@ window.BENCHMARK_DATA = {
       "e31566b2",
       "bc0cdc07",
       "b1c14317",
-      "eaae7966"
+      "eaae7966",
+      "6a899622"
     ],
     "datasets": [
       {
@@ -116797,7 +117146,8 @@ window.BENCHMARK_DATA = {
           82454.33197021484,
           139035.33522135418,
           130854.67672293527,
-          142863.8376953125
+          142863.8376953125,
+          109054.81080979567
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -117001,7 +117351,8 @@ window.BENCHMARK_DATA = {
           224809,
           224809,
           224809,
-          224809
+          224809,
+          224808
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -117208,7 +117559,8 @@ window.BENCHMARK_DATA = {
           69421.82116699219,
           115683.83402913412,
           124666.65509440104,
-          122557.44002859933
+          122557.44002859933,
+          94624.54300130208
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -117402,6 +117754,7 @@ window.BENCHMARK_DATA = {
           209409,
           209409,
           209408,
+          209409,
           209409,
           209409,
           209409,
@@ -117619,7 +117972,8 @@ window.BENCHMARK_DATA = {
           234758.57358022837,
           370037.4802734375,
           348575.4121419271,
-          405849.38446514425
+          405849.38446514425,
+          287335.9771484375
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -117821,6 +118175,7 @@ window.BENCHMARK_DATA = {
           569232,
           569234,
           569233,
+          569234,
           569234,
           569234,
           569234
@@ -118030,7 +118385,8 @@ window.BENCHMARK_DATA = {
           2034740.0278645833,
           4047865.13671875,
           4224481.972916666,
-          3147712.044921875
+          3147712.044921875,
+          2420853.5497395834
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -118234,7 +118590,8 @@ window.BENCHMARK_DATA = {
           1936409,
           1936550,
           1936429,
-          1936119
+          1936119,
+          1936120
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -118441,7 +118798,8 @@ window.BENCHMARK_DATA = {
           651439.8333333334,
           1242263.643359375,
           1186836.6273716518,
-          1006057.140625
+          1006057.140625,
+          774553.4455729167
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -118645,7 +119003,8 @@ window.BENCHMARK_DATA = {
           1119048,
           1342629,
           1119153,
-          1117076
+          1117076,
+          1117064
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -118852,7 +119211,8 @@ window.BENCHMARK_DATA = {
           2459543.8487723214,
           3894832.2485677083,
           4144298.481026786,
-          3494362.469308036
+          3494362.469308036,
+          2732385.701432292
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -119056,6 +119416,7 @@ window.BENCHMARK_DATA = {
           5051808,
           5051747,
           5051944,
+          5051646,
           5051646
         ],
         "borderColor": "#4A6FA5",
@@ -120228,6 +120589,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Dec 25 11:28:27 2026 \u002B0100",
         "message": "refactor: generate the arity copies of the library from templates (#1303)"
+      },
+      {
+        "sha": "6a899622405686d6a1f4fc74fc8b8c430ba1d8fa",
+        "author": "Valentin Breu\u00DF",
+        "date": "Tue Dec 29 14:56:44 2026 \u002B0100",
+        "message": "fix: apply indexer setups of a hidden or sibling interface (#1308)"
       }
     ],
     "labels": [
@@ -120423,7 +120790,8 @@ window.BENCHMARK_DATA = {
       "e31566b2",
       "bc0cdc07",
       "b1c14317",
-      "eaae7966"
+      "eaae7966",
+      "6a899622"
     ],
     "datasets": [
       {
@@ -120622,7 +120990,8 @@ window.BENCHMARK_DATA = {
           2091.800878397624,
           2058.5395988464356,
           3550.9250127156574,
-          3478.044234957014
+          3478.044234957014,
+          2876.213958613078
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -120707,6 +121076,7 @@ window.BENCHMARK_DATA = {
           2288,
           2288,
           2288,
+          2296,
           2296,
           2296,
           2296,
@@ -121033,7 +121403,8 @@ window.BENCHMARK_DATA = {
           1947.2955913543701,
           1914.3318394881028,
           3056.263168879918,
-          3048.7291785020093
+          3048.7291785020093,
+          2607.9713574727375
         ],
         "borderColor": "#E84393",
         "backgroundColor": "#E84393",
@@ -121045,6 +121416,7 @@ window.BENCHMARK_DATA = {
         "label": "Imposter memory",
         "unit": "b",
         "data": [
+          2288,
           2288,
           2288,
           2288,
@@ -121444,7 +121816,8 @@ window.BENCHMARK_DATA = {
           2159.36350103525,
           2137.5244214194163,
           3373.951186861311,
-          3439.1441309792654
+          3439.1441309792654,
+          2918.526006189982
         ],
         "borderColor": "#FF8C00",
         "backgroundColor": "#FF8C00",
@@ -121574,6 +121947,7 @@ window.BENCHMARK_DATA = {
           2912,
           2912,
           2912,
+          2640,
           2640,
           2640,
           2640,
@@ -121855,7 +122229,8 @@ window.BENCHMARK_DATA = {
           7730.300667317709,
           7680.133694240025,
           14393.652010091146,
-          14377.790898640951
+          14377.790898640951,
+          11387.78759765625
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -122054,6 +122429,7 @@ window.BENCHMARK_DATA = {
           11048,
           11048,
           11384,
+          11048,
           11048,
           11048,
           11048,
@@ -122266,7 +122642,8 @@ window.BENCHMARK_DATA = {
           6824.594030761718,
           6482.612029012044,
           12569.428803507488,
-          12591.09979901995
+          12591.09979901995,
+          9588.758452351887
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -122470,7 +122847,8 @@ window.BENCHMARK_DATA = {
           14633,
           15025,
           14633,
-          14633
+          14633,
+          15025
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -122677,7 +123055,8 @@ window.BENCHMARK_DATA = {
           7185.335112058199,
           6980.746184794108,
           13372.066225324359,
-          13154.749142238072
+          13154.749142238072,
+          10147.80387878418
         ],
         "borderColor": "#4A6FA5",
         "backgroundColor": "#4A6FA5",
@@ -122878,6 +123257,7 @@ window.BENCHMARK_DATA = {
           14781,
           14620,
           14614,
+          14620,
           14620,
           14620,
           14620,
