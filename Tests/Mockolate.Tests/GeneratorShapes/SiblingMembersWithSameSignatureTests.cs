@@ -120,4 +120,74 @@ public sealed class SiblingMembersWithSameSignatureTests
 		await That(((IFirstSibling)sut).Name).IsEqualTo("first");
 		await That(((ISecondSibling)sut).Name).IsEqualTo("second");
 	}
+
+	[Test]
+	public async Task WithCombinedMock_WhenAdditionalInterfaceHasSiblings_ShouldReachBothInterfaces()
+	{
+		ISiblingMembersHost sut = ISiblingMembersHost.CreateMock().Implementing<ISiblingMembersWithSameSignature>();
+		sut.Mock.As<ISiblingMembersWithSameSignature>().Setup.Name.Returns("first");
+		sut.Mock.As<ISiblingMembersWithSameSignature>().As<ISecondSibling>().Setup.Name.Returns("second");
+		((ISecondSibling)sut).Mock.Setup[1].Returns(6);
+		((IFirstSibling)sut).Mock.Setup[1].Returns(5);
+
+		await That(((IFirstSibling)sut).Name).IsEqualTo("first");
+		await That(((ISecondSibling)sut).Name).IsEqualTo("second");
+		await That(((IFirstSibling)sut)[1]).IsEqualTo(5);
+		await That(((ISecondSibling)sut)[1]).IsEqualTo(6);
+		await That(((ISecondSibling)sut).Mock.Verify.Name.Got()).Once();
+		await That(((IFirstSibling)sut).Mock.Verify[1].Got()).Once();
+	}
+
+	[Test]
+	public async Task WithCombinedMock_WhenHiddenInterfaceIsAlsoImplemented_ShouldReachIt()
+	{
+		ISiblingMembersWithSameSignature sut = ISiblingMembersWithSameSignature.CreateMock().Implementing<ISecondSibling>();
+		sut.Mock.Setup.Name.Returns("first");
+		((ISecondSibling)sut).Mock.Setup.Name.Returns("second");
+
+		await That(((IFirstSibling)sut).Name).IsEqualTo("first");
+		await That(((ISecondSibling)sut).Name).IsEqualTo("second");
+	}
+
+	[Test]
+	public async Task WithCombinedMock_WhenMockedInterfaceHasSiblings_ShouldReachBothInterfaces()
+	{
+		ISiblingMembersWithSameSignature sut = ISiblingMembersWithSameSignature.CreateMock().Implementing<ISiblingMembersHost>();
+		int raised = 0;
+		((ISecondSibling)sut).Changed += (_, _) => raised++;
+		sut.Mock.Setup.All().Returns([1,]);
+		sut.Mock.As<ISecondSibling>().Setup.All().Returns(new[] { 1, 2, });
+		sut.Mock.As<ISecondSibling>().Raise.Changed(null!, EventArgs.Empty);
+
+		await That(((IFirstSibling)sut).All()).IsEqualTo([1,]);
+		await That(((ISecondSibling)sut).All().Cast<int>()).IsEqualTo([1, 2,]);
+		await That(sut.Mock.As<ISecondSibling>().Verify.All()).Once();
+		await That(raised).IsEqualTo(1);
+	}
+
+	[Test]
+	public async Task WithCombinedMock_WhenTheClassImplementsBothInterfaces_ShouldShareTheOverridableMembers()
+	{
+		SiblingMembersImplementation sut = SiblingMembersImplementation.CreateMock().Implementing<ISiblingMembersOfOneClass>();
+		((ISecondClassSibling)sut).Mock.Setup.Get().Returns(7);
+		((IFirstClassSibling)sut).Mock.Setup.Size.Returns(8);
+
+		await That(sut.Get()).IsEqualTo(7);
+		await That(((IFirstClassSibling)sut).Get()).IsEqualTo(7);
+		await That(((ISecondClassSibling)sut).Get()).IsEqualTo(7);
+		await That(((ISecondClassSibling)sut).Size).IsEqualTo(8);
+		await That(sut.Mock.Verify.Get()).Exactly(3);
+	}
+
+	[Test]
+	public async Task WithCombinedMock_WhenTheClassMemberIsNotVirtual_ShouldSetUpEachInterfaceSeparately()
+	{
+		SiblingMembersImplementation sut = SiblingMembersImplementation.CreateMock().Implementing<ISiblingMembersOfOneClass>();
+		((IFirstClassSibling)sut).Mock.Setup.Fixed().Returns(7);
+		((ISecondClassSibling)sut).Mock.Setup.Fixed().Returns(8);
+
+		await That(sut.Fixed()).IsEqualTo(1);
+		await That(((IFirstClassSibling)sut).Fixed()).IsEqualTo(7);
+		await That(((ISecondClassSibling)sut).Fixed()).IsEqualTo(8);
+	}
 }

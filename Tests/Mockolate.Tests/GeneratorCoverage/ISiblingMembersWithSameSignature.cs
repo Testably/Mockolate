@@ -35,3 +35,39 @@ public interface ISecondSibling
 	int this[int slot] { get; set; }
 	string this[string slot] { get; }
 }
+
+/// <summary>
+///     Has no member in common with <see cref="ISiblingMembersWithSameSignature" /> and is combined with it.
+/// </summary>
+public interface ISiblingMembersHost
+{
+	int Count();
+}
+
+public interface ISiblingMembersOfOneClass : IFirstClassSibling, ISecondClassSibling
+{
+}
+
+public interface IFirstClassSibling
+{
+	int Get();
+	int Size { get; }
+	int Fixed();
+}
+
+public interface ISecondClassSibling
+{
+	int Get();
+	int Size { get; }
+	int Fixed();
+}
+
+/// <summary>
+///     Implements the members of two interfaces with one member each, of which <c>Fixed</c> is not virtual.
+/// </summary>
+public class SiblingMembersImplementation : ISiblingMembersOfOneClass
+{
+	public virtual int Get() => 1;
+	public virtual int Size => 1;
+	public int Fixed() => 1;
+}

@@ -6,14 +6,17 @@ namespace Mockolate.SourceGenerators.Sources;
 
 internal static partial class SourceTemplates
 {
+#pragma warning disable S107 // Methods should not have too many parameters
 	public static string MockCombinationClass(
 		string fileName,
 		string name,
 		Class @class,
 		(string Name, Class Class)[] additionalInterfaces,
+		(string Name, Class Class)[] hiddenBaseInterfaces,
 		AutoMockingOptions? autoMocking,
 		bool hasOverloadResolutionPriority,
 		bool useUnionOverloads = false)
+#pragma warning restore S107
 	{
 		EquatableArray<Method>? constructors = (@class as MockClass)?.Constructors;
 		MemberAliases aliases = new();
@@ -22,7 +25,14 @@ internal static partial class SourceTemplates
 			additionalInterfaces = additionalInterfaces
 				.Select(additional => (additional.Name, additional.Class.RebaseOnto(implementor, aliases)))
 				.ToArray();
+			hiddenBaseInterfaces = hiddenBaseInterfaces
+				.Select(hiddenBase => (hiddenBase.Name, hiddenBase.Class.RebaseOnto(implementor, aliases)))
+				.ToArray();
 		}
+
+		// The members of the hidden base interfaces are implemented with the interfaces that inherit them, so they only
+		// add their setup, raise and verify members.
+		(string Name, Class Class)[] surfaceInterfaces = [..additionalInterfaces, ..hiddenBaseInterfaces,];
 
 		string classReference = @class.XmlDocReference;
 		bool hasEvents = @class.AllEvents().Any(x => !x.IsStatic);
@@ -38,14 +48,9 @@ internal static partial class SourceTemplates
 		                          additionalInterfaces.Any(ai => ai.Class.AllEvents().Any(x => x.IsStatic));
 		(bool hasProtectedMembers, bool hasProtectedEvents) = HasProtectedMembers(@class);
 		string mockRegistryName = GetMockRegistryName(@class);
-		Class[] allMemberClasses = new Class[1 + additionalInterfaces.Length];
-		allMemberClasses[0] = @class;
-		for (int memberClassIndex = 0; memberClassIndex < additionalInterfaces.Length; memberClassIndex++)
-		{
-			allMemberClasses[memberClassIndex + 1] = additionalInterfaces[memberClassIndex].Class;
-		}
+		Class[] allMemberClasses = [@class, ..additionalInterfaces.Select(x => x.Class),];
 
-		MemberIdTable memberIds = ComputeMemberIds(aliases, allMemberClasses);
+		MemberIdTable memberIds = ComputeMemberIds(aliases, [@class, ..surfaceInterfaces.Select(x => x.Class),]);
 		string memberIdPrefix = $"global::Mockolate.Mock.{fileName}.";
 		bool overridesEquals = OverridesEquals(@class);
 		bool declaresFinalize = DeclaresFinalize(@class);
@@ -117,7 +122,7 @@ internal static partial class SourceTemplates
 		}
 
 		sb.Append(',').AppendLine();
-		foreach ((string Name, Class Class) additional in additionalInterfaces)
+		foreach ((string Name, Class Class) additional in surfaceInterfaces)
 		{
 			bool additionalHasStaticMembers = additional.Class.AllMethods().Any(x => x.IsStatic) ||
 			                                  additional.Class.AllProperties().Any(x => x.IsStatic);
@@ -192,7 +197,7 @@ internal static partial class SourceTemplates
 		string[]? adapterIgnoredNames = GetAdapterIgnoredNames(allMemberClasses);
 		string? adapterClearHook = GetAdapterClearHook(allMemberClasses);
 		ImplementMockForInterface(sb, mockRegistryName, name, hasEvents, hasProtectedMembers, hasProtectedEvents, hasStaticMembers, hasStaticEvents, adapterIgnoredNames, adapterClearHook, constructorArgumentsName, @class.DisplayString, HasGenericFacadeMethods(@class, MemberType.Public), HasGenericFacadeMethods(@class, MemberType.Protected), GetProtectedSetupName(@class));
-		foreach ((string additionalInterfaceName, Class additionalInterface) in additionalInterfaces)
+		foreach ((string additionalInterfaceName, Class additionalInterface) in surfaceInterfaces)
 		{
 			(bool additionalHasProtectedMembers, bool additionalHasProtectedEvents) = HasProtectedMembers(additionalInterface);
 			ImplementMockForInterface(sb, mockRegistryName, additionalInterfaceName,
@@ -289,7 +294,7 @@ internal static partial class SourceTemplates
 			sb.Append("\t\t#endregion IMockStaticSetupFor").Append(name).AppendLine();
 		}
 
-		foreach ((string Name, Class Class) item in additionalInterfaces)
+		foreach ((string Name, Class Class) item in surfaceInterfaces)
 		{
 			sb.AppendLine();
 			sb.Append("\t\t#region IMockSetupFor").Append(item.Name).AppendLine();
@@ -359,7 +364,7 @@ internal static partial class SourceTemplates
 			sb.Append("\t\t#endregion IMockStaticRaiseOn").Append(name).AppendLine();
 		}
 		
-		foreach ((string Name, Class Class) item in additionalInterfaces)
+		foreach ((string Name, Class Class) item in surfaceInterfaces)
 		{
 			if (item.Class.AllEvents().Any(x => !x.IsStatic))
 			{
@@ -426,7 +431,7 @@ internal static partial class SourceTemplates
 			sb.Append("\t\t#endregion IMockStaticVerifyFor").Append(name).AppendLine();
 		}
 
-		foreach ((string Name, Class Class) item in additionalInterfaces)
+		foreach ((string Name, Class Class) item in surfaceInterfaces)
 		{
 			sb.AppendLine();
 			sb.Append("\t\t#region IMockVerifyFor").Append(item.Name).AppendLine();
@@ -461,7 +466,7 @@ internal static partial class SourceTemplates
 		}
 
 		ImplementGenericFacade(sb, @class, name, mockRegistryName, memberIds, memberIdPrefix);
-		foreach ((string Name, Class Class) item in additionalInterfaces)
+		foreach ((string Name, Class Class) item in surfaceInterfaces)
 		{
 			ImplementGenericFacade(sb, item.Class, item.Name, mockRegistryName, memberIds, memberIdPrefix);
 		}

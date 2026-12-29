@@ -393,7 +393,7 @@ internal class Class : IEquatable<Class>
 
 	private static Method Rebase(Method method, MockClass implementor, MemberAliases aliases)
 	{
-		if (method.ExplicitImplementation is not null || method.IsStatic ||
+		if (method.IsStatic ||
 		    implementor.FindImplementation(method) is not { } implementation)
 		{
 			return method;
@@ -413,7 +413,7 @@ internal class Class : IEquatable<Class>
 
 	private static Property Rebase(Property property, MockClass implementor, MemberAliases aliases)
 	{
-		if (property.ExplicitImplementation is not null || property.IsStatic ||
+		if (property.IsStatic ||
 		    implementor.FindImplementation(property) is not { } implementation)
 		{
 			return property;
@@ -433,7 +433,7 @@ internal class Class : IEquatable<Class>
 
 	private static Event Rebase(Event @event, MockClass implementor, MemberAliases aliases)
 	{
-		if (@event.ExplicitImplementation is not null || @event.IsStatic ||
+		if (@event.IsStatic ||
 		    implementor.FindImplementation(@event) is not { } implementation)
 		{
 			return @event;
@@ -453,6 +453,18 @@ internal class Class : IEquatable<Class>
 
 	public EquatableArray<Method> Methods { get; }
 	public EquatableArray<Class> InheritedTypes { get; }
+
+	/// <summary>
+	///     Base interfaces whose members are hidden (via <see langword="new" />) by this
+	///     interface. Their setup/verify surfaces are generated and implemented so the hidden slots are
+	///     reachable through <c>.Mock.As&lt;TBase&gt;()</c>. Distinct from
+	///     <see cref="MockClass.AdditionalImplementations" /> (the user's explicit <c>Implementing&lt;T&gt;()</c>).
+	/// </summary>
+	/// <remarks>
+	///     Only set on the mocked type and the additional interfaces of a <see cref="MockClass" />, whose hash covers it.
+	/// </remarks>
+	public EquatableArray<Class> HiddenBaseInterfaces { get; init; } = new([]);
+
 	public EquatableArray<Property> Properties { get; }
 	public EquatableArray<Event> Events { get; }
 	public EquatableArray<string> ReservedNames { get; }
@@ -489,7 +501,8 @@ internal class Class : IEquatable<Class>
 	///     Whether this type has an adapter of one of the <paramref name="features" />.
 	/// </summary>
 	internal virtual bool HasAdapterOf(MockAdapterFeatures features)
-		=> Adapters.Any(binding => (binding.Adapter.Feature & features) != MockAdapterFeatures.None);
+		=> Adapters.Any(binding => (binding.Adapter.Feature & features) != MockAdapterFeatures.None) ||
+		   HiddenBaseInterfaces.Any(hiddenBaseInterface => hiddenBaseInterface.HasAdapterOf(features));
 
 	/// <summary>
 	///     A copy of this type without the adapters of the <paramref name="features" />.
@@ -506,6 +519,8 @@ internal class Class : IEquatable<Class>
 				.Where(binding => (binding.Adapter.Feature & features) == MockAdapterFeatures.None)
 				.ToArray()))
 	{
+		HiddenBaseInterfaces = new EquatableArray<Class>(original.HiddenBaseInterfaces
+			.Select(hiddenBaseInterface => hiddenBaseInterface.WithoutAdapters(features)).ToArray());
 	}
 
 	public bool HasRequiredMembers { get; }

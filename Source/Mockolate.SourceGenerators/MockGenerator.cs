@@ -944,13 +944,12 @@ public class MockGenerator : IIncrementalGenerator
 		List<NamedMock> result = new(arr.Length);
 		HashSet<string> seenBaseClasses = new(StringComparer.Ordinal);
 
-		Dictionary<string, MockClass> primaryMocks = new(StringComparer.Ordinal);
-		foreach (MockClass mc in arr)
+		Dictionary<string, EquatableArray<Class>> hiddenBaseInterfaces = new(StringComparer.Ordinal);
+		foreach (Class @class in arr.Where(IsValidMockDeclaration)
+			         .SelectMany(mc => mc.AdditionalImplementations.Prepend(mc))
+			         .Where(@class => @class.HiddenBaseInterfaces.Count > 0))
 		{
-			if (IsValidMockDeclaration(mc))
-			{
-				primaryMocks[mc.ClassFullName] = mc;
-			}
+			hiddenBaseInterfaces[@class.ClassFullName] = @class.HiddenBaseInterfaces;
 		}
 
 		// Pass 1a: assign disambiguated names to every distinct base/additional/hidden-base class. The
@@ -994,12 +993,9 @@ public class MockGenerator : IIncrementalGenerator
 		{
 			string actualName = baseClassNames[@class.ClassFullName];
 			EquatableArray<NamedClass>? hiddenBases = null;
-			if (primaryMocks.TryGetValue(@class.ClassFullName, out MockClass? primaryMock) &&
-			    primaryMock.HiddenBaseInterfaces.Count > 0)
+			if (hiddenBaseInterfaces.TryGetValue(@class.ClassFullName, out EquatableArray<Class>? hiddenInterfaces))
 			{
-				hiddenBases = new EquatableArray<NamedClass>(primaryMock.HiddenBaseInterfaces
-					.Select(hiddenBase => new NamedClass(baseClassNames[hiddenBase.ClassFullName], hiddenBase))
-					.ToArray());
+				hiddenBases = new EquatableArray<NamedClass>(hiddenInterfaces.Select(ToNamedClass).ToArray());
 			}
 
 			result.Add(new NamedMock(actualName, actualName, @class, additionalClasses: null, hiddenBases));
@@ -1023,14 +1019,24 @@ public class MockGenerator : IIncrementalGenerator
 				actualName = FormattableString.Invariant($"{combinedName}_{suffix++}");
 			}
 
-			NamedClass[] additionalNamed = mc.AdditionalImplementations
-				.Select(additional => new NamedClass(baseClassNames[additional.ClassFullName], additional))
+			// The mock can only implement the setup and verify members of each interface once.
+			HashSet<string> namedInterfaces = new(
+				mc.AdditionalImplementations.Select(additional => additional.ClassFullName).Append(mc.ClassFullName),
+				StringComparer.Ordinal);
+			NamedClass[] hiddenNamed = mc.HiddenBaseInterfaces
+				.Concat(mc.AdditionalImplementations.SelectMany(additional => additional.HiddenBaseInterfaces))
+				.Where(hiddenBase => namedInterfaces.Add(hiddenBase.ClassFullName))
+				.Select(ToNamedClass)
 				.ToArray();
 
-			result.Add(new NamedMock(actualName, baseClassNames[mc.ClassFullName], mc, new EquatableArray<NamedClass>(additionalNamed)));
+			result.Add(new NamedMock(actualName, baseClassNames[mc.ClassFullName], mc,
+				new EquatableArray<NamedClass>(mc.AdditionalImplementations.Select(ToNamedClass).ToArray()),
+				hiddenNamed.Length > 0 ? new EquatableArray<NamedClass>(hiddenNamed) : null));
 		}
 
 		return new EquatableArray<NamedMock>(result.ToArray());
+
+		NamedClass ToNamedClass(Class @class) => new(baseClassNames[@class.ClassFullName], @class);
 	}
 
 	private static LoggerMockNames CollectLoggerMockNames(EquatableArray<NamedMock> mocks)
@@ -1067,7 +1073,9 @@ public class MockGenerator : IIncrementalGenerator
 		List<MockAsExtensionPair> ordered = new();
 		foreach (NamedMock nm in arr)
 		{
-			if (nm.HiddenBases is { } hiddenBases)
+			// The hidden interfaces of a combination are reached through the interface that hides them: next to a bridge to
+			// that interface, a bridge to its base interface would make As<T>() ambiguous (CS0121).
+			if (nm.AdditionalClasses is null && nm.HiddenBases is { } hiddenBases)
 			{
 				foreach (NamedClass hiddenBase in hiddenBases)
 				{
@@ -1129,35 +1137,21 @@ public class MockGenerator : IIncrementalGenerator
 			return;
 		}
 
-		if (named.AdditionalClasses is not { } additional || additional.Count == 0)
+		(string Name, Class Class)[] hiddenBaseArr = ToNameAndClass(named.HiddenBases);
+		if (named.AdditionalClasses is not { Count: > 0, } additional)
 		{
-			(string Name, Class Class)[] hiddenBaseArr = [];
-			if (named.HiddenBases is { } hiddenBases && hiddenBases.Count > 0)
-			{
-				NamedClass[] hiddenNamed = hiddenBases.AsArray();
-				hiddenBaseArr = new (string Name, Class Class)[hiddenNamed.Length];
-				for (int i = 0; i < hiddenNamed.Length; i++)
-				{
-					hiddenBaseArr[i] = (hiddenNamed[i].Name, hiddenNamed[i].Class);
-				}
-			}
-
 			context.AddSource($"Mock.{fileName}.g.cs",
 				ToSource(SourceTemplates.MockClass(named.ParentName, @class, autoMocking, hasOverloadResolutionPriority, hiddenBaseArr,
 					useUnionOverloads), externAliases));
 			return;
 		}
 
-		NamedClass[] additionalNamed = additional.AsArray();
-		(string Name, Class Class)[] additionalArr = new (string Name, Class Class)[additionalNamed.Length];
-		for (int i = 0; i < additionalNamed.Length; i++)
-		{
-			additionalArr[i] = (additionalNamed[i].Name, additionalNamed[i].Class);
-		}
-
 		context.AddSource($"Mock.{fileName}.g.cs",
-			ToSource(SourceTemplates.MockCombinationClass(fileName, named.ParentName, @class, additionalArr, autoMocking, hasOverloadResolutionPriority,
-				useUnionOverloads), externAliases));
+			ToSource(SourceTemplates.MockCombinationClass(fileName, named.ParentName, @class, ToNameAndClass(additional), hiddenBaseArr,
+				autoMocking, hasOverloadResolutionPriority, useUnionOverloads), externAliases));
+
+		static (string Name, Class Class)[] ToNameAndClass(EquatableArray<NamedClass>? classes)
+			=> classes?.Select(named => (named.Name, named.Class)).ToArray() ?? [];
 	}
 
 	internal static bool IsValidMockDeclaration(MockClass mockClass)

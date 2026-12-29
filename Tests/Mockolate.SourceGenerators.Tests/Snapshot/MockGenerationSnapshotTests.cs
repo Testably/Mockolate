@@ -517,14 +517,22 @@ public sealed partial class MockGenerationSnapshotTests
             "SiblingMembersWithSameSignature_CanBeCreated",
             ["ISiblingMembersWithSameSignature.cs",],
             """
-            ISiblingMembersWithSameSignature sut = ISiblingMembersWithSameSignature.CreateMock();
+            ISiblingMembersWithSameSignature sut1 = ISiblingMembersWithSameSignature.CreateMock();
+            ISiblingMembersWithSameSignature sut2 = ISiblingMembersWithSameSignature.CreateMock().Implementing<ISiblingMembersHost>();
+            ISiblingMembersHost sut3 = ISiblingMembersHost.CreateMock().Implementing<ISiblingMembersWithSameSignature>();
+            ISiblingMembersWithSameSignature sut4 = ISiblingMembersWithSameSignature.CreateMock().Implementing<ISecondSibling>();
+            SiblingMembersImplementation sut5 = SiblingMembersImplementation.CreateMock().Implementing<ISiblingMembersOfOneClass>();
             """,
             []),
         new(
             "SiblingMembersWithSameSignature_CanBeCreated_Unions",
             ["ISiblingMembersWithSameSignature.cs",],
             """
-            ISiblingMembersWithSameSignature sut = ISiblingMembersWithSameSignature.CreateMock();
+            ISiblingMembersWithSameSignature sut1 = ISiblingMembersWithSameSignature.CreateMock();
+            ISiblingMembersWithSameSignature sut2 = ISiblingMembersWithSameSignature.CreateMock().Implementing<ISiblingMembersHost>();
+            ISiblingMembersHost sut3 = ISiblingMembersHost.CreateMock().Implementing<ISiblingMembersWithSameSignature>();
+            ISiblingMembersWithSameSignature sut4 = ISiblingMembersWithSameSignature.CreateMock().Implementing<ISecondSibling>();
+            SiblingMembersImplementation sut5 = SiblingMembersImplementation.CreateMock().Implementing<ISiblingMembersOfOneClass>();
             """,
             [],
             UnionMode: true),
