@@ -17,6 +17,7 @@ internal readonly record struct GenericParameter
 		NullableAnnotation = typeSymbol.ReferenceTypeConstraintNullableAnnotation;
 		IsReferenceType = typeSymbol.IsReferenceType;
 		IsValueType = typeSymbol.IsValueType;
+		DynamicallyAccessedMembers = typeSymbol.GetAttributes().GetDynamicallyAccessedMembers();
 
 		ITypeSymbol[] declarableConstraintTypes = typeSymbol.ConstraintTypes.Where(IsDeclarableConstraint).ToArray();
 		ITypeSymbol[] constraintTypes = declarableConstraintTypes
@@ -90,6 +91,13 @@ internal readonly record struct GenericParameter
 	public bool IsClass { get; }
 	public bool IsReferenceType { get; }
 	public bool IsValueType { get; }
+
+	/// <summary>
+	///     The member types of its <c>[DynamicallyAccessedMembers]</c> attribute, which an implementation or override
+	///     must repeat for the trim analysis (IL2092 to IL2095), or <see langword="null" /> without the attribute or when
+	///     the generated code cannot name it (see <see cref="Internals.EntityCache.CanNameTrimAttributes" />).
+	/// </summary>
+	public int? DynamicallyAccessedMembers { get; }
 
 	public void AppendWhereConstraint(StringBuilder sb, string prefix, bool inheritsConstraints = false, bool isExplicitInterfaceImpl = false)
 	{

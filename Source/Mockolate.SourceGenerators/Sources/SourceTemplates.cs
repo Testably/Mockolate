@@ -870,6 +870,40 @@ internal static partial class SourceTemplates
 			};
 	}
 
+	extension(Method method)
+	{
+		/// <summary>
+		///     The <see cref="Method.Name" /> with the <c>[DynamicallyAccessedMembers]</c> attributes that the type
+		///     parameters of a declaration matching the original signature must repeat.
+		/// </summary>
+		internal string GetDeclaredName()
+			=> method.GenericParameters?.Any(genericParameter => genericParameter.DynamicallyAccessedMembers is not null) == true
+				? $"{method.NameWithoutTypeParameters}<{string.Join(", ", method.GenericParameters.Select(genericParameter => GetDynamicallyAccessedMembersAttribute(genericParameter.DynamicallyAccessedMembers) + genericParameter.Name))}>"
+				: method.Name;
+	}
+
+	private static string GetDynamicallyAccessedMembersAttribute(int? memberTypes, string target = "")
+		=> memberTypes is null
+			? ""
+			: FormattableString.Invariant(
+				$"[{target}global::System.Diagnostics.CodeAnalysis.DynamicallyAccessedMembers((global::System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes)({memberTypes}))] ");
+
+	/// <summary>
+	///     Suppresses the trim warnings for returning the value of a setup, which is a return value (IL2073) or an
+	///     <see langword="out" /> argument (IL2068), or a reference to the field that stores it (IL2078), from a member
+	///     that is annotated with <c>[DynamicallyAccessedMembers]</c>.
+	/// </summary>
+	private static void AppendReturnedMembersSuppression(StringBuilder sb, string indent, bool returnsByReference)
+	{
+		string[] warnings = returnsByReference ? ["IL2068", "IL2073", "IL2078",] : ["IL2068", "IL2073",];
+		foreach (string warning in warnings)
+		{
+			sb.Append(indent)
+				.Append("[global::System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage(\"Trimming\", \"").Append(warning)
+				.Append("\", Justification = \"The trimmer cannot know the value of a setup.\")]").AppendLine();
+		}
+	}
+
 	extension(MethodParameter parameter)
 	{
 		/// <summary>
@@ -885,10 +919,17 @@ internal static partial class SourceTemplates
 			=> parameter.IsUnscopedRef ? "[global::System.Diagnostics.CodeAnalysis.UnscopedRef] " : "";
 
 		/// <summary>
-		///     The attribute and modifiers of an indexer key in a declaration matching the original signature.
+		///     The attributes that a member matching the original signature must repeat.
+		/// </summary>
+		internal string GetSignatureAttributes()
+			=> GetDynamicallyAccessedMembersAttribute(parameter.DynamicallyAccessedMembers) +
+			   parameter.GetUnscopedRefAttribute();
+
+		/// <summary>
+		///     The attributes and modifiers of an indexer key in a declaration matching the original signature.
 		/// </summary>
 		internal string GetIndexerKeyModifiers()
-			=> parameter.GetUnscopedRefAttribute() + parameter.GetScopedModifier() +
+			=> parameter.GetSignatureAttributes() + parameter.GetScopedModifier() +
 			   (parameter.IsRefReadOnlyIndexerKey ? "ref readonly " : parameter.RefKind.GetString());
 	}
 

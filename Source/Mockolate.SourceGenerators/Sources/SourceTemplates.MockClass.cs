@@ -2526,6 +2526,11 @@ internal static partial class SourceTemplates
 		sb.AppendLine("\t\t{");
 		if (property.Getter != null)
 		{
+			if (property.HasDynamicallyAccessedMembers)
+			{
+				AppendReturnedMembersSuppression(sb, "\t\t\t", property.IsRefReturn || property.IsRefReadonlyReturn);
+			}
+
 			sb.Append("\t\t\t");
 			if (!declaresExplicitly && property.Getter.Accessibility != property.Accessibility)
 			{
@@ -3016,6 +3021,12 @@ internal static partial class SourceTemplates
 		                                  method.Accessibility != Accessibility.Public);
 		sb.Append("\t\t/// <inheritdoc cref=\"").Append(method.Cref).AppendLine("\" />");
 		sb.Append(method.Attributes, "\t\t");
+		if (method.ReturnedDynamicallyAccessedMembers is { } returnedMembers)
+		{
+			AppendReturnedMembersSuppression(sb, "\t\t", method.IsRefReturn || method.IsRefReadonlyReturn);
+			sb.Append("\t\t").Append(GetDynamicallyAccessedMembersAttribute(returnedMembers, "return: ").TrimEnd()).AppendLine();
+		}
+
 		if (explicitInterfaceImplementation || cannotImplementImplicitly)
 		{
 			sb.Append("\t\t");
@@ -3025,7 +3036,7 @@ internal static partial class SourceTemplates
 			}
 
 			sb.Append(returnRefPrefix).Append(method.ReturnType.Fullname).Append(' ')
-				.Append(method.ContainingType).Append('.').Append(method.Name)
+				.Append(method.ContainingType).Append('.').Append(method.GetDeclaredName())
 				.Append('(');
 		}
 		else
@@ -3050,7 +3061,7 @@ internal static partial class SourceTemplates
 				}
 
 				sb.Append(returnRefPrefix).Append(method.ReturnType.Fullname).Append(' ')
-					.Append(method.Name).Append('(');
+					.Append(method.GetDeclaredName()).Append('(');
 			}
 			else
 			{
@@ -3060,7 +3071,7 @@ internal static partial class SourceTemplates
 				}
 
 				sb.Append(returnRefPrefix).Append(method.ReturnType.Fullname).Append(' ')
-					.Append(method.ExplicitImplementation).Append('.').Append(method.Name).Append('(');
+					.Append(method.ExplicitImplementation).Append('.').Append(method.GetDeclaredName()).Append('(');
 			}
 		}
 
@@ -3072,7 +3083,7 @@ internal static partial class SourceTemplates
 				sb.Append(", ");
 			}
 
-			sb.Append(parameter.GetUnscopedRefAttribute()).Append(parameter.GetScopedModifier())
+			sb.Append(parameter.GetSignatureAttributes()).Append(parameter.GetScopedModifier())
 				.Append(parameter.RefKind.GetString());
 			if (parameter.IsParams)
 			{

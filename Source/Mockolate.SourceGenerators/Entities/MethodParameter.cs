@@ -11,21 +11,10 @@ internal readonly record struct MethodParameter
 		Type = Type.From(parameterSymbol.Type);
 		Name = Helpers.EscapeIfKeyword(parameterSymbol.Name);
 		RefKind = parameterSymbol.RefKind;
-		// The compiler recognizes the attribute by its name, also an internal polyfill (e.g. of PolySharp) of the
-		// assembly that declares the member.
 		IsUnscopedRef = RefKind != RefKind.None && EntityCache.Current?.CanNameUnscopedRefAttribute != false &&
-		                parameterSymbol.GetAttributes().Any(attribute => attribute.AttributeClass is
-		{
-			Name: "UnscopedRefAttribute",
-			ContainingNamespace:
-			{
-				Name: "CodeAnalysis",
-				ContainingNamespace:
-				{
-					Name: "Diagnostics", ContainingNamespace: { Name: "System", ContainingNamespace.IsGlobalNamespace: true, },
-				},
-			},
-		});
+		                parameterSymbol.GetAttributes()
+			                .Any(attribute => attribute.IsCodeAnalysisAttribute("UnscopedRefAttribute"));
+		DynamicallyAccessedMembers = parameterSymbol.GetAttributes().GetDynamicallyAccessedMembers();
 		IsNullableAnnotated = parameterSymbol.NullableAnnotation == NullableAnnotation.Annotated &&
 		                      !parameterSymbol.Type.IsValueType;
 		IsParams = parameterSymbol.IsParams;
@@ -86,6 +75,9 @@ internal readonly record struct MethodParameter
 	///     <see cref="EntityCache.CanNameUnscopedRefAttribute" />).
 	/// </summary>
 	public bool IsUnscopedRef { get; }
+
+	/// <inheritdoc cref="GenericParameter.DynamicallyAccessedMembers" />
+	public int? DynamicallyAccessedMembers { get; }
 
 	/// <summary>
 	///     The parameter as an indexer key: the indexer setups have no slot for a by-reference matcher, so a

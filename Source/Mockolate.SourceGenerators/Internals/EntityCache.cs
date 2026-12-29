@@ -40,7 +40,10 @@ internal sealed class EntityCache
 	private EntityCache(Compilation compilation)
 	{
 		_externAliases = GetExternAliases(compilation);
-		CanNameUnscopedRefAttribute = ComputeCanNameUnscopedRefAttribute(compilation, _externAliases);
+		CanNameUnscopedRefAttribute = CanNameCodeAnalysisAttribute("UnscopedRefAttribute", compilation, _externAliases);
+		CanNameTrimAttributes =
+			CanNameCodeAnalysisAttribute("DynamicallyAccessedMembersAttribute", compilation, _externAliases) &&
+			CanNameCodeAnalysisAttribute("UnconditionalSuppressMessageAttribute", compilation, _externAliases);
 	}
 
 	/// <summary>
@@ -50,6 +53,13 @@ internal sealed class EntityCache
 	///     framework without the attribute, such as <c>netstandard2.0</c>, accepts a mock without it.
 	/// </summary>
 	public bool CanNameUnscopedRefAttribute { get; }
+
+	/// <summary>
+	///     Whether the generated code can name both <c>DynamicallyAccessedMembersAttribute</c> and
+	///     <c>UnconditionalSuppressMessageAttribute</c>, under the same conditions as
+	///     <see cref="CanNameUnscopedRefAttribute" />. A framework without them has no trim analysis.
+	/// </summary>
+	public bool CanNameTrimAttributes { get; }
 
 	[field: ThreadStatic] public static EntityCache? Current { get; private set; }
 
@@ -120,11 +130,11 @@ internal sealed class EntityCache
 		return externAliases;
 	}
 
-	private static bool ComputeCanNameUnscopedRefAttribute(Compilation compilation,
+	private static bool CanNameCodeAnalysisAttribute(string name, Compilation compilation,
 		Dictionary<IAssemblySymbol, string> externAliases)
 	{
 		ImmutableArray<INamedTypeSymbol> attributes =
-			compilation.GetTypesByMetadataName("System.Diagnostics.CodeAnalysis.UnscopedRefAttribute");
+			compilation.GetTypesByMetadataName("System.Diagnostics.CodeAnalysis." + name);
 		return attributes.Any(attribute => SymbolEqualityComparer.Default.Equals(attribute.ContainingAssembly, compilation.Assembly)) ||
 		       attributes.Where(attribute => !externAliases.ContainsKey(attribute.ContainingAssembly) &&
 		                                     compilation.IsSymbolAccessibleWithin(attribute, compilation.Assembly))

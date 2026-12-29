@@ -40,6 +40,7 @@ internal sealed record Method
 		XmlDocReference = Helpers.ToXmlDocReference(Cref, Helpers.ToMemberCref(methodSymbol, Name));
 
 		Attributes = methodSymbol.GetAttributes().ToAttributeArray(sourceAssembly, methodSymbol.ContainingType);
+		ReturnedDynamicallyAccessedMembers = methodSymbol.GetReturnTypeAttributes().GetDynamicallyAccessedMembers();
 
 		if (alreadyDefinedMethods is not null)
 		{
@@ -145,6 +146,9 @@ internal sealed record Method
 	public bool SharesSurfaceOfOverload { get; init; }
 
 	public EquatableArray<Attribute>? Attributes { get; }
+
+	/// <inheritdoc cref="GenericParameter.DynamicallyAccessedMembers" />
+	public int? ReturnedDynamicallyAccessedMembers { get; }
 
 	/// <summary>
 	///     Whether the <c>where</c> clause of a generic parameter cannot restate all of its constraints, so that only an

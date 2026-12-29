@@ -609,8 +609,37 @@ internal static class Helpers
 		}
 	}
 
+	extension(AttributeData attribute)
+	{
+		/// <summary>
+		///     Whether the attribute is the one with the <paramref name="name" /> in <c>System.Diagnostics.CodeAnalysis</c>.
+		///     The compiler and the trimmer recognize it by its name, also an internal polyfill (e.g. of PolySharp) of the
+		///     assembly that declares the member.
+		/// </summary>
+		internal bool IsCodeAnalysisAttribute(string name)
+			=> attribute.AttributeClass is
+			   {
+				   ContainingNamespace:
+				   {
+					   Name: "CodeAnalysis",
+					   ContainingNamespace:
+					   {
+						   Name: "Diagnostics", ContainingNamespace: { Name: "System", ContainingNamespace.IsGlobalNamespace: true, },
+					   },
+				   },
+			   } attributeClass && string.Equals(attributeClass.Name, name, StringComparison.Ordinal);
+	}
+
 	extension(ImmutableArray<AttributeData> attributes)
 	{
+		/// <inheritdoc cref="GenericParameter.DynamicallyAccessedMembers" />
+		internal int? GetDynamicallyAccessedMembers()
+			=> EntityCache.Current?.CanNameTrimAttributes != false
+				? attributes
+					.FirstOrDefault(attribute => attribute.IsCodeAnalysisAttribute("DynamicallyAccessedMembersAttribute"))?
+					.ConstructorArguments.FirstOrDefault().Value as int?
+				: null;
+
 		/// <remarks>
 		///     The <paramref name="declaringType" /> is the type that declares the member with the attributes; the mock
 		///     class derives from it, so that the copied attributes can name its <see langword="protected" /> types.
