@@ -889,12 +889,13 @@ internal static partial class SourceTemplates
 				$"[{target}global::System.Diagnostics.CodeAnalysis.DynamicallyAccessedMembers((global::System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes)({memberTypes}))] ");
 
 	/// <summary>
-	///     Suppresses the trim warnings for returning the value of a setup (IL2073), or a reference to the field that
-	///     stores it (IL2078), from a member that is annotated with <c>[DynamicallyAccessedMembers]</c>.
+	///     Suppresses the trim warnings for returning the value of a setup, which is a return value (IL2073) or an
+	///     <see langword="out" /> argument (IL2068), or a reference to the field that stores it (IL2078), from a member
+	///     that is annotated with <c>[DynamicallyAccessedMembers]</c>.
 	/// </summary>
 	private static void AppendReturnedMembersSuppression(StringBuilder sb, string indent, bool returnsByReference)
 	{
-		string[] warnings = returnsByReference ? ["IL2073", "IL2078",] : ["IL2073",];
+		string[] warnings = returnsByReference ? ["IL2068", "IL2073", "IL2078",] : ["IL2068", "IL2073",];
 		foreach (string warning in warnings)
 		{
 			sb.Append(indent)

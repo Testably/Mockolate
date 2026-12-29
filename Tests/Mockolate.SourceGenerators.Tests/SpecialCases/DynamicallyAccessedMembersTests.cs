@@ -37,6 +37,7 @@ public sealed class DynamicallyAccessedMembersTests
 		await That(result.Sources).ContainsKey("Mock.IFoo.g.cs").WhoseValue
 			.Contains($"[return: {PublicMethods}").And
 			.Contains(Suppression).And
+			.Contains("\"IL2068\"").Once().And
 			.Contains("\"IL2078\"").Exactly(returnsByReference ? 1 : 0);
 	}
 
