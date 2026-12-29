@@ -6,6 +6,7 @@ namespace Mockolate.SourceGenerators.Sources;
 
 internal static partial class SourceTemplates
 {
+#pragma warning disable S107 // Methods should not have too many parameters
 	public static string MockCombinationClass(
 		string fileName,
 		string name,
@@ -15,6 +16,7 @@ internal static partial class SourceTemplates
 		AutoMockingOptions? autoMocking,
 		bool hasOverloadResolutionPriority,
 		bool useUnionOverloads = false)
+#pragma warning restore S107
 	{
 		EquatableArray<Method>? constructors = (@class as MockClass)?.Constructors;
 		MemberAliases aliases = new();
